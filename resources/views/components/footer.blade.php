@@ -4,7 +4,7 @@
             <div class="col-md-4">
                 <div class="card border-0 bg-transparent">
                     <div class="card-body">
-                        <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">
+                        <h4 class="web-font-2 text-uppercase fze-1 font-500 mb-4">
                             <div class="d-flex align-items-center">
                                 <img src="{{ asset('assets/images/footer-office.png') }}" alt="office-img" class="office-img me-2">
                                 head office
@@ -27,7 +27,7 @@
                             <a href="javascript:void(0)" class="me-2 fze p-2 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-youtube"></i></a>
                         </div>
                         <div class="d-flex align-items-center">
-                            <h4 class="text-light text-capitalize fze-1 font-500 me-2">website visitors</h4>
+                            <h4 class="text-light text-uppercase fze-1 font-500 me-2">website visitors</h4>
                             <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">1</button>
                             <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">2</button>
                             <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">3</button>

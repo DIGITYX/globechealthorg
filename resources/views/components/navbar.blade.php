@@ -17,12 +17,18 @@
         <div class="row">
             <div class="col-md-6">
                 <div class="d-flex justify-content-start align-items-center">
-                    <a href="" class="text-capitalize fze btn border-0 shadow-none"><i class="fa-solid fa-user me-2"></i>Log in</a>
+                    <a href="" class="text-capitalize fze btn border-0 shadow-none"></a>
                     <a href=""></a>
                     <a href=""></a>
                 </div>
             </div>
-            <div class="col-md-6"></div>
+            <div class="col-md-6">
+                <div class="d-flex justify-content-end align-items-center">
+                    <a href="" class="text-capitalize fze btn border-0 shadow-none"><i class="fa-solid fa-user me-2"></i></a>
+                    <a href=""></a>
+                    <a href=""></a>
+                </div>
+            </div>
         </div>
     </div>
     <div id="contact-area">

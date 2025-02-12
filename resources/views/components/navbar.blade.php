@@ -1,7 +1,7 @@
 <header class="shadow fixed-top">
     <div id="notification-area">
         <div class="row">
-            <div class="col-md-2 px-3 py-2" style="background-color: #1B6F1B;">
+            <div class="col-md-2 px-4 py-2" style="background-color: #1B6F1B;">
                 <h5 class="font-500 fze text-light text-capitalize"><i class="fa-solid fa-bullhorn me-2"></i>latest notifications</h5>
             </div>
             <div class="col-md-10"></div>

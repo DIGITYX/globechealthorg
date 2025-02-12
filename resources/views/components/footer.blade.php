@@ -26,7 +26,7 @@
                             <a href="javascript:void(0)" class="me-2 fze p-2 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-instagram"></i></a>
                             <a href="javascript:void(0)" class="me-2 fze p-2 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-youtube"></i></a>
                         </div>
-                        <div class="d-flex align-items-center">
+                        <div class="d-flex align-items-center mt-2">
                             <h4 class="text-light text-capitalize fze-1 font-500 me-2">website visitors</h4>
                             <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">1</button>
                             <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">2</button>

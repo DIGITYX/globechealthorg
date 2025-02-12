@@ -5,7 +5,7 @@
                 <div class="card border-0 bg-transparent">
                     <div class="card-body">
                         <h4 class="web-font-2 text-capitalize fze-1 font-500">
-                            <div class="d-flex">
+                            <div class="d-flex align-items-center">
                                 <img src="{{ asset('assets/images/footer-office.png') }}" alt="office-img" class="office-img">
                                 head office
                             </div>

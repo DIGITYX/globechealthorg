@@ -111,7 +111,7 @@
         }
 
         footer .office-img{
-            height: 5vh;
+            height: 4vh;
         }
     </style>
     {{--pagecss--}}

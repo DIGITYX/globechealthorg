@@ -109,6 +109,10 @@
         footer .web-font-2 {
             color: #FBD13A;
         }
+
+        footer .office-img{
+            height: 5vh;
+        }
     </style>
     {{--pagecss--}}
 

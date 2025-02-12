@@ -6,6 +6,7 @@
                     <div class="card-body">
                         <h4 class="web-font-2 text-capitalize fze-1 font-500">
                             <div class="d-flex">
+                                <img src="{{ asset('assets/images/footer-office.png') }}" alt="office-img" class="office-img">
                                 head office
                             </div>
                         </h4>

@@ -28,3 +28,11 @@ li {
 .row{
     --bs-gutter-x: 0rem;
 }
+
+.font-500{
+    font-weight: 500;
+}
+
+.fze{
+    font-size: 2vh;
+}

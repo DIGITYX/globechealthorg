@@ -40,7 +40,10 @@
             <div class="col-md-4">
                 <div class="card border-0 bg-transparent">
                     <div class="card-body">
-                        This is some text within a card body.
+                        <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">extra links</h4>
+                        <ul class="ps-0">
+                            <li class="fze text-light text-capitalize">digital liabrary</li>
+                        </ul>
                     </div>
                 </div>
             </div>

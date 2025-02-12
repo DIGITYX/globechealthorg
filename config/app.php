@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Brilliaant Career Solution'),
+    'name' => env('APP_NAME', 'Globe Allied Healthcare Skill Council'),
 
     /*
     |--------------------------------------------------------------------------
@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'https://brilliaantcs.com/'),
+    'url' => env('APP_URL', 'https://globechealth.org/'),
 
     /*
     |--------------------------------------------------------------------------

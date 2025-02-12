@@ -42,7 +42,7 @@
                     <div class="card-body">
                         <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">extra links</h4>
                         <ul class="ps-0">
-                            <li class="fze text-light text-capitalize">digital liabrary</li>
+                            <li class="fze text-light text-capitalize"><a href="javascript:void(0)">digital liabrary</a></li>
                         </ul>
                     </div>
                 </div>

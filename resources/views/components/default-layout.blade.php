@@ -93,6 +93,10 @@
             background-color: #7A0202;
             border: 1px solid  #FBD13A;
         }
+
+        .navbar .web-logo{
+            height: 15vh;
+        }
     </style>
     {{--pagecss--}}
 

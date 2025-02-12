@@ -6,7 +6,7 @@
             </div>
             <div class="col-md-10">
                 <marquee behavior="scroll" direction="left" onmouseover="this.stop()" onmouseleave="this.start()">
-                    <ul>
+                    <ul class="mb-0">
                         <li>example</li>
                     </ul>
                 </marquee>

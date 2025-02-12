@@ -24,9 +24,10 @@
             </div>
             <div class="col-md-6">
                 <div class="d-flex justify-content-end align-items-center">
-                    <a href="" class="text-capitalize fze btn border-0 shadow-none web-btn font-500 rounded-pill px-4 py-2 me-2 shadow"><i class="fa-solid fa-user me-2"></i>log in</a>
-                    <a href="" class="text-capitalize fze btn border-0 shadow-none web-btn font-500 rounded-pill px-4 py-2 me-2"><i class="fa-solid fa-hand-holding-heart me-2"></i>donate</a>
-                    <a href="" class="text-capitalize fze btn border-0 shadow-none web-btn font-500 rounded-pill px-4 py-2"><i class="fa-regular fa-money-bill-1 me-2"></i>pay now</a>
+                    
+                    <a href="" class="text-capitalize fze btn border-0 shadow-none web-btn font-500 rounded-pill px-4 py-2 me-2 shadow"><i class="fa-solid fa-hand-holding-heart me-2"></i>donate</a>
+                    <a href="" class="text-capitalize fze btn border-0 shadow-none web-btn font-500 rounded-pill px-4 py-2 me-2 shadow"><i class="fa-regular fa-money-bill-1 me-2"></i>pay now</a>
+                    <a href="" class="text-capitalize fze btn border-0 shadow-none web-btn font-500 rounded-pill px-4 py-2"><i class="fa-solid fa-user me-2"></i>log in</a>
                 </div>
             </div>
         </div>

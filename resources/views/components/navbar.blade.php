@@ -5,7 +5,7 @@
                 <h5 class="font-500 fze text-light text-capitalize"><i class="fa-solid fa-bullhorn me-2"></i>latest notifications</h5>
             </div>
             <div class="col-md-10">
-                <marquee behavior="scroll" direction="left">
+                <marquee behavior="scroll" direction="left" onmouseover="this.stop()" onmouseleave="this.start()">
                     <ul>
                         <li>example</li>
                     </ul>

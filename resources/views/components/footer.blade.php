@@ -16,10 +16,10 @@
                             <h6 class="fze text-capitalize web-font-2 mb-3"><i class="bi bi-telephone-plus-fill me-2"></i><span class="text-light">+91 9432 719 713</span></h6>
                         </a>
                         <a href="mailto:globechealth@gmail.com">
-                            <h6 class="fze web-font-2 mb-4"><i class="bi bi-envelope-at-fill me-2"></i><span class="text-light">globechealth@gmail.com</span></h6>
+                            <h6 class="fze web-font-2 mb-5"><i class="bi bi-envelope-at-fill me-2"></i><span class="text-light">globechealth@gmail.com</span></h6>
                         </a>
 
-                        <div class="d-flex align-items-center mb-4">
+                        <div class="d-flex align-items-center mb-5">
                             <a href="javascript:void(0)" class="me-2 fze p-2 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-facebook"></i></a>
                             <a href="javascript:void(0)" class="me-2 fze p-2 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-twitter-x"></i></a>
                             <a href="javascript:void(0)" class="me-2 fze p-2 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-linkedin"></i></a>
@@ -51,7 +51,7 @@
                             <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">refund & cancellation policy</a></li>
                             <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">students welfare</a></li>
                             <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">feedback & suggestion</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">complainet box</a></li>
+                            <li class="fze text-capitalize"><a href="javascript:void(0)" class="text-light">complainet box</a></li>
                         </ul>
                     </div>
                 </div>

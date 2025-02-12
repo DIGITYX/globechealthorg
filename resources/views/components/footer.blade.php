@@ -4,7 +4,7 @@
             <div class="col-md-4">
                 <div class="card border-0 bg-transparent">
                     <div class="card-body">
-                        <h4 class="web-font-2 text-capitalize fze-1">
+                        <h4 class="web-font-2 text-capitalize fze-1 font-500">
                             <div class="d-flex">
                                 head office
                             </div>

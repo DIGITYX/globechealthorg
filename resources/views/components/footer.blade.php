@@ -20,11 +20,11 @@
                         </a>
 
                         <div class="d-flex align-items-center">
-                            <a href="javascript:void(0)" class="me-2 fze p-2" style="background-color: #fbd13a;"><i class="bi bi-facebook"></i></a>
-                            <a href="javascript:void(0)" class="me-2 fze p-2" style="background-color: #fbd13a;"><i class="bi bi-twitter-x"></i></a>
-                            <a href="javascript:void(0)" class="me-2 fze p-2" style="background-color: #fbd13a;"><i class="bi bi-linkedin"></i></a>
-                            <a href="javascript:void(0)" class="me-2 fze p-2" style="background-color: #fbd13a;"><i class="bi bi-instagram"></i></a>
-                            <a href="javascript:void(0)" class="me-2 fze p-2" style="background-color: #fbd13a;"><i class="bi bi-youtube"></i></a>
+                            <a href="javascript:void(0)" class="me-2 fze p-2 rounded-pill" style="background-color: #fbd13a;"><i class="bi bi-facebook"></i></a>
+                            <a href="javascript:void(0)" class="me-2 fze p-2 rounded-pill" style="background-color: #fbd13a;"><i class="bi bi-twitter-x"></i></a>
+                            <a href="javascript:void(0)" class="me-2 fze p-2 rounded-pill" style="background-color: #fbd13a;"><i class="bi bi-linkedin"></i></a>
+                            <a href="javascript:void(0)" class="me-2 fze p-2 rounded-pill" style="background-color: #fbd13a;"><i class="bi bi-instagram"></i></a>
+                            <a href="javascript:void(0)" class="me-2 fze p-2 rounded-pill" style="background-color: #fbd13a;"><i class="bi bi-youtube"></i></a>
                         </div>
                     </div>
                 </div>

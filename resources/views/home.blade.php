@@ -597,7 +597,7 @@
                                 <div class="horizontal-line-2"></div>
                             </div>
                             <div>
-                                <h1 class="text-light text-capitalize lh-base"><span style="color: #FE9901;"></span> <br>career solution</h1>
+                                <h1 class="text-light text-capitalize lh-base"><span style="color: #FE9901;"></span> <br></h1>
                                 <div class="vertical-line mt-2"></div>
                                 <h6 class="text-capitalize mt-4 fs-4 fst-italic" style="color: #FE9901;">suggestions to build your career</h6>
                                 <h3 class="text-capitalize mt-5 mb-3 text-light">start your new journey</h3>

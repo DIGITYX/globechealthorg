@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="Csrf-token" content="{{ csrf_token() }}">
     <title>@if($subheading){{ $subheading }} -@endif {{ config('app.name') }}</title>
-    <link rel="shortcut icon" href="{{ asset('images/logo.png') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('assets/images/logo.png') }}" type="image/x-icon">
 </head>
 <body>
     

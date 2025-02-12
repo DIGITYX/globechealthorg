@@ -1,3 +1,3 @@
-<x-DefaultLayout subheading="Home">
+<x-DefaultLayout>
 
 </x-DefaultLayout>

@@ -68,6 +68,10 @@
         .fze {
             font-size: 2vh;
         }
+
+        .globeallied-navbar .functional-area {
+            background-color: #7A0202;
+        }
     </style>
     {{--pagecss--}}
 

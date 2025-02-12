@@ -57,9 +57,9 @@
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card border-0 bg-transparent">
+                <div class="card border-0 bg-transparent d-flex justify-content-center align-items-center">
                     <div class="card-body">
-                        This is some text within a card body.
+                        <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">our location</h4>
                     </div>
                 </div>
             </div>

@@ -1,7 +1,7 @@
 <header class="shadow fixed-top">
     <div id="notification-area">
-        <div class="row px-3 py-2">
-            <div class="col-md-2" style="background-color: #1B6F1B; clip-path: polygon(0 0, 80% 0, 95% 100%, 0 100%);">
+        <div class="row align-items-center">
+            <div class="col-md-2 px-3 py-2" style="background-color: #1B6F1B; clip-path: polygon(0 0, 80% 0, 95% 100%, 0 100%);">
                 <h5 class="font-500 fze text-light text-capitalize"><i class="fa-solid fa-bullhorn me-2"></i>latest notifications</h5>
             </div>
             <div class="col-md-10">

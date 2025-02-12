@@ -1,4 +1,4 @@
-<section class="shadow fixed-top container-fluid">
+<header class="shadow fixed-top container-fluid">
     <div id="notification-area">
 
     </div>
@@ -46,4 +46,4 @@
             </div>
         </div>
     </nav>
-</section>
+</header>

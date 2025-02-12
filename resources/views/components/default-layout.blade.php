@@ -23,6 +23,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     {{--google font cdn--}}
 
+    {{--bootstrap icons cdn--}}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    {{--bootstrap icons cdn--}}
+
     {{--extra css cdns--}}
     @yield('extracsscdns')
     {{--extra css cdns--}}

@@ -1,7 +1,7 @@
 <header class="shadow fixed-top">
     <div id="notification-area">
-        <div class="row">
-            <div class="col-md-2 px-4 py-2" style="background-color: #1B6F1B; clip-path: polygon(0 0, 80% 0, 95% 100%, 0 100%);">
+        <div class="row px-3 py-2">
+            <div class="col-md-2" style="background-color: #1B6F1B; clip-path: polygon(0 0, 80% 0, 95% 100%, 0 100%);">
                 <h5 class="font-500 fze text-light text-capitalize"><i class="fa-solid fa-bullhorn me-2"></i>latest notifications</h5>
             </div>
             <div class="col-md-10">
@@ -14,7 +14,7 @@
         </div>
     </div>
     <div id="functional-area">
-        <div class="row py-2 px-4">
+        <div class="row py-2 px-3">
             <div class="col-md-6">
                 <div class="d-flex justify-content-start align-items-center">
                     <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-4 py-2 me-2 shadow"><i class="fa-solid fa-address-book me-2"></i>online admission</a>
@@ -35,7 +35,7 @@
 
     </div>
     <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid">
+        <div class="container-fluid px-3">
             <a class="navbar-brand" href="{{ url('/') }}"><img src="{{ asset('assets/images/logo.png') }}" alt="" class="web-logo"></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>

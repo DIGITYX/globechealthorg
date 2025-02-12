@@ -27,9 +27,27 @@
     <link rel="stylesheet" href="{{ asset('assets/css/unv.css') }}">
     {{--universal css cdn--}}
 
+    {{--extra css cdns--}}
+    @yield('extracsscdns')
+    {{--extra css cdns--}}
+
+    {{--extra css--}}
+    @yield('extracss')
+    {{--extra css--}}
+
 </head>
 
 <body>
+
+    {{ $slot }}
+
+    {{--jquery js cdn--}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    {{--jquery js cdn--}}
+
+    {{--bootstrap js cdns--}}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    {{--bootstrap js cdns--}}
 
 </body>
 

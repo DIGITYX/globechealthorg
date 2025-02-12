@@ -24,7 +24,7 @@
             </div>
             <div class="col-md-6">
                 <div class="d-flex justify-content-end align-items-center">
-                    <a href="" class="text-capitalize fze btn border-0 shadow-none"><i class="fa-solid fa-user text-light"></i></a>
+                    <a href="" class="text-capitalize fze btn border-0 shadow-none web-btn font-500"><i class="fa-solid fa-user me-2"></i>log in</a>
                     <a href=""></a>
                     <a href=""></a>
                 </div>

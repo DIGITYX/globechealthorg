@@ -72,6 +72,12 @@
         #functional-area {
             background-color: #7A0202;
         }
+
+        #functional-area .web-btn {
+            background-color: #FBD13A;
+            color: #7A0202;
+
+        }
     </style>
     {{--pagecss--}}
 

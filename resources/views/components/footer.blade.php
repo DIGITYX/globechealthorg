@@ -28,11 +28,11 @@
                         </div>
                         <div class="d-flex align-items-center">
                             <h4 class="text-light text-capitalize fze-1 font-500 me-2">website visitors</h4>
-                            <button class="btn web-btn-3 border-0 shadow-none me-1" type="button">1</button>
-                            <button class="btn web-btn-3 border-0 shadow-none me-1" type="button">2</button>
-                            <button class="btn web-btn-3 border-0 shadow-none me-1" type="button">3</button>
-                            <button class="btn web-btn-3 border-0 shadow-none me-1" type="button">4</button>
-                            <button class="btn web-btn-3 border-0 shadow-none" type="button">5</button>
+                            <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">1</button>
+                            <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">2</button>
+                            <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">3</button>
+                            <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">4</button>
+                            <button class="btn web-btn-3 border-0 shadow-none font-500" type="button">5</button>
                         </div>
                     </div>
                 </div>

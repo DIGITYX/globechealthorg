@@ -81,6 +81,10 @@
             font-size: 2vh;
         }
 
+        .fze-1{
+            font-size: 3vh;
+        }
+
         #functional-area {
             background-color: #7A0202;
         }

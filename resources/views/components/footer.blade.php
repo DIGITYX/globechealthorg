@@ -4,7 +4,7 @@
             <div class="col-md-4">
                 <div class="card border-0 bg-transparent">
                     <div class="card-body">
-                        This is some text within a card body.
+                        <h4 class="web-font-2"></h4>
                     </div>
                 </div>
             </div>

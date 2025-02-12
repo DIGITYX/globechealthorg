@@ -101,6 +101,10 @@
         .navbar .web-logo {
             height: 10vh;
         }
+
+        footer .web-font-2 {
+            color: #FBD13A;
+        }
     </style>
     {{--pagecss--}}
 

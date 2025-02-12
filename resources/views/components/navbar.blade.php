@@ -1,6 +1,9 @@
 <header class="shadow fixed-top container-fluid">
     <div id="notification-area">
-
+        <div class="row">
+            <div class="col-md-2"></div>
+            <div class="col-md-10"></div>
+        </div>
     </div>
     <div id="functional-area">
 

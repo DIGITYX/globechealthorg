@@ -23,13 +23,53 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     {{--google font cdn--}}
 
-    {{--universal css cdn--}}
-    <link rel="stylesheet" href="{{ asset('assets/css/unv.css') }}">
-    {{--universal css cdn--}}
-
     {{--extra css cdns--}}
     @yield('extracsscdns')
     {{--extra css cdns--}}
+
+    {{--pagecss--}}
+    <style>
+        * {
+            font-family: "Montserrat", serif;
+            font-optical-sizing: auto;
+            font-style: normal;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        p,
+        a,
+        li,
+        ul {
+            margin: 0;
+            list-style: none;
+            text-decoration: none;
+        }
+
+        .row {
+            --bs-gutter-x: 0rem;
+        }
+
+        .font-500 {
+            font-weight: 500;
+        }
+
+        .fze {
+            font-size: 2vh;
+        }
+    </style>
+    {{--pagecss--}}
 
     {{--extra css--}}
     @yield('extracss')

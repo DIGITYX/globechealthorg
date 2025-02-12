@@ -10,6 +10,8 @@
                                 head office
                             </div>
                         </h4>
+                        <h6 class="fze text-capitalize"><i class="bi bi-pin-map-fill me-2"></i>Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum,
+                        Motijheel, Kolkata-700074</h6>
                     </div>
                 </div>
             </div>

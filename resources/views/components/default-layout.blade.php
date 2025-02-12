@@ -80,7 +80,7 @@
         #functional-area .web-btn {
             background-color: #FBD13A;
             color: #7A0202;
-            transition: 0.5s ease-in-out;
+            transition: 0.3s ease-in-out;
             border: 2px solid transparent;
         }
 

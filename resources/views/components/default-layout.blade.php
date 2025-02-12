@@ -1,4 +1,4 @@
-@props(['subheading' = ''])
+@props(['subheading' => ''])
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
 <head>

@@ -95,7 +95,7 @@
         }
 
         .navbar .web-logo{
-            height: 15vh;
+            height: 12vh;
         }
     </style>
     {{--pagecss--}}

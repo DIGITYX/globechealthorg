@@ -2,7 +2,7 @@
     <div id="notification-area">
         <div class="row">
             <div class="col-md-2 px-4 py-2" style="background-color: #1B6F1B; clip-path: polygon(0 0, 80% 0, 95% 100%, 0 100%);">
-                <h5 class="font-500 fze text-light text-capitalize"><i class="fa-solid fa-bullhorn me-2"></i>latest notifications</h5>
+                <h5 class="font-500 fze text-light text-uppercase"><i class="fa-solid fa-bullhorn me-2"></i>latest notifications</h5>
             </div>
             <div class="col-md-10">
                 <marquee behavior="scroll" direction="left" onmouseover="this.stop()" onmouseleave="this.start()">
@@ -24,7 +24,7 @@
             </div>
             <div class="col-md-6">
                 <div class="d-flex justify-content-end align-items-center">
-                    <a href="" class="text-capitalize fze btn border-0 shadow-none web-btn font-500 rounded-pill px-4 py-2"><i class="fa-solid fa-user me-2"></i>log in</a>
+                    <a href="" class="text-uppercase fze btn border-0 shadow-none web-btn font-500 rounded-pill px-4 py-2"><i class="fa-solid fa-user me-2"></i>log in</a>
                     <a href=""></a>
                     <a href=""></a>
                 </div>

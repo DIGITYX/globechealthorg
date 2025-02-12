@@ -19,20 +19,21 @@ h5,
 h6,
 p,
 a,
-li {
+li,
+ul {
     margin: 0;
     list-style: none;
     text-decoration: none;
 }
 
-.row{
+.row {
     --bs-gutter-x: 0rem;
 }
 
-.font-500{
+.font-500 {
     font-weight: 500;
 }
 
-.fze{
+.fze {
     font-size: 2vh;
 }

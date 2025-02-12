@@ -1,4 +1,4 @@
-<header class="shadow fixed-top globeallied-navbar">
+<header class="shadow fixed-top">
     <div id="notification-area">
         <div class="row">
             <div class="col-md-2 px-4 py-2" style="background-color: #1B6F1B; clip-path: polygon(0 0, 80% 0, 95% 100%, 0 100%);">

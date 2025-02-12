@@ -45,24 +45,115 @@
                     <li class="nav-item">
                         <a class="nav-link main-font font-500" href="{{ url('/') }}">Home</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Link</a>
-                    </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Dropdown
+                        <a class="nav-link main-font font-500" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            about us
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Action</a></li>
-                            <li><a class="dropdown-item" href="#">Another action</a></li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Another action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link main-font font-500" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            academics
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0)">Action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Another action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link main-font font-500" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            student zone
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0)">Action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Another action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link main-font font-500" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            institute zone
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0)">Action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Another action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link main-font font-500" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            member zone
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0)">Action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Another action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link main-font font-500" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            activities
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0)">Action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Another action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link main-font font-500" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            media
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0)">Action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Another action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link main-font font-500" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            placement
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0)">Action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Another action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link main-font font-500" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            blog
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0)">Action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Another action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link main-font font-500" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            career
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0)">Action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Another action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link main-font font-500" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            contact us
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0)">Action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Another action</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
+                        </ul>
                     </li>
                 </ul>
             </div>

@@ -81,7 +81,7 @@
             font-size: 2vh;
         }
 
-        .fze-1{
+        .fze-1 {
             font-size: 3vh;
         }
 
@@ -110,9 +110,15 @@
             color: #FBD13A;
         }
 
-        footer .office-img{
+        footer .office-img {
             height: 4vh;
             margin-top: -10px;
+        }
+
+        footer .web-btn {
+            background-color: #FBD13A;
+            color: #7A0202;
+            transition: 0.3s ease-in-out;
         }
     </style>
     {{--pagecss--}}

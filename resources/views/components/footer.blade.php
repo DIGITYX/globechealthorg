@@ -19,12 +19,20 @@
                             <h6 class="fze web-font-2 mb-4"><i class="bi bi-envelope-at-fill me-2"></i><span class="text-light">globechealth@gmail.com</span></h6>
                         </a>
 
-                        <div class="d-flex align-items-center">
+                        <div class="d-flex align-items-center mb-4">
                             <a href="javascript:void(0)" class="me-2 fze p-2 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-facebook"></i></a>
                             <a href="javascript:void(0)" class="me-2 fze p-2 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-twitter-x"></i></a>
                             <a href="javascript:void(0)" class="me-2 fze p-2 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-linkedin"></i></a>
                             <a href="javascript:void(0)" class="me-2 fze p-2 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-instagram"></i></a>
                             <a href="javascript:void(0)" class="me-2 fze p-2 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-youtube"></i></a>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <h4 class="web-font-2 text-capitalize fze-1 font-500 me-2">website visitors</h4>
+                            <button class="btn web-btn border-0 shadow-none" type="button">1</button>
+                            <button class="btn web-btn border-0 shadow-none" type="button">2</button>
+                            <button class="btn web-btn border-0 shadow-none" type="button">3</button>
+                            <button class="btn web-btn border-0 shadow-none" type="button">4</button>
+                            <button class="btn web-btn border-0 shadow-none" type="button">5</button>
                         </div>
                     </div>
                 </div>

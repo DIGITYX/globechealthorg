@@ -4,13 +4,13 @@
             <div class="col-md-4">
                 <div class="card border-0 bg-transparent">
                     <div class="card-body">
-                        <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-3">
+                        <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">
                             <div class="d-flex align-items-center">
                                 <img src="{{ asset('assets/images/footer-office.png') }}" alt="office-img" class="office-img me-2">
                                 head office
                             </div>
                         </h4>
-                        <h6 class="fze text-capitalize"><i class="bi bi-pin-map-fill me-2"></i>Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum,
+                        <h6 class="fze text-capitalize web-font-2"><i class="bi bi-pin-map-fill me-2"></i>Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum,
                         Motijheel, Kolkata-700074</h6>
                     </div>
                 </div>

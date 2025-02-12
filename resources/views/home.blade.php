@@ -599,7 +599,7 @@
                             <div>
                                 <h1 class="text-light text-capitalize lh-base"><span style="color: #FE9901;"></span> <br>testing</h1>
                                 <div class="vertical-line mt-2"></div>
-                                <h6 class="text-capitalize mt-4 fs-4 fst-italic" style="color: #FE9901;">suggestions to build your career</h6>
+                                <h6 class="text-capitalize mt-4 fs-4 fst-italic" style="color: #FE9901;"></h6>
                                 <h3 class="text-capitalize mt-5 mb-3 text-light">start your new journey</h3>
                                 <h6 class="text-capitalize mb-3" style="color: #FE9901;">canada, new zealand, australia, uk, usa, europe</h6>
                                 <h6 class="text-capitalize text-light">which is your dream destination?</h6>

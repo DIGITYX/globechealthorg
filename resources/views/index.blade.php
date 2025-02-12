@@ -1,3 +1,4 @@
 <x-DefaultLayout>
-hello
+<x-Navbar />
+<x-Footer />
 </x-DefaultLayout>

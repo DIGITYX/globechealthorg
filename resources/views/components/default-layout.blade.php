@@ -65,12 +65,16 @@
             --bs-gutter-x: 0rem;
         }
 
-        .no-radius{
+        .no-radius {
             border-radius: 0px;
         }
 
         .font-500 {
             font-weight: 500;
+        }
+
+        .main-font {
+            color: #7A0202;
         }
 
         .fze {
@@ -91,10 +95,10 @@
         #functional-area .web-btn:hover {
             color: #FBD13A;
             background-color: #7A0202;
-            border: 1px solid  #FBD13A;
+            border: 1px solid #FBD13A;
         }
 
-        .navbar .web-logo{
+        .navbar .web-logo {
             height: 10vh;
         }
     </style>

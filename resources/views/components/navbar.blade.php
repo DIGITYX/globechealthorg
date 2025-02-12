@@ -14,7 +14,7 @@
         </div>
     </div>
     <div id="functional-area">
-        <div class="row">
+        <div class="row py-2">
             <div class="col-md-6">
                 <div class="d-flex justify-content-start align-items-center">
                     <a href="" class="text-capitalize fze btn border-0 shadow-none"></a>

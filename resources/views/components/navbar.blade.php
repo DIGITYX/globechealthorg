@@ -1,4 +1,4 @@
-<header class="shadow fixed-top container-fluid">
+<header class="shadow fixed-top">
     <div id="notification-area">
         <div class="row">
             <div class="col-md-2 py-2" style="background-color: #1B6F1B;">

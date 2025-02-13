@@ -69,7 +69,7 @@
                 </div>
             </div>
             <div class="col-md-12 d-flex align-items-center justify-content-center">
-                <div class="_line rounded-pill"></div>
+                <div class="_line rounded-pill my-2"></div>
             </div>
         </div>
     </div>

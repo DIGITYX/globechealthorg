@@ -97,6 +97,19 @@
             color: #1B6F1B;
         }
 
+        .web-btn {
+            background-color: #FBD13A;
+            color: #7A0202;
+            transition: 0.3s ease-in-out;
+            border: 1px solid transparent;
+        }
+
+        .web-btn:hover {
+            color: #FBD13A;
+            background-color: #7A0202;
+            border: 1px solid #FBD13A;
+        }
+
         .fze {
             font-size: 2vh;
         }

@@ -27,6 +27,22 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <h1 class="main-font fze-5 text-capitalize font-500">explore our paramedical courses for a fulfilling <span class="third-font fw-bold font-s-2">healthcare career</span></h1>
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        <select class="form-select" aria-label="Default select example">
+                                                            <option selected>Select Department</option>
+                                                            <option value="1">One</option>
+                                                            <option value="2">Two</option>
+                                                            <option value="3">Three</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-4"></div>
+                                                    <div class="col-md-4"></div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="col-md-6"></div>
                                 </div>

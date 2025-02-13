@@ -121,13 +121,13 @@
             transition: 0.3s ease-in-out;
         }
 
-        footer ._line{
+        footer ._line {
             height: .5vh;
             background-color: #FBD13A;
             width: 98%;
         }
 
-        footer ._links{
+        footer ._links {
             padding-inline: 12px;
             padding-block: 8px;
         }
@@ -151,6 +151,24 @@
     {{--bootstrap js cdns--}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     {{--bootstrap js cdns--}}
+
+    {{--extra js cdns--}}
+    @yield('extrajscdns')
+    {{--extra js cdns--}}
+
+    {{--js--}}
+    <script>
+        $(document).ready(function() {
+            $('.navbar').find('#_all-courses-dropdown').on('mouseover', function(){
+                console.log('touched');
+            });
+        });
+    </script>
+    {{--js--}}
+
+    {{--extra js--}}
+    @yield('extrajs')
+    {{--extra js--}}
 
 </body>
 

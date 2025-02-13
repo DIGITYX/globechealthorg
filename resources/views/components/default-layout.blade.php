@@ -173,8 +173,8 @@
             $('.navbar-expand-lg').find('#_all-courses-dropdown').on('mouseover', function() {
                 $('._all-courses-pannel').show();
             });
-            $('.navbar-expand-lg, #_all-courses-dropdown, ._all-courses-pannel').mouseleave(function(event) {
-                if (!$(event.relatedTarget).closest('.navbar-expand-lg, #_all-courses-dropdown, ._all-courses-pannel').length) {
+            $('.navbar-expand-lg, ._all-courses-pannel').mouseleave(function(event) {
+                if (!$(event.relatedTarget).closest('.navbar-expand-lg, ._all-courses-pannel').length) {
                     $('._all-courses-pannel').hide();
                 }
             });

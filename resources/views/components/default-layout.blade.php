@@ -174,8 +174,8 @@
                 $('._all-courses-pannel').show();
             });
 
-            $('._all-courses-pannel').find('.fa-xmark').on('click', function() {
-                $('._all-courses-pannel').show();
+            $('._all-courses-pannel').find('._close').on('click', function() {
+                $('._all-courses-pannel').hide();
             });
 
         });

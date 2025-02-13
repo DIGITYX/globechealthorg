@@ -3,7 +3,7 @@
         <div class="_all-courses-pannel">
             <div class="card position-relative">
                 <div class="card-body">
-                    <i class="fa-solid fa-xmark position-absolute top-0 end-0"></i>
+                    <button type="button" class="position-absolute top-0 end-0 btn border-0 shadow-none _close"><i class="fa-solid fa-xmark "></i></button>
                 </div>
             </div>
         </div>

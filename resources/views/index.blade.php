@@ -11,29 +11,30 @@
         #main-content {
             height: 100vh;
             width: 100%;
+            padding-top: 20vh;
         }
     </style>
     @endsection
     {{--main content start--}}
     <main id="main-content">
-        <div class="container-fluid px-3 py-5 h-100 w-100">
+        <div class="container-fluid px-3 pb-5 h-100 w-100">
             <div id="carouselExampleFade" class="carousel slide carousel-fade h-100 w-100">
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
+                <div class="carousel-inner h-100 w-100">
+                    <div class="carousel-item active h-100 w-100">
                         <div class="card">
                             <div class="card-body">
                                 This is some text within a card body.
                             </div>
                         </div>
                     </div>
-                    <div class="carousel-item">
+                    <div class="carousel-item h-100 w-100">
                         <div class="card">
                             <div class="card-body">
                                 This is some text within a card body.
                             </div>
                         </div>
                     </div>
-                    <div class="carousel-item">
+                    <div class="carousel-item h-100 w-100">
                         <div class="card">
                             <div class="card-body">
                                 This is some text within a card body.

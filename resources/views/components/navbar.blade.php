@@ -126,17 +126,17 @@
                         </ul>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)">
+                        <a class="nav-link main-font font-500 text-capitalize fze" href="google.com" role="button">
                             blog
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)">
+                        <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button">
                             career
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)">
+                        <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button">
                             contact us
                         </a>
                     </li>

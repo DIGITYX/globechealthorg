@@ -120,6 +120,12 @@
             color: #7A0202;
             transition: 0.3s ease-in-out;
         }
+
+        footer ._line{
+            height: 1vh;
+            background-color: #FBD13A;
+            width: 80%;
+        }
     </style>
     {{--pagecss--}}
 

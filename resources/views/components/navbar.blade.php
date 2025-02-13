@@ -126,7 +126,7 @@
                         </ul>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link main-font font-500 text-capitalize fze" href="google.com" role="button">
+                        <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button">
                             blog
                         </a>
                     </li>

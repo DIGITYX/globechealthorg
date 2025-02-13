@@ -15,16 +15,7 @@
 
         #main-content .swiper {
             width: 100%;
-            height: 100%;
-        }
-
-        #main-content .swiper-slide {
-            text-align: center;
-            font-size: 18px;
-            background: #fff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            height: 100vh;
         }
 
         #main-content .swiper-slide img {

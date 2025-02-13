@@ -10,10 +10,10 @@
                                 head office
                             </div>
                         </h4>
-                        <h6 class="fze text-capitalize web-font-2 mb-5"><i class="bi bi-pin-map-fill me-2"></i><span class="text-light">Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum,
+                        <h6 class="fze text-capitalize web-font-2 mb-4"><i class="bi bi-pin-map-fill me-2"></i><span class="text-light">Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum,
                                 Motijheel, Kolkata-700074</span></h6>
                         <a href="tel:+919432719713">
-                            <h6 class="fze text-capitalize web-font-2 mb-5"><i class="bi bi-telephone-plus-fill me-2"></i><span class="text-light">+91 9432 719 713</span></h6>
+                            <h6 class="fze text-capitalize web-font-2 mb-4"><i class="bi bi-telephone-plus-fill me-2"></i><span class="text-light">+91 9432 719 713</span></h6>
                         </a>
                         <a href="mailto:globechealth@gmail.com">
                             <h6 class="fze web-font-2 mb-5"><i class="bi bi-envelope-at-fill me-2"></i><span class="text-light">globechealth@gmail.com</span></h6>
@@ -26,7 +26,7 @@
                             <a href="javascript:void(0)" class="me-2 fze p-2 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-instagram"></i></a>
                             <a href="javascript:void(0)" class="me-2 fze p-2 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-youtube"></i></a>
                         </div>
-                        <div class="d-flex align-items-center mt-3">
+                        <div class="d-flex align-items-center" style="margin-top: 3vh;">
                             <h4 class="text-light text-capitalize fze-1 font-500 me-2">website visitors</h4>
                             <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">1</button>
                             <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">2</button>

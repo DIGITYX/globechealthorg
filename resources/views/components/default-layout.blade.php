@@ -124,7 +124,7 @@
         footer ._line{
             height: .5vh;
             background-color: #FBD13A;
-            width: 85%;
+            width: 98%;
         }
     </style>
     {{--pagecss--}}

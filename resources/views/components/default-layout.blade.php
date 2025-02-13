@@ -138,6 +138,7 @@
             position: absolute;
             top: 20%;
             z-index: 999999;
+            height: 70vh;
         }
     </style>
     {{--pagecss--}}

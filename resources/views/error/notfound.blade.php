@@ -14,11 +14,13 @@
     <section class="_not-found">
         <div>
             <h2 class="main-font mb-3" style="font-size: 8vh;">Address not found!</h2>
-            <div class="btn-group">
-                <a href="" class="btn btn-primary active fze-1" aria-current="page">404</a>
-                <a href="{{ url('/') }}" class="btn btn-primary fze-1">Home</a>
-                <a href="#" class="btn btn-primary fze-1">Login</a>
-            </div>
+            <center>
+                <div class="btn-group">
+                    <a href="" class="btn btn-primary active fze-1" aria-current="page">404</a>
+                    <a href="{{ url('/') }}" class="btn btn-primary fze-1">Home</a>
+                    <a href="#" class="btn btn-primary fze-1">Login</a>
+                </div>
+            </center>
         </div>
     </section>
     <x-Footer />

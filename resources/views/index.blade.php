@@ -30,16 +30,25 @@
                                         <div class="card mt-3">
                                             <div class="card-body">
                                                 <div class="row">
-                                                    <div class="col-md-4">
+                                                    <div class="col-md-5">
                                                         <select class="form-select" aria-label="Default select example">
-                                                            <option selected>Select Department</option>
-                                                            <option value="1">One</option>
-                                                            <option value="2">Two</option>
-                                                            <option value="3">Three</option>
+                                                            <option selected class="fze text-capitalize">Select Department</option>
+                                                            <option value="1" class="fze text-capitalize">One</option>
+                                                            <option value="2" class="fze text-capitalize">Two</option>
+                                                            <option value="3" class="fze text-capitalize">Three</option>
                                                         </select>
                                                     </div>
-                                                    <div class="col-md-4"></div>
-                                                    <div class="col-md-4"></div>
+                                                    <div class="col-md-5">
+                                                        <select class="form-select" aria-label="Default select example">
+                                                            <option selected class="fze text-capitalize">Select Department</option>
+                                                            <option value="1" class="fze text-capitalize">One</option>
+                                                            <option value="2" class="fze text-capitalize">Two</option>
+                                                            <option value="3" class="fze text-capitalize">Three</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <button type="submit" class="btn web-btn fze text-capitalize">Search</button>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>

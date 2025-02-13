@@ -6,13 +6,18 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #ff0000;
+            background-color: #ff000038;
         }
     </style>
     @endsection
     <x-Navbar />
     <section class="_not-found">
-        <h2 class="main-font" style="font-size: 8vh;">Address not found!</h2>
+        <h2 class="main-font mb-3" style="font-size: 8vh;">Address not found!</h2>
+        <div class="btn-group">
+            <a href="" class="btn btn-primary active fze-1" aria-current="page">404</a>
+            <a href="{{ url('/') }}" class="btn btn-primary fze-1">Home</a>
+            <a href="#" class="btn btn-primary fze-1">Login</a>
+        </div>
     </section>
     <x-Footer />
 </x-DefaultLayout>

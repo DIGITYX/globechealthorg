@@ -68,7 +68,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-12">
+            <div class="col-md-12 d-flex align-items-center justify-content-center">
                 <div class="_line"></div>
             </div>
         </div>

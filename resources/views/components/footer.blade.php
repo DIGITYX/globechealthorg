@@ -18,8 +18,8 @@
                         <a href="mailto:globechealth@gmail.com">
                             <h6 class="fze web-font-2 mb-5"><i class="bi bi-envelope-at-fill me-2"></i><span class="text-light">globechealth@gmail.com</span></h6>
                         </a>
-
-                        <div class="d-flex align-items-center mb-5" style="margin-top: 9vh;">
+                        <h5 class="text-capitalize fze-1 text-light">follow us:</h5>
+                        <div class="d-flex align-items-center mb-5">
                             <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-facebook"></i></a>
                             <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-twitter-x"></i></a>
                             <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-linkedin"></i></a>

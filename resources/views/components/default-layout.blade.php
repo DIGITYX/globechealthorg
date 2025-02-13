@@ -169,20 +169,39 @@
     {{--js--}}
     <script>
         $(document).ready(function() {
-            $('._all-courses-pannel').hide();
-            $('.navbar-expand-lg').find('#_all-courses-dropdown').on('mouseover', function() {
-                $('._all-courses-pannel').show();
-            });
+    $('._all-courses-pannel').hide(); // Initially hide the panel
 
-            $('._all-courses-pannel').find('._close').on('click', function() {
+    // Show _all-courses-pannel when hovering over _all-courses-dropdown
+    $('.navbar-expand-lg').find('#_all-courses-dropdown').on('mouseover', function() {
+        $('.navbar-expand-lg .dropdown-menu').removeClass('show'); // Hide all dropdowns
+        $('._all-courses-pannel').show();
+    });
+
+    // Hide _all-courses-pannel when clicking the close button inside it
+    $('._all-courses-pannel').on('click', '._close', function() {
+        $('._all-courses-pannel').hide();
+    });
+
+    // Hide _all-courses-pannel when any dropdown menu becomes visible
+    $('.navbar-expand-lg .dropdown-menu').on('show.bs.dropdown', function() {
+        $('._all-courses-pannel').hide();
+    });
+
+    // Hide all dropdowns when _all-courses-pannel is shown
+    $('#_all-courses-dropdown').on('mouseover', function() {
+        $('.navbar-expand-lg .dropdown-menu').removeClass('show'); // Hide all dropdowns
+    });
+
+    // Hide _all-courses-pannel when mouse leaves both navbar and panel
+    $('.navbar-expand-lg, ._all-courses-pannel').on('mouseleave', function() {
+        setTimeout(function() {
+            if (!$('.navbar-expand-lg:hover, ._all-courses-pannel:hover').length) {
                 $('._all-courses-pannel').hide();
-            });
+            }
+        }, 200);
+    });
+});
 
-            $('.navbar').find('.nav-link').on('click', function() {
-                $('._all-courses-pannel').hide();
-            });
-
-        });
     </script>
     {{--js--}}
 

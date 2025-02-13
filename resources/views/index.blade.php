@@ -56,6 +56,7 @@
                 <div class="swiper-button-prev"></div>
                 <div class="swiper-pagination"></div>
             </div>
+        </div>
     </main>
     {{--main content end--}}
     <x-Footer />

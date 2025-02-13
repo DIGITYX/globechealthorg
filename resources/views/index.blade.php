@@ -29,7 +29,7 @@
                                         <h1 class="main-font fze-5 text-capitalize font-500">explore our paramedical courses for a fulfilling <span class="third-font fw-bold font-s-2">healthcare career</span></h1>
                                         <div class="card mt-3">
                                             <div class="card-body">
-                                                <div class="row">
+                                                <div class="row align-items-center">
                                                     <div class="col-md-5">
                                                         <select class="form-select" aria-label="Default select example">
                                                             <option selected class="fze text-capitalize">Select Department</option>
@@ -47,7 +47,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="col-md-2">
-                                                        <button type="submit" class="btn web-btn fze text-capitalize">Search</button>
+                                                        <button type="submit" class="btn web-btn fze text-capitalize no-radius float-end">Search</button>
                                                     </div>
                                                 </div>
                                             </div>

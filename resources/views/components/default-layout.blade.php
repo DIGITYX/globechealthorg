@@ -98,16 +98,16 @@
         }
 
         .web-btn {
-            background-color: #FBD13A;
-            color: #7A0202;
+            background-color: #7A0202;
+            color: #FBD13A;
             transition: 0.3s ease-in-out;
             border: 1px solid transparent;
         }
 
         .web-btn:hover {
-            color: #FBD13A;
-            background-color: #7A0202;
-            border: 1px solid #FBD13A;
+            color: #7A0202;
+            background-color: #FBD13A;
+            border: 1px solid #7A0202;
         }
 
         .fze {

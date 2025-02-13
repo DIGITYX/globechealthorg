@@ -13,7 +13,7 @@
     <x-Navbar />
     <section class="_not-found">
         <div>
-            <h2 class="main-font mb-3 text-center" style="font-size: 8vh;">404</h2>
+            <h2 class="main-font mb-2 text-center" style="font-size: 10vh;">404</h2>
             <h2 class="main-font mb-3 text-center" style="font-size: 8vh;">Page not found!</h2>
             <h3 class="main-font mb-4 text-center" style="font-size: 3.5vh;">Hey! Looks like you're searching a wrong page.</h3>
             <center>

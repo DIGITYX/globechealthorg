@@ -1,7 +1,7 @@
 <section id="all-courses-pannel-area">
     <div class="container-fluid">
         <div class="_all-courses-pannel">
-            <div class="card position-relative">
+            <div class="card position-relative h-100 w-100">
                 <div class="card-body">
                     <button type="button" class="position-absolute top-0 end-0 btn border-0 shadow-none _close"><i class="fa-solid fa-xmark "></i></button>
                 </div>

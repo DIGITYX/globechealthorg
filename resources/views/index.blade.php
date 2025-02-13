@@ -12,6 +12,7 @@
             height: 100vh;
             width: 100%;
             padding-top: 40vh;
+            background-color: #fbd13a1f;
         }
     </style>
     @endsection

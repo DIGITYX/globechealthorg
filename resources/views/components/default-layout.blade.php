@@ -183,9 +183,10 @@
                 $('._all-courses-pannel').hide();
             });
 
-            $('.navbar-expand-lg').find('.nav-link').on('mouseover', function() {
+            $('.navbar-expand-lg').find('.nav-link[role="button"]').on('mouseover', function() {
                 $('._all-courses-pannel').hide();
             });
+
 
         });
     </script>

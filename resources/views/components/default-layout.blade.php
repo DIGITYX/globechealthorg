@@ -172,6 +172,7 @@
             $('._all-courses-pannel').hide();
             $('.navbar-expand-lg').find('#_all-courses-dropdown').on('mouseover', function() {
                 $('._all-courses-pannel').show();
+                $(this).find('.dropdown-menu').removeClass('show');
             });
 
             $('._all-courses-pannel').find('._close').on('click', function() {
@@ -181,10 +182,6 @@
             $('.navbar-expand-lg').find('.nav-link').on('click', function() {
                 $('._all-courses-pannel').hide();
             });
-
-            if ($('.navbar-expand-lg .dropdown-menu:visible')) {
-                $('._all-courses-pannel').hide();
-            }
 
         });
     </script>

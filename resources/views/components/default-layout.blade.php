@@ -178,6 +178,10 @@
                 $('._all-courses-pannel').hide();
             });
 
+            $('.navbar').find('.nav-link').on('click', function() {
+                $('._all-courses-pannel').hide();
+            });
+
         });
     </script>
     {{--js--}}

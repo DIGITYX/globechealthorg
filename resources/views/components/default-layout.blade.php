@@ -81,6 +81,10 @@
             color: #FBD13A;
         }
 
+        .third-font{
+            color: #1B6F1B;
+        }
+
         .fze {
             font-size: 2vh;
         }

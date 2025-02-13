@@ -21,11 +21,11 @@
             <div id="carouselExampleFade" class="carousel slide carousel-fade h-100 w-100">
                 <div class="carousel-inner h-100 w-100">
                     <div class="carousel-item active h-100 w-100">
-                        <div class="card">
+                        <div class="card border-0 bg-transparent">
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <h1 class="main-font fze-5 text-capitalize font-500">explore our paramedical courses for a fulfilling <span class="second-font fw-bold">healthcare career</span></h1>
+                                        <h1 class="main-font fze-5 text-capitalize font-500">explore our paramedical courses for a fulfilling <span class="third-font fw-bold">healthcare career</span></h1>
                                     </div>
                                     <div class="col-md-6"></div>
                                 </div>

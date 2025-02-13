@@ -60,7 +60,11 @@
                 <div class="card border-0 bg-transparent d-flex justify-content-center align-items-center">
                     <div class="card-body">
                         <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">our location</h4>
-                        
+                        <div class="card shadow rounded-2 border-0" style="height: 30vh; width: 30vh;">
+                            <div class="card-body">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3682.8788119123624!2d88.408240576!3d22.621000231193452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02753f09f54a6f%3A0x8914b87f94089b60!2sGLOBE%20ALLIED%20HEALTHCARE%20SKILL%20COUNCIL!5e0!3m2!1sen!2sin!4v1739424644964!5m2!1sen!2sin" class="img-fluid" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

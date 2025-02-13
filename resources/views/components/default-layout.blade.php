@@ -128,7 +128,7 @@
         }
 
         footer ._links{
-            padding-inline: 10px;
+            padding-inline: 12px;
             padding-block: 8px;
         }
     </style>

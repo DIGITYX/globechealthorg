@@ -35,7 +35,7 @@
     @endsection
     {{--main content start--}}
     <main id="main-content">
-        <div class="container-fluid px-3 py-5">
+        <div class="container-fluid px-3 py-5 h-100">
             <div class="swiper main-content-slider">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">

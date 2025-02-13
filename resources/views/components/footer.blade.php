@@ -71,7 +71,7 @@
             <div class="col-md-12 d-flex align-items-center justify-content-center">
                 <div class="_line rounded-pill my-2"></div>
             </div>
-            <div class="col-md-12 d-flex align-items-center justify-content-between my-3">
+            <div class="col-md-12 d-flex align-items-center justify-content-between my-3 px-2">
                 <h6 class="fze text-capitalize text-light">design & developed by <a href="https://digityxindiaa.in/" target="_blank" class="web-font-2 fw-bold">DIGITYX</a></h6>
                 <h6 class="fze text-capitalize text-light">copyright @ 2017-{{ date('Y') }}, globe allied healthcare skill council, all rights reserved</h6>
             </div>

@@ -170,11 +170,11 @@
     <script>
         $(document).ready(function() {
             $('._all-courses-pannel').hide();
-            $('.navbar-expand-lg').find('#_all-courses-dropdown').on('mouseover', function() {
+            $('.navbar-expand-lg').find('#all-courses-pannel-area').on('mouseover', function() {
                 $('._all-courses-pannel').show();
             });
 
-            $('.navbar-expand-lg, #_all-courses-dropdown, ._all-courses-pannel').find('#_all-courses-dropdown').on('mouseleave', function() {
+            $('.navbar-expand-lg, #all-courses-pannel-area, ._all-courses-pannel').on('mouseleave', function() {
                 $('._all-courses-pannel').hide();
             });
         });

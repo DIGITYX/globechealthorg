@@ -31,7 +31,7 @@
                                             <div class="card-body">
                                                 <div class="row align-items-center">
                                                     <div class="col-md-5">
-                                                        <select class="form-select" aria-label="Default select example">
+                                                        <select class="form-select border-0 shadow-none" aria-label="Default select example">
                                                             <option selected class="fze text-capitalize">Select Department</option>
                                                             <option value="1" class="fze text-capitalize">One</option>
                                                             <option value="2" class="fze text-capitalize">Two</option>
@@ -39,14 +39,14 @@
                                                         </select>
                                                     </div>
                                                     <div class="col-md-5 ps-2">
-                                                        <select class="form-select" aria-label="Default select example">
+                                                        <select class="form-select border-0 shadow-none" aria-label="Default select example">
                                                             <option selected class="fze text-capitalize">Select Department</option>
                                                             <option value="1" class="fze text-capitalize">One</option>
                                                             <option value="2" class="fze text-capitalize">Two</option>
                                                             <option value="3" class="fze text-capitalize">Three</option>
                                                         </select>
                                                     </div>
-                                                    <div class="col-md-2">
+                                                    <div class="col-md-2 ps-2">
                                                         <button type="submit" class="btn web-btn fze text-capitalize rounded-2 w-100">Search</button>
                                                     </div>
                                                 </div>

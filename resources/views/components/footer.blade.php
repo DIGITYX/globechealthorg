@@ -1,3 +1,10 @@
+<section id="all-courses-pannel-area">
+    <div class="container-fluid">
+        <div class="_all-courses-pannel">
+
+        </div>
+    </div>
+</section>
 <footer style="background-color: #7A0202;">
     <div class="container-fluid p-3">
         <div class="row">

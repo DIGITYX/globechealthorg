@@ -131,6 +131,14 @@
             padding-inline: 12px;
             padding-block: 8px;
         }
+
+        #all-courses-pannel-area ._all-courses-pannel {
+            background-color: #7A0202;
+            width: 50%;
+            position: absolute;
+            top: 20%;
+            z-index: 999999;
+        }
     </style>
     {{--pagecss--}}
 
@@ -140,7 +148,7 @@
 
 </head>
 
-<body>
+<body class="position-relative">
 
     {{ $slot }}
 
@@ -159,8 +167,8 @@
     {{--js--}}
     <script>
         $(document).ready(function() {
-            $('.navbar').find('#_all-courses-dropdown').on('mouseover', function(){
-                console.log('touched');
+            $('.navbar-expand-lg').find('#_all-courses-dropdown').on('mouseover', function() {
+                $('._all-courses-pannel').fadeIn();
             });
         });
     </script>

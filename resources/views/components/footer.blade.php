@@ -1,5 +1,5 @@
 <section id="all-courses-pannel-area">
-    <div class="container-fluid">
+    <div class="container-fluid p-2">
         <div class="_all-courses-pannel" style="border: 2px solid #fbd13a;">
 
         </div>

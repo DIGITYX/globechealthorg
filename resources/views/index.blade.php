@@ -35,7 +35,7 @@
     @endsection
     {{--main content start--}}
     <main id="main-content">
-        <div class="swiper mySwiper">
+        <div class="swiper main-content-slider">
             <div class="swiper-wrapper">
                 <div class="swiper-slide">Slide 1</div>
                 <div class="swiper-slide">Slide 2</div>
@@ -56,5 +56,21 @@
     <x-Footer />
     @section('extrajscdns')
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    @endsection
+    @section('extrajs')
+    <script>
+        var swiper = new Swiper(".main-content-slider", {
+            cssMode: true,
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            pagination: {
+                el: ".swiper-pagination",
+            },
+            mousewheel: true,
+            keyboard: true,
+        });
+    </script>
     @endsection
 </x-DefaultLayout>

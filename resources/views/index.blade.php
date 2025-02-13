@@ -32,7 +32,7 @@
                                                 <div class="row align-items-center">
                                                     <div class="col-md-5">
                                                         <select class="form-select shadow-none" aria-label="Default select example" style="border-color: #7a02022b; background-color: #FBD13A; color: #7a0202;">
-                                                            <option selected class="fze text-capitalize fw-bold">Select Department</option>
+                                                            <option selected class="fze text-capitalize font-500">Select Department</option>
                                                             <option value="1" class="fze text-capitalize font-500">One</option>
                                                             <option value="2" class="fze text-capitalize font-500">Two</option>
                                                             <option value="3" class="fze text-capitalize font-500">Three</option>
@@ -40,7 +40,7 @@
                                                     </div>
                                                     <div class="col-md-5 ps-2">
                                                         <select class="form-select shadow-none" aria-label="Default select example" style="border-color: #7a02022b; background-color: #FBD13A; color: #7a0202;">
-                                                            <option selected class="fze text-capitalize fw-bold">Select Department</option>
+                                                            <option selected class="fze text-capitalize font-500">Select Department</option>
                                                             <option value="1" class="fze text-capitalize font-500">One</option>
                                                             <option value="2" class="fze text-capitalize font-500">Two</option>
                                                             <option value="3" class="fze text-capitalize font-500">Three</option>

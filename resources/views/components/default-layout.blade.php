@@ -133,7 +133,7 @@
         }
 
         #all-courses-pannel-area ._all-courses-pannel {
-            background-color: #7A0202;
+            background-color: #FBD13A;
             width: 50%;
             position: absolute;
             top: 39.8%;

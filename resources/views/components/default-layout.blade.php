@@ -154,7 +154,7 @@
 
 </head>
 
-<body class="position-relative">
+<body>
 
     {{ $slot }}
 

@@ -59,17 +59,19 @@
     @endsection
     @section('extrajs')
     <script>
-        var swiper = new Swiper(".main-content-slider", {
-            cssMode: true,
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-            },
-            pagination: {
-                el: ".swiper-pagination",
-            },
-            mousewheel: true,
-            keyboard: true,
+        $(document).ready(function() {
+            var swiper = new Swiper(".main-content-slider", {
+                cssMode: true,
+                navigation: {
+                    nextEl: ".swiper-button-next",
+                    prevEl: ".swiper-button-prev",
+                },
+                pagination: {
+                    el: ".swiper-pagination",
+                },
+                mousewheel: true,
+                keyboard: true,
+            });
         });
     </script>
     @endsection

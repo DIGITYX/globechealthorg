@@ -27,7 +27,7 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <h1 class="main-font fze-5 text-capitalize font-500">explore our paramedical courses for a fulfilling <span class="third-font fw-bold font-s-2">healthcare career</span></h1>
-                                        <div class="card mt-5 shadow-sm" style="background-color: #FBD13A; border-color: #7a02022b;">
+                                        <div class="card mt-5 shadow-sm" style="background-color: #fbd13a6e; border-color: #7a02022b;">
                                             <div class="card-body">
                                                 <div class="row align-items-center">
                                                     <div class="col-md-5">

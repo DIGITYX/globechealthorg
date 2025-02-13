@@ -14,7 +14,7 @@
     <section class="_not-found">
         <div>
             <h2 class="main-font mb-3 text-center" style="font-size: 8vh;">Page not found!</h2>
-            <h3 class="main-font mb-4 text-center" style="font-size: 5vh;">Hey! Looks like you're searching a wrong page.</h3>
+            <h3 class="main-font mb-4 text-center" style="font-size: 3.5vh;">Hey! Looks like you're searching a wrong page.</h3>
             <center>
                 <div class="btn-group">
                     <a href="" class="btn btn-primary active fze-1" aria-current="page">404</a>

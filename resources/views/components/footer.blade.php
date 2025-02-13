@@ -71,6 +71,9 @@
             <div class="col-md-12 d-flex align-items-center justify-content-center">
                 <div class="_line rounded-pill my-2"></div>
             </div>
+            <div class="col-md-12 d-flex align-items-center justify-content-between">
+                <h6 class="fze text-capitalize text-light">design & developed by <a href="" target="_blank" class="web-font-2 font-500">DIGITYX</a></h6>
+            </div>
         </div>
     </div>
 </footer>

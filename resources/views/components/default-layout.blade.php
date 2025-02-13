@@ -171,7 +171,7 @@
         $(document).ready(function() {
             $('._all-courses-pannel').hide();
             $('.navbar-expand-lg').find('#_all-courses-dropdown').on('mouseover', function() {
-                $('._all-courses-pannel').fadeIn();
+                $('._all-courses-pannel').show();
             });
         });
     </script>

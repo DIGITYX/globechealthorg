@@ -23,7 +23,12 @@
                     <div class="carousel-item active h-100 w-100">
                         <div class="card">
                             <div class="card-body">
-                                <h1 class="main-font fze-5 text-capitalize font-500">explore our paramedical courses for a fulfilling <span class="second-font fw-bold">healthcare career</span></h1>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h1 class="main-font fze-5 text-capitalize font-500">explore our paramedical courses for a fulfilling <span class="second-font fw-bold">healthcare career</span></h1>
+                                    </div>
+                                    <div class="col-md-6"></div>
+                                </div>
                             </div>
                         </div>
                     </div>

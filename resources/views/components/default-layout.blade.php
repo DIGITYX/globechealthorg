@@ -90,7 +90,7 @@
         }
 
         .fze-5{
-            font-size: 8vh;
+            font-size: 5vh;
         }
 
         #functional-area {

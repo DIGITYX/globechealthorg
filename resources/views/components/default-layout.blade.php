@@ -26,7 +26,7 @@
     {{--google font cdn 2--}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
     {{--google font cdn 2--}}
 
     {{--bootstrap icons cdn--}}
@@ -53,8 +53,8 @@
         }
 
         .font-s-2 {
-            font-family: "Figtree", serif;
-            font-optical-sizing: auto;
+            font-family: "Poppins", serif;
+            font-weight: 400;
             font-style: normal;
         }
 

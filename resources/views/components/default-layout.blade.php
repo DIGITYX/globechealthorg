@@ -182,7 +182,7 @@
                 $('._all-courses-pannel').hide();
             });
 
-            if ($('.navbar-expand-lg .dropdown-menu:visible').length) {
+            if ($('.navbar-expand-lg .dropdown-menu:visible')) {
                 $('._all-courses-pannel').hide();
             }
 

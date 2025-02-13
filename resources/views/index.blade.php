@@ -18,7 +18,7 @@
     @endsection
     {{--main content start--}}
     <main id="main-content">
-        <div class="container-fluid px-4 pb-5 h-100 w-100">
+        <div class="container-fluid p-5 h-100 w-100">
             <div id="carouselExampleFade" class="carousel slide carousel-fade h-100 w-100">
                 <div class="carousel-inner h-100 w-100">
                     <div class="carousel-item active h-100 w-100">

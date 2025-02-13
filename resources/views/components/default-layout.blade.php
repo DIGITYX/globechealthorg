@@ -77,6 +77,10 @@
             color: #7A0202;
         }
 
+        .second-font {
+            color: #FBD13A;
+        }
+
         .fze {
             font-size: 2vh;
         }

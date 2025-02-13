@@ -57,7 +57,7 @@
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card border-0 bg-transparent d-flex justify-content-end align-items-center">
+                <div class="card border-0 bg-transparent d-flex float-end align-items-center">
                     <div class="card-body">
                         <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">our location</h4>
                         <div class="card shadow rounded-2 border-0" style="height: 38vh; width: 50vh;">

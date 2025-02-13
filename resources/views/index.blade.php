@@ -16,17 +16,29 @@
     @endsection
     {{--main content start--}}
     <main id="main-content">
-        <div class="container-fluid px-3 py-5 h-100">
-            <div id="carouselExampleFade" class="carousel slide carousel-fade">
+        <div class="container-fluid px-3 py-5 h-100 w-100">
+            <div id="carouselExampleFade" class="carousel slide carousel-fade h-100 w-100">
                 <div class="carousel-inner">
                     <div class="carousel-item active">
-                        <img src="..." class="d-block w-100" alt="...">
+                        <div class="card">
+                            <div class="card-body">
+                                This is some text within a card body.
+                            </div>
+                        </div>
                     </div>
                     <div class="carousel-item">
-                        <img src="..." class="d-block w-100" alt="...">
+                        <div class="card">
+                            <div class="card-body">
+                                This is some text within a card body.
+                            </div>
+                        </div>
                     </div>
                     <div class="carousel-item">
-                        <img src="..." class="d-block w-100" alt="...">
+                        <div class="card">
+                            <div class="card-body">
+                                This is some text within a card body.
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">

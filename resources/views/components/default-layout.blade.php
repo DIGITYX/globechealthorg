@@ -104,6 +104,13 @@
             border: 1px solid transparent;
         }
 
+        .web-btn:hover {
+            background-color: #7A0202;
+            color: #FBD13A;
+            transition: 0.3s ease-in-out;
+            border: 1px solid transparent;
+        }
+
         .fze {
             font-size: 2vh;
         }

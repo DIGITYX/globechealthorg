@@ -47,7 +47,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="col-md-2">
-                                                        <button type="submit" class="btn web-btn fze text-capitalize no-radius float-end">Search</button>
+                                                        <button type="submit" class="btn web-btn fze text-capitalize rounded-2 float-end">Search</button>
                                                     </div>
                                                 </div>
                                             </div>

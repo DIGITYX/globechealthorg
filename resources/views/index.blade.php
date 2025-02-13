@@ -31,7 +31,7 @@
                                             <div class="card-body">
                                                 <div class="row align-items-center">
                                                     <div class="col-md-5">
-                                                        <select class="form-select shadow-none fw-bold" aria-label="Default select example" style="border-color: #7a02022b; background-color: #FBD13A; color: #7a0202;">
+                                                        <select class="form-select shadow-none fw-bold fze-1" aria-label="Default select example" style="border-color: #7a02022b; background-color: #FBD13A; color: #7a0202;">
                                                             <option selected class="fze text-capitalize font-500">Select Department</option>
                                                             <option value="1" class="fze text-capitalize font-500">One</option>
                                                             <option value="2" class="fze text-capitalize font-500">Two</option>
@@ -39,7 +39,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="col-md-5 ps-2">
-                                                        <select class="form-select shadow-none fw-bold" aria-label="Default select example" style="border-color: #7a02022b; background-color: #FBD13A; color: #7a0202;">
+                                                        <select class="form-select shadow-none fw-bold fze-1" aria-label="Default select example" style="border-color: #7a02022b; background-color: #FBD13A; color: #7a0202;">
                                                             <option selected class="fze text-capitalize font-500">Select Department</option>
                                                             <option value="1" class="fze text-capitalize font-500">One</option>
                                                             <option value="2" class="fze text-capitalize font-500">Two</option>

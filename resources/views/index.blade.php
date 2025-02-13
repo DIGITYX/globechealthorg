@@ -31,7 +31,7 @@
                                             <div class="card-body">
                                                 <div class="row align-items-center">
                                                     <div class="col-md-5">
-                                                        <select class="form-select border-0 shadow-none" aria-label="Default select example">
+                                                        <select class="form-select shadow-none" aria-label="Default select example">
                                                             <option selected class="fze text-capitalize">Select Department</option>
                                                             <option value="1" class="fze text-capitalize">One</option>
                                                             <option value="2" class="fze text-capitalize">Two</option>
@@ -39,7 +39,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="col-md-5 ps-2">
-                                                        <select class="form-select border-0 shadow-none" aria-label="Default select example">
+                                                        <select class="form-select shadow-none" aria-label="Default select example">
                                                             <option selected class="fze text-capitalize">Select Department</option>
                                                             <option value="1" class="fze text-capitalize">One</option>
                                                             <option value="2" class="fze text-capitalize">Two</option>

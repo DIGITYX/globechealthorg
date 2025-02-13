@@ -174,9 +174,16 @@
                 $('._all-courses-pannel').show();
             });
 
-            $('.navbar-expand-lg, #_all-courses-dropdown, ._all-courses-pannel').on('mouseleave', function() {
-                $('._all-courses-pannel').hide();
+            $('#_all-courses-dropdown').on('mouseleave', function() {
+                setTimeout(function() {
+                    if (!$('.navbar-expand-lg').is(':hover') &&
+                        !$('#_all-courses-dropdown').is(':hover') &&
+                        !$('._all-courses-pannel').is(':hover')) {
+                        $('._all-courses-pannel').hide();
+                    }
+                }, 200);
             });
+
         });
     </script>
     {{--js--}}

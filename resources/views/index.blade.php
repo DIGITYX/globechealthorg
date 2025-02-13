@@ -23,21 +23,21 @@
                     <div class="carousel-item active h-100 w-100">
                         <div class="card">
                             <div class="card-body">
-                                This is some text within a card body.
+                               page1
                             </div>
                         </div>
                     </div>
                     <div class="carousel-item h-100 w-100">
                         <div class="card">
                             <div class="card-body">
-                                This is some text within a card body.
+                               page2
                             </div>
                         </div>
                     </div>
                     <div class="carousel-item h-100 w-100">
                         <div class="card">
                             <div class="card-body">
-                                This is some text within a card body.
+                                page3
                             </div>
                         </div>
                     </div>

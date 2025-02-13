@@ -20,11 +20,11 @@
                         </a>
 
                         <div class="d-flex align-items-center mb-5" style="margin-top: 9vh;">
-                            <a href="javascript:void(0)" class="me-2 fze py-2 px-3 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-facebook"></i></a>
-                            <a href="javascript:void(0)" class="me-2 fze py-2 px-3 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-twitter-x"></i></a>
-                            <a href="javascript:void(0)" class="me-2 fze py-2 px-3 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-linkedin"></i></a>
-                            <a href="javascript:void(0)" class="me-2 fze py-2 px-3 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-instagram"></i></a>
-                            <a href="javascript:void(0)" class="me-2 fze py-2 px-3 rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-youtube"></i></a>
+                            <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-facebook"></i></a>
+                            <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-twitter-x"></i></a>
+                            <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-linkedin"></i></a>
+                            <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-instagram"></i></a>
+                            <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a;"><i class="bi bi-youtube"></i></a>
                         </div>
                         <div class="d-flex align-items-center" style="margin-top: 4vh;">
                             <h4 class="text-light text-capitalize fze-1 font-500 me-2">website visitors</h4>

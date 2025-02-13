@@ -126,6 +126,11 @@
             background-color: #FBD13A;
             width: 98%;
         }
+
+        footer ._links{
+            padding-inline: 5px;
+            padding-block: 8px;
+        }
     </style>
     {{--pagecss--}}
 

@@ -125,8 +125,8 @@
                             <h2 class="text-capitalize main-font fze-3 fw-bold">take a campus tour</h2>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <div class="card">
-                                        <div class="card-body">
+                                    <div class="card bg-transparent border-0">
+                                        <div class="card-body position-relative">
                                             <div style="--swiper-navigation-color: #fff; --swiper-pagination-color: #fff" class="swiper mySwiper2">
                                                 <div class="swiper-wrapper">
                                                     <div class="swiper-slide">

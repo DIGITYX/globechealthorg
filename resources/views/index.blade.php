@@ -154,7 +154,7 @@
         <div class="container-fluid px-5 py-3" style="background-color: #1B6F1B;">
             <div class="card bg-transparent border-0">
                 <div class="card-body">
-                    <h2 class="text-center fw-bold fze-4 second-font">welcome to gobe allied healthcare skill council</h2>
+                    <h2 class="text-center fw-bold fze-4 second-font text-uppercase">welcome to gobe allied healthcare skill council</h2>
                 </div>
             </div>
         </div>

@@ -42,7 +42,9 @@
                             <div class="card border-0 shadow" style="background-color: #fbd13a;">
                                 <div class="card-body d-flex justify-content-center align-items-center">
                                     <div>
-                                        <p class="p-2 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a020236;"><i class="fa-solid fa-book-open-reader"></i></p>
+                                        <div>
+                                            <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a020236;"><i class="fa-solid fa-book-open-reader"></i></p>
+                                        </div>
                                         <h3 class="text-center fze-4 text-capitalize mt-3 mb-2 main-font">courses</h3>
                                     </div>
                                 </div>

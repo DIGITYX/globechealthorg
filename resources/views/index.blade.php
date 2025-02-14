@@ -24,7 +24,7 @@
     {{--main content start--}}
     <main id="main-content">
         <div class="container-fluid px-5 pb-5 h-100 w-100">
-            <div id="carouselExampleFade" class="carousel slide carousel-fade h-100 w-100" data-bs-ride="carousel">
+            <div id="carouselExampleFade" class="carousel slide h-100 w-100" data-bs-ride="carousel">
                 <div class="carousel-inner h-100 w-100">
                     <div class="carousel-item active h-100 w-100">
                         <div class="card border-0 bg-transparent">

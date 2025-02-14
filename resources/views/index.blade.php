@@ -39,7 +39,7 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col me-4">
-                            <div class="card border-0 d-flex justify-content-center rounded-3 align-items-center shadow" style="background-color: #fbd13a;">
+                            <div class="card border-0 d-flex justify-content-center rounded-5 align-items-center shadow" style="background-color: #fbd13a;">
                                 <div class="card-body">
                                     <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
                                     <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>

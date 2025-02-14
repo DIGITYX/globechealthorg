@@ -14,6 +14,11 @@
             padding-top: 40vh;
             background-color: #fbd13a1f;
         }
+
+        #main-content .banner-img{
+            height: 50vh;
+            width: 50vh;
+        }
     </style>
     @endsection
     {{--main content start--}}

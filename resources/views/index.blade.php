@@ -218,6 +218,7 @@
                     </div>
                 </div>
                 <div class="col-md-6">
+                <h2 class="text-capitalize main-font fze-3 fw-bold">important notice</h2>
                     <div class="card border-0" style="background-color: #7a0202;">
                         <div class="card-body">
                             

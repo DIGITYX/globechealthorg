@@ -5,6 +5,7 @@
         #main-content {
             height: 100vh;
             width: 100%;
+            background-image: url("{{ asset('assets/images/main-back.mp4') }}");
         }
     </style>
     @endsection

@@ -181,7 +181,7 @@
         #all-courses-pannel-area ._all-courses-pannel {
             background-color: #FBD13A;
             width: 50%;
-            position: absolute;
+            position: relative;
             top: 23.5%;
             left: 27.5%;
             z-index: 999999;

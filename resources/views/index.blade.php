@@ -7,6 +7,13 @@
             width: 100%;
             position: relative;
         }
+
+        /* welcome start */
+        #welcome {
+            background-color: #1B6F1B;
+        }
+
+        /* welcome end */
     </style>
     @endsection
     {{--main content start--}}
@@ -23,5 +30,17 @@
         </div>
     </main>
     {{--main content end--}}
+
+    {{--welcome section--}}
+    <section id="welcome">
+        <div class="container-fluid py-5">
+            <div class="card border-0 bg-transparent">
+                <div class="card-body">
+                    <h2 class="text-center text-uppercase">welcome to globe allied healthcare skill council</h2>
+                </div>
+            </div>
+        </div>
+    </section>
+    {{--welcome section--}}
 
 </x-DefaultLayout>

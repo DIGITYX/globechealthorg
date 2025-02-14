@@ -11,9 +11,13 @@
     @endsection
     {{--main content start--}}
     <main id="main-content">
-        <video autoplay muted loop id="main-video" class="position-absolute top-0 start-0" style="min-width: 100%; height: 100%;">
-            <source src="{{ asset('assets/images/main-back.mp4') }}" type="video/mp4">
-        </video>
+        <div class="card position-absolute top-0 start-0">
+            <div class="card-body">
+                <video autoplay muted loop id="main-video" class="w-100 h-100">
+                    <source src="{{ asset('assets/images/main-back.mp4') }}" type="video/mp4">
+                </video>
+            </div>
+        </div>
         <div class="container-fluid p-5">
 
         </div>

@@ -26,7 +26,7 @@
 
         #info .swiper {
             width: 100%;
-            height: 50vh;
+            height: 45vh;
             margin-left: auto;
             margin-right: auto;
         }

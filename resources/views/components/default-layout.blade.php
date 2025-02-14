@@ -183,7 +183,7 @@
             width: 50%;
             position: absolute;
             top: 21.5%;
-            left: 30%;
+            left: 29%;
             z-index: 999999;
             height: 70vh;
         }

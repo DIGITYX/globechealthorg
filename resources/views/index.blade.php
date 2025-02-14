@@ -6,6 +6,7 @@
             height: 100vh;
             width: 100%;
             position: relative;
+            overflow: hidden;
         }
 
         /* welcome start */
@@ -36,7 +37,7 @@
         <div class="container-fluid py-5">
             <div class="card border-0 bg-transparent">
                 <div class="card-body">
-                    <h2 class="text-center text-uppercase">welcome to globe allied healthcare skill council</h2>
+                    <h2 class="text-center text-uppercase fze-3 fw-bold second-font">welcome to globe allied healthcare skill council</h2>
                 </div>
             </div>
         </div>

@@ -216,13 +216,6 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-            const myCarouselElement = document.querySelector('#carouselExampleFade')
-
-            const carousel = new bootstrap.Carousel(myCarouselElement, {
-                interval: 2000,
-                touch: false
-            });
-
             var swiper = new Swiper(".mySwiper", {
                 loop: true,
                 spaceBetween: 10,

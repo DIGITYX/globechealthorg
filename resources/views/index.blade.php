@@ -40,7 +40,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="card">
-                                <div class="card-body">
+                                <div class="card-body d-flex justify-content-center align-items-center">
                                     <p class="p-2 rounded-circle shadow text-center"><i class="fa-solid fa-book-open-reader"></i></p>
                                 </div>
                             </div>

@@ -16,8 +16,8 @@
         }
 
         #main-content .banner-img{
-            height: 50vh;
-            width: 50vh;
+            height: 70vh;
+            width: 70vh;
         }
     </style>
     @endsection
@@ -29,7 +29,7 @@
                     <div class="carousel-item active h-100 w-100">
                         <div class="card border-0 bg-transparent">
                             <div class="card-body">
-                                <div class="row">
+                                <div class="row align-items-center">
                                     <div class="col-md-6">
                                         <h1 class="main-font fze-5 text-capitalize font-500">explore our paramedical courses for a fulfilling <span class="third-font fw-bold font-s-2">healthcare career</span></h1>
                                         <div class="card mt-5 shadow-sm" style="background-color: #fbd13a6e; border-color: #7a02022b;">
@@ -59,7 +59,7 @@
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <img src="{{ asset('assets/images/banner.png') }}" alt="banner-img" class="banner-img">
+                                        <img src="{{ asset('assets/images/banner.png') }}" alt="banner-img" class="banner-img float-end">
                                     </div>
                                 </div>
                             </div>

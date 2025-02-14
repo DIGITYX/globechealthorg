@@ -119,6 +119,10 @@
             font-size: 3vh;
         }
 
+        .fze-3{
+            font-size: 3.5vh;
+        }
+
         .fze-4{
             font-size: 4vh;
         }

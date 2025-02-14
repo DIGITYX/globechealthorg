@@ -84,7 +84,7 @@
                 <div class="col-md-6">
                     <div class="row">
                         <div class="col-md-12">
-                            <h2 class="text-capitalize main-font fze-4 fw-bold">take a campus tour</h2>
+                            <h2 class="text-capitalize main-font fze-3 fw-bold">take a campus tour</h2>
                         </div>
                     </div>
                 </div>

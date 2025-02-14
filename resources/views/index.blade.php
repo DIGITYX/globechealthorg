@@ -39,7 +39,7 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col me-4">
-                            <div class="card border-0 d-flex justify-content-center rounded-5 align-items-center shadow" style="background-color: #fbd13a;">
+                            <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
                                 <div class="card-body">
                                     <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
                                     <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>
@@ -48,30 +48,38 @@
                             </div>
                         </div>
                         <div class="col me-4">
-                            <div class="card border-0 d-flex justify-content-center align-items-center shadow" style="background-color: #fbd13a;">
+                            <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
                                 <div class="card-body">
-                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a020236;"><i class="fa-solid fa-graduation-cap"></i></p>
+                                    <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
+                                    <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>
+                                    <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">courses</h3>
                                 </div>
                             </div>
                         </div>
                         <div class="col me-4">
-                            <div class="card border-0 d-flex justify-content-center align-items-center shadow" style="background-color: #fbd13a;">
+                            <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
                                 <div class="card-body">
-                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a020236;"><i class="fa-solid fa-street-view"></i></p>
+                                    <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
+                                    <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>
+                                    <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">courses</h3>
                                 </div>
                             </div>
                         </div>
                         <div class="col me-4">
-                            <div class="card border-0 d-flex justify-content-center align-items-center shadow" style="background-color: #fbd13a;">
+                            <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
                                 <div class="card-body">
-                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a020236;"><i class="fa-solid fa-user-group"></i></p>
+                                    <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
+                                    <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>
+                                    <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">courses</h3>
                                 </div>
                             </div>
                         </div>
                         <div class="col">
-                            <div class="card border-0 d-flex justify-content-center align-items-center shadow" style="background-color: #fbd13a;">
+                            <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
                                 <div class="card-body">
-                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a020236;"><i class="fa-solid fa-school-circle-check"></i></p>
+                                    <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
+                                    <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>
+                                    <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">courses</h3>
                                 </div>
                             </div>
                         </div>

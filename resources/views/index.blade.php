@@ -11,7 +11,7 @@
 
         /* welcome start */
         #welcome {
-            background-color: #7a0202;
+            background-color: #1B6F1B;
         }
 
         /* welcome end */
@@ -37,7 +37,43 @@
         <div class="container-fluid py-5">
             <div class="card border-0 bg-transparent">
                 <div class="card-body">
-                    <h2 class="text-center text-uppercase fze-4 fw-bold second-font">welcome to globe allied healthcare skill council</h2>
+                    <div class="row">
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-body">
+                                    This is some text within a card body.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-body">
+                                    This is some text within a card body.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-body">
+                                    This is some text within a card body.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-body">
+                                    This is some text within a card body.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-body">
+                                    This is some text within a card body.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

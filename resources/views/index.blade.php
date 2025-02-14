@@ -11,7 +11,7 @@
 
         /* welcome start */
         #welcome {
-            background-color: #1B6F1B;
+            background-color: #F9EFC8;
         }
 
         /* welcome end */

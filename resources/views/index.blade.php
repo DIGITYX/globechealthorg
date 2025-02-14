@@ -137,7 +137,7 @@
     <section id="info">
         <div class="container-fluid p-5">
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-6 pe-1">
                     <div class="card border-0" style="background-color: #7a0202;">
                         <h2 class="text-uppercase second-font fze-3 fw-bold text-center">important notice</h2>
                         <div class="card-body campus">
@@ -227,7 +227,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-6 ps-1">
                     <div class="card border-0" style="background-color: #7a0202;">
                         <h2 class="text-uppercase second-font fze-3 fw-bold text-center">important notice</h2>
                         <div class="card-body notices">

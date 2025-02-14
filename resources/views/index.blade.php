@@ -148,6 +148,18 @@
         </div>
     </main>
     {{--main content end--}}
+
+    {{--intro start--}}
+    <section id="intro">
+        <div class="container-fluid px-5 py-3" style="background-color: #7a0202;">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="text-center fw-bold fze-4 second-font">welcome to gobe allied healthcare skill council</h2>
+                </div>
+            </div>
+        </div>
+    </section>
+    {{--intro end--}}
     <x-Footer />
     @section('extrajscdns')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>

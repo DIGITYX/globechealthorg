@@ -23,5 +23,5 @@
         </div>
     </main>
     {{--main content end--}}
-    <x-Footer />
+
 </x-DefaultLayout>

@@ -18,6 +18,12 @@
             width: 70vh;
         }
 
+
+        /* info start */
+        #info {
+            background-color: #fbd13a1f;
+        }
+
         #info .swiper {
             width: 100%;
             height: 300px;
@@ -58,10 +64,12 @@
             object-fit: cover;
         }
 
-        #info .campus{
+        #info .campus {
             height: 65vh;
             width: 100%;
         }
+
+        /* info end */
     </style>
     @endsection
     {{--main content start--}}

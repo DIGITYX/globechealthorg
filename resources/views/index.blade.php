@@ -130,7 +130,7 @@
 
     {{--info start--}}
     <section id="info">
-        <div class="container-fluid px-5 py-3">
+        <div class="container-fluid p-5">
             <div class="row">
                 <div class="col-md-6">
                     <div class="row">

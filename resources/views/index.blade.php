@@ -34,12 +34,12 @@
 
     {{--welcome section--}}
     <section id="welcome">
-        <div class="container-fluid py-5">
+        <div class="container-fluid p-5">
             <div class="card border-0 bg-transparent">
                 <div class="card-body">
                     <div class="row">
                         <div class="col">
-                            <div class="card shadow" style="background-color: #fbd13a;">
+                            <div class="card border-0 shadow" style="background-color: #fbd13a;">
                                 <div class="card-body d-flex justify-content-center align-items-center">
                                     <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a0202;"><i class="fa-solid fa-book-open-reader"></i></p>
                                 </div>

@@ -57,6 +57,11 @@
             height: 100%;
             object-fit: cover;
         }
+
+        #info .campus{
+            height: 50vh;
+            width: 100%;
+        }
     </style>
     @endsection
     {{--main content start--}}
@@ -124,8 +129,8 @@
                         <div class="col-md-12">
                             <h2 class="text-capitalize main-font fze-3 fw-bold">take a campus tour</h2>
                             <div class="row">
-                                <div class="col-md-12">
-                                    <div class="card bg-transparent border-0">
+                                <div class="col-md-12 campus">
+                                    <div class="card bg-transparent border-0 h-100">
                                         <div class="card-body position-relative">
                                             <div style="--swiper-navigation-color: #fff; --swiper-pagination-color: #fff" class="swiper mySwiper2">
                                                 <div class="swiper-wrapper">

@@ -54,7 +54,7 @@
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <img src="" alt="">
+                                        <img src="{{ asset('assets/images/banner.png') }}" alt="banner-img" class="banner-img">
                                     </div>
                                 </div>
                             </div>

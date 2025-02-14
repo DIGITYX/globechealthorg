@@ -138,80 +138,85 @@
         <div class="container-fluid p-5">
             <div class="row">
                 <div class="col-md-6">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <h2 class="text-capitalize main-font fze-3 fw-bold">take a campus tour</h2>
+                    <div class="card border-0" style="background-color: #7a0202;">
+                        <h2 class="text-uppercase second-font fze-3 fw-bold text-center">important notice</h2>
+                        <div class="card-body campus">
                             <div class="row">
-                                <div class="col-md-12 campus">
-                                    <div class="card bg-transparent border-0 h-100">
-                                        <div class="card-body position-relative px-0">
-                                            <div style="--swiper-navigation-color: #fff; --swiper-pagination-color: #fff" class="swiper mySwiper2">
-                                                <div class="swiper-wrapper">
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-1.jpg" />
+                                <div class="col-md-12">
+                                    <h2 class="text-capitalize main-font fze-3 fw-bold">take a campus tour</h2>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="card bg-transparent border-0 h-100">
+                                                <div class="card-body position-relative px-0">
+                                                    <div style="--swiper-navigation-color: #fff; --swiper-pagination-color: #fff" class="swiper mySwiper2">
+                                                        <div class="swiper-wrapper">
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-1.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-2.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-3.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-4.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-5.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-6.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-7.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-8.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-9.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-10.jpg" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="swiper-button-next"></div>
+                                                        <div class="swiper-button-prev"></div>
                                                     </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-2.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-3.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-4.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-5.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-6.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-7.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-8.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-9.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-10.jpg" />
-                                                    </div>
-                                                </div>
-                                                <div class="swiper-button-next"></div>
-                                                <div class="swiper-button-prev"></div>
-                                            </div>
-                                            <div thumbsSlider="" class="swiper mySwiper">
-                                                <div class="swiper-wrapper">
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-1.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-2.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-3.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-4.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-5.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-6.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-7.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-8.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-9.jpg" />
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <img src="https://swiperjs.com/demos/images/nature-10.jpg" />
+                                                    <div thumbsSlider="" class="swiper mySwiper">
+                                                        <div class="swiper-wrapper">
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-1.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-2.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-3.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-4.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-5.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-6.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-7.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-8.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-9.jpg" />
+                                                            </div>
+                                                            <div class="swiper-slide">
+                                                                <img src="https://swiperjs.com/demos/images/nature-10.jpg" />
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -224,7 +229,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="card border-0" style="background-color: #7a0202;">
-                        <h2 class="text-capitalize second-font fze-3 fw-bold text-center">important notice</h2>
+                        <h2 class="text-uppercase second-font fze-3 fw-bold text-center">important notice</h2>
                         <div class="card-body notices">
 
                         </div>

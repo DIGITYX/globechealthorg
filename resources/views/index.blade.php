@@ -40,7 +40,7 @@
                                                     </div>
                                                     <div class="col-md-5 ps-2">
                                                         <select class="form-select shadow-none font-500 fze" aria-label="Default select example" style="border-color: #7a02022b; background-color: #F9EFC8; color: #7a0202;">
-                                                            <option selected class="fze text-capitalize font-500">Select Department</option>
+                                                            <option selected class="fze text-capitalize font-500">Select Course</option>
                                                             <option value="1" class="fze text-capitalize font-500">One</option>
                                                             <option value="2" class="fze text-capitalize font-500">Two</option>
                                                             <option value="3" class="fze text-capitalize font-500">Three</option>

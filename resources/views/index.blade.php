@@ -59,7 +59,7 @@
         }
 
         #info .campus{
-            height: 50vh;
+            height: 65vh;
             width: 100%;
         }
     </style>

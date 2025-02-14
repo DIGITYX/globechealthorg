@@ -17,15 +17,15 @@
         <div class="row py-2 px-3">
             <div class="col-md-6">
                 <div class="d-flex justify-content-start align-items-center">
-                    <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-4 py-2 me-2 shadow no-radius"><i class="fa-solid fa-address-book me-2"></i>online admission</a>
-                    <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-4 py-2 me-2 shadow no-radius"><i class="fa-solid fa-chalkboard-user me-2"></i>online class</a>
-                    <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-4 py-2 no-radius"><i class="bi bi-person-workspace me-2"></i>online exam</a>
+                    <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-address-book me-2"></i>online admission</a>
+                    <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-chalkboard-user me-2"></i>online class</a>
+                    <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 no-radius"><i class="bi bi-person-workspace me-2"></i>online exam</a>
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="d-flex justify-content-end align-items-center">
-                    <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-4 py-2 me-2 shadow no-radius"><i class="fa-solid fa-hand-holding-heart me-2"></i>donate</a>
-                    <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-4 py-2 me-2 shadow no-radius"><i class="fa-regular fa-money-bill-1 me-2"></i>pay now</a>
+                    <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-hand-holding-heart me-2"></i>donate</a>
+                    <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-regular fa-money-bill-1 me-2"></i>pay now</a>
                     <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 no-radius"><i class="fa-solid fa-circle-user"></i></a>
                 </div>
             </div>

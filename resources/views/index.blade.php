@@ -41,35 +41,35 @@
                         <div class="col me-4">
                             <div class="card border-0 shadow" style="background-color: #fbd13a;">
                                 <div class="card-body d-flex justify-content-center align-items-center">
-                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a0202;"><i class="fa-solid fa-book-open-reader"></i></p>
+                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a020236;"><i class="fa-solid fa-book-open-reader"></i></p>
                                 </div>
                             </div>
                         </div>
                         <div class="col me-4">
                             <div class="card border-0 shadow" style="background-color: #fbd13a;">
                                 <div class="card-body d-flex justify-content-center align-items-center">
-                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a0202;"><i class="fa-solid fa-graduation-cap"></i></p>
+                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a020236;"><i class="fa-solid fa-graduation-cap"></i></p>
                                 </div>
                             </div>
                         </div>
                         <div class="col me-4">
                             <div class="card border-0 shadow" style="background-color: #fbd13a;">
                                 <div class="card-body d-flex justify-content-center align-items-center">
-                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a0202;"><i class="fa-solid fa-street-view"></i></p>
+                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a020236;"><i class="fa-solid fa-street-view"></i></p>
                                 </div>
                             </div>
                         </div>
                         <div class="col me-4">
                             <div class="card border-0 shadow" style="background-color: #fbd13a;">
                                 <div class="card-body d-flex justify-content-center align-items-center">
-                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a0202;"><i class="fa-solid fa-user-group"></i></p>
+                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a020236;"><i class="fa-solid fa-user-group"></i></p>
                                 </div>
                             </div>
                         </div>
                         <div class="col">
                             <div class="card border-0 shadow" style="background-color: #fbd13a;">
                                 <div class="card-body d-flex justify-content-center align-items-center">
-                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a0202;"><i class="fa-solid fa-school-circle-check"></i></p>
+                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a020236;"><i class="fa-solid fa-school-circle-check"></i></p>
                                 </div>
                             </div>
                         </div>

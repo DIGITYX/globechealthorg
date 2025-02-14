@@ -1,5 +1,8 @@
 <x-DefaultLayout>
     <x-Navbar />
+    @section('extracsscdns')
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    @endsection
     @section('extracss')
     <style>
         /* main content */

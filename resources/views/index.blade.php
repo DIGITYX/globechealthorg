@@ -5,12 +5,15 @@
         #main-content {
             height: 100vh;
             width: 100%;
-            background-image: url("{{ asset('assets/images/main-back.mp4') }}");
+            position: relative;
         }
     </style>
     @endsection
     {{--main content start--}}
     <main id="main-content">
+        <video autoplay muted loop id="main-video" class="position-absolute top-0 left-0 w-100" style="height: 100vh;">
+            <source src="{{ asset('assets/images/main-back.mp4') }}" type="video/mp4">
+        </video>
         <div class="container-fluid p-5">
 
         </div>

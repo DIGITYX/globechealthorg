@@ -181,7 +181,7 @@
         #all-courses-pannel-area ._all-courses-pannel {
             background-color: #FBD13A;
             width: 50%;
-            position: relative;
+            position: absolute;
             top: 23.5%;
             left: 27.5%;
             z-index: 999999;
@@ -228,7 +228,6 @@
             $('.navbar-expand-lg').find('.nav-link[role="button"]').on('mouseover', function() {
                 $('._all-courses-pannel').hide();
             });
-
 
         });
     </script>

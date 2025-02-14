@@ -15,7 +15,7 @@
             background-color: #fbd13a1f;
         }
 
-        #main-content .banner-img{
+        #main-content .banner-img {
             height: 70vh;
             width: 70vh;
         }
@@ -66,16 +66,80 @@
                         </div>
                     </div>
                     <div class="carousel-item h-100 w-100">
-                        <div class="card">
+                        <div class="card border-0 bg-transparent">
                             <div class="card-body">
-                                page2
+                                <div class="row align-items-center">
+                                    <div class="col-md-6">
+                                        <h1 class="main-font fze-5 text-capitalize font-500">explore our paramedical courses for a fulfilling <span class="third-font fw-bold font-s-2">healthcare career</span></h1>
+                                        <div class="card mt-5 shadow-sm" style="background-color: #fbd13a6e; border-color: #7a02022b;">
+                                            <div class="card-body">
+                                                <div class="row align-items-center">
+                                                    <div class="col-md-5">
+                                                        <select class="form-select shadow-none font-500 fze" aria-label="Default select example" style="border-color: #7a02022b; background-color: #F9EFC8; color: #7a0202;">
+                                                            <option selected class="fze text-capitalize font-500">Select Department</option>
+                                                            <option value="1" class="fze text-capitalize font-500">One</option>
+                                                            <option value="2" class="fze text-capitalize font-500">Two</option>
+                                                            <option value="3" class="fze text-capitalize font-500">Three</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-5 ps-2">
+                                                        <select class="form-select shadow-none font-500 fze" aria-label="Default select example" style="border-color: #7a02022b; background-color: #F9EFC8; color: #7a0202;">
+                                                            <option selected class="fze text-capitalize font-500">Select Course</option>
+                                                            <option value="1" class="fze text-capitalize font-500">One</option>
+                                                            <option value="2" class="fze text-capitalize font-500">Two</option>
+                                                            <option value="3" class="fze text-capitalize font-500">Three</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-2 ps-2">
+                                                        <button type="submit" class="btn web-btn fze text-capitalize rounded-2 w-100">Search</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <img src="{{ asset('assets/images/banner.png') }}" alt="banner-img" class="banner-img float-end">
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                     <div class="carousel-item h-100 w-100">
-                        <div class="card">
+                        <div class="card border-0 bg-transparent">
                             <div class="card-body">
-                                page3
+                                <div class="row align-items-center">
+                                    <div class="col-md-6">
+                                        <h1 class="main-font fze-5 text-capitalize font-500">explore our paramedical courses for a fulfilling <span class="third-font fw-bold font-s-2">healthcare career</span></h1>
+                                        <div class="card mt-5 shadow-sm" style="background-color: #fbd13a6e; border-color: #7a02022b;">
+                                            <div class="card-body">
+                                                <div class="row align-items-center">
+                                                    <div class="col-md-5">
+                                                        <select class="form-select shadow-none font-500 fze" aria-label="Default select example" style="border-color: #7a02022b; background-color: #F9EFC8; color: #7a0202;">
+                                                            <option selected class="fze text-capitalize font-500">Select Department</option>
+                                                            <option value="1" class="fze text-capitalize font-500">One</option>
+                                                            <option value="2" class="fze text-capitalize font-500">Two</option>
+                                                            <option value="3" class="fze text-capitalize font-500">Three</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-5 ps-2">
+                                                        <select class="form-select shadow-none font-500 fze" aria-label="Default select example" style="border-color: #7a02022b; background-color: #F9EFC8; color: #7a0202;">
+                                                            <option selected class="fze text-capitalize font-500">Select Course</option>
+                                                            <option value="1" class="fze text-capitalize font-500">One</option>
+                                                            <option value="2" class="fze text-capitalize font-500">Two</option>
+                                                            <option value="3" class="fze text-capitalize font-500">Three</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-2 ps-2">
+                                                        <button type="submit" class="btn web-btn fze text-capitalize rounded-2 w-100">Search</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <img src="{{ asset('assets/images/banner.png') }}" alt="banner-img" class="banner-img float-end">
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

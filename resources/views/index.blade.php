@@ -217,7 +217,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6"></div>
+                <div class="col-md-6">
+                    <div class="card border-0" style="background-color: #7a0202;">
+                        <div class="card-body">
+                            
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>

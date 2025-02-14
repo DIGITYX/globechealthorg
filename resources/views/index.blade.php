@@ -131,7 +131,7 @@
                             <div class="row">
                                 <div class="col-md-12 campus">
                                     <div class="card bg-transparent border-0 h-100">
-                                        <div class="card-body position-relative">
+                                        <div class="card-body position-relative px-0">
                                             <div style="--swiper-navigation-color: #fff; --swiper-pagination-color: #fff" class="swiper mySwiper2">
                                                 <div class="swiper-wrapper">
                                                     <div class="swiper-slide">

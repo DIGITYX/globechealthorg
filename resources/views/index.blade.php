@@ -85,18 +85,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <h2 class="text-capitalize main-font fze-3 fw-bold">take a campus tour</h2>
-                            <div class="row gallery-for">
-                                <div class="col"></div>
-                                <div class="col"></div>
-                                <div class="col"></div>
-                                <div class="col"></div>
-                            </div>
-                            <div class="row gallery-nav">
-                                <div class="col"></div>
-                                <div class="col"></div>
-                                <div class="col"></div>
-                                <div class="col"></div>
-                            </div>
+                            
                         </div>
                     </div>
                 </div>
@@ -118,22 +107,6 @@
             const carousel = new bootstrap.Carousel(myCarouselElement, {
                 interval: 2000,
                 touch: false
-            });
-
-            $('.gallery-for').slick({
-                slidesToShow: 1,
-                slidesToScroll: 1,
-                arrows: false,
-                fade: true,
-                asNavFor: '.gallery-nav'
-            });
-            $('.gallery-nav').slick({
-                slidesToShow: 3,
-                slidesToScroll: 1,
-                asNavFor: '.gallery-for',
-                dots: true,
-                centerMode: true,
-                focusOnSelect: true
             });
         });
     </script>

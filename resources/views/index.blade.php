@@ -11,7 +11,7 @@
         #main-content {
             height: 100vh;
             width: 100%;
-            padding-top: 30vh;
+            padding-top: 20vh;
             background-color: #fbd13a1f;
         }
 

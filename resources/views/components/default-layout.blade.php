@@ -182,8 +182,8 @@
             background-color: #FBD13A;
             width: 50%;
             position: absolute;
-            top: 22.5%;
-            left: 25.5%;
+            top: 23%;
+            left: 28%;
             z-index: 999999;
             height: 70vh;
         }

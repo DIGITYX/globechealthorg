@@ -41,7 +41,7 @@
                         <div class="col">
                             <div class="card border-0 shadow" style="background-color: #fbd13a;">
                                 <div class="card-body d-flex justify-content-center align-items-center">
-                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font"><i class="fa-solid fa-book-open-reader"></i></p>
+                                    <p class="py-2 px-3 rounded-circle shadow text-center fze-1 main-font" style="border: 1px solid #7a0202;"><i class="fa-solid fa-book-open-reader"></i></p>
                                 </div>
                             </div>
                         </div>

@@ -41,35 +41,35 @@
                         <div class="col">
                             <div class="card">
                                 <div class="card-body">
-                                    This is some text within a card body.
+                                    <p class="p-2 rounded-circle shadow"><i class="fa-solid fa-book-open-reader"></i></p>
                                 </div>
                             </div>
                         </div>
                         <div class="col">
                             <div class="card">
                                 <div class="card-body">
-                                    This is some text within a card body.
+
                                 </div>
                             </div>
                         </div>
                         <div class="col">
                             <div class="card">
                                 <div class="card-body">
-                                    This is some text within a card body.
+
                                 </div>
                             </div>
                         </div>
                         <div class="col">
                             <div class="card">
                                 <div class="card-body">
-                                    This is some text within a card body.
+
                                 </div>
                             </div>
                         </div>
                         <div class="col">
                             <div class="card">
                                 <div class="card-body">
-                                    This is some text within a card body.
+
                                 </div>
                             </div>
                         </div>

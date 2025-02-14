@@ -52,7 +52,7 @@
                                 <div class="card-body">
                                     <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
                                     <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>
-                                    <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">courses</h3>
+                                    <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">students</h3>
                                 </div>
                             </div>
                         </div>
@@ -61,7 +61,7 @@
                                 <div class="card-body">
                                     <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
                                     <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>
-                                    <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">courses</h3>
+                                    <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">placements</h3>
                                 </div>
                             </div>
                         </div>
@@ -70,7 +70,7 @@
                                 <div class="card-body">
                                     <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
                                     <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>
-                                    <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">courses</h3>
+                                    <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">members</h3>
                                 </div>
                             </div>
                         </div>
@@ -79,7 +79,7 @@
                                 <div class="card-body">
                                     <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
                                     <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>
-                                    <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">courses</h3>
+                                    <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">study centers</h3>
                                 </div>
                             </div>
                         </div>

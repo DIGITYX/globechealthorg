@@ -20,40 +20,40 @@
             width: 70vh;
         }
 
-        #main-content .swiper {
+        #info .swiper {
             width: 100%;
             height: 300px;
             margin-left: auto;
             margin-right: auto;
         }
 
-        #main-content .swiper-slide {
+        #info .swiper-slide {
             background-size: cover;
             background-position: center;
         }
 
-        #main-content .mySwiper2 {
+        #info .gallery-showcase2 {
             height: 80%;
             width: 100%;
         }
 
-        #main-content .mySwiper {
+        #info .mySwiper {
             height: 20%;
             box-sizing: border-box;
             padding: 10px 0;
         }
 
-        #main-content .mySwiper .swiper-slide {
+        #info .mySwiper .swiper-slide {
             width: 25%;
             height: 100%;
             opacity: 0.4;
         }
 
-        #main-content .mySwiper .swiper-slide-thumb-active {
+        #info .mySwiper .swiper-slide-thumb-active {
             opacity: 1;
         }
 
-        #main-content .swiper-slide img {
+        #info .swiper-slide img {
             display: block;
             width: 100%;
             height: 100%;

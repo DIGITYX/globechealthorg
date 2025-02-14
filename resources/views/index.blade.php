@@ -89,4 +89,5 @@
         </div>
     </section>
     {{--welcome section--}}
+    <x-Footer />
 </x-DefaultLayout>

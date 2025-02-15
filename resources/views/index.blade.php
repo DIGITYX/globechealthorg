@@ -117,7 +117,7 @@
                 <div class="col-md-6">
                     <div class="card border-0 py-2 mb-5 no-radius" style="background-color: #fbd13a; clip-path: polygon(0% 0%, 95% 0%, 100% 55%, 0% 985%);">
                         <div class="card-body">
-                            <h2 class="fw-bold fze-4 main-font text-uppercase">take a campus tour</h2>
+                            <h2 class="fw-bold fze-4 main-font text-capitalize font-s-2">take a campus tour</h2>
                         </div>
                     </div>
                     <div class="swiper mySwiper">

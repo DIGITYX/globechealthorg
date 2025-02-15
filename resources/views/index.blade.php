@@ -140,17 +140,9 @@
                             <h2 class="fw-bold fze-4 main-font text-capitalize">important notices<i class="fa-solid fa-angles-right ms-2"></i></h2>
                         </div>
                     </div>
-                    <div class="swiper Gallery">
-                        <div class="swiper-wrapper">
-                            <div class="swiper-slide">Slide 1</div>
-                            <div class="swiper-slide">Slide 2</div>
-                            <div class="swiper-slide">Slide 3</div>
-                            <div class="swiper-slide">Slide 4</div>
-                            <div class="swiper-slide">Slide 5</div>
-                            <div class="swiper-slide">Slide 6</div>
-                            <div class="swiper-slide">Slide 7</div>
-                            <div class="swiper-slide">Slide 8</div>
-                            <div class="swiper-slide">Slide 9</div>
+                    <div class="card h-100 w-100">
+                        <div class="card-body">
+                            
                         </div>
                     </div>
                 </div>

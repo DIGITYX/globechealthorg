@@ -56,7 +56,7 @@
     <section id="welcome">
         <div class="container-fluid p-5">
             <div class="card border-0 bg-transparent">
-                <div class="card-body">
+                <div class="card-body px-0">
                     <div class="row">
                         <div class="col me-4">
                             <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
@@ -140,7 +140,7 @@
                             <h2 class="fw-bold fze-4 main-font text-capitalize">important notices<i class="fa-solid fa-angles-right ms-2"></i></h2>
                         </div>
                     </div>
-                    <div class="card border-0" style="height: calc((100% - -205px) / 2) !important; background-color: #fbd13a;">
+                    <div class="card border-0 shadow-sm" style="height: calc((100% - -205px) / 2) !important; background-color: #fbd13a;">
                         <div class="card-body">
                             
                         </div>

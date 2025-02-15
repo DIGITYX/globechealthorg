@@ -122,7 +122,7 @@
             color: #FBD13A;
             background-color: #7A0202;
             transition: 0.3s ease-in-out;
-            border: 1px solid #7A0202;
+            border: 1px solid #FBD13A;
         }
 
         .fze {

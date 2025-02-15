@@ -74,7 +74,7 @@
         }
 
         #trending-courses .courses-img{
-            height: 45vh;
+            height: 50vh;
             width: 100%;
             object-fit: cover;
         }

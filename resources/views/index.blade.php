@@ -112,7 +112,7 @@
 
     {{--social section--}}
     <section id="social">
-        <div class="container-fluid p-5">
+        <div class="container-fluid p-5 pt-0">
             <div class="row">
                 <div class="col-md-6">
                     <div class="card border-0 py-2 mb-5 no-radius" style="background-color: #fbd13a; clip-path: polygon(0 0, 80% 0, 95% 100%, 0 100%);">

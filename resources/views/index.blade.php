@@ -55,8 +55,8 @@
             right: 3vh;
             height: 35px;
             width: 35px;
-            background-color: #fbd13a;
-            border: 1px solid transparent;
+            background-color: #7a0202;
+            border: 1px solid #fbd13a;
         }
 
         #trending-courses .slick-prev {
@@ -64,8 +64,8 @@
             left: 88vw;
             height: 35px;
             width: 35px;
-            background-color: #fbd13a;
-            border: 1px solid transparent;
+            background-color: #7a0202;
+            border: 1px solid #fbd13a;
         }
 
         /* tranding-courses end */
@@ -297,8 +297,8 @@
             $('#trending-courses').find('.slick-next, .slick-prev').addClass('shadow-sm rounded-2');
             $(document).on('click', '#trending-courses .slick-arrow', function() {
                 $(this).css({
-                    'background-color': '#7a0202',
-                    'border-color': '#fbd13a'
+                    'background-color': '#fbd13a',
+                    'border-color': '#7a0202'
                 });
             });
 

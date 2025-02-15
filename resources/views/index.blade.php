@@ -21,6 +21,10 @@
             background-color: #F9EFC8;
         }
 
+        #trending-courses {
+            background-color: #F9EFC8;
+        }
+
         #social .swiper {
             width: 100%;
             height: 100%;

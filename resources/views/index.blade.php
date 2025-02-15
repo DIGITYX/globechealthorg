@@ -211,23 +211,23 @@
                         </div>
                     </div>
                     <div class="row our-courses">
-                        <div class="col">
+                        <div class="col me-2">
                             <div class="card rounded-2 overflow-hidden border-0 shadow p-2" style="height: 55vh;">
-                                <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img" alt="courses-1">
+                                <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img pb-2 shadow rounded-2" alt="courses-1">
                                 <div class="card-body px-0 d-flex justify-content-between align-items-center" style="background-color: #7a0202;">
                                     <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze-1 font-500">Explore</a>
                                     <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze-1 font-500">Buy now</a>
                                 </div>
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col me-2">
                             <div class="card border-0">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col me-2">
                             <div class="card border-0">
                                 <div class="card-body">
                                     This is some text within a card body.

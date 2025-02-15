@@ -291,6 +291,8 @@
                     }
                 ]
             });
+
+            $('#trending-courses').find('.slick-next, .slick-prev').addClass('shadow-sm rounded-2');
         });
     </script>
     @endsection

@@ -51,12 +51,12 @@
         }
 
         #trending-courses .slick-next {
-            top: -12.5vh;
+            top: -10vh;
             right: 3vh;
         }
 
         #trending-courses .slick-prev {
-            top: -13.5vh;
+            top: -10vh;
             left: 89.5vw;
         }
 

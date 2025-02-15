@@ -142,9 +142,7 @@
                     </div>
                     <div class="card border-0 shadow-sm" style="height: calc((100% - -205px) / 2) !important; background-color: #fbd13a;">
                         <div class="card-body">
-                            <ul class="ps-0">
-                                <li class="fze-1 second-font text-capitalize">example-notice...</li>
-                            </ul>
+                            <p class="py-2 px-2" style="background-color: #7a0202;"><a href="javascript:void(0)" class="text-capitalize second-font fze-1 text-truncate">example-notice</a></p>
                         </div>
                     </div>
                 </div>

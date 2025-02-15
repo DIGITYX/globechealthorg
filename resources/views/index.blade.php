@@ -24,7 +24,7 @@
         }
 
         #trending-courses {
-            background-color: #F9EFC8;
+            background-color: #fbd13a;
         }
 
         #social .swiper {
@@ -164,7 +164,7 @@
         <div class="container-fluid p-5 pt-3">
             <div class="row">
                 <div class="col-md-12">
-                    <div class="card border-0 py-2 mb-5 no-radius" style="background-color: #fbd13a;">
+                    <div class="card border-0 py-2 mb-5 no-radius">
                         <div class="card-body">
                             <h2 class="fw-bold fze-4 main-font text-center text-capitalize">trending courses</h2>
                         </div>

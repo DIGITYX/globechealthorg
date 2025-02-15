@@ -293,11 +293,12 @@
             });
 
             $('#trending-courses').find('.slick-next, .slick-prev').addClass('shadow-sm rounded-2');
-            $(document).on('#trending-courses .slick-arrow', 'click', function() {
+            $(document).on('click', '#trending-courses .slick-arrow', function() {
                 $(this).css({
                     'background-color': '#7a0202'
                 });
             });
+
         });
     </script>
     @endsection

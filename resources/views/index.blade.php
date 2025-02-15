@@ -73,6 +73,12 @@
             width: 100%;
         }
 
+        #trending-courses .courses-img{
+            height: 20vh;
+            width: 100%;
+            object-fit: cover;
+        }
+
         /* tranding-courses end */
     </style>
     @endsection
@@ -207,7 +213,7 @@
                     <div class="row our-courses">
                         <div class="col">
                             <div class="card" style="height: 30vh;">
-                                <img src="{{ asset('assets/images/566.jpg') }}" class="card-img-top" alt="courses-1">
+                                <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img" alt="courses-1">
                                 <div class="card-body">
                                     <h5 class="card-title">Card title</h5>
                                     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>

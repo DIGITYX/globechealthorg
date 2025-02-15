@@ -211,7 +211,7 @@
                         </div>
                     </div>
                     <div class="row our-courses">
-                        <div class="col p-2">
+                        <div class="col p-2 pb-3">
                             <div class="card rounded-2 overflow-hidden border-0 shadow p-2" style="height: 55vh; background-color: #7a020224;">
                                 <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
                                 <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">

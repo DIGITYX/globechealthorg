@@ -140,7 +140,7 @@
                             <h2 class="fw-bold fze-4 main-font text-capitalize">important notices<i class="fa-solid fa-angles-right ms-2"></i></h2>
                         </div>
                     </div>
-                    <div class="card" style="height: calc((100% - -205px) / 2) !important;">
+                    <div class="card border-0" style="height: calc((100% - -205px) / 2) !important; background-color: #fbd13a;">
                         <div class="card-body">
                             
                         </div>

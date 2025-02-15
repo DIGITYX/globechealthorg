@@ -7,6 +7,7 @@
     @endsection
     @section('extracss')
     <style>
+        /* main-content */
         #main-content {
             height: 100vh;
             width: 100%;
@@ -14,17 +15,18 @@
             overflow: hidden;
         }
 
+        /* main-content */
+
         /* welcome start */
         #welcome {
             background-color: #F9EFC8;
         }
 
+        /* welcome end */
+
+        /* social start */
         #social {
             background-color: #F9EFC8;
-        }
-
-        #trending-courses {
-            background-color: #fbd13a;
         }
 
         #social .swiper {
@@ -40,7 +42,20 @@
             height: calc((100% - 180px) / 2) !important;
         }
 
-        /* welcome end */
+        /* social end */
+
+        /* tranding-courses start */
+
+        #trending-courses {
+            background-color: #fbd13a;
+        }
+
+        #trending-courses .slick-next {
+            top: 20%;
+            right: 0%;
+        }
+
+        /* tranding-courses end */
     </style>
     @endsection
     {{--main content start--}}

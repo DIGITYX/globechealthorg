@@ -214,9 +214,9 @@
                         <div class="col">
                             <div class="card rounded-2 overflow-hidden" style="height: 55vh;">
                                 <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img" alt="courses-1">
-                                <div class="card-body d-flex justify-content-between align-items-center">
-                                    <h5 class="card-title">Card title</h5>
-                                    <a href="#" class="btn btn-primary">Go somewhere</a>
+                                <div class="card-body d-flex justify-content-between align-items-center" style="background-color: #fbd13a;">
+                                    <h5 class="card-title main-font">B.Voc MLT</h5>
+                                    <a href="javascript:void(0)" class="btn shadow-none web-btn">View more</a>
                                 </div>
                             </div>
                         </div>

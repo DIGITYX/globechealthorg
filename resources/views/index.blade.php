@@ -214,9 +214,9 @@
                         <div class="col">
                             <div class="card rounded-2 overflow-hidden border-0 shadow" style="height: 55vh;">
                                 <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img" alt="courses-1">
-                                <div class="card-body d-flex justify-content-between align-items-center" style="background-color: #fbd13a;">
-                                    <h5 class="card-title main-font fze-3 font-500">B.Voc MLT</h5>
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-pill fze-3 font-500">View more</a>
+                                <div class="card-body d-flex justify-content-between align-items-center" style="background-color: #7a0202;">
+                                    <h5 class="card-title second-font fze-1 fw-bold">B.Voc MLT</h5>
+                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-pill fze-1 font-500">View details</a>
                                 </div>
                             </div>
                         </div>

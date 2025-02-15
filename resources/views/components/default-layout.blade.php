@@ -112,15 +112,15 @@
         }
 
         .web-btn-2 {
-            background-color: #7A0202;
-            color: #FBD13A;
+            color: #7A0202;
+            background-color: #FBD13A;
             transition: 0.3s ease-in-out;
             border: 1px solid transparent;
         }
 
         .web-btn-2:hover {
-            background-color: #FBD13A;
-            color: #7A0202;
+            color: #FBD13A;
+            background-color: #7A0202;
             transition: 0.3s ease-in-out;
             border: 1px solid #7A0202;
         }

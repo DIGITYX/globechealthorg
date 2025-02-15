@@ -68,6 +68,12 @@
             border: 1px solid #fbd13a;
         }
 
+        #trending-courses .trending-courses{
+            height: 30vh;
+            width: 100%;
+            object-fit: contain;
+        }
+
         /* tranding-courses end */
     </style>
     @endsection
@@ -201,35 +207,35 @@
                     </div>
                     <div class="row our-courses">
                         <div class="col">
-                            <div class="card bg-transparent border-0">
+                            <div class="card border-0" style="background-color: #7a0202;">
+                                <div class="card-body">
+                                    <img src="{{ asset('assets/images/566.jpg') }}" alt="course-1" class="trending-courses">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card border-0" style="background-color: #7a0202;">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>
                             </div>
                         </div>
                         <div class="col">
-                            <div class="card bg-transparent border-0">
+                            <div class="card border-0" style="background-color: #7a0202;">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>
                             </div>
                         </div>
                         <div class="col">
-                            <div class="card bg-transparent border-0">
+                            <div class="card border-0" style="background-color: #7a0202;">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>
                             </div>
                         </div>
                         <div class="col">
-                            <div class="card bg-transparent border-0">
-                                <div class="card-body">
-                                    This is some text within a card body.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="card bg-transparent border-0">
+                            <div class="card border-0" style="background-color: #7a0202;">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>

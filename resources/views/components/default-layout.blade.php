@@ -243,7 +243,7 @@
                 $('._all-courses-pannel').hide();
             });
 
-            let WindoValue = $(document).scrollTop().val();
+            let WindoValue = $(document).scrollTop();
 
             if (WindoValue <= 50) {
                 $('._all-courses-pannel').hide();

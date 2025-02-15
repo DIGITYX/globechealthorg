@@ -119,7 +119,7 @@
         <div class="container-fluid p-5">
             <div class="row">
                 <div class="col-md-6">
-                    <h2 class="fw-bold fze-4 main-font mb-3">take a campus tour</h2>
+                    <h2 class="fw-bold fze-4 main-font mb-5 text-capitalize">take a campus tour</h2>
                     <div class="swiper mySwiper">
                         <div class="swiper-wrapper">
                             <div class="swiper-slide">Slide 1</div>

@@ -216,7 +216,7 @@
                                 <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
                                 <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
                                     <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Buy now</a>
+                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply now</a>
                                 </div>
                             </div>
                         </div>
@@ -225,7 +225,7 @@
                                 <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
                                 <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
                                     <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Buy now</a>
+                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply now</a>
                                 </div>
                             </div>
                         </div>
@@ -234,7 +234,7 @@
                                 <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
                                 <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
                                     <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Buy now</a>
+                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply now</a>
                                 </div>
                             </div>
                         </div>
@@ -243,7 +243,7 @@
                                 <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
                                 <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
                                     <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Buy now</a>
+                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply now</a>
                                 </div>
                             </div>
                         </div>
@@ -252,7 +252,7 @@
                                 <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
                                 <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
                                     <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Buy now</a>
+                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply now</a>
                                 </div>
                             </div>
                         </div>

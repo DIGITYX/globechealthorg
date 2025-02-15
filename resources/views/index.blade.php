@@ -57,7 +57,7 @@
 
         #trending-courses .slick-prev {
             top: -15.5vh;
-            right: 90.5vw;
+            left: 90.5vw;
         }
 
         /* tranding-courses end */

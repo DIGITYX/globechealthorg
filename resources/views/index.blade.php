@@ -71,7 +71,6 @@
         #trending-courses .trending-courses{
             height: 30vh;
             width: 100%;
-            object-fit: contain;
         }
 
         /* tranding-courses end */
@@ -208,7 +207,7 @@
                     <div class="row our-courses">
                         <div class="col">
                             <div class="card border-0" style="background-color: #7a0202;">
-                                <div class="card-body">
+                                <div class="card-body p-0">
                                     <img src="{{ asset('assets/images/566.jpg') }}" alt="course-1" class="trending-courses">
                                 </div>
                             </div>

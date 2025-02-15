@@ -142,7 +142,7 @@
                     </div>
                     <div class="card border-0 shadow-sm" style="height: calc((100% - -205px) / 2) !important; background-color: #fbd13a;">
                         <div class="card-body">
-                            <marquee behavior="scroll" direction="up" class="h-100 w-100">
+                            <marquee behavior="scroll" direction="up" class="h-100 w-100" onmouseenter="$(this).stop();" onmouseleave="$(this).start();">
                                 <p class="py-2 px-2 rounded-2" style="background-color: #7a0202;"><a href="javascript:void(0)" class="text-capitalize second-font fze-1 text-truncate">example-notice</a></p>
                             </marquee>
                         </div>

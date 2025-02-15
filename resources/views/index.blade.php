@@ -203,7 +203,7 @@
         <div class="container-fluid p-5 py-3">
             <div class="row">
                 <div class="col-md-12">
-                    <div class="card border-0 py-2 mb-5 shadow-sm" style="background-color: #7a0202;">
+                    <div class="card border-0 py-2 mb-4 shadow-sm" style="background-color: #7a0202;">
                         <div class="card-body">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h2 class="fw-bold fze-4 second-font text-capitalize">trending courses</h2>

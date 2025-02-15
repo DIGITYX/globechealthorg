@@ -132,7 +132,6 @@
                             <div class="swiper-slide">Slide 8</div>
                             <div class="swiper-slide">Slide 9</div>
                         </div>
-                        <div class="swiper-pagination"></div>
                     </div>
                 </div>
                 <div class="col-md-6"></div>
@@ -154,10 +153,6 @@
                     rows: 2,
                 },
                 spaceBetween: 30,
-                pagination: {
-                    el: ".swiper-pagination",
-                    clickable: true,
-                },
             });
         });
     </script>

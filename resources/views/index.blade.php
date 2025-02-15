@@ -47,7 +47,7 @@
         /* tranding-courses start */
 
         #trending-courses {
-            background-color: #fbd13a;
+            background-color: #F9EFC8;
         }
 
         #trending-courses .slick-next {

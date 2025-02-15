@@ -211,7 +211,7 @@
                         </div>
                     </div>
                     <div class="row our-courses">
-                        <div class="col me-2">
+                        <div class="col pe-2">
                             <div class="card rounded-2 overflow-hidden border-0 shadow p-2" style="height: 55vh;">
                                 <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
                                 <div class="card-body px-0 d-flex justify-content-between align-items-center" style="background-color: #7a0202;">
@@ -220,7 +220,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col me-2">
+                        <div class="col pe-2">
                             <div class="card border-0">
                                 <div class="card-body">
                                     This is some text within a card body.

@@ -201,35 +201,35 @@
                     </div>
                     <div class="row our-courses">
                         <div class="col">
-                            <div class="card">
+                            <div class="card bg-transparent border-0">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>
                             </div>
                         </div>
                         <div class="col">
-                            <div class="card">
+                            <div class="card bg-transparent border-0">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>
                             </div>
                         </div>
                         <div class="col">
-                            <div class="card">
+                            <div class="card bg-transparent border-0">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>
                             </div>
                         </div>
                         <div class="col">
-                            <div class="card">
+                            <div class="card bg-transparent border-0">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>
                             </div>
                         </div>
                         <div class="col">
-                            <div class="card">
+                            <div class="card bg-transparent border-0">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>

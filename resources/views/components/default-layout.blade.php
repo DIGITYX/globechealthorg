@@ -253,6 +253,8 @@
                 }
             });
 
+            console.log($(window).scroll());
+
 
         });
     </script>

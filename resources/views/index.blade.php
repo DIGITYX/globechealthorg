@@ -14,6 +14,10 @@
             background-color: #F9EFC8;
         }
 
+        #social {
+            background-color: #F9EFC8;
+        }
+
         /* welcome end */
     </style>
     @endsection
@@ -89,5 +93,22 @@
         </div>
     </section>
     {{--welcome section--}}
+
+    {{--social section--}}
+    <section id="social">
+        <div class="container-fluid p-5">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card border-0 bg-transparent">
+                        <div class="card-body">
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6"></div>
+            </div>
+        </div>
+    </section>
+    {{--social section--}}
     <x-Footer />
 </x-DefaultLayout>

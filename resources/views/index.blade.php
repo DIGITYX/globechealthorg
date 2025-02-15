@@ -212,7 +212,7 @@
                     </div>
                     <div class="row our-courses">
                         <div class="col">
-                            <div class="card" style="height: 50vh;">
+                            <div class="card rounded-4" style="height: 50vh;">
                                 <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img" alt="courses-1">
                                 <div class="card-body">
                                     <h5 class="card-title">Card title</h5>
@@ -222,28 +222,28 @@
                             </div>
                         </div>
                         <div class="col">
-                            <div class="card border-0" style="background-color: #7a0202;">
+                            <div class="card border-0">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>
                             </div>
                         </div>
                         <div class="col">
-                            <div class="card border-0" style="background-color: #7a0202;">
+                            <div class="card border-0">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>
                             </div>
                         </div>
                         <div class="col">
-                            <div class="card border-0" style="background-color: #7a0202;">
+                            <div class="card border-0">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>
                             </div>
                         </div>
                         <div class="col">
-                            <div class="card border-0" style="background-color: #7a0202;">
+                            <div class="card border-0">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>

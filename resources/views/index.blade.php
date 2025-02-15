@@ -206,7 +206,7 @@
                     </div>
                     <div class="row our-courses">
                         <div class="col">
-                            <div class="card">
+                            <div class="card" style="height: 30vh;">
                                 <img src="{{ asset('assets/images/566.jpg') }}" class="card-img-top" alt="courses-1">
                                 <div class="card-body">
                                     <h5 class="card-title">Card title</h5>

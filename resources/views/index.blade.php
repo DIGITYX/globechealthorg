@@ -56,6 +56,7 @@
             height: 35px;
             width: 35px;
             background-color: #fbd13a;
+            border: 1px solid transparent;
         }
 
         #trending-courses .slick-prev {
@@ -64,6 +65,7 @@
             height: 35px;
             width: 35px;
             background-color: #fbd13a;
+            border: 1px solid transparent;
         }
 
         /* tranding-courses end */
@@ -295,7 +297,8 @@
             $('#trending-courses').find('.slick-next, .slick-prev').addClass('shadow-sm rounded-2');
             $(document).on('click', '#trending-courses .slick-arrow', function() {
                 $(this).css({
-                    'background-color': '#7a0202'
+                    'background-color': '#7a0202',
+                    'border-color': '#fbd13a'
                 });
             });
 

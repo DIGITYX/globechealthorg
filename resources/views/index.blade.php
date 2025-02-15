@@ -30,12 +30,8 @@
 
         #social .swiper-slide {
             text-align: center;
-            font-size: 18px;
             background: #fff;
-            height: calc((100% - 30px) / 2) !important;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            height: calc((100% - 140px) / 2) !important;
         }
 
         /* welcome end */

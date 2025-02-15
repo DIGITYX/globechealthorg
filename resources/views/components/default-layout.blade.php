@@ -243,18 +243,15 @@
                 $('._all-courses-pannel').hide();
             });
 
-            $(window).scroll(function() {
-                let WindoValue = $(document).scrollTop();
+            let WindoValue = $(document).scrollTop();
 
+            $(window).scroll(function() {
                 if (WindoValue <= 50) {
                     $('._all-courses-pannel').hide();
                 } else {
                     $('._all-courses-pannel').show();
                 }
-
-                console.log(WindoValue);
             });
-
 
 
         });

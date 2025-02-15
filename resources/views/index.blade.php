@@ -161,7 +161,7 @@
 
     {{--trending courses--}}
     <section id="trending-courses">
-        <div class="container-fluid p-5 pt-3">
+        <div class="container-fluid p-5">
             <div class="row">
                 <div class="col-md-12">
                     <div class="card border-0 py-2 mb-5 no-radius">

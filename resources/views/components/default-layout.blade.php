@@ -245,13 +245,14 @@
 
             let WindoValue = $(document).scrollTop();
 
-            // if (WindoValue <= 50) {
-            //     $('._all-courses-pannel').hide();
-            // }else{
-            //     $('._all-courses-pannel').show();
-            // }
+            $(window).scroll(function() {
+                if (WindoValue <= 50) {
+                    $('._all-courses-pannel').hide();
+                } else {
+                    $('._all-courses-pannel').show();
+                }
+            });
 
-            console.log(WindoValue);
 
         });
     </script>

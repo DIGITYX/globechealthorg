@@ -1,5 +1,8 @@
 <x-DefaultLayout>
     <x-Navbar />
+    @section('extracsscdns')
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    @endsection
     @section('extracss')
     <style>
         #main-content {
@@ -16,6 +19,23 @@
 
         #social {
             background-color: #F9EFC8;
+        }
+
+        #social .swiper {
+            width: 100%;
+            height: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #social .swiper-slide {
+            text-align: center;
+            font-size: 18px;
+            background: #fff;
+            height: calc((100% - 30px) / 2) !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         /* welcome end */
@@ -101,7 +121,20 @@
                 <div class="col-md-6">
                     <div class="card border-0 bg-transparent">
                         <div class="card-body">
-                            
+                            <div class="swiper mySwiper">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide">Slide 1</div>
+                                    <div class="swiper-slide">Slide 2</div>
+                                    <div class="swiper-slide">Slide 3</div>
+                                    <div class="swiper-slide">Slide 4</div>
+                                    <div class="swiper-slide">Slide 5</div>
+                                    <div class="swiper-slide">Slide 6</div>
+                                    <div class="swiper-slide">Slide 7</div>
+                                    <div class="swiper-slide">Slide 8</div>
+                                    <div class="swiper-slide">Slide 9</div>
+                                </div>
+                                <div class="swiper-pagination"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -111,4 +144,24 @@
     </section>
     {{--social section--}}
     <x-Footer />
+    @section('extrajscdns')
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    @endsection
+    @section('extrajs')
+    <script>
+        $(document).ready(function() {
+            var swiper = new Swiper(".mySwiper", {
+                slidesPerView: 3,
+                grid: {
+                    rows: 2,
+                },
+                spaceBetween: 30,
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+            });
+        });
+    </script>
+    @endsection
 </x-DefaultLayout>

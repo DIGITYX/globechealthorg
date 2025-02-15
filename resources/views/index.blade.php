@@ -164,9 +164,11 @@
         <div class="container-fluid p-5">
             <div class="row">
                 <div class="col-md-12">
-                    <div class="card border-0 py-2 mb-5 no-radius">
+                    <div class="card border-0 py-2 mb-5 no-radius" style="background-color: #7a0202;">
                         <div class="card-body">
-                            <h2 class="fw-bold fze-4 main-font text-center text-capitalize">trending courses</h2>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h2 class="fw-bold fze-4 second-font text-capitalize">trending courses</h2>
+                            </div>
                         </div>
                     </div>
                     <div class="row our-courses">

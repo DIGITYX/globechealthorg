@@ -53,11 +53,17 @@
         #trending-courses .slick-next {
             top: -10vh;
             right: 3vh;
+            height: 35px;
+            width: 35px;
+            background-color: #fbd13a;
         }
 
         #trending-courses .slick-prev {
             top: -10vh;
             left: 89.5vw;
+            height: 35px;
+            width: 35px;
+            background-color: #fbd13a;
         }
 
         /* tranding-courses end */

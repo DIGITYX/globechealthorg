@@ -162,6 +162,10 @@
             var swiper = new Swiper(".Gallery", {
                 slidesPerView: 3,
                 loop: true,
+                autoplay: {
+                    delay: 2500,
+                    disableOnInteraction: false,
+                },
                 grid: {
                     rows: 2,
                 },

@@ -60,7 +60,7 @@
 
         #trending-courses .slick-prev {
             top: -10vh;
-            left: 87.5vw;
+            left: 88vw;
             height: 35px;
             width: 35px;
             background-color: #fbd13a;

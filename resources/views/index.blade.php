@@ -68,7 +68,7 @@
             border: 1px solid #fbd13a;
         }
 
-        #trending-courses .trending-courses{
+        #trending-courses .trending-courses {
             height: 50vh;
             width: 100%;
         }
@@ -206,9 +206,12 @@
                     </div>
                     <div class="row our-courses">
                         <div class="col">
-                            <div class="card border-0" style="background-color: #7a0202;">
-                                <div class="card-body p-0">
-                                    <img src="{{ asset('assets/images/566.jpg') }}" alt="course-1" class="trending-courses">
+                            <div class="card">
+                                <img src="{{ asset('assets/images/566.jpg') }}" class="card-img-top" alt="courses-1">
+                                <div class="card-body">
+                                    <h5 class="card-title">Card title</h5>
+                                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                    <a href="#" class="btn btn-primary">Go somewhere</a>
                                 </div>
                             </div>
                         </div>

@@ -167,14 +167,42 @@
                     <div class="card border-0 py-2 mb-5 no-radius" style="background-color: #fbd13a;">
                         <div class="card-body">
                             <h2 class="fw-bold fze-4 main-font text-center text-capitalize">trending courses</h2>
-                            <div class="row our-courses">
-                                <div class="col">
-
+                        </div>
+                    </div>
+                    <div class="row our-courses">
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-body">
+                                    This is some text within a card body.
                                 </div>
-                                <div class="col"></div>
-                                <div class="col"></div>
-                                <div class="col"></div>
-                                <div class="col"></div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-body">
+                                    This is some text within a card body.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-body">
+                                    This is some text within a card body.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-body">
+                                    This is some text within a card body.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-body">
+                                    This is some text within a card body.
+                                </div>
                             </div>
                         </div>
                     </div>

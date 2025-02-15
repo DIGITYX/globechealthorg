@@ -246,10 +246,8 @@
             let WindoValue = $(document).scrollTop();
 
             $(window).scroll(function() {
-                if (WindoValue < 1) {
+                if (WindoValue <= 20) {
                     $('._all-courses-pannel').hide();
-                } else {
-                    $('._all-courses-pannel').show();
                 }
             });
 

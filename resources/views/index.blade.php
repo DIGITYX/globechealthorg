@@ -31,7 +31,7 @@
         #social .swiper-slide {
             text-align: center;
             background: #fff;
-            height: calc((100% - 140px) / 2) !important;
+            height: calc((100% - 180px) / 2) !important;
         }
 
         /* welcome end */

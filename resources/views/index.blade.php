@@ -212,7 +212,7 @@
                     </div>
                     <div class="row our-courses">
                         <div class="col">
-                            <div class="card rounded-4" style="height: 50vh;">
+                            <div class="card rounded-4 overflow-hidden" style="height: 50vh;">
                                 <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img" alt="courses-1">
                                 <div class="card-body">
                                     <h5 class="card-title">Card title</h5>

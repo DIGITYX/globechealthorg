@@ -212,7 +212,7 @@
                     </div>
                     <div class="row our-courses">
                         <div class="col p-2 pb-4">
-                            <div class="card rounded-2 rounded-bottom-0 overflow-hidden border-bottom-0 shadow p-2" style="height: 55vh; background-color: #7a020224; border-top: 1px solid #7a0202; border-inline:  1px solid #7a0202;">
+                            <div class="card rounded-2 overflow-hidden border-bottom-0 shadow p-2" style="height: 55vh; background-color: #7a020224; border: 1px solid #7a020254;">
                                 <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
                                 <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
                                     <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>

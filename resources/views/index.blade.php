@@ -120,7 +120,7 @@
                             <h2 class="fw-bold fze-4 main-font text-capitalize">take a campus tour<i class="fa-solid fa-angles-right ms-2"></i></h2>
                         </div>
                     </div>
-                    <div class="swiper mySwiper">
+                    <div class="swiper Gallery">
                         <div class="swiper-wrapper">
                             <div class="swiper-slide">Slide 1</div>
                             <div class="swiper-slide">Slide 2</div>
@@ -134,7 +134,26 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6"></div>
+                <div class="col-md-6">
+                    <div class="card border-0 py-2 mb-5 no-radius" style="background-color: #fbd13a; clip-path: polygon(0% 0%, 95% 0%, 100% 55%, 0% 985%);">
+                        <div class="card-body">
+                            <h2 class="fw-bold fze-4 main-font text-capitalize">take a campus tour<i class="fa-solid fa-angles-right ms-2"></i></h2>
+                        </div>
+                    </div>
+                    <div class="swiper Gallery">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">Slide 1</div>
+                            <div class="swiper-slide">Slide 2</div>
+                            <div class="swiper-slide">Slide 3</div>
+                            <div class="swiper-slide">Slide 4</div>
+                            <div class="swiper-slide">Slide 5</div>
+                            <div class="swiper-slide">Slide 6</div>
+                            <div class="swiper-slide">Slide 7</div>
+                            <div class="swiper-slide">Slide 8</div>
+                            <div class="swiper-slide">Slide 9</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -146,7 +165,7 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-            var swiper = new Swiper(".mySwiper", {
+            var swiper = new Swiper(".Gallery", {
                 slidesPerView: 3,
                 loop: true,
                 grid: {

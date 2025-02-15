@@ -69,7 +69,7 @@
         }
 
         #trending-courses .trending-courses{
-            height: 30vh;
+            height: 50vh;
             width: 100%;
         }
 

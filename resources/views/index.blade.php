@@ -214,9 +214,9 @@
                         <div class="col pe-2">
                             <div class="card rounded-2 overflow-hidden border-0 shadow p-2" style="height: 55vh;">
                                 <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
-                                <div class="card-body px-0 d-flex align-items-center rounded-2" style="background-color: #7a0202;">
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500">Explore</a>
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500">Buy now</a>
+                                <div class="card-body px-0 d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
+                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50">Explore</a>
+                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50">Buy now</a>
                                 </div>
                             </div>
                         </div>

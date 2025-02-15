@@ -148,6 +148,7 @@
         $(document).ready(function() {
             var swiper = new Swiper(".mySwiper", {
                 slidesPerView: 3,
+                loop: true,
                 grid: {
                     rows: 2,
                 },

@@ -9,6 +9,11 @@
     <title>@if($subheading){{ $subheading }} -@endif {{ config('app.name') }}</title>
     <link rel="shortcut icon" href="{{ asset('assets/images/logo.png') }}" type="image/x-icon">
 
+
+    {{--extra css cdns--}}
+    @yield('extracsscdns')
+    {{--extra css cdns--}}
+
     {{--bootstrap css cdn--}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     {{--bootstrap css cdn--}}
@@ -32,10 +37,6 @@
     {{--bootstrap icons cdn--}}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     {{--bootstrap icons cdn--}}
-
-    {{--extra css cdns--}}
-    @yield('extracsscdns')
-    {{--extra css cdns--}}
 
     {{--pagecss--}}
     <style>
@@ -119,11 +120,11 @@
             font-size: 3vh;
         }
 
-        .fze-3{
+        .fze-3 {
             font-size: 3.5vh;
         }
 
-        .fze-4{
+        .fze-4 {
             font-size: 4vh;
         }
 

@@ -320,7 +320,7 @@
                 $(this).css({
                     'background-color': '#fbd13a',
                     'border-color': '#7a0202'
-                }).siblings().css({
+                }).closest('.slick-arrow').css({
                     'background-color': '#7a0202',
                     'border-color': '#fbd13a'
                 });

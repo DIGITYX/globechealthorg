@@ -250,9 +250,9 @@
                     $('._all-courses-pannel').hide();
                 }
             });
-            $('._dropdown-menu').hide();
-            $(document).on('click', '._dropdown', function(){
-                $(this).closest('div').find('._dropdown-menu').toggle();
+            $('._customdropdown-menu').hide();
+            $(document).on('click', '._customdropdown', function(){
+                $(this).closest('div').find('._customdropdown-menu').toggle();
             });
         });
     </script>

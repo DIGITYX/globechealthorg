@@ -252,8 +252,8 @@
             });
             $('._customdropdown-menu').hide();
             $(document).on('click', '._customdropdown', function() {
-                $(this).siblings('._customdropdown').find('._customdropdown-menu').slideUp();
                 $(this).find('._customdropdown-menu').toggle();
+                $(this).siblings('._customdropdown').find('._customdropdown-menu').hide();
             });
 
 

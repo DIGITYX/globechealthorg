@@ -11,17 +11,19 @@
                 <div class="col-md-8">
                     <div class="card-body p-0">
                         <div class="row">
+                            @foreach(array_chunk($menuitems, 5) as $chunk)
                             <div class="col">
                                 <div class="card bg-transparent border-0">
                                     <div class="card-body p-0">
                                         <ul class="list-group list-group-flush">
-                                            @foreach($menuitems as $menuitem)
+                                            @foreach($chunk as $menuitem)
                                             <li class="list-group-item">{{ $menuitem }}</li>
                                             @endforeach
                                         </ul>
                                     </div>
                                 </div>
                             </div>
+                            @endforeach
                         </div>
                     </div>
                 </div>

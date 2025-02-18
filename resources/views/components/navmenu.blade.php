@@ -15,7 +15,7 @@
                             <div class="col px-2">
                                 <div class="card bg-transparent border-0">
                                     <div class="card-body p-0">
-                                        <ul class="list-group list-group-flush">
+                                        <ul class="list-group">
                                             @foreach($chunk as $menuitem)
                                             <li class="list-group-item text-capitalize fze main-font font-500">{{ $menuitem }}</li>
                                             @endforeach

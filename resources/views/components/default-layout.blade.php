@@ -256,11 +256,12 @@
                 $(this).siblings('._customdropdown').find('._customdropdown-menu').fadeOut();
             });
 
-            $(document).on('mouseleave', '._customdropdown', function() {
-                if (!$(e.target).closest('.navbar, ._customdropdown, ._customdropdown-menu').length) {
+            $(document).on('mouseleave', '._customdropdown', function(event) {
+                if (!$(event.target).closest('.navbar, ._customdropdown, ._customdropdown-menu').length) {
                     $('._customdropdown-menu').hide();
                 }
             });
+
 
         });
     </script>

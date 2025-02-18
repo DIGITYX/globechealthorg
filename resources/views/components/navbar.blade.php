@@ -46,7 +46,7 @@
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             about us
                         </a>
-                        <x-Navmenu menuitems="['about-us', 'find-us']"/>
+                        <x-Navmenu :menuitems="['about-us', 'find-us']" />
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">

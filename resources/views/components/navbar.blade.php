@@ -52,7 +52,7 @@
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             academics
                         </a>
-                        <x-Navmenu :menuitems="['aca', '2']"/>
+                        <x-Navmenu :menuitems="['aca', '2', '3', '4', '5', '6', '7']"/>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">

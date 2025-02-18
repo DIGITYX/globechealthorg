@@ -12,7 +12,7 @@
                     <div class="card-body p-0">
                         <div class="row">
                             @foreach(array_chunk($menuitems, 5) as $chunk)
-                            <div class="col">
+                            <div class="col px-2">
                                 <div class="card bg-transparent border-0">
                                     <div class="card-body p-0">
                                         <ul class="list-group list-group-flush">

@@ -283,7 +283,7 @@
         <div class="container-fluid p-5 ps-2">
             <div class="card mb-3 border-0 bg-transparent">
                 <div class="row g-0 align-items-center">
-                    <div class="col-md-1">
+                    <div class="col-md-1" style="background-color: #fbd13a;">
                         <h2 class="fw-bold fze-4 main-font text-capitalize float-start" style="transform: rotate(-90deg);">videos</h2>
                     </div>
                     <div class="col-md-11">

@@ -46,7 +46,7 @@
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             about us
                         </a>
-                        <x-Navmenu :menuitems="['about-us', 'find-us']"/>
+                        <x-Navmenu :menuitems="['who we are', 'our vision & mission', 'director message', 'why choose us?', 'Accreditations & Affiliations', 'Student Success Stories', 'Our Facilities', 'Quality Policy', 'Social Responsibility', 'Careers & Opportunities']"/>
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">

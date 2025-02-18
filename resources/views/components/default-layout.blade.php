@@ -166,6 +166,12 @@
             height: 10vh;
         }
 
+        .navbar .menu-img{
+            height: 20vh;
+            width: 100%;
+            object-fit: contain;
+        }
+
         footer .web-font-2 {
             color: #FBD13A;
         }

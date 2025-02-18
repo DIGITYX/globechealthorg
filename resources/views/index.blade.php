@@ -283,41 +283,41 @@
         <div class="container-fluid p-5">
             <div class="card mb-3">
                 <div class="row g-0">
-                    <div class="col-md-2">
-
+                    <div class="col-md-1">
+                        <h2 class="fw-bold fze-4 main-font text-capitalize">videos</h2>
                     </div>
-                    <div class="col-md-10">
+                    <div class="col-md-11">
                         <div class="card-body">
                             <div class="row videos">
-                                <div class="col">
+                                <div class="col m-2">
                                     <div class="card">
                                         <div class="card-body">
                                             This is some text within a card body.
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col">
+                                <div class="col m-2">
                                     <div class="card">
                                         <div class="card-body">
                                             This is some text within a card body.
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col">
+                                <div class="col m-2">
                                     <div class="card">
                                         <div class="card-body">
                                             This is some text within a card body.
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col">
+                                <div class="col m-2">
                                     <div class="card">
                                         <div class="card-body">
                                             This is some text within a card body.
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col">
+                                <div class="col m-2">
                                     <div class="card">
                                         <div class="card-body">
                                             This is some text within a card body.

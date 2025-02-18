@@ -283,8 +283,8 @@
         <div class="container-fluid px-0">
             <div class="card border-0" style="background-color: #F9EFC8;">
                 <div class="row g-0 align-items-center">
-                    <div class="col-md-2 px-2 py-5" style="background-color: #fbd13a;">
-                        <h2 class="fw-bold fze-4 main-font text-capitalize float-start">popular stories</h2>
+                    <div class="col-md-2 py-5" style="background-color: #fbd13a;">
+                        <h2 class="fw-bold fze-4 main-font text-capitalize text-center">popular stories</h2>
                     </div>
                     <div class="col-md-10 pe-5">
                         <div class="card-body">

@@ -281,7 +281,7 @@
     {{--videos start--}}
     <section id="videos">
         <div class="container-fluid p-5">
-            <div class="card mb-3">
+            <div class="card mb-3 border-0 bg-transparent">
                 <div class="row g-0">
                     <div class="col-md-1">
                         <h2 class="fw-bold fze-4 main-font text-capitalize">videos</h2>
@@ -290,35 +290,35 @@
                         <div class="card-body">
                             <div class="row videos">
                                 <div class="col p-2">
-                                    <div class="card">
+                                    <div class="card border-0 bg-transparent shadow-sm">
                                         <div class="card-body">
                                             This is some text within a card body.
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col p-2">
-                                    <div class="card">
+                                    <div class="card border-0 bg-transparent shadow-sm">
                                         <div class="card-body">
                                             This is some text within a card body.
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col p-2">
-                                    <div class="card">
+                                    <div class="card border-0 bg-transparent shadow-sm">
                                         <div class="card-body">
                                             This is some text within a card body.
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col p-2">
-                                    <div class="card">
+                                    <div class="card border-0 bg-transparent shadow-sm">
                                         <div class="card-body">
                                             This is some text within a card body.
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col p-2">
-                                    <div class="card">
+                                    <div class="card border-0 bg-transparent shadow-sm">
                                         <div class="card-body">
                                             This is some text within a card body.
                                         </div>

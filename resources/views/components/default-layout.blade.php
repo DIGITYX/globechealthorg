@@ -166,7 +166,7 @@
             height: 10vh;
         }
 
-        .navbar .menu-img{
+        .navbar .menu-img {
             height: 25vh;
             width: 100%;
             object-fit: cover;
@@ -262,6 +262,9 @@
                 $(this).siblings('._customdropdown').find('._customdropdown-menu').hide();
             });
 
+            $(document).on('click', function() {
+                $('._customdropdown-menu').hide();
+            });
 
         });
     </script>

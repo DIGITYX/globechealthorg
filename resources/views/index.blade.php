@@ -289,35 +289,35 @@
                     <div class="col-md-11">
                         <div class="card-body">
                             <div class="row videos">
-                                <div class="col m-2">
+                                <div class="col p-2">
                                     <div class="card">
                                         <div class="card-body">
                                             This is some text within a card body.
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col m-2">
+                                <div class="col p-2">
                                     <div class="card">
                                         <div class="card-body">
                                             This is some text within a card body.
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col m-2">
+                                <div class="col p-2">
                                     <div class="card">
                                         <div class="card-body">
                                             This is some text within a card body.
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col m-2">
+                                <div class="col p-2">
                                     <div class="card">
                                         <div class="card-body">
                                             This is some text within a card body.
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col m-2">
+                                <div class="col p-2">
                                     <div class="card">
                                         <div class="card-body">
                                             This is some text within a card body.

@@ -230,6 +230,10 @@
     <script>
         $(document).ready(function() {
             $('._all-courses-pannel').hide();
+            $('.navbar-expand-lg').find('#_all-courses-dropdown').on('mouseover', function() {
+                $('._all-courses-pannel').show();
+                $('.navbar-expand-lg').find('.dropdown-menu').removeClass('show');
+            });
 
             $('._all-courses-pannel').find('._close').on('click', function() {
                 $('._all-courses-pannel').hide();
@@ -244,14 +248,9 @@
             $(window).scroll(function() {
                 if (WindoValue <= 20) {
                     $('._all-courses-pannel').hide();
-                } else {
-                    $('.navbar-expand-lg').find('#_all-courses-dropdown').on('mouseover', function() {
-                        $('._all-courses-pannel').show();
-                        $('.navbar-expand-lg').find('.dropdown-menu').removeClass('show');
-                    });
                 }
             });
-
+            $(document).find('._dropdown-menu').hide();
 
         });
     </script>

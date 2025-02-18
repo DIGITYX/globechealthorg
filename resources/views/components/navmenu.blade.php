@@ -4,7 +4,7 @@
     <div class="card-body p-0">
         <div class="card border-0 bg-transparent">
             <div class="row g-0">
-                <div class="col-md-4" style="border-right: 2px solid #7a0202;">
+                <div class="col-md-4">
                     <img src="https://img.freepik.com/free-photo/creative-people-working-office_23-2147656715.jpg" class="img-fluid menu-img p-2 shadow-sm" alt="menu-img">
                 </div>
                 @if($menuitems)

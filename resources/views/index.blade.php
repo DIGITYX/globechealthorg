@@ -24,6 +24,13 @@
 
         /* welcome end */
 
+        /* welcome-class start */
+        .welcome {
+            background-color: #1B6F1B;
+        }
+
+        /* welcome-class end */
+
         /* social start */
         #social {
             background-color: #F9EFC8;
@@ -98,6 +105,14 @@
     {{--main content end--}}
 
     {{--welcome section--}}
+    <section class="welcome">
+        <div class="container-fluid p-5">
+            <h2 class="text-center second-font fw-bold fze-4">welcome to globe allied healthcare skill council</h2>
+        </div>
+    </section>
+    {{--welcome section--}}
+
+    {{--details section--}}
     <section id="welcome">
         <div class="container-fluid p-5">
             <div class="card border-0 bg-transparent">
@@ -153,7 +168,7 @@
             </div>
         </div>
     </section>
-    {{--welcome section--}}
+    {{--details section--}}
 
     {{--social section--}}
     <section id="social">

@@ -42,7 +42,7 @@
                     <li class="nav-item">
                         <a class="nav-link main-font font-500 text-capitalize fze" id="_all-courses-dropdown" href="javascript:void(0)"><i class="bi bi-columns-gap me-2"></i>All courses</a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item dropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             about us
                         </a>

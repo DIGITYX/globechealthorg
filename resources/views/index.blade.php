@@ -280,7 +280,7 @@
 
     {{--videos start--}}
     <section id="videos">
-        <div class="container-fluid p-5 ps-2">
+        <div class="container-fluid">
             <div class="card border-0" style="background-color: #fbd13a;">
                 <div class="row g-0 align-items-center">
                     <div class="col-md-1">

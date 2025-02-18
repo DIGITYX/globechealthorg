@@ -251,10 +251,15 @@
                 }
             });
             $('._customdropdown-menu').hide();
-            $(document).on('mouseover', '._customdropdown', function() {
-                $(this).find('._customdropdown-menu').fadeToggle();
-                $(this).siblings('._customdropdown').find('._customdropdown-menu').hide();
+            $(document).on('mouseenter', '._customdropdown', function() {
+                $(this).find('._customdropdown-menu').fadeIn(); // Show the dropdown
+                $(this).siblings('._customdropdown').find('._customdropdown-menu').fadeOut(); // Hide other dropdowns
             });
+
+            $(document).on('mouseleave', '._customdropdown', function() {
+                $(this).find('._customdropdown-menu').fadeOut(); // Hide the dropdown when the mouse leaves
+            });
+
         });
     </script>
     {{--js--}}

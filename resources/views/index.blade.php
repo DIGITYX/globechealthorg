@@ -284,7 +284,7 @@
             <div class="card border-0" style="background-color: #F9EFC8;">
                 <div class="row g-0 align-items-center">
                     <div class="col-md-2 py-5 d-flex justify-content-center align-items-center" style="background-color: #fbd13a;">
-                        <h2 class="fw-bold fze-4 main-font text-capitalize">popular <br>stories</h2>
+                        <h2 class="fw-bold fze-4 main-font text-capitalize">popular <br><span class="font-s-2">stories</span></h2>
                     </div>
                     <div class="col-md-10 pe-5">
                         <div class="card-body">

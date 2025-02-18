@@ -1,13 +1,32 @@
 @props(['menuitems' => []])
 
 <div class="card w-100 position-absolute start-0 nav-menu no-radius border-0 shadow _customdropdown-menu z-0" style="margin-top: 4vh; height: 25vh;">
-    <div class="card-body">
-        @if($menuitems)
-            <ul>
-                @foreach($menuitems as $menuitem)
-                    <li>{{ $menuitem }}</li>
-                @endforeach
-            </ul>
-        @endif
+    <div class="card-body p-0">
+        <div class="card border-0 bg-transparent">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="..." class="img-fluid rounded-start" alt="...">
+                </div>
+                @if($menuitems)
+                <div class="col-md-8">
+                    <div class="card-body p-0">
+                        <div class="row">
+                            <div class="col">
+                                <div class="card bg-transparent border-0">
+                                    <div class="card-body p-0">
+                                        <ul class="list-group list-group-flush">
+                                            @foreach($menuitems as $menuitem)
+                                            <li class="list-group-item">{{ $menuitem }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @endif
+            </div>
+        </div>
     </div>
 </div>

@@ -17,7 +17,7 @@
                                     <div class="card-body p-0">
                                         <ul class="list-group list-group-flush">
                                             @foreach($chunk as $menuitem)
-                                            <li class="list-group-item">{{ $menuitem }}</li>
+                                            <li class="list-group-item text-capitalize fze-1 main-font font-500">{{ $menuitem }}</li>
                                             @endforeach
                                         </ul>
                                     </div>

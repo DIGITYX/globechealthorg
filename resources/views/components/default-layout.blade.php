@@ -251,15 +251,7 @@
                 }
             });
             $('._dropdown-menu').hide();
-            $('._dropdown').on('click', function(event) {
-                event.stopPropagation();
-                $('._dropdown-menu').not($(this).next('._dropdown-menu')).hide();
-                $(this).next('._dropdown-menu').toggle();
-            });
-
-            $(document).on('click', function() {
-                $('._dropdown-menu').hide();
-            });
+            
         });
     </script>
     {{--js--}}

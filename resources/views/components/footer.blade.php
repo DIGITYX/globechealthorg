@@ -73,18 +73,18 @@
             <div class="col-md-3">
                 <div class="card border-0 bg-transparent d-flex justify-content-center align-items-center">
                     <div class="card-body">
-                        <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">Quick Links</h4>
+                        <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">Activities</h4>
                         <ul class="ps-0">
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">digital liabrary</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">skills</a></li>
-                            <li class="fze text-uppercase mb-2"><a href="javascript:void(0)" class="text-light">faq</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">privacy policy</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">disclaimer</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">terms & conditions</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">refund & cancellation policy</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">students welfare</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">feedback & suggestion</a></li>
-                            <li class="fze text-capitalize"><a href="javascript:void(0)" class="text-light">complainet box</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Workshops & Training</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Seminars & Webinars</a></li>
+                            <li class="fze text-uppercase mb-2"><a href="javascript:void(0)" class="text-light">Industry Collaborations</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Research & Innovation</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Community Outreach Programs</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Social Welfare Activities</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Skill Development Camps</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Cultural & Sports Activities</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Awareness Programs</a></li>
+                            <li class="fze text-capitalize"><a href="javascript:void(0)" class="text-light">Annual Events & Celebrations</a></li>
                         </ul>
                     </div>
                 </div>

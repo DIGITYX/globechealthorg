@@ -251,7 +251,7 @@
                 }
             });
             $(document).find('._dropdown-menu').hide();
-            $(document).find('._dropdown').on('mouseover', function(){
+            $(document).find('._dropdown').on('click', function(){
                 $(this).closest('._dropdown-menu').show();
             });
         });

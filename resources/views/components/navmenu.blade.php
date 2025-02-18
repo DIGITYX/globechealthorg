@@ -1,6 +1,6 @@
 @props(['menuitems' => []])
 
-<div class="card w-100 position-absolute start-0 nav-menu no-radius border-0 shadow _customdropdown-menu" style="margin-top: 4vh;">
+<div class="card w-100 position-absolute start-0 nav-menu no-radius border-0 shadow _customdropdown-menu z-0" style="margin-top: 4vh;">
     <div class="card-body">
         @if($menuitems)
             <ul>

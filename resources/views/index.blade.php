@@ -281,12 +281,12 @@
     {{--videos start--}}
     <section id="videos">
         <div class="container-fluid px-0">
-            <div class="card border-0 p-5" style="background-color: #fbd13a;">
+            <div class="card border-0 py-5 pe-5" style="background-color: #fbd13a;">
                 <div class="row g-0 align-items-center">
-                    <div class="col-md-1">
+                    <div class="col-md-2 px-5">
                         <h2 class="fw-bold fze-4 main-font text-capitalize float-start">popular stories</h2>
                     </div>
-                    <div class="col-md-11">
+                    <div class="col-md-10">
                         <div class="card-body">
                             <div class="row videos">
                                 <div class="col p-2">

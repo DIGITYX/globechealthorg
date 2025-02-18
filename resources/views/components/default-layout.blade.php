@@ -262,6 +262,10 @@
                 $(this).siblings('._customdropdown').find('._customdropdown-menu').hide();
             });
 
+            $('body').on('click', function() {
+                $('._customdropdown-menu').hide();
+            });
+
         });
     </script>
     {{--js--}}

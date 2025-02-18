@@ -77,7 +77,7 @@
                         <ul class="ps-0">
                             <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Workshops & Training</a></li>
                             <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Seminars & Webinars</a></li>
-                            <li class="fze text-uppercase mb-2"><a href="javascript:void(0)" class="text-light">Industry Collaborations</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Industry Collaborations</a></li>
                             <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Research & Innovation</a></li>
                             <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Community Outreach Programs</a></li>
                             <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Social Welfare Activities</a></li>

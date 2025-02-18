@@ -262,10 +262,6 @@
                 $(this).siblings('._customdropdown').find('._customdropdown-menu').hide();
             });
 
-            $(document).on('click', function() {
-                $('._customdropdown-menu').hide();
-            });
-
         });
     </script>
     {{--js--}}

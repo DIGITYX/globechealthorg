@@ -167,9 +167,9 @@
         }
 
         .navbar .menu-img{
-            height: 20vh;
+            height: 25vh;
             width: 100%;
-            object-fit: contain;
+            object-fit: cover;
         }
 
         footer .web-font-2 {

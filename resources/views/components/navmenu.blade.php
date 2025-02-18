@@ -1,6 +1,6 @@
 @props(['menuitems' => []])
 
-<div class="card w-100 position-absolute start-0 nav-menu no-radius border-0 shadow _customdropdown-menu z-0" style="margin-top: 4vh; height: 28vh;">
+<div class="card w-100 position-absolute start-0 nav-menu no-radius border-0 shadow _customdropdown-menu z-0" style="margin-top: 4vh; height: 27vh;">
     <div class="card-body p-0">
         <div class="card border-0 bg-transparent">
             <div class="row g-0">

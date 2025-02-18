@@ -257,7 +257,9 @@
             });
 
             $(document).on('mouseleave', '._customdropdown', function() {
-                $(this).find('._customdropdown-menu').fadeOut(); // Hide the dropdown when the mouse leaves
+                if (!$(e.target).closest('._customdropdown').length) {
+                    $('._customdropdown-menu').hide();
+                }
             });
 
         });

@@ -252,7 +252,7 @@
             });
             $('._dropdown-menu').hide();
             $(document).on('click', '._dropdown', function(){
-                $(this).closest().find('._dropdown-menu').toggle();
+                $(this).closest('div').find('._dropdown-menu').toggle();
             });
         });
     </script>

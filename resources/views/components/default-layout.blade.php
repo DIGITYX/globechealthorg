@@ -167,7 +167,7 @@
         }
 
         .navbar .menu-img {
-            height: 2vh;
+            height: 27vh;
             width: 100%;
             object-fit: cover;
         }

@@ -76,7 +76,7 @@
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             media
                         </a>
-                        <x-Navmenu :menuitems="['Accreditations & Recognitions', 'Online Affiliation', 'Affiliation Process', 'Affiliated Institutes', 'Campus & Facilities', 'Research & Development', 'Governance & Policies', 'Industry Collaborations', 'Innovation & Incubation Center', 'Events & Conferences']" />
+                        <x-Navmenu :menuitems="['Latest News & Announcements', 'Video Gallery', 'Photo Gallery', 'Press & Media Coverage', 'Live Events & Webinars', 'Public Notices & Circulars', 'Publications & Research Papers', 'Social Media Highlights', 'Infographics & Reports', 'Student & Alumni Spotlight']" />
                     </li>
                     <li class="nav-item">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button">

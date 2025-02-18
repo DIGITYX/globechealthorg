@@ -31,9 +31,6 @@
             </div>
         </div>
     </div>
-    <div id="contact-area">
-
-    </div>
     <nav class="navbar navbar-expand-lg" style="background-color: #fbd13a42;">
         <div class="container-fluid px-3">
             <a class="navbar-brand" href="{{ url('/') }}"><img src="{{ asset('assets/images/logo.png') }}" alt="" class="web-logo"></a>
@@ -45,15 +42,11 @@
                     <li class="nav-item">
                         <a class="nav-link main-font font-500 text-capitalize fze" id="_all-courses-dropdown" href="javascript:void(0)"><i class="bi bi-columns-gap me-2"></i>All courses</a>
                     </li>
-                    <li class="nav-item dropdown">
+                    <li class="nav-item">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             about us
                         </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="javascript:void(0)">Action</a></li>
-                            <li><a class="dropdown-item" href="javascript:void(0)">Another action</a></li>
-                            <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
-                        </ul>
+                        <x-Navmenu />
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">

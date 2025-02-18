@@ -46,25 +46,21 @@
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             about us
                         </a>
-                        <x-Navmenu :menuitems="['who we are', 'our vision & mission', 'director message', 'why choose us?', 'Accreditations & Affiliations', 'Student Success Stories', 'Our Facilities', 'Quality Policy', 'Social Responsibility', 'Careers & Opportunities']"/>
+                        <x-Navmenu :menuitems="['who we are', 'our vision & mission', 'director message', 'why choose us?', 'Accreditations & Affiliations', 'Student Success Stories', 'Our Facilities', 'Quality Policy', 'Social Responsibility', 'Careers & Opportunities']" />
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             academics
                         </a>
-                        <x-Navmenu :menuitems="['Programs & Courses', 'Admission Process', 'Internationalization Strategy', 'Faculty & Mentors', 'Global Connect', 'Internships & Practical Training', 'Research & Innovation', 'Student Resources', 'Certifications & Examinations', 'Alumni Network']"/>
+                        <x-Navmenu :menuitems="['Programs & Courses', 'Admission Process', 'Internationalization Strategy', 'Faculty & Mentors', 'Global Connect', 'Internships & Practical Training', 'Research & Innovation', 'Student Resources', 'Certifications & Examinations', 'Alumni Network']" />
                     </li>
-                    <li class="nav-item dropdown">
+                    <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            student zone
+                            Student Support
                         </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="javascript:void(0)">Action</a></li>
-                            <li><a class="dropdown-item" href="javascript:void(0)">Another action</a></li>
-                            <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
-                        </ul>
+                        <x-Navmenu :menuitems="['Academic Guidance & Career Advisor', 'Earn While You Learn', 'Internships & Placements', 'Scholarships & Financial Aid', 'Student Portal', 'Anti Ragging Policy', 'Health & Wellbeing Services', 'Grievances', 'Enrollment Verification', 'FAQs & Help Center']" />
                     </li>
-                    <li class="nav-item dropdown">
+                    <li class="nav-item">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             institute zone
                         </a>
@@ -74,7 +70,7 @@
                             <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item dropdown">
+                    <li class="nav-item">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             member zone
                         </a>
@@ -84,7 +80,7 @@
                             <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item dropdown">
+                    <li class="nav-item">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             activities
                         </a>
@@ -94,7 +90,7 @@
                             <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item dropdown">
+                    <li class="nav-item">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             media
                         </a>
@@ -104,7 +100,7 @@
                             <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item dropdown">
+                    <li class="nav-item">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             placement
                         </a>
@@ -114,7 +110,7 @@
                             <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item dropdown">
+                    <li class="nav-item">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button">
                             blog
                         </a>

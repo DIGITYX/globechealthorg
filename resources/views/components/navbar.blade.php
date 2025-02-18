@@ -68,15 +68,15 @@
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            media
-                        </a>
-                        <x-Navmenu :menuitems="['Accreditations & Recognitions', 'Online Affiliation', 'Affiliation Process', 'Affiliated Institutes', 'Campus & Facilities', 'Research & Development', 'Governance & Policies', 'Industry Collaborations', 'Innovation & Incubation Center', 'Events & Conferences']" />
-                    </li>
-                    <li class="nav-item _customdropdown">
-                        <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             placement
                         </a>
                         <x-Navmenu :menuitems="['Career Opportunities', 'Placement Process', 'Capacity Development & Skill Enhancement Initiatives', 'Hiring Partners & Hospitals', 'Industries Institute Partnership Cell', 'Placement Statistics', 'Internship Programs', 'Entrepreneurship Development Cell', 'Success Stories', 'Industry Connect & Networking', 'International Job Opportunities', 'Employer Registration']" />
+                    </li>
+                    <li class="nav-item _customdropdown">
+                        <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            media
+                        </a>
+                        <x-Navmenu :menuitems="['Accreditations & Recognitions', 'Online Affiliation', 'Affiliation Process', 'Affiliated Institutes', 'Campus & Facilities', 'Research & Development', 'Governance & Policies', 'Industry Collaborations', 'Innovation & Incubation Center', 'Events & Conferences']" />
                     </li>
                     <li class="nav-item">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button">

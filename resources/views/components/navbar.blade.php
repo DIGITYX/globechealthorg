@@ -48,15 +48,11 @@
                         </a>
                         <x-Navmenu :menuitems="['about-us', 'find-us']"/>
                     </li>
-                    <li class="nav-item dropdown">
+                    <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             academics
                         </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="javascript:void(0)">Action</a></li>
-                            <li><a class="dropdown-item" href="javascript:void(0)">Another action</a></li>
-                            <li><a class="dropdown-item" href="javascript:void(0)">Something else here</a></li>
-                        </ul>
+                        <x-Navmenu :menuitems="['aca', '2']"/>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">

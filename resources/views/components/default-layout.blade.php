@@ -250,16 +250,15 @@
                     $('._all-courses-pannel').hide();
                 }
             });
-            $('._customdropdown-menu').hide();
+            $('._customdropdown-menu').hide(); // Hide all dropdowns initially
+
             $(document).on('mouseenter', '._customdropdown', function() {
-                $(this).find('._customdropdown-menu').fadeIn(); // Show the dropdown
-                $(this).siblings('._customdropdown').find('._customdropdown-menu').fadeOut(); // Hide other dropdowns
+                $(this).find('._customdropdown-menu').stop(true, true).fadeIn(); // Show the dropdown
+                $(this).siblings('._customdropdown').find('._customdropdown-menu').stop(true, true).fadeOut(); // Hide other dropdowns
             });
 
             $(document).on('mouseleave', '._customdropdown', function() {
-                if (!$(e.target).closest('._customdropdown').length) {
-                    $('._customdropdown-menu').hide();
-                }
+                $(this).find('._customdropdown-menu').stop(true, true).fadeOut(); // Hide the dropdown when mouse leaves
             });
 
         });

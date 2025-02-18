@@ -12,7 +12,7 @@
 <footer style="background-color: #7A0202;">
     <div class="container-fluid p-3">
         <div class="row">
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="card border-0 bg-transparent">
                     <div class="card-body">
                         <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">
@@ -51,10 +51,10 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="card border-0 bg-transparent d-flex justify-content-center align-items-center">
                     <div class="card-body">
-                        <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">extra links</h4>
+                        <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">Quick Links</h4>
                         <ul class="ps-0">
                             <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">digital liabrary</a></li>
                             <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">skills</a></li>
@@ -70,7 +70,26 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
+                <div class="card border-0 bg-transparent d-flex justify-content-center align-items-center">
+                    <div class="card-body">
+                        <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">Quick Links</h4>
+                        <ul class="ps-0">
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">digital liabrary</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">skills</a></li>
+                            <li class="fze text-uppercase mb-2"><a href="javascript:void(0)" class="text-light">faq</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">privacy policy</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">disclaimer</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">terms & conditions</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">refund & cancellation policy</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">students welfare</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">feedback & suggestion</a></li>
+                            <li class="fze text-capitalize"><a href="javascript:void(0)" class="text-light">complainet box</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
                 <div class="card border-0 bg-transparent d-flex float-end align-items-center">
                     <div class="card-body">
                         <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">our location</h4>

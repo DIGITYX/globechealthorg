@@ -716,8 +716,6 @@
                 dots: false,
                 arrows: false,
                 infinite: true,
-                autoplay: true,
-                autoplaySpeed: 2000,
                 speed: 300,
                 slidesToShow: 4,
                 slidesToScroll: 1,

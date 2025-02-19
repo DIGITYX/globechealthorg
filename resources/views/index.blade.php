@@ -702,6 +702,8 @@
                         <img src="https://swiperjs.com/demos/images/nature-9.jpg" />
                     </div>
                 </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
                 <div class="swiper-pagination"></div>
             </div>
         </div>

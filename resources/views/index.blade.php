@@ -320,7 +320,7 @@
                     <div class="col-md-10 pe-5">
                         <div class="card-body p-0">
                             <div class="row videos">
-                                <div class="col px-2" style="padding-top: .5vh;">
+                                <div class="col px-2" style="padding-top: .6vh;">
                                     <div class="card border-0 bg-transparent shadow-sm no-radius">
                                         <div class="card-body p-0">
                                             <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="youtube-images">

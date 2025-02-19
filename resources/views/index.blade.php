@@ -156,7 +156,7 @@
             }
 
             &:hover {
-                color: #fbd13a;
+                color: #7a0202;
 
                 &:before {
                     width: 100%;

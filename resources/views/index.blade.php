@@ -181,7 +181,7 @@
             border: 1px solid #fbd13a;
         }
 
-        #testimonials .testimonials .review-person-image{
+        #testimonials .testimonials .review-person-image {
             height: 10vh;
             width: 10vh;
             border-radius: 50%;
@@ -713,9 +713,7 @@
                                 </div>
                             </div>
                             <div class="card-body">
-                                <h5 class="card-title">Card title</h5>
-                                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                                <p class="card-text text-center fze">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                             </div>
                         </div>
                     </div>

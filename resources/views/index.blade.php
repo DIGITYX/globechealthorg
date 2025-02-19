@@ -575,6 +575,13 @@
     <section id="recognition-membership">
         <div class="container-fluid pt-3 p-5">
             <div class="row recognition">
+                <div class="col-md-12">
+                    <div class="card" style="background-color: #fbd13a;">
+                        <div class="card-body">
+                            <h2 class="fw-bold fze-4 second-font text-capitalize">recognition, membership & approvals</h2>
+                        </div>
+                    </div>
+                </div>
                 <div class="col p-3">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body">

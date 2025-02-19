@@ -1073,6 +1073,14 @@
                 },
             });
 
+            var n = 3;
+            $('#testimonials .swiper-slide').each(function(index) {
+                if ((index + 1) % n === 0) { 
+                    $(this).toggleClass('opacity-25');
+                }
+            });
+
+
         });
     </script>
     @endsection

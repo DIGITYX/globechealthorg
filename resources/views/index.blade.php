@@ -704,7 +704,7 @@
             <div class="swiper testimonials">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
-                        <div class="card border-0 shadow">
+                        <div class="card border-0 shadow p-3">
                             <div class="d-flex justify-content-center align-items-center">
                                 <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg" alt="person-img" class="review-person-image p-2 border shadow-sm me-2">
                                 <div>
@@ -712,7 +712,7 @@
                                     <h5 class="text-capitalize fze font-500 main-font">web developer</h5>
                                 </div>
                             </div>
-                            <div class="card-body">
+                            <div class="card-body p-0">
                                 <p class="card-text text-center fze">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                             </div>
                         </div>

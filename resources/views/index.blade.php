@@ -722,7 +722,7 @@
                                     <i class="fa-solid fa-star second-font fze-1 me-2"></i>
                                     <i class="fa-solid fa-star second-font fze-1"></i>
                                 </div>
-                                <i class="fa-solid fa-quote-right fze-1 main-font float-end opacity-25"></i>
+                                <i class="fa-solid fa-quote-right fze-3 main-font float-end opacity-25"></i>
                             </div>
                         </div>
                     </div>

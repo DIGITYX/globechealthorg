@@ -705,7 +705,7 @@
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
                         <div class="card border-0 shadow p-3">
-                            <div class="d-flex justify-content-center align-items-center">
+                            <div class="d-flex justify-content-center align-items-center mb-3">
                                 <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg" alt="person-img" class="review-person-image p-2 border shadow-sm me-2">
                                 <div>
                                     <h4 class="text-capitalize fze font-500 main-font mb-1">john doe</h4>

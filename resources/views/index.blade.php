@@ -116,14 +116,14 @@
             width: 100%;
         }
 
-        #training-placement #carouselExampleFade .button-wrap {
+        .button-wrap {
             height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        #training-placement #carouselExampleFade .view-more-partner {
+        .view-more-partner {
             min-width: 300px;
             min-height: 60px;
             display: inline-flex;
@@ -148,7 +148,7 @@
             padding: 10px;
         }
 
-        #training-placement #carouselExampleFade .view-more-partner::before {
+        .view-more-partner::before {
             content: '';
             border-radius: 1000px;
             min-width: calc(300px + 12px);
@@ -163,18 +163,18 @@
             transition: all .3s ease-in-out 0s;
         }
 
-        #training-placement #carouselExampleFade .view-more-partner:hover,
-        #training-placement #carouselExampleFade .view-more-partner:focus {
+        .view-more-partner:hover,
+        .view-more-partner:focus {
             color: #313133;
             transform: translateY(-6px);
         }
 
-        #training-placement #carouselExampleFade .view-more-partner:hover::before,
-        #training-placement #carouselExampleFade .view-more-partner:focus::before {
+        .view-more-partner:hover::before,
+        .view-more-partner:focus::before {
             opacity: 1;
         }
 
-        #training-placement #carouselExampleFade .view-more-partner::after {
+        .view-more-partner::after {
             content: '';
             width: 30px;
             height: 30px;
@@ -188,8 +188,8 @@
             animation: ring 1.5s infinite;
         }
 
-        #training-placement #carouselExampleFade .view-more-partner:hover::after,
-        #training-placement #carouselExampleFade .view-more-partner:focus::after {
+        .view-more-partner:hover::after,
+        .view-more-partner:focus::after {
             animation: none;
             display: none;
         }

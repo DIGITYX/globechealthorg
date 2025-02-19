@@ -1056,6 +1056,7 @@
                 ]
             });
 
+            var n = 3;
             var swiper = new Swiper(".testimonials", {
                 effect: "coverflow",
                 grabCursor: true,
@@ -1067,17 +1068,20 @@
                     depth: 100,
                     modifier: 1,
                 },
+                on: {
+                    slideChange: function() {
+                        $('#testimonials .swiper-slide').removeClass('opacity-25');
+
+                        var activeIndex = this.realIndex;
+                        if ((activeIndex + 1) % n === 0) {
+                            $('#testimonials .swiper-slide').eq(activeIndex).addClass('opacity-75');
+                        }
+                    }
+                },
                 navigation: {
                     nextEl: ".swiper-button-next",
                     prevEl: ".swiper-button-prev",
                 },
-            });
-
-            var n = 3;
-            $('#testimonials .swiper-slide').each(function(index) {
-                if ((index + 1) % n === 0) { 
-                    $(this).toggleClass('opacity-25');
-                }
             });
 
 

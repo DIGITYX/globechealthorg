@@ -573,8 +573,8 @@
 
     {{--recognitionmembership start--}}
     <section id="recognition-membership">
-        <div class="container-fluid pt-3 p-5">
-            <div class="card" style="background-color: #fbd13a;">
+        <div class="container-fluid pt-3 p-5 position-relative">
+            <div class="card border-0 position-absolute start-0 top-0" style="background-color: #fbd13a;">
                 <div class="card-body">
                     <h2 class="fw-bold fze-4 main-font text-capitalize">recognition, membership & approvals</h2>
                 </div>

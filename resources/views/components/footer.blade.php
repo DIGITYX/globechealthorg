@@ -39,7 +39,7 @@
                             <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #0077B5;"><i class="bi bi-linkedin"></i></a>
                             <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: rgb(188, 42, 141)"><i class="bi bi-instagram"></i></a>
                             <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #FF0000;"><i class="bi bi-youtube"></i></a>
-                            <a href="https://www.threads.net/@globechealth" target="_blank" class="fze _links rounded-circle" style="background-color: #fbd13a; color: #FF0000;"><i class="bi bi-threads"></i></a>
+                            <a href="https://www.threads.net/@globechealth" target="_blank" class="fze _links rounded-circle text-black" style="background-color: #fbd13a;"><i class="bi bi-threads"></i></a>
                         </div>
                         <div class="d-flex align-items-center" style="margin-top: 4vh;">
                             <h4 class="text-light text-capitalize fze-1 font-500 me-2">website visitors</h4>

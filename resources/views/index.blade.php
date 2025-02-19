@@ -586,7 +586,7 @@
         <div class="container-fluid pt-3 p-5 position-relative">
             <div class="card border-0 position-absolute z-1 no-radius w-25" style="background-color: #fbd13a; top: 11%; left: 2.5%; clip-path: polygon(0% 0%, 80% 0%, 100% 0%, -135% 847%); height: 20vh;">
                 <div class="card-body d-flex justify-content-center align-items-center">
-                    <h2 class="fw-bold fze-4 main-font text-capitalize">recognition, membership & approvals</h2>
+                    <h2 class="fw-bold fze-4 main-font font-s-2 text-capitalize">recognition, membership & approvals</h2>
                 </div>
             </div>
             <div class="row recognition">

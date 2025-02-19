@@ -712,7 +712,7 @@
                                     <h5 class="text-capitalize fze font-500 main-font">web developer</h5>
                                 </div>
                             </div>
-                            <div class="card-body p-0">
+                            <div class="card-body py-0 px-2">
                                 <p class="card-text text-center fze main-font">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                             </div>
                         </div>

@@ -116,6 +116,54 @@
             width: 100%;
         }
 
+
+        #training-placement .view-all-partner {
+            display: inline-block;
+            padding: .75rem 1.25rem;
+            border-radius: 10rem;
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 1rem;
+            letter-spacing: .15rem;
+            transition: all .3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+
+            &:after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: #7a0202;
+                border-radius: 10rem;
+                z-index: -2;
+            }
+
+            &:before {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 0%;
+                height: 100%;
+                background-color: darken(#7a0202, 15%);
+                transition: all .3s;
+                border-radius: 10rem;
+                z-index: -1;
+            }
+
+            &:hover {
+                color: #fbd13a;
+
+                &:before {
+                    width: 100%;
+                }
+            }
+        }
+
         /* training-placement end */
 
         /* recognition-membership start */
@@ -622,7 +670,7 @@
                 </div>
             </div>
             <div class="d-flex justify-content-center align-items-center mt-3">
-                <a href="javascript:void(0)" class="btn fw-bold px-3 py-2 fze shado-sm border-0 web-btn-2" type="submit">View all</a>
+                <a href="javascript:void(0)" class="btn fw-bold px-3 py-2 fze shado-sm border-0 view-all-partner" type="submit">View all</a>
             </div>
         </div>
     </section>

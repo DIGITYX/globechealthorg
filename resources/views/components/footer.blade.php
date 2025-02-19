@@ -52,7 +52,7 @@
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card border-0 bg-transparent d-flex justify-content-start align-items-center">
+                <div class="card border-0 bg-transparent d-flex justify-content-start align-items-start">
                     <div class="card-body">
                         <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">Quick Links</h4>
                         <ul class="ps-0">

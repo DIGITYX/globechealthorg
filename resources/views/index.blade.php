@@ -525,7 +525,7 @@
                 </div>
             </div>
             <div class="d-flex justify-content-center align-items-center">
-                <a href="javascript:void(0)" class="btn web-btn-2 font-500 px-4 py-2 fze-3 shado-sm border-0 text-capitalize" type="submit">view all</a>
+                <a href="javascript:void(0)" class="btn web-btn-2 font-500 px-4 py-2 fze-1 shado-sm border-0" type="submit">View all</a>
             </div>
         </div>
     </section>

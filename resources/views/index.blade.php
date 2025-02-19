@@ -116,6 +116,10 @@
             width: 100%;
         }
 
+        #training-placement #carouselExampleFade .carousel-item .card {
+            width: 20vh;
+        }
+
         /* training-placement end */
     </style>
     @endsection

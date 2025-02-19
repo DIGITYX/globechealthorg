@@ -591,43 +591,43 @@
             </div>
             <div class="row recognition">
                 <div class="col p-3">
-                    <div class="card border-0 shadow-sm p-0">
-                        <div class="card-body">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
                             <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="recognition-images">
                         </div>
                     </div>
                 </div>
                 <div class="col p-3">
-                    <div class="card border-0 shadow-sm p-0">
-                        <div class="card-body">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
                             <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="recognition-images">
                         </div>
                     </div>
                 </div>
                 <div class="col p-3">
-                    <div class="card border-0 shadow-sm p-0">
-                        <div class="card-body">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
                             <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="recognition-images">
                         </div>
                     </div>
                 </div>
                 <div class="col p-3">
-                    <div class="card border-0 shadow-sm p-0">
-                        <div class="card-body">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
                             <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="recognition-images">
                         </div>
                     </div>
                 </div>
                 <div class="col p-3">
-                    <div class="card border-0 shadow-sm p-0">
-                        <div class="card-body">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
                             <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="recognition-images">
                         </div>
                     </div>
                 </div>
                 <div class="col p-3">
-                    <div class="card border-0 shadow-sm p-0">
-                        <div class="card-body">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
                             <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="recognition-images">
                         </div>
                     </div>

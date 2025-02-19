@@ -377,7 +377,7 @@
                 <div class="carousel-inner">
                     <div class="carousel-item active">
                         <div class="row">
-                            <div class="col-md-3 p-3">
+                            <div class="col-md-3 py-3 pe-5">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
                                         <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner">

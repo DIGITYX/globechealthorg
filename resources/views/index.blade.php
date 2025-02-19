@@ -169,6 +169,7 @@
             background-color: #7a0202;
             padding: 30px 28px 30px 34px;
             border-radius: 50%;
+            border: 1px solid #fbd13a;
         }
 
         #testimonials .swiper-button-prev {
@@ -176,6 +177,7 @@
             background-color: #7a0202;
             padding: 30px 31px 30px 30px;
             border-radius: 50%;
+            border: 1px solid #fbd13a;
         }
 
         /* testimonials end */

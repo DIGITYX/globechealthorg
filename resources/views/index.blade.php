@@ -165,15 +165,15 @@
 
 
         #testimonials .swiper-button-next {
-            color: #214102;
-            background-color: #FFF8E5;
+            color: #fbd13a;
+            background-color: #7a0202;
             padding: 30px 28px 30px 34px;
             border-radius: 50%;
         }
 
         #testimonials .swiper-button-prev {
-            color: #214102;
-            background-color: #FFF8E5;
+            color: #fbd13a;
+            background-color: #7a0202;
             padding: 30px 31px 30px 30px;
             border-radius: 50%;
         }

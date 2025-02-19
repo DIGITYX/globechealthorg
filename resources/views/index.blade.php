@@ -97,6 +97,7 @@
         #videos .videos .card img {
             height: 18vh;
             width: 100%;
+            object-fit: cover;
         }
 
         /* videos end */

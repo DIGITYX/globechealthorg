@@ -130,6 +130,7 @@
 
         #recognition-membership .recognition .card {
             height: 19.5vh;
+            overflow: hidden;
         }
 
         /* recognition-membership end */

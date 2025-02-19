@@ -294,7 +294,7 @@
                         <h2 class="fw-bold fze-4 main-font text-capitalize"><span class="font-s-2 fze-4">popular</span> <br>stories</h2>
                     </div>
                     <div class="col-md-10 pe-5">
-                        <div class="card-body">
+                        <div class="card-body p-0">
                             <div class="row videos">
                                 <div class="col p-2">
                                     <div class="card border-0 bg-transparent shadow-sm">

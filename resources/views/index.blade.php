@@ -1073,10 +1073,6 @@
                 },
             });
 
-            let index = 3;
-            $('#testimonials .testimonials .swiper-slide').eq(index).toggleClass('opacity-25');
-
-
         });
     </script>
     @endsection

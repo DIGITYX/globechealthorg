@@ -288,7 +288,7 @@
     {{--videos start--}}
     <section id="videos">
         <div class="container-fluid px-0">
-            <div class="card" style="background-color: #F9EFC8; border-color: #7a0202;">
+            <div class="card no-radius" style="background-color: #F9EFC8; border-block: 1px solid #7a0202;">
                 <div class="row g-0 align-items-center">
                     <div class="col-md-2 py-5 d-flex justify-content-center align-items-center" style="background-color: #fbd13a;">
                         <h2 class="fw-bold fze-4 main-font text-capitalize"><span class="font-s-2 fze-4">popular</span> <br>stories</h2>

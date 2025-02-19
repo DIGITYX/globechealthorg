@@ -1073,7 +1073,9 @@
                 },
             });
 
-            $('#testimonials .testimonials .swiper-slide').eq(3).toggleClass('opacity-25');
+            let index = 3;
+            $('#testimonials .testimonials .swiper-slide').eq(index).toggleClass('opacity-25');
+
 
         });
     </script>

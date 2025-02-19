@@ -90,9 +90,10 @@
 
         /* videos start */
 
-        #videos{
+        #videos {
             height: 19.5vh;
         }
+
         #videos .videos .card {
             height: 19.5vh;
             overflow: hidden;
@@ -106,9 +107,10 @@
         /* videos end */
 
         /* training-placement start */
-        #training-placement{
+        #training-placement {
             background-color: #F9EFC8;
         }
+
         /* training-placement end */
     </style>
     @endsection
@@ -359,7 +361,13 @@
     {{--training and placement partners--}}
     <section id="training-placement">
         <div class="container-fluid p-5">
-
+            <div class="card border-0 py-2 shadow-sm" style="background-color: #7a0202; margin-bottom: 4vh;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-center align-items-center">
+                        <h2 class="fw-bold fze-4 second-font text-capitalize">our training and placement partners</h2>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
     {{--training and placement partners--}}

@@ -187,6 +187,10 @@
             border-radius: 50%;
         }
 
+        #testimonials .testimonials .swiper-slide-active {
+            opacity: 0.5;
+        }
+
         /* testimonials end */
     </style>
     @endsection
@@ -1068,8 +1072,6 @@
                     prevEl: ".swiper-button-prev",
                 },
             });
-
-            $('#testimonials .testimonials').find('.swiper-slide-active').addClass('opacity-75');
 
         });
     </script>

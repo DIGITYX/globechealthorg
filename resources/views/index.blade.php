@@ -575,42 +575,42 @@
     <section id="recognition-membership">
         <div class="container-fluid pt-3 p-5">
             <div class="row recognition">
-                <div class="col">
+                <div class="col p-3">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body">
                             This is some text within a card body.
                         </div>
                     </div>
                 </div>
-                <div class="col">
+                <div class="col p-3">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body">
                             This is some text within a card body.
                         </div>
                     </div>
                 </div>
-                <div class="col">
+                <div class="col p-3">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body">
                             This is some text within a card body.
                         </div>
                     </div>
                 </div>
-                <div class="col">
+                <div class="col p-3">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body">
                             This is some text within a card body.
                         </div>
                     </div>
                 </div>
-                <div class="col">
+                <div class="col p-3">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body">
                             This is some text within a card body.
                         </div>
                     </div>
                 </div>
-                <div class="col">
+                <div class="col p-3">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body">
                             This is some text within a card body.
@@ -724,6 +724,8 @@
                 centerMode: true,
                 centerPadding: '60px',
                 slidesToShow: 3,
+                autoplay: true,
+                autoplaySpeed: 2000,
                 responsive: [{
                         breakpoint: 768,
                         settings: {

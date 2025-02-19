@@ -87,6 +87,13 @@
         }
 
         /* tranding-courses end */
+
+        /* videos start */
+        #videos .videos .card {
+            height: 20vh;
+        }
+
+        /* videos end */
     </style>
     @endsection
     {{--main content start--}}

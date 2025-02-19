@@ -1073,6 +1073,8 @@
                 },
             });
 
+            $('#testimonials .testimonials .swiper-slide').eq(3).toggleClass('opacity-25');
+
         });
     </script>
     @endsection

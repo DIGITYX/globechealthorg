@@ -299,7 +299,7 @@
                                 <div class="col p-2">
                                     <div class="card border-0 bg-transparent shadow-sm">
                                         <div class="card-body">
-                                            This is some text within a card body.
+                                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" class="img-fluid" alt="youtube-images">
                                         </div>
                                     </div>
                                 </div>

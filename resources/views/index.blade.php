@@ -706,9 +706,10 @@
                     <div class="swiper-slide">
                         <div class="card border-0 shadow">
                             <div class="d-flex justify-content-center align-items-center">
-                                <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg" alt="person-img" class="review-person-image p-2 border">
+                                <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg" alt="person-img" class="review-person-image p-2 border shadow-sm">
                                 <div>
-                                    <h4 class="text-capitalize fze-1 main-font">john doe</h4>
+                                    <h4 class="text-capitalize fze font-500 main-font mb-1">john doe</h4>
+                                    <h5 class="text-capitalize fze font-500 main-font">web developer</h5>
                                 </div>
                             </div>
                             <div class="card-body">

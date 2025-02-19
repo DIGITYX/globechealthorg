@@ -524,7 +524,7 @@
                     </div>
                 </div>
             </div>
-            <div class="d-flex justify-content-center align-items-center">
+            <div class="d-flex justify-content-center align-items-center mt-3">
                 <a href="javascript:void(0)" class="btn web-btn-2 font-500 px-4 py-2 fze-1 shado-sm border-0" type="submit">View all</a>
             </div>
         </div>

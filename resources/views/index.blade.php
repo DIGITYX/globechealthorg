@@ -381,42 +381,42 @@
                             <div class="col-md-3 p-3">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
-                                        <img src="" alt="">
+                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner">
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-3 p-3">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
-                                        This is some text within a card body.
+                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner">
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-3 p-3">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
-                                        This is some text within a card body.
+                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner">
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-3 p-3">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
-                                        This is some text within a card body.
+                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner">
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-3 p-3">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
-                                        This is some text within a card body.
+                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner">
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-3 p-3">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
-                                        This is some text within a card body.
+                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner">
                                     </div>
                                 </div>
                             </div>

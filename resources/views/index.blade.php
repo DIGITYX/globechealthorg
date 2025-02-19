@@ -314,7 +314,7 @@
         <div class="container-fluid px-0">
             <div class="card no-radius border-0" style="background-color: #F9EFC8;">
                 <div class="row g-0 align-items-center">
-                    <div class="col-md-2 py-5 d-flex justify-content-center align-items-center shadow-sm-end" style="background-color: #fbd13a;  clip-path: polygon(0% 0%, 95% 0%, 100% 55%, 0% 985%);">
+                    <div class="col-md-2 py-5 d-flex justify-content-center align-items-center shadow-sm-end" style="background-color: #fbd13a;  clip-path: polygon(0% 0%, 80% 0%, 100% 45%, -135% 847%);">
                         <h2 class="fw-bold fze-4 main-font text-capitalize"><span class="font-s-2 fze-4">popular</span> <br>stories</h2>
                     </div>
                     <div class="col-md-10 pe-5">

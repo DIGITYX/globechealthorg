@@ -1069,7 +1069,7 @@
                 },
             });
 
-            $('#testimonials .testimonials .swiper-slide-active').addClass('opacity-75');
+            $('#testimonials .testimonials').find('.swiper-slide-active').addClass('opacity-75');
 
         });
     </script>

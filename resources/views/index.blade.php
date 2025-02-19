@@ -114,6 +114,7 @@
         #training-placement #carouselExampleFade .carousel-item img {
             height: 15vh;
             width: 100%;
+            object-fit: contain;
         }
 
         /* training-placement end */

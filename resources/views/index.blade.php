@@ -460,28 +460,84 @@
                     </div>
                     <div class="carousel-item">
                         <div class="row">
-                            <div class="col-md-3">
+                            <div class="col-md-3 p-3">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
                                         This is some text within a card body.
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-3 p-3">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
                                         This is some text within a card body.
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-3 p-3">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
                                         This is some text within a card body.
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
                                         This is some text within a card body.
@@ -492,28 +548,84 @@
                     </div>
                     <div class="carousel-item">
                         <div class="row">
-                            <div class="col-md-3">
+                            <div class="col-md-3 p-3">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
                                         This is some text within a card body.
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-3 p-3">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
                                         This is some text within a card body.
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-3 p-3">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
                                         This is some text within a card body.
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        This is some text within a card body.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 p-3">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
                                         This is some text within a card body.

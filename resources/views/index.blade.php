@@ -704,29 +704,6 @@
             <div class="swiper testimonials">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
-                        <div class="card border-0 shadow-sm p-3 pt-4 opacity-75">
-                            <div class="d-flex justify-content-center align-items-center mb-3">
-                                <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg" alt="person-img" class="review-person-image p-2 border shadow-sm me-2" style="border-color: #7a020236 !important;">
-                                <div>
-                                    <h4 class="text-capitalize fze font-500 main-font mb-1">john doe</h4>
-                                    <h5 class="text-capitalize fze font-500 main-font">web developer</h5>
-                                </div>
-                            </div>
-                            <div class="card-body py-0 px-2">
-                                <i class="fa-solid fa-quote-left fze-3 main-font opacity-25"></i>
-                                <p class="card-text text-center fze main-font">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                                <div class="d-flex justify-content-center align-items-center my-2">
-                                    <i class="fa-solid fa-star second-font fze-1 me-2"></i>
-                                    <i class="fa-solid fa-star second-font fze-1 me-2"></i>
-                                    <i class="fa-solid fa-star second-font fze-1 me-2"></i>
-                                    <i class="fa-solid fa-star second-font fze-1 me-2"></i>
-                                    <i class="fa-solid fa-star second-font fze-1"></i>
-                                </div>
-                                <i class="fa-solid fa-quote-right fze-3 main-font float-end opacity-25"></i>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
                         <div class="card border-0 shadow-sm p-3 pt-4">
                             <div class="d-flex justify-content-center align-items-center mb-3">
                                 <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg" alt="person-img" class="review-person-image p-2 border shadow-sm me-2" style="border-color: #7a020236 !important;">
@@ -773,7 +750,30 @@
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <div class="card border-0 shadow-sm p-3 pt-4 opacity-75">
+                        <div class="card border-0 shadow-sm p-3 pt-4">
+                            <div class="d-flex justify-content-center align-items-center mb-3">
+                                <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg" alt="person-img" class="review-person-image p-2 border shadow-sm me-2" style="border-color: #7a020236 !important;">
+                                <div>
+                                    <h4 class="text-capitalize fze font-500 main-font mb-1">john doe</h4>
+                                    <h5 class="text-capitalize fze font-500 main-font">web developer</h5>
+                                </div>
+                            </div>
+                            <div class="card-body py-0 px-2">
+                                <i class="fa-solid fa-quote-left fze-3 main-font opacity-25"></i>
+                                <p class="card-text text-center fze main-font">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                <div class="d-flex justify-content-center align-items-center my-2">
+                                    <i class="fa-solid fa-star second-font fze-1 me-2"></i>
+                                    <i class="fa-solid fa-star second-font fze-1 me-2"></i>
+                                    <i class="fa-solid fa-star second-font fze-1 me-2"></i>
+                                    <i class="fa-solid fa-star second-font fze-1 me-2"></i>
+                                    <i class="fa-solid fa-star second-font fze-1"></i>
+                                </div>
+                                <i class="fa-solid fa-quote-right fze-3 main-font float-end opacity-25"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="card border-0 shadow-sm p-3 pt-4">
                             <div class="d-flex justify-content-center align-items-center mb-3">
                                 <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg" alt="person-img" class="review-person-image p-2 border shadow-sm me-2" style="border-color: #7a020236 !important;">
                                 <div>
@@ -1068,6 +1068,8 @@
                     prevEl: ".swiper-button-prev",
                 },
             });
+
+            $('#testimonials .testimonials .swiper-slide .card').eq(0, 3).addClass('opacity-75');
 
         });
     </script>

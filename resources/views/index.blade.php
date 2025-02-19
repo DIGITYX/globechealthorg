@@ -308,35 +308,35 @@
                     <div class="col-md-10 pe-5">
                         <div class="card-body p-0">
                             <div class="row videos">
-                                <div class="col p-2">
+                                <div class="col pe-2">
                                     <div class="card border-0 bg-transparent shadow-sm">
                                         <div class="card-body p-0">
                                             <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" class="rounded-2" alt="youtube-images">
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col p-2">
+                                <div class="col pe-2">
                                     <div class="card border-0 bg-transparent shadow-sm">
                                         <div class="card-body p-0">
                                             <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" class="rounded-2" alt="youtube-images">
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col p-2">
+                                <div class="col pe-2">
                                     <div class="card border-0 bg-transparent shadow-sm">
                                         <div class="card-body p-0">
                                             <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" class="rounded-2" alt="youtube-images">
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col p-2">
+                                <div class="col pe-2">
                                     <div class="card border-0 bg-transparent shadow-sm">
                                         <div class="card-body p-0">
                                             <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" class="rounded-2" alt="youtube-images">
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col p-2">
+                                <div class="col pe-2">
                                     <div class="card border-0 bg-transparent shadow-sm">
                                         <div class="card-body p-0">
                                             <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" class="rounded-2" alt="youtube-images">

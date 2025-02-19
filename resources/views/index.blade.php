@@ -149,13 +149,33 @@
         #testimonials .swiper-slide {
             background-position: center;
             background-size: cover;
-            width: 300px;
-            height: 300px;
+            width: 30rem;
         }
 
         #testimonials .swiper-slide img {
             display: block;
             width: 100%;
+            height: 20rem;
+        }
+
+        .testimonials .swiper-slide-shadow-left,
+        .testimonials .swiper-slide-shadow-right {
+            display: none;
+        }
+
+
+        #testimonials .swiper-button-next {
+            color: #214102;
+            background-color: #FFF8E5;
+            padding: 30px 28px 30px 34px;
+            border-radius: 50%;
+        }
+
+        #testimonials .swiper-button-prev {
+            color: #214102;
+            background-color: #FFF8E5;
+            padding: 30px 31px 30px 30px;
+            border-radius: 50%;
         }
 
         /* testimonials end */

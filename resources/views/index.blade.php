@@ -91,6 +91,12 @@
         /* videos start */
         #videos .videos .card {
             height: 18vh;
+            overflow: hidden;
+        }
+
+        #videos .videos .card img {
+            height: 18vh;
+            width: 100%;
         }
 
         /* videos end */
@@ -299,7 +305,7 @@
                                 <div class="col p-2">
                                     <div class="card border-0 bg-transparent shadow-sm">
                                         <div class="card-body p-1">
-                                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" class="img-fluid rounded-2" alt="youtube-images">
+                                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" class="rounded-2" alt="youtube-images">
                                         </div>
                                     </div>
                                 </div>

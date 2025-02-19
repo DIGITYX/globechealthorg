@@ -90,12 +90,12 @@
 
         /* videos start */
         #videos .videos .card {
-            height: 19vh;
+            height: 20vh;
             overflow: hidden;
         }
 
         #videos .videos .card img {
-            height: 19vh;
+            height: 20vh;
             width: 100%;
         }
 

@@ -587,7 +587,7 @@
             <div class="card no-radius border-0" style="background-color: #F9EFC8;">
                 <div class="row g-0 align-items-center px-5">
                     <div class="col-md-2 py-5 d-flex justify-content-center align-items-center shadow-sm-end" style="background-color: #fbd13a;  clip-path: polygon(0% 0%, 80% 0%, 100% 50%, -135% 847%);">
-                        <h2 class="font-500 fze-4 main-font text-capitalize">recognition <br>membership & approvals</h2>
+                        <h2 class="font-500 fze-3 main-font text-capitalize">recognition <br>membership & approvals</h2>
                     </div>
                     <div class="col-md-10">
                         <div class="card-body p-0">

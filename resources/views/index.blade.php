@@ -97,7 +97,6 @@
         #videos .videos .card img {
             height: 18vh;
             width: 100%;
-            object-fit: cover;
         }
 
         /* videos end */
@@ -305,7 +304,7 @@
                             <div class="row videos">
                                 <div class="col p-2">
                                     <div class="card border-0 bg-transparent shadow-sm">
-                                        <div class="card-body p-1">
+                                        <div class="card-body p-0">
                                             <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" class="rounded-2" alt="youtube-images">
                                         </div>
                                     </div>

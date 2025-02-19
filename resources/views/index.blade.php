@@ -120,17 +120,7 @@
 
         /* recognition-membership start */
         #recognition-membership {
-            height: 19.5vh;
-        }
-
-        #recognition-membership .recognition-membership .card {
-            height: 19.5vh;
-            overflow: hidden;
-        }
-
-        #recognition-membership .recognition-membership .card img {
-            height: 19.5vh;
-            width: 100%;
+            background-color: #F9EFC8;
         }
 
         /* recognition-membership end */

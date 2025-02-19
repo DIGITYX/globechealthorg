@@ -715,6 +715,7 @@
                             <div class="card-body py-0 px-2">
                                 <i class="fa-solid fa-quote-left fze-1 main-font opacity-25"></i>
                                 <p class="card-text text-center fze main-font">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                <i class="fa-solid fa-quote-right fze-1 main-font float-end opacity-25"></i>
                             </div>
                         </div>
                     </div>

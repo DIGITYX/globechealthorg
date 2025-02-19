@@ -699,7 +699,12 @@
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
                         <div class="card border-0 shadow">
-                            <img src="..." class="card-img-top" alt="...">
+                            <div class="d-flex justify-content-center align-items-center">
+                                <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg" alt="person-img" class="review-person-image">
+                                <div>
+                                    <h4 class="text-capitalize fze-1 main-font">john doe</h4>
+                                </div>
+                            </div>
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
                                 <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>

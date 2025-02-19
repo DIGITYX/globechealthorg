@@ -111,6 +111,12 @@
             background-color: #F9EFC8;
         }
 
+        #training-placement #carouselExampleFade .carousel-item img {
+            height: 10vh;
+            width: 100%;
+            object-fit: contain;
+        }
+
         /* training-placement end */
     </style>
     @endsection
@@ -368,14 +374,14 @@
                     </div>
                 </div>
             </div>
-            <div id="carouselExampleFade" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div id="carouselExampleFade" class="carousel slide carousel-fade">
                 <div class="carousel-inner">
                     <div class="carousel-item active">
                         <div class="row">
                             <div class="col-md-3 p-3">
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body">
-                                        This is some text within a card body.
+                                        <img src="" alt="">
                                     </div>
                                 </div>
                             </div>

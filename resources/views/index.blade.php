@@ -188,7 +188,7 @@
         }
 
         #testimonials .testimonials .swiper-slide-active {
-            opacity: 0.5;
+            opacity: 0.6;
         }
 
         /* testimonials end */

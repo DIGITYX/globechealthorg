@@ -698,7 +698,7 @@
             <div class="swiper testimonials">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
-                        <div class="card">
+                        <div class="card border-0 shadow">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
@@ -708,7 +708,7 @@
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <div class="card">
+                        <div class="card border-0 shadow">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
@@ -718,7 +718,7 @@
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <div class="card">
+                        <div class="card border-0 shadow">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
@@ -728,7 +728,7 @@
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <div class="card">
+                        <div class="card border-0 shadow">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
@@ -738,7 +738,7 @@
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <div class="card">
+                        <div class="card border-0 shadow">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
@@ -748,7 +748,7 @@
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <div class="card">
+                        <div class="card border-0 shadow">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
@@ -758,7 +758,7 @@
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <div class="card">
+                        <div class="card border-0 shadow">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
@@ -768,7 +768,7 @@
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <div class="card">
+                        <div class="card border-0 shadow">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
@@ -778,7 +778,7 @@
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <div class="card">
+                        <div class="card border-0 shadow">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>

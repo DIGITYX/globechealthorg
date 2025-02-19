@@ -704,9 +704,9 @@
             <div class="swiper testimonials">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
-                        <div class="card border-0 shadow p-3">
+                        <div class="card border-0 shadow p-3 pt-4">
                             <div class="d-flex justify-content-center align-items-center mb-3">
-                                <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg" alt="person-img" class="review-person-image p-2 border shadow-sm me-2">
+                                <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg" alt="person-img" class="review-person-image p-2 border shadow-sm me-2" style="border-color: #7a0202;">
                                 <div>
                                     <h4 class="text-capitalize fze font-500 main-font mb-1">john doe</h4>
                                     <h5 class="text-capitalize fze font-500 main-font">web developer</h5>

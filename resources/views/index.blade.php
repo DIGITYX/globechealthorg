@@ -134,6 +134,12 @@
         }
 
         /* recognition-membership end */
+
+        /* testimonials start */
+        #testimonials{
+            background-color: #F9EFC8;
+        }
+        /* testimonials end */
     </style>
     @endsection
     {{--main content start--}}

@@ -121,7 +121,7 @@
             display: inline-block;
             padding: .75rem 1.25rem;
             border-radius: 10rem;
-            color: #fff;
+            color: #7a0202;
             text-transform: uppercase;
             font-size: 1rem;
             letter-spacing: .15rem;
@@ -137,7 +137,7 @@
                 left: 0;
                 width: 100%;
                 height: 100%;
-                background-color: #7a0202;
+                background-color: #fbd13a;
                 border-radius: 10rem;
                 z-index: -2;
             }

@@ -637,6 +637,20 @@
     </section>
     {{--recognitionmembership end--}}
 
+    {{--testimonials start--}}
+    <section id="testimonials">
+        <div class="container-fluid p-5 pt-3">
+            <div class="card border-0 py-2 shadow-sm" style="background-color: #7a0202; margin-bottom: 4vh;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-center align-items-center">
+                        <h2 class="fw-bold fze-4 second-font text-capitalize">testimonials</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {{--testimonials end--}}
+
     <x-Footer />
     @section('extrajscdns')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>

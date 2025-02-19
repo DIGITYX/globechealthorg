@@ -90,7 +90,7 @@
 
         /* videos start */
         #videos .videos .card {
-            /* height: 20vh; */
+            height: 18vh;
         }
 
         /* videos end */

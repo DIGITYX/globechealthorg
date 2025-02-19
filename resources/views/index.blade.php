@@ -117,6 +117,23 @@
         }
 
         /* training-placement end */
+
+        /* recognition-membership start */
+        #recognition-membership {
+            height: 19.5vh;
+        }
+
+        #recognition-membership .recognition-membership .card {
+            height: 19.5vh;
+            overflow: hidden;
+        }
+
+        #recognition-membership .recognition-membership .card img {
+            height: 19.5vh;
+            width: 100%;
+        }
+
+        /* recognition-membership end */
     </style>
     @endsection
     {{--main content start--}}
@@ -566,8 +583,55 @@
 
     {{--recognitionmembership start--}}
     <section id="recognition-membership">
-        <div class="container-fluid">
-
+        <div class="container-fluid px-0">
+            <div class="card no-radius border-0" style="background-color: #F9EFC8;">
+                <div class="row g-0 align-items-center px-5">
+                    <div class="col-md-2 py-5 d-flex justify-content-center align-items-center shadow-sm-end" style="background-color: #fbd13a;  clip-path: polygon(0% 0%, 80% 0%, 100% 50%, -135% 847%);">
+                        <h2 class="fw-bold fze-4 main-font text-capitalize"><span class="font-s-2 fze-4">popular</span> <br>stories</h2>
+                    </div>
+                    <div class="col-md-10">
+                        <div class="card-body p-0">
+                            <div class="row recognition-membership">
+                                <div class="col px-2" style="padding-top: .6vh;">
+                                    <div class="card border-0 bg-transparent shadow-sm no-radius">
+                                        <div class="card-body p-0">
+                                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="youtube-images">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col px-2" style="padding-top: .6vh;">
+                                    <div class="card border-0 bg-transparent shadow-sm no-radius">
+                                        <div class="card-body p-0">
+                                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="youtube-images">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col px-2" style="padding-top: .6vh;">
+                                    <div class="card border-0 bg-transparent shadow-sm no-radius">
+                                        <div class="card-body p-0">
+                                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="youtube-images">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col px-2" style="padding-top: .6vh;">
+                                    <div class="card border-0 bg-transparent shadow-sm no-radius">
+                                        <div class="card-body p-0">
+                                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="youtube-images">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col px-2" style="padding-top: .6vh;">
+                                    <div class="card border-0 bg-transparent shadow-sm no-radius">
+                                        <div class="card-body p-0">
+                                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="youtube-images">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
     {{--recognitionmembership end--}}
@@ -636,6 +700,41 @@
             });
 
             $('.videos').slick({
+                dots: false,
+                arrows: false,
+                infinite: true,
+                speed: 300,
+                autoplay: true,
+                autoplaySpeed: 2000,
+                slidesToShow: 4,
+                slidesToScroll: 1,
+                responsive: [{
+                        breakpoint: 1024,
+                        settings: {
+                            slidesToShow: 3,
+                            slidesToScroll: 1,
+                            infinite: true,
+                            dots: false
+                        }
+                    },
+                    {
+                        breakpoint: 600,
+                        settings: {
+                            slidesToShow: 2,
+                            slidesToScroll: 1
+                        }
+                    },
+                    {
+                        breakpoint: 480,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1
+                        }
+                    }
+                ]
+            });
+
+            $('.recognition-membership').slick({
                 dots: false,
                 arrows: false,
                 infinite: true,

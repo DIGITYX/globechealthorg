@@ -100,6 +100,12 @@
         }
 
         /* videos end */
+
+        /* training-placement start */
+        #training-placement{
+            background-color: #F9EFC8;
+        }
+        /* training-placement end */
     </style>
     @endsection
     {{--main content start--}}
@@ -349,7 +355,7 @@
     {{--training and placement partners--}}
     <section id="training-placement">
         <div class="container-fluid p-5">
-            
+
         </div>
     </section>
     {{--training and placement partners--}}

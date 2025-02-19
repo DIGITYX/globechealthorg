@@ -117,7 +117,7 @@
         }
 
         #training-placement #carouselExampleFade .carousel-item .card {
-            width: 20vh;
+            width: 30vh;
         }
 
         /* training-placement end */
@@ -381,84 +381,84 @@
                 <div class="carousel-inner">
                     <div class="carousel-item active">
                         <div class="row">
-                            <div class="col pe-5 py-3">
+                            <div class="col pe-5">
                                 <div class="card border-0 shadow-sm bg-transparent">
                                     <div class="card-body">
                                         <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2">
                                     </div>
                                 </div>
                             </div>
-                            <div class="col pe-5 py-3">
+                            <div class="col pe-5">
                                 <div class="card border-0 shadow-sm bg-transparent">
                                     <div class="card-body">
                                         <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2">
                                     </div>
                                 </div>
                             </div>
-                            <div class="col pe-5 py-3">
+                            <div class="col pe-5">
                                 <div class="card border-0 shadow-sm bg-transparent">
                                     <div class="card-body">
                                         <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2">
                                     </div>
                                 </div>
                             </div>
-                            <div class="col py-3">
+                            <div class="col pe-5">
                                 <div class="card border-0 shadow-sm bg-transparent">
                                     <div class="card-body">
                                         <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2">
                                     </div>
                                 </div>
                             </div>
-                            <div class="col pe-5 py-3">
+                            <div class="col pe-5">
                                 <div class="card border-0 shadow-sm bg-transparent">
                                     <div class="card-body">
                                         <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2">
                                     </div>
                                 </div>
                             </div>
-                            <div class="col pe-5 py-3">
+                            <div class="col pe-5">
                                 <div class="card border-0 shadow-sm bg-transparent">
                                     <div class="card-body">
                                         <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2">
                                     </div>
                                 </div>
                             </div>
-                            <div class="col pe-5 py-3">
+                            <div class="col pe-5">
                                 <div class="card border-0 shadow-sm bg-transparent">
                                     <div class="card-body">
                                         <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2">
                                     </div>
                                 </div>
                             </div>
-                            <div class="col py-3">
+                            <div class="col pe-5">
                                 <div class="card border-0 shadow-sm bg-transparent">
                                     <div class="card-body">
                                         <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2">
                                     </div>
                                 </div>
                             </div>
-                            <div class="col pe-5 py-3">
+                            <div class="col pe-5">
                                 <div class="card border-0 shadow-sm bg-transparent">
                                     <div class="card-body">
                                         <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2">
                                     </div>
                                 </div>
                             </div>
-                            <div class="col pe-5 py-3">
+                            <div class="col pe-5">
                                 <div class="card border-0 shadow-sm bg-transparent">
                                     <div class="card-body">
                                         <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2">
                                     </div>
                                 </div>
                             </div>
-                            <div class="col pe-5 py-3">
+                            <div class="col pe-5">
                                 <div class="card border-0 shadow-sm bg-transparent">
                                     <div class="card-body">
                                         <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2">
                                     </div>
                                 </div>
                             </div>
-                            <div class="col py-3">
+                            <div class="col pe-5">
                                 <div class="card border-0 shadow-sm bg-transparent">
                                     <div class="card-body">
                                         <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2">

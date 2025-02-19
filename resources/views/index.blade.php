@@ -181,6 +181,12 @@
             border: 1px solid #fbd13a;
         }
 
+        #testimonials .testimonials .review-person-image{
+            height: 10vh;
+            width: 10vh;
+            border-radius: 50%;
+        }
+
         /* testimonials end */
     </style>
     @endsection

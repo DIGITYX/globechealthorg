@@ -722,6 +722,7 @@
 
             $('.recognition').slick({
                 centerMode: true,
+                arrows: false,
                 centerPadding: '60px',
                 slidesToShow: 3,
                 infinite: true,

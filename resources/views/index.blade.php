@@ -524,6 +524,9 @@
                     </div>
                 </div>
             </div>
+            <div class="d-flex justify-content-center align-items-center">
+                <a href="javascript:void(0)" class="btn wen-btn shado-sm border-0 text-capitalize" type="submit">view all</a>
+            </div>
         </div>
     </section>
     {{--training and placement partners--}}

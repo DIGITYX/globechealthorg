@@ -388,7 +388,7 @@
 
     {{--training and placement partners--}}
     <section id="training-placement">
-        <div class="container-fluid p-5">
+        <div class="container-fluid p-5 pb-3">
             <div class="card border-0 py-2 shadow-sm" style="background-color: #7a0202; margin-bottom: 4vh;">
                 <div class="card-body">
                     <div class="d-flex justify-content-center align-items-center">

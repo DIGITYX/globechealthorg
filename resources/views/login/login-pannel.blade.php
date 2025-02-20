@@ -26,6 +26,7 @@
                                         <img src="{{ asset('assets/images/logo.png') }}" alt="web-logo" class="web-logo">
                                     </div>
                                     <h2 class="main-font fw-bold text-capitalize fze-4 text-center">globe allied healthcare skill council</h2>
+                                    <h5 class="main-font font-500 text-capitalize fze-3 text-center">welcome to login ponel</h5>
                                 </div>
                             </div>
                         </div>

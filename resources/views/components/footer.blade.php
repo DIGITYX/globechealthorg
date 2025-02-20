@@ -65,8 +65,7 @@
                             <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Code of Conduct</a></li>
                             <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Policies & Guidelines</a></li>
                             <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Terms & Conditions</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">FAQs & Support</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Latest News & Updates</a></li>
+                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Members Portal</a></li>
                             <li class="fze text-capitalize"><a href="javascript:void(0)" class="text-light">Refund & Cancellation Policy</a></li>
                         </ul>
                     </div>

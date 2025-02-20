@@ -652,7 +652,7 @@
                 </div>
             </div>
             <div class="d-flex justify-content-center align-items-center mt-5">
-                <a href="javascrpt:void(0)" class="btn shadow-none border-0 web-btn-2 px-4 py-2 fze">View all partner's<i class="bi bi-plus ms-2"></i></a>
+                <a href="javascrpt:void(0)" class="btn shadow-none border-0 web-btn-2 px-4 py-2 fze font-500">View all partner's<i class="bi bi-plus ms-2"></i></a>
             </div>
         </div>
     </section>
@@ -1053,7 +1053,7 @@
                 </div>
             </div>
             <div class="d-flex justify-content-center align-items-center mt-5">
-                <a href="javascrpt:void(0)" class="btn shadow-none border-0 web-btn-2 px-4 py-2 fze">View more<i class="bi bi-plus ms-2"></i></a>
+                <a href="javascrpt:void(0)" class="btn shadow-none border-0 web-btn-2 px-4 py-2 fze font-500">View more<i class="bi bi-plus ms-2"></i></a>
             </div>
         </div>
     </section>

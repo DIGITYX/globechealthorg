@@ -443,13 +443,7 @@
     {{--training and placement partners--}}
     <section id="training-placement">
         <div class="container-fluid p-5">
-            <div class="card border-0 py-2 shadow-sm" style="background-color: #7a0202; margin-bottom: 4vh;">
-                <div class="card-body">
-                    <div class="d-flex justify-content-center align-items-center">
-                        <h2 class="fw-bold fze-4 second-font text-capitalize">our training and placement partners</h2>
-                    </div>
-                </div>
-            </div>
+            <h2 class="fw-bold fze-4 main-font text-center text-capitalize">our training and placement partners</h2>
             <div id="carouselExampleFade" class="carousel slide carousel-fade" data-bs-ride="carousel">
                 <div class="carousel-inner">
                     <div class="carousel-item active">

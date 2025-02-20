@@ -943,7 +943,7 @@
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div class="card border-0 shadow-sm">
+                            <div class="card border-0">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>

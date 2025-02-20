@@ -700,7 +700,7 @@
     {{--testimonials start--}}
     <section id="testimonials">
         <div class="container-fluid p-5 pt-3">
-            <h2 class="fw-bold fze-4 main-font text-capitalize text-center mb-3">testimonials</h2>
+            <h2 class="fw-bold fze-4 main-font text-capitalize text-center mb-2">testimonials</h2>
             <div class="d-flex justify-content-center align-items-center">
                 <p class="font-500 fze-3 main-font w-50 text-center">Our lovely students feedback</p>
             </div>

@@ -186,7 +186,7 @@
             width: 10vh;
             border-radius: 50%;
         }
-        
+
         /* testimonials end */
     </style>
     @endsection
@@ -918,6 +918,14 @@
         </div>
     </section>
     {{--testimonials end--}}
+
+    {{--get in touch--}}
+    <section id="getintouch">
+        <div class="container-fluid p-5">
+            <h2 class="fw-bold fze-4 main-font text-center text-capitalize">register now</h2>
+        </div>
+    </section>
+    {{--get in touch--}}
 
     <x-Footer />
     @section('extrajscdns')

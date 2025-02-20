@@ -13,7 +13,7 @@ Route::controller(AdminController::class)->group(function () {
 });
 
 Route::controller(AuthenticationController::class)->group(function () {
-    Route::get('login-pannel', 'Loginpanel')->name('Loginpanel');
+    Route::get('login-panel', 'Loginpanel')->name('Loginpanel');
 });
 
 

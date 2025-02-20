@@ -3,6 +3,7 @@
     <style>
         #main {
             height: 100vh;
+            background-color: #F9EFC8;
         }
     </style>
     @endsection

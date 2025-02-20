@@ -30,7 +30,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col pe-3">
                             <div class="card">
                                 <img src="..." class="card-img-top" alt="...">
                                 <div class="card-body">
@@ -40,7 +40,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col px-3">
                             <div class="card">
                                 <img src="..." class="card-img-top" alt="...">
                                 <div class="card-body">
@@ -50,7 +50,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col px-3">
                             <div class="card">
                                 <img src="..." class="card-img-top" alt="...">
                                 <div class="card-body">
@@ -60,7 +60,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col px-3">
                             <div class="card">
                                 <img src="..." class="card-img-top" alt="...">
                                 <div class="card-body">
@@ -70,7 +70,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col">
+                        <div class="col ps-3">
                             <div class="card">
                                 <img src="..." class="card-img-top" alt="...">
                                 <div class="card-body">

@@ -230,7 +230,7 @@
 
     {{--welcome section--}}
     <section class="welcome">
-        <div class="container-fluid p-5">
+        <div class="container-fluid py-3">
             <h2 class="text-center second-font fw-bold fze-4 text-uppercase">welcome to globe allied healthcare skill council</h2>
         </div>
     </section>

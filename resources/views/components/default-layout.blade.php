@@ -133,6 +133,10 @@
             font-size: 3vh;
         }
 
+        .fze-2{
+            font-size: 2.5vh;
+        }
+
         .fze-3 {
             font-size: 3.5vh;
         }

@@ -32,7 +32,7 @@
                         <a href="mailto:globechealth@gmail.com">
                             <h6 class="fze web-font-2 mb-5"><i class="bi bi-envelope-at-fill me-2"></i><span class="text-light">globechealth@gmail.com</span></h6>
                         </a>
-                        <h5 class="text-capitalize fze-1 text-light mb-2">follow us:</h5>
+                        <h5 class="text-capitalize fze-2 text-light mb-2">follow us:</h5>
                         <div class="d-flex align-items-center mb-5">
                             <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #1877F2;"><i class="bi bi-facebook"></i></a>
                             <a href="javascript:void(0)" class="me-2 fze _links rounded-circle text-black" style="background-color: #fbd13a;"><i class="bi bi-twitter-x"></i></a>
@@ -42,7 +42,7 @@
                             <a href="https://www.threads.net/@globechealth" target="_blank" class="fze _links rounded-circle text-black" style="background-color: #fbd13a;"><i class="bi bi-threads"></i></a>
                         </div>
                         <div class="d-flex align-items-center" style="margin-top: 4vh;">
-                            <h4 class="text-light text-capitalize fze-1 font-500 me-2">website visitors</h4>
+                            <h4 class="text-light text-capitalize fze-2 font-500 me-2">website visitors</h4>
                             <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">1</button>
                             <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">2</button>
                             <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">3</button>

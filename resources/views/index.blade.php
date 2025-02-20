@@ -978,7 +978,7 @@
                                             <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px"></textarea>
                                             <label for="floatingTextarea2">Comments</label>
                                         </div>
-                                        <button type="submit" class="btn btn-primary">Submit</button>
+                                        <button type="submit" class="btn shadow-none web-btn-2 px-4 py-2 fze">Submit</button>
                                     </form>
                                 </div>
                             </div>

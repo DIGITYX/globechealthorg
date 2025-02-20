@@ -929,7 +929,7 @@
     <section id="getintouch">
         <div class="container-fluid p-5">
             <h2 class="fw-bold fze-4 main-font text-center text-capitalize mb-2">register now</h2>
-            <p class="font-500 fze text-center main-font">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut cumque dignissimos maiores iure aspernatur fugit nihil.</p>
+            <p class="font-500 fze text-center main-font w-50">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut cumque dignissimos maiores iure aspernatur fugit nihil.</p>
         </div>
     </section>
     {{--get in touch--}}

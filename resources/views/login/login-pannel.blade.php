@@ -20,10 +20,12 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-12">
-                            <div class="card border-0 bg-transparent d-flex justify-content-center align-items-center">
-                                <div class="card-body">
+                            <div class="card border-0">
+                                <div class="card-body d-flex justify-content-center align-items-center">
                                     <img src="{{ asset('assets/images/logo.png') }}" alt="web-logo" class="web-logo">
-                                    <h2 class="main-font fw-bold text-capitalize fze-4">globe allied healthcare skill council</h2>
+                                    <div>
+                                        <h2 class="main-font fw-bold text-capitalize fze-4 text-center">globe allied healthcare skill council</h2>
+                                    </div>
                                 </div>
                             </div>
                         </div>

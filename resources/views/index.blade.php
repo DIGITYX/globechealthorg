@@ -188,6 +188,11 @@
         }
 
         /* testimonials end */
+        /* getintouch start */
+        #getintouch{
+            background-color: #F9EFC8;
+        }
+        /* getintouch end */
     </style>
     @endsection
     {{--main content start--}}

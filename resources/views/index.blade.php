@@ -935,9 +935,9 @@
             <div class="card border-0 shadow-sm mt-5 mx-5">
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-md-6">
-                            <div class="card border-0 shadow-sm">
-                                <div class="card-body">
+                        <div class="col-md-6 h-100">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-body h-100">
                                     This is some text within a card body.
                                 </div>
                             </div>

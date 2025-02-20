@@ -189,9 +189,10 @@
 
         /* testimonials end */
         /* getintouch start */
-        #getintouch{
+        #getintouch {
             background-color: #F9EFC8;
         }
+
         /* getintouch end */
     </style>
     @endsection
@@ -927,7 +928,8 @@
     {{--get in touch--}}
     <section id="getintouch">
         <div class="container-fluid p-5">
-            <h2 class="fw-bold fze-4 main-font text-center text-capitalize">register now</h2>
+            <h2 class="fw-bold fze-4 main-font text-center text-capitalize mb-2">register now</h2>
+            <p class="font-500 fze text-center main-font">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut cumque dignissimos maiores iure aspernatur fugit nihil.</p>
         </div>
     </section>
     {{--get in touch--}}

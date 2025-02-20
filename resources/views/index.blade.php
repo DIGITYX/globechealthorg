@@ -211,6 +211,13 @@
         }
 
         /* latest-blogs end */
+
+        /* loginPannel start */
+        #loginPannel {
+            background-color: #F9EFC8;
+        }
+
+        /* loginPannel end */
     </style>
     @endsection
     {{--main content start--}}

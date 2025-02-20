@@ -31,7 +31,7 @@
                             </div>
                         </div>
                         <div class="col pe-3">
-                            <div class="card">
+                            <div class="card border-0 shadow-sm" style="background-color: #fbd13a;">
                                 <img src="..." class="card-img-top" alt="...">
                                 <div class="card-body">
                                     <h5 class="card-title text-capitalize fze-1 fw-bold text-center main-font">admin login</h5>
@@ -40,7 +40,7 @@
                             </div>
                         </div>
                         <div class="col px-3">
-                            <div class="card">
+                            <div class="card border-0 shadow-sm" style="background-color: #fbd13a;">
                                 <img src="..." class="card-img-top" alt="...">
                                 <div class="card-body">
                                     <h5 class="card-title text-capitalize fze-1 fw-bold text-center main-font">employee login</h5>
@@ -49,7 +49,7 @@
                             </div>
                         </div>
                         <div class="col px-3">
-                            <div class="card">
+                            <div class="card border-0 shadow-sm" style="background-color: #fbd13a;">
                                 <img src="..." class="card-img-top" alt="...">
                                 <div class="card-body">
                                     <h5 class="card-title text-capitalize fze-1 fw-bold text-center main-font">center login</h5>
@@ -58,7 +58,7 @@
                             </div>
                         </div>
                         <div class="col px-3">
-                            <div class="card">
+                            <div class="card border-0 shadow-sm" style="background-color: #fbd13a;">
                                 <img src="..." class="card-img-top" alt="...">
                                 <div class="card-body">
                                     <h5 class="card-title text-capitalize fze-1 fw-bold text-center main-font">student login</h5>
@@ -67,7 +67,7 @@
                             </div>
                         </div>
                         <div class="col ps-3">
-                            <div class="card">
+                            <div class="card border-0 shadow-sm" style="background-color: #fbd13a;">
                                 <img src="..." class="card-img-top" alt="...">
                                 <div class="card-body">
                                     <h5 class="card-title text-capitalize fze-1 fw-bold text-center main-font">member login</h5>

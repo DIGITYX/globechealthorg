@@ -19,7 +19,7 @@
                 <div class="d-flex justify-content-start align-items-center">
                     <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-address-book me-2 fa-beat"></i>online admission</a>
                     <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-chalkboard-user me-2 fa-beat"></i>online class</a>
-                    <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 no-radius"><i class="bi bi-person-workspace me-2"></i>online exam</a>
+                    <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 no-radius"><i class="fa-solid fa-laptop-medical fa-beat"></i>online exam</a>
                 </div>
             </div>
             <div class="col-md-6">

@@ -702,7 +702,7 @@
         <div class="container-fluid p-5 pt-3">
             <h2 class="fw-bold fze-4 main-font text-capitalize text-center mb-3">testimonials</h2>
             <div class="d-flex justify-content-center align-items-center">
-                <p class="font-500 fze main-font w-50 text-center">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut cumque dignissimos maiores iure aspernatur fugit nihil. consectetur adipisicing elit. Ut cumque dignissimos maiores iure aspernatur fugit nihil.</p>
+                <p class="font-500 fze main-font w-50 text-center">Our lovely students feedback</p>
             </div>
             <div class="swiper testimonials mt-4">
                 <div class="swiper-wrapper">

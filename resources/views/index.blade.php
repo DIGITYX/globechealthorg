@@ -935,14 +935,14 @@
             <div class="card border-0 shadow-sm mt-5 mx-5" style="background-color: #7a020224;">
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-md-6 h-100">
+                        <div class="col-md-6 h-100 pe-1">
                             <div class="card border-0 shadow-sm h-100" style="background-color: #fbd13a;">
                                 <div class="card-body h-100">
                                     This is some text within a card body.
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-6 ps-1">
                             <div class="card border-0">
                                 <div class="card-body">
                                     <form>

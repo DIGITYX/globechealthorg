@@ -947,8 +947,8 @@
                                 <div class="card-body">
                                     <form>
                                         <div class="form-floating mb-3">
-                                            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                                            <label for="floatingInput">Email address</label>
+                                            <input type="text" class="form-control" id="register-user-name" placeholder="name@example.com">
+                                            <label for="register-user-name">Ful;l Name</label>
                                         </div>
                                         <div class="form-floating mb-3">
                                             <input type="email" class="form-control shadow-none" id="register-user-email" name="register-user-email">

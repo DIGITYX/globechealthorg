@@ -207,6 +207,7 @@
         #latest-blogs .blogs-img {
             height: 30vh;
             width: 100%;
+            object-fit: cover;
         }
 
         /* latest-blogs end */

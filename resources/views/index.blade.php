@@ -935,7 +935,8 @@
                         <div class="col-md-6 h-100 pe-2">
                             <div class="card border-0 shadow-sm h-100" style="background-color: #fbd13a;">
                                 <div class="card-body h-100">
-                                    This is some text within a card body.
+                                    <h5 class="text-capitalize fze-1 mb-2 main-font font-500">let's start!</h5>
+                                    <h3 class="text-capitalize fze-3 mb-2 main-font font-500">globe allied healthcare skill council</h3>
                                 </div>
                             </div>
                         </div>

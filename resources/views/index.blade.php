@@ -959,7 +959,7 @@
                                             <label for="floatingInput">Email address</label>
                                         </div>
                                         <div class="form-floating mb-3">
-                                            <select class="form-select" id="floatingSelect">
+                                            <select class="form-select pt-0" id="floatingSelect">
                                                 <option selected>Open this select menu</option>
                                                 <option value="1">One</option>
                                                 <option value="2">Two</option>
@@ -967,7 +967,7 @@
                                             </select>
                                         </div>
                                         <div class="form-floating mb-3">
-                                            <select class="form-select" id="floatingSelect">
+                                            <select class="form-select pt-0" id="floatingSelect">
                                                 <option selected>Open this select menu</option>
                                                 <option value="1">One</option>
                                                 <option value="2">Two</option>

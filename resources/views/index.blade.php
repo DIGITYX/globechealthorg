@@ -1014,11 +1014,11 @@
                 <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden" style="background-color: #fff3e3;">
                     <img src="https://cdn-front.freepik.com/images/ai/image-generator/gallery/magnific-cat.webp" class="card-img-top blogs-img" alt="">
                     <div class="card-body">
-                        <h5 class="card-title fze-1 main-font">Card title</h5>
-                        <p class="card-text fze main-font">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                        <h5 class="card-title font-500 main-font">Card title</h5>
+                        <p class="card-text main-font">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
                     </div>
                     <div class="card-footer">
-                        <small class="fze opacity-75 main-font">Last updated 3 mins ago</small>
+                        <small class="opacity-50 main-font">Last updated 3 mins ago</small>
                     </div>
                 </div>
                 <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden" style="background-color: #fff3e3;">

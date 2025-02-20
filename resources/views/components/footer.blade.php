@@ -53,8 +53,8 @@
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card border-0 bg-transparent d-flex justify-content-center align-items-start">
-                    <div class="card-body">
+                <div class="card border-0 bg-transparent">
+                    <div class="card-body d-flex justify-content-center align-items-start w-100">
                         <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">Quick Links</h4>
                         <ul class="ps-0">
                             <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">digital liabrary</a></li>

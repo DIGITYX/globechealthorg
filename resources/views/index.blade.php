@@ -1000,7 +1000,7 @@
     <section id="latest-blogs">
         <div class="container-fluid p-5 pt-3">
             <h2 class="fw-bold fze-4 main-font text-center text-capitalize">latest blogs</h2>
-            <div class="card-group">
+            <div class="card-group mt-5 px-5">
                 <div class="card">
                     <img src="..." class="card-img-top" alt="...">
                     <div class="card-body">

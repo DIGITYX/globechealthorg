@@ -213,7 +213,7 @@
         /* latest-blogs end */
 
         /* loginPannel start */
-        #loginPannel {
+        #loginPannel .modal-content {
             background-color: #F9EFC8;
         }
 

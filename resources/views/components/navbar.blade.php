@@ -26,7 +26,7 @@
                 <div class="d-flex justify-content-end align-items-center">
                     <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-hand-holding-heart me-2 fa-beat"></i>donate</a>
                     <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-regular fa-money-bill-1 me-2 fa-beat"></i>pay now</a>
-                    <a href="" class="text-capitalize fze btn shadow-none web-btn font-500 no-radius"><i class="fa-solid fa-circle-user fa-beat"></i></a>
+                    <a href="{{ route('admindashboard') }}" class="text-capitalize fze btn shadow-none web-btn font-500 no-radius"><i class="fa-solid fa-circle-user fa-beat"></i></a>
                 </div>
             </div>
         </div>

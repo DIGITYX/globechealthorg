@@ -700,14 +700,11 @@
     {{--testimonials start--}}
     <section id="testimonials">
         <div class="container-fluid p-5 pt-3">
-            <div class="card border-0 py-2 shadow-sm" style="background-color: #7a0202; margin-bottom: 4vh;">
-                <div class="card-body">
-                    <div class="d-flex justify-content-center align-items-center">
-                        <h2 class="fw-bold fze-4 second-font text-capitalize">testimonials</h2>
-                    </div>
-                </div>
+            <h2 class="fw-bold fze-4 main-font text-capitalize text-center mb-3">testimonials</h2>
+            <div class="d-flex justify-content-center align-items-center">
+                <p class="font-500 fze main-font w-50 text-center">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut cumque dignissimos maiores iure aspernatur fugit nihil. consectetur adipisicing elit. Ut cumque dignissimos maiores iure aspernatur fugit nihil.</p>
             </div>
-            <div class="swiper testimonials">
+            <div class="swiper testimonials mt-5">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
                         <div class="card border-0 shadow-sm p-3 pt-4">

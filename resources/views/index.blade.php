@@ -188,7 +188,7 @@
         }
 
         #testimonials .testimonials .swiper-slide .card {
-            background-color: #fff3e3;
+            background-color: #fff3e3bd;
         }
 
         /* testimonials end */

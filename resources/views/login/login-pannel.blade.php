@@ -18,7 +18,7 @@
         <div class="container-fluid p-5">
             <div class="card border-0 bg-transparent">
                 <div class="card-body">
-                    <div class="row">
+                    <div class="row mb-5">
                         <div class="col-md-12 mb-5">
                             <div class="card border-0 bg-transparent">
                                 <div class="card-body">

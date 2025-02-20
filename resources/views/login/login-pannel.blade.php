@@ -14,7 +14,15 @@
         <div class="container-fluid p-5">
             <div class="card border-0 bg-transparent">
                 <div class="card-body">
-                    This is some text within a card body.
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card border-0 bg-transparent">
+                                <div class="card-body">
+                                    <img src="{{ asset('assets/images/logo.png') }}" alt="web-logo" class="img-fluid">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

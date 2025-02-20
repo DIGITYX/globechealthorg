@@ -8,6 +8,10 @@
             justify-content: center;
             align-items: center;
         }
+
+        #main .web-logo{
+            height: 15vh;
+        }
     </style>
     @endsection
     <main id="main">
@@ -18,7 +22,7 @@
                         <div class="col-md-12">
                             <div class="card border-0 bg-transparent">
                                 <div class="card-body">
-                                    <img src="{{ asset('assets/images/logo.png') }}" alt="web-logo" class="img-fluid">
+                                    <img src="{{ asset('assets/images/logo.png') }}" alt="web-logo" class="web-logo">
                                 </div>
                             </div>
                         </div>

@@ -994,7 +994,7 @@
                                             <textarea class="form-control shadow-none" id="register-user-message" style="height: 100px" placeholder="Leave some comments here."></textarea>
                                             <label for="register-user-message">Message</label>
                                         </div>
-                                        <button type="submit" class="btn shadow-none web-btn-2 px-4 py-2 fze font-500">Submit</button>
+                                        <button type="submit" class="btn shadow-none web-btn-2 px-4 py-2 fze font-500">Submit<i class="bi bi-send-plus ms-2"></i></button>
                                     </form>
                                 </div>
                             </div>

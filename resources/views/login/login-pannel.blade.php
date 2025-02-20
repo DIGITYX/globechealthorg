@@ -1,3 +1,3 @@
-<x-DefaultLayout>
+<x-DefaultLayout subheading="Login Pannel">
 
 </x-DefaultLayout>

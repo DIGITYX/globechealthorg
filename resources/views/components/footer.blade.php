@@ -24,7 +24,7 @@
                         <h6 class="fze text-capitalize web-font-2 mb-4 d-flex">
                             <i class="bi bi-pin-map-fill me-2"></i>
                             <span class="text-light">Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel,
-                                Dumdum, Kolkata-700074</span>
+                                Dumdum,<br> Kolkata-700074</span>
                         </h6>
                         <a href="tel:+919432719713">
                             <h6 class="fze text-capitalize web-font-2 mb-4"><i class="bi bi-telephone-plus-fill me-2"></i><span class="text-light">+91 9432 719 713</span></h6>

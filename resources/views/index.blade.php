@@ -714,7 +714,7 @@
             <div class="swiper testimonials mt-4">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
-                        <div class="card border-0 shadow-sm p-3 pt-4">
+                        <div class="card border-0 shadow-sm p-3 pt-4" style="background-color: #fff3e3;">
                             <div class="d-flex justify-content-center align-items-center mb-3">
                                 <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg" alt="person-img" class="review-person-image p-2 border shadow-sm me-2" style="border-color: #7a020236 !important;">
                                 <div>
@@ -1002,7 +1002,7 @@
             <h2 class="fw-bold fze-4 main-font text-center text-capitalize">latest blogs</h2>
             <div class="card-group mt-5 px-5">
                 <div class="card">
-                    <img src="..." class="card-img-top" alt="...">
+                    <img src="https://cdn-front.freepik.com/images/ai/image-generator/gallery/magnific-cat.webp" class="card-img-top" alt="...">
                     <div class="card-body">
                         <h5 class="card-title">Card title</h5>
                         <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>

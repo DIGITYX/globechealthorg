@@ -704,7 +704,7 @@
             <div class="d-flex justify-content-center align-items-center">
                 <p class="font-500 fze main-font w-50 text-center">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut cumque dignissimos maiores iure aspernatur fugit nihil. consectetur adipisicing elit. Ut cumque dignissimos maiores iure aspernatur fugit nihil.</p>
             </div>
-            <div class="swiper testimonials mt-5">
+            <div class="swiper testimonials mt-4">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
                         <div class="card border-0 shadow-sm p-3 pt-4">

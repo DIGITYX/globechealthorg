@@ -955,7 +955,7 @@
                                             <label for="register-user-email">Email Address</label>
                                         </div>
                                         <div class="form-floating mb-3">
-                                            <input type="number" class="form-control shadow-none" id="register-user-contact-number" name="register-user-contact-number">
+                                            <input type="number" class="form-control shadow-none" id="register-user-contact-number" name="register-user-contact-number" placeholder="+919163715179">
                                             <label for="register-user-contact-number">Contact Number</label>
                                         </div>
                                         <div class="form-floating mb-3">

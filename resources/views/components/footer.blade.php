@@ -55,19 +55,21 @@
             <div class="col-md-3">
                 <div class="card border-0 bg-transparent">
                     <div class="card-body d-flex justify-content-center align-items-start w-100">
-                        <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">Quick Links</h4>
-                        <ul class="ps-0">
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">digital liabrary</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Student's Welfare</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Privacy Policy</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Disclaimer</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Certification Verification</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Code of Conduct</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Policies & Guidelines</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Terms & Conditions</a></li>
-                            <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Members Portal</a></li>
-                            <li class="fze text-capitalize"><a href="javascript:void(0)" class="text-light">Refund & Cancellation Policy</a></li>
-                        </ul>
+                        <div>
+                            <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">Quick Links</h4>
+                            <ul class="ps-0">
+                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">digital liabrary</a></li>
+                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Student's Welfare</a></li>
+                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Privacy Policy</a></li>
+                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Disclaimer</a></li>
+                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Certification Verification</a></li>
+                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Code of Conduct</a></li>
+                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Policies & Guidelines</a></li>
+                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Terms & Conditions</a></li>
+                                <li class="fze text-capitalize mb-2"><a href="javascript:void(0)" class="text-light">Members Portal</a></li>
+                                <li class="fze text-capitalize"><a href="javascript:void(0)" class="text-light">Refund & Cancellation Policy</a></li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>

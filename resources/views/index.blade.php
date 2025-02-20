@@ -194,6 +194,12 @@
         }
 
         /* getintouch end */
+
+        /* latest-blogs start */
+        #latest-blogs{
+            background-color: #F9EFC8;
+        }
+        /* latest-blogs end */
     </style>
     @endsection
     {{--main content start--}}

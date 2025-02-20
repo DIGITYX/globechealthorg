@@ -74,8 +74,8 @@
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card border-0 bg-transparent">
-                    <div class="card-body d-flex justify-content-center align-items-start w-100">
+                <div class="card border-0 bg-transparent d-flex justify-content-center align-items-start">
+                    <div class="card-body">
                         <div>
                             <h4 class="web-font-2 text-capitalize fze-1 font-500 mb-4">Activities</h4>
                             <ul class="ps-0">

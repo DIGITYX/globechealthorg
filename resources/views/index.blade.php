@@ -947,19 +947,19 @@
                                 <div class="card-body">
                                     <form>
                                         <div class="form-floating mb-3">
-                                            <input type="text" class="form-control border-0 shadow-none" id="register-user-name" name="register-user-name">
+                                            <input type="text" class="form-control shadow-none" id="register-user-name" name="register-user-name">
                                             <label for="register-user-name">Full Name</label>
                                         </div>
                                         <div class="form-floating mb-3">
-                                            <input type="email" class="form-control border-0 shadow-none" id="register-user-email" name="register-user-email">
+                                            <input type="email" class="form-control shadow-none" id="register-user-email" name="register-user-email">
                                             <label for="register-user-email">Email Address</label>
                                         </div>
                                         <div class="form-floating mb-3">
-                                            <input type="number" class="form-control border-0 shadow-none" id="register-user-contact-number" name="register-user-contact-number">
+                                            <input type="number" class="form-control shadow-none" id="register-user-contact-number" name="register-user-contact-number">
                                             <label for="register-user-contact-number">Contact Number</label>
                                         </div>
                                         <div class="form-floating mb-3">
-                                            <select class="form-select pt-0 border-0 shadow-none" id="register-user-department">
+                                            <select class="form-select pt-0 shadow-none" id="register-user-department">
                                                 <option selected>Choose Your Interested Department</option>
                                                 <option value="1">One</option>
                                                 <option value="2">Two</option>
@@ -967,7 +967,7 @@
                                             </select>
                                         </div>
                                         <div class="form-floating mb-3">
-                                            <select class="form-select pt-0 border-0 shadow-none" id="register-user-course">
+                                            <select class="form-select pt-0 shadow-none" id="register-user-course">
                                                 <option selected>Choose Your Interested Course</option>
                                                 <option value="1">One</option>
                                                 <option value="2">Two</option>
@@ -975,7 +975,7 @@
                                             </select>
                                         </div>
                                         <div class="form-floating mb-4">
-                                            <textarea class="form-control border-0 shadow-none" id="register-user-message" style="height: 100px"></textarea>
+                                            <textarea class="form-control shadow-none" id="register-user-message" style="height: 100px"></textarea>
                                             <label for="register-user-message">Message</label>
                                         </div>
                                         <button type="submit" class="btn shadow-none web-btn-2 px-4 py-2 fze font-500">Submit</button>

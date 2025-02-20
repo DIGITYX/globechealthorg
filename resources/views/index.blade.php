@@ -933,7 +933,7 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-6 h-100 pe-2">
-                            <div class="card border-0 shadow-sm h-100" style="background-color: #fbd13a;">
+                            <div class="card border-0 shadow-sm h-100" style="background-color: #fbd13aa1;">
                                 <div class="card-body h-100 py-3">
                                     <h5 class="text-capitalize fze-1 mb-5 main-font font-500">let's start!</h5>
                                     <h3 class="text-capitalize fze-3 mb-4 main-font fw-bold font-s-2">globe allied healthcare skill council</h3>

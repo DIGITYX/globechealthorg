@@ -989,6 +989,17 @@
     </section>
     {{--get in touch--}}
 
+    {{--latest-blogs--}}
+    <section id="latest-blogs">
+        <div class="container-fluid p-5 pt-3">
+            <h2 class="fw-bold fze-4 main-font text-center text-capitalize mb-3">latest blogs</h2>
+            <div class="d-flex justify-content-center align-items-center">
+                <p class="font-500 fze main-font w-50 text-center">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut cumque dignissimos maiores iure aspernatur fugit nihil. consectetur adipisicing elit. Ut cumque dignissimos maiores iure aspernatur fugit nihil.</p>
+            </div>
+        </div>
+    </section>
+    {{--latest-blogs--}}
+
     <x-Footer />
     @section('extrajscdns')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>

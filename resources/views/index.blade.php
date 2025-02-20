@@ -186,11 +186,7 @@
             width: 10vh;
             border-radius: 50%;
         }
-
-        #testimonials .testimonials .swiper-slide-active {
-            opacity: 0.6;
-        }
-
+        
         /* testimonials end */
     </style>
     @endsection

@@ -1011,7 +1011,7 @@
         <div class="container-fluid p-5 pt-3">
             <h2 class="fw-bold fze-4 main-font text-center text-capitalize">latest blogs</h2>
             <div class="card-group mt-5 px-5">
-                <div class="card border-0 shadow-sm mx-2 rounded-2">
+                <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden">
                     <img src="https://cdn-front.freepik.com/images/ai/image-generator/gallery/magnific-cat.webp" class="card-img-top blogs-img" alt="">
                     <div class="card-body">
                         <h5 class="card-title">Card title</h5>
@@ -1021,7 +1021,7 @@
                         <small class="text-body-secondary">Last updated 3 mins ago</small>
                     </div>
                 </div>
-                <div class="card border-0 shadow-sm mx-2 rounded-2">
+                <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden">
                     <img src="https://cdn-front.freepik.com/images/ai/image-generator/gallery/magnific-cat.webp" class="card-img-top blogs-img" alt="">
                     <div class="card-body">
                         <h5 class="card-title">Card title</h5>
@@ -1031,7 +1031,7 @@
                         <small class="text-body-secondary">Last updated 3 mins ago</small>
                     </div>
                 </div>
-                <div class="card border-0 shadow-sm mx-2 rounded-2">
+                <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden">
                     <img src="https://cdn-front.freepik.com/images/ai/image-generator/gallery/magnific-cat.webp" class="card-img-top blogs-img" alt="">
                     <div class="card-body">
                         <h5 class="card-title">Card title</h5>
@@ -1041,7 +1041,7 @@
                         <small class="text-body-secondary">Last updated 3 mins ago</small>
                     </div>
                 </div>
-                <div class="card border-0 shadow-sm mx-2 rounded-2">
+                <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden">
                     <img src="https://cdn-front.freepik.com/images/ai/image-generator/gallery/magnific-cat.webp" class="card-img-top blogs-img" alt="">
                     <div class="card-body">
                         <h5 class="card-title">Card title</h5>

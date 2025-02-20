@@ -21,7 +21,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="card border-0 bg-transparent">
-                                <div class="card-body">
+                                <div class="card-body d-flex justify-content-center align-items-center">
                                     <img src="{{ asset('assets/images/logo.png') }}" alt="web-logo" class="web-logo">
                                 </div>
                             </div>

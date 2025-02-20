@@ -932,7 +932,7 @@
             <div class="d-flex justify-content-center align-items-center">
                 <p class="font-500 fze main-font w-50 text-center">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut cumque dignissimos maiores iure aspernatur fugit nihil. consectetur adipisicing elit. Ut cumque dignissimos maiores iure aspernatur fugit nihil.</p>
             </div>
-            <div class="card border-0 shadow-sm mt-4">
+            <div class="card border-0 shadow-sm mt-4 px-5">
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-6">

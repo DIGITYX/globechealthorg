@@ -19,7 +19,7 @@
                                         <i class="fa-solid fa-user-tie main-font fze-1 p-3 shadow rounded-circle"></i>
                                     </div>
                                     <div class="card-body">
-                                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                        <p class="card-text text-center text-capitalize fze-2 fw-bold">admin login</p>
                                     </div>
                                 </div>
                             </div>

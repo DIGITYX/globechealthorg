@@ -4,7 +4,7 @@
         <div class="d-flex justify-content-center align-items-center w-100 h-100">
             <div class="card shadow-sm border-0 rounded px-4 py-3" style="width: 40%; background-color: #fbd13a9c;">
                 <div class="card-body">
-                    <h2 class="text-capitalize fze-2 main-font text-center fw-bold mb-4">{{ $pagename }} login</h2>
+                    <h2 class="text-capitalize fze-3 main-font text-center fw-bold mb-4">{{ $pagename }} login</h2>
                     <form>
                         <div class="mb-3">
                             <label for="{{ $pagename }}-email" class="form-label fze font-500 fze">Email address</label>

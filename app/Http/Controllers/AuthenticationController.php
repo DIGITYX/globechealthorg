@@ -31,4 +31,11 @@ class AuthenticationController extends Controller
     {
         return view('login.member-login');
     }
+
+
+
+    public function AdminCheck()
+    {
+        return view('login.admin-login');
+    }
 }

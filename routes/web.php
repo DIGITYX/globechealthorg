@@ -18,6 +18,8 @@ Route::controller(AuthenticationController::class)->group(function () {
     Route::get('center-login', 'Centerlogin')->name('Centerlogin');
     Route::get('student-login', 'Studentlogin')->name('Studentlogin');
     Route::get('member-login', 'Memberlogin')->name('Memberlogin');
+
+    Route::post('admin-verify', 'AdminCheck')->name('admin-login-form');
 });
 
 

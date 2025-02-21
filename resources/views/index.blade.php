@@ -1058,6 +1058,10 @@
         </div>
     </section>
     {{--latest-blogs--}}
+
+    {{--login-pannel modal--}}
+    <x-login-panel />
+    {{--login-pannel modal--}}
     
     <x-Footer />
     @section('extrajscdns')

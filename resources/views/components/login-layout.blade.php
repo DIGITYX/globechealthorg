@@ -8,11 +8,11 @@
                     <form>
                         <div class="mb-3">
                             <label for="{{ $pagename }}-email" class="form-label fze font-500 fze main-font">Email address</label>
-                            <input type="email" class="form-control shadow-none" style="border-color: #7a0202;" id="{{ $pagename }}-email" name="{{ $pagename }}-email">
+                            <input type="email" class="form-control shadow-none" id="{{ $pagename }}-email" name="{{ $pagename }}-email">
                         </div>
                         <div class="mb-5">
                             <label for="{{ $pagename }}-password" class="form-label fze font-500 fze main-font">Password</label>
-                            <input type="password" class="form-control" id="{{ $pagename }}-password" name="{{ $pagename }}-password">
+                            <input type="password" class="form-control shadow-none" id="{{ $pagename }}-password" name="{{ $pagename }}-password">
                         </div>
                         <button type="submit" class="btn shadow-none border-0 web-btn-3 px-4 py-2 fze font-500">Submit</button>
                     </form>

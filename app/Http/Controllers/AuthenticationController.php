@@ -78,9 +78,51 @@ class AuthenticationController extends Controller
         );
     }
 
-    public function CenterCheck() {}
+    public function CenterCheck(Request $request)
+    {
+        $reqDetails = $request->validate(
+            [
+                'center-email' => 'required|email',
+                'center-password' => 'required|min:6'
+            ],
+            [
+                'center-email.required' => 'Registered email address is required!',
+                'center-email.email' => 'Your email address must be a valid email address.',
+                'center-password.required' => 'Registered password is required!',
+                'center-password.min' => 'Password must be 6 characters long!',
+            ]
+        );
+    }
 
-    public function StudentCheck() {}
+    public function StudentCheck(Request $request)
+    {
+        $reqDetails = $request->validate(
+            [
+                'student-email' => 'required|email',
+                'student-password' => 'required|min:6'
+            ],
+            [
+                'student-email.required' => 'Registered email address is required!',
+                'student-email.email' => 'Your email address must be a valid email address.',
+                'student-password.required' => 'Registered password is required!',
+                'student-password.min' => 'Password must be 6 characters long!',
+            ]
+        );
+    }
 
-    public function MemberCheck() {}
+    public function MemberCheck(Request $request)
+    {
+        $reqDetails = $request->validate(
+            [
+                'member-email' => 'required|email',
+                'member-password' => 'required|min:6'
+            ],
+            [
+                'member-email.required' => 'Registered email address is required!',
+                'member-email.email' => 'Your email address must be a valid email address.',
+                'member-password.required' => 'Registered password is required!',
+                'member-password.min' => 'Password must be 6 characters long!',
+            ]
+        );
+    }
 }

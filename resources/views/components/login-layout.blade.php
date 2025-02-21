@@ -14,7 +14,7 @@
                             <label for="{{ $pagename }}-password" class="form-label fze font-500 fze main-font">Password</label>
                             <input type="password" class="form-control" id="{{ $pagename }}-password" name="{{ $pagename }}-password">
                         </div>
-                        <button type="submit" class="btn shadow-none border-0 web-btn-2 px-4 py-2 fze font-500">Submit</button>
+                        <button type="submit" class="btn shadow-none border-0 web-btn-3 px-4 py-2 fze font-500">Submit</button>
                     </form>
                 </div>
             </div>

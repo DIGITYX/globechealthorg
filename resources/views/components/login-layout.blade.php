@@ -10,17 +10,17 @@
                         <div class="mb-3">
                             <label for="{{ $pagename }}-email" class="form-label fze font-500 fze main-font">Email address</label>
                             <input type="email" class="form-control shadow-none" id="{{ $pagename }}-email" name="{{ $pagename }}-email">
+                            @error($pagename. '-email')
+                            <p class="text-danger">{{ $message }}</p>
+                            @enderror
                         </div>
-                        @error($pagename. '-email')
-                        <p class="text-danger">{{ $message }}</p>
-                        @enderror
                         <div class="mb-5">
                             <label for="{{ $pagename }}-password" class="form-label fze font-500 fze main-font">Password</label>
                             <input type="password" class="form-control shadow-none" id="{{ $pagename }}-password" name="{{ $pagename }}-password">
+                            @error($pagename. '-password')
+                            <p class="text-danger">{{ $message }}</p>
+                            @enderror
                         </div>
-                        @error($pagename. '-password')
-                        <p class="text-danger">{{ $message }}</p>
-                        @enderror
                         <button type="submit" class="btn shadow-none border-0 web-btn-3 px-4 py-2 fze font-500">Submit</button>
                     </form>
                 </div>

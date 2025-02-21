@@ -129,14 +129,14 @@
             color: #FBD13A;
             background-color: #7A0202;
             transition: 0.3s ease-in-out;
-            border: 1px solid #FBD13A;
+            border: 1px solid transparent;
         }
 
         .web-btn-3:hover {
             color: #7A0202;
             background-color: #FBD13A;
             transition: 0.3s ease-in-out;
-            border: 1px solid transparent;
+            border: 1px solid #7A0202;
         }
 
         .fze {

@@ -9,7 +9,7 @@
                         @csrf
                         @if(session('failed'))
                         <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            <strong class="text-center">{{ session('failed') }}</strong>
+                            <p class="text-center fze"><strong>{{ session('failed') }}</strong></p>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                         @endif

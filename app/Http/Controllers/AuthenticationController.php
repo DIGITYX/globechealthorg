@@ -42,11 +42,12 @@ class AuthenticationController extends Controller
             [
                 'admin-email' => 'required|email',
                 'admin-password' => 'required|min:6'
-            ],[
+            ],
+            [
                 'admin-email.required' => 'Email address is required!',
                 'admin-email.email' => 'Your email address must be a valid email address.',
-                'admin-password.required' => 'Password is required!', 
-                'admin-password.min' => 'Password must be 6 characters long!',                
+                'admin-password.required' => 'Password is required!',
+                'admin-password.min' => 'Password must be 6 characters long!',
             ]
         );
 
@@ -61,7 +62,21 @@ class AuthenticationController extends Controller
         return back()->with('failed', 'Invalid credentials!')->withInput();
     }
 
-    public function EmployeeCheck() {}
+    public function EmployeeCheck(Request $request)
+    {
+        $reqDetails = $request->validate(
+            [
+                'employee-email' => 'required|email',
+                'employee-password' => 'required|min:6'
+            ],
+            [
+                'employee-email.required' => 'Email address is required!',
+                'employee-email.email' => 'Your email address must be a valid email address.',
+                'employee-password.required' => 'Password is required!',
+                'employee-password.min' => 'Password must be 6 characters long!',
+            ]
+        );
+    }
 
     public function CenterCheck() {}
 

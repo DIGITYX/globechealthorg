@@ -12,49 +12,44 @@
                             <img src="{{ asset('assets/images/logo.png') }}" alt="web-logo" class="web-logo">
                         </div>
                         <h2 class="main-font fze-3 text-capitalize fw-bold text-center">globe allied healthcare skill council</h2>
-                        <div class="row mt-3 mb-5">
-                            <div class="col p-2">
-                                <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm px-3" style="background-color: #fbd13a;">
+                        <div class="row mt-3 container mb-5">
+                            <div class="col p-3">
+                                <div class="card">
+                                    <img src="..." class="card-img-top" alt="...">
                                     <div class="card-body">
-                                        <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
-                                        <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>
-                                        <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">courses</h3>
+                                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col p-2">
-                                <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
+                            <div class="col p-3">
+                                <div class="card">
+                                    <img src="..." class="card-img-top" alt="...">
                                     <div class="card-body">
-                                        <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
-                                        <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>
-                                        <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">courses</h3>
+                                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col p-2">
-                                <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
+                            <div class="col p-3">
+                                <div class="card">
+                                    <img src="..." class="card-img-top" alt="...">
                                     <div class="card-body">
-                                        <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
-                                        <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>
-                                        <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">courses</h3>
+                                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col p-2">
-                                <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
+                            <div class="col p-3">
+                                <div class="card">
+                                    <img src="..." class="card-img-top" alt="...">
                                     <div class="card-body">
-                                        <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
-                                        <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>
-                                        <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">courses</h3>
+                                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col p-2">
-                                <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
+                            <div class="col p-3">
+                                <div class="card">
+                                    <img src="..." class="card-img-top" alt="...">
                                     <div class="card-body">
-                                        <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
-                                        <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>
-                                        <h3 class="text-center fze-1 text-capitalize my-2 main-font fw-bold">courses</h3>
+                                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                                     </div>
                                 </div>
                             </div>

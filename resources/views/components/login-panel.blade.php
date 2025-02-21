@@ -34,7 +34,7 @@
                                     <div class="card-body">
                                         <p class="card-text text-center text-capitalize fze-2 fw-bold main-font">employee login</p>
                                         <div class="d-flex justify-content-center align-items-center">
-                                            <a href="javascript:void(0)" class="btn shadow-none web-btn-3 fze px-4 py-2 mt-3 font-500">Login<i class="fa-solid fa-square-arrow-up-right ms-2"></i></a>
+                                            <a href="{{ route('Employeelogin') }}" class="btn shadow-none web-btn-3 fze px-4 py-2 mt-3 font-500">Login<i class="fa-solid fa-square-arrow-up-right ms-2"></i></a>
                                         </div>
                                     </div>
                                 </div>
@@ -47,7 +47,7 @@
                                     <div class="card-body">
                                         <p class="card-text text-center text-capitalize fze-2 fw-bold main-font">center login</p>
                                         <div class="d-flex justify-content-center align-items-center">
-                                            <a href="javascript:void(0)" class="btn shadow-none web-btn-3 fze px-4 py-2 mt-3 font-500">Login<i class="fa-solid fa-square-arrow-up-right ms-2"></i></a>
+                                            <a href="{{ route('Centerlogin') }}" class="btn shadow-none web-btn-3 fze px-4 py-2 mt-3 font-500">Login<i class="fa-solid fa-square-arrow-up-right ms-2"></i></a>
                                         </div>
                                     </div>
                                 </div>
@@ -60,7 +60,7 @@
                                     <div class="card-body">
                                         <p class="card-text text-center text-capitalize fze-2 fw-bold main-font">student login</p>
                                         <div class="d-flex justify-content-center align-items-center">
-                                            <a href="javascript:void(0)" class="btn shadow-none web-btn-3 fze px-4 py-2 mt-3 font-500">Login<i class="fa-solid fa-square-arrow-up-right ms-2"></i></a>
+                                            <a href="{{ route('Studentlogin') }}" class="btn shadow-none web-btn-3 fze px-4 py-2 mt-3 font-500">Login<i class="fa-solid fa-square-arrow-up-right ms-2"></i></a>
                                         </div>
                                     </div>
                                 </div>
@@ -73,7 +73,7 @@
                                     <div class="card-body">
                                         <p class="card-text text-center text-capitalize fze-2 fw-bold main-font">member login</p>
                                         <div class="d-flex justify-content-center align-items-center">
-                                            <a href="javascript:void(0)" class="btn shadow-none web-btn-3 fze px-4 py-2 mt-3 font-500">Login<i class="fa-solid fa-square-arrow-up-right ms-2"></i></a>
+                                            <a href="{{ route('Memberlogin') }}" class="btn shadow-none web-btn-3 fze px-4 py-2 mt-3 font-500">Login<i class="fa-solid fa-square-arrow-up-right ms-2"></i></a>
                                         </div>
                                     </div>
                                 </div>

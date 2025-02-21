@@ -1,3 +1,12 @@
-<div>
-    <!-- An unexamined life is not worth living. - Socrates -->
-</div>
+<x-LoginLayout pagename="member">
+    @section('extracss')
+    <style>
+        #member{
+            height: 100vh;
+            width: 100%;
+            background-color: #F9EFC8;
+        }
+    </style>
+    @endsection
+
+</x-LoginLayout>

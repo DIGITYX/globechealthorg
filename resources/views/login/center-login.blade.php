@@ -1,3 +1,12 @@
-<div>
-    <!-- Simplicity is the consequence of refined emotions. - Jean D'Alembert -->
-</div>
+<x-LoginLayout pagename="center">
+    @section('extracss')
+    <style>
+        #center {
+            height: 100vh;
+            width: 100%;
+            background-color: #F9EFC8;
+        }
+    </style>
+    @endsection
+
+</x-LoginLayout>

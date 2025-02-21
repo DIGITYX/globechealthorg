@@ -21,4 +21,14 @@ class AuthenticationController extends Controller
     {
         return view('login.center-login');
     }
+
+    public function Studentlogin()
+    {
+        return view('login.student-login');
+    }
+
+    public function Memberlogin()
+    {
+        return view('login.member-login');
+    }
 }

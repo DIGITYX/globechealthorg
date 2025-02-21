@@ -14,6 +14,10 @@ Route::controller(AdminController::class)->group(function () {
 
 Route::controller(AuthenticationController::class)->group(function () {
     Route::get('admin-login', 'Adminlogin')->name('Adminlogin');
+    Route::get('employee-login', 'Employeelogin')->name('Employeelogin');
+    Route::get('center-login', 'Centerlogin')->name('Centerlogin');
+    Route::get('student-login', 'Studentlogin')->name('Studentlogin');
+    Route::get('member-login', 'Memberlogin')->name('Memberlogin');
 });
 
 

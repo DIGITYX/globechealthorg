@@ -13,7 +13,7 @@
                         </div>
                         <h2 class="main-font fze-3 text-capitalize fw-bold text-center">globe allied healthcare skill council</h2>
                         <div class="row mt-3 container mb-5">
-                            <div class="col p-3">
+                            <div class="col p-2">
                                 <div class="card">
                                     <img src="..." class="card-img-top" alt="...">
                                     <div class="card-body">
@@ -21,7 +21,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col p-3">
+                            <div class="col p-2">
                                 <div class="card">
                                     <img src="..." class="card-img-top" alt="...">
                                     <div class="card-body">
@@ -29,7 +29,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col p-3">
+                            <div class="col p-2">
                                 <div class="card">
                                     <img src="..." class="card-img-top" alt="...">
                                     <div class="card-body">
@@ -37,7 +37,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col p-3">
+                            <div class="col p-2">
                                 <div class="card">
                                     <img src="..." class="card-img-top" alt="...">
                                     <div class="card-body">
@@ -45,7 +45,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col p-3">
+                            <div class="col p-2">
                                 <div class="card">
                                     <img src="..." class="card-img-top" alt="...">
                                     <div class="card-body">

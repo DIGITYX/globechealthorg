@@ -5,16 +5,22 @@
             <div class="card shadow-sm border-0 rounded p-4" style="width: 35%; background-color: #fbd13a9c;">
                 <div class="card-body">
                     <h2 class="text-uppercase fze-3 main-font text-center fw-bold mb-4">{{ $pagename }} login</h2>
-                    <form method="POST" @if($pagename)action="{{ route($pagename . '-login-form') }}"@endif>
+                    <form method="POST" @if($pagename)action="{{ route($pagename . '-login-form') }}" @endif>
                         @csrf
                         <div class="mb-3">
                             <label for="{{ $pagename }}-email" class="form-label fze font-500 fze main-font">Email address</label>
                             <input type="email" class="form-control shadow-none" id="{{ $pagename }}-email" name="{{ $pagename }}-email">
                         </div>
+                        @error($pagename. '-email')
+                        <p class="text-danger">{{ $message }}</p>
+                        @enderror
                         <div class="mb-5">
                             <label for="{{ $pagename }}-password" class="form-label fze font-500 fze main-font">Password</label>
                             <input type="password" class="form-control shadow-none" id="{{ $pagename }}-password" name="{{ $pagename }}-password">
                         </div>
+                        @error($pagename. '-password')
+                        <p class="text-danger">{{ $message }}</p>
+                        @enderror
                         <button type="submit" class="btn shadow-none border-0 web-btn-3 px-4 py-2 fze font-500">Submit</button>
                     </form>
                 </div>

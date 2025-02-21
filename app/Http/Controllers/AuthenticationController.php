@@ -42,6 +42,11 @@ class AuthenticationController extends Controller
             [
                 'admin-email' => 'required|email',
                 'admin-password' => 'required|min:6'
+            ],[
+                'admin-email.required' => 'Email address is required!',
+                'admin-email.email' => 'Your email address must be a valid email address.',
+                'admin-password.required' => 'Password is required!', 
+                'admin-password.min' => 'Password must be 6 characters long!',                
             ]
         );
 

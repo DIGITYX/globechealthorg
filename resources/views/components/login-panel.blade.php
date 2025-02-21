@@ -11,7 +11,7 @@
                             <img src="{{ asset('assets/images/logo.png') }}" alt="web-logo" class="web-logo">
                         </div>
                         <h2 class="main-font fze-3 text-capitalize fw-bold text-center mb-2">globe allied healthcare skill council</h2>
-                        <h4 class="main-font fze-1 text-capitalize fw-bold text-center">welcome to login portal</h4>
+                        <h4 class="main-font fze-1 fw-bold text-center">Welcome to Login Portal</h4>
                         <div class="row mt-5 px-5 mb-5 mx-5">
                             <div class="col p-2">
                                 <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">

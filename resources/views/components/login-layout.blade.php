@@ -5,7 +5,7 @@
             <div class="card border-0 bg-transparent">
                 <div class="card-body">
                     <h2 class="text-capitalize fze-1 main-font text-center fw-bold mb-3">{{ $pagename }} login</h2>
-                    <form>
+                    <form class="w-50">
                         <div class="mb-3">
                             <label for="exampleInputEmail1" class="form-label">Email address</label>
                             <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">

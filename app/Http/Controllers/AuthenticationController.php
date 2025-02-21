@@ -35,9 +35,9 @@ class AuthenticationController extends Controller
 
 
 
-    public function AdminCheck(Request $adminrequest)
+    public function AdminCheck(Request $request)
     {
-        $reqDetails = $adminrequest->validate(
+        $reqDetails = $request->validate(
             [
                 'admin-email' => 'required|mail',
                 'admin-password' => 'required|min:6'

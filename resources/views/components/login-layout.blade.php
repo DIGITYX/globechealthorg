@@ -1,7 +1,7 @@
 @props(['pagename' => ''])
 <x-DefaultLayout>
     <section id="{{ $pagename }}">
-        <div class="d-flex justify-content-center align-items-center">
+        <div class="d-flex justify-content-center align-items-center w-100 h-100">
             <form>
                 <div class="mb-3">
                     <label for="exampleInputEmail1" class="form-label">Email address</label>

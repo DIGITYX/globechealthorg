@@ -4,18 +4,17 @@
         <div class="d-flex justify-content-center align-items-center w-100 h-100">
             <div class="card shadow-sm border-0 rounded bg-transparent px-4 py-3" style="width: 40%;">
                 <div class="card-body">
-                    <h2 class="text-capitalize fze-1 main-font text-center fw-bold mb-3">{{ $pagename }} login</h2>
+                    <h2 class="text-capitalize fze-2 main-font text-center fw-bold mb-4">{{ $pagename }} login</h2>
                     <form>
                         <div class="mb-3">
-                            <label for="exampleInputEmail1" class="form-label">Email address</label>
-                            <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
-                            <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+                            <label for="{{ $pagename }}-email" class="form-label fze font-500 fze">Email address</label>
+                            <input type="email" class="form-control shadow-none" style="border-color: #7a0202;" id="{{ $pagename }}-email" name="{{ $pagename }}-email">
                         </div>
-                        <div class="mb-3">
-                            <label for="exampleInputPassword1" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="exampleInputPassword1">
+                        <div class="mb-5">
+                            <label for="{{ $pagename }}-password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="{{ $pagename }}-password" name="{{ $pagename }}-password">
                         </div>
-                        <button type="submit" class="btn shadow-none border-0 web-btn-2 px-4 py-2 fze">Submit</button>
+                        <button type="submit" class="btn shadow-none border-0 web-btn-2 px-4 py-2 fze font-500">Submit</button>
                     </form>
                 </div>
             </div>

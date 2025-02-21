@@ -34,7 +34,7 @@ class AdminController extends Controller
         Auth::guard('admin')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('home')->withHeaders([
+        return redirect()->view('index')->withHeaders([
             'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0',
             'Cache-Control' => 'post-check=0, pre-check=0',
             'Pragma' => 'no-cache'

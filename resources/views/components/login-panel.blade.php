@@ -14,9 +14,9 @@
                         <h2 class="main-font fze-3 text-capitalize fw-bold text-center">globe allied healthcare skill council</h2>
                         <div class="row mt-3 container mb-5">
                             <div class="col p-2">
-                                <div class="card border-0 shadow-sm" style="background-color: #FBD13A;">
+                                <div class="card border-0 shadow-sm py-2 px-3" style="background-color: #FBD13A;">
                                     <div class="d-flex justify-content-center align-items-center">
-                                        <i class="fa-solid fa-user-tie main-font fze-1 p-2 shadow rounded-circle"></i>
+                                        <i class="fa-solid fa-user-tie main-font fze-1 p-3 shadow rounded-circle"></i>
                                     </div>
                                     <div class="card-body">
                                         <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>

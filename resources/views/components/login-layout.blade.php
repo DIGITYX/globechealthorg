@@ -8,7 +8,7 @@
                     <form method="POST" @if($pagename)action="{{ route($pagename . '-login-form') }}" @endif>
                         @csrf
                         @if(session('failed'))
-                        <div class="alert alert-danger alert-dismissible fade show py-1" role="alert">
+                        <div class="alert alert-danger alert-dismissible fade show py-2" role="alert">
                             <p class="text-center fze"><strong>{{ session('failed') }}</strong></p>
                             <button type="button" class="btn-close shadow-none border-0" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>

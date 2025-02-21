@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin;
 use Illuminate\Http\Request;
 
 class AuthenticationController extends Controller
@@ -34,28 +35,29 @@ class AuthenticationController extends Controller
 
 
 
-    public function AdminCheck()
+    public function AdminCheck(Request $adminrequest)
     {
-        
+        $reqDetails = $adminrequest->validate(
+            [
+                'admin-email' => 'required|mail',
+                'admin-password' => 'required|min:6'
+            ]
+        );
+
+        $credentials = [
+            'adminemail' => $reqDetails['admin-email'],
+            'adminpassword' => $reqDetails['admin-password'],
+        ];
+
+        Admin::create($credentials);
+        return redirect()->route('Adminlogin')->with('success', 'Admin created successfully');
     }
 
-    public function EmployeeCheck()
-    {
-        
-    }
+    public function EmployeeCheck() {}
 
-    public function CenterCheck()
-    {
-        
-    }
+    public function CenterCheck() {}
 
-    public function StudentCheck()
-    {
-        
-    }
+    public function StudentCheck() {}
 
-    public function MemberCheck()
-    {
-        
-    }
+    public function MemberCheck() {}
 }

@@ -20,6 +20,7 @@ Route::controller(AuthenticationController::class)->group(function () {
     Route::get('member-login', 'Memberlogin')->name('Memberlogin');
 
     Route::post('admin-verify', 'AdminCheck')->name('admin-login-form');
+    Route::post('employee-verify', 'EmployeeCheck')->name('employee-login-form');
 });
 
 

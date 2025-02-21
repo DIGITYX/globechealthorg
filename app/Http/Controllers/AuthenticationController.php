@@ -36,6 +36,11 @@ class AuthenticationController extends Controller
 
     public function AdminCheck()
     {
-        return view('login.admin-login');
+        
+    }
+
+    public function EmployeeCheck()
+    {
+        
     }
 }

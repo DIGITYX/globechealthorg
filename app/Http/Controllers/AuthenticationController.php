@@ -47,7 +47,7 @@ class AuthenticationController extends Controller
 
         $credentials = [
             'adminemail' => $reqDetails['admin-email'],
-            'adminpassword' => $reqDetails['admin-password'],
+            'password' => $reqDetails['admin-password'],
         ];
 
         if (Auth::guard('admin')->attempt($credentials)) {

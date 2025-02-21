@@ -15,22 +15,17 @@ class Admin extends Authenticatable
 
     protected $fillable = [
         'adminemail',
-        'adminpassword',
+        'password',
     ];
 
     protected $hidden = [
-        'adminpassword',
+        'password',
     ];
 
     protected function casts(): array
     {
         return [
-            'adminpassword' => 'hashed',
+            'password' => 'hashed',
         ];
-    }
-
-    public function getAuthPassword()
-    {
-        return $this->adminpassword;
     }
 }

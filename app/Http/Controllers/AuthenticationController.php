@@ -9,7 +9,7 @@ class AuthenticationController extends Controller
 
     public function Adminlogin()
     {
-        return view('admin-login');
+        return view('login.admin-login');
     }
 
     public function Employeelogin()

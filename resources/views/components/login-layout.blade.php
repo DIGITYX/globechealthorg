@@ -10,7 +10,7 @@
                         @if(session('failed'))
                         <div class="alert alert-danger alert-dismissible fade show" role="alert">
                             <p class="text-center fze"><strong>{{ session('failed') }}</strong></p>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            <button type="button" class="btn-close shadow-none border-0" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                         @endif
                         <div class="mb-3">

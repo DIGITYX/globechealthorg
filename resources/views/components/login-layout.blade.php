@@ -2,6 +2,7 @@
 <x-DefaultLayout>
     <section id="{{ $pagename }}">
         <div class="d-flex justify-content-center align-items-center w-100 h-100">
+            <h2 class="text-capitalize fze-1 main-font text-center fw-bol mb-3">{{ $pagename }} login</h2>
             <form>
                 <div class="mb-3">
                     <label for="exampleInputEmail1" class="form-label">Email address</label>

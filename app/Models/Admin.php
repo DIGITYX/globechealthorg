@@ -12,7 +12,7 @@ class Admin extends Authenticatable
     use HasFactory;
     public $table = 'admins_credentials';
     public $timestamps = false;
-    
+
     protected $fillable = [
         'adminemail',
         'adminpassword',
@@ -27,5 +27,10 @@ class Admin extends Authenticatable
         return [
             'adminpassword' => 'hashed',
         ];
+    }
+
+    public function getAuthPassword()
+    {
+        return $this->password;
     }
 }

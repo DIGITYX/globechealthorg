@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::resource('/', HomeController::class)->only(['index', 'store']);
+Route::get('login', [HomeController::class, 'index'])->name('login');
 
 Route::middleware('auth:admin')->group(function () {
     Route::controller(AdminController::class)->group(function () {

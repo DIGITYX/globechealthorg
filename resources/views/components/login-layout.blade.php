@@ -28,8 +28,8 @@
                             @enderror
                         </div>
                         <div class="d-flex justify-content-center align-items-center">
-                            <button type="submit" class="btn shadow-none border-0 web-btn-3 px-4 py-2 fze font-500 me-2">Submit<i class="fa-solid fa-paper-plane ms-2"></i></button>
-                            <a href="{{ url('/') }}" class="btn shadow-none border-0 web-btn-3 px-4 py-2 fze font-500">Back<i class="fa-solid fa-house ms-2"></i></a>
+                            <button type="submit" class="btn shadow-none border-0 web-btn-3 px-4 py-2 fze font-500 me-2">Submit</button>
+                            <a href="{{ url('/') }}" class="btn shadow-none border-0 web-btn-3 px-4 py-2 fze font-500">Cancel</a>
                         </div>
                     </form>
                 </div>

@@ -14,7 +14,7 @@
                         <h2 class="main-font fze-3 text-capitalize fw-bold text-center">globe allied healthcare skill council</h2>
                         <div class="row mt-3 mb-5">
                             <div class="col p-2">
-                                <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm" style="background-color: #fbd13a;">
+                                <div class="card border-0 d-flex justify-content-center rounded-2 align-items-center shadow-sm px-3" style="background-color: #fbd13a;">
                                     <div class="card-body">
                                         <p class="text-center"><i class="fa-solid p-3 rounded-circle shadow fze-1 main-font fa-book-open-reader" style="border: 1px solid #7a020236;"></i></p>
                                         <h2 class="text-center fze-3 main-font mt-3 fw-bold">306</h2>

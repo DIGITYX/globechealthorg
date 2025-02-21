@@ -70,9 +70,9 @@ class AuthenticationController extends Controller
                 'employee-password' => 'required|min:6'
             ],
             [
-                'employee-email.required' => 'Email address is required!',
+                'employee-email.required' => 'Registered email address is required!',
                 'employee-email.email' => 'Your email address must be a valid email address.',
-                'employee-password.required' => 'Password is required!',
+                'employee-password.required' => 'Registered password is required!',
                 'employee-password.min' => 'Password must be 6 characters long!',
             ]
         );

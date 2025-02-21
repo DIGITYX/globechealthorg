@@ -5,7 +5,7 @@
             <div class="card shadow-sm border-0 rounded p-4" style="width: 35%; background-color: #fbd13a9c;">
                 <div class="card-body">
                     <h2 class="text-uppercase fze-3 main-font text-center fw-bold mb-4">{{ $pagename }} login</h2>
-                    <form method="POST" @if($pagename)action="{{ route('$pagename . -login-form') }}"@endif>
+                    <form method="POST" @if($pagename)action="{{ route($pagename . '-login-form') }}"@endif>
                         @csrf
                         <div class="mb-3">
                             <label for="{{ $pagename }}-email" class="form-label fze font-500 fze main-font">Email address</label>

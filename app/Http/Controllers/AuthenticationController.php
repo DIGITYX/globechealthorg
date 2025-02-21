@@ -39,7 +39,7 @@ class AuthenticationController extends Controller
     {
         $reqDetails = $request->validate(
             [
-                'admin-email' => 'required|mail',
+                'admin-email' => 'required|email',
                 'admin-password' => 'required|min:6'
             ]
         );

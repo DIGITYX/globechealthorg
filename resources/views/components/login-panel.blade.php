@@ -1,8 +1,7 @@
 <div class="modal fade" id="loginPannel" tabindex="-1" aria-labelledby="loginPannelLabel">
     <div class="modal-dialog modal-fullscreen">
         <div class="modal-content">
-            <div class="modal-header" style="border-color: #7a0202;">
-                <h1 class="modal-title fze-1 fw-bold text-capitalize main-font" id="loginPannelLabel">Login portal</h1>
+            <div class="modal-header border-bottom-0">
                 <button type="button" class="btn-close border-0 shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body d-flex justify-content-center align-items-center">
@@ -11,7 +10,8 @@
                         <div class="d-flex justify-content-center align-items-center mb-2">
                             <img src="{{ asset('assets/images/logo.png') }}" alt="web-logo" class="web-logo">
                         </div>
-                        <h2 class="main-font fze-3 text-capitalize fw-bold text-center">globe allied healthcare skill council</h2>
+                        <h2 class="main-font fze-3 text-capitalize fw-bold text-center mb-2">globe allied healthcare skill council</h2>
+                        <h4 class="main-font fze-1 text-capitalize fw-bold text-center">welcome to login portal</h4>
                         <div class="row mt-5 px-5 mb-5 mx-5">
                             <div class="col p-2">
                                 <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">

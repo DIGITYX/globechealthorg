@@ -29,7 +29,7 @@
                             <div class="col p-2">
                                 <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">
                                     <div class="d-flex justify-content-center align-items-center">
-                                        <i class="fa-solid fa-user-tie main-font fze-1 p-3 shadow rounded-circle"></i>
+                                        <i class="fa-solid fa-clipboard-user main-font fze-1 p-3 shadow rounded-circle"></i>
                                     </div>
                                     <div class="card-body">
                                         <p class="card-text text-center text-capitalize fze-2 fw-bold main-font">employee login</p>
@@ -42,7 +42,7 @@
                             <div class="col p-2">
                                 <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">
                                     <div class="d-flex justify-content-center align-items-center">
-                                        <i class="fa-solid fa-user-tie main-font fze-1 p-3 shadow rounded-circle"></i>
+                                        <i class="fa-solid fa-school-circle-check main-font fze-1 p-3 shadow rounded-circle"></i>
                                     </div>
                                     <div class="card-body">
                                         <p class="card-text text-center text-capitalize fze-2 fw-bold main-font">center login</p>
@@ -55,7 +55,7 @@
                             <div class="col p-2">
                                 <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">
                                     <div class="d-flex justify-content-center align-items-center">
-                                        <i class="fa-solid fa-user-tie main-font fze-1 p-3 shadow rounded-circle"></i>
+                                        <i class="fa-solid fa-user-doctor main-font fze-1 p-3 shadow rounded-circle"></i>
                                     </div>
                                     <div class="card-body">
                                         <p class="card-text text-center text-capitalize fze-2 fw-bold main-font">student login</p>
@@ -68,7 +68,7 @@
                             <div class="col p-2">
                                 <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">
                                     <div class="d-flex justify-content-center align-items-center">
-                                        <i class="fa-solid fa-user-tie main-font fze-1 p-3 shadow rounded-circle"></i>
+                                        <i class="fa-solid fa-user-group main-font fze-1 p-3 shadow rounded-circle"></i>
                                     </div>
                                     <div class="card-body">
                                         <p class="card-text text-center text-capitalize fze-2 fw-bold main-font">member login</p>

@@ -14,7 +14,7 @@
                         <h2 class="main-font fze-3 text-capitalize fw-bold text-center">globe allied healthcare skill council</h2>
                         <div class="row mt-5 px-5 mb-5 mx-5">
                             <div class="col p-2">
-                                <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c;">
+                                <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">
                                     <div class="d-flex justify-content-center align-items-center">
                                         <i class="fa-solid fa-user-tie main-font fze-1 p-3 shadow rounded-circle"></i>
                                     </div>
@@ -27,7 +27,7 @@
                                 </div>
                             </div>
                             <div class="col p-2">
-                                <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c;">
+                                <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">
                                     <div class="d-flex justify-content-center align-items-center">
                                         <i class="fa-solid fa-user-tie main-font fze-1 p-3 shadow rounded-circle"></i>
                                     </div>
@@ -40,7 +40,7 @@
                                 </div>
                             </div>
                             <div class="col p-2">
-                                <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c;">
+                                <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">
                                     <div class="d-flex justify-content-center align-items-center">
                                         <i class="fa-solid fa-user-tie main-font fze-1 p-3 shadow rounded-circle"></i>
                                     </div>
@@ -53,7 +53,7 @@
                                 </div>
                             </div>
                             <div class="col p-2">
-                                <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c;">
+                                <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">
                                     <div class="d-flex justify-content-center align-items-center">
                                         <i class="fa-solid fa-user-tie main-font fze-1 p-3 shadow rounded-circle"></i>
                                     </div>
@@ -66,7 +66,7 @@
                                 </div>
                             </div>
                             <div class="col p-2">
-                                <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c;">
+                                <div class="card border-0 shadow-sm p-3" style="background-color: #fbd13a9c; min-width: 15vw;">
                                     <div class="d-flex justify-content-center align-items-center">
                                         <i class="fa-solid fa-user-tie main-font fze-1 p-3 shadow rounded-circle"></i>
                                     </div>

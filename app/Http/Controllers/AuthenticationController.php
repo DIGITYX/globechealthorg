@@ -14,11 +14,11 @@ class AuthenticationController extends Controller
 
     public function Employeelogin()
     {
-        return view('employee-login');
+        return view('login.employee-login');
     }
 
     public function Centerlogin()
     {
-        return view('center-login');
+        return view('login.center-login');
     }
 }

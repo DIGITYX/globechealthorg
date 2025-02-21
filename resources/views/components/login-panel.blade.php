@@ -12,7 +12,7 @@
                             <img src="{{ asset('assets/images/logo.png') }}" alt="web-logo" class="web-logo">
                         </div>
                         <h2 class="main-font fze-3 text-capitalize fw-bold text-center">globe allied healthcare skill council</h2>
-                        <div class="row mt-3 px-5">
+                        <div class="row mt-3 container">
                             <div class="col-md-5">
                                 <div class="card border-0 bg-transparent">
                                     <div class="card-body">

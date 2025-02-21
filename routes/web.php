@@ -11,6 +11,7 @@ Route::resource('/', HomeController::class)->only(['index', 'store']);
 Route::middleware('auth:admin')->group(function () {
     Route::controller(AdminController::class)->group(function () {
         Route::get('admin-dashboard', 'index')->name('admindashboard');
+        Route::get('admin-logout', 'destroy')->name('admindashboard');
     });
 });
 

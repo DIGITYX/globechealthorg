@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
 {
@@ -18,33 +19,25 @@ class AdminController extends Controller
         return view('admindashboard.dashboard');
     }
 
-    public function create()
-    {
-        
-    }
+    public function create() {}
 
-    public function store(Request $request)
-    {
-        
-    }
+    public function store(Request $request) {}
 
-    public function show(string $id)
-    {
-        
-    }
+    public function show(string $id) {}
 
-    public function edit(string $id)
-    {
-    
-    }
+    public function edit(string $id) {}
 
-    public function update(Request $request, string $id)
-    {
-        
-    }
+    public function update(Request $request, string $id) {}
 
-    public function destroy(string $id)
+    public function destroy(Request $request)
     {
-        
+        Auth::guard('admin')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('home')->withHeaders([
+            'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0',
+            'Cache-Control' => 'post-check=0, pre-check=0',
+            'Pragma' => 'no-cache'
+        ]);
     }
 }

@@ -15,7 +15,7 @@ class AdminController extends Controller
 
     public function index()
     {
-        return "this is from dashboard index";
+        return view('admindashboard.dashboard');
     }
 
     public function create()

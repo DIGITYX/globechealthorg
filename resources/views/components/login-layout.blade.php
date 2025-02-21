@@ -16,7 +16,7 @@
                         </div>
                         <div class="mb-5">
                             <label for="{{ $pagename }}-password" class="form-label fze font-500 fze main-font">Password</label>
-                            <input type="password" class="form-control shadow-none" id="{{ $pagename }}-password" name="{{ $pagename }}-password" value="{{ old($pagename. '-password') }}">
+                            <input type="password" class="form-control shadow-none" id="{{ $pagename }}-password" name="{{ $pagename }}-password">
                             @error($pagename. '-password')
                             <p class="text-danger">{{ $message }}</p>
                             @enderror

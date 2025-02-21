@@ -11,7 +11,7 @@
                         <div class="d-flex justify-content-center align-items-center mb-2">
                             <img src="{{ asset('assets/images/logo.png') }}" alt="web-logo" class="web-logo">
                         </div>
-                        <h2 class="main-font fze-3 text-capitalize fw-bold">globe allied healthcare skill council</h2>
+                        <h2 class="main-font fze-3 text-capitalize fw-bold text-center">globe allied healthcare skill council</h2>
                         <div class="row mt-3">
                             <div class="col-md-5">
                                 <div class="card border-0 bg-transparent">

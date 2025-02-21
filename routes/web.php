@@ -21,6 +21,9 @@ Route::controller(AuthenticationController::class)->group(function () {
 
     Route::post('admin-verify', 'AdminCheck')->name('admin-login-form');
     Route::post('employee-verify', 'EmployeeCheck')->name('employee-login-form');
+    Route::post('center-verify', 'CenterCheck')->name('center-login-form');
+    Route::post('student-verify', 'StudentCheck')->name('student-login-form');
+    Route::post('member-verify', 'MemberCheck')->name('member-login-form');
 });
 
 

@@ -43,4 +43,19 @@ class AuthenticationController extends Controller
     {
         
     }
+
+    public function CenterCheck()
+    {
+        
+    }
+
+    public function StudentCheck()
+    {
+        
+    }
+
+    public function MemberCheck()
+    {
+        
+    }
 }

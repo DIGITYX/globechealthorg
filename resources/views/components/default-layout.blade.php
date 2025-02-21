@@ -133,7 +133,7 @@
             font-size: 3vh;
         }
 
-        .fze-2{
+        .fze-2 {
             font-size: 2.5vh;
         }
 
@@ -211,6 +211,17 @@
             z-index: 999999;
             height: 70vh;
         }
+
+        /* loginPannel start */
+        #loginPannel .modal-content {
+            background-color: #F9EFC8;
+        }
+
+        #loginPannel .web-logo {
+            height: 20vh;
+        }
+
+        /* loginPannel end */
     </style>
     {{--pagecss--}}
 

@@ -14,10 +14,24 @@
                         <h2 class="main-font fze-3 text-capitalize fw-bold">globe allied healthcare skill council</h2>
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary">Save changes</button>
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="card border-0 bg-transparent">
+                            <div class="card-body">
+                                <p class="fze main-font mb-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Consequatur fugit ipsum quaerat numquam voluptatibus sapiente dolorem. Incidunt sapiente odio ratione aliquid enim aperiam hic. Deleniti quaerat harum aspernatur vel asperiores.</p>
+                                <div class="d-flex align-items-center mb-5">
+                                    <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #1877F2;"><i class="bi bi-facebook"></i></a>
+                                    <a href="javascript:void(0)" class="me-2 fze _links rounded-circle text-black" style="background-color: #fbd13a;"><i class="bi bi-twitter-x"></i></a>
+                                    <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #0077B5;"><i class="bi bi-linkedin"></i></a>
+                                    <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: rgb(188, 42, 141)"><i class="bi bi-instagram"></i></a>
+                                    <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #FF0000;"><i class="bi bi-youtube"></i></a>
+                                    <a href="https://www.threads.net/@globechealth" target="_blank" class="fze _links rounded-circle text-black" style="background-color: #fbd13a;"><i class="bi bi-threads"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-7"></div>
+                </div>
             </div>
         </div>
     </div>

@@ -31,6 +31,6 @@ class Admin extends Authenticatable
 
     public function getAuthPassword()
     {
-        return $this->password;
+        return $this->adminpassword;
     }
 }

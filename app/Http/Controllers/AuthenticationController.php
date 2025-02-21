@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Admin;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AuthenticationController extends Controller
 {
@@ -49,8 +50,10 @@ class AuthenticationController extends Controller
             'adminpassword' => $reqDetails['admin-password'],
         ];
 
-        Admin::create($credentials);
-        return redirect()->route('Adminlogin')->with('success', 'Admin created successfully');
+        if (Auth::guard('admin')->attempt($credentials)) {
+            return redirect()->route('admindashboard')->with('success', 'Admin login successfully!');
+        }
+        return back()->withErrors(['Invalid admin credentials'])->withInput();
     }
 
     public function EmployeeCheck() {}

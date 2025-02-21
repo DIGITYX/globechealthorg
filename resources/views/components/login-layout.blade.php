@@ -1,5 +1,5 @@
 @props(['pagename' => ''])
-<x-DefaultLayout>
+<x-DefaultLayout subheading="{{ $pagename }} Login">
     <section id="{{ $pagename }}">
         <div class="d-flex justify-content-center align-items-center w-100 h-100">
             <div class="card shadow-sm border-0 rounded p-4" style="width: 35%; background-color: #fbd13a9c;">

@@ -14,12 +14,13 @@
                         <h2 class="main-font fze-3 text-capitalize fw-bold text-center">globe allied healthcare skill council</h2>
                         <div class="row mt-5 px-5 mb-5 mx-5">
                             <div class="col p-2">
-                                <div class="card border-0 shadow-sm py-2 px-3" style="background-color: #FBD13A;">
+                                <div class="card border-0 shadow-sm p-3" style="background-color: #FBD13A;">
                                     <div class="d-flex justify-content-center align-items-center">
                                         <i class="fa-solid fa-user-tie main-font fze-1 p-3 shadow rounded-circle"></i>
                                     </div>
                                     <div class="card-body">
                                         <p class="card-text text-center text-capitalize fze-2 fw-bold main-font">admin login</p>
+                                        <a href="javascript:void(0)" class="btn shadow-none web-btn-2 fze px-4 py-2">Login<i class="fa-solid fa-square-arrow-up-right ms-2"></i></a>
                                     </div>
                                 </div>
                             </div>

@@ -2,7 +2,7 @@
 <x-DefaultLayout>
     <section id="{{ $pagename }}">
         <div class="d-flex justify-content-center align-items-center w-100 h-100">
-            <div class="card shadow-sm border-0 rounded p-5" style="width: 40%; background-color: #fbd13a9c;">
+            <div class="card shadow-sm border-0 rounded p-4" style="width: 40%; background-color: #fbd13a9c;">
                 <div class="card-body">
                     <h2 class="text-capitalize fze-3 main-font text-center fw-bold mb-4">{{ $pagename }} login</h2>
                     <form>

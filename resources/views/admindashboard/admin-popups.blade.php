@@ -8,7 +8,7 @@
             <button type="button" class="btn-close border-0 shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
         <div class="toast-body">
-            <p class="second-font text-capitalize">{{ session('adminLoginSuccess') }}</p>
+            <p class="main-font text-capitalize">{{ session('adminLoginSuccess') }}</p>
         </div>
     </div>
 </div>
@@ -24,7 +24,7 @@
             <button type="button" class="btn-close border-0 shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
         <div class="toast-body">
-            <p class="second-font text-capitalize">{{ session('adminLogout') }}</p>
+            <p class="main-font text-capitalize">{{ session('adminLogout') }}</p>
         </div>
     </div>
 </div>

@@ -26,7 +26,7 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">
+                                    <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)" data-bs-toggle="dropdown" aria-expanded="false">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
                                                 <i class="bi bi-house-gear me-2"></i>
@@ -35,6 +35,9 @@
                                             <i class="fa-solid fa-angle-right"></i>
                                         </div>
                                     </a>
+                                    <ul class="dropdown-menu">
+                                        example
+                                    </ul>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
@@ -171,7 +174,6 @@
                         </div>
                     </div>
                 </div>
-                @include('admindashboard.admin-navsubmenu')
             </div>
         </div>
     </section>

@@ -1,7 +1,7 @@
 <x-DefaultLayout subheading="Admin">
     <section id="dashboard">
         <div class="row h-100">
-            <div class="col-md-1">
+            <div class="col" style="width: 15%;">
                 <nav class="navbar navbar-expand-lg bg-white shadow flex-column h-100">
                     <div class="container-fluid flex-column">
                         <a class="navbar-brand" href="#">Navbar</a>
@@ -37,7 +37,7 @@
                     </div>
                 </nav>
             </div>
-            <div class="col-md-11">
+            <div class="col" style="width: 85%;">
 
             </div>
         </div>

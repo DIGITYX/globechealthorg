@@ -1,7 +1,9 @@
-<div id="home-navsubmenu" class="position-absolute top-0 start-0 h-100 shadow-sm" style="width: 20%; background-color: #ffcbc8b8;">
+<div id="admin-submenus">
+    <div id="home-navsubmenu" class="position-absolute top-0 start-0 h-100 shadow-sm" style="width: 20%; background-color: #ffcbc8b8;">
 
-</div>
+    </div>
 
-<div id="about-navsubmenu" class="position-absolute top-0 start-0 h-100 shadow-sm" style="width: 20%; background-color: #ffcbc8b8;">
+    <div id="about-navsubmenu" class="position-absolute top-0 start-0 h-100 shadow-sm" style="width: 20%; background-color: #ffcbc8b8;">
 
+    </div>
 </div>

@@ -225,7 +225,7 @@
                 $(navMenu).on('click', function() {
                     $(navsubmenuBar).toggle("slide", {
                         direction: "right"
-                    });
+                    }).siblings().hide();
                 });
             }
 

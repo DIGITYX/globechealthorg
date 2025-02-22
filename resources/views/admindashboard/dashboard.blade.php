@@ -51,7 +51,7 @@
                         <div class="collapse navbar-collapse" id="navbarSupportedContent">
                             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                                 <form class="d-flex border rounded-2 align-items-center" role="search">
-                                    <input class="form-control me-2 border-0 shadow-none" type="search" placeholder="Search" aria-label="Search">
+                                    <input class="form-control me-2 border-0 shadow-none fze main-font" type="search" placeholder="Search" aria-label="Search">
                                     <button class="btn border-0 shadow-none" type="submit"><i class="fa-solid fa-magnifying-glass fze main-font"></i></button>
                                 </form>
                             </ul>

@@ -26,7 +26,7 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                    <a id="home-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
                                                 <i class="bi bi-house-gear me-2"></i>
@@ -220,6 +220,14 @@
             });
 
             $('#admin-navsubmenu').hide();
+
+            function Shownavsubmenubar(navMenu, navsubmenuBar) {
+                $(navMenu).on('click', function() {
+                    $(navsubmenuBar).show();
+                });
+            }
+
+            Shownavsubmenubar('#home-nav', '#admin-navsubmenu');
         });
     </script>
     @endsection

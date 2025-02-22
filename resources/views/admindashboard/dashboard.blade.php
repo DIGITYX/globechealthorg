@@ -203,6 +203,10 @@
         #dashboard .nav-link {
             color: #7a0202 !important;
         }
+
+        #dashboard #admin-submenus .list-group-item{
+            border-color: #FCEBEE;
+        }
     </style>
     @endsection
     @section('extrajs')

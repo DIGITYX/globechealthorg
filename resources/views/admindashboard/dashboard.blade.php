@@ -64,7 +64,7 @@
                                         <button class="btn border-0 shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                             <i class="bi bi-moon-stars-fill fze main-font"></i>
                                         </button>
-                                        <ul class="dropdown-menu mt-2">
+                                        <ul class="dropdown-menu  dropdown-menu-lg-end mt-2">
                                             <li><a class="dropdown-item main-font" href="javascript:void(0)"><i class="bi bi-brightness-high me-2"></i>Light</a></li>
                                             <li><a class="dropdown-item main-font" href="javascript:void(0)"><i class="bi bi-moon-stars-fill me-2"></i>Dark</a></li>
                                             <li><a class="dropdown-item main-font" href="javascript:void(0)"><i class="bi bi-brilliance me-2"></i>Auto</a></li>
@@ -76,7 +76,7 @@
                                         <button class="btn border-0 shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                             <img src="{{ asset('assets/images/logo.png') }}" alt="profile-logo" class="profile-logo shadow-sm rounded-2">
                                         </button>
-                                        <ul class="dropdown-menu dropdown-menu-end mt-2">
+                                        <ul class="dropdown-menu  dropdown-menu-lg-end mt-2">
                                             <li><a class="dropdown-item" href="#">Action</a></li>
                                             <li><a class="dropdown-item" href="#">Another action</a></li>
                                             <li><a class="dropdown-item" href="#">Something else here</a></li>

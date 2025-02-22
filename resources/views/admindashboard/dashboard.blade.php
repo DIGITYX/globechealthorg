@@ -26,6 +26,17 @@
                                         </div>
                                     </a>
                                 </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item">
+                                    <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-house-gear me-2"></i>
+                                                home
+                                            </div>
+                                            <i class="fa-solid fa-plus"></i>
+                                        </div>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </div>

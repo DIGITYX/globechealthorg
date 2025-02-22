@@ -240,7 +240,7 @@
             Shownavsubmenubar('#students-nav', '#students-navsubmenu');
             Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
 
-            $(window).on('click', function(){
+            $('body').on('click', function(){
                 $('#home-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #institutes-navsubmenu').hide();
             });
 

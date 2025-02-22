@@ -87,9 +87,9 @@
                         </div>
                     </div>
                 </nav>
-                <div class="card border-0 shadow-sm no-radius">
+                <div class="card border-0 shadow-sm no-radius h-100">
                     <div class="card-body">
-                        <div class="card border-0" style="background-color: #FFF9F9;">
+                        <div class="card border-0 h-100" style="background-color: #FFF9F9;">
                             <div class="card-body">
 
                             </div>

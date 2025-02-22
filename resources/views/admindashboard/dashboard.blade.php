@@ -223,7 +223,6 @@
 
             function Shownavsubmenubar(navMenu, navsubmenuBar) {
                 $(navMenu).on('click', function() {
-                    $('#admin-submenus').show();
                     $(navsubmenuBar).toggle("slide", {
                         direction: "right"
                     }).siblings().hide();
@@ -235,14 +234,6 @@
             Shownavsubmenubar('#academics-nav', '#academics-navsubmenu');
             Shownavsubmenubar('#students-nav', '#students-navsubmenu');
             Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
-
-            function Hidenavsubmenubar(navMenus){
-                $(navMenus).on('click', function() {
-                    $('#admin-submenus').hide();
-                })
-            }
-
-            Hidenavsubmenubar('#dasboard-nav');
 
         });
     </script>

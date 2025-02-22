@@ -98,7 +98,7 @@
                         </div>
                     </div>
                 </div>
-                <p class="text-center my-1 main-font">design & developed by DIGITYX</p>
+                <p class="text-center main-font text-center">design & developed by DIGITYX</p>
             </div>
         </div>
     </section>

@@ -63,8 +63,8 @@
                                     <a class="nav-link fze main-font" href="javascript:void(0)"><i class="fa-regular fa-moon"></i></a>
                                 </li>
                                 <li class="nav-item">
-                                    <div class="dropdown">
-                                        <button class="btn btn-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="dropdown dropdown-start">
+                                        <button class="btn border-0 shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                             <img src="{{ asset('assets/images/logo.png') }}" alt="profile-logo" class="profile-logo shadow-sm rounded-2">
                                         </button>
                                         <ul class="dropdown-menu">

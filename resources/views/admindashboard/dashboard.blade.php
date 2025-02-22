@@ -16,7 +16,7 @@
                         <div class="collapse navbar-collapse flex-column w-100" id="navbarSupportedContent">
                             <ul class="navbar-nav admin-navigation flex-column w-100">
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item-active mb-2">
-                                    <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                    <a id="dasboard-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
                                                 <i class="bi bi-columns-gap me-2"></i>
@@ -81,7 +81,7 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                    <a id="placements-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
                                                 <i class="bi bi-award me-2"></i>
@@ -91,7 +91,7 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                    <a id="media-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
                                                 <i class="bi bi-image me-2"></i>
@@ -101,7 +101,7 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                    <a id="blogs-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
                                                 <i class="bi bi-substack me-2"></i>
@@ -234,6 +234,14 @@
             Shownavsubmenubar('#academics-nav', '#academics-navsubmenu');
             Shownavsubmenubar('#students-nav', '#students-navsubmenu');
             Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
+
+            function Hidenavsubmenubar(navmenus, navsubmenuBars) {
+                $(navMenus).on('click', function() {
+                    $(navsubmenuBars).hide();
+                });
+            }
+
+            Hidenavsubmenubar('#dasboard-nav, #placements-nav, #media-nav, #blogs-nav', '#home-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #institutes-navsubmenu');
         });
     </script>
     @endsection

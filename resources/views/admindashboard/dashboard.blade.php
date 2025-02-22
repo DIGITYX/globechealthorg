@@ -235,6 +235,14 @@
             Shownavsubmenubar('#students-nav', '#students-navsubmenu');
             Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
 
+            function Hidenavsubmenubar(navMenus){
+                $(navMenus).on('click', function() {
+                    $('#admin-submenus').hide();
+                })
+            }
+
+            Hidenavsubmenubar('#dasboard-nav');
+
         });
     </script>
     @endsection

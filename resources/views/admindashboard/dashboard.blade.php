@@ -52,7 +52,7 @@
         }
 
         #dashboard .main-logo {
-            height: 15vh;
+            height: 10vh;
         }
     </style>
     @endsection

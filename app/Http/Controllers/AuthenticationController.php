@@ -57,7 +57,7 @@ class AuthenticationController extends Controller
         ];
 
         if (Auth::guard('admin')->attempt($credentials)) {
-            return redirect()->route('admindashboard')->with('success', 'Admin login successfully!');
+            return redirect()->route('admindashboard')->with('adminLoginSuccess', 'Admin login successfully!');
         }
         return back()->with('failed', 'Invalid credentials!')->withInput();
     }

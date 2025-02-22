@@ -204,7 +204,7 @@
             color: #7a0202 !important;
         }
 
-        #dashboard #admin-submenus .list-group-item{
+        #dashboard #admin-submenus .list-group-item {
             border: none;
             cursor: pointer;
         }
@@ -240,17 +240,21 @@
             Shownavsubmenubar('#students-nav', '#students-navsubmenu');
             Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
 
-            $('#home-navsubmenu').on('click', '.list-group-item', function(){
-                $('#home-navsubmenu').hide();
-            });
+            function Hideonclick(navsubmenuName) {
+                $(navsubmenuName).on('click', '.list-group-item', function() {
+                    $(navsubmenuName).hide();
+                });
+            }
 
-            $('#dashboard #admin-submenus .list-group-item').on('mouseover', function(){
+            Hideonclick('#home-navsubmenu');
+
+            $('#dashboard #admin-submenus .list-group-item').on('mouseover', function() {
                 $(this).css({
                     'margin-left': '4px',
                     'transition': '0.5s ease'
                 });
             });
-            $('#dashboard #admin-submenus .list-group-item').on('mouseleave', function(){
+            $('#dashboard #admin-submenus .list-group-item').on('mouseleave', function() {
                 $(this).css({
                     'margin-left': '0px',
                     'transition': '0.5s ease'

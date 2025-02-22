@@ -223,8 +223,10 @@
 
             function Shownavsubmenubar(navMenu, navsubmenuBar) {
                 $(navMenu).on('click', function() {
-                    $(navsubmenuBar).toggle("slide", {
+                    $(navsubmenuBar).show("slide", {
                         direction: "right"
+                    }).siblings(navsubmenuBar).hide("slide", {
+                        direction: "left"
                     });
                 });
             }

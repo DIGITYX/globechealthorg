@@ -14,7 +14,7 @@
                             <span class="navbar-toggler-icon"></span>
                         </button>
                         <div class="collapse navbar-collapse flex-column w-100" id="navbarSupportedContent">
-                            <ul class="navbar-nav me-auto mb-2 mb-lg-0 flex-column w-100">
+                            <ul class="navbar-nav admin-navigation flex-column w-100">
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
@@ -207,6 +207,10 @@
                 let toastElement = new bootstrap.Toast(document.getElementById('login-toast'));
                 toastElement.show();
             }
+
+            $('.admin-navigation').on('click', '.nav-link', function() {
+                $(this).removeClass('admin-nav-item');
+            });
         });
     </script>
     @endsection

@@ -206,6 +206,7 @@
 
         #dashboard #admin-submenus .list-group-item{
             border: none;
+            cursor: pointer;
         }
     </style>
     @endsection

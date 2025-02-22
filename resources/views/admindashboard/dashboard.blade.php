@@ -98,7 +98,6 @@
                         </div>
                     </div>
                 </div>
-                <p class="text-center main-font text-capitalize stickey-bottom">design & developed by DIGITYX</p>
             </div>
         </div>
     </section>

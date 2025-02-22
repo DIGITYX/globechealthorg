@@ -171,10 +171,10 @@
                         </div>
                     </div>
                 </div>
+                @include('admindashboard.admin-navsubmenu')
             </div>
         </div>
     </section>
-    @include('admindashboard.admin-navsubmenu')
     @include('admindashboard.admin-popups')
     @section('extracss')
     <style>

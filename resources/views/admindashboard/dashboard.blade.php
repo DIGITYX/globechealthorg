@@ -1,3 +1,3 @@
 <x-DefaultLayout subheading="Admin">
-@include('popups')
+@include('admindashboard.admin-popups')
 </x-DefaultLayout>

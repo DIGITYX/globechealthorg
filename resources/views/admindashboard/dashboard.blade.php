@@ -226,21 +226,19 @@
 
             $('#home-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #institutes-navsubmenu').hide();
 
-            if ($('#home-nav, #about-nav, #academics-nav, #students-nav, #institutes-nav').on('click', function() {
-                    function Shownavsubmenubar(navMenu, navsubmenuBar) {
-                        $(navMenu).on('click', function() {
-                            $(navsubmenuBar).toggle("slide", {
-                                direction: "right"
-                            }).siblings().hide();
-                        });
-                    }
+            function Shownavsubmenubar(navMenu, navsubmenuBar) {
+                $(navMenu).on('click', function() {
+                    $(navsubmenuBar).toggle("slide", {
+                        direction: "right"
+                    }).siblings().hide();
+                });
+            }
 
-                    Shownavsubmenubar('#home-nav', '#home-navsubmenu');
-                    Shownavsubmenubar('#about-nav', '#about-navsubmenu');
-                    Shownavsubmenubar('#academics-nav', '#academics-navsubmenu');
-                    Shownavsubmenubar('#students-nav', '#students-navsubmenu');
-                    Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
-                }));
+            Shownavsubmenubar('#home-nav', '#home-navsubmenu');
+            Shownavsubmenubar('#about-nav', '#about-navsubmenu');
+            Shownavsubmenubar('#academics-nav', '#academics-navsubmenu');
+            Shownavsubmenubar('#students-nav', '#students-navsubmenu');
+            Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
 
             function Hideonclick(navsubmenuName) {
                 $(navsubmenuName).on('click', '.list-group-item', function() {

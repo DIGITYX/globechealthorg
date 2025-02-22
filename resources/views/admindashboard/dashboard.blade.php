@@ -22,7 +22,6 @@
                                                 <i class="bi bi-columns-gap me-2"></i>
                                                 dashboard
                                             </div>
-                                            <i class="fa-solid fa-angle-right"></i>
                                         </div>
                                     </a>
                                 </li>
@@ -88,7 +87,6 @@
                                                 <i class="bi bi-award-fill me-2"></i>
                                                 placement
                                             </div>
-                                            <i class="fa-solid fa-angle-right"></i>
                                         </div>
                                     </a>
                                 </li>
@@ -99,7 +97,6 @@
                                                 <i class="bi bi-image me-2"></i>
                                                 media
                                             </div>
-                                            <i class="fa-solid fa-angle-right"></i>
                                         </div>
                                     </a>
                                 </li>
@@ -110,7 +107,6 @@
                                                 <i class="bi bi-substack me-2"></i>
                                                 blog
                                             </div>
-                                            <i class="fa-solid fa-angle-right"></i>
                                         </div>
                                     </a>
                                 </li>

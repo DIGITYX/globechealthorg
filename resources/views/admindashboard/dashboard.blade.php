@@ -2,7 +2,7 @@
     <section id="dashboard">
         <div class="row h-100">
             <div class="col-md-3">
-                <nav class="navbar navbar-expand-lg bg-body-tertiary flex-column h-100">
+                <nav class="navbar navbar-expand-lg bg-white shado-sm flex-column h-100">
                     <div class="container-fluid flex-column">
                         <a class="navbar-brand" href="#">Navbar</a>
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">

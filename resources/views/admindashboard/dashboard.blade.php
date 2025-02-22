@@ -200,7 +200,7 @@
 
         #dashboard .admin-nav-item-active {
             border: 1px solid transparent;
-            background-color: #FFEDEC;
+            background-color: #ffcbc8;
         }
 
         #dashboard .nav-link {

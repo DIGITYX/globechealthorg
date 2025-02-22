@@ -47,6 +47,14 @@
         </div>
     </section>
     @include('admindashboard.admin-popups')
+    @section('extracss')
+    <style>
+        #dashboard {
+            height: 100vh;
+            background-color: #f9efc8;
+        }
+    </style>
+    @endsection
     @section('extrajs')
     <script>
         $(document).ready(function() {

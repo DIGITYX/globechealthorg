@@ -37,4 +37,15 @@
         </div>
     </section>
     @include('admindashboard.admin-popups')
+    @section('extrajs')
+    <script>
+        $(document).ready(function() {
+            let logoutMessage = "{{ session('adminLoginSuccess') }}";
+            if (logoutMessage) {
+                let toastElement = new bootstrap.Toast(document.getElementById('logout-toast'));
+                toastElement.show();
+            }
+        });
+    </script>
+    @endsection
 </x-DefaultLayout>

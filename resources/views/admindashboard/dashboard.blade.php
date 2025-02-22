@@ -52,7 +52,7 @@
                             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                                 <form class="d-flex" role="search">
                                     <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                                    <button class="btn btn-outline-success" type="submit">Search</button>
+                                    <button class="btn border-0 shadow-none" type="submit"><i class="fa-solid fa-magnifying-glass fze main-font"></i></button>
                                 </form>
                             </ul>
                             <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
@@ -64,7 +64,7 @@
                                         <button class="btn border-0 shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                             <i class="bi bi-moon-stars-fill fze main-font"></i>
                                         </button>
-                                        <ul class="dropdown-menu  dropdown-menu-lg-end mt-2">
+                                        <ul class="dropdown-menu  dropdown-menu-lg-end mt-3">
                                             <li><a class="dropdown-item main-font" href="javascript:void(0)"><i class="bi bi-brightness-high me-2"></i>Light</a></li>
                                             <li><a class="dropdown-item main-font" href="javascript:void(0)"><i class="bi bi-moon-stars-fill me-2"></i>Dark</a></li>
                                             <li><a class="dropdown-item main-font" href="javascript:void(0)"><i class="bi bi-brilliance me-2"></i>Auto</a></li>

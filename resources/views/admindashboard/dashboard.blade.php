@@ -47,7 +47,6 @@
     <style>
         #dashboard {
             height: 100vh;
-            background-color: #FFF9F9;
         }
     </style>
     @endsection

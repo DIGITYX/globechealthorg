@@ -205,7 +205,7 @@
         }
 
         #dashboard #admin-submenus .list-group-item{
-            border-color: #FCEBEE;
+            border: none;
         }
     </style>
     @endsection

@@ -115,7 +115,7 @@
                     </div>
                 </nav>
             </div>
-            <div class="col-md-10">
+            <div class="col-md-10 position-relative">
                 <nav class="navbar navbar-expand-lg bg-white shadow sticky-top">
                     <div class="container-fluid">
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">

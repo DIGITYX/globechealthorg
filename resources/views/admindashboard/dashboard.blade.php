@@ -229,7 +229,7 @@
                 });
             }
 
-            Shownavsubmenubar('#home-nav', '#admin-navsubmenu');
+            Shownavsubmenubar('#home-nav', '#home-navsubmenu');
             Shownavsubmenubar('#about-nav', '#about-navsubmenu');
         });
     </script>

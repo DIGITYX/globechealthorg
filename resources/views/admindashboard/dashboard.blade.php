@@ -43,7 +43,36 @@
                 </nav>
             </div>
             <div class="col-md-10">
-
+                <nav class="navbar navbar-expand-lg bg-body-tertiary">
+                    <div class="container-fluid">
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                <form class="d-flex" role="search">
+                                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                                    <button class="btn btn-outline-success" type="submit">Search</button>
+                                </form>
+                            </ul>
+                            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="javascript:void(0)"><i class="fa-regular fa-bell"></i></a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="javascript:void(0)"><i class="fa-regular fa-moon"></i></a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link d-flex justify-content-center align-items-center" href="javascript:void(0)">
+                                        <img src="{{ asset('assets/images/logo.png') }}" alt="profile-logo" class="profile-logo shadow-sm rounded-2">
+                                        <p class="main-font fze">Admin</p>
+                                        <i class="fa-solid fa-angle-down main-font fze"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
             </div>
         </div>
     </section>
@@ -56,6 +85,10 @@
 
         #dashboard .main-logo {
             height: 10vh;
+        }
+
+        #dashboard .profile-logo {
+            height: 5vh;
         }
     </style>
     @endsection

@@ -64,7 +64,7 @@
                                         <button class="btn border-0 shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                             <i class="bi bi-moon-stars-fill fze main-font"></i>
                                         </button>
-                                        <ul class="dropdown-menu dropdown-menu-end mt-2">
+                                        <ul class="dropdown-menu mt-2">
                                             <li><a class="dropdown-item" href="#">Action</a></li>
                                             <li><a class="dropdown-item" href="#">Another action</a></li>
                                             <li><a class="dropdown-item" href="#">Something else here</a></li>

@@ -219,6 +219,7 @@
 
             $('.admin-navigation').on('click', '.nav-item', function() {
                 $(this).removeClass('admin-nav-item').addClass('admin-nav-item-active');
+                $(this).siblings().removeClass('admin-nav-item-active').addClass('admin-nav-item');
             });
         });
     </script>

@@ -15,7 +15,7 @@
                         </button>
                         <div class="collapse navbar-collapse flex-column w-100" id="navbarSupportedContent">
                             <ul class="navbar-nav me-auto mb-2 mb-lg-0 flex-column w-100">
-                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                <li class="nav-item w-100 rounded-3 px-2 mb-2">
                                     <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
@@ -26,7 +26,7 @@
                                         </div>
                                     </a>
                                 </li>
-                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item">
+                                <li class="nav-item w-100 rounded-3 px-2 mb-2">
                                     <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">

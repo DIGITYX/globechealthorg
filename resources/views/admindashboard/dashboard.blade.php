@@ -240,6 +240,10 @@
             Shownavsubmenubar('#students-nav', '#students-navsubmenu');
             Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
 
+            $('#home-navsubmenu').on('click', '.list-group-item', function(){
+                $(this).hide();
+            });
+
             $('#dashboard #admin-submenus .list-group-item').on('mouseover', function(){
                 $(this).css({
                     'margin-left': '4px',

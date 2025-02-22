@@ -1,14 +1,14 @@
 @if(session('adminLoginSuccess'))
 <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div id="login-toast" class="toast shadow-sm" role="alert" aria-live="assertive" aria-atomic="true">
+    <div id="login-toast" class="toast shadow-sm" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: #7a0202;">
         <div class="toast-header">
-            <i class="fa-solid fa-circle-check me-2 main-font"></i>
-            <strong class="me-auto main-font fze">Login</strong>
+            <i class="fa-solid fa-circle-check me-2 second-font"></i>
+            <strong class="me-auto second-font fze">Login</strong>
             <small>0 mins ago</small>
             <button type="button" class="btn-close border-0 shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
         <div class="toast-body">
-            <p class="main-font text-capitalize">{{ session('adminLoginSuccess') }}</p>
+            <p class="second-font text-capitalize">{{ session('adminLoginSuccess') }}</p>
         </div>
     </div>
 </div>
@@ -16,15 +16,15 @@
 
 @if(session('adminLogout'))
 <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div id="logout-toast" class="toast shadow-sm" role="alert" aria-live="assertive" aria-atomic="true">
+    <div id="logout-toast" class="toast shadow-sm" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: #7a0202;">
         <div class="toast-header">
-            <i class="fa-solid fa-circle-check me-2 main-font"></i>
-            <strong class="me-auto main-font fze">Logout</strong>
+            <i class="fa-solid fa-circle-check me-2 second-font"></i>
+            <strong class="me-auto second-font fze">Logout</strong>
             <small>0 mins ago</small>
-            <button type="button" class="btn-close border-0 shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
+            <button type="button" class="btn-close border-0 shadow-none web-btn-2 px-2 py-1" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
         <div class="toast-body">
-            <p class="main-font text-capitalize">{{ session('adminLogout') }}</p>
+            <p class="second-font text-capitalize">{{ session('adminLogout') }}</p>
         </div>
     </div>
 </div>

@@ -55,17 +55,17 @@
                                     <button class="btn btn-outline-success" type="submit">Search</button>
                                 </form>
                             </ul>
-                            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
                                 <li class="nav-item">
-                                    <a class="nav-link" href="javascript:void(0)"><i class="fa-regular fa-bell"></i></a>
+                                    <a class="nav-link fze main-font" href="javascript:void(0)"><i class="fa-regular fa-bell"></i></a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" href="javascript:void(0)"><i class="fa-regular fa-moon"></i></a>
+                                    <a class="nav-link fze main-font" href="javascript:void(0)"><i class="fa-regular fa-moon"></i></a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link d-flex justify-content-center align-items-center" href="javascript:void(0)">
                                         <img src="{{ asset('assets/images/logo.png') }}" alt="profile-logo" class="profile-logo shadow-sm rounded-2">
-                                        <p class="main-font fze">Admin</p>
+                                        <p class="main-font fze font-500 mx-2">Admin</p>
                                         <i class="fa-solid fa-angle-down main-font fze"></i>
                                     </a>
                                 </li>

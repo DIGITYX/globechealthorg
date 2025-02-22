@@ -197,6 +197,11 @@
             border: 1px solid #FCEBEE;
             background-color: #f7f7f740;
         }
+
+        #dashboard .admin-nav-item-active {
+            border: 1px solid transparent;
+            background-color: #FFEDEC;
+        }
     </style>
     @endsection
     @section('extrajs')
@@ -209,7 +214,7 @@
             }
 
             $('.admin-navigation').on('click', '.nav-item', function() {
-                $(this).removeClass('admin-nav-item');
+                $(this).removeClass('admin-nav-item').addClass('admin-nav-item-active');
             });
         });
     </script>

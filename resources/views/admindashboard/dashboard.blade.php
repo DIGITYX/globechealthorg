@@ -50,8 +50,8 @@
                         </button>
                         <div class="collapse navbar-collapse" id="navbarSupportedContent">
                             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                                <form class="d-flex" role="search">
-                                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                                <form class="d-flex border" role="search">
+                                    <input class="form-control me-2 border-0 shadow-none" type="search" placeholder="Search" aria-label="Search">
                                     <button class="btn border-0 shadow-none" type="submit"><i class="fa-solid fa-magnifying-glass fze main-font"></i></button>
                                 </form>
                             </ul>

@@ -202,6 +202,10 @@
             border: 1px solid transparent;
             background-color: #FFEDEC;
         }
+
+        #dashboard .nav-link {
+            color: #7a0202 !important;
+        }
     </style>
     @endsection
     @section('extrajs')

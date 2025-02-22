@@ -219,34 +219,24 @@
                 $(this).siblings().removeClass('admin-nav-item-active').addClass('admin-nav-item');
             });
 
-            // Hide all submenus initially
             $('#home-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #institutes-navsubmenu').hide();
 
-            // Function to toggle the submenu on click and hide other submenus
-            function toggleSubmenu(navMenu, navsubmenuBar) {
+            function Shownavsubmenubar(navMenu, navsubmenuBar) {
                 $(navMenu).on('click', function() {
-                    $(navsubmenuBar).toggle("slide", {
-                        direction: "right"
-                    }).siblings().hide();
+                    if ($(navsubmenuBar).is(':visible')) {
+                        $(navsubmenuBar).show("slide", { direction: "right" });
+                    } else {
+                        $(navsubmenuBar).hide();
+                    }
                 });
             }
 
-            // Function to hide all submenus on click of other menu items
-            function hideSubmenus(navMenus) {
-                $(navMenus).on('click', function() {
-                    $('#home-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #institutes-navsubmenu').hide();
-                });
-            }
+            Shownavsubmenubar('#home-nav', '#home-navsubmenu');
+            Shownavsubmenubar('#about-nav', '#about-navsubmenu');
+            Shownavsubmenubar('#academics-nav', '#academics-navsubmenu');
+            Shownavsubmenubar('#students-nav', '#students-navsubmenu');
+            Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
 
-            // Apply toggle and hide logic for each menu
-            toggleSubmenu('#home-nav', '#home-navsubmenu');
-            toggleSubmenu('#about-nav', '#about-navsubmenu');
-            toggleSubmenu('#academics-nav', '#academics-navsubmenu');
-            toggleSubmenu('#students-nav', '#students-navsubmenu');
-            toggleSubmenu('#institutes-nav', '#institutes-navsubmenu');
-
-            // Hide submenus when other menu items are clicked
-            hideSubmenus('#dashboard-nav, #placements-nav, #media-nav, #blogs-nav');
 
         });
     </script>

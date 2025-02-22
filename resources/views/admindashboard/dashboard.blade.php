@@ -1,6 +1,6 @@
 <x-DefaultLayout subheading="Admin">
     @include('admindashboard.admin-popups')
-    @sestion('extrajs')
+    @section('extrajs')
     <script>
         $(document).ready(function() {
             let logoutMessage = "{{ session('adminLoginSuccess') }}";

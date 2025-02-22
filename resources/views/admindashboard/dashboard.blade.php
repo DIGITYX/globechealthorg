@@ -242,7 +242,7 @@
 
             $('#dashboard #admin-submenus .list-group-item').on('mouseover', function(){
                 $(this).css({
-                    'margin-left': '2px',
+                    'margin-left': '4px',
                     'transition': '0.2s ease'
                 });
             });

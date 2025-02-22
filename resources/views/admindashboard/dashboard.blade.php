@@ -5,7 +5,7 @@
                 <nav class="navbar navbar-expand-lg bg-white shadow flex-column h-100">
                     <div class="container-fluid flex-column">
                         <div class="d-flex justify-content-center align-items-center">
-                            <a class="navbar-brand" href="{{ route('admindashboard') }}">
+                            <a class="navbar-brand me-0" href="{{ route('admindashboard') }}">
                                 <img src="{{ asset('assets/images/logo.png') }}" alt="main-logo" class="main-logo">
                                 <h4 class="text-center mt-2 mb-4 main-font fze fw-bold">Admin Panel</h4>
                             </a>

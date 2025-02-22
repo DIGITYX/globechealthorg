@@ -60,7 +60,16 @@
                                     <a class="nav-link fze main-font" href="javascript:void(0)"><i class="fa-regular fa-bell"></i></a>
                                 </li>
                                 <li class="nav-item me-2">
-                                    <a class="nav-link fze main-font" href="javascript:void(0)"><i class="fa-regular fa-moon"></i></a>
+                                    <div class="btn-group">
+                                        <button class="btn border-0 shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="bi bi-moon-stars-fill fze main-font"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end mt-2">
+                                            <li><a class="dropdown-item" href="#">Action</a></li>
+                                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                        </ul>
+                                    </div>
                                 </li>
                                 <li class="nav-item">
                                     <div class="btn-group">

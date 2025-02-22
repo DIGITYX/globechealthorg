@@ -223,7 +223,9 @@
 
             function Shownavsubmenubar(navMenu, navsubmenuBar) {
                 $(navMenu).on('click', function() {
-                    $(navsubmenuBar).toggle("slide", { direction: "right" });
+                    $(navsubmenuBar).toggle("slide", {
+                        direction: "right"
+                    });
                 });
             }
 

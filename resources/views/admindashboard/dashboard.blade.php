@@ -84,7 +84,7 @@
                                     <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
-                                                <i class="bi bi-award-fill me-2"></i>
+                                                <i class="bi bi-award me-2"></i>
                                                 placement
                                             </div>
                                         </div>

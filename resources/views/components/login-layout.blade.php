@@ -36,4 +36,5 @@
             </div>
         </div>
     </section>
+    @include('admindashboard.admin-popups')
 </x-DefaultLayout>

@@ -38,6 +38,6 @@ class AdminController extends Controller
             'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0',
             'Cache-Control' => 'post-check=0, pre-check=0',
             'Pragma' => 'no-cache'
-        ]);
+        ])->with('adminLogout', 'Admin logout successfully!');
     }
 }

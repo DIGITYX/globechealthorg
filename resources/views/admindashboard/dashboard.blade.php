@@ -208,7 +208,7 @@
                 toastElement.show();
             }
 
-            $('.admin-navigation').on('click', '.nav-link', function() {
+            $('.admin-navigation').on('click', '.nav-item', function() {
                 $(this).removeClass('admin-nav-item');
             });
         });

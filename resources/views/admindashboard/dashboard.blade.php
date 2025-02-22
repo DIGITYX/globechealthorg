@@ -223,6 +223,7 @@
 
             function Shownavsubmenubar(navMenu, navsubmenuBar) {
                 $(navMenu).on('click', function() {
+                    $('#admin-submenus').show();
                     $(navsubmenuBar).toggle("slide", {
                         direction: "right"
                     }).siblings().hide();

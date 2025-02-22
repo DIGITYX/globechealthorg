@@ -1,6 +1,6 @@
 @if(session('adminLoginSuccess'))
-<div class="toast-container position-fixed bottom-0 end-0 p-3 shadow-sm">
-    <div id="login-toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="login-toast" class="toast shadow-sm" role="alert" aria-live="assertive" aria-atomic="true">
         <div class="toast-header">
             <i class="fa-solid fa-circle-check me-2 main-font"></i>
             <strong class="me-auto main-font">Login</strong>

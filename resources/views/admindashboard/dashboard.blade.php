@@ -1,7 +1,7 @@
 <x-DefaultLayout subheading="Admin">
     <section id="dashboard">
         <div class="row h-100">
-            <div class="col-md-2">
+            <div class="col-md-1">
                 <nav class="navbar navbar-expand-lg bg-white shadow flex-column h-100">
                     <div class="container-fluid flex-column">
                         <a class="navbar-brand" href="#">Navbar</a>
@@ -33,15 +33,11 @@
                                     <a class="nav-link disabled" aria-disabled="true">Disabled</a>
                                 </li>
                             </ul>
-                            <form class="d-flex" role="search">
-                                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                                <button class="btn btn-outline-success" type="submit">Search</button>
-                            </form>
                         </div>
                     </div>
                 </nav>
             </div>
-            <div class="col-md-10">
+            <div class="col-md-11">
 
             </div>
         </div>

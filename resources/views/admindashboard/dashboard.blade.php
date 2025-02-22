@@ -87,11 +87,13 @@
                         </div>
                     </div>
                 </nav>
-                <div class="card border-0 p-3 no-radius h-100">
-                    <div class="card-body">
-                        <div class="card border-0 h-100" style="background-color: #FFF9F9;">
-                            <div class="card-body">
+                <div class="p-3 h-100">
+                    <div class="card border-0 no-radius h-100">
+                        <div class="card-body">
+                            <div class="card border-0 h-100" style="background-color: #FFF9F9;">
+                                <div class="card-body">
 
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -48,7 +48,7 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                    <a id="academics-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
                                                 <i class="bi bi-journal-bookmark me-2"></i>
@@ -59,7 +59,7 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                    <a id="students-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
                                                 <i class="bi bi-backpack3 me-2"></i>
@@ -70,7 +70,7 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                    <a id="institutes-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
                                                 <i class="bi bi-building-add me-2"></i>
@@ -219,7 +219,7 @@
                 $(this).siblings().removeClass('admin-nav-item-active').addClass('admin-nav-item');
             });
 
-            $('#home-navsubmenu, #about-navsubmenu').hide();
+            $('#home-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #institutes-navsubmenu').hide();
 
             function Shownavsubmenubar(navMenu, navsubmenuBar) {
                 $(navMenu).on('click', function() {
@@ -231,6 +231,9 @@
 
             Shownavsubmenubar('#home-nav', '#home-navsubmenu');
             Shownavsubmenubar('#about-nav', '#about-navsubmenu');
+            Shownavsubmenubar('#academics-nav', '#academics-navsubmenu');
+            Shownavsubmenubar('#students-nav', '#students-navsubmenu');
+            Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
         });
     </script>
     @endsection

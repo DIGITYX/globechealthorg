@@ -13,9 +13,9 @@
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                             <span class="navbar-toggler-icon"></span>
                         </button>
-                        <div class="collapse navbar-collapse flex-column" id="navbarSupportedContent">
-                            <ul class="navbar-nav me-auto mb-2 mb-lg-0 flex-column">
-                                <li class="nav-item" style="background-color: #FCEBEE;">
+                        <div class="collapse navbar-collapse flex-column w-100" id="navbarSupportedContent">
+                            <ul class="navbar-nav me-auto mb-2 mb-lg-0 flex-column w-100">
+                                <li class="nav-item w-100" style="background-color: #FCEBEE;">
                                     <a class="nav-link fze font-500" href="javascript:void(0)">Dashboard</a>
                                 </li>
                             </ul>

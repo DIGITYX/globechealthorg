@@ -40,7 +40,7 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-            let logoutMessage = "{{ session('adminLoginSuccess') }}";
+            let logoutMessage = "{{ session('adminLogout') }}";
             if (logoutMessage) {
                 let toastElement = new bootstrap.Toast(document.getElementById('logout-toast'));
                 toastElement.show();

@@ -5,7 +5,7 @@
             <i class="fa-solid fa-circle-check me-2 main-font"></i>
             <strong class="me-auto main-font fze">Login</strong>
             <p class="main-font"><small>0 mins ago</small></p>
-            <button type="button" class="btn-close border-0 shadow-none text-danger" data-bs-dismiss="toast" aria-label="Close"></button>
+            <button type="button" class="btn-close border-0 shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
         <div class="toast-body">
             <p class="second-font text-capitalize">{{ session('adminLoginSuccess') }}</p>
@@ -21,7 +21,7 @@
             <i class="fa-solid fa-circle-check me-2 main-font"></i>
             <strong class="me-auto main-font fze">Logout</strong>
             <p class="main-font"><small>0 mins ago</small></p>
-            <button type="button" class="btn-close border-0 shadow-none text-danger" data-bs-dismiss="toast" aria-label="Close"></button>
+            <button type="button" class="btn-close border-0 shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
         <div class="toast-body">
             <p class="second-font text-capitalize">{{ session('adminLogout') }}</p>

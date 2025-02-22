@@ -171,7 +171,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="position-absolute top-0 start-0 h-100 shadow-end" style="width: 20%; background-color: #ffcbc8;">
+                <div class="position-absolute top-0 start-0 h-100 shadow-sm" style="width: 20%; background-color: #ffcbc8;">
 
                 </div>
             </div>

@@ -223,11 +223,9 @@
 
             function Shownavsubmenubar(navMenu, navsubmenuBar) {
                 $(navMenu).on('click', function() {
-                    if ($(navsubmenuBar).is(':visible')) {
-                        $(navsubmenuBar).show("slide", { direction: "right" });
-                    } else {
-                        $(navsubmenuBar).hide();
-                    }
+                    $(navsubmenuBar).toggle("slide", {
+                        direction: "right"
+                    }).siblings().hide();
                 });
             }
 
@@ -236,7 +234,6 @@
             Shownavsubmenubar('#academics-nav', '#academics-navsubmenu');
             Shownavsubmenubar('#students-nav', '#students-navsubmenu');
             Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
-
 
         });
     </script>

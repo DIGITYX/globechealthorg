@@ -22,7 +22,7 @@
                                                 <i class="bi bi-columns-gap me-2"></i>
                                                 dashboard
                                             </div>
-                                            <i class="fa-solid fa-plus"></i>
+                                            <i class="fa-solid fa-angles-right"></i>
                                         </div>
                                     </a>
                                 </li>
@@ -33,7 +33,7 @@
                                                 <i class="bi bi-house-gear me-2"></i>
                                                 home
                                             </div>
-                                            <i class="fa-solid fa-plus"></i>
+                                            <i class="fa-solid fa-angles-right"></i>
                                         </div>
                                     </a>
                                 </li>
@@ -44,7 +44,7 @@
                                                 <i class="bi bi-file-earmark-person me-2"></i>
                                                 about us
                                             </div>
-                                            <i class="fa-solid fa-plus"></i>
+                                            <i class="fa-solid fa-angles-right"></i>
                                         </div>
                                     </a>
                                 </li>
@@ -55,7 +55,7 @@
                                                 <i class="bi bi-journal-bookmark me-2"></i>
                                                 academics
                                             </div>
-                                            <i class="fa-solid fa-plus"></i>
+                                            <i class="fa-solid fa-angles-right"></i>
                                         </div>
                                     </a>
                                 </li>
@@ -66,7 +66,7 @@
                                                 <i class="bi bi-backpack3 me-2"></i>
                                                 student
                                             </div>
-                                            <i class="fa-solid fa-plus"></i>
+                                            <i class="fa-solid fa-angles-right"></i>
                                         </div>
                                     </a>
                                 </li>
@@ -77,7 +77,7 @@
                                                 <i class="bi bi-building-add me-2"></i>
                                                 institute
                                             </div>
-                                            <i class="fa-solid fa-plus"></i>
+                                            <i class="fa-solid fa-angles-right"></i>
                                         </div>
                                     </a>
                                 </li>
@@ -88,7 +88,7 @@
                                                 <i class="bi bi-award-fill me-2"></i>
                                                 placement
                                             </div>
-                                            <i class="fa-solid fa-plus"></i>
+                                            <i class="fa-solid fa-angles-right"></i>
                                         </div>
                                     </a>
                                 </li>
@@ -99,7 +99,7 @@
                                                 <i class="bi bi-image me-2"></i>
                                                 media
                                             </div>
-                                            <i class="fa-solid fa-plus"></i>
+                                            <i class="fa-solid fa-angles-right"></i>
                                         </div>
                                     </a>
                                 </li>
@@ -110,7 +110,7 @@
                                                 <i class="bi bi-substack me-2"></i>
                                                 blog
                                             </div>
-                                            <i class="fa-solid fa-plus"></i>
+                                            <i class="fa-solid fa-angles-right"></i>
                                         </div>
                                     </a>
                                 </li>

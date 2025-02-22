@@ -104,7 +104,6 @@
     <style>
         #dashboard {
             height: 100vh;
-            overflow: hidden;
         }
 
         #dashboard .main-logo {

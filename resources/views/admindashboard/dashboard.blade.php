@@ -63,11 +63,16 @@
                                     <a class="nav-link fze main-font" href="javascript:void(0)"><i class="fa-regular fa-moon"></i></a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link d-flex justify-content-center align-items-center" href="javascript:void(0)">
-                                        <img src="{{ asset('assets/images/logo.png') }}" alt="profile-logo" class="profile-logo shadow-sm rounded-2">
-                                        <p class="main-font fze font-500 mx-2">Admin</p>
-                                        <i class="fa-solid fa-angle-down main-font fze"></i>
-                                    </a>
+                                    <div class="dropdown">
+                                        <button class="btn btn-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <img src="{{ asset('assets/images/logo.png') }}" alt="profile-logo" class="profile-logo shadow-sm rounded-2">
+                                        </button>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">Action</a></li>
+                                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                        </ul>
+                                    </div>
                                 </li>
                             </ul>
                         </div>

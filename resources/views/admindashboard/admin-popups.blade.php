@@ -1,7 +1,7 @@
 @if(session('adminLoginSuccess'))
 <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div id="login-toast" class="toast shadow-sm" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: #ffcbc8;">
-        <div class="toast-header" style="background-color: #Fff9f9;">
+    <div id="login-toast" class="toast shadow-sm" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: #Fff9f9;">
+        <div class="toast-header" style="background-color: #ffcbc8;">
             <i class="fa-solid fa-circle-check me-2 main-font"></i>
             <strong class="me-auto main-font fze">Login</strong>
             <p class="main-font"><small>0 mins ago</small></p>

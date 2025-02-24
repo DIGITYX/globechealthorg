@@ -516,6 +516,10 @@
                     </div>
 
                     `);
+
+                    setTimeout(() => {
+                        $('.landing-content-view-data-form-result').find('.btn-close').click();
+                    }, 2000);
                 }
             });
 

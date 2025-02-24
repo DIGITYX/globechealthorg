@@ -171,7 +171,7 @@
                                     <div class="landing-content-view-data">
                                         <div class="container-fluid">
                                             <div class="d-flex justify-content-center align-items-center w-100">
-                                                <form class="w-100 p-3 border shadow-sm rounded-2">
+                                                <form id="landing-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2" enctype="multipart/form-data">
                                                     @csrf
                                                     <div class="mb-3">
                                                         <label for="website-headline" class="form-label fze main-font font-500">Headline</label>
@@ -499,6 +499,10 @@
             ];
             navItems.forEach(item => {
                 Viewdashboarddata(item.nav, item.view);
+            });
+
+            $('#landing-content-view-data-form').on('submit', function(e) {
+                e.preventDefault();
             });
 
 

@@ -539,7 +539,7 @@
                     contentType: false,
                     success: function(response) {
                         if (response.status == 'success') {
-                            $(this).find('.landing-content-view-data-form-result').html(`
+                            $('#landing-content-view-data-form').find('.landing-content-view-data-form-result').html(`
                             
                             <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
                                 <strong>${response.message}</strong>
@@ -551,7 +551,7 @@
 
                     },
                     error: function(xhr, status, error) {
-                        $(this).find('.landing-content-view-data-form-result').html(`
+                        $('#landing-content-view-data-form').find('.landing-content-view-data-form-result').html(`
                         
                         <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
                             <strong>${response.message}</strong>

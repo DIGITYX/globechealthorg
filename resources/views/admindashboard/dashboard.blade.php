@@ -675,7 +675,7 @@
                     return;
                 }
                 $.post({
-                    url: "{{ route('notice-content') }}",
+                    url: "{{ route('create-notice-content') }}",
                     method: 'POST',
                     data: formData,
                     processData: false,

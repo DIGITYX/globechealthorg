@@ -16,8 +16,8 @@
 
 @if(session('adminLogout'))
 <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div id="logout-toast" class="toast shadow-sm" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: #EBD5B2;">
-        <div class="toast-header" style="background-color: #FBDD71;">
+    <div id="logout-toast" class="toast shadow-sm" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: #Fff9f9;">
+        <div class="toast-header" style="background-color: #ffcbc8;">
             <i class="fa-solid fa-circle-check me-2 main-font"></i>
             <strong class="me-auto main-font fze">Logout</strong>
             <p class="main-font"><small>0 mins ago</small></p>

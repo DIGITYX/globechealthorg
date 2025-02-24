@@ -45,7 +45,8 @@ class AdminController extends Controller
             $matchData['landing_videofile'] = $request->file('website-video')->store('landingvideo', 'public');
         }
 
-        LandingContents::create($matchData);
+        $landingData = LandingContents::find(6);
+        $landingData->update($matchData);
 
         return response()->json([
             'status' => 'success',

@@ -19,6 +19,23 @@ class AdminController extends Controller
         return view('admindashboard.dashboard');
     }
 
+    public function UpdateLandingContent(Request $request)
+    {
+        $getData = $request->validate([
+            'website-headline' => 'required|min:2',
+            'website-video-tagline' => 'required',
+            'website-video' => 'required|mimes:mp4,avi,mkv|max:1000'
+        ], [
+            'website-headline.required' => 'The headline is required!',
+            'website-headline.min' => 'The headline must be at least 2 characters long!',
+            'website-video-tagline.required' => 'The video tagline is required!',
+            'website-video.required' => 'A video file is required!',
+            'website-video.mimes' => 'The video must be an MP4, AVI, or MKV file!',
+            'website-video.max' => 'The video file size must not exceed 1000 KB!',
+
+        ]);
+    }
+
     public function destroy(Request $request)
     {
         Auth::guard('admin')->logout();

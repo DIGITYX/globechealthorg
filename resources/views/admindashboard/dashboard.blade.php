@@ -531,7 +531,7 @@
                     return;
                 }
                 $.post({
-
+                    url: "{{ route('update-landing-content') }}",
                 });
             });
 

@@ -166,7 +166,7 @@
                             <div class="card border-0 h-100" style="background-color: #FFF9F9;">
                                 <div class="card-body all-details">
                                     <div class="dashboard-view-data">
-                                        {{ $landingcontantsfetchData->landing_headline }}
+                                        dashbaord
                                     </div>
                                     <div class="landing-content-view-data">
                                         <div class="container-fluid">
@@ -551,7 +551,7 @@
 
                     },
                     error: function(xhr, status, error) {
-                        let errors = xhr.responseJSON.errors; 
+                        let errors = xhr.responseJSON.errors;
                         let errorMessages = '';
                         for (var key in errors) {
                             if (errors.hasOwnProperty(key)) {

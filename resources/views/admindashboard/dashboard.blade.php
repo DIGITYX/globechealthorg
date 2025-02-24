@@ -530,10 +530,6 @@
                     `);
                     return;
                 }
-
-                setTimeout(() => {
-                    $(document).find('.btn-close').click();
-                }, 2000);
                 $.post({
 
                 });

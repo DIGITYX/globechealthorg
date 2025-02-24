@@ -331,7 +331,26 @@
                                         </div>
                                     </div>
                                     <div class="blogs-content-view-data">
-                                        blogs
+                                        <div class="container-fluid">
+                                            <div class="d-flex justify-content-center align-items-center w-100">
+                                                <form class="w-100 p-3 border shadow-sm rounded-2">
+                                                    @csrf
+                                                    <div class="mb-3">
+                                                        <label for="website-blog-title" class="form-label fze main-font font-500">Blog title</label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="website-blog-title" rows="3" name="website-blog-title"></textarea>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label for="website-blog-content" class="form-label fze main-font font-500">Blog Content</label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="website-blog-content" rows="5" name="website-blog-content"></textarea>
+                                                    </div>
+                                                    <div class="mb-5">
+                                                        <label for="website-blog-image" class="form-label fze main-font font-500">Blog Image</label>
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-blog-image" name="website-blog-image">
+                                                    </div>
+                                                    <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
+                                                </form>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

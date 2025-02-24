@@ -150,9 +150,14 @@
                                             <img src="{{ asset('assets/images/logo.png') }}" alt="profile-logo" class="profile-logo shadow-sm rounded-2">
                                         </button>
                                         <ul class="dropdown-menu  dropdown-menu-lg-end mt-2">
-                                            <li><a class="dropdown-item" href="#">Action</a></li>
-                                            <li><a class="dropdown-item" href="#">Another action</a></li>
-                                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                            <li><a class="dropdown-item text-capitalize fze main-font" href="#">Profile setting</a></li>
+                                            <li><a class="dropdown-item text-capitalize fze main-font" href="#">change password</a></li>
+                                            <li>
+                                                <form method="POST" action="{{ route('logout') }}">
+                                                    @csrf
+                                                    <a class="dropdown-item text-capitalize fze main-font" href="javascript:void(0)">logout</a>
+                                                </form>
+                                            </li>
                                         </ul>
                                     </div>
                                 </li>

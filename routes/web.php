@@ -13,7 +13,7 @@ Route::middleware('auth:admin')->group(function () {
     Route::controller(AdminController::class)->group(function () {
         Route::get('admin-dashboard', 'index')->name('admindashboard');
         Route::get('admin-logout', 'destroy')->name('logout');
-        Route::post('update-landing-content', )->name('update-landing-content');
+        Route::post('update-landing-content', 'UpdateLandingContent')->name('update-landing-content');
     });
 });
 

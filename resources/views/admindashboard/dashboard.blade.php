@@ -169,7 +169,7 @@
                                         dashboard
                                     </div>
                                     <div class="landing-content-view-data">
-                                        dashboard
+                                        landing content
                                     </div>
                                 </div>
                             </div>

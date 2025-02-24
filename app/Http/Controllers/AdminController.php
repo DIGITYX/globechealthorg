@@ -17,7 +17,8 @@ class AdminController extends Controller
 
     public function index()
     {
-        return view('admindashboard.dashboard');
+        $landingcontantsfetchData = LandingContents::all();
+        return view('admindashboard.dashboard', compact('landingcontantsfetchData'));
     }
 
     public function UpdateLandingContent(Request $request)

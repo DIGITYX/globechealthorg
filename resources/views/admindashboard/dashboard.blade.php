@@ -529,7 +529,7 @@
                     }
 
                     setTimeout(() => {
-                        $('.landing-content-view-data-form-result').find('.btn-close').click();
+                        $('.landing-content-view-data-form-result .show').find('.btn-close').click();
                     }, 2000);
                 } else {
                     $.post({

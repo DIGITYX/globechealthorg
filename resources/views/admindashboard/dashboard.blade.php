@@ -137,7 +137,7 @@
                                         <button class="btn border-0 shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                             <i class="bi bi-moon-stars-fill fze main-font"></i>
                                         </button>
-                                        <ul class="dropdown-menu  dropdown-menu-lg-end mt-3">
+                                        <ul class="dropdown-menu border-0 shadow no-radius dropdown-menu-lg-end mt-3">
                                             <li><a class="dropdown-item main-font" href="javascript:void(0)"><i class="bi bi-brightness-high me-2"></i>Light</a></li>
                                             <li><a class="dropdown-item main-font" href="javascript:void(0)"><i class="bi bi-moon-stars-fill me-2"></i>Dark</a></li>
                                             <li><a class="dropdown-item main-font" href="javascript:void(0)"><i class="bi bi-brilliance me-2"></i>Auto</a></li>

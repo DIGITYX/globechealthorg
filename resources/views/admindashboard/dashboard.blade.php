@@ -266,7 +266,7 @@
                 });
             });
 
-            $('#dashboard .col-md-10 .all-details').siblings('.dashboard-view-data').hide();
+            $('#dashboard .col-md-10 .all-details .dashboard-view-data').siblings().hide();
 
         });
     </script>

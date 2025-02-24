@@ -112,7 +112,7 @@ class AdminController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Campus image created successfully!'
+            'message' => 'Notice added successfully!'
         ]);
     }
 

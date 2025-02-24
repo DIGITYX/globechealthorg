@@ -176,15 +176,15 @@
                                                     <div class="landing-content-view-data-form-result"></div>
                                                     <div class="mb-3">
                                                         <label for="website-headline" class="form-label fze main-font font-500">Headline</label>
-                                                        <input type="text" class="form-control shadow-none fze main-font" id="website-headline" name="website-headline">
+                                                        <input type="text" class="form-control shadow-none fze main-font" id="website-headline" name="website-headline" value="{{ old('website-headline') }}">
                                                     </div>
                                                     <div class="mb-3">
                                                         <label for="website-video-tagline" class="form-label fze main-font font-500">Video Tagline</label>
-                                                        <textarea class="form-control shadow-none fze main-font" id="website-video-tagline" rows="3" name="website-video-tagline"></textarea>
+                                                        <textarea class="form-control shadow-none fze main-font" id="website-video-tagline" rows="3" name="website-video-tagline" value="{{ old('website-video-tagline') }}"></textarea>
                                                     </div>
                                                     <div class="mb-5">
                                                         <label for="website-video" class="form-label fze main-font font-500">Video</label>
-                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-video" name="website-video">
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-video" name="website-video" value="{{ old('website-video') }}">
                                                     </div>
                                                     <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                                 </form>

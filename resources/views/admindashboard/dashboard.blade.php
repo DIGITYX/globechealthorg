@@ -517,8 +517,9 @@
 
                     `);
 
-                    if (Video.size > 1000000) {
-                        $(this).find('.landing-content-view-data-form-result').html(`
+                }
+                if (Video.size > 1000000) {
+                    $(this).find('.landing-content-view-data-form-result').html(`
                     
                             <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
                                 <i class="bi bi-dash-circle me-3"></i><strong>Video size should be less than 1MB!</strong>
@@ -526,16 +527,14 @@
                             </div>
 
                             `);
-                    }
-
-                    setTimeout(() => {
-                        $('.landing-content-view-data-form-result .show').find('.btn-close').click();
-                    }, 2000);
-                } else {
-                    $.post({
-
-                    });
                 }
+
+                setTimeout(() => {
+                    $('.landing-content-view-data-form-result .show').find('.btn-close').click();
+                }, 2000);
+                $.post({
+
+                });
             });
 
 

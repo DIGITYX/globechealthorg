@@ -168,6 +168,9 @@
                                     <div class="dashboard-view-data">
                                         dashboard
                                     </div>
+                                    <div class="landing-content-view-data">
+                                        dashboard
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -262,6 +265,8 @@
                     'transition': '0.5s ease'
                 });
             });
+
+            $('#dashboard .col-md-10 .all-details').siblings('.dashboard-view-data').hide();
 
         });
     </script>

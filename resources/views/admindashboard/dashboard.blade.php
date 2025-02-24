@@ -275,7 +275,7 @@
                 });
             }
 
-            Viewdashboarddata('nav-landing-content', 'landing-content-view-data');
+            Viewdashboarddata('.nav-landing-content', '.landing-content-view-data');
 
         });
     </script>

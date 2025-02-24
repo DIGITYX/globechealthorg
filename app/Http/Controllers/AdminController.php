@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\CampusContents;
 use App\Models\LandingContents;
+use App\Models\NoticeContent;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -89,25 +90,25 @@ class AdminController extends Controller
     {
         $getData = $request->validate([
             'website-notices-content' => 'required|min:2',
-            'website-notices-file' => 'required|mimes:png,jpg,jpeg|max:150'
+            'website-notices-file' => 'required|mimes:pdf|max:200'
         ], [
             'website-notices-content.required' => 'The notices content tagline is required!',
             'website-notices-content.min' => 'The notices content tagline must be at least 2 characters long!',
-            'website-notices-file.required' => 'A Img file is required!',
-            'website-notices-file.mimes' => 'The file must be an png, jpg, or jpeg file!',
-            'website-notices-file.max' => 'The Img file size must not exceed 150 KB!',
+            'website-notices-file.required' => 'A notices file is required!',
+            'website-notices-file.mimes' => 'The file must be an PDF file!',
+            'website-notices-file.max' => 'The Img file size must not exceed 200 KB!',
 
         ]);
 
         $matchData = [
-            'img_tag' => $getData['website-notices-content'],
+            'notice_content' => $getData['website-notices-content'],
         ];
 
         if ($request->hasFile('website-notices-file')) {
-            $matchData['campus_img'] = $request->file('website-notices-file')->store('landingcampus', 'public');
+            $matchData['notice_file'] = $request->file('website-notices-file')->store('landingnotice', 'public');
         }
 
-        CampusContents::create($matchData);
+        NoticeContent::create($matchData);
 
         return response()->json([
             'status' => 'success',

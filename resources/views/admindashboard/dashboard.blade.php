@@ -600,7 +600,7 @@
                     $(this).find('.campus-images-content-view-data-form-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
-                            <i class="bi bi-dash-circle me-3"></i><strong>Video size should be less than 150KB!</strong>
+                            <i class="bi bi-dash-circle me-3"></i><strong>Campus image size should be less than 150KB!</strong>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
 
@@ -667,7 +667,7 @@
                     $(this).find('.notices-content-view-data-form-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
-                            <i class="bi bi-dash-circle me-3"></i><strong>Video size should be less than 1MB!</strong>
+                            <i class="bi bi-dash-circle me-3"></i><strong>Notice file size should be less than 200KB!</strong>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
 

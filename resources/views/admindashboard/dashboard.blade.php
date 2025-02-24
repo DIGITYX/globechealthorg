@@ -268,6 +268,15 @@
 
             $('#dashboard .col-md-10 .all-details .dashboard-view-data').siblings().hide();
 
+            function Viewdashboarddata(AdminNavsubmenuclass, Admincontentview) {
+                $(AdminNavsubmenuclass).on('click', function() {
+                    $('#dashboard .col-md-10 .all-details').find(Admincontentview).siblings().hide();
+                    $('#dashboard .col-md-10 .all-details').find(Admincontentview).show();
+                });
+            }
+
+            Viewdashboarddata('nav-landing-content', 'landing-content-view-data');
+
         });
     </script>
     @endsection

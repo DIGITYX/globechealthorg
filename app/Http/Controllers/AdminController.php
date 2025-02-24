@@ -55,7 +55,7 @@ class AdminController extends Controller
         ]);
     }
 
-    public function UpdateCampusContent(Request $request)
+    public function CreateCampusContent(Request $request)
     {
         $getData = $request->validate([
             'website-campus-images-tagline' => 'required|min:2',
@@ -77,12 +77,41 @@ class AdminController extends Controller
             $matchData['campus_img'] = $request->file('website-campus-images')->store('landingcampus', 'public');
         }
 
-        $landingcampuscontent = CampusContents::find(1);
-        $landingcampuscontent->update($matchData);
+        CampusContents::create($matchData);
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Campus image updated successfully!'
+            'message' => 'Campus image created successfully!'
+        ]);
+    }
+
+    public function CreatenoticeContent(Request $request)
+    {
+        $getData = $request->validate([
+            'website-notices-content' => 'required|min:2',
+            'website-notices-file' => 'required|mimes:png,jpg,jpeg|max:150'
+        ], [
+            'website-notices-content.required' => 'The notices content tagline is required!',
+            'website-notices-content.min' => 'The notices content tagline must be at least 2 characters long!',
+            'website-notices-file.required' => 'A Img file is required!',
+            'website-notices-file.mimes' => 'The file must be an png, jpg, or jpeg file!',
+            'website-notices-file.max' => 'The Img file size must not exceed 150 KB!',
+
+        ]);
+
+        $matchData = [
+            'img_tag' => $getData['website-notices-content'],
+        ];
+
+        if ($request->hasFile('website-notices-file')) {
+            $matchData['campus_img'] = $request->file('website-notices-file')->store('landingcampus', 'public');
+        }
+
+        CampusContents::create($matchData);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Campus image created successfully!'
         ]);
     }
 

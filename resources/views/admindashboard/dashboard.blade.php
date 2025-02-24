@@ -170,7 +170,7 @@
                                     </div>
                                     <div class="landing-content-view-data">
                                         <div class="container-fluid">
-                                            <div class="d-flex justify-content-center align-items-center">
+                                            <div class="d-flex justify-content-center align-items-center w-100">
                                                 <form>
                                                     @csrf
                                                     <div class="mb-3">

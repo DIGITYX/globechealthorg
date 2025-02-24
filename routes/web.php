@@ -14,6 +14,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('admin-dashboard', 'index')->name('admindashboard');
         Route::get('admin-logout', 'destroy')->name('logout');
         Route::post('update-landing-content', 'UpdateLandingContent')->name('update-landing-content');
+        Route::post('update-campus-content', 'UpdateCampusContent')->name('update-campus-content');
     });
 });
 

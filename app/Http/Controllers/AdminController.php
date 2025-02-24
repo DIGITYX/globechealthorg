@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CampusContents;
 use App\Models\LandingContents;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -51,6 +52,36 @@ class AdminController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Landing content updated successfully!'
+        ]);
+    }
+
+    public function UpdateCampusContent(Request $request)
+    {
+        $getData = $request->validate([
+            'website-campus-images-tagline' => 'required|min:2',
+            'website-campus-images' => 'required|mimes:png,jpg,jpeg|max:150'
+        ], [
+            'website-campus-images-tagline.required' => 'The headline is required!',
+            'website-campus-images-tagline.min' => 'The headline must be at least 2 characters long!',
+            'website-campus-images.required' => 'A Img file is required!',
+            'website-campus-images.mimes' => 'The file must be an png, jpg, or jpeg file!',
+            'website-campus-images.max' => 'The Img file size must not exceed 150 KB!',
+
+        ]);
+
+        $matchData = [
+            'img_tag' => $getData['website-campus-images-tagline'],
+        ];
+
+        if ($request->hasFile('website-campus-images')) {
+            $matchData['campus_img'] = $request->file('website-campus-images')->store('landingcampus', 'public');
+        }
+
+        CampusContents::create($matchData);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Landing courses updated successfully!'
         ]);
     }
 

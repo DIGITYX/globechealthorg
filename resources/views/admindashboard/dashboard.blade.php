@@ -555,7 +555,7 @@
                         let errorMessages = '';
                         for (var key in errors) {
                             if (errors.hasOwnProperty(key)) {
-                                errorMessages += '<p>' + errors[key].join('<br>') + '</p>';
+                                errorMessages += errors[key];
                             }
                         }
                         $('#landing-content-view-data-form').find('.landing-content-view-data-form-result').html(`

@@ -210,7 +210,7 @@
                                                     </div>
                                                     <div class="mb-5">
                                                         <label for="website-campus-images" class="form-label fze main-font font-500">Campus Image</label>
-                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-campus-images" name="website-campus-images">
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-campus-images" name="website-campus-images" accept=".png,.jpg,.jpeg">
                                                     </div>
                                                     <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                                 </form>

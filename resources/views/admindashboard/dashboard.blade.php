@@ -507,7 +507,7 @@
                 const Headline = $(this).find('#website-headline').val();
                 const VideoTagline = $(this).find('#website-video-tagline').val();
                 const Video = $(this).find('#website-video')[0].files[0];
-                if (Headline !== '' || VideoTagline !== '' || !Video) {
+                if (Headline == '' || VideoTagline == '' || !Video) {
                     $(this).find('.landing-content-view-data-form-result').html(`
                     
                     <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">

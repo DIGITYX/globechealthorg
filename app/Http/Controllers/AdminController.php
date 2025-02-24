@@ -82,7 +82,7 @@ class AdminController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Landing courses updated successfully!'
+            'message' => 'Course updated successfully!'
         ]);
     }
 

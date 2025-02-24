@@ -174,18 +174,18 @@
                                                 <form class="w-100 p-3 border shadow-sm rounded-2">
                                                     @csrf
                                                     <div class="mb-3">
-                                                        <label for="website-headline" class="form-label fze main-font">Headline</label>
+                                                        <label for="website-headline" class="form-label fze main-font font-500">Headline</label>
                                                         <input type="text" class="form-control shadow-none fze main-font" id="website-headline" name="website-headline">
                                                     </div>
                                                     <div class="mb-3">
-                                                        <label for="exampleInputPassword1" class="form-label">Password</label>
-                                                        <input type="password" class="form-control" id="exampleInputPassword1">
+                                                        <label for="website-video-tagline" class="form-label fze main-font font-500">Video Tagline</label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="website-video-tagline" rows="3" name="website-video-tagline"></textarea>
                                                     </div>
-                                                    <div class="mb-3 form-check">
-                                                        <input type="checkbox" class="form-check-input" id="exampleCheck1">
-                                                        <label class="form-check-label" for="exampleCheck1">Check me out</label>
+                                                    <div class="mb-5">
+                                                        <label for="website-video" class="form-label">Video</label>
+                                                        <input class="form-control" type="file" id="website-video" name="website-video">
                                                     </div>
-                                                    <button type="submit" class="btn btn-primary">Submit</button>
+                                                    <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                                 </form>
                                             </div>
                                         </div>

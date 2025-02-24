@@ -308,7 +308,7 @@
                                                 <form class="w-100 p-3 border shadow-sm rounded-2">
                                                     @csrf
                                                     <div class="card mb-3">
-                                                        <div class="row g-0">
+                                                        <div class="row g-0 align-items-center">
                                                             <div class="col-md-2">
                                                                 <img src="..." class="img-fluid rounded-start" alt="...">
                                                             </div>

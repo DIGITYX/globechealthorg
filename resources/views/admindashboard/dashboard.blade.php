@@ -209,7 +209,22 @@
                                         </div>
                                     </div>
                                     <div class="notices-content-view-data">
-                                        notices
+                                        <div class="container-fluid">
+                                            <div class="d-flex justify-content-center align-items-center w-100">
+                                                <form class="w-100 p-3 border shadow-sm rounded-2">
+                                                    @csrf
+                                                    <div class="mb-3">
+                                                        <label for="website-notices-tagline" class="form-label fze main-font font-500">Notices Tagline</label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="website-notices-tagline" rows="3" name="website-notices-tagline"></textarea>
+                                                    </div>
+                                                    <div class="mb-5">
+                                                        <label for="website-notices" class="form-label fze main-font font-500">Notices</label>
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-notices" name="website-notices">
+                                                    </div>
+                                                    <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
+                                                </form>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="courses-content-view-data">
                                         courses

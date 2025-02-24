@@ -551,8 +551,8 @@
 
                     },
                     error: function(xhr, status, error) {
-                        var errors = xhr.responseJSON.errors; 
-                        var errorMessages = '';
+                        let errors = xhr.responseJSON.errors; 
+                        let errorMessages = '';
                         for (var key in errors) {
                             if (errors.hasOwnProperty(key)) {
                                 errorMessages += '<p>' + errors[key].join('<br>') + '</p>';

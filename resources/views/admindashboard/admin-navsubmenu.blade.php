@@ -2,14 +2,14 @@
     <div id="home-navsubmenu" class="position-absolute top-0 start-0 h-100 shadow-sm px-2" style="width: 20%; padding-top: 10vh; background-color: #ffcbc8b8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-landing-content">landing content</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize">campus images</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize">notices</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize">courses</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize">youtube videos</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize">placement partners</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize">membership images</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize">testimonials</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize">blogs</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-campus-images-content">campus images</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-notices-content">notices</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-courses-content">courses</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-youtube-videos-content">youtube videos</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-partners-content">placement partners</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-membership-images-content">membership images</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-testimonials-content">testimonials</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-blogs-content">blogs</li>
         </ul>
     </div>
 

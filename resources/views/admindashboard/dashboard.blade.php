@@ -171,6 +171,30 @@
                                     <div class="landing-content-view-data">
                                         landing content
                                     </div>
+                                    <div class="campus-images-content-view-data">
+                                        campus images
+                                    </div>
+                                    <div class="notices-content-view-data">
+                                        notices
+                                    </div>
+                                    <div class="courses-content-view-data">
+                                        courses
+                                    </div>
+                                    <div class="youtube-videos-content-view-data">
+                                        youtube videos
+                                    </div>
+                                    <div class="placement-partners-content-view-data">
+                                        placement partners
+                                    </div>
+                                    <div class="membership-images-content-view-data">
+                                        membership images
+                                    </div>
+                                    <div class="testimonials-content-view-data">
+                                        testimonials
+                                    </div>
+                                    <div class="blogs-content-view-data">
+                                        blogs
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -274,8 +298,52 @@
                     $('#dashboard .col-md-10 .all-details').find(Admincontentview).show();
                 });
             }
-            Viewdashboarddata('#dasboard-nav', '.dashboard-view-data');
-            Viewdashboarddata('.nav-landing-content', '.landing-content-view-data');
+
+            const navItems = [{
+                    nav: '#dasboard-nav',
+                    view: '.dashboard-view-data'
+                },
+                {
+                    nav: '.nav-landing-content',
+                    view: '.landing-content-view-data'
+                },
+                {
+                    nav: '.nav-campus-images-content',
+                    view: '.campus-images-content-view-data'
+                },
+                {
+                    nav: '.nav-notices-content',
+                    view: '.notices-content-view-data'
+                },
+                {
+                    nav: '.nav-courses-content',
+                    view: '.courses-content-view-data'
+                },
+                {
+                    nav: '.nav-youtube-videos-content',
+                    view: '.youtube-videos-content-view-data'
+                },
+                {
+                    nav: '.nav-placement-partners-content',
+                    view: '.placement-partners-content-view-data'
+                },
+                {
+                    nav: '.nav-membership-images-content',
+                    view: '.membership-images-content-view-data'
+                },
+                {
+                    nav: '.nav-testimonials-content',
+                    view: '.testimonials-content-view-data'
+                },
+                {
+                    nav: '.nav-blogs-content',
+                    view: '.blogs-content-view-data'
+                }
+            ];
+            navItems.forEach(item => {
+                Viewdashboarddata(item.nav, item.view);
+            });
+
 
         });
     </script>

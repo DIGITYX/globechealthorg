@@ -511,7 +511,7 @@
                     $(this).find('.landing-content-view-data-form-result').html(`
                     
                     <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
-                        <i class="bi bi-exclamation-triangle me-2"></i><strong>All fields required!</strong>
+                        <i class="bi bi-exclamation-triangle me-3"></i><strong>All fields required!</strong>
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
 

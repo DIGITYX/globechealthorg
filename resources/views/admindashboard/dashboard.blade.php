@@ -171,7 +171,7 @@
                                     <div class="landing-content-view-data">
                                         <div class="container-fluid">
                                             <div class="d-flex justify-content-center align-items-center w-100">
-                                                <form>
+                                                <form class="w-50 p-2 border">
                                                     @csrf
                                                     <div class="mb-3">
                                                         <label for="exampleInputEmail1" class="form-label">Email address</label>

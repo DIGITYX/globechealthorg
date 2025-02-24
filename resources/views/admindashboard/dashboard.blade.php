@@ -173,6 +173,7 @@
                                             <div class="d-flex justify-content-center align-items-center w-100">
                                                 <form id="landing-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2" enctype="multipart/form-data">
                                                     @csrf
+                                                    <div class="landing-content-view-data-form-result"></div>
                                                     <div class="mb-3">
                                                         <label for="website-headline" class="form-label fze main-font font-500">Headline</label>
                                                         <input type="text" class="form-control shadow-none fze main-font" id="website-headline" name="website-headline">
@@ -503,6 +504,19 @@
 
             $('#landing-content-view-data-form').on('submit', function(e) {
                 e.preventDefault();
+                const Headline = $(this).find('#website-headline').val();
+                const VideoTagline = $(this).find('#website-video-tagline').val();
+                const Video = $(this).find('#website-video')[0].files[0];
+                if (Headline !== '' || VideoTagline !== '' || !Video) {
+                    $(this).find('.landing-content-view-data-form-result').html(`
+                    
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <strong>All fields required!</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                    `);
+                }
             });
 
 

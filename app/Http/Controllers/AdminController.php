@@ -61,8 +61,8 @@ class AdminController extends Controller
             'website-campus-images-tagline' => 'required|min:2',
             'website-campus-images' => 'required|mimes:png,jpg,jpeg|max:150'
         ], [
-            'website-campus-images-tagline.required' => 'The headline is required!',
-            'website-campus-images-tagline.min' => 'The headline must be at least 2 characters long!',
+            'website-campus-images-tagline.required' => 'The campus images tagline is required!',
+            'website-campus-images-tagline.min' => 'The campus images tagline must be at least 2 characters long!',
             'website-campus-images.required' => 'A Img file is required!',
             'website-campus-images.mimes' => 'The file must be an png, jpg, or jpeg file!',
             'website-campus-images.max' => 'The Img file size must not exceed 150 KB!',

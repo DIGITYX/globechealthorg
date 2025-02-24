@@ -249,7 +249,22 @@
                                         </div>
                                     </div>
                                     <div class="youtube-videos-content-view-data">
-                                        youtube videos
+                                        <div class="container-fluid">
+                                            <div class="d-flex justify-content-center align-items-center w-100">
+                                                <form class="w-100 p-3 border shadow-sm rounded-2">
+                                                    @csrf
+                                                    <div class="mb-3">
+                                                        <label for="website-youtube-videos-images-tags" class="form-label fze main-font font-500">Videos Image Tags</label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="website-youtube-videos-images-tags" rows="3" name="website-youtube-videos-images-tags"></textarea>
+                                                    </div>
+                                                    <div class="mb-5">
+                                                        <label for="website-video-image" class="form-label fze main-font font-500">Videos Image</label>
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-video-image" name="website-video-image">
+                                                    </div>
+                                                    <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
+                                                </form>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="placement-partners-content-view-data">
                                         placement partners

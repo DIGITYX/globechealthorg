@@ -1,5 +1,5 @@
 <div id="admin-submenus">
-    <div id="home-navsubmenu" class="position-absolute top-0 start-0 h-100 shadow-sm px-2" style="width: 20%; padding-top: 10vh; background-color: #ffcbc8b8;">
+    <div id="home-navsubmenu" class="position-absolute top-0 start-0 h-100 shadow-sm px-2" style="width: 20%; padding-top: 10vh; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-landing-content">landing content</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-campus-images-content">campus images</li>

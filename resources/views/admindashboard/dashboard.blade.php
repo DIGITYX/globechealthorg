@@ -276,7 +276,7 @@
                                                         <textarea class="form-control shadow-none fze main-font" id="website-partner-name" rows="3" name="website-partner-name"></textarea>
                                                     </div>
                                                     <div class="mb-5">
-                                                        <label for="website-partner-image" class="form-label fze main-font font-500">Partner's Image</label>
+                                                        <label for="website-partner-image" class="form-label fze main-font font-500">Partner Image</label>
                                                         <input class="form-control shadow-none fze main-font" type="file" id="website-partner-image" name="website-partner-image">
                                                     </div>
                                                     <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>

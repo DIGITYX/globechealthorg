@@ -274,7 +274,7 @@
                     $('#dashboard .col-md-10 .all-details').find(Admincontentview).show();
                 });
             }
-
+            Viewdashboarddata('#dasboard-nav', '.dashboard-view-data');
             Viewdashboarddata('.nav-landing-content', '.landing-content-view-data');
 
         });

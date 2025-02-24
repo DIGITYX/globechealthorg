@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LandingContents;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -33,6 +34,22 @@ class AdminController extends Controller
             'website-video.mimes' => 'The video must be an MP4, AVI, or MKV file!',
             'website-video.max' => 'The video file size must not exceed 1000 KB!',
 
+        ]);
+
+        $matchData = [
+            'landing_headline' => $getData['website-headline'],
+            'landing_videotagline' => $getData['website-video-tagline'],
+        ];
+
+        if ($request->hasFile('website-video')) {
+            $matchData['landing_videofile'] = $request->file('website-video')->store('landingvideo', 'public');
+        }
+
+        LandingContents::create($matchData);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Landing content updated successfully!'
         ]);
     }
 

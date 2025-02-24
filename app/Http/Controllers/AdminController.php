@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\CampusContents;
+use App\Models\CourseContent;
 use App\Models\LandingContents;
 use App\Models\NoticeContent;
 use Illuminate\Http\Request;
@@ -113,6 +114,39 @@ class AdminController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Notice added successfully!'
+        ]);
+    }
+
+    public function CreatecourseContent(Request $request)
+    {
+        $getData = $request->validate([
+            'website-course-about' => 'required|min:2',
+            'website-course-image-tags' => 'required',
+            'website-course-image' => 'required|mimes:png,jpg,jpeg|max:250'
+        ], [
+            'website-course-about.required' => 'The course content is required!',
+            'website-course-about.min' => 'The course content must be at least 2 characters long!',
+            'website-course-image-tags.required' => 'The course img tags are required!',
+            'website-course-image.required' => 'A course img file is required!',
+            'website-course-image.mimes' => 'The course img must be an PNG, JPG, JPEG file!',
+            'website-course-image.max' => 'The course Img file size must not exceed 250 KB!',
+
+        ]);
+
+        $matchData = [
+            'about_course' => $getData['website-course-about'],
+            'course_img_tags' => $getData['website-course-image-tags'],
+        ];
+
+        if ($request->hasFile('website-course-image')) {
+            $matchData['course_img'] = $request->file('website-course-image')->store('landingcourse', 'public');
+        }
+
+        CourseContent::create($matchData);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Course added successfully!'
         ]);
     }
 

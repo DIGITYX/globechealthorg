@@ -239,8 +239,9 @@
                                     <div class="courses-content-view-data">
                                         <div class="container-fluid">
                                             <div class="d-flex justify-content-center align-items-center w-100">
-                                                <form class="w-100 p-3 border shadow-sm rounded-2">
+                                                <form id="courses-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2" enctype="multipart/form-data">
                                                     @csrf
+                                                    <div class="courses-content-view-data-form-result"></div>
                                                     <div class="mb-3">
                                                         <label for="website-course-about" class="form-label fze main-font font-500">About Course</label>
                                                         <textarea class="form-control shadow-none fze main-font" id="website-course-about" rows="3" name="website-course-about"></textarea>
@@ -251,7 +252,7 @@
                                                     </div>
                                                     <div class="mb-5">
                                                         <label for="website-course-image" class="form-label fze main-font font-500">Course Image</label>
-                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-course-image" name="website-course-image">
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-course-image" name="website-course-image" accept=".png,.jpg,.jpeg">
                                                     </div>
                                                     <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                                 </form>
@@ -702,6 +703,74 @@
                             }
                         }
                         $('#notices-content-view-data-form').find('.notices-content-view-data-form-result').html(`
+                        
+                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                            <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        
+                        `);
+                    }
+                });
+            });
+
+            $('#courses-content-view-data-form').on('submit', function(e) {
+                e.preventDefault();
+                let formData = new FormData(this);
+                const Coursecontent = $(this).find('#website-course-about').val();
+                const CourseImgTags = $(this).find('#website-course-image-tags').val();
+                const CourseImg = $(this).find('#website-course-image')[0].files[0];
+                if (Coursecontent == '' || CourseImgTags == '' || !CourseImg) {
+                    $(this).find('.courses-content-view-data-form-result').html(`
+                    
+                    <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
+                        <i class="bi bi-exclamation-triangle me-3"></i><strong>All fields required!</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                `);
+                    return;
+
+                }
+                if (CourseImg.size > 256000) {
+                    $(this).find('.courses-content-view-data-form-result').html(`
+                    
+                        <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
+                            <i class="bi bi-dash-circle me-3"></i><strong>Notice file size should be less than 250KB!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+
+                    `);
+                    return;
+                }
+                $.post({
+                    url: "{{ route('create-course-content') }}",
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#courses-content-view-data-form').find('.courses-content-view-data-form-result').html(`
+                            
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+                        }
+
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#courses-content-view-data-form').find('.courses-content-view-data-form-result').html(`
                         
                         <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
                             <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>

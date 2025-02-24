@@ -155,8 +155,8 @@
                                             <li>
                                                 <form method="POST" action="{{ route('logout') }}">
                                                     @csrf
-                                                    <p class="dropdown-item text-capitalize fze main-font">
-                                                        <button type="submit" class="btn border-0 shadow-none">Logout</button>
+                                                    <p class="dropdown-item">
+                                                        <button type="submit" class="btn border-0 shadow-none text-capitalize fze main-font ps-0">Logout</button>
                                                     </p>
                                                 </form>
                                             </li>

@@ -214,12 +214,12 @@
                                                 <form class="w-100 p-3 border shadow-sm rounded-2">
                                                     @csrf
                                                     <div class="mb-3">
-                                                        <label for="website-notices-tagline" class="form-label fze main-font font-500">Notices Tagline</label>
-                                                        <textarea class="form-control shadow-none fze main-font" id="website-notices-tagline" rows="3" name="website-notices-tagline"></textarea>
+                                                        <label for="website-notices-content" class="form-label fze main-font font-500">Notices Content</label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="website-notices-content" rows="3" name="website-notices-content"></textarea>
                                                     </div>
                                                     <div class="mb-5">
-                                                        <label for="website-notices" class="form-label fze main-font font-500">Notices</label>
-                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-notices" name="website-notices">
+                                                        <label for="website-notices-file" class="form-label fze main-font font-500">Notices File</label>
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-notices-file" name="website-notices-file">
                                                     </div>
                                                     <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                                 </form>
@@ -227,7 +227,26 @@
                                         </div>
                                     </div>
                                     <div class="courses-content-view-data">
-                                        courses
+                                        <div class="container-fluid">
+                                            <div class="d-flex justify-content-center align-items-center w-100">
+                                                <form class="w-100 p-3 border shadow-sm rounded-2">
+                                                    @csrf
+                                                    <div class="mb-3">
+                                                        <label for="website-course-about" class="form-label fze main-font font-500">About Course</label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="website-course-about" rows="3" name="website-course-about"></textarea>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label for="website-course-image-tags" class="form-label fze main-font font-500">Course Image Tags</label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="website-course-image-tags" rows="3" name="website-course-image-tags"></textarea>
+                                                    </div>
+                                                    <div class="mb-5">
+                                                        <label for="website-course-image" class="form-label fze main-font font-500">Course Image</label>
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-course-image" name="website-course-image">
+                                                    </div>
+                                                    <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
+                                                </form>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="youtube-videos-content-view-data">
                                         youtube videos

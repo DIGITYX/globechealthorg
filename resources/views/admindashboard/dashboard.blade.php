@@ -191,7 +191,22 @@
                                         </div>
                                     </div>
                                     <div class="campus-images-content-view-data">
-                                        campus images
+                                        <div class="container-fluid">
+                                            <div class="d-flex justify-content-center align-items-center w-100">
+                                                <form class="w-100 p-3 border shadow-sm rounded-2">
+                                                    @csrf
+                                                    <div class="mb-3">
+                                                        <label for="website-campus-images-tagline" class="form-label fze main-font font-500">Campus Images Tagline</label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="website-campus-images-tagline" rows="3" name="website-campus-images-tagline"></textarea>
+                                                    </div>
+                                                    <div class="mb-5">
+                                                        <label for="website-campus-images" class="form-label fze main-font font-500">Campus Images</label>
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-campus-images" name="website-campus-images">
+                                                    </div>
+                                                    <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
+                                                </form>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="notices-content-view-data">
                                         notices

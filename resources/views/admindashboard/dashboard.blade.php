@@ -171,7 +171,7 @@
                                     <div class="landing-content-view-data">
                                         <div class="container-fluid">
                                             <div class="d-flex justify-content-center align-items-center w-100">
-                                                <form method="POST" action="{{ route('update-landing-content') }}" id="landing-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2" enctype="multipart/form-data">
+                                                <form id="landing-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2" enctype="multipart/form-data">
                                                     @csrf
                                                     <div class="landing-content-view-data-form-result"></div>
                                                     <div class="mb-3">
@@ -501,6 +501,68 @@
             navItems.forEach(item => {
                 Viewdashboarddata(item.nav, item.view);
             });
+
+            $('#landing-content-view-data-form').on('submit', function(e) {
+                e.preventDefault();
+                let formData = new FormData(this);
+                const Headline = $(this).find('#website-headline').val();
+                const VideoTagline = $(this).find('#website-video-tagline').val();
+                const Video = $(this).find('#website-video')[0].files[0];
+                if (Headline == '' || VideoTagline == '' || !Video) {
+                    $(this).find('.landing-content-view-data-form-result').html(`
+                    
+                    <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
+                        <i class="bi bi-exclamation-triangle me-3"></i><strong>All fields required!</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                `);
+                    return;
+
+                }
+                if (Video.size > 1000000) {
+                    $(this).find('.landing-content-view-data-form-result').html(`
+                    
+                        <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
+                            <i class="bi bi-dash-circle me-3"></i><strong>Video size should be less than 1MB!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+
+                    `);
+                    return;
+                }
+                $.post({
+                    url: "{{ route('update-landing-content') }}",
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $(this).find('.landing-content-view-data-form-result').html(`
+                            
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+                        }
+
+                    },
+                    error: function(xhr, status, error) {
+                        $(this).find('.landing-content-view-data-form-result').html(`
+                        
+                        <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                            <strong>${response.message}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        
+                        `);
+                    }
+                });
+            });
+
 
         });
     </script>

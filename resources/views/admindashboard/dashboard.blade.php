@@ -182,8 +182,8 @@
                                                         <textarea class="form-control shadow-none fze main-font" id="website-video-tagline" rows="3" name="website-video-tagline"></textarea>
                                                     </div>
                                                     <div class="mb-5">
-                                                        <label for="website-video" class="form-label">Video</label>
-                                                        <input class="form-control" type="file" id="website-video" name="website-video">
+                                                        <label for="website-video" class="form-label fze main-font font-500">Video</label>
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-video" name="website-video">
                                                     </div>
                                                     <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                                 </form>

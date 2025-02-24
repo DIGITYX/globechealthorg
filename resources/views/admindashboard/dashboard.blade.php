@@ -663,7 +663,7 @@
                     return;
 
                 }
-                if (Noticefile.size > 100000) {
+                if (Noticefile.size > 204800) {
                     $(this).find('.notices-content-view-data-form-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">

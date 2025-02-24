@@ -560,7 +560,7 @@
                         }
                         $('#landing-content-view-data-form').find('.landing-content-view-data-form-result').html(`
                         
-                        <div class="alert alert-warning alert-dismissible fade show text-center fze" role="alert">
+                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
                             <strong>${errorMessages}</strong>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>

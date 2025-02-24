@@ -164,8 +164,10 @@
                     <div class="card border-0 no-radius h-100">
                         <div class="card-body">
                             <div class="card border-0 h-100" style="background-color: #FFF9F9;">
-                                <div class="card-body">
-
+                                <div class="card-body all-details">
+                                    <div class="dashboard-view-data">
+                                        dashboard
+                                    </div>
                                 </div>
                             </div>
                         </div>

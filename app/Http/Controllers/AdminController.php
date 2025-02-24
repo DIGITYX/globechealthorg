@@ -77,7 +77,8 @@ class AdminController extends Controller
             $matchData['campus_img'] = $request->file('website-campus-images')->store('landingcampus', 'public');
         }
 
-        CampusContents::create($matchData);
+        $landingcampuscontent = CampusContents::find(1);
+        $landingcampuscontent->update($matchData);
 
         return response()->json([
             'status' => 'success',

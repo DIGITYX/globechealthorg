@@ -267,7 +267,22 @@
                                         </div>
                                     </div>
                                     <div class="placement-partners-content-view-data">
-                                        placement partners
+                                        <div class="container-fluid">
+                                            <div class="d-flex justify-content-center align-items-center w-100">
+                                                <form class="w-100 p-3 border shadow-sm rounded-2">
+                                                    @csrf
+                                                    <div class="mb-3">
+                                                        <label for="website-partner-name" class="form-label fze main-font font-500">Partner name</label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="website-partner-name" rows="3" name="website-partner-name"></textarea>
+                                                    </div>
+                                                    <div class="mb-5">
+                                                        <label for="website-partner-image" class="form-label fze main-font font-500">Partner's Image</label>
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-partner-image" name="website-partner-image">
+                                                    </div>
+                                                    <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
+                                                </form>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="membership-images-content-view-data">
                                         membership images

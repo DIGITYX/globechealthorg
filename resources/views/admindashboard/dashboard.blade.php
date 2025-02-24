@@ -229,7 +229,7 @@
                                                     </div>
                                                     <div class="mb-5">
                                                         <label for="website-notices-file" class="form-label fze main-font font-500">Notices File</label>
-                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-notices-file" name="website-notices-file">
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-notices-file" name="website-notices-file" accept=".pdf">
                                                     </div>
                                                     <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                                 </form>

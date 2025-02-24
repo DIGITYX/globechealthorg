@@ -149,7 +149,7 @@
                                         <button class="btn border-0 shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                             <img src="{{ asset('assets/images/logo.png') }}" alt="profile-logo" class="profile-logo shadow-sm rounded-2">
                                         </button>
-                                        <ul class="dropdown-menu  dropdown-menu-lg-end mt-2">
+                                        <ul class="dropdown-menu  border-0 shadow-sm no-radius dropdown-menu-lg-end mt-2">
                                             <li><a class="dropdown-item text-capitalize main-font" href="javascript:void(0)"><i class="bi bi-person-bounding-box me-2"></i>Profile setting</a></li>
                                             <li><a class="dropdown-item text-capitalize main-font" href="javascript:void(0)"><i class="bi bi-pass-fill me-2"></i>change password</a></li>
                                             <li>

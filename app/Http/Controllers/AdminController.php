@@ -177,7 +177,7 @@ class AdminController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Course added successfully!'
+            'message' => 'Video added successfully!'
         ]);
     }
 

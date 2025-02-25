@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('youtube_contents', function (Blueprint $table) {
             $table->id();
-            $table->string('video_img_tag');
-            $table->string('video_img');
+            $table->string('video_img_tag')->nullable();
+            $table->string('video_img')->nullable();
         });
     }
 

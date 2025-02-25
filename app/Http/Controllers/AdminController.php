@@ -170,7 +170,7 @@ class AdminController extends Controller
         ];
 
         if ($request->hasFile('website-video-image')) {
-            $matchData['video_img'] = $request->file('website-video-image')->store('landingvideos', 'public');
+            $matchData['video_img'] = $request->file('website-video-image')->store('landingyoutubevideos', 'public');
         }
 
         YoutubeContent::create($matchData);

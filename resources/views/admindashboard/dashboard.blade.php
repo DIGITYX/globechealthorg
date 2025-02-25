@@ -1232,7 +1232,7 @@
                             return `
                                 <tr>
                                     <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">${index + 1}</th>
-                                    <td class="text-capitalize fze col-md-5" style="color: #7a0202 !important;">${item.notice_content}</td>
+                                    <td class="text-capitalize fze col-md-5 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.notice_content}</td>
                                     <td class="text-capitalize fze col-md-3 text-center" style="color: #7a0202 !important;">
                                          <a href="${NoticeFileUrl}" target="_blank" class="fze main-font"><i class="bi bi-filetype-pdf"></i></a>
                                     </td>

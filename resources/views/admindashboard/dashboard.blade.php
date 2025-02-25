@@ -1060,6 +1060,7 @@
 
             setTimeout(() => {
                 $.get('{{ route("fetch-campus-content") }}', (response) => {
+                    console.log(response);
                     const content = response.length ?
                         response.map(item => `
                         <div>

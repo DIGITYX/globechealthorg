@@ -237,6 +237,12 @@ class AdminController extends Controller
         ]);
     }
 
+    public function FetchPartnerContent()
+    {
+        $fetchPartnercontent = PlacementpartnerContent::all();
+        return response()->json($fetchPartnercontent);
+    }
+
     public function CreatememberContent(Request $request)
     {
         $getData = $request->validate([

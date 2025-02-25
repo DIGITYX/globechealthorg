@@ -218,9 +218,9 @@
                                                         <thead>
                                                             <tr>
                                                                 <th scope="col-2" class="text-capitalize fze" style="color: #7a0202 !important;">Sr. No.</th>
-                                                                <th scope="col-5" class="text-capitalize fze" style="color: #7a0202 !important;">Campus img tagline</th>
-                                                                <th scope="col-3" class="text-capitalize fze" style="color: #7a0202 !important;">Campus img</th>
-                                                                <th scope="col-2" class="text-capitalize fze" style="color: #7a0202 !important;">action</th>
+                                                                <th scope="col-5" class="text-capitalize fze text-center" style="color: #7a0202 !important;">Campus img tagline</th>
+                                                                <th scope="col-3" class="text-capitalize fze text-center" style="color: #7a0202 !important;">Campus img</th>
+                                                                <th scope="col-2" class="text-capitalize fze text-center" style="color: #7a0202 !important;">action</th>
                                                             </tr>
                                                         </thead>
 

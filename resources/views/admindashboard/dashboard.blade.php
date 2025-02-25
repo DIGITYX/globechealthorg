@@ -218,17 +218,17 @@
                                                         <thead>
                                                             <tr>
                                                                 <th scope="col-2">Sr. No.</th>
-                                                                <th scope="col-5" class="text-capitalize main-font fze">Campus img tagline</th>
-                                                                <th scope="col-3" class="text-capitalize main-font fze">Campus img</th>
-                                                                <th scope="col-2" class="text-capitalize main-font fze">action</th>
+                                                                <th scope="col-5" class="text-capitalize fze" style="color: #7a0202 !important;">Campus img tagline</th>
+                                                                <th scope="col-3" class="text-capitalize fze" style="color: #7a0202 !important;">Campus img</th>
+                                                                <th scope="col-2" class="text-capitalize fze" style="color: #7a0202 !important;">action</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
                                                             <tr>
-                                                                <th scope="row">1</th>
-                                                                <td>Mark</td>
-                                                                <td>Otto</td>
-                                                                <td>@mdo</td>
+                                                                <th scope="row" class="text-capitalize fze" style="color: #7a0202 !important;">1</th>
+                                                                <td class="text-capitalize fze" style="color: #7a0202 !important;">Mark</td>
+                                                                <td class="text-capitalize fze" style="color: #7a0202 !important;">Otto</td>
+                                                                <td class="text-capitalize fze" style="color: #7a0202 !important;">@mdo</td>
                                                             </tr>
                                                         </tbody>
                                                     </table>

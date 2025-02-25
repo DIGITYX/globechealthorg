@@ -498,7 +498,7 @@
                                                     </table>
                                                 </div>
                                             </div>
-                                            <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 18vh; overflow-y: scroll;">
+                                            <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 12vh; overflow-y: scroll;">
                                                 <div class="card-body">
                                                     <table id="blogs-content-view-data-table" class="table table-bordered table-striped table-hover">
                                                         <tbody>

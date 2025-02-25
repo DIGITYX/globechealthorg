@@ -6,6 +6,7 @@ use App\Models\CampusContents;
 use App\Models\CourseContent;
 use App\Models\LandingContents;
 use App\Models\NoticeContent;
+use App\Models\PlacementpartnerContent;
 use App\Models\YoutubeContent;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -203,7 +204,7 @@ class AdminController extends Controller
             $matchData['partner_img'] = $request->file('website-partner-image')->store('landingpartner', 'public');
         }
 
-        YoutubeContent::create($matchData);
+        PlacementpartnerContent::create($matchData);
 
         return response()->json([
             'status' => 'success',

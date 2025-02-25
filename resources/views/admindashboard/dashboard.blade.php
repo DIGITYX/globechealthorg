@@ -212,9 +212,9 @@
                                                 </div>
                                                 <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                             </form>
-                                            <div class="card shadow-sm bg-transparent mt-3" style="height: 35vh; overflow-y: scroll;">
+                                            <div class="card shadow-sm bg-transparent mt-3 border-0" style="height: 35vh; overflow-y: scroll;">
                                                 <div class="card-body">
-                                                    <table id="campus-images-content-view-data-table" class="table table-bordered table-striped table-hover">
+                                                    <table id="campus-images-content-view-data-table rounded-2" class="table table-bordered table-striped table-hover">
                                                         <thead>
                                                             <tr>
                                                                 <th scope="col-2" class="text-capitalize fze" style="color: #7a0202 !important;">Sr. No.</th>

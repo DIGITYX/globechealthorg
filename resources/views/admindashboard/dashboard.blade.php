@@ -1071,12 +1071,12 @@
 
                             return `
                                 <tr>
-                                    <th scope="row-2" class="text-capitalize fze" style="color: #7a0202 !important;">${index + 1}</th>
-                                    <td scope="row-5" class="text-capitalize fze" style="color: #7a0202 !important;">${item.img_tag}</td>
-                                    <td scope="row-3" class="text-capitalize fze" style="color: #7a0202 !important;">
+                                    <th scope="row" class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">${index + 1}</th>
+                                    <td class="text-capitalize fze col-md-3" style="color: #7a0202 !important;">${item.img_tag}</td>
+                                    <td class="text-capitalize fze col-md-5" style="color: #7a0202 !important;">
                                         <img src="${campusImgUrl}" alt="${item.img_tag}" class="img-fluid" style="height: 20vh; width: 100%; object-fit: contain;">
                                     </td>
-                                    <td scope="row-2" class="text-capitalize fze" style="color: #7a0202 !important;">
+                                    <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
                                     <div class="d-flex justify-content-center align-items-center">
                                         <div class="d-grid gap-2 d-md-block">
                                             <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#update-campus-modal"><i class="bi bi-pencil-square"></i></button>

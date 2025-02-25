@@ -173,7 +173,9 @@
                             <div class="card border-0 h-100" style="background-color: #FFF9F9;">
                                 <div class="card-body all-details">
                                     <div class="dashboard-view-data">
-                                        dashbaord
+                                        <div id="campuscontent">
+
+                                        </div>
                                     </div>
                                     <div class="landing-content-view-data">
                                         <div class="container-fluid">
@@ -1043,6 +1045,20 @@
                     }
                 });
             });
+
+            setTimeout(() => {
+                $.get('{{ route("admindashboard") }}', (response) => {
+                    const content = response.length ?
+                        response.map(item => `
+                        <div>
+                            <p>Name: ${item.img_tag}</p>
+                        </div>
+                    `).join('') :
+                        '<p>No content found.</p>';
+
+                    $('#campusContent').html(content); // Update the HTML with the fetched content
+                }).fail(() => alert('An error occurred while fetching data.'));
+            }, 1000);
 
 
         });

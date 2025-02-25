@@ -24,7 +24,8 @@ class AdminController extends Controller
 
     public function index()
     {
-        return view('admindashboard.dashboard');
+        $fetchCampuscontent = CampusContents::all();
+        return view('admindashboard.dashboard', compact('fetchCampuscontent'));
     }
 
     public function UpdateLandingContent(Request $request)

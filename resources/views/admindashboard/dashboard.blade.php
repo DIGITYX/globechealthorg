@@ -1369,7 +1369,7 @@
                 $.get('{{ route("fetch-blog-content") }}', (response) => {
                     const content = response.length ?
                         response.map((item, index) => {
-                            const BlogImg = '{{ url("storage/app/public") }}/' + item.member_img;
+                            const BlogImg = '{{ url("storage/app/public") }}/' + item.blog_image;
 
                             return `
                                 <tr>

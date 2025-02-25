@@ -6,6 +6,7 @@ use App\Models\CampusContents;
 use App\Models\CourseContent;
 use App\Models\LandingContents;
 use App\Models\NoticeContent;
+use App\Models\YoutubeContent;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -143,6 +144,36 @@ class AdminController extends Controller
         }
 
         CourseContent::create($matchData);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Course added successfully!'
+        ]);
+    }
+
+    public function CreatevideoContent(Request $request)
+    {
+        $getData = $request->validate([
+            'website-youtube-videos-images-tags' => 'required|min:2',
+            'website-video-image' => 'required|mimes:png,jpg,jpeg|max:250'
+        ], [
+            'website-youtube-videos-images-tags.required' => 'The video content is required!',
+            'website-youtube-videos-images-tags.min' => 'The video content must be at least 2 characters long!',
+            'website-video-image.required' => 'A video img file is required!',
+            'website-video-image.mimes' => 'The video img must be an PNG, JPG, JPEG file!',
+            'website-video-image.max' => 'The video Img file size must not exceed 250 KB!',
+
+        ]);
+
+        $matchData = [
+            'video_img_tag' => $getData['website-youtube-videos-images-tags'],
+        ];
+
+        if ($request->hasFile('website-video-image')) {
+            $matchData['video_img'] = $request->file('website-video-image')->store('landingvideos', 'public');
+        }
+
+        YoutubeContent::create($matchData);
 
         return response()->json([
             'status' => 'success',

@@ -262,8 +262,9 @@
                                     <div class="youtube-videos-content-view-data">
                                         <div class="container-fluid">
                                             <div class="d-flex justify-content-center align-items-center w-100">
-                                                <form class="w-100 p-3 border shadow-sm rounded-2">
+                                                <form id="youtube-videos-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2">
                                                     @csrf
+                                                    <div class="youtube-videos-content-view-data-form-result"></div>
                                                     <div class="mb-3">
                                                         <label for="website-youtube-videos-images-tags" class="form-label fze main-font font-500">Videos Image Tags</label>
                                                         <textarea class="form-control shadow-none fze main-font" id="website-youtube-videos-images-tags" rows="3" name="website-youtube-videos-images-tags"></textarea>
@@ -771,6 +772,73 @@
                             }
                         }
                         $('#courses-content-view-data-form').find('.courses-content-view-data-form-result').html(`
+                        
+                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                            <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        
+                        `);
+                    }
+                });
+            });
+
+             $('#youtube-videos-content-view-data-form').on('submit', function(e) {
+                e.preventDefault();
+                let formData = new FormData(this);
+                const Videostags = $(this).find('#website-youtube-videos-images-tags').val();
+                const Videosimg = $(this).find('#website-video-image')[0].files[0];
+                if (Videostags == '' || !Videosimg) {
+                    $(this).find('.youtube-videos-content-view-data-form-result').html(`
+                    
+                    <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
+                        <i class="bi bi-exclamation-triangle me-3"></i><strong>All fields required!</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                `);
+                    return;
+
+                }
+                if (Videosimg.size > 204800) {
+                    $(this).find('.youtube-videos-content-view-data-form-result').html(`
+                    
+                        <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
+                            <i class="bi bi-dash-circle me-3"></i><strong>Notice file size should be less than 250KB!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+
+                    `);
+                    return;
+                }
+                $.post({
+                    url: "{{ route('create-video-content') }}",
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#youtube-videos-content-view-data-form').find('.youtube-videos-content-view-data-form-result').html(`
+                            
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+                        }
+
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#youtube-videos-content-view-data-form').find('.youtube-videos-content-view-data-form-result').html(`
                         
                         <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
                             <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>

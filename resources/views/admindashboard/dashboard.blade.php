@@ -224,7 +224,6 @@
                                                             </tr>
                                                         </thead>
                                                         <tbody>
-
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -1070,7 +1069,7 @@
                                     <th scope="row" class="text-capitalize fze" style="color: #7a0202 !important;">1</th>
                                     <td class="text-capitalize fze" style="color: #7a0202 !important;">${item.img_tag}</td>
                                     <td class="text-capitalize fze" style="color: #7a0202 !important;">
-                                        ${campusImgUrl}
+                                        <img src="${campusImgUrl}" alt="${item.img_tag}" class="img-fluid">
                                     </td>
                                     <td class="text-capitalize fze" style="color: #7a0202 !important;">@mdo</td>
                                 </tr>

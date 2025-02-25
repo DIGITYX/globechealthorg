@@ -1066,7 +1066,7 @@
                         <tr>
                             <th scope="row" class="text-capitalize fze" style="color: #7a0202 !important;">1</th>
                             <td class="text-capitalize fze" style="color: #7a0202 !important;">${item.img_tag}</td>
-                            <td class="text-capitalize fze" style="color: #7a0202 !important;"><a href="${item.campus_img}" target="_blank"><i class="bi bi-file-earmark-break"></i></a></td>
+                            <td class="text-capitalize fze" style="color: #7a0202 !important;"><a href="{{ asset('${item.campus_img}')}}" target="_blank"><i class="bi bi-file-earmark-break"></i></a></td>
                             <td class="text-capitalize fze" style="color: #7a0202 !important;">@mdo</td>
                         </tr>
                     `).join('') :

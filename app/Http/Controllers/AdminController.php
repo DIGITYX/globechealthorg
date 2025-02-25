@@ -273,6 +273,12 @@ class AdminController extends Controller
         ]);
     }
 
+    public function FetchMemberContent()
+    {
+        $fetchMembercontent = MemberContent::all();
+        return response()->json($fetchMembercontent);
+    }
+
     public function CreateblogContent(Request $request)
     {
         $getData = $request->validate([

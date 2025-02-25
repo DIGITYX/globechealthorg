@@ -399,20 +399,40 @@
                                     </div>
                                     <div class="membership-images-content-view-data">
                                         <div class="container-fluid">
-                                            <div class="d-flex justify-content-center align-items-center w-100">
-                                                <form id="membership-images-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2">
-                                                    @csrf
-                                                    <div class="membership-images-content-view-data-form-result"></div>
-                                                    <div class="mb-3">
-                                                        <label for="website-member-name" class="form-label fze main-font font-500">Member name</label>
-                                                        <textarea class="form-control shadow-none fze main-font" id="website-member-name" rows="3" name="website-member-name"></textarea>
-                                                    </div>
-                                                    <div class="mb-5">
-                                                        <label for="website-member-image" class="form-label fze main-font font-500">Member Image</label>
-                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-member-image" name="website-member-image" accept=".png,.jpg,.jpeg">
-                                                    </div>
-                                                    <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
-                                                </form>
+                                            <form id="membership-images-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2">
+                                                @csrf
+                                                <div class="membership-images-content-view-data-form-result"></div>
+                                                <div class="mb-3">
+                                                    <label for="website-member-name" class="form-label fze main-font font-500">Member name</label>
+                                                    <textarea class="form-control shadow-none fze main-font" id="website-member-name" rows="3" name="website-member-name"></textarea>
+                                                </div>
+                                                <div class="mb-5">
+                                                    <label for="website-member-image" class="form-label fze main-font font-500">Member Image</label>
+                                                    <input class="form-control shadow-none fze main-font" type="file" id="website-member-image" name="website-member-image" accept=".png,.jpg,.jpeg">
+                                                </div>
+                                                <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
+                                            </form>
+                                            <div class="card border-bottom-0 mt-3 bg-transparent">
+                                                <div class="card-body pb-0">
+                                                    <table class="table table-bordered table-striped table-hover">
+                                                        <thead>
+                                                            <tr>
+                                                                <th scope="col" class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">Sr. No.</th>
+                                                                <th scope="col" class="text-capitalize fze text-center col-md-5" style="color: #7a0202 !important;">members name</th>
+                                                                <th scope="col" class="text-capitalize fze text-center col-md-3" style="color: #7a0202 !important;">members image</th>
+                                                                <th scope="col" class="text-capitalize fze text-center col-md-2" style="color: #7a0202 !important;">action</th>
+                                                            </tr>
+                                                        </thead>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                            <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 35vh; overflow-y: scroll;">
+                                                <div class="card-body">
+                                                    <table id="membership-images-content-view-data-table" class="table table-bordered table-striped table-hover">
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -1295,6 +1315,34 @@
                         '<p>No content found.</p>';
 
                     $('#placement-partners-content-view-data-table tbody').html(content);
+                }).fail(() => alert('An error occurred while fetching data.'));
+
+                $.get('{{ route("fetch-member-content") }}', (response) => {
+                    const content = response.length ?
+                        response.map((item, index) => {
+                            const MemberImg = '{{ url("storage/app/public") }}/' + item.member_img;
+
+                            return `
+                                <tr>
+                                    <th scope="row" class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">${index + 1}</th>
+                                    <td class="text-capitalize fze col-md-5" style="color: #7a0202 !important;">${item.member_name}</td>
+                                    <td class="text-capitalize fze col-md-3" style="color: #7a0202 !important;">
+                                        <img src="${MemberImg}" alt="${item.member_name}" class="img-fluid" style="height: 20vh; width: 100%; object-fit: contain;">
+                                    </td>
+                                    <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
+                                    <div class="d-flex justify-content-center align-items-center">
+                                        <div class="d-grid gap-2 d-md-block">
+                                            <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#update-campus-modal"><i class="bi bi-pencil-square"></i></button>
+                                            <button data-id="${item.id}" class="btn web-btn-3 fze" type="button"><i class="bi bi-trash"></i></button>
+                                        </div>
+                                    </div>
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('') :
+                        '<p>No content found.</p>';
+
+                    $('#membership-images-content-view-data-table tbody').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
 
             }, 1000);

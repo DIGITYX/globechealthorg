@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CampusContents;
 use App\Models\CourseContent;
 use App\Models\LandingContents;
+use App\Models\MemberContent;
 use App\Models\NoticeContent;
 use App\Models\PlacementpartnerContent;
 use App\Models\YoutubeContent;
@@ -63,13 +64,13 @@ class AdminController extends Controller
     {
         $getData = $request->validate([
             'website-campus-images-tagline' => 'required|min:2',
-            'website-campus-images' => 'required|mimes:png,jpg,jpeg|max:150'
+            'website-campus-images' => 'required|mimes:png,jpg,jpeg|max:200'
         ], [
             'website-campus-images-tagline.required' => 'The campus images tagline is required!',
             'website-campus-images-tagline.min' => 'The campus images tagline must be at least 2 characters long!',
             'website-campus-images.required' => 'A Img file is required!',
             'website-campus-images.mimes' => 'The file must be an png, jpg, or jpeg file!',
-            'website-campus-images.max' => 'The Img file size must not exceed 150 KB!',
+            'website-campus-images.max' => 'The Img file size must not exceed 200 KB!',
 
         ]);
 
@@ -93,13 +94,12 @@ class AdminController extends Controller
     {
         $getData = $request->validate([
             'website-notices-content' => 'required|min:2',
-            'website-notices-file' => 'required|mimes:pdf|max:200'
+            'website-notices-file' => 'required|mimes:pdf'
         ], [
             'website-notices-content.required' => 'The notices content tagline is required!',
             'website-notices-content.min' => 'The notices content tagline must be at least 2 characters long!',
             'website-notices-file.required' => 'A notices file is required!',
             'website-notices-file.mimes' => 'The file must be an PDF file!',
-            'website-notices-file.max' => 'The Img file size must not exceed 200 KB!',
 
         ]);
 
@@ -188,11 +188,11 @@ class AdminController extends Controller
             'website-partner-name' => 'required|min:2',
             'website-partner-image' => 'required|mimes:png,jpg,jpeg|max:250'
         ], [
-            'website-partner-name.required' => 'The video content is required!',
-            'website-partner-name.min' => 'The video content must be at least 2 characters long!',
-            'website-partner-image.required' => 'A video img file is required!',
-            'website-partner-image.mimes' => 'The video img must be an PNG, JPG, JPEG file!',
-            'website-partner-image.max' => 'The video Img file size must not exceed 250 KB!',
+            'website-partner-name.required' => 'The partner name is required!',
+            'website-partner-name.min' => 'The partner name must be at least 2 characters long!',
+            'website-partner-image.required' => 'A partner img file is required!',
+            'website-partner-image.mimes' => 'The partner img must be an PNG, JPG, JPEG file!',
+            'website-partner-image.max' => 'The partner Img file size must not exceed 250 KB!',
 
         ]);
 
@@ -209,6 +209,36 @@ class AdminController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Partner added successfully!'
+        ]);
+    }
+
+    public function CreatememberContent(Request $request)
+    {
+        $getData = $request->validate([
+            'website-member-name' => 'required|min:2',
+            'website-member-image' => 'required|mimes:png,jpg,jpeg|max:250'
+        ], [
+            'website-member-name.required' => 'The member name is required!',
+            'website-member-name.min' => 'The member name must be at least 2 characters long!',
+            'website-member-image.required' => 'A member img file is required!',
+            'website-member-image.mimes' => 'The member img must be an PNG, JPG, JPEG file!',
+            'website-member-image.max' => 'The member Img file size must not exceed 250 KB!',
+
+        ]);
+
+        $matchData = [
+            'member_name' => $getData['website-member-name'],
+        ];
+
+        if ($request->hasFile('website-member-image')) {
+            $matchData['member_img'] = $request->file('website-member-image')->store('landingpartner', 'public');
+        }
+
+        MemberContent::create($matchData);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Member added successfully!'
         ]);
     }
 

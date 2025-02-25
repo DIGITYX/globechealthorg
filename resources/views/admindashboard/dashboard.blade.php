@@ -300,15 +300,16 @@
                                     <div class="membership-images-content-view-data">
                                         <div class="container-fluid">
                                             <div class="d-flex justify-content-center align-items-center w-100">
-                                                <form class="w-100 p-3 border shadow-sm rounded-2">
+                                                <form id="membership-images-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2">
                                                     @csrf
+                                                    <div class="membership-images-content-view-data-form-result"></div>
                                                     <div class="mb-3">
                                                         <label for="website-member-name" class="form-label fze main-font font-500">Member name</label>
                                                         <textarea class="form-control shadow-none fze main-font" id="website-member-name" rows="3" name="website-member-name"></textarea>
                                                     </div>
                                                     <div class="mb-5">
                                                         <label for="website-member-image" class="form-label fze main-font font-500">Member Image</label>
-                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-member-image" name="website-member-image">
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-member-image" name="website-member-image" accept=".png,.jpg,.jpeg">
                                                     </div>
                                                     <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                                 </form>
@@ -599,11 +600,11 @@
                     return;
 
                 }
-                if (campusImg.size > 153600) {
+                if (campusImg.size > 204800) {
                     $(this).find('.campus-images-content-view-data-form-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
-                            <i class="bi bi-dash-circle me-3"></i><strong>Campus image size should be less than 150KB!</strong>
+                            <i class="bi bi-dash-circle me-3"></i><strong>Campus image size should be less than 200KB!</strong>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
 
@@ -665,17 +666,6 @@
                 `);
                     return;
 
-                }
-                if (Noticefile.size > 204800) {
-                    $(this).find('.notices-content-view-data-form-result').html(`
-                    
-                        <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
-                            <i class="bi bi-dash-circle me-3"></i><strong>Notice file size should be less than 200KB!</strong>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-
-                    `);
-                    return;
                 }
                 $.post({
                     url: "{{ route('create-notice-content') }}",
@@ -801,7 +791,7 @@
                     return;
 
                 }
-                if (Videosimg.size > 204800) {
+                if (Videosimg.size > 256000) {
                     $(this).find('.youtube-videos-content-view-data-form-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
@@ -868,7 +858,7 @@
                     return;
 
                 }
-                if (Partnerimg.size > 204800) {
+                if (Partnerimg.size > 256000) {
                     $(this).find('.placement-partners-content-view-data-form-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
@@ -907,6 +897,73 @@
                             }
                         }
                         $('#placement-partners-content-view-data-form').find('.placement-partners-content-view-data-form-result').html(`
+                        
+                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                            <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        
+                        `);
+                    }
+                });
+            });
+
+            $('#membership-images-content-view-data-form').on('submit', function(e) {
+                e.preventDefault();
+                let formData = new FormData(this);
+                const Membername = $(this).find('#website-member-name').val();
+                const Memberimg = $(this).find('#website-member-image')[0].files[0];
+                if (Membername == '' || !Memberimg) {
+                    $(this).find('.membership-images-content-view-data-form-result').html(`
+                    
+                    <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
+                        <i class="bi bi-exclamation-triangle me-3"></i><strong>All fields required!</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                `);
+                    return;
+
+                }
+                if (Memberimg.size > 256000) {
+                    $(this).find('.membership-images-content-view-data-form-result').html(`
+                    
+                        <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
+                            <i class="bi bi-dash-circle me-3"></i><strong>Member image file size should be less than 250KB!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+
+                    `);
+                    return;
+                }
+                $.post({
+                    url: "{{ route('create-member-content') }}",
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#membership-images-content-view-data-form').find('.membership-images-content-view-data-form-result').html(`
+                            
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+                        }
+
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#membership-images-content-view-data-form').find('.membership-images-content-view-data-form-result').html(`
                         
                         <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
                             <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>

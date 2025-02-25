@@ -1068,7 +1068,7 @@
 
                             return `
                                 <tr>
-                                    <th scope="row" class="text-capitalize fze" style="color: #7a0202 !important;">1</th>
+                                    <th scope="row" class="text-capitalize fze" style="color: #7a0202 !important;">${item.index}</th>
                                     <td class="text-capitalize fze" style="color: #7a0202 !important;">${item.img_tag}</td>
                                     <td class="text-capitalize fze" style="color: #7a0202 !important;">
                                         <img src="${campusImgUrl}" alt="${item.img_tag}" class="img-fluid">

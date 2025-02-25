@@ -1062,19 +1062,28 @@
                 $.get('{{ route("fetch-campus-content") }}', (response) => {
                     console.log(response);
                     const content = response.length ?
-                        response.map(item => `
-                        <tr>
-                            <th scope="row" class="text-capitalize fze" style="color: #7a0202 !important;">1</th>
-                            <td class="text-capitalize fze" style="color: #7a0202 !important;">${item.img_tag}</td>
-                            <td class="text-capitalize fze" style="color: #7a0202 !important;"><a href="{{ url('storage/app/public'). '/' . ${item.campus_img} }}" target="_blank"><i class="bi bi-file-earmark-break"></i></a></td>
-                            <td class="text-capitalize fze" style="color: #7a0202 !important;">@mdo</td>
-                        </tr>
-                    `).join('') :
+                        response.map(item => {
+                            const campusImgUrl = '{{ url("storage/app/public") }}/' + item.campus_img;
+
+                            return `
+                                <tr>
+                                    <th scope="row" class="text-capitalize fze" style="color: #7a0202 !important;">1</th>
+                                    <td class="text-capitalize fze" style="color: #7a0202 !important;">${item.img_tag}</td>
+                                    <td class="text-capitalize fze" style="color: #7a0202 !important;">
+                                        <a href="${campusImgUrl}" target="_blank">
+                                            <i class="bi bi-file-earmark-break"></i>
+                                        </a>
+                                    </td>
+                                    <td class="text-capitalize fze" style="color: #7a0202 !important;">@mdo</td>
+                                </tr>
+                            `;
+                        }).join('') :
                         '<p>No content found.</p>';
 
                     $('#campus-images-content-view-data-table tbody').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
             }, 1000);
+
 
 
         });

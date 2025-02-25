@@ -1377,7 +1377,7 @@
                                     <td class="text-capitalize fze col-md-3" style="color: #7a0202 !important;">${item.blog_title}</td>
                                     <td class="text-capitalize fze col-md-3" style="color: #7a0202 !important;">${item.blog_content}</td>
                                     <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
-                                        <img src="${BlogImg}" alt="${item.blog_title}" class="img-fluid" style="height: 20vh; width: 100%; object-fit: contain;">
+                                         <a href="${BlogImg}" target="_blank" class="fze main-font"><i class="bi bi-images"></i></a>
                                     </td>
                                     <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
                                     <div class="d-flex justify-content-center align-items-center">

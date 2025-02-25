@@ -378,7 +378,7 @@
                                                     <table class="table table-bordered table-striped table-hover">
                                                         <thead>
                                                             <tr>
-                                                                <th scope="col" class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">Sr. No.</th>
+                                                                <th scope="col" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">Sr. No.</th>
                                                                 <th scope="col" class="text-capitalize fze text-center col-md-5" style="color: #7a0202 !important;">partners name</th>
                                                                 <th scope="col" class="text-capitalize fze text-center col-md-3" style="color: #7a0202 !important;">partners image</th>
                                                                 <th scope="col" class="text-capitalize fze text-center col-md-2" style="color: #7a0202 !important;">action</th>
@@ -1321,8 +1321,8 @@
 
                             return `
                                 <tr>
-                                    <th scope="row" class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">${index + 1}</th>
-                                    <td class="text-capitalize fze col-md-5" style="color: #7a0202 !important;">${item.partner_name}</td>
+                                    <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">${index + 1}</th>
+                                    <td class="text-capitalize fze col-md-5 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.partner_name}</td>
                                     <td class="text-capitalize fze col-md-3" style="color: #7a0202 !important;">
                                         <img src="${PartnerImg}" alt="${item.partner_name}" class="img-fluid" style="height: 20vh; width: 100%; object-fit: contain;">
                                     </td>
@@ -1331,6 +1331,7 @@
                                         <div class="d-grid gap-2 d-md-block">
                                             <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#update-modal"><i class="bi bi-pencil-square"></i></button>
                                             <button data-id="${item.id}" class="btn web-btn-3 fze" type="button"><i class="bi bi-trash"></i></button>
+                                            <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#show-modal"><i class="bi bi-info-circle"></i></button>
                                         </div>
                                     </div>
                                     </td>

@@ -1063,7 +1063,7 @@
                 $.get('{{ route("fetch-campus-content") }}', (response) => {
                     console.log(response);
                     const content = response.length ?
-                        response.map(item => {
+                        response.map((item, index) => {
                             const campusImgUrl = '{{ url("storage/app/public") }}/' + item.campus_img;
 
                             return `

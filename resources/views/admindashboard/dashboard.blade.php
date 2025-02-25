@@ -212,7 +212,7 @@
                                                 </div>
                                                 <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                             </form>
-                                            <div class="card shadow-sm bg-transparent mt-3">
+                                            <div class="card shadow-sm bg-transparent mt-3" style="height: 35vh; overflow-y: scroll;">
                                                 <div class="card-body">
                                                     <table id="campus-images-content-view-data-table" class="table table-bordered table-striped table-hover">
                                                         <thead>

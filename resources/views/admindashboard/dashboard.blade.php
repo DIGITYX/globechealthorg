@@ -340,8 +340,8 @@
                                                         <thead>
                                                             <tr>
                                                                 <th scope="col" class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">Sr. No.</th>
-                                                                <th scope="col" class="text-capitalize fze text-center col-md-5" style="color: #7a0202 !important;">Notice content</th>
-                                                                <th scope="col" class="text-capitalize fze text-center col-md-3" style="color: #7a0202 !important;">notice file</th>
+                                                                <th scope="col" class="text-capitalize fze text-center col-md-5" style="color: #7a0202 !important;">video image tags</th>
+                                                                <th scope="col" class="text-capitalize fze text-center col-md-3" style="color: #7a0202 !important;">image</th>
                                                                 <th scope="col" class="text-capitalize fze text-center col-md-2" style="color: #7a0202 !important;">action</th>
                                                             </tr>
                                                         </thead>
@@ -350,7 +350,7 @@
                                             </div>
                                             <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 35vh; overflow-y: scroll;">
                                                 <div class="card-body">
-                                                    <table id="notices-content-view-data-table" class="table table-bordered table-striped table-hover">
+                                                    <table id="youtube-videos-content-view-data-table" class="table table-bordered table-striped table-hover">
                                                         <tbody>
                                                         </tbody>
                                                     </table>
@@ -1219,6 +1219,34 @@
                         '<p>No content found.</p>';
 
                     $('#courses-content-view-data-table tbody').html(content);
+                }).fail(() => alert('An error occurred while fetching data.'));
+
+                $.get('{{ route("fetch-video-content") }}', (response) => {
+                    const content = response.length ?
+                        response.map((item, index) => {
+                            const VideoImg = '{{ url("storage/app/public") }}/' + item.video_img;
+
+                            return `
+                                <tr>
+                                    <th scope="row" class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">${index + 1}</th>
+                                    <td class="text-capitalize fze col-md-5" style="color: #7a0202 !important;">${item.video_img_tag}</td>
+                                    <td class="text-capitalize fze col-md-3" style="color: #7a0202 !important;">
+                                        <img src="${VideoImg}" alt="${item.video_img_tag}" class="img-fluid" style="height: 20vh; width: 100%; object-fit: contain;">
+                                    </td>
+                                    <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
+                                    <div class="d-flex justify-content-center align-items-center">
+                                        <div class="d-grid gap-2 d-md-block">
+                                            <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#update-campus-modal"><i class="bi bi-pencil-square"></i></button>
+                                            <button data-id="${item.id}" class="btn web-btn-3 fze" type="button"><i class="bi bi-trash"></i></button>
+                                        </div>
+                                    </div>
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('') :
+                        '<p>No content found.</p>';
+
+                    $('#youtube-videos-content-view-data-table tbody').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
 
             }, 1000);

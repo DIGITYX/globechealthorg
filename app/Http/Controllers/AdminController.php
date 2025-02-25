@@ -201,6 +201,12 @@ class AdminController extends Controller
         ]);
     }
 
+    public function FetchVideoContent()
+    {
+        $fetchVideocontent = YoutubeContent::all();
+        return response()->json($fetchVideocontent);
+    }
+
     public function CreatepartnerContent(Request $request)
     {
         $getData = $request->validate([

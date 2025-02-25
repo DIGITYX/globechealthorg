@@ -1070,7 +1070,7 @@
                                     <th scope="row" class="text-capitalize fze" style="color: #7a0202 !important;">${index + 1}</th>
                                     <td class="text-capitalize fze" style="color: #7a0202 !important;">${item.img_tag}</td>
                                     <td class="text-capitalize fze" style="color: #7a0202 !important;">
-                                        <img src="${campusImgUrl}" alt="${item.img_tag}" class="img-fluid">
+                                        <img src="${campusImgUrl}" alt="${item.img_tag}" class="img-fluid" style="height: 20vh; width: 100%; object-fit: contain;">
                                     </td>
                                     <td class="text-capitalize fze" style="color: #7a0202 !important;">@mdo</td>
                                 </tr>

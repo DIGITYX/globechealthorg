@@ -223,6 +223,7 @@
                                                                 <th scope="col-2" class="text-capitalize fze" style="color: #7a0202 !important;">action</th>
                                                             </tr>
                                                         </thead>
+
                                                         <tbody>
                                                         </tbody>
                                                     </table>
@@ -1071,12 +1072,11 @@
                                         <img src="${campusImgUrl}" alt="${item.img_tag}" class="img-fluid" style="height: 20vh; width: 100%; object-fit: contain;">
                                     </td>
                                     <td class="text-capitalize fze" style="color: #7a0202 !important;">
-                                    <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
-                                        <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" checked>
-                                        <label class="btn btn-outline-primary fze" for="btnradio1"><i class="bi bi-pencil-square"></i></label>
-
-                                        <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off">
-                                        <label class="btn btn-outline-danger fze" for="btnradio2"><i class="bi bi-trash"></i></label>
+                                    <div class="d-flex justify-content-center align-items-center">
+                                        <div class="d-grid gap-2 d-md-block">
+                                            <button class="btn btn-outline-primary fze" type="button"><i class="bi bi-pencil-square"></i></button>
+                                            <button class="btn btn-outline-danger fze" type="button"><i class="bi bi-trash"></i></button>
+                                        </div>
                                     </div>
                                     </td>
                                 </tr>

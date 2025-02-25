@@ -271,7 +271,7 @@
                                                     </div>
                                                     <div class="mb-5">
                                                         <label for="website-video-image" class="form-label fze main-font font-500">Videos Image</label>
-                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-video-image" name="website-video-image">
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-video-image" name="website-video-image" accept=".png,.jpg,.jpeg">
                                                     </div>
                                                     <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                                 </form>
@@ -290,7 +290,7 @@
                                                     </div>
                                                     <div class="mb-5">
                                                         <label for="website-partner-image" class="form-label fze main-font font-500">Partner Image</label>
-                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-partner-image" name="website-partner-image">
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-partner-image" name="website-partner-image" accept=".png,.jpg,.jpeg">
                                                     </div>
                                                     <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                                 </form>

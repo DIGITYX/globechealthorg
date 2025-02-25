@@ -226,7 +226,7 @@
                                                     </table>
                                                 </div>
                                             </div>
-                                            <div class="card shadow-sm bg-transparent border-top-0" style="height: 38vh; overflow-y: scroll;">
+                                            <div class="card shadow-sm bg-transparent border-top-0 campuses-data" style="height: 35vh; overflow-y: scroll;">
                                                 <div class="card-body">
                                                     <table id="campus-images-content-view-data-table" class="table table-bordered table-striped table-hover">
                                                         <tbody>
@@ -427,6 +427,10 @@
         #dashboard #admin-submenus .list-group-item {
             border: none;
             cursor: pointer;
+        }
+
+        #dashboard .campuses-data::-webkit-scrollbar {
+            display: none;
         }
     </style>
     @endsection

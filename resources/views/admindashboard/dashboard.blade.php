@@ -226,7 +226,7 @@
                                                     </table>
                                                 </div>
                                             </div>
-                                            <div class="card shadow-sm bg-transparent border-top-0 campuses-data" style="height: 35vh; overflow-y: scroll;">
+                                            <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 35vh; overflow-y: scroll;">
                                                 <div class="card-body">
                                                     <table id="campus-images-content-view-data-table" class="table table-bordered table-striped table-hover">
                                                         <tbody>
@@ -238,20 +238,40 @@
                                     </div>
                                     <div class="notices-content-view-data">
                                         <div class="container-fluid">
-                                            <div class="d-flex justify-content-center align-items-center w-100">
-                                                <form id="notices-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2" enctype="multipart/form-data">
-                                                    @csrf
-                                                    <div class="notices-content-view-data-form-result"></div>
-                                                    <div class="mb-3">
-                                                        <label for="website-notices-content" class="form-label fze main-font font-500">Notices Content</label>
-                                                        <textarea class="form-control shadow-none fze main-font" id="website-notices-content" rows="3" name="website-notices-content"></textarea>
-                                                    </div>
-                                                    <div class="mb-5">
-                                                        <label for="website-notices-file" class="form-label fze main-font font-500">Notices File</label>
-                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-notices-file" name="website-notices-file" accept=".pdf">
-                                                    </div>
-                                                    <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
-                                                </form>
+                                            <form id="notices-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2" enctype="multipart/form-data">
+                                                @csrf
+                                                <div class="notices-content-view-data-form-result"></div>
+                                                <div class="mb-3">
+                                                    <label for="website-notices-content" class="form-label fze main-font font-500">Notices Content</label>
+                                                    <textarea class="form-control shadow-none fze main-font" id="website-notices-content" rows="3" name="website-notices-content"></textarea>
+                                                </div>
+                                                <div class="mb-5">
+                                                    <label for="website-notices-file" class="form-label fze main-font font-500">Notices File</label>
+                                                    <input class="form-control shadow-none fze main-font" type="file" id="website-notices-file" name="website-notices-file" accept=".pdf">
+                                                </div>
+                                                <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
+                                            </form>
+                                            <div class="card border-bottom-0 mt-3 bg-transparent">
+                                                <div class="card-body pb-0">
+                                                    <table class="table table-bordered table-striped table-hover">
+                                                        <thead>
+                                                            <tr>
+                                                                <th scope="col" class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">Sr. No.</th>
+                                                                <th scope="col" class="text-capitalize fze text-center col-md-5" style="color: #7a0202 !important;">Campus img tagline</th>
+                                                                <th scope="col" class="text-capitalize fze text-center col-md-3" style="color: #7a0202 !important;">Campus img</th>
+                                                                <th scope="col" class="text-capitalize fze text-center col-md-2" style="color: #7a0202 !important;">action</th>
+                                                            </tr>
+                                                        </thead>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                            <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 35vh; overflow-y: scroll;">
+                                                <div class="card-body">
+                                                    <table id="campus-images-content-view-data-table" class="table table-bordered table-striped table-hover">
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -429,7 +449,7 @@
             cursor: pointer;
         }
 
-        #dashboard .campuses-data::-webkit-scrollbar {
+        #dashboard .__data::-webkit-scrollbar {
             display: none;
         }
     </style>

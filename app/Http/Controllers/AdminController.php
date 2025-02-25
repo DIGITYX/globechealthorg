@@ -93,7 +93,7 @@ class AdminController extends Controller
 
     public function FetchCampusContent()
     {
-        $fetchCampuscontent = CampusContents::paginate(1);
+        $fetchCampuscontent = CampusContents::paginate(2);
         return response()->json($fetchCampuscontent);
     }
 

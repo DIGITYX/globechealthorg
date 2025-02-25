@@ -1382,7 +1382,7 @@
                                     <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">${index + 1}</th>
                                     <td class="text-capitalize fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.blog_title}</td>
                                     <td class="text-capitalize fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.blog_content}</td>
-                                    <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
+                                    <td class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">
                                          <a href="${BlogImg}" target="_blank" class="fze main-font"><i class="bi bi-images"></i></a>
                                     </td>
                                     <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">

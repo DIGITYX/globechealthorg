@@ -226,12 +226,6 @@
 
                                                         <tbody>
                                                         </tbody>
-                                                        <nav aria-label="Page navigation example">
-                                                            <ul id="pagination-links" class="pagination">
-                                                                
-                                                            </ul>
-                                                        </nav>
-
                                                     </table>
                                                 </div>
                                             </div>
@@ -1066,11 +1060,8 @@
 
             setTimeout(() => {
                 $.get('{{ route("fetch-campus-content") }}', (response) => {
-                    console.log(response);
-
-                    // Check if data exists and handle the content rendering
-                    const content = response.data.length ?
-                        response.data.map((item, index) => {
+                    const content = response.length ?
+                        response.map((item, index) => {
                             const campusImgUrl = '{{ url("storage/app/public") }}/' + item.campus_img;
 
                             return `
@@ -1081,12 +1072,12 @@
                                         <img src="${campusImgUrl}" alt="${item.img_tag}" class="img-fluid" style="height: 20vh; width: 100%; object-fit: contain;">
                                     </td>
                                     <td class="text-capitalize fze" style="color: #7a0202 !important;">
-                                        <div class="d-flex justify-content-center align-items-center">
-                                            <div class="d-grid gap-2 d-md-block">
-                                                <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#update-campus-modal"><i class="bi bi-pencil-square"></i></button>
-                                                <button data-id="${item.id}" class="btn web-btn-3 fze" type="button"><i class="bi bi-trash"></i></button>
-                                            </div>
+                                    <div class="d-flex justify-content-center align-items-center">
+                                        <div class="d-grid gap-2 d-md-block">
+                                            <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#update-campus-modal"><i class="bi bi-pencil-square"></i></button>
+                                            <button data-id="${item.id}" class="btn web-btn-3 fze" type="button"><i class="bi bi-trash"></i></button>
                                         </div>
+                                    </div>
                                     </td>
                                 </tr>
                             `;
@@ -1094,16 +1085,6 @@
                         '<p>No content found.</p>';
 
                     $('#campus-images-content-view-data-table tbody').html(content);
-
-                    const pagination = response.links;
-                    let paginationHTML = '';
-
-                    pagination.forEach((link) => {
-                        paginationHTML += `<li class="page-item ${link.active ? 'active' : ''}">
-                                   <a class="page-link" href="#" data-url="${link.url}">${link.label}</a>
-                               </li>`;
-                    });
-                    $('#pagination-links').html(paginationHTML);
                 }).fail(() => alert('An error occurred while fetching data.'));
             }, 1000);
 

@@ -212,7 +212,7 @@
                                                 </div>
                                                 <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                             </form>
-                                            <div class="card border-bottom-0 mt-3">
+                                            <div class="card border-bottom-0 mt-3 bg-transparent">
                                                 <div class="card-body pb-0">
                                                     <table class="table table-bordered table-striped table-hover">
                                                         <thead>

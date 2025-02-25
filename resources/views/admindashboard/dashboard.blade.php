@@ -214,7 +214,7 @@
                                             </form>
                                             <div class="card shadow-sm bg-transparent mt-3">
                                                 <div class="card-body">
-                                                    <table class="table table-bordered table-striped table-hover">
+                                                    <table id="campus-images-content-view-data-table" class="table table-bordered table-striped table-hover">
                                                         <thead>
                                                             <tr>
                                                                 <th scope="col-2" class="text-capitalize fze" style="color: #7a0202 !important;">Sr. No.</th>
@@ -224,12 +224,7 @@
                                                             </tr>
                                                         </thead>
                                                         <tbody>
-                                                            <tr>
-                                                                <th scope="row" class="text-capitalize fze" style="color: #7a0202 !important;">1</th>
-                                                                <td class="text-capitalize fze" style="color: #7a0202 !important;">Mark</td>
-                                                                <td class="text-capitalize fze" style="color: #7a0202 !important;">Otto</td>
-                                                                <td class="text-capitalize fze" style="color: #7a0202 !important;">@mdo</td>
-                                                            </tr>
+
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -1068,12 +1063,18 @@
                     const content = response.length ?
                         response.map(item => `
                         <div>
-                            <p>Name: ${item.img_tag}</p>
+                            <p>Name: </p>
                         </div>
+                        <tr>
+                            <th scope="row" class="text-capitalize fze" style="color: #7a0202 !important;">1</th>
+                            <td class="text-capitalize fze" style="color: #7a0202 !important;">${item.img_tag}</td>
+                            <td class="text-capitalize fze" style="color: #7a0202 !important;"><a href="${item.campus_img}" target="_blank"><i class="bi bi-file-earmark-break"></i></a></td>
+                            <td class="text-capitalize fze" style="color: #7a0202 !important;">@mdo</td>
+                        </tr>
                     `).join('') :
                         '<p>No content found.</p>';
 
-                    $('#campuscontent').html(content);
+                    $('#campus-images-content-view-data #campus-images-content-view-data-table').find('tbody').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
             }, 1000);
 
@@ -1088,5 +1089,6 @@
     @section('extracsscdns')
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/themes/base/jquery-ui.min.css" integrity="sha512-TFee0335YRJoyiqz8hA8KV3P0tXa5CpRBSoM0Wnkn7JoJx1kaq1yXL/rb8YFpWXkMOjRcv5txv+C6UluttluCQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     @endsection
 </x-DefaultLayout>

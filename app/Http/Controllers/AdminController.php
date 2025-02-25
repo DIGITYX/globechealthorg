@@ -126,6 +126,12 @@ class AdminController extends Controller
         ]);
     }
 
+    public function FetchNoticeContent()
+    {
+        $fetchNoticecontent = NoticeContent::all();
+        return response()->json($fetchNoticecontent);
+    }
+
     public function CreatecourseContent(Request $request)
     {
         $getData = $request->validate([

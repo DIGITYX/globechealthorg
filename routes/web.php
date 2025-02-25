@@ -17,6 +17,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('create-campus-content', 'CreateCampusContent')->name('create-campus-content');
         Route::get('fetch-campus-content', 'FetchCampusContent')->name('fetch-campus-content');
         Route::post('create-notice-content', 'CreatenoticeContent')->name('create-notice-content');
+        Route::get('fetch-notice-content', 'FetchNoticeContent')->name('fetch-notice-content');
         Route::post('create-course-content', 'CreatecourseContent')->name('create-course-content');
         Route::post('create-video-content', 'CreatevideoContent')->name('create-video-content');
         Route::post('create-partner-content', 'CreatepartnerContent')->name('create-partner-content');

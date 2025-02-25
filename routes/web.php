@@ -18,6 +18,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('create-notice-content', 'CreatenoticeContent')->name('create-notice-content');
         Route::post('create-course-content', 'CreatecourseContent')->name('create-course-content');
         Route::post('create-video-content', 'CreatevideoContent')->name('create-video-content');
+        Route::post('create-partner-content', 'CreatepartnerContent')->name('create-partner-content');
     });
 });
 

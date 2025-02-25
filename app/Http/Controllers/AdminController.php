@@ -181,6 +181,36 @@ class AdminController extends Controller
         ]);
     }
 
+    public function CreatepartnerContent(Request $request)
+    {
+        $getData = $request->validate([
+            'website-partner-name' => 'required|min:2',
+            'website-partner-image' => 'required|mimes:png,jpg,jpeg|max:250'
+        ], [
+            'website-partner-name.required' => 'The video content is required!',
+            'website-partner-name.min' => 'The video content must be at least 2 characters long!',
+            'website-partner-image.required' => 'A video img file is required!',
+            'website-partner-image.mimes' => 'The video img must be an PNG, JPG, JPEG file!',
+            'website-partner-image.max' => 'The video Img file size must not exceed 250 KB!',
+
+        ]);
+
+        $matchData = [
+            'partner_name' => $getData['website-partner-name'],
+        ];
+
+        if ($request->hasFile('website-partner-image')) {
+            $matchData['partner_img'] = $request->file('website-partner-image')->store('landingpartner', 'public');
+        }
+
+        YoutubeContent::create($matchData);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Partner added successfully!'
+        ]);
+    }
+
     public function destroy(Request $request)
     {
         Auth::guard('admin')->logout();

@@ -217,7 +217,7 @@
                                                     <table class="table table-bordered table-striped table-hover">
                                                         <thead>
                                                             <tr>
-                                                                <th scope="col" class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">Sr. No.</th>
+                                                                <th scope="col" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">Sr. No.</th>
                                                                 <th scope="col" class="text-capitalize fze text-center col-md-5" style="color: #7a0202 !important;">Campus img tagline</th>
                                                                 <th scope="col" class="text-capitalize fze text-center col-md-3" style="color: #7a0202 !important;">Campus img</th>
                                                                 <th scope="col" class="text-capitalize fze text-center col-md-2" style="color: #7a0202 !important;">action</th>

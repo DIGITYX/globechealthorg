@@ -1205,7 +1205,7 @@
                                     <th scope="row" class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">${index + 1}</th>
                                     <td class="text-capitalize fze col-md-5 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.img_tag}</td>
                                     <td class="text-capitalize fze col-md-3" style="color: #7a0202 !important;">
-                                        <img src="${campusImgUrl}" alt="${item.img_tag}" class="img-fluid" style="height: 20vh; width: 100%; object-fit: contain;">
+                                        <img src="${campusImgUrl}" alt="${item.img_tag}" class="img-fluid" style="height: 15vh; width: 100%; object-fit: contain;">
                                     </td>
                                     <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
                                     <div class="d-flex justify-content-center align-items-center">

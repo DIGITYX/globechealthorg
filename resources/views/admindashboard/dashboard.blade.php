@@ -1063,9 +1063,6 @@
                     console.log(response);
                     const content = response.length ?
                         response.map(item => `
-                        <div>
-                            <p>Name: </p>
-                        </div>
                         <tr>
                             <th scope="row" class="text-capitalize fze" style="color: #7a0202 !important;">1</th>
                             <td class="text-capitalize fze" style="color: #7a0202 !important;">${item.img_tag}</td>

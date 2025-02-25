@@ -313,6 +313,12 @@ class AdminController extends Controller
         ]);
     }
 
+    public function FetchBlogContent()
+    {
+        $fetchBlogcontent = BlogsContent::all();
+        return response()->json($fetchBlogcontent);
+    }
+
     public function destroy(Request $request)
     {
         Auth::guard('admin')->logout();

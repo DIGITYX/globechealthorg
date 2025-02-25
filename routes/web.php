@@ -27,6 +27,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('create-member-content', 'CreatememberContent')->name('create-member-content');
         Route::get('fetch-member-content', 'FetchMemberContent')->name('fetch-member-content');
         Route::post('create-blog-content', 'CreateblogContent')->name('create-blog-content');
+        Route::post('fetch-blog-content', 'FetchBlogContent')->name('fetch-blog-content');
     });
 });
 

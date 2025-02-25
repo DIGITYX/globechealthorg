@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BlogsContent;
 use App\Models\CampusContents;
 use App\Models\CourseContent;
 use App\Models\LandingContents;
@@ -239,6 +240,40 @@ class AdminController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Member added successfully!'
+        ]);
+    }
+
+    public function CreateblogContent(Request $request)
+    {
+        $getData = $request->validate([
+            'website-blog-title' => 'required|min:2',
+            'website-blog-content' => 'required|min:2',
+            'website-blog-image' => 'required|mimes:png,jpg,jpeg|max:250'
+        ], [
+            'website-blog-title.required' => 'The member name is required!',
+            'website-blog-title.min' => 'The member name must be at least 2 characters long!',
+            'website-blog-content.required' => 'The member name is required!',
+            'website-blog-content.min' => 'The member name must be at least 2 characters long!',
+            'website-blog-image.required' => 'A member img file is required!',
+            'website-blog-image.mimes' => 'The member img must be an PNG, JPG, JPEG file!',
+            'website-blog-image.max' => 'The member Img file size must not exceed 250 KB!',
+
+        ]);
+
+        $matchData = [
+            'blog_title' => $getData['website-blog-title'],
+            'blog_content' => $getData['website-blog-content'],
+        ];
+
+        if ($request->hasFile('website-blog-image')) {
+            $matchData['blog_image'] = $request->file('website-blog-image')->store('landingblogs', 'public');
+        }
+
+        BlogsContent::create($matchData);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Blog added successfully!'
         ]);
     }
 

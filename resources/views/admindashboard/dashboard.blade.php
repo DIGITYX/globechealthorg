@@ -347,8 +347,9 @@
                                     <div class="blogs-content-view-data">
                                         <div class="container-fluid">
                                             <div class="d-flex justify-content-center align-items-center w-100">
-                                                <form class="w-100 p-3 border shadow-sm rounded-2">
+                                                <form id="blogs-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2">
                                                     @csrf
+                                                    <div class="blogs-content-view-data-form-result"></div>
                                                     <div class="mb-3">
                                                         <label for="website-blog-title" class="form-label fze main-font font-500">Blog title</label>
                                                         <textarea class="form-control shadow-none fze main-font" id="website-blog-title" rows="3" name="website-blog-title"></textarea>
@@ -359,7 +360,7 @@
                                                     </div>
                                                     <div class="mb-5">
                                                         <label for="website-blog-image" class="form-label fze main-font font-500">Blog Image</label>
-                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-blog-image" name="website-blog-image">
+                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-blog-image" name="website-blog-image" accept=".png,.jpg,.jpeg">
                                                     </div>
                                                     <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                                 </form>
@@ -964,6 +965,74 @@
                             }
                         }
                         $('#membership-images-content-view-data-form').find('.membership-images-content-view-data-form-result').html(`
+                        
+                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                            <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        
+                        `);
+                    }
+                });
+            });
+
+            $('#blogs-content-view-data-form').on('submit', function(e) {
+                e.preventDefault();
+                let formData = new FormData(this);
+                const Blogtitle = $(this).find('#website-blog-title').val();
+                const Blogcontent = $(this).find('#website-blog-content').val();
+                const Blogimg = $(this).find('#website-blog-image')[0].files[0];
+                if (Blogtitle == '' || Blogcontent == '' || !Blogimg) {
+                    $(this).find('.blogs-content-view-data-form-result').html(`
+                    
+                    <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
+                        <i class="bi bi-exclamation-triangle me-3"></i><strong>All fields required!</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                `);
+                    return;
+
+                }
+                if (Blogimg.size > 256000) {
+                    $(this).find('.blogs-content-view-data-form-result').html(`
+                    
+                        <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
+                            <i class="bi bi-dash-circle me-3"></i><strong>Blog image file size should be less than 250KB!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+
+                    `);
+                    return;
+                }
+                $.post({
+                    url: "{{ route('create-blog-content') }}",
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#blogs-content-view-data-form').find('.blogs-content-view-data-form-result').html(`
+                            
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+                        }
+
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#blogs-content-view-data-form').find('.blogs-content-view-data-form-result').html(`
                         
                         <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
                             <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>

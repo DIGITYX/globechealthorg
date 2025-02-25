@@ -231,7 +231,7 @@ class AdminController extends Controller
         ];
 
         if ($request->hasFile('website-member-image')) {
-            $matchData['member_img'] = $request->file('website-member-image')->store('landingpartner', 'public');
+            $matchData['member_img'] = $request->file('website-member-image')->store('landingmember', 'public');
         }
 
         MemberContent::create($matchData);

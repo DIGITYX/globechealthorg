@@ -1070,9 +1070,7 @@
                                     <th scope="row" class="text-capitalize fze" style="color: #7a0202 !important;">1</th>
                                     <td class="text-capitalize fze" style="color: #7a0202 !important;">${item.img_tag}</td>
                                     <td class="text-capitalize fze" style="color: #7a0202 !important;">
-                                        <a href="${campusImgUrl}" target="_blank">
-                                            <i class="bi bi-file-earmark-break"></i>
-                                        </a>
+                                        ${campusImgUrl}
                                     </td>
                                     <td class="text-capitalize fze" style="color: #7a0202 !important;">@mdo</td>
                                 </tr>

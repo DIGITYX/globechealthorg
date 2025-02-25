@@ -165,6 +165,12 @@ class AdminController extends Controller
         ]);
     }
 
+    public function FetchCourseContent()
+    {
+        $fetchCoursecontent = CourseContent::all();
+        return response()->json($fetchCoursecontent);
+    }
+
     public function CreatevideoContent(Request $request)
     {
         $getData = $request->validate([

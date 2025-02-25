@@ -300,15 +300,16 @@
                                                         <thead>
                                                             <tr>
                                                                 <th scope="col" class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">Sr. No.</th>
-                                                                <th scope="col" class="text-capitalize fze text-center col-md-5" style="color: #7a0202 !important;">Notice content</th>
-                                                                <th scope="col" class="text-capitalize fze text-center col-md-3" style="color: #7a0202 !important;">notice file</th>
+                                                                <th scope="col" class="text-capitalize fze text-center col-md-4" style="color: #7a0202 !important;">about course</th>
+                                                                <th scope="col" class="text-capitalize fze text-center col-md-2" style="color: #7a0202 !important;">course image</th>
+                                                                <th scope="col" class="text-capitalize fze text-center col-md-2" style="color: #7a0202 !important;">course image tags</th>
                                                                 <th scope="col" class="text-capitalize fze text-center col-md-2" style="color: #7a0202 !important;">action</th>
                                                             </tr>
                                                         </thead>
                                                     </table>
                                                 </div>
                                             </div>
-                                            <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 35vh; overflow-y: scroll;">
+                                            <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 18vh; overflow-y: scroll;">
                                                 <div class="card-body">
                                                     <table id="notices-content-view-data-table" class="table table-bordered table-striped table-hover">
                                                         <tbody>
@@ -1168,6 +1169,38 @@
 
                     $('#notices-content-view-data-table tbody').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
+
+                $.get('{{ route("fetch-course-content") }}', (response) => {
+                    const content = response.length ?
+                        response.map((item, index) => {
+                            const CourseImg = '{{ url("storage/app/public") }}/' + item.course_img;
+
+                            return `
+                                <tr>
+                                    <th scope="row" class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">${index + 1}</th>
+                                    <td class="text-capitalize fze col-md-4" style="color: #7a0202 !important;">${item.about_course}</td>
+                                    <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
+                                         <a href="${CourseImg}" target="_blank" class="fze main-font"><i class="bi bi-images"></i></a>
+                                    </td>
+                                    <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
+                                         ${item.course_img_tags}
+                                    </td>
+                                    <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
+                                    <div class="d-flex justify-content-center align-items-center">
+                                        <div class="d-grid gap-2 d-md-block">
+                                            <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#update-campus-modal"><i class="bi bi-pencil-square"></i></button>
+                                            <button data-id="${item.id}" class="btn web-btn-3 fze" type="button"><i class="bi bi-trash"></i></button>
+                                        </div>
+                                    </div>
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('') :
+                        '<p>No content found.</p>';
+
+                    $('#notices-content-view-data-table tbody').html(content);
+                }).fail(() => alert('An error occurred while fetching data.'));
+
             }, 1000);
 
 

@@ -30,11 +30,11 @@
 </div>
 @endif
 
-<div class="modal fade" id="update-campus-modal" tabindex="-1" aria-labelledby="update-campus-modalLabel" aria-hidden="true">
+<div class="modal fade" id="update-model" tabindex="-1" aria-labelledby="update-modelLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-5" id="update-campus-modalLabel">Modal title</h1>
+        <h1 class="modal-title fs-5" id="update-modelLabel">Modal title</h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">

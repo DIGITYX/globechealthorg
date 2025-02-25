@@ -1294,7 +1294,7 @@
                         }).join('') :
                         '<p>No content found.</p>';
 
-                    $('#youtube-videos-content-view-data-table tbody').html(content);
+                    $('#placement-partners-content-view-data-table tbody').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
 
             }, 1000);

@@ -1075,7 +1075,7 @@
                     `).join('') :
                         '<p>No content found.</p>';
 
-                    $('#campus-images-content-view-data #campus-images-content-view-data-table').find('tbody').html(content);
+                    $('#campus-images-content-view-data #campus-images-content-view-data-table tbody').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
             }, 1000);
 

@@ -24,8 +24,7 @@ class AdminController extends Controller
 
     public function index()
     {
-        $fetchCampuscontent = CampusContents::all();
-        return view('admindashboard.dashboard', compact('fetchCampuscontent'));
+        return view('admindashboard.dashboard');
     }
 
     public function UpdateLandingContent(Request $request)
@@ -90,6 +89,12 @@ class AdminController extends Controller
             'status' => 'success',
             'message' => 'Campus image added successfully!'
         ]);
+    }
+
+    public function FetchCampusContent()
+    {
+        $fetchCampuscontent = CampusContents::all();
+        return response()->json($fetchCampuscontent);
     }
 
     public function CreatenoticeContent(Request $request)

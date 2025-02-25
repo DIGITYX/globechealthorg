@@ -1047,7 +1047,7 @@
             });
 
             setTimeout(() => {
-                $.get('{{ route("admindashboard") }}', (response) => {
+                $.get('{{ route("fetch-campus-content") }}', (response) => {
                     const content = response.length ?
                         response.map(item => `
                         <div>

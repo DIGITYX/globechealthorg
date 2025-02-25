@@ -15,6 +15,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('admin-logout', 'destroy')->name('logout');
         Route::post('update-landing-content', 'UpdateLandingContent')->name('update-landing-content');
         Route::post('create-campus-content', 'CreateCampusContent')->name('create-campus-content');
+        Route::get('fetch-campus-content', 'FetchCampusContent')->name('fetch-campus-content');
         Route::post('create-notice-content', 'CreatenoticeContent')->name('create-notice-content');
         Route::post('create-course-content', 'CreatecourseContent')->name('create-course-content');
         Route::post('create-video-content', 'CreatevideoContent')->name('create-video-content');

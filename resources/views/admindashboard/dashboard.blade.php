@@ -1057,6 +1057,8 @@
                 });
             });
 
+            $('#campus-images-content-view-data-table').DataTable();
+
             setTimeout(() => {
                 $.get('{{ route("fetch-campus-content") }}', (response) => {
                     console.log(response);

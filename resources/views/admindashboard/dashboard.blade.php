@@ -212,9 +212,9 @@
                                                 </div>
                                                 <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                             </form>
-                                            <div class="card shadow-sm bg-transparent mt-3" style="height: 38vh; overflow-y: scroll;">
-                                                <div class="card-body">
-                                                    <table id="campus-images-content-view-data-table" class="table table-bordered table-striped table-hover">
+                                            <div class="card border-bottom-0 mt-3">
+                                                <div class="card-body pb-0">
+                                                    <table class="table table-bordered table-striped table-hover">
                                                         <thead>
                                                             <tr>
                                                                 <th scope="col-2" class="text-capitalize fze" style="color: #7a0202 !important;">Sr. No.</th>
@@ -223,7 +223,12 @@
                                                                 <th scope="col-2" class="text-capitalize fze text-center" style="color: #7a0202 !important;">action</th>
                                                             </tr>
                                                         </thead>
-
+                                                    </table>
+                                                </div>
+                                            </div>
+                                            <div class="card shadow-sm bg-transparent" style="height: 38vh; overflow-y: scroll;">
+                                                <div class="card-body">
+                                                    <table id="campus-images-content-view-data-table" class="table table-bordered table-striped table-hover">
                                                         <tbody>
                                                         </tbody>
                                                     </table>

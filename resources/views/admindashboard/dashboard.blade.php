@@ -1074,8 +1074,8 @@
                                     <td class="text-capitalize fze" style="color: #7a0202 !important;">
                                     <div class="d-flex justify-content-center align-items-center">
                                         <div class="d-grid gap-2 d-md-block">
-                                            <button class="btn btn-outline-primary fze" type="button"><i class="bi bi-pencil-square"></i></button>
-                                            <button class="btn btn-outline-danger fze" type="button"><i class="bi bi-trash"></i></button>
+                                            <button class="btn web-btn-2 fze" type="button"><i class="bi bi-pencil-square"></i></button>
+                                            <button class="btn web-btn-3 fze" type="button"><i class="bi bi-trash"></i></button>
                                         </div>
                                     </div>
                                     </td>

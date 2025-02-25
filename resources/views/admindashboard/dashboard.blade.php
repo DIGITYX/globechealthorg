@@ -452,6 +452,11 @@
         #dashboard .__data::-webkit-scrollbar {
             display: none;
         }
+
+        #dashboard .__data {
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+        }
     </style>
     @endsection
     @section('extrajs')

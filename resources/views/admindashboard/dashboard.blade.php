@@ -1079,7 +1079,7 @@
 
                     $('#campus-images-content-view-data-table tbody').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
-            }, 10000);
+            }, 1000);
 
 
 

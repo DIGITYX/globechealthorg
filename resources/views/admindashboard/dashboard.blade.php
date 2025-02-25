@@ -199,52 +199,50 @@
                                     </div>
                                     <div class="campus-images-content-view-data">
                                         <div class="container-fluid">
-                                            <div class="w-100">
-                                                <form id="campus-images-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2">
-                                                    @csrf
-                                                    <div class="campus-images-content-view-data-form-result"></div>
-                                                    <div class="mb-3">
-                                                        <label for="website-campus-images-tagline" class="form-label fze main-font font-500">Campus Images Tagline</label>
-                                                        <textarea class="form-control shadow-none fze main-font" id="website-campus-images-tagline" rows="3" name="website-campus-images-tagline"></textarea>
-                                                    </div>
-                                                    <div class="mb-5">
-                                                        <label for="website-campus-images" class="form-label fze main-font font-500">Campus Image</label>
-                                                        <input class="form-control shadow-none fze main-font" type="file" id="website-campus-images" name="website-campus-images" accept=".png,.jpg,.jpeg">
-                                                    </div>
-                                                    <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
-                                                </form>
-                                                <div class="card shadow-sm bg-transparent">
-                                                    <div class="card-body">
-                                                        <table class="table table-bordered table-striped table-hover">
-                                                            <thead>
-                                                                <tr>
-                                                                    <th scope="col">#</th>
-                                                                    <th scope="col">First</th>
-                                                                    <th scope="col">Last</th>
-                                                                    <th scope="col">Handle</th>
-                                                                </tr>
-                                                            </thead>
-                                                            <tbody>
-                                                                <tr>
-                                                                    <th scope="row">1</th>
-                                                                    <td>Mark</td>
-                                                                    <td>Otto</td>
-                                                                    <td>@mdo</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <th scope="row">2</th>
-                                                                    <td>Jacob</td>
-                                                                    <td>Thornton</td>
-                                                                    <td>@fat</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <th scope="row">3</th>
-                                                                    <td colspan="2">Larry the Bird</td>
-                                                                    <td>@twitter</td>
-                                                                </tr>
-                                                            </tbody>
-                                                        </table>
-                                                    </div>
+                                            <form id="campus-images-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2">
+                                                @csrf
+                                                <div class="campus-images-content-view-data-form-result"></div>
+                                                <div class="mb-3">
+                                                    <label for="website-campus-images-tagline" class="form-label fze main-font font-500">Campus Images Tagline</label>
+                                                    <textarea class="form-control shadow-none fze main-font" id="website-campus-images-tagline" rows="3" name="website-campus-images-tagline"></textarea>
+                                                </div>
+                                                <div class="mb-5">
+                                                    <label for="website-campus-images" class="form-label fze main-font font-500">Campus Image</label>
+                                                    <input class="form-control shadow-none fze main-font" type="file" id="website-campus-images" name="website-campus-images" accept=".png,.jpg,.jpeg">
+                                                </div>
+                                                <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
+                                            </form>
+                                            <div class="card shadow-sm bg-transparent mt-3">
+                                                <div class="card-body">
+                                                    <table class="table table-bordered table-striped table-hover">
+                                                        <thead>
+                                                            <tr>
+                                                                <th scope="col">#</th>
+                                                                <th scope="col">First</th>
+                                                                <th scope="col">Last</th>
+                                                                <th scope="col">Handle</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <th scope="row">1</th>
+                                                                <td>Mark</td>
+                                                                <td>Otto</td>
+                                                                <td>@mdo</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="row">2</th>
+                                                                <td>Jacob</td>
+                                                                <td>Thornton</td>
+                                                                <td>@fat</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th scope="row">3</th>
+                                                                <td colspan="2">Larry the Bird</td>
+                                                                <td>@twitter</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
                                                 </div>
                                             </div>
                                         </div>

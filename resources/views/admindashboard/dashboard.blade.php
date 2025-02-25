@@ -1056,7 +1056,7 @@
                     `).join('') :
                         '<p>No content found.</p>';
 
-                    $('#campusContent').html(content); // Update the HTML with the fetched content
+                    $('#campuscontent').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
             }, 1000);
 

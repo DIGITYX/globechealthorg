@@ -199,7 +199,7 @@
                                     </div>
                                     <div class="campus-images-content-view-data">
                                         <div class="container-fluid">
-                                            <div class="d-flex justify-content-center align-items-center w-100">
+                                            <div class="w-100">
                                                 <form id="campus-images-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2">
                                                     @csrf
                                                     <div class="campus-images-content-view-data-form-result"></div>

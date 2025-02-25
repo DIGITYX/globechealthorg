@@ -311,7 +311,7 @@
                                             </div>
                                             <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 18vh; overflow-y: scroll;">
                                                 <div class="card-body">
-                                                    <table id="notices-content-view-data-table" class="table table-bordered table-striped table-hover">
+                                                    <table id="courses-content-view-data-table" class="table table-bordered table-striped table-hover">
                                                         <tbody>
                                                         </tbody>
                                                     </table>
@@ -1198,7 +1198,7 @@
                         }).join('') :
                         '<p>No content found.</p>';
 
-                    $('#notices-content-view-data-table tbody').html(content);
+                    $('#courses-content-view-data-table tbody').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
 
             }, 1000);

@@ -304,7 +304,7 @@
                         </div>
                     </div>
                     <div class="row gallery" style="height: 50vh !important;">
-                        <div class="col">
+                        <div class="col" style="height: 50vh !important;">
                             <div class="card">
                                 <div class="card-body">
                                     This is some text within a card body.

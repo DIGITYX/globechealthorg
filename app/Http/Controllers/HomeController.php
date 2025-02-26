@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\CampusContents;
 use App\Models\LandingContents;
+use App\Models\NoticeContent;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -23,5 +24,11 @@ class HomeController extends Controller
     {
         $landingComponent = LandingContents::find(6);
         return response()->json([$landingComponent]);
+    }
+
+    public function LandingNotice()
+    {
+        $landingNotice = NoticeContent::all();
+        return response()->json([$landingNotice]);
     }
 }

@@ -305,7 +305,7 @@
                         <div class="swiper-wrapper">
                             @forelse($socialComponent as $item)
                             <div class="swiper-slide shadow-sm rounded-2">
-                                <img src="{{ url('storage/app/public'). '/' . $item->campus_img }}" alt="{{ $item->img_tag }}">
+                                <img src="" alt="" class="img-fluid">
                             </div>
                             @empty
                             <div class="swiper-slide shadow-sm rounded-2">Slide 1</div>

@@ -1242,7 +1242,7 @@
                                     </div>
                                 </div>
                             `;
-                    }) :
+                    }).join('') :
                     '<p>No content found.</p>';
 
                 $('#main-content').html(content);
@@ -1257,7 +1257,7 @@
                                     <h2 class="text-center second-font fw-bold fze-4 text-uppercase">${item.landing_headline}</h2>
                                 </div>
                             `;
-                    }) :
+                    }).join('') :
                     '<p>No content found.</p>';
 
                 $('.welcome').html(content);
@@ -1270,7 +1270,7 @@
                         return `
                                     <p class="py-2 px-2 rounded-2 mb-3 text-truncate" style="background-color: #7a0202;"><a href="${NoticeFile}" target="_blank" class="text-capitalize second-font fze">${item.notice_content}</a></p>
                             `;
-                    }) :
+                    }).join('') :
                     '<p>No content found.</p>';
 
                 $('.notice-body').html(content);

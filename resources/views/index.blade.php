@@ -222,7 +222,7 @@
     {{--welcome section--}}
     <section class="welcome">
         <div class="container-fluid py-3">
-            <h2 class="text-center second-font fw-bold fze-4 text-uppercase">{{ $landingComponent->landing_headline }}</h2>
+            <h2 class="text-center second-font fw-bold fze-4 text-uppercase">testing</h2>
         </div>
     </section>
     {{--welcome section--}}

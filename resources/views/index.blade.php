@@ -303,15 +303,13 @@
                     </div>
                     <div class="swiper Gallery">
                         <div class="swiper-wrapper">
+                            @forelse($socialComponent as $item)
+                            <div class="swiper-slide shadow-sm rounded-2">
+                                <img src="{{ url('storage/app/public'). '/' . $item->campus_img }}" alt="{{ $item->img_tag }}">
+                            </div>
+                            @empty
                             <div class="swiper-slide shadow-sm rounded-2">Slide 1</div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 2</div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 3</div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 4</div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 5</div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 6</div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 7</div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 8</div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 9</div>
+                            @endforelse
                         </div>
                     </div>
                 </div>

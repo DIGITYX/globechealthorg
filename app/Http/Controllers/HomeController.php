@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LandingContents;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -11,7 +12,8 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('index');
+        $landingComponent = LandingContents::find(6);
+        return view('index',compact('landingComponent'));
     }
 
     /**

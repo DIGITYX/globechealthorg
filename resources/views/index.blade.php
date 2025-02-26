@@ -1081,6 +1081,8 @@
                 infinite: true,
                 speed: 300,
                 arrows: false,
+                autoplay: true,
+                autoplaySpeed: 2000,
                 slidesToShow: 1,
                 slidesToScroll: 1,
                 responsive: [{

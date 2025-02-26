@@ -37,6 +37,7 @@
     @yield('extracsscdns')
     {{--extra css cdns--}}
 
+    @livewireStyles
     {{--pagecss--}}
     <style>
         * {
@@ -246,11 +247,14 @@
 </head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R6V09G7H29"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    window.dataLayer = window.dataLayer || [];
 
-  gtag('config', 'G-R6V09G7H29');
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+
+    gtag('config', 'G-R6V09G7H29');
 </script>
 
 <body>
@@ -269,6 +273,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     {{--bootstrap js cdns--}}
 
+    @livewireScripts
     {{--js--}}
     <script>
         $(document).ready(function() {

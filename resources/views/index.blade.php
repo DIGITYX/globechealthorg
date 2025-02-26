@@ -397,7 +397,7 @@
     {{--trending courses--}}
 
     {{--videos start--}}
-    <livewire:landing-component />
+    <x-landing-component>
     {{--videos end--}}
 
     {{--training and placement partners--}}

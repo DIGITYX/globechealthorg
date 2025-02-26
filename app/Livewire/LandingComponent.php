@@ -8,6 +8,6 @@ class LandingComponent extends Component
 {
     public function render()
     {
-        return view('livewire.landing-component');
+        return view('components.livewire.landing-component');
     }
 }

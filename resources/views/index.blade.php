@@ -44,7 +44,7 @@
             height: 50vh !important;
         }
 
-        #social .gallery .col .gallery-img{
+        #social .gallery .col .gallery-img {
             height: 15vh;
             width: 100%;
         }
@@ -306,6 +306,62 @@
                             <div class="card h-100 bg-transaprent border-0">
                                 <div class="card-body">
                                     <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="card border-0 bg-transparent rounded-2 shadow-sm">
+                                                <div class="card-body">
+                                                    <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="gallery-img">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card border-0 bg-transparent rounded-2 shadow-sm">
+                                                <div class="card-body">
+                                                    <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="gallery-img">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card border-0 bg-transparent rounded-2 shadow-sm">
+                                                <div class="card-body">
+                                                    <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="gallery-img">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card border-0 bg-transparent rounded-2 shadow-sm">
+                                                <div class="card-body">
+                                                    <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="gallery-img">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card border-0 bg-transparent rounded-2 shadow-sm">
+                                                <div class="card-body">
+                                                    <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="gallery-img">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card border-0 bg-transparent rounded-2 shadow-sm">
+                                                <div class="card-body">
+                                                    <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="gallery-img">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card border-0 bg-transparent rounded-2 shadow-sm">
+                                                <div class="card-body">
+                                                    <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="gallery-img">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card border-0 bg-transparent rounded-2 shadow-sm">
+                                                <div class="card-body">
+                                                    <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="gallery-img">
+                                                </div>
+                                            </div>
+                                        </div>
                                         <div class="col-md-4">
                                             <div class="card border-0 bg-transparent rounded-2 shadow-sm">
                                                 <div class="card-body">

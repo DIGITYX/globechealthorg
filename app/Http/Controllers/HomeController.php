@@ -20,7 +20,7 @@ class HomeController extends Controller
                 $socialComponents[] = $socialComponent;
             }
         });
-        return view('index', compact('landingComponent', 'socialComponent'));
+        return view('index', compact('landingComponent', 'socialComponents'));
     }
 
     /**

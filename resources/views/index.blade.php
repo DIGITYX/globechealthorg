@@ -215,15 +215,11 @@
     @endsection
     {{--main content start--}}
     <main id="main-content">
-
     </main>
     {{--main content end--}}
 
     {{--welcome section--}}
     <section class="welcome">
-        <div class="container-fluid py-3">
-            <h2 class="text-center second-font fw-bold fze-4 text-uppercase">testing</h2>
-        </div>
     </section>
     {{--welcome section--}}
 
@@ -1235,7 +1231,7 @@
 
             $.get('{{ route("fetch-landing-content") }}', (response) => {
                 const content = response.length ?
-                    response.map((item, index) => {
+                    response.map((item) => {
                         const LandingImg = '{{ url("storage/app/public") }}/' + item.landing_videofile;
 
                         return `
@@ -1251,6 +1247,21 @@
                     '<p>No content found.</p>';
 
                 $('#main-content').html(content);
+            }).fail(() => alert('An error occurred while fetching data.'));
+
+            $.get('{{ route("fetch-landing-content") }}', (response) => {
+                const content = response.length ?
+                    response.map((item) => {
+
+                        return `
+                               <div class="container-fluid py-3">
+                                    <h2 class="text-center second-font fw-bold fze-4 text-uppercase">${item.landing_headline}</h2>
+                                </div>
+                            `;
+                    }).join('') :
+                    '<p>No content found.</p>';
+
+                $('.welcome').html(content);
             }).fail(() => alert('An error occurred while fetching data.'));
 
 

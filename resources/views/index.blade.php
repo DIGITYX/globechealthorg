@@ -214,7 +214,15 @@
     </style>
     @endsection
     {{--main content start--}}
-    <livewire:landing-component />
+    <main id="main-content">
+        <div class="card position-absolute top-0 start-0 w-100 h-100 border-0">
+            <div class="card-body p-0">
+                <video autoplay muted loop id="main-video" class="w-100">
+                    <source src="{{ asset('assets/images/main-back.mp4') }}" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </main>
     {{--main content end--}}
 
     {{--welcome section--}}
@@ -1051,7 +1059,7 @@
     {{--login-pannel modal--}}
     <x-login-panel />
     {{--login-pannel modal--}}
-    
+
     <x-Footer />
     @section('extrajscdns')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>

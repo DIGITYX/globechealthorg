@@ -6,7 +6,6 @@ use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/', [HomeController::class, 'index'])->name('login');
 Route::controller(HomeController::class)->group(function () {
     Route::get('/', 'index')->name('login');
 });

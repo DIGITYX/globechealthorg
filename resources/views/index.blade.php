@@ -215,13 +215,7 @@
     @endsection
     {{--main content start--}}
     <main id="main-content">
-        <div class="card position-absolute top-0 start-0 w-100 h-100 border-0">
-            <div class="card-body p-0">
-                <video autoplay muted loop id="main-video" class="w-100">
-                    <source src="{{ url('storage/app/public'). '/' . $landingComponent->landing_videofile }}" type="video/mp4" title="{{ $landingComponent->landing_videotagline }}">
-                </video>
-            </div>
-        </div>
+
     </main>
     {{--main content end--}}
 
@@ -1238,6 +1232,26 @@
                     prevEl: ".swiper-button-prev",
                 },
             });
+
+            $.get('{{ route("fetch-landing-content") }}', (response) => {
+                const content = response.length ?
+                    response.map((item, index) => {
+                        const LandingImg = '{{ url("storage/app/public") }}/' + item.landing_videofile;
+
+                        return `
+                                <div class="card position-absolute top-0 start-0 w-100 h-100 border-0">
+                                    <div class="card-body p-0">
+                                        <video autoplay muted loop id="main-video" class="w-100">
+                                            <source src="${LandingImg}" type="video/mp4" title="${item.landing_videotagline}">
+                                        </video>
+                                    </div>
+                                </div>
+                            `;
+                    }).join('') :
+                    '<p>No content found.</p>';
+
+                $('#main-content').html(content);
+            }).fail(() => alert('An error occurred while fetching data.'));
 
 
         });

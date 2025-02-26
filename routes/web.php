@@ -10,7 +10,6 @@ Route::controller(HomeController::class)->group(function () {
     Route::get('/', 'index')->name('login');
     Route::get('landingcontent', 'LandingComponent')->name('fetch-landing-content');
     Route::get('landingnotice', 'LandingNotice')->name('fetch-landing-notice');
-    Route::get('landingcourse', 'LandingCourse')->name('fetch-landing-course');
 });
 
 

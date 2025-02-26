@@ -18,7 +18,8 @@ class HomeController extends Controller
                 $socialComponents[] = $socialComponent;
             }
         });
-        return view('index', compact('socialComponents'));
+        $landingCourses = CourseContent::all();
+        return view('index', compact('socialComponents', 'landingCourses'));
     }
 
     public function LandingComponent()
@@ -31,11 +32,5 @@ class HomeController extends Controller
     {
         $landingNotice = NoticeContent::all();
         return response()->json($landingNotice);
-    }
-
-    public function LandingCourse()
-    {
-        $landingCourse = CourseContent::all();
-        return response()->json($landingCourse);
     }
 }

@@ -308,9 +308,9 @@
                                     @foreach($socialComponents as $item)
                                     <div class="row">
                                         <div class="col-md-4 p-2">
-                                            <div class="card border-0 bg-transparent rounded-2 shadow-sm">
+                                            <div class="card border-0 bg-transparent">
                                                 <div class="card-body">
-                                                    <img src="{{ url('storage/app/public'). '/' . $item->campus_img }}" alt="logo" class="gallery-img">
+                                                    <img src="{{ url('storage/app/public'). '/' . $item->campus_img }}" alt="logo" class="gallery-img rounded-2 shadow-sm">
                                                 </div>
                                             </div>
                                         </div>

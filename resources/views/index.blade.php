@@ -302,10 +302,10 @@
                         </div>
                     </div>
                     <div class="row gallery">
+                        @foreach(collect($socialComponents)->chunk(6) as $chunk)
                         <div class="col">
                             <div class="card h-100 bg-transparent border-0">
                                 <div class="card-body p-0">
-                                    @foreach(collect($socialComponents)->chunk(6) as $chunk)
                                     <div class="row">
                                         @foreach($chunk as $item)
                                         <div class="col-md-4 p-2">
@@ -317,10 +317,10 @@
                                         </div>
                                         @endforeach
                                     </div>
-                                    @endforeach
                                 </div>
                             </div>
                         </div>
+                        @endforeach
                     </div>
                 </div>
                 <div class="col-md-6 ps-2">

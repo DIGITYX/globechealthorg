@@ -36,12 +36,17 @@
             background-color: #F9EFC8;
         }
 
-        #social .gallery{
+        #social .gallery {
             height: 50vh !important;
         }
 
-        #social .gallery .col{
+        #social .gallery .col {
             height: 50vh !important;
+        }
+
+        #social .gallery .col .gallery-img{
+            height: 20vh;
+            width: 100%;
         }
 
         /* social end */
@@ -298,30 +303,17 @@
                     </div>
                     <div class="row gallery">
                         <div class="col">
-                            <div class="card h-100">
+                            <div class="card h-100 bg-transaprent border-0">
                                 <div class="card-body">
-                                    This is some text within a card body.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="card">
-                                <div class="card-body">
-                                    This is some text within a card body.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="card">
-                                <div class="card-body">
-                                    This is some text within a card body.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="card">
-                                <div class="card-body">
-                                    This is some text within a card body.
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="card border-0 bg-transparent rounded-2 shadow-sm">
+                                                <div class="card-body">
+                                                    <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="gallery-img">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

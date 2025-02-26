@@ -29,6 +29,6 @@ class HomeController extends Controller
     public function LandingNotice()
     {
         $landingNotice = NoticeContent::all();
-        return response()->json([$landingNotice]);
+        return response()->json($landingNotice);
     }
 }

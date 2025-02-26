@@ -3,7 +3,6 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthenticationController;
 use App\Http\Controllers\HomeController;
-use App\Livewire\LandingComponent;
 use Illuminate\Support\Facades\Route;
 
 
@@ -12,8 +11,6 @@ Route::controller(HomeController::class)->group(function () {
     Route::get('landingcontent', 'LandingComponent')->name('fetch-landing-content');
     Route::get('landingnotice', 'LandingNotice')->name('fetch-landing-notice');
 });
-
-Route::get('test', LandingComponent::class);
 
 Route::middleware('auth:admin')->group(function () {
     Route::controller(AdminController::class)->group(function () {

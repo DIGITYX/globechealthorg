@@ -1,3 +1,4 @@
-<div>
-    <h1>This is the Testing Livewire Component</h1>
-</div>
+@extends('components.layout.app')
+@section('content')
+welcome
+@endsection

@@ -1088,9 +1088,10 @@
     <script>
         $(document).ready(function() {
             $('.gallery').slick({
-                dots: true,
-                infinite: false,
+                dots: false,
+                infinite: true,
                 speed: 300,
+                arrows: false,
                 slidesToShow: 1,
                 slidesToScroll: 1,
                 responsive: [{

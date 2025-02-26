@@ -214,7 +214,7 @@
     </style>
     @endsection
     <div>
-    @livewire('landing-content')
+    <livewire:landing-content />
     </div>
     
 

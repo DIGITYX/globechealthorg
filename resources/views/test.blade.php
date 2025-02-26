@@ -1,3 +1,3 @@
 <x-DefaultLayout>
-@livewire('landing-content')
+@livewire('counter')
 </x-DefaultLayout>

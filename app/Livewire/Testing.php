@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Livewire;
+namespace App\http\Livewire;
 
 use Livewire\Component;
 

@@ -320,8 +320,9 @@
                         </div>
                     </div>
                     <div class="card border-0 shadow-sm rounded-2" style="height: 50vh !important; background-color: #fbd13a;">
-                        <div class="card-body notice-body">
-                            
+                        <div class="card-body">
+                            <marquee behavior="scroll" direction="up" class="h-100 w-100 notice-body" onmouseenter="this.stop();" onmouseleave="this.start();">
+                            </marquee>
                         </div>
                     </div>
                 </div>
@@ -1267,9 +1268,7 @@
                     response.map((item) => {
                         const NoticeFile = '{{ url("storage/app/public") }}/' + item.notice_file;
                         return `
-                               <marquee behavior="scroll" direction="up" class="h-100 w-100" onmouseenter="this.stop();" onmouseleave="this.start();">
                                     <p class="py-2 px-2 rounded-2" style="background-color: #7a0202;"><a href="${NoticeFile}" target="_blank" class="text-capitalize second-font fze-1 text-truncate">${item.notice_content}</a></p>
-                                </marquee>
                             `;
                     }).join('') :
                     '<p>No content found.</p>';

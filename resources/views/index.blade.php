@@ -303,19 +303,34 @@
                             <h2 class="fw-bold fze-4 main-font text-capitalize">take a campus tour<i class="fa-solid fa-angles-right ms-2"></i></h2>
                         </div>
                     </div>
-                    <div class="swiper Gallery">
-                        <div class="swiper-wrapper">
-                            <div class="swiper-slide shadow-sm rounded-2">
-                                <img src="{{ asset('assets/images/logo.png') }}" alt="test">
+                    <div class="row gallery">
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-body">
+                                    This is some text within a card body.
+                                </div>
                             </div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 2</div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 3</div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 4</div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 5</div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 6</div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 7</div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 8</div>
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 9</div>
+                        </div>
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-body">
+                                    This is some text within a card body.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-body">
+                                    This is some text within a card body.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-body">
+                                    This is some text within a card body.
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1072,13 +1087,35 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-            var swiper = new Swiper(".Gallery", {
-                slidesPerView: 3,
-                loop: true,
-                grid: {
-                    rows: 2,
-                },
-                spaceBetween: 30,
+            $('.gallery').slick({
+                dots: true,
+                infinite: false,
+                speed: 300,
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                responsive: [{
+                        breakpoint: 1024,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1,
+                            infinite: true,
+                        }
+                    },
+                    {
+                        breakpoint: 600,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1
+                        }
+                    },
+                    {
+                        breakpoint: 480,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1
+                        }
+                    }
+                ]
             });
             $('.our-courses').slick({
                 arrows: true,

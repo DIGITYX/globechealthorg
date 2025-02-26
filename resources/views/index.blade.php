@@ -305,7 +305,7 @@
                         <div class="col">
                             <div class="card h-100 bg-transparent border-0">
                                 <div class="card-body p-0">
-                                    @foreach($socialComponents->chunk(6) as $chunk)
+                                    @foreach(collect($socialComponents)->chunk(6) as $chunk)
                                     <div class="row">
                                         @foreach($chunk as $item)
                                         <div class="col-md-4 p-2">

@@ -243,6 +243,8 @@
     @yield('extracss')
     {{--extra css--}}
 
+    @livewireStyles
+
 </head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R6V09G7H29"></script>
 <script>
@@ -310,6 +312,7 @@
     @yield('extrajs')
     {{--extra js--}}
 
+    @livewireScripts
 </body>
 
 </html>

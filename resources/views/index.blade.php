@@ -451,6 +451,8 @@
     </section>
     {{--videos end--}}
 
+    @livewire('landing-component')
+
     {{--training and placement partners--}}
     <section id="training-placement">
         <div class="container-fluid p-5">

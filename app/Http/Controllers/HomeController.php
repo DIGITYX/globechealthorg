@@ -10,14 +10,13 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $landingComponent = LandingContents::find(6);
         $socialComponents = [];
         CampusContents::chunk(6, function ($chunk) use (&$socialComponents) {
             foreach ($chunk as $socialComponent) {
                 $socialComponents[] = $socialComponent;
             }
         });
-        return view('index', compact('landingComponent', 'socialComponents'));
+        return view('index', compact('socialComponents'));
     }
 
     public function LandingComponent()

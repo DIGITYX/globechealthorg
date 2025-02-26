@@ -305,8 +305,8 @@
                         <div class="col">
                             <div class="card h-100 bg-transparent border-0">
                                 <div class="card-body p-0">
-                                    @foreach($socialComponents as $item)
                                     <div class="row">
+                                        @foreach($socialComponents as $item)
                                         <div class="col-md-4 p-2">
                                             <div class="card border-0 bg-transparent">
                                                 <div class="card-body">
@@ -314,8 +314,8 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        @endforeach
                                     </div>
-                                    @endforeach
                                 </div>
                             </div>
                         </div>

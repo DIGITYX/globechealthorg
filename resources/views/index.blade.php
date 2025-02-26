@@ -45,7 +45,7 @@
         }
 
         #social .gallery .col .gallery-img {
-            height: 15vh;
+            height: 18vh;
             width: 100%;
         }
 

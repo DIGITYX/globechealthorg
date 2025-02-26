@@ -13,7 +13,7 @@ Route::controller(HomeController::class)->group(function () {
     Route::get('landingnotice', 'LandingNotice')->name('fetch-landing-notice');
 });
 
-Route::get('/test', LandingComponent::class);
+Route::get('test', LandingComponent::class);
 
 Route::middleware('auth:admin')->group(function () {
     Route::controller(AdminController::class)->group(function () {

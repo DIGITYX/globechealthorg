@@ -213,10 +213,7 @@
         /* latest-blogs end */
     </style>
     @endsection
-    <div>
-    <livewire:landing-content />
-    </div>
-    
+       
 
     {{--welcome section--}}
     <section class="welcome">

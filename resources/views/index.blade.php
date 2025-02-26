@@ -303,7 +303,7 @@
                     </div>
                     <div class="row gallery">
                         <div class="col">
-                            <div class="card h-100 bg-transaprent border-0">
+                            <div class="card h-100 bg-transparent border-0">
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-md-4 p-2">

@@ -14,8 +14,13 @@ class HomeController extends Controller
     public function index()
     {
         $landingComponent = LandingContents::find(6);
-        $socialComponent = CampusContents::all();
-        return view('index',compact('landingComponent', 'socialComponent'));
+        $socialComponents = [];
+        CampusContents::chunk(6, function ($chunk) use (&$socialComponents) {
+            foreach ($chunk as $socialComponent) {
+                $socialComponents[] = $socialComponent;
+            }
+        });
+        return view('index', compact('landingComponent', 'socialComponent'));
     }
 
     /**
@@ -37,10 +42,7 @@ class HomeController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show()
-    {
-        
-    }
+    public function show() {}
 
     /**
      * Show the form for editing the specified resource.

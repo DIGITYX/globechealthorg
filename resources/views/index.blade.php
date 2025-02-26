@@ -214,7 +214,7 @@
     </style>
     @endsection
     {{--main content start--}}
-    @livewire(landing-content)
+    @livewire('landing-content')
     {{--main content end--}}
 
     {{--welcome section--}}

@@ -303,7 +303,7 @@
                             <h2 class="fw-bold fze-4 main-font text-capitalize">take a campus tour<i class="fa-solid fa-angles-right ms-2"></i></h2>
                         </div>
                     </div>
-                    <div class="row gallery">
+                    <div class="row gallery" style="height: 50vh !important;">
                         <div class="col">
                             <div class="card">
                                 <div class="card-body">
@@ -340,7 +340,7 @@
                             <h2 class="fw-bold fze-4 main-font text-capitalize">important notices<i class="fa-solid fa-angles-right ms-2"></i></h2>
                         </div>
                     </div>
-                    <div class="card border-0 shadow-sm rounded-2" style="height: calc((100% - -205px) / 2) !important; background-color: #fbd13a;">
+                    <div class="card border-0 shadow-sm rounded-2" style="height: 50vh !important; background-color: #fbd13a;">
                         <div class="card-body">
                             <marquee behavior="scroll" direction="up" class="h-100 w-100" onmouseenter="this.stop();" onmouseleave="this.start();">
                                 <p class="py-2 px-2 rounded-2" style="background-color: #7a0202;"><a href="javascript:void(0)" class="text-capitalize second-font fze-1 text-truncate">example-notice</a></p>

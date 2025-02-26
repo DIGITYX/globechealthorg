@@ -9,6 +9,7 @@
         "gregwar/captcha": "^1.2",
         "laravel/framework": "^11.9",
         "laravel/tinker": "^2.9",
+        "livewire/livewire": "^3.6",
         "psy/psysh": "@stable"
     },
     "require-dev": {

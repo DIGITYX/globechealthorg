@@ -22,6 +22,6 @@ class HomeController extends Controller
     public function LandingComponent()
     {
         $landingComponent = LandingContents::find(6);
-        return response()->json($landingComponent);
+        return response()->json([$landingComponent]);
     }
 }

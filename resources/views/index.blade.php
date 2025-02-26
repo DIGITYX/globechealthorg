@@ -222,9 +222,6 @@
                 </video>
             </div>
         </div>
-        <div class="container-fluid p-5">
-
-        </div>
     </main>
     {{--main content end--}}
 

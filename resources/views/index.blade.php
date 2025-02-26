@@ -44,8 +44,10 @@
         }
 
         #social .swiper-slide {
-            text-align: center;
-            background: #fff;
+            height: calc((100% - 180px) / 2) !important;
+        }
+
+        #social .swiper-slide img {
             height: calc((100% - 180px) / 2) !important;
         }
 
@@ -303,13 +305,17 @@
                     </div>
                     <div class="swiper Gallery">
                         <div class="swiper-wrapper">
-                            @forelse($socialComponent as $item)
                             <div class="swiper-slide shadow-sm rounded-2">
-                                <img src="" alt="" class="img-fluid">
+                                <img src="{{ asset('assets/images/logo.png') }}" alt="test">
                             </div>
-                            @empty
-                            <div class="swiper-slide shadow-sm rounded-2">Slide 1</div>
-                            @endforelse
+                            <div class="swiper-slide shadow-sm rounded-2">Slide 2</div>
+                            <div class="swiper-slide shadow-sm rounded-2">Slide 3</div>
+                            <div class="swiper-slide shadow-sm rounded-2">Slide 4</div>
+                            <div class="swiper-slide shadow-sm rounded-2">Slide 5</div>
+                            <div class="swiper-slide shadow-sm rounded-2">Slide 6</div>
+                            <div class="swiper-slide shadow-sm rounded-2">Slide 7</div>
+                            <div class="swiper-slide shadow-sm rounded-2">Slide 8</div>
+                            <div class="swiper-slide shadow-sm rounded-2">Slide 9</div>
                         </div>
                     </div>
                 </div>

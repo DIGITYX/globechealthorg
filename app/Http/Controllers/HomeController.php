@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\CampusContents;
+use App\Models\CourseContent;
 use App\Models\LandingContents;
 use App\Models\NoticeContent;
 use Illuminate\Http\Request;
@@ -30,5 +31,11 @@ class HomeController extends Controller
     {
         $landingNotice = NoticeContent::all();
         return response()->json($landingNotice);
+    }
+
+    public function LandingCourse()
+    {
+        $landingCourse = CourseContent::all();
+        return response()->json($landingCourse);
     }
 }

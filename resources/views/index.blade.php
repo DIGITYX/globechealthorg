@@ -345,48 +345,8 @@
                     </div>
                     <div class="row our-courses">
                         <div class="col p-2 pb-4">
-                            <div class="card rounded-2 overflow-hidden shadow p-2" style="height: 55vh; background-color: #7a020224; border: 1px solid #7a020254;">
-                                <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
-                                <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply Now</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col p-2 pb-4">
-                            <div class="card rounded-2 overflow-hidden shadow p-2" style="height: 55vh; background-color: #7a020224; border: 1px solid #7a020254;">
-                                <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
-                                <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply Now</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col p-2 pb-4">
-                            <div class="card rounded-2 overflow-hidden shadow p-2" style="height: 55vh; background-color: #7a020224; border: 1px solid #7a020254;">
-                                <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
-                                <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply Now</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col p-2 pb-4">
-                            <div class="card rounded-2 overflow-hidden shadow p-2" style="height: 55vh; background-color: #7a020224; border: 1px solid #7a020254;">
-                                <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
-                                <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply Now</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col p-2 pb-4">
-                            <div class="card rounded-2 overflow-hidden shadow p-2" style="height: 55vh; background-color: #7a020224; border: 1px solid #7a020254;">
-                                <img src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
-                                <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply Now</a>
-                                </div>
+                            <div class="card rounded-2 overflow-hidden shadow p-2 trending-courses-view" style="height: 55vh; background-color: #7a020224; border: 1px solid #7a020254;">
+                                
                             </div>
                         </div>
                     </div>
@@ -1274,6 +1234,23 @@
                     '<p>No content found.</p>';
 
                 $('.notice-body').html(content);
+            }).fail(() => alert('An error occurred while fetching data.'));
+
+            $.get('{{ route("fetch-landing-course") }}', (response) => {
+                const content = response.length ?
+                    response.map((item) => {
+                        const CourseImg = '{{ url("storage/app/public") }}/' + item.course_img;
+                        return `
+                            <img src="${CourseImg}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="${item.course_img_tags}">
+                            <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: #7a0202;">
+                                <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
+                                <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply Now</a>
+                            </div>
+                            `;
+                    }).join('') :
+                    '<p>No content found.</p>';
+
+                $('.trending-courses-view').html(content);
             }).fail(() => alert('An error occurred while fetching data.'));
 
 

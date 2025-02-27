@@ -6,6 +6,7 @@ use App\Models\CampusContents;
 use App\Models\CourseContent;
 use App\Models\LandingContents;
 use App\Models\NoticeContent;
+use App\Models\YoutubeContent;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -19,7 +20,8 @@ class HomeController extends Controller
             }
         });
         $landingCourses = CourseContent::all();
-        return view('index', compact('socialComponents', 'landingCourses'));
+        $landingVideos = YoutubeContent::all();
+        return view('index', compact('socialComponents', 'landingCourses', 'landingVideos'));
     }
 
     public function LandingComponent()

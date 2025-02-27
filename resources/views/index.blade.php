@@ -383,6 +383,15 @@
                     <div class="col-md-10">
                         <div class="card-body p-0">
                             <div class="row videos">
+                                @forelse($landingVideos as $video)
+                                <div class="col px-2" style="padding-top: .6vh;">
+                                    <div class="card border-0 bg-transparent shadow-sm no-radius">
+                                        <div class="card-body p-0">
+                                            <img src="{{ url('storage/app/public'). '/' . $video->video_img }}" alt="{{ $video->video_img_tag }}">
+                                        </div>
+                                    </div>
+                                </div>
+                                @empty
                                 <div class="col px-2" style="padding-top: .6vh;">
                                     <div class="card border-0 bg-transparent shadow-sm no-radius">
                                         <div class="card-body p-0">
@@ -390,34 +399,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col px-2" style="padding-top: .6vh;">
-                                    <div class="card border-0 bg-transparent shadow-sm no-radius">
-                                        <div class="card-body p-0">
-                                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="youtube-images">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col px-2" style="padding-top: .6vh;">
-                                    <div class="card border-0 bg-transparent shadow-sm no-radius">
-                                        <div class="card-body p-0">
-                                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="youtube-images">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col px-2" style="padding-top: .6vh;">
-                                    <div class="card border-0 bg-transparent shadow-sm no-radius">
-                                        <div class="card-body p-0">
-                                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="youtube-images">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col px-2" style="padding-top: .6vh;">
-                                    <div class="card border-0 bg-transparent shadow-sm no-radius">
-                                        <div class="card-body p-0">
-                                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="youtube-images">
-                                        </div>
-                                    </div>
-                                </div>
+                                @endforelse
                             </div>
                         </div>
                     </div>

@@ -1217,7 +1217,11 @@
                                     <div class="d-flex justify-content-center align-items-center">
                                         <div class="d-grid gap-2 d-md-block">
                                             <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#update-modal"><i class="bi bi-pencil-square"></i></button>
-                                            <button data-id="${item.id}" class="btn web-btn-3 fze campus-img-btn-delete" type="button"><i class="bi bi-trash"></i></button>
+                                            <form action="{{ route('delete-campus-content', ${item.id}) }}" method="POST" class="campus-img-delete">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
+                                            </form>
                                             <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#show-modal"><i class="bi bi-info-circle"></i></button>
                                         </div>
                                     </div>
@@ -1412,35 +1416,46 @@
             }, 1000);
 
 
-            $(document).on('click', '.campus-img-btn-delete', function() {
-                const id = $(this).data('id');
+            $(document).on('submit', '.campus-img-delete', function(e) {
+                e.preventDefault();
+                let form = $(this);
+                let url = form.attr('action');
 
-                if (confirm('Are you sure you want to delete this campus content?')) {
-                    $.post({
-                        url: '{{ route("delete-campus-content") }}',
-                        data: {
-                            id: id,
-                            _token: '{{ csrf_token() }}'
-                        },
-                        success: function(response) {
-                            if (response.success) {
-                                alert(response.message);
-                                $(this).closest('tr').remove();
-                            } else {
-                                alert(response.message);
-                            }
-                        },
-                        error: function() {
-                            alert('An error occurred while deleting the content.');
+                $.ajax({
+                    url: url,
+                    type: "DELETE",
+                    data: form.serialize(),
+                    success: function(response) {
+                        if (response.success) {
+                            let toastHtml = `
+                                <div class="toast-container position-fixed bottom-0 end-0 p-3">
+                                    <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+                                        <strong class="me-auto">Success!</strong>
+                                        <small>11 mins ago</small>
+                                        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body">
+                                        ${response.message}
+                                        </div>
+                                    </div>
+                                </div> `;
+                            $('body').append(toastHTML);
+                            let toast = new bootstrap.Toast(document.getElementById('liveToast'));
+                            toast.show();
+                            form.closest('tr').remove();
                         }
-                    });
-                }
+                    },
+                    error: function(response) {
+                        $('.show-result-viewgallery-table').html(`                        
+                            <div class="alert alert-danger fs-5 alert-dismissible fade show" role="alert">
+                                <strong>${response.error}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>                        
+                        `);
+                    }
+                });
             });
-
-
-
-
-
         });
     </script>
     @endsection

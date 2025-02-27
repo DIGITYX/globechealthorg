@@ -20,7 +20,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('update-landing-content', 'UpdateLandingContent')->name('update-landing-content');
         Route::post('create-campus-content', 'CreateCampusContent')->name('create-campus-content');
         Route::get('fetch-campus-content', 'FetchCampusContent')->name('fetch-campus-content');
-        Route::post('delete-campus-content', 'DeleteCampusContent')->name('delete-campus-content');
+        Route::delete('delete-campus-content/{id}', 'DeleteCampusContent')->name('delete-campus-content');
         Route::post('create-notice-content', 'CreatenoticeContent')->name('create-notice-content');
         Route::get('fetch-notice-content', 'FetchNoticeContent')->name('fetch-notice-content');
         Route::post('create-course-content', 'CreatecourseContent')->name('create-course-content');

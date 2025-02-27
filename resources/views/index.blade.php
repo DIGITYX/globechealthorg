@@ -779,8 +779,8 @@
                 <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden" style="background-color: #fff3e3;">
                     <img src="{{ url('storage/app/public'). '/' . $blog->blog_image }}" class="card-img-top blogs-img" alt="{{ $blog->blog_title }}" title="{{ $blog->blog_content }}">
                     <div class="card-body">
-                        <h5 class="card-title font-500 main-font">{{ $blog->blog_title }}</h5>
-                        <p class="card-text main-font">{{ $blog->blog_content }}</p>
+                        <h5 class="card-title font-500 main-font text-capitalize">{{ $blog->blog_title }}</h5>
+                        <p class="card-text main-font text-capitalize">{{ $blog->blog_content }}</p>
                     </div>
                     <div class="card-footer">
                         <small class="opacity-50 main-font">Last updated 3 mins ago</small>

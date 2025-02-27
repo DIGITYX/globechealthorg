@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BlogsContent;
 use App\Models\CampusContents;
 use App\Models\CourseContent;
 use App\Models\LandingContents;
@@ -20,8 +21,8 @@ class HomeController extends Controller
                 $socialComponents[] = $socialComponent;
             }
         });
-        $landingCourses = CourseContent::all();
-        $landingVideos = YoutubeContent::all();
+        $landingCourses = CourseContent::orderBy('id', 'desc')->get();
+        $landingVideos = YoutubeContent::orderBy('id', 'desc')->get();
         $landingTraingpartner = [];
         PlacementpartnerContent::chunk(8, function ($chunk) use (&$landingTraingpartner){
             foreach ($chunk as $partner) {
@@ -29,7 +30,8 @@ class HomeController extends Controller
             }
         });
         $landingmember = MemberContent::all();
-        return view('index', compact('socialComponents', 'landingCourses', 'landingVideos', 'landingTraingpartner', 'landingmember'));
+        $landingblogs = BlogsContent::orderBy('id', 'desc')->take(3)->get();
+        return view('index', compact('socialComponents', 'landingCourses', 'landingVideos', 'landingTraingpartner', 'landingmember', 'landingblogs'));
     }
 
     public function LandingComponent()

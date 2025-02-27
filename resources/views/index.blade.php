@@ -775,6 +775,18 @@
         <div class="container-fluid p-5 pt-3">
             <h2 class="fw-bold fze-4 main-font text-center text-capitalize">latest blogs</h2>
             <div class="card-group mt-5 px-5">
+                @forelse($landingblogs as $blog)
+                <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden" style="background-color: #fff3e3;">
+                    <img src="{{ url('storage/app/public'). '/' . $blog->blog_image }}" class="card-img-top blogs-img" alt="{{ $blog->blog_title }}" title="{{ $blog->blog_content }}">
+                    <div class="card-body">
+                        <h5 class="card-title font-500 main-font">{{ $blog->blog_title }}</h5>
+                        <p class="card-text main-font">{{ $blog->blog_content }}</p>
+                    </div>
+                    <div class="card-footer">
+                        <small class="opacity-50 main-font">Last updated 3 mins ago</small>
+                    </div>
+                </div>
+                @empty
                 <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden" style="background-color: #fff3e3;">
                     <img src="https://cdn-front.freepik.com/images/ai/image-generator/gallery/magnific-cat.webp" class="card-img-top blogs-img" alt="">
                     <div class="card-body">
@@ -785,36 +797,7 @@
                         <small class="opacity-50 main-font">Last updated 3 mins ago</small>
                     </div>
                 </div>
-                <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden" style="background-color: #fff3e3;">
-                    <img src="https://cdn-front.freepik.com/images/ai/image-generator/gallery/magnific-cat.webp" class="card-img-top blogs-img" alt="">
-                    <div class="card-body">
-                        <h5 class="card-title font-500 main-font">Card title</h5>
-                        <p class="card-text main-font">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <div class="card-footer">
-                        <small class="opacity-50 main-font">Last updated 3 mins ago</small>
-                    </div>
-                </div>
-                <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden" style="background-color: #fff3e3;">
-                    <img src="https://cdn-front.freepik.com/images/ai/image-generator/gallery/magnific-cat.webp" class="card-img-top blogs-img" alt="">
-                    <div class="card-body">
-                        <h5 class="card-title font-500 main-font">Card title</h5>
-                        <p class="card-text main-font">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <div class="card-footer">
-                        <small class="opacity-50 main-font">Last updated 3 mins ago</small>
-                    </div>
-                </div>
-                <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden" style="background-color: #fff3e3;">
-                    <img src="https://cdn-front.freepik.com/images/ai/image-generator/gallery/magnific-cat.webp" class="card-img-top blogs-img" alt="">
-                    <div class="card-body">
-                        <h5 class="card-title font-500 main-font">Card title</h5>
-                        <p class="card-text main-font">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <div class="card-footer">
-                        <small class="opacity-50 main-font">Last updated 3 mins ago</small>
-                    </div>
-                </div>
+                @endforelse
             </div>
             <div class="d-flex justify-content-center align-items-center mt-5">
                 <a href="javascrpt:void(0)" class="btn shadow-none border-0 web-btn-2 px-4 py-2 fze font-500">View more<i class="fa-solid fa-plus ms-2"></i></a>

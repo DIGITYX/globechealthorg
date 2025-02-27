@@ -417,31 +417,35 @@
             <div class="card border-0 py-2 shadow-sm" style="background-color: #7a0202; margin-bottom: 4vh;">
                 <div class="card-body">
                     <div class="d-flex justify-content-center align-items-center">
-                        <h2 class="fw-bold fze-4 second-font text-capitalize">our training and placement partners</h2>
+                        <h2 class="fw-bold fze-4 second-font text-capitalize">Our Training and Placement Partners</h2>
                     </div>
                 </div>
             </div>
-            @foreach(collect($landingTraingpartner)->chunk(8) as $index => $chunk)
-            <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
-                <div class="row">
-                    @foreach($chunk as $partner)
-                    <div class="col-md-3 pe-5 py-3">
-                        <div class="card border-0 bg-transparent">
-                            <div class="card-body">
-                                <img src="{{ url('storage/app/public'). '/' . $partner->partner_img }}" alt="{{ $partner->partner_name }}" class="rounded-2 shadow-sm">
+            <div id="carouselExampleFade" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    @foreach(collect($landingTraingpartner)->chunk(8) as $index => $chunk)
+                    <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
+                        <div class="row">
+                            @foreach($chunk as $partner)
+                            <div class="col-md-3 pe-5 py-3">
+                                <div class="card border-0 bg-transparent">
+                                    <div class="card-body">
+                                        <img src="{{ url('storage/app/public'). '/' . $partner->partner_img }}" alt="{{ $partner->partner_name }}" class="rounded-2 shadow-sm">
+                                    </div>
+                                </div>
                             </div>
+                            @endforeach
                         </div>
                     </div>
                     @endforeach
                 </div>
             </div>
-            @endforeach
-
             <div class="d-flex justify-content-center align-items-center mt-5">
-                <a href="javascrpt:void(0)" class="btn shadow-none border-0 web-btn-2 px-4 py-2 fze font-500">View all partner's<i class="fa-solid fa-plus ms-2"></i></a>
+                <a href="javascript:void(0)" class="btn shadow-none border-0 web-btn-2 px-4 py-2 fze font-500">View All Partners<i class="fa-solid fa-plus ms-2"></i></a>
             </div>
         </div>
     </section>
+
     {{--training and placement partners--}}
 
     {{--recognitionmembership start--}}

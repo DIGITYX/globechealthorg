@@ -1414,7 +1414,7 @@
 
             $(document).on('click', '.campus-img-btn-delete', function() {
 
-                console.log($(this).data());
+                console.log($(this).data('id'));
             });
 
 

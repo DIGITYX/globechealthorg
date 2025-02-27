@@ -421,25 +421,22 @@
                     </div>
                 </div>
             </div>
-            <div id="carouselExampleFade" class="carousel slide carousel-fade" data-bs-ride="carousel">
-                <div class="carousel-inner">
-                    @foreach(collect($landingTraingpartner)->chunk(8) as $chunk)
-                    <div class="carousel-item">
-                        <div class="row">
-                            @foreach($chunk as $partner)
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ url('storage/app/public'). '/' . $partner->partner_img }}" alt="{{ $partner->partner_name }}" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
+            @foreach(collect($landingTraingpartner)->chunk(8) as $index => $chunk)
+            <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
+                <div class="row">
+                    @foreach($chunk as $partner)
+                    <div class="col-md-3 pe-5 py-3">
+                        <div class="card border-0 bg-transparent">
+                            <div class="card-body">
+                                <img src="{{ url('storage/app/public'). '/' . $partner->partner_img }}" alt="{{ $partner->partner_name }}" class="rounded-2 shadow-sm">
                             </div>
-                            @endforeach
                         </div>
                     </div>
                     @endforeach
                 </div>
             </div>
+            @endforeach
+
             <div class="d-flex justify-content-center align-items-center mt-5">
                 <a href="javascrpt:void(0)" class="btn shadow-none border-0 web-btn-2 px-4 py-2 fze font-500">View all partner's<i class="fa-solid fa-plus ms-2"></i></a>
             </div>

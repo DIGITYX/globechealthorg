@@ -31,7 +31,15 @@ class HomeController extends Controller
         });
         $landingmember = MemberContent::all();
         $landingblogs = BlogsContent::orderBy('id', 'desc')->take(3)->get();
-        return view('index', compact('socialComponents', 'landingCourses', 'landingVideos', 'landingTraingpartner', 'landingmember', 'landingblogs'));
+        $text = $landingblogs->blog_content;
+        $wordCount = str_word_count($text);
+        if ($wordCount > 25) {
+            $words = str_word_count($text, 1);
+            $truncatedText = implode(' ', array_slice($words, 0, 25)) . '...';
+        } else {
+            $truncatedText = $text;
+        }
+        return view('index', compact('socialComponents', 'landingCourses', 'landingVideos', 'landingTraingpartner', 'landingmember', 'landingblogs', 'truncatedText'));
     }
 
     public function LandingComponent()

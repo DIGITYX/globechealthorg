@@ -1217,7 +1217,7 @@
                                     <div class="d-flex justify-content-center align-items-center">
                                         <div class="d-grid gap-2 d-md-block">
                                             <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#update-modal"><i class="bi bi-pencil-square"></i></button>
-                                            <button data-id="${item.id}" class="btn web-btn-3 fze" type="button"><i class="bi bi-trash"></i></button>
+                                            <button data-id="${item.id}" class="btn web-btn-3 fze campus-img-btn-delete" type="button"><i class="bi bi-trash"></i></button>
                                             <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#show-modal"><i class="bi bi-info-circle"></i></button>
                                         </div>
                                     </div>
@@ -1411,6 +1411,11 @@
 
             }, 1000);
 
+
+            $(document).on('click', '.campus-img-btn-delete', function() {
+
+                console.log($(this).data());
+            });
 
 
         });

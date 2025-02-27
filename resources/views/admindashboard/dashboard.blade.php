@@ -352,7 +352,7 @@
                                                     </table>
                                                 </div>
                                             </div>
-                                            <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 32vh; overflow-y: scroll;">
+                                            <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 25vh; overflow-y: scroll;">
                                                 <div class="card-body">
                                                     <table id="youtube-videos-content-view-data-table" class="table table-bordered table-striped table-hover">
                                                         <tbody>

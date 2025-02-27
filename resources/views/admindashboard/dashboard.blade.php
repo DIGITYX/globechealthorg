@@ -1205,7 +1205,7 @@
                     const content = response.length ?
                         response.map((item, index) => {
                             const campusImgUrl = '{{ url("storage/app/public") }}/' + item.campus_img;
-
+                            const deleteUrl = '{{ route("delete-campus-content", ":id") }}'.replace(':id', item.id);
                             return `
                                 <tr>
                                     <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">${index + 1}</th>
@@ -1217,7 +1217,7 @@
                                     <div class="d-flex justify-content-center align-items-center">
                                         <div class="d-grid gap-2 d-md-block">
                                             <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#update-modal"><i class="bi bi-pencil-square"></i></button>
-                                            <form action="{{ route('delete-campus-content', ${item.id}) }}" method="POST" class="campus-img-delete">
+                                            <form action="${deleteUrl}" method="POST" class="campus-img-delete">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>

@@ -6,8 +6,8 @@ use App\Models\CampusContents;
 use App\Models\CourseContent;
 use App\Models\LandingContents;
 use App\Models\NoticeContent;
+use App\Models\PlacementpartnerContent;
 use App\Models\YoutubeContent;
-use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
@@ -21,7 +21,13 @@ class HomeController extends Controller
         });
         $landingCourses = CourseContent::all();
         $landingVideos = YoutubeContent::all();
-        return view('index', compact('socialComponents', 'landingCourses', 'landingVideos'));
+        $landingTraingpartner = [];
+        PlacementpartnerContent::chunk(8, function ($chunk) use (&$landingTraingpartner){
+            foreach ($chunk as $partner) {
+                $landingTraingpartner[] = $partner;
+            }
+        });
+        return view('index', compact('socialComponents', 'landingCourses', 'landingVideos', 'landingTraingpartner'));
     }
 
     public function LandingComponent()

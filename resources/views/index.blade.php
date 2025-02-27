@@ -423,186 +423,21 @@
             </div>
             <div id="carouselExampleFade" class="carousel slide carousel-fade" data-bs-ride="carousel">
                 <div class="carousel-inner">
-                    <div class="carousel-item active">
-                        <div class="row">
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    @foreach(collect($landingTraingpartner)->chunk(8) as $chunk)
                     <div class="carousel-item">
                         <div class="row">
+                            @foreach($chunk as $partner)
                             <div class="col-md-3 pe-5 py-3">
                                 <div class="card border-0 bg-transparent">
                                     <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
+                                        <img src="{{ url('storage/app/public'). '/' . $partner->partner_img }}" alt="{{ $partner->partner_name }}" class="rounded-2 shadow-sm">
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
                     </div>
-                    <div class="carousel-item">
-                        <div class="row">
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 pe-5 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 py-3">
-                                <div class="card border-0 bg-transparent">
-                                    <div class="card-body">
-                                        <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="placement-partner" class="rounded-2 shadow-sm">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
             </div>
             <div class="d-flex justify-content-center align-items-center mt-5">

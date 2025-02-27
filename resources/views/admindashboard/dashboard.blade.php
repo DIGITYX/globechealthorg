@@ -330,7 +330,7 @@
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="website-youtube-videos-url" class="form-label fze main-font font-500">Videos Url</label>
-                                                    <textarea class="form-control shadow-none fze main-font" id="website-youtube-videos-url" rows="3" name="website-youtube-videos-url"></textarea>
+                                                    <input class="form-control shadow-none fze main-font" id="website-youtube-videos-url" name="website-youtube-videos-url">
                                                 </div>
                                                 <div class="mb-5">
                                                     <label for="website-video-image" class="form-label fze main-font font-500">Videos Image</label>

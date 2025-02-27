@@ -1413,8 +1413,9 @@
 
 
             $(document).on('click', '.campus-img-btn-delete', function() {
-
-                console.log($(this).data('id'));
+                const id = $(this).data('id');
+                const ImgTagLine = $(this).closest('td').text();
+                console.log(ImgTagLine);
             });
 
 

@@ -1414,13 +1414,31 @@
 
             $(document).on('click', '.campus-img-btn-delete', function() {
                 const id = $(this).data('id');
-                const ImgTagLine = $(this).closest('tr').eq(0).find('td').text();
-
-                // Trim leading/trailing spaces and reduce multiple spaces to a single space
                 const cleanedImgTagLine = ImgTagLine.trim().replace(/\s+/g, ' ');
 
-                console.log(cleanedImgTagLine);
+                if (confirm('Are you sure you want to delete this campus content?')) {
+                    $.post({
+                        url: '{{ route("delete-campus-content") }}',
+                        data: {
+                            id: id,
+                            _token: '{{ csrf_token() }}'
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                alert(response.message);
+                                $(this).closest('tr').remove();
+                            } else {
+                                alert(response.message);
+                            }
+                        },
+                        error: function() {
+                            alert('An error occurred while deleting the content.');
+                        }
+                    });
+                }
             });
+
+
 
 
 

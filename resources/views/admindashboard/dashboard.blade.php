@@ -1413,8 +1413,7 @@
                 }).fail(() => alert('An error occurred while fetching data.'));
 
             }, 1000);
-
-
+            
             $(document).on('submit', '.campus-img-delete', function(e) {
                 e.preventDefault();
                 let form = $(this);

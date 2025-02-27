@@ -1222,7 +1222,6 @@
                                             @method('DELETE')
                                             <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
                                         </form>
-                                        <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#show-modal"><i class="bi bi-info-circle"></i></button>
                                     </div>
                                     </td>
                                 </tr>
@@ -1413,7 +1412,7 @@
                 }).fail(() => alert('An error occurred while fetching data.'));
 
             }, 1000);
-            
+
             $(document).on('submit', '.campus-img-delete', function(e) {
                 e.preventDefault();
                 let form = $(this);

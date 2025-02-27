@@ -445,7 +445,6 @@
             </div>
         </div>
     </section>
-
     {{--training and placement partners--}}
 
     {{--recognitionmembership start--}}

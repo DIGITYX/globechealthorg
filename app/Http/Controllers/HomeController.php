@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CampusContents;
 use App\Models\CourseContent;
 use App\Models\LandingContents;
+use App\Models\MemberContent;
 use App\Models\NoticeContent;
 use App\Models\PlacementpartnerContent;
 use App\Models\YoutubeContent;
@@ -27,7 +28,8 @@ class HomeController extends Controller
                 $landingTraingpartner[] = $partner;
             }
         });
-        return view('index', compact('socialComponents', 'landingCourses', 'landingVideos', 'landingTraingpartner'));
+        $landingmember = MemberContent::all();
+        return view('index', compact('socialComponents', 'landingCourses', 'landingVideos', 'landingTraingpartner', 'landingmember'));
     }
 
     public function LandingComponent()

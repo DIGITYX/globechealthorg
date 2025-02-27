@@ -12,6 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('video_img_tag')->nullable();
             $table->string('video_img')->nullable();
+            $table->string('video_url')->nullable();
         });
     }
 

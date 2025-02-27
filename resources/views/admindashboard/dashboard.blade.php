@@ -328,6 +328,10 @@
                                                     <label for="website-youtube-videos-images-tags" class="form-label fze main-font font-500">Videos Image Tags</label>
                                                     <textarea class="form-control shadow-none fze main-font" id="website-youtube-videos-images-tags" rows="3" name="website-youtube-videos-images-tags"></textarea>
                                                 </div>
+                                                <div class="mb-3">
+                                                    <label for="website-youtube-videos-url" class="form-label fze main-font font-500">Videos Url</label>
+                                                    <textarea class="form-control shadow-none fze main-font" id="website-youtube-videos-url" rows="3" name="website-youtube-videos-url"></textarea>
+                                                </div>
                                                 <div class="mb-5">
                                                     <label for="website-video-image" class="form-label fze main-font font-500">Videos Image</label>
                                                     <input class="form-control shadow-none fze main-font" type="file" id="website-video-image" name="website-video-image" accept=".png,.jpg,.jpeg">
@@ -348,7 +352,7 @@
                                                     </table>
                                                 </div>
                                             </div>
-                                            <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 35vh; overflow-y: scroll;">
+                                            <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 32vh; overflow-y: scroll;">
                                                 <div class="card-body">
                                                     <table id="youtube-videos-content-view-data-table" class="table table-bordered table-striped table-hover">
                                                         <tbody>
@@ -929,8 +933,9 @@
                 e.preventDefault();
                 let formData = new FormData(this);
                 const Videostags = $(this).find('#website-youtube-videos-images-tags').val();
+                const VideosUrl = $(this).find('#website-youtube-videos-url').val();
                 const Videosimg = $(this).find('#website-video-image')[0].files[0];
-                if (Videostags == '' || !Videosimg) {
+                if (Videostags == '' || VideosUrl == '' || !Videosimg) {
                     $(this).find('.youtube-videos-content-view-data-form-result').html(`
                     
                     <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">

@@ -13,5 +13,6 @@ class YoutubeContent extends Model
     protected $fillable = [
         'video_img_tag',
         'video_img',
+        'video_url'
     ];
 }

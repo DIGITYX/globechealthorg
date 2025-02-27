@@ -780,7 +780,7 @@
                     <img src="{{ url('storage/app/public'). '/' . $blog->blog_image }}" class="card-img-top blogs-img" alt="{{ $blog->blog_title }}" title="{{ $blog->blog_content }}">
                     <div class="card-body">
                         <h5 class="card-title font-500 main-font text-capitalize">{{ $blog->blog_title }}</h5>
-                        <p class="card-text main-font text-capitalize">{{ $truncatedText }}</p>
+                        <p class="card-text main-font text-capitalize">{{ $blog->truncated_text }}</p>
                     </div>
                     <div class="card-footer">
                         <small class="opacity-50 main-font">Last updated 3 mins ago</small>
@@ -800,10 +800,11 @@
                 @endforelse
             </div>
             <div class="d-flex justify-content-center align-items-center mt-5">
-                <a href="javascrpt:void(0)" class="btn shadow-none border-0 web-btn-2 px-4 py-2 fze font-500">View more<i class="fa-solid fa-plus ms-2"></i></a>
+                <a href="javascript:void(0)" class="btn shadow-none border-0 web-btn-2 px-4 py-2 fze font-500">View more<i class="fa-solid fa-plus ms-2"></i></a>
             </div>
         </div>
     </section>
+
     {{--latest-blogs--}}
 
     {{--login-pannel modal--}}

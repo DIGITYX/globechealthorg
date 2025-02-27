@@ -37,11 +37,12 @@ class HomeController extends Controller
                 $blogwords = str_word_count($singleblog, 1);
                 $truncatedText = implode(' ', array_slice($blogwords, 0, 25)) . '...';
             }else{
-                $truncatedText = $singleblog;
+                $truncatedText = $singleblog->blog_content;
             }
+            $singleblog->truncated_text = $truncatedText;
             return $truncatedText;
         });
-        return view('index', compact('socialComponents', 'landingCourses', 'landingVideos', 'landingTraingpartner', 'landingmember', 'landingblogs', 'truncatedText'));
+        return view('index', compact('socialComponents', 'landingCourses', 'landingVideos', 'landingTraingpartner', 'landingmember', 'landingblogs'));
     }
 
     public function LandingComponent()

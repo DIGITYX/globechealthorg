@@ -227,6 +227,7 @@
                                                 </div>
                                             </div>
                                             <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 35vh; overflow-y: scroll;">
+                                                <div class="show-result-images-content-view-data"></div>
                                                 <div class="card-body">
                                                     <table id="campus-images-content-view-data-table" class="table table-bordered table-striped table-hover">
                                                         <tbody>
@@ -1427,29 +1428,18 @@
                     data: form.serialize(),
                     success: function(response) {
                         if (response.success) {
-                            let toastHtml = `
-                                <div class="toast-container position-fixed bottom-0 end-0 p-3">
-                                    <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
-                                        <div class="toast-header">
-                                        <strong class="me-auto">Success!</strong>
-                                        <small>11 mins ago</small>
-                                        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
-                                        </div>
-                                        <div class="toast-body">
-                                        ${response.message}
-                                        </div>
-                                    </div>
-                                </div> `;
-                            $('body').append(toastHTML);
-                            let toast = new bootstrap.Toast(document.getElementById('liveToast'));
-                            toast.show();
-                            form.closest('tr').remove();
+                            $('.show-result-images-content-view-data').html(`                        
+                                <div class="alert alert-danger fs-5 alert-dismissible fade show" role="alert">
+                                    <strong>${response.message}</strong>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>                        
+                            `);                 
                         }
                     },
                     error: function(response) {
-                        $('.show-result-viewgallery-table').html(`                        
+                        $('.show-result-images-content-view-data').html(`                        
                             <div class="alert alert-danger fs-5 alert-dismissible fade show" role="alert">
-                                <strong>${response.error}</strong>
+                                <strong>${response.message}</strong>
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>                        
                         `);

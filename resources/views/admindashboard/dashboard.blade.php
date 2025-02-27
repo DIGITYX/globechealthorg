@@ -1218,11 +1218,13 @@
                                     <div class="d-flex justify-content-center align-items-center">
                                         <div class="d-grid gap-2 d-md-block">
                                             <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#update-modal"><i class="bi bi-pencil-square"></i></button>
-                                            <form action="${deleteUrl}" method="POST" class="campus-img-delete">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
-                                            </form>
+                                            <div>
+                                                <form action="${deleteUrl}" method="POST" class="campus-img-delete">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
+                                                </form>
+                                            </div>
                                             <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#show-modal"><i class="bi bi-info-circle"></i></button>
                                         </div>
                                     </div>

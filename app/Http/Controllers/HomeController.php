@@ -39,6 +39,7 @@ class HomeController extends Controller
             }else{
                 $truncatedText = $singleblog;
             }
+            return $truncatedText;
         });
         return view('index', compact('socialComponents', 'landingCourses', 'landingVideos', 'landingTraingpartner', 'landingmember', 'landingblogs', 'truncatedText'));
     }

@@ -456,6 +456,15 @@
                 </div>
             </div>
             <div class="row recognition">
+                @forelse($landingmember as $member)
+                <div class="col p-3">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
+                            <img src="{{ url('storage/app/public'). '/' . $member->member_img }}" alt="{{ $member->member_name }}">
+                        </div>
+                    </div>
+                </div>
+                @empty
                 <div class="col p-3">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body p-0">
@@ -463,41 +472,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col p-3">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body p-0">
-                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="recognition-images">
-                        </div>
-                    </div>
-                </div>
-                <div class="col p-3">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body p-0">
-                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="recognition-images">
-                        </div>
-                    </div>
-                </div>
-                <div class="col p-3">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body p-0">
-                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="recognition-images">
-                        </div>
-                    </div>
-                </div>
-                <div class="col p-3">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body p-0">
-                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="recognition-images">
-                        </div>
-                    </div>
-                </div>
-                <div class="col p-3">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body p-0">
-                            <img src="{{ asset('assets/images/U7ju9Noy5tI-MQ.jpg') }}" alt="recognition-images">
-                        </div>
-                    </div>
-                </div>
+                @endforelse
             </div>
         </div>
     </section>

@@ -227,9 +227,9 @@
                                                 </div>
                                             </div>
                                             <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 35vh; overflow-y: scroll;">
-                                                <div class="show-result-images-content-view-data"></div>
                                                 <div class="card-body">
                                                     <table id="campus-images-content-view-data-table" class="table table-bordered table-striped table-hover">
+                                                        <div class="show-result-images-content-view-data"></div>
                                                         <tbody>
                                                         </tbody>
                                                     </table>
@@ -1428,7 +1428,7 @@
                     data: form.serialize(),
                     success: function(response) {
                         $('.show-result-images-content-view-data').html(`                        
-                            <div class="alert alert-danger fs-5 alert-dismissible fade show" role="alert">
+                            <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">
                                 <strong>${response.message}</strong>
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>                        
@@ -1436,7 +1436,7 @@
                     },
                     error: function(response) {
                         $('.show-result-images-content-view-data').html(`                        
-                            <div class="alert alert-danger fs-5 alert-dismissible fade show" role="alert">
+                            <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">
                                 <strong>${response.message}</strong>
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>                        

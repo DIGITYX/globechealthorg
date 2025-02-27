@@ -31,14 +31,15 @@ class HomeController extends Controller
         });
         $landingmember = MemberContent::all();
         $landingblogs = BlogsContent::orderBy('id', 'desc')->take(3)->get();
-        $text = $landingblogs->blog_content;
-        $wordCount = str_word_count($text);
-        if ($wordCount > 25) {
-            $words = str_word_count($text, 1);
-            $truncatedText = implode(' ', array_slice($words, 0, 25)) . '...';
-        } else {
-            $truncatedText = $text;
-        }
+        $landingblogs->map(function ($singleblog){
+            $blogcontent = str_word_count($singleblog);
+            if($blogcontent > 25){
+                $blogwords = str_word_count($singleblog, 1);
+                $truncatedText = implode(' ', array_slice($blogwords, 0, 25)) . '...';
+            }else{
+                $truncatedText = $singleblog;
+            }
+        });
         return view('index', compact('socialComponents', 'landingCourses', 'landingVideos', 'landingTraingpartner', 'landingmember', 'landingblogs', 'truncatedText'));
     }
 

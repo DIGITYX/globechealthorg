@@ -1414,7 +1414,6 @@
 
             $(document).on('click', '.campus-img-btn-delete', function() {
                 const id = $(this).data('id');
-                const cleanedImgTagLine = ImgTagLine.trim().replace(/\s+/g, ' ');
 
                 if (confirm('Are you sure you want to delete this campus content?')) {
                     $.post({

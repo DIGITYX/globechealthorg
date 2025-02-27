@@ -424,7 +424,7 @@
             <div id="carouselExampleFade" class="carousel slide carousel-fade" data-bs-ride="carousel">
                 <div class="carousel-inner">
                     @foreach(collect($landingTraingpartner)->chunk(8) as $index => $chunk)
-                    <div class="carousel-item {{ $index == 0 ? 'active' : '' }}" style="height: 50vh;">
+                    <div class="carousel-item {{ $index == 0 ? 'active' : '' }}" style="height: 45vh;">
                         <div class="row">
                             @foreach($chunk as $partner)
                             <div class="col-md-3 pe-5 py-3">

@@ -1427,14 +1427,12 @@
                     type: "DELETE",
                     data: form.serialize(),
                     success: function(response) {
-                        if (response.success) {
-                            $('.show-result-images-content-view-data').html(`                        
-                                <div class="alert alert-danger fs-5 alert-dismissible fade show" role="alert">
-                                    <strong>${response.message}</strong>
-                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                                </div>                        
-                            `);                 
-                        }
+                        $('.show-result-images-content-view-data').html(`                        
+                            <div class="alert alert-danger fs-5 alert-dismissible fade show" role="alert">
+                                <strong>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>                        
+                        `);
                     },
                     error: function(response) {
                         $('.show-result-images-content-view-data').html(`                        

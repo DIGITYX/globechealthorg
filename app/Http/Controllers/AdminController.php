@@ -175,13 +175,14 @@ class AdminController extends Controller
     {
         $getData = $request->validate([
             'website-youtube-videos-images-tags' => 'required|min:2',
-            'website-youtube-videos-url' => 'required|min:2',
+            'website-youtube-videos-url' => 'required|min:2|url',
             'website-video-image' => 'required|mimes:png,jpg,jpeg|max:250'
         ], [
             'website-youtube-videos-images-tags.required' => 'The video content is required!',
             'website-youtube-videos-images-tags.min' => 'The video content must be at least 2 characters long!',
-            'website-youtube-videos-url.required' => 'The video content is required!',
-            'website-youtube-videos-url.min' => 'The video content must be at least 2 characters long!',
+            'website-youtube-videos-url.required' => 'The video url is required!',
+            'website-youtube-videos-url.min' => 'The video url must be at least 2 characters long!',
+            'website-youtube-videos-url.url' => 'The video url must be valid url!',
             'website-video-image.required' => 'A video img file is required!',
             'website-video-image.mimes' => 'The video img must be an PNG, JPG, JPEG file!',
             'website-video-image.max' => 'The video Img file size must not exceed 250 KB!',

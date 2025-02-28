@@ -1483,6 +1483,9 @@
                 const UpdatecampusimgTagline = $(this).find('#update-campus-modal-firstinput').val();
                 const UpdatecampusImg = $(this).find('#update-campus-modal-secondinput')[0].files[0];
 
+                // Retrieve the campus ID from the modal's data attribute
+                const campusId = $('#update-campus-modal').data('id');
+
                 if (UpdatecampusimgTagline == '' || !UpdatecampusImg) {
                     $(this).find('.update-campus-modal-result').html(`
                         <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
@@ -1492,6 +1495,7 @@
                     `);
                     return;
                 }
+
                 if (UpdatecampusImg.size > 204800) {
                     $(this).find('.update-campus-modal-result').html(`
                         <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
@@ -1502,8 +1506,9 @@
                     return;
                 }
 
-                $.post({
-                    url: "{{ route('update-campus-content', ['id' => '__ID__']) }}".replace('__ID__', campusId),
+                // Send AJAX request with the campus ID in the URL
+                $.ajax({
+                    url: "{{ route('update-campus-content', ['id' => '__ID__']) }}".replace('__ID__', campusId), // Replace with the actual ID
                     method: 'POST',
                     data: formData,
                     processData: false,
@@ -1511,16 +1516,13 @@
                     success: function(response) {
                         if (response.status == 'success') {
                             $('#campus-images-content-view-data-form').find('.campus-images-content-view-data-form-result').html(`
-                            
-                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
-                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
-                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-                            
-                            `);
+                    <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                        <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
                             fetchCampusContent();
                         }
-
                     },
                     error: function(xhr, status, error) {
                         let errors = xhr.responseJSON.errors;
@@ -1531,16 +1533,15 @@
                             }
                         }
                         $('#campus-images-content-view-data-form').find('.campus-images-content-view-data-form-result').html(`
-                        
-                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
-                            <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                        
-                        `);
+                <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                    <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `);
                     }
                 });
             });
+
 
         });
     </script>

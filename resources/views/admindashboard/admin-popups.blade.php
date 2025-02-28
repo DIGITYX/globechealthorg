@@ -32,21 +32,3 @@
 
 <x-Adminmodals modalId="update-campus-modal" firstInputlabel="Campus image tagline" secondInputlabel="Campus image" />
 <x-Adminmodals modalId="update-notice-modal" firstInputlabel="Notice content" secondInputlabel="notice file" accept=".pdf" />
-
-<div class="modal fade" id="show-modal" tabindex="-1" aria-labelledby="show-modalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h1 class="modal-title fs-5" id="show-modalLabel">Show</h1>
-        <button type="button" class="btn-close shadow-none fze" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        ...
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline-dark shadow-none fze" data-bs-dismiss="modal"><i class="fa-solid fa-xmark"></i></button>
-        <button type="button" class="btn btn-outline-primary shadow-none fze">Save changes</button>
-      </div>
-    </div>
-  </div>
-</div>

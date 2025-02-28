@@ -1505,7 +1505,7 @@
                     return;
                 }
                 $.ajax({
-                    url: "{{ route('update-campus-content', ['id' => '__ID__']) }}".replace('__ID__', campusId), // Replace with the actual ID
+                    url: "{{ route('update-campus-content', ['id' => '__ID__']) }}".replace('__ID__', campusId),
                     method: 'POST',
                     data: formData,
                     processData: false,

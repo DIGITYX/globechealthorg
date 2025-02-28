@@ -7,7 +7,7 @@
                 <button type="button" class="btn-close shadow-none fze" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form @if($modalId)id="{{ $modalId }}-form" enctype="multipart/form-data">
+                <form @if($modalId)id="{{ $modalId }}-form"@endif enctype="multipart/form-data">
                     @csrf
                     <div @if($modalId)class="{{ $modalId }}-result" @endif></div>
                     <div class="mb-3">

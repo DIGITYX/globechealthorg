@@ -1,4 +1,4 @@
-@props(['modalId' => '', 'firstInputlabel' => '', 'secondInputlabel' => '', 'showResults' => ''])
+@props(['modalId' => '', 'firstInputlabel' => '', 'secondInputlabel' => '', 'showResults' => '', 'accept' => ''])
 <div class="modal fade" @if($modalId)id="{{ $modalId }}" @endif tabindex="-1" aria-labelledby="update-modalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -16,7 +16,7 @@
                     </div>
                     <div class="mb-3">
                         <label @if($secondInputlabel)for="{{ $modalId }}-secondinput" @endif class="form-label main-font fze text-capitalize">@if($secondInputlabel){{ $secondInputlabel }}@endif</label>
-                        <input type="file" class="form-control shadow-none main-font" @if($secondInputlabel)id="{{ $modalId }}-secondinput" @endif @if($secondInputlabel)name="{{ $modalId }}-secondinput" @endif>
+                        <input type="file" class="form-control shadow-none main-font" @if($secondInputlabel)id="{{ $modalId }}-secondinput" @endif @if($secondInputlabel)name="{{ $modalId }}-secondinput"@endif @if($accept)accept="{{ $accept }}"@endif>
                     </div>
                     <button type="submit" class="btn btn-outline-success float-end shadow-none">Save changes</button>
                 </form>

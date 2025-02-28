@@ -183,6 +183,20 @@ class AdminController extends Controller
         ]);
     }
 
+    public function DeleteNoticeContent($id)
+    {
+        try {
+            $deleteNoticecontent = NoticeContent::find($id);
+            if (!$deleteNoticecontent) {
+                return response()->json(['message' => 'Campus content not found.']);
+            }
+            $deleteNoticecontent->delete();
+            return response()->json(['message' => 'Campus content deleted successfully.']);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'An error occurred while deleting the content.']);
+        }
+    }
+
     public function FetchNoticeContent()
     {
         $fetchNoticecontent = NoticeContent::all();

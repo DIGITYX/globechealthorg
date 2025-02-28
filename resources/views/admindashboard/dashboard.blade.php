@@ -1245,7 +1245,7 @@
                     const content = response.length ?
                         response.map((item, index) => {
                             const NoticeFileUrl = '{{ url("storage/app/public") }}/' + item.notice_file;
-
+                            const deleteUrl = '{{ route("delete-notice-content", ":id") }}'.replace(':id', item.id);
                             return `
                                 <tr>
                                     <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">${index + 1}</th>
@@ -1255,11 +1255,12 @@
                                     </td>
                                     <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
                                     <div class="d-flex justify-content-center align-items-center">
-                                        <div class="d-grid gap-2 d-md-block">
-                                            <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#update-modal"><i class="bi bi-pencil-square"></i></button>
-                                            <button data-id="${item.id}" class="btn web-btn-3 fze" type="button"><i class="bi bi-trash"></i></button>
-                                            <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#show-modal"><i class="bi bi-info-circle"></i></button>
-                                        </div>
+                                        <button class="btn web-btn-2 fze me-2 update-campus-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-campus-modal"><i class="bi bi-pencil-square"></i></button>
+                                        <form action="${deleteUrl}" method="POST" class="campus-img-delete me-2">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
+                                        </form>
                                     </div>
                                     </td>
                                 </tr>

@@ -1473,6 +1473,8 @@
             $(document).on('click', '.update-campus-tr', function() {
                 const Imgtagline = $(this).closest('tr').eq(0).find('td').text().trim();
                 $('#update-campus-modal-firstinput').val(Imgtagline);
+                const campusId = $(this).data('id');
+                $('#update-campus-modal').data('id', campusId);
             });
 
             $('#update-campus-modal-form').on('submit', function(e) {
@@ -1501,7 +1503,7 @@
                 }
 
                 $.post({
-                    url: "{{ route('update-campus-content',1) }}",
+                    url: "{{ route('update-campus-content', ['id' => '__ID__']) }}".replace('__ID__', campusId),
                     method: 'POST',
                     data: formData,
                     processData: false,

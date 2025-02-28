@@ -1501,7 +1501,7 @@
                 }
 
                 $.post({
-                    url: "{{ route('update-campus-content') }}",
+                    url: "{{ route('update-campus-content',1) }}",
                     method: 'POST',
                     data: formData,
                     processData: false,

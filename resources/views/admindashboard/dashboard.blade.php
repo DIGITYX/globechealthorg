@@ -1223,7 +1223,7 @@
                                     </td>
                                     <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
                                     <div class="d-flex justify-content-center align-items-center">
-                                        <button class="btn web-btn-2 fze me-2 update-campus-tr" type="button" data-bs-toggle="modal" data-bs-target="#update-campus-modal"><i class="bi bi-pencil-square"></i></button>
+                                        <button class="btn web-btn-2 fze me-2 update-campus-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-campus-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="campus-img-delete me-2">
                                             @csrf
                                             @method('DELETE')
@@ -1499,6 +1499,45 @@
                     `);
                     return;
                 }
+
+                $.post({
+                    url: "{{ route('update-campus-content') }}",
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#campus-images-content-view-data-form').find('.campus-images-content-view-data-form-result').html(`
+                            
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+                            fetchCampusContent();
+                        }
+
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#campus-images-content-view-data-form').find('.campus-images-content-view-data-form-result').html(`
+                        
+                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                            <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        
+                        `);
+                    }
+                });
             });
 
         });

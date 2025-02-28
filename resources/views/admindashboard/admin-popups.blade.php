@@ -30,7 +30,7 @@
 </div>
 @endif
 
-
+<x-Adminmodals modal-id="update-campus-modal" />
 
 <div class="modal fade" id="show-modal" tabindex="-1" aria-labelledby="show-modalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">

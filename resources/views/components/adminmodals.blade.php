@@ -10,11 +10,11 @@
                 <form @if($modalId)id="{{ $modalId }}-form"@endif>
                     <div class="mb-3">
                         <label @if($firstInputlabel)for="{{ $modalId }}-firstinput"@endif class="form-label main-font fze text-capitalize">@if($firstInputlabel){{ $firstInputlabel }}@endif</label>
-                        <input type="text" class="form-control shadow-none" @if($firstInputlabel)id="{{ $modalId }}-firstinput"@endif @if($firstInputlabel)name="{{ $modalId }}-firstinput"@endif>
+                        <input type="text" class="form-control shadow-none main-font" @if($firstInputlabel)id="{{ $modalId }}-firstinput"@endif @if($firstInputlabel)name="{{ $modalId }}-firstinput"@endif>
                     </div>
                     <div class="mb-3">
                         <label @if($secondInputlabel)for="{{ $modalId }}-secondinput"@endif class="form-label main-font fze text-capitalize">@if($secondInputlabel){{ $secondInputlabel }}@endif</label>
-                        <input type="file" class="form-control shadow-none" @if($secondInputlabel)id="{{ $modalId }}-secondinput"@endif @if($secondInputlabel)name="{{ $modalId }}-secondinput"@endif>
+                        <input type="file" class="form-control shadow-none main-font" @if($secondInputlabel)id="{{ $modalId }}-secondinput"@endif @if($secondInputlabel)name="{{ $modalId }}-secondinput"@endif>
                     </div>
                     <div class="modal-footer border-top-0">
                         <button type="button" class="btn btn-outline-dark shadow-none" data-bs-dismiss="modal"><i class="fa-solid fa-xmark"></i></button>

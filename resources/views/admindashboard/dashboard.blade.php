@@ -1477,67 +1477,67 @@
                 $('#update-campus-modal').data('id', campusId);
             });
 
-            $('#update-campus-modal-form').on('submit', function(e) {
-                e.preventDefault();
-                let formData = new FormData(this);
-                const UpdatecampusimgTagline = $(this).find('#update-campus-modal-firstinput').val();
-                const UpdatecampusImg = $(this).find('#update-campus-modal-secondinput')[0].files[0];
+            // $('#update-campus-modal-form').on('submit', function(e) {
+            //     e.preventDefault();
+            //     let formData = new FormData(this);
+            //     const UpdatecampusimgTagline = $(this).find('#update-campus-modal-firstinput').val();
+            //     const UpdatecampusImg = $(this).find('#update-campus-modal-secondinput')[0].files[0];
 
-                const campusId = $('#update-campus-modal').data('id');
+            //     const campusId = $('#update-campus-modal').data('id');
 
-                if (UpdatecampusimgTagline == '' || !UpdatecampusImg) {
-                    $(this).find('.update-campus-modal-result').html(`
-                        <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
-                            <i class="bi bi-exclamation-triangle me-3"></i><strong>All fields required!</strong>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    `);
-                    return;
-                }
+            //     if (UpdatecampusimgTagline == '' || !UpdatecampusImg) {
+            //         $(this).find('.update-campus-modal-result').html(`
+            //             <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
+            //                 <i class="bi bi-exclamation-triangle me-3"></i><strong>All fields required!</strong>
+            //                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            //             </div>
+            //         `);
+            //         return;
+            //     }
 
-                if (UpdatecampusImg.size > 204800) {
-                    $(this).find('.update-campus-modal-result').html(`
-                        <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
-                            <i class="bi bi-dash-circle me-3"></i><strong>Campus image size should be less than 200KB!</strong>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    `);
-                    return;
-                }
-                $.ajax({
-                    url: "{{ route('update-campus-content', ['id' => '__ID__']) }}".replace('__ID__', campusId), // Replace with the actual ID
-                    method: 'POST',
-                    data: formData,
-                    processData: false,
-                    contentType: false,
-                    success: function(response) {
-                        if (response.status == 'success') {
-                            $(this).find('.update-campus-modal-result').html(`
-                                <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
-                                    <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
-                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                                </div>
-                            `);
-                            fetchCampusContent();
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        let errors = xhr.responseJSON.errors;
-                        let errorMessages = '';
-                        for (var key in errors) {
-                            if (errors.hasOwnProperty(key)) {
-                                errorMessages += errors[key];
-                            }
-                        }
-                        $(this).find('.update-campus-modal-result').html(`
-                            <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
-                                <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
-                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-                        `);
-                    }
-                });
-            });
+            //     if (UpdatecampusImg.size > 204800) {
+            //         $(this).find('.update-campus-modal-result').html(`
+            //             <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
+            //                 <i class="bi bi-dash-circle me-3"></i><strong>Campus image size should be less than 200KB!</strong>
+            //                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            //             </div>
+            //         `);
+            //         return;
+            //     }
+            //     $.ajax({
+            //         url: "{{ route('update-campus-content', ['id' => '__ID__']) }}".replace('__ID__', campusId), // Replace with the actual ID
+            //         method: 'POST',
+            //         data: formData,
+            //         processData: false,
+            //         contentType: false,
+            //         success: function(response) {
+            //             if (response.status == 'success') {
+            //                 $(this).find('.update-campus-modal-result').html(`
+            //                     <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+            //                         <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+            //                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            //                     </div>
+            //                 `);
+            //                 fetchCampusContent();
+            //             }
+            //         },
+            //         error: function(xhr, status, error) {
+            //             let errors = xhr.responseJSON.errors;
+            //             let errorMessages = '';
+            //             for (var key in errors) {
+            //                 if (errors.hasOwnProperty(key)) {
+            //                     errorMessages += errors[key];
+            //                 }
+            //             }
+            //             $(this).find('.update-campus-modal-result').html(`
+            //                 <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+            //                     <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+            //                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            //                 </div>
+            //             `);
+            //         }
+            //     });
+            // });
 
 
         });

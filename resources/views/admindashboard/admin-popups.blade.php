@@ -30,7 +30,7 @@
 </div>
 @endif
 
-<x-Adminmodals modalId="update-campus-modal" firstInputlabel="Campus image tagline" secondInputlabel="Campus image" />
+<x-Adminmodals modalId="update-campus-modal" firstInputlabel="Campus image tagline" secondInputlabel="Campus image" action="{{ route('update-campus-content', 21) }}" />
 
 <div class="modal fade" id="show-modal" tabindex="-1" aria-labelledby="show-modalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">

@@ -1444,7 +1444,7 @@
 
             $(document).on('click', '.update-campus-tr', function(){
                 const Imgtagline = $(this).closest('tr').eq(0).find('td').text().trim();
-                console.log(Imgtagline);
+                
             });
         });
     </script>

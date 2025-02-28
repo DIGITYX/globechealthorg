@@ -1484,17 +1484,6 @@
                 const UpdatecampusImg = $(this).find('#update-campus-modal-secondinput')[0].files[0];
 
                 const campusId = $('#update-campus-modal').data('id');
-
-                if (UpdatecampusimgTagline == '' || !UpdatecampusImg) {
-                    $(this).find('.update-campus-modal-result').html(`
-                        <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
-                            <i class="bi bi-exclamation-triangle me-3"></i><strong>All fields required!</strong>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    `);
-                    return;
-                }
-
                 if (UpdatecampusImg.size > 204800) {
                     $(this).find('.update-campus-modal-result').html(`
                         <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">

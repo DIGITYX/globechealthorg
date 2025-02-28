@@ -283,6 +283,20 @@ class AdminController extends Controller
         return response()->json($fetchCoursecontent);
     }
 
+    public function DeleteCourseContent($id)
+    {
+        try {
+            $deleteCoursecontent = CourseContent::find($id);
+            if (!$deleteCoursecontent) {
+                return response()->json(['message' => 'Course content not found.']);
+            }
+            $deleteCoursecontent->delete();
+            return response()->json(['message' => 'Course content deleted successfully.']);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'An error occurred while deleting the content.']);
+        }
+    }
+
     public function CreatevideoContent(Request $request)
     {
         $getData = $request->validate([

@@ -314,6 +314,7 @@
                                             <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 18vh; overflow-y: scroll;">
                                                 <div class="card-body">
                                                     <table id="courses-content-view-data-table" class="table table-bordered table-striped table-hover">
+                                                        <div class="show-result-courses-content-view-data"></div>
                                                         <tbody>
                                                         </tbody>
                                                     </table>
@@ -1278,7 +1279,7 @@
                     const content = response.length ?
                         response.map((item, index) => {
                             const CourseImg = '{{ url("storage/app/public") }}/' + item.course_img;
-
+                            const deleteUrl = '{{ route("delete-course-content", ":id") }}'.replace(':id', item.id);
                             return `
                                 <tr>
                                     <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">${index + 1}</th>
@@ -1291,11 +1292,12 @@
                                     </td>
                                     <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
                                     <div class="d-flex justify-content-center align-items-center">
-                                        <div class="d-grid gap-2 d-md-block">
-                                            <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#update-modal"><i class="bi bi-pencil-square"></i></button>
-                                            <button data-id="${item.id}" class="btn web-btn-3 fze" type="button"><i class="bi bi-trash"></i></button>
-                                            <button class="btn web-btn-2 fze" type="button" data-bs-toggle="modal" data-bs-target="#show-modal"><i class="bi bi-info-circle"></i></button>
-                                        </div>
+                                        <button class="btn web-btn-2 fze me-2 update-course-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-course-modal"><i class="bi bi-pencil-square"></i></button>
+                                        <form action="${deleteUrl}" method="POST" class="course-delete me-2">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
+                                        </form>
                                     </div>
                                     </td>
                                 </tr>
@@ -1600,6 +1602,89 @@
                         `);
                         setTimeout(() => {
                             $('#update-notice-modal .btn-close').click();
+                        }, 2000);
+                    }
+                });
+            });
+
+            $(document).on('submit', '.course-delete', function(e) {
+                e.preventDefault();
+                let form = $(this);
+                let url = form.attr('action');
+
+                $.ajax({
+                    url: url,
+                    type: "DELETE",
+                    data: form.serialize(),
+                    success: function(response) {
+                        $('.show-result-courses-content-view-data').html(`                        
+                            <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">
+                                <strong>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>                        
+                        `);
+                        fetchNoticesContent();
+                    },
+                    error: function(response) {
+                        $('.show-result-courses-content-view-data').html(`                        
+                            <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">
+                                <strong>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>                        
+                        `);
+                    }
+                });
+            });
+
+            $(document).on('click', '.update-course-tr', function() {
+                const CourseContent = $(this).closest('tr').eq(0).find('td').text().trim();
+                $('#update-course-modal-firstinput').val(noticeContent);
+                const CourseImgtags = $(this).closest('tr').eq(1).find('td').text().trim();
+                $('#update-course-modal-firstinput').val(noticeContent);
+                const courseId = $(this).data('id');
+                $('#update-course-modal').data('id', courseId);
+            });
+
+            $('#update-course-modal-form').on('submit', function(e) {
+                e.preventDefault();
+                let formData = new FormData(this);
+                const courseId = $('#update-course-modal').data('id');
+                $.ajax({
+                    url: "{{ route('update-course-content', ['id' => '__ID__']) }}".replace('__ID__', courseId),
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#update-course-modal').find('.update-course-modal-result').html(`
+                                <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                    <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                            fetchNoticesContent();
+                            setTimeout(() => {
+                                $('#update-course-modal .btn-close').click();
+                            }, 2000);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#update-course-modal').find('.update-course-modal-result').html(`
+                            <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        `);
+                        setTimeout(() => {
+                            $('#update-course-modal .btn-close').click();
                         }, 2000);
                     }
                 });

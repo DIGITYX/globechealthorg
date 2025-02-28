@@ -1504,8 +1504,6 @@
                     `);
                     return;
                 }
-
-                // Send AJAX request with the campus ID in the URL
                 $.ajax({
                     url: "{{ route('update-campus-content', ['id' => '__ID__']) }}".replace('__ID__', campusId), // Replace with the actual ID
                     method: 'POST',
@@ -1514,7 +1512,7 @@
                     contentType: false,
                     success: function(response) {
                         if (response.status == 'success') {
-                            $('.update-campus-modal-result').find('.campus-images-content-view-data-form-result').html(`
+                            $(this).find('.update-campus-modal-result').html(`
                                 <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
                                     <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
                                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -1531,7 +1529,7 @@
                                 errorMessages += errors[key];
                             }
                         }
-                        $('.update-campus-modal-result').find('.campus-images-content-view-data-form-result').html(`
+                        $(this).find('.update-campus-modal-result').html(`
                             <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
                                 <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>

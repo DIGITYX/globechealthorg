@@ -1,4 +1,4 @@
-@props(['modalId' => '', 'firstInputlabel' => '', 'secondInputlabel' => ''])
+@props(['modalId' => '', 'firstInputlabel' => '', 'secondInputlabel' => '', 'showResults' => ''])
 <div class="modal fade" @if($modalId)id="{{ $modalId }}"@endif tabindex="-1" aria-labelledby="update-modalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -7,6 +7,7 @@
                 <button type="button" class="btn-close shadow-none fze" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
+                <div @if($modalId)id="{{ $modalId }}-result"@endif></div>
                 <form @if($modalId)id="{{ $modalId }}-form"@endif>
                     <div class="mb-3">
                         <label @if($firstInputlabel)for="{{ $modalId }}-firstinput"@endif class="form-label main-font fze text-capitalize">@if($firstInputlabel){{ $firstInputlabel }}@endif</label>

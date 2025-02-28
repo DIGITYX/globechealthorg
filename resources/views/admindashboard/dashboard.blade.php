@@ -1540,7 +1540,7 @@
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>                        
                         `);
-                        fetchCampusContent();
+                        fetchNoticesContent();
                     },
                     error: function(response) {
                         $('.show-result-notice-content-view-data').html(`                        

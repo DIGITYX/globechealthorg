@@ -1478,9 +1478,9 @@
             $('#update-campus-modal-form').on('submit', function(e) {
                 e.preventDefault();
                 let formData = new FormData(this);
-                const campusimgTagline = $(this).find('#update-campus-modal-firstinput').val();
-                const campusImg = $(this).find('#update-campus-modal-secondinput')[0].files[0];
-                if (campusimgTagline == '' || !campusImg) {
+                const UpdatecampusimgTagline = $(this).find('#update-campus-modal-firstinput').val();
+                const UpdatecampusImg = $(this).find('#update-campus-modal-secondinput')[0].files[0];
+                if (UpdatecampusimgTagline == '' || !UpdatecampusImg) {
                     $(this).find('#update-campus-modal-result').html(`
                     
                     <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
@@ -1492,7 +1492,7 @@
                     return;
 
                 }
-                if (campusImg.size > 204800) {
+                if (UpdatecampusImg.size > 204800) {
                     $(this).find('#update-campus-modal-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">

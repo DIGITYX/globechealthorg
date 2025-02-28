@@ -1637,7 +1637,7 @@
             });
 
             $(document).on('click', '.update-course-tr', function() {
-                const CourseContent = $(this).closest('tr').eq(0).find('td').text().trim();
+                const CourseContent = $(this).closest('tr').find('td').eq(0).text().trim();
                 $('#update-course-modal-firstinput').val(CourseContent);
                 const CourseImgtags = $(this).closest('tr').find('td').eq(2).text().trim();
                 $('#update-course-modal-thirdinput').val(CourseImgtags);

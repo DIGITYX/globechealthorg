@@ -841,6 +841,7 @@
                             </div>
                             
                             `);
+                            fetchNoticesContent();
                         }
 
                     },
@@ -909,6 +910,7 @@
                             </div>
                             
                             `);
+                            fetchCoursesContent();
                         }
 
                     },
@@ -977,6 +979,7 @@
                             </div>
                             
                             `);
+                            fetchVideoContent();
                         }
 
                     },
@@ -1044,6 +1047,7 @@
                             </div>
                             
                             `);
+                            fetchPlacementPartnerContent();
                         }
 
                     },
@@ -1111,6 +1115,7 @@
                             </div>
                             
                             `);
+                            fetchMemberContent();
                         }
 
                     },
@@ -1179,6 +1184,7 @@
                             </div>
                             
                             `);
+                            fetchBlogsContent();
                         }
 
                     },
@@ -1265,9 +1271,7 @@
                 }).fail(() => alert('An error occurred while fetching data.'));
             }
 
-            setTimeout(() => {
-                fetchCampusContent();
-                fetchNoticesContent();
+            function fetchCoursesContent() {
                 $.get('{{ route("fetch-course-content") }}', (response) => {
                     const content = response.length ?
                         response.map((item, index) => {
@@ -1299,7 +1303,9 @@
 
                     $('#courses-content-view-data-table tbody').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
+            }
 
+            function fetchVideoContent() {
                 $.get('{{ route("fetch-video-content") }}', (response) => {
                     const content = response.length ?
                         response.map((item, index) => {
@@ -1329,7 +1335,9 @@
 
                     $('#youtube-videos-content-view-data-table tbody').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
+            }
 
+            function fetchPlacementPartnerContent() {
                 $.get('{{ route("fetch-partner-content") }}', (response) => {
                     const content = response.length ?
                         response.map((item, index) => {
@@ -1358,7 +1366,9 @@
 
                     $('#placement-partners-content-view-data-table tbody').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
+            }
 
+            function fetchMemberContent() {
                 $.get('{{ route("fetch-member-content") }}', (response) => {
                     const content = response.length ?
                         response.map((item, index) => {
@@ -1387,7 +1397,9 @@
 
                     $('#membership-images-content-view-data-table tbody').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
+            }
 
+            function fetchBlogsContent() {
                 $.get('{{ route("fetch-blog-content") }}', (response) => {
                     const content = response.length ?
                         response.map((item, index) => {
@@ -1417,7 +1429,16 @@
 
                     $('#blogs-content-view-data-table tbody').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
+            }
 
+            setTimeout(() => {
+                fetchCampusContent();
+                fetchNoticesContent();
+                fetchCoursesContent();
+                fetchVideoContent();
+                fetchPlacementPartnerContent();
+                fetchMemberContent();
+                fetchBlogsContent();
             }, 1000);
 
             $(document).on('submit', '.campus-img-delete', function(e) {

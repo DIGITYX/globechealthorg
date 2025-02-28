@@ -216,7 +216,7 @@ class AdminController extends Controller
                     'update-notice-modal-secondinput' => 'nullable|mimes:pdf',
                 ], [
                     'update-notice-modal-firstinput.min' => 'The notice content must be at least 2 characters long!',
-                    'update-notice-modal-secondinput.mimes' => 'The file must be an pdf file!',
+                    'update-notice-modal-secondinput.mimes' => 'The file must be a pdf file!',
                 ]);
                 $matchData = [
                     'notice_content' => $getData['update-notice-modal-firstinput'],
@@ -294,6 +294,50 @@ class AdminController extends Controller
             return response()->json(['message' => 'Course content deleted successfully.']);
         } catch (\Exception $e) {
             return response()->json(['message' => 'An error occurred while deleting the content.']);
+        }
+    }
+
+    public function UpdateCourseContent($id)
+    {
+        try {
+            $updateCourseContent = CourseContent::find($id);
+
+            if (!$updateCourseContent) {
+                return response()->json(['message' => 'Course not found.']);
+            } else {
+                $getData = request()->validate([
+                    'update-course-modal-firstinput' => 'nullable|min:2',
+                    'update-course-modal-secondinput' => 'nullable|min:2',
+                    'update-course-modal-thirdinput' => 'nullable|mimes:pdf',
+                ], [
+                    'update-course-modal-firstinput.min' => 'About course must be at least 2 characters long!',
+                    'update-course-modal-secondinput.min' => 'Course image tags must be at least 2 characters long!',
+                    'update-course-modal-thirdinput.mimes' => 'Course image must be a pdf file!',
+                ]);
+                $matchData = [
+                    'about_course' => $getData['update-course-modal-firstinput'],
+                    'course_img_tags' => $getData['update-course-modal-secondinput'],
+                ];
+
+                if (request()->hasFile('update-course-modal-thirdinput')) {
+                    if ($updateCourseContent->course_img) {
+                        $oldFilePath = public_path('storage/app/public/' . $updateCourseContent->course_img);
+                        if (file_exists($oldFilePath)) {
+                            unlink($oldFilePath);
+                        }
+                    }
+
+                    $matchData['course_img'] = request()->file('update-course-modal-thirdinput')->store('landingcourse', 'public');
+                }
+
+                $updateCourseContent->update($matchData);
+                return response()->json([
+                    'status' => 'success',
+                    'message' => 'Course updated successfully!'
+                ]);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'An error occurred while updating the notice.']);
         }
     }
 

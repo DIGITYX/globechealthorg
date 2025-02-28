@@ -1,5 +1,5 @@
 @props(['modalId' => '', ])
-<div class="modal fade" @if($modal-id)id="{{ $modalId }}"@endif tabindex="-1" aria-labelledby="update-modalLabel" aria-hidden="true">
+<div class="modal fade" @if($modalId)id="{{ $modalId }}"@endif tabindex="-1" aria-labelledby="update-modalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">

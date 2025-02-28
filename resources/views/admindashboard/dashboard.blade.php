@@ -1432,7 +1432,7 @@
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>                        
                         `);
-                        form.closest('tr').remove();
+                        fetchCampusContent();
                     },
                     error: function(response) {
                         $('.show-result-images-content-view-data').html(`                        

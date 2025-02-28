@@ -1623,7 +1623,7 @@
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>                        
                         `);
-                        fetchNoticesContent();
+                        fetchCoursesContent();
                     },
                     error: function(response) {
                         $('.show-result-courses-content-view-data').html(`                        

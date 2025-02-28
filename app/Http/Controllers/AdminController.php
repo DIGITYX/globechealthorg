@@ -120,8 +120,8 @@ class AdminController extends Controller
                 return response()->json(['message' => 'Campus content not found.']);
             } else {
                 $getData = request()->validate([
-                    'update-campus-modal-firstinput' => 'null|min:2',
-                    'update-campus-modal-secondinput' => 'null|mimes:png,jpg,jpeg|max:200',
+                    'update-campus-modal-firstinput' => 'nullable|min:2',
+                    'update-campus-modal-secondinput' => 'nullable|mimes:png,jpg,jpeg|max:200',
                 ], [
                     'update-campus-modal-firstinput.min' => 'The campus images tagline must be at least 2 characters long!',
                     'update-campus-modal-secondinput.mimes' => 'The file must be an png, jpg, or jpeg file!',

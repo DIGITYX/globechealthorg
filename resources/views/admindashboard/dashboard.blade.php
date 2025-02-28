@@ -1480,9 +1480,6 @@
             $('#update-campus-modal-form').on('submit', function(e) {
                 e.preventDefault();
                 let formData = new FormData(this);
-                const UpdatecampusimgTagline = $(this).find('#update-campus-modal-firstinput').val();
-                const UpdatecampusImg = $(this).find('#update-campus-modal-secondinput')[0].files[0];
-
                 const campusId = $('#update-campus-modal').data('id');
                 $.ajax({
                     url: "{{ route('update-campus-content', ['id' => '__ID__']) }}".replace('__ID__', campusId),

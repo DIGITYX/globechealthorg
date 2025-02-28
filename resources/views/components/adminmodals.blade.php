@@ -1,5 +1,5 @@
 @props(['modalId' => '', 'firstInputlabel' => '', 'secondInputlabel' => ''])
-<div class="modal fade" @if($modalId)id="{{ $modalId }}" @endif tabindex="-1" aria-labelledby="update-modalLabel" aria-hidden="true">
+<div class="modal fade" @if($modalId)id="{{ $modalId }}"@endif tabindex="-1" aria-labelledby="update-modalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
@@ -10,7 +10,7 @@
                 <form @if($modalId)id="{{ $modalId }}-form"@endif>
                     <div class="mb-3">
                         <label @if($firstInputlabel)for="{{ $modalId }}-firstinput"@endif class="form-label main-font fze text-capitalize">@if($firstInputlabel){{ $firstInputlabel }}@endif</label>
-                        <input type="text" class="form-control shadow-none" @if($firstInputlabel)id="{{ $modalId }}-firstinput@"endif @if($firstInputlabel)name="{{ $modalId }}-firstinput"@endif>
+                        <input type="text" class="form-control shadow-none" @if($firstInputlabel)id="{{ $modalId }}-firstinput"@endif @if($firstInputlabel)name="{{ $modalId }}-firstinput"@endif>
                     </div>
                     <div class="mb-3">
                         <label @if($secondInputlabel)for="{{ $modalId }}-secondinput"@endif class="form-label main-font fze text-capitalize">@if($secondInputlabel){{ $secondInputlabel }}@endif</label>

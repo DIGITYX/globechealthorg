@@ -203,6 +203,47 @@ class AdminController extends Controller
         return response()->json($fetchNoticecontent);
     }
 
+    public function UpdateNoticeContent($id)
+    {
+        try {
+            $updateNoticeContent = NoticeContent::find($id);
+
+            if (!$updateNoticeContent) {
+                return response()->json(['message' => 'Notice not found.']);
+            } else {
+                $getData = request()->validate([
+                    'update-notice-modal-firstinput' => 'nullable|min:2',
+                    'update-notice-modal-secondinput' => 'nullable|mimes:pdf',
+                ], [
+                    'update-notice-modal-firstinput.min' => 'The notice content must be at least 2 characters long!',
+                    'update-notice-modal-secondinput.mimes' => 'The file must be an pdf file!',
+                ]);
+                $matchData = [
+                    'notice_content' => $getData['update-notice-modal-firstinput'],
+                ];
+
+                if (request()->hasFile('update-notice-modal-secondinput')) {
+                    if ($updateNoticeContent->notice_file) {
+                        $oldFilePath = public_path('storage/app/public/' . $updateNoticeContent->notice_file);
+                        if (file_exists($oldFilePath)) {
+                            unlink($oldFilePath);
+                        }
+                    }
+
+                    $matchData['notice_file'] = request()->file('update-campus-modal-secondinput')->store('landingnotice', 'public');
+                }
+
+                $updateNoticeContent->update($matchData);
+                return response()->json([
+                    'status' => 'success',
+                    'message' => 'Campus img updated successfully!'
+                ]);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'An error occurred while updating the img.']);
+        }
+    }
+
     public function CreatecourseContent(Request $request)
     {
         $getData = $request->validate([

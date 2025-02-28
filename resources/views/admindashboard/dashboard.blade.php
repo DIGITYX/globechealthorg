@@ -1553,6 +1553,58 @@
                 });
             });
 
+            $(document).on('click', '.update-notice-tr', function() {
+                const noticeContent = $(this).closest('tr').eq(0).find('td').text().trim();
+                $('#update-notice-modal-firstinput').val(noticeContent);
+                const noticeId = $(this).data('id');
+                $('#update-notice-modal').data('id', noticeId);
+            });
+
+            $('#update-notice-modal-form').on('submit', function(e) {
+                e.preventDefault();
+                let formData = new FormData(this);
+                const noticeId = $('#update-notice-modal').data('id');
+                $.ajax({
+                    url: "{{ route('update-notice-content', ['id' => '__ID__']) }}".replace('__ID__', noticeId),
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#update-notice-modal').find('.update-notice-modal-result').html(`
+                                <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                    <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                            fetchNoticesContent();
+                            setTimeout(() => {
+                                $('#update-notice-modal .btn-close').click();
+                            }, 2000);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#update-notice-modal').find('.update-notice-modal-result').html(`
+                            <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        `);
+                        setTimeout(() => {
+                            $('#update-notice-modal .btn-close').click();
+                        }, 2000);
+                    }
+                });
+            });
+
 
         });
     </script>

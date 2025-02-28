@@ -1477,29 +1477,7 @@
 
             $('#update-campus-modal-form').on('submit', function(e) {
                 e.preventDefault();
-                console.log("Form Submitted");
-                let formData = new FormData(this);
-                const UpdatecampusimgTagline = $(this).find('#update-campus-modal-firstinput').val();
-                const UpdatecampusImg = $(this).find('#update-campus-modal-secondinput')[0].files[0];
-
-                if (UpdatecampusimgTagline == '' || !UpdatecampusImg) {
-                    $(this).find('.update-campus-modal-result').html(`
-                        <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
-                            <i class="bi bi-exclamation-triangle me-3"></i><strong>All fields required!</strong>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    `);
-                    return;
-                }
-                if (UpdatecampusImg.size > 204800) {
-                    $(this).find('.update-campus-modal-result').html(`
-                        <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
-                            <i class="bi bi-dash-circle me-3"></i><strong>Campus image size should be less than 200KB!</strong>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    `);
-                    return;
-                }
+                console.log('submit');
             });
 
         });

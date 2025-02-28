@@ -1475,7 +1475,7 @@
             });
 
             $(document).on('click', '.update-campus-tr', function() {
-                const Imgtagline = $(this).closest('tr').eq(0).find('td').text().trim();
+                const Imgtagline = $(this).closest('tr').find('td').eq(0).text().trim();
                 $('#update-campus-modal-firstinput').val(Imgtagline);
                 const campusId = $(this).data('id');
                 $('#update-campus-modal').data('id', campusId);
@@ -1556,7 +1556,7 @@
             });
 
             $(document).on('click', '.update-notice-tr', function() {
-                const noticeContent = $(this).closest('tr').eq(0).find('td').text().trim();
+                const noticeContent = $(this).closest('tr').find('td').eq(0).text().trim();
                 $('#update-notice-modal-firstinput').val(noticeContent);
                 const noticeId = $(this).data('id');
                 $('#update-notice-modal').data('id', noticeId);

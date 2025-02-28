@@ -1234,9 +1234,7 @@
                 }).fail(() => alert('An error occurred while fetching data.'));
             }
 
-            setTimeout(() => {
-                fetchCampusContent();
-
+            function fetchNoticesContent() {
                 $.get('{{ route("fetch-notice-content") }}', (response) => {
                     const content = response.length ?
                         response.map((item, index) => {
@@ -1265,7 +1263,11 @@
 
                     $('#notices-content-view-data-table tbody').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
+            }
 
+            setTimeout(() => {
+                fetchCampusContent();
+                fetchNoticesContent();
                 $.get('{{ route("fetch-course-content") }}', (response) => {
                     const content = response.length ?
                         response.map((item, index) => {

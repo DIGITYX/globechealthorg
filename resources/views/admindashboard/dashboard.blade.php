@@ -1483,7 +1483,6 @@
                 const UpdatecampusimgTagline = $(this).find('#update-campus-modal-firstinput').val();
                 const UpdatecampusImg = $(this).find('#update-campus-modal-secondinput')[0].files[0];
 
-                // Retrieve the campus ID from the modal's data attribute
                 const campusId = $('#update-campus-modal').data('id');
 
                 if (UpdatecampusimgTagline == '' || !UpdatecampusImg) {
@@ -1515,12 +1514,12 @@
                     contentType: false,
                     success: function(response) {
                         if (response.status == 'success') {
-                            $('#campus-images-content-view-data-form').find('.campus-images-content-view-data-form-result').html(`
-                    <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
-                        <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                `);
+                            $('.update-campus-modal-result').find('.campus-images-content-view-data-form-result').html(`
+                                <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                    <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
                             fetchCampusContent();
                         }
                     },
@@ -1532,12 +1531,12 @@
                                 errorMessages += errors[key];
                             }
                         }
-                        $('#campus-images-content-view-data-form').find('.campus-images-content-view-data-form-result').html(`
-                <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
-                    <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            `);
+                        $('.update-campus-modal-result').find('.campus-images-content-view-data-form-result').html(`
+                            <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        `);
                     }
                 });
             });

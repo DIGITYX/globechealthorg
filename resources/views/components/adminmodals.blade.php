@@ -8,7 +8,7 @@
             </div>
             <div class="modal-body">
                 <form @if($modalId)id="{{ $modalId }}-form" @endif>
-                    <div @if($modalId)id="{{ $modalId }}-result" @endif></div>
+                    <div @if($modalId)class="{{ $modalId }}-result" @endif></div>
                     <div class="mb-3">
                         <label @if($firstInputlabel)for="{{ $modalId }}-firstinput" @endif class="form-label main-font fze text-capitalize">@if($firstInputlabel){{ $firstInputlabel }}@endif</label>
                         <input type="text" class="form-control shadow-none main-font" @if($firstInputlabel)id="{{ $modalId }}-firstinput" @endif @if($firstInputlabel)name="{{ $modalId }}-firstinput" @endif>

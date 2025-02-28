@@ -269,6 +269,7 @@
                                             <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 35vh; overflow-y: scroll;">
                                                 <div class="card-body">
                                                     <table id="notices-content-view-data-table" class="table table-bordered table-striped table-hover">
+                                                        <div class="show-result-notice-content-view-data"></div>
                                                         <tbody>
                                                         </tbody>
                                                     </table>
@@ -1255,8 +1256,8 @@
                                     </td>
                                     <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
                                     <div class="d-flex justify-content-center align-items-center">
-                                        <button class="btn web-btn-2 fze me-2 update-campus-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-campus-modal"><i class="bi bi-pencil-square"></i></button>
-                                        <form action="${deleteUrl}" method="POST" class="campus-img-delete me-2">
+                                        <button class="btn web-btn-2 fze me-2 update-notice-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-notice-modal"><i class="bi bi-pencil-square"></i></button>
+                                        <form action="${deleteUrl}" method="POST" class="notice-delete me-2">
                                             @csrf
                                             @method('DELETE')
                                             <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
@@ -1519,6 +1520,35 @@
                         setTimeout(() => {
                             $('#update-campus-modal .btn-close').click();
                         }, 2000);
+                    }
+                });
+            });
+
+            $(document).on('submit', '.notice-delete', function(e) {
+                e.preventDefault();
+                let form = $(this);
+                let url = form.attr('action');
+
+                $.ajax({
+                    url: url,
+                    type: "DELETE",
+                    data: form.serialize(),
+                    success: function(response) {
+                        $('.show-result-notice-content-view-data').html(`                        
+                            <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">
+                                <strong>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>                        
+                        `);
+                        fetchCampusContent();
+                    },
+                    error: function(response) {
+                        $('.show-result-notice-content-view-data').html(`                        
+                            <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">
+                                <strong>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>                        
+                        `);
                     }
                 });
             });

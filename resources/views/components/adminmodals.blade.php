@@ -17,10 +17,7 @@
                         <label @if($secondInputlabel)for="{{ $modalId }}-secondinput" @endif class="form-label main-font fze text-capitalize">@if($secondInputlabel){{ $secondInputlabel }}@endif</label>
                         <input type="file" class="form-control shadow-none main-font" @if($secondInputlabel)id="{{ $modalId }}-secondinput" @endif @if($secondInputlabel)name="{{ $modalId }}-secondinput" @endif>
                     </div>
-                    <div class="modal-footer border-top-0">
-                        <button type="button" class="btn btn-outline-dark shadow-none" data-bs-dismiss="modal"><i class="fa-solid fa-xmark"></i></button>
-                        <button type="button" class="btn btn-outline-primary shadow-none">Save changes</button>
-                    </div>
+                    <button type="button" class="btn btn-outline-success float-end shadow-none">Save changes</button>
                 </form>
             </div>
         </div>

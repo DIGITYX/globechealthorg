@@ -236,11 +236,11 @@ class AdminController extends Controller
                 $updateNoticeContent->update($matchData);
                 return response()->json([
                     'status' => 'success',
-                    'message' => 'Campus img updated successfully!'
+                    'message' => 'Notice updated successfully!'
                 ]);
             }
         } catch (\Exception $e) {
-            return response()->json(['message' => 'An error occurred while updating the img.']);
+            return response()->json(['message' => 'An error occurred while updating the notice.']);
         }
     }
 

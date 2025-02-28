@@ -8,6 +8,7 @@
             </div>
             <div class="modal-body">
                 <form @if($modalId)id="{{ $modalId }}-form" @endif @if($action)action="{{ $action }}m" @endif method="POST" enctype="multipart/form-data">
+                    @csrf
                     <div @if($modalId)class="{{ $modalId }}-result" @endif></div>
                     <div class="mb-3">
                         <label @if($firstInputlabel)for="{{ $modalId }}-firstinput" @endif class="form-label main-font fze text-capitalize">@if($firstInputlabel){{ $firstInputlabel }}@endif</label>

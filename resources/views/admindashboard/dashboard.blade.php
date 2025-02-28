@@ -1477,7 +1477,7 @@
 
             $('#update-campus-modal-form').on('submit', function(e) {
                 e.preventDefault();
-                console.log("Form Submitted"); // Add this to check if the event is triggered
+                console.log("Form Submitted");
                 let formData = new FormData(this);
                 const UpdatecampusimgTagline = $(this).find('#update-campus-modal-firstinput').val();
                 const UpdatecampusImg = $(this).find('#update-campus-modal-secondinput')[0].files[0];

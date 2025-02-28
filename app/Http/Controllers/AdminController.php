@@ -111,6 +111,50 @@ class AdminController extends Controller
         }
     }
 
+    public function UpdateCampusContent($id)
+    {
+        try {
+            $updateCampusContent = CampusContents::find($id);
+
+            if (!$updateCampusContent) {
+                return response()->json(['message' => 'Campus content not found.']);
+            } else {
+                $getData = request()->validate([
+                    'update-campus-modal-firstinput' => 'required|min:2',
+                    'update-campus-modal-secondinput' => 'required|mimes:png,jpg,jpeg|max:200',
+                ], [
+                    'update-campus-modal-firstinput.required' => 'The campus images tagline is required!',
+                    'update-campus-modal-firstinput.min' => 'The campus images tagline must be at least 2 characters long!',
+                    'update-campus-modal-secondinput.required' => 'A Img file is required!',
+                    'update-campus-modal-secondinput.mimes' => 'The file must be an png, jpg, or jpeg file!',
+                    'update-campus-modal-secondinput.max' => 'The Img file size must not exceed 200 KB!',
+                ]);
+                $matchData = [
+                    'img_tag' => $getData['update-campus-modal-firstinput'],
+                ];
+
+                if (request()->hasFile('update-campus-modal-secondinput')) {
+                    if ($updateCampusContent->campus_img) {
+                        $oldFilePath = public_path('storage/app/public/' . $updateCampusContent->campus_img);
+                        if (file_exists($oldFilePath)) {
+                            unlink($oldFilePath);
+                        }
+                    }
+
+                    $matchData['campus_img'] = request()->file('update-campus-modal-secondinput')->store('landingcampus', 'public');
+                }
+
+                $updateCampusContent->update($matchData);
+                return response()->json([
+                    'status' => 'success',
+                    'message' => 'Campus content updated successfully!'
+                ]);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'An error occurred while updating the content.']);
+        }
+    }
+
 
     public function CreatenoticeContent(Request $request)
     {

@@ -230,7 +230,7 @@ class AdminController extends Controller
                         }
                     }
 
-                    $matchData['notice_file'] = request()->file('update-campus-modal-secondinput')->store('landingnotice', 'public');
+                    $matchData['notice_file'] = request()->file('update-notice-modal-secondinput')->store('landingnotice', 'public');
                 }
 
                 $updateNoticeContent->update($matchData);

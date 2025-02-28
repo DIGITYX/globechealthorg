@@ -1520,7 +1520,7 @@
                             `);
                             fetchCampusContent();
                             setTimeout(() => {
-                                $('#update-campus-modal-form .btn-close').click();
+                                $('#update-campus-modal .btn-close').click();
                             }, 2000);
                         }
                     },
@@ -1538,6 +1538,9 @@
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         `);
+                        setTimeout(() => {
+                            $('#update-campus-modal .btn-close').click();
+                        }, 2000);
                     }
                 });
             });

@@ -1512,7 +1512,7 @@
                     contentType: false,
                     success: function(response) {
                         if (response.status == 'success') {
-                            $(this).find('.update-campus-modal-result').html(`
+                            $('#update-campus-modal-form').find('.update-campus-modal-result').html(`
                                 <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
                                     <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
                                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -1529,7 +1529,7 @@
                                 errorMessages += errors[key];
                             }
                         }
-                        $(this).find('.update-campus-modal-result').html(`
+                        $('#update-campus-modal-form').find('.update-campus-modal-result').html(`
                             <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
                                 <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>

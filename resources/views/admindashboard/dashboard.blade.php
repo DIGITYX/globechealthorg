@@ -1519,6 +1519,9 @@
                                 </div>
                             `);
                             fetchCampusContent();
+                            setTimeout(() => {
+                                $('#update-campus-modal-form .btn-close').click();
+                            }, 2000);
                         }
                     },
                     error: function(xhr, status, error) {

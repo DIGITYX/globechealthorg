@@ -1472,7 +1472,7 @@
 
             $(document).on('click', '.update-campus-tr', function() {
                 const Imgtagline = $(this).closest('tr').eq(0).find('td').text().trim();
-
+                $('#update-campus-modal-firstinput').val(Imgtagline);
             });
         });
     </script>

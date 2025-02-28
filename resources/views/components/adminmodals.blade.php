@@ -14,16 +14,16 @@
                         <label @if($firstInputlabel)for="{{ $modalId }}-firstinput" @endif class="form-label main-font fze text-capitalize">@if($firstInputlabel){{ $firstInputlabel }}@endif</label>
                         <input type="text" class="form-control shadow-none main-font" @if($firstInputlabel)id="{{ $modalId }}-firstinput" @endif @if($firstInputlabel)name="{{ $modalId }}-firstinput" @endif>
                     </div>
+                    @if($thirdInputlabel)
+                    <div class="mb-3">
+                        <label @if($thirdInputlabel)for="{{ $modalId }}-thirdinput" @endif class="form-label main-font fze text-capitalize">@if($thirdInputlabel){{ $thirdInputlabel }}@endif</label>
+                        <input type="text" class="form-control shadow-none main-font" @if($thirdInputlabel)id="{{ $modalId }}-thirdinput" @endif @if($thirdInputlabel)name="{{ $modalId }}-thirdinput" @endif>
+                    </div>
+                    @endif
                     <div class="mb-3">
                         <label @if($secondInputlabel)for="{{ $modalId }}-secondinput" @endif class="form-label main-font fze text-capitalize">@if($secondInputlabel){{ $secondInputlabel }}@endif</label>
                         <input type="file" class="form-control shadow-none main-font" @if($secondInputlabel)id="{{ $modalId }}-secondinput" @endif @if($secondInputlabel)name="{{ $modalId }}-secondinput" @endif @if($accept)accept="{{ $accept }}" @endif>
                     </div>
-                    @if($thirdInputlabel)
-                    <div class="mb-3">
-                        <label @if($thirdInputlabel)for="{{ $modalId }}-thirdinput" @endif class="form-label main-font fze text-capitalize">@if($thirdInputlabel){{ $thirdInputlabel }}@endif</label>
-                        <input type="file" class="form-control shadow-none main-font" @if($thirdInputlabel)id="{{ $modalId }}-thirdinput" @endif @if($thirdInputlabel)name="{{ $modalId }}-thirdinput" @endif @if($accept)accept="{{ $accept }}" @endif>
-                    </div>
-                    @endif
                     <button type="submit" class="btn btn-outline-success float-end shadow-none">Save changes</button>
                 </form>
             </div>

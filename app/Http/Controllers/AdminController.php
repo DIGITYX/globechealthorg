@@ -307,19 +307,19 @@ class AdminController extends Controller
             } else {
                 $getData = request()->validate([
                     'update-course-modal-firstinput' => 'nullable|min:2',
-                    'update-course-modal-secondinput' => 'nullable|min:2',
-                    'update-course-modal-thirdinput' => 'nullable|mimes:pdf',
+                    'update-course-modal-thirdinput' => 'nullable|min:2',
+                    'update-course-modal-secondinput' => 'nullable|mimes:pdf',
                 ], [
                     'update-course-modal-firstinput.min' => 'About course must be at least 2 characters long!',
-                    'update-course-modal-secondinput.min' => 'Course image tags must be at least 2 characters long!',
-                    'update-course-modal-thirdinput.mimes' => 'Course image must be a pdf file!',
+                    'update-course-modal-thirdinput.min' => 'Course image tags must be at least 2 characters long!',
+                    'update-course-modal-secondinput.mimes' => 'Course image must be a pdf file!',
                 ]);
                 $matchData = [
                     'about_course' => $getData['update-course-modal-firstinput'],
-                    'course_img_tags' => $getData['update-course-modal-secondinput'],
+                    'course_img_tags' => $getData['update-course-modal-thirdinput'],
                 ];
 
-                if (request()->hasFile('update-course-modal-thirdinput')) {
+                if (request()->hasFile('update-course-modal-secondinput')) {
                     if ($updateCourseContent->course_img) {
                         $oldFilePath = public_path('storage/app/public/' . $updateCourseContent->course_img);
                         if (file_exists($oldFilePath)) {
@@ -327,7 +327,7 @@ class AdminController extends Controller
                         }
                     }
 
-                    $matchData['course_img'] = request()->file('update-course-modal-thirdinput')->store('landingcourse', 'public');
+                    $matchData['course_img'] = request()->file('update-course-modal-secondinput')->store('landingcourse', 'public');
                 }
 
                 $updateCourseContent->update($matchData);

@@ -1201,14 +1201,13 @@
                 });
             });
 
-            setTimeout(() => {
-                function fetchCampusContent() {
-                    $.get('{{ route("fetch-campus-content") }}', (response) => {
-                        const content = response.length ?
-                            response.map((item, index) => {
-                                const campusImgUrl = '{{ url("storage/app/public") }}/' + item.campus_img;
-                                const deleteUrl = '{{ route("delete-campus-content", ":id") }}'.replace(':id', item.id);
-                                return `
+            function fetchCampusContent() {
+                $.get('{{ route("fetch-campus-content") }}', (response) => {
+                    const content = response.length ?
+                        response.map((item, index) => {
+                            const campusImgUrl = '{{ url("storage/app/public") }}/' + item.campus_img;
+                            const deleteUrl = '{{ route("delete-campus-content", ":id") }}'.replace(':id', item.id);
+                            return `
                                 <tr>
                                     <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">${index + 1}</th>
                                     <td class="text-capitalize fze col-md-5 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.img_tag}</td>
@@ -1227,12 +1226,14 @@
                                     </td>
                                 </tr>
                             `;
-                            }).join('') :
-                            '<p>No content found.</p>';
+                        }).join('') :
+                        '<p>No content found.</p>';
 
-                        $('#campus-images-content-view-data-table tbody').html(content);
-                    }).fail(() => alert('An error occurred while fetching data.'));
-                }
+                    $('#campus-images-content-view-data-table tbody').html(content);
+                }).fail(() => alert('An error occurred while fetching data.'));
+            }
+
+            setTimeout(() => {
                 fetchCampusContent();
 
                 $.get('{{ route("fetch-notice-content") }}', (response) => {

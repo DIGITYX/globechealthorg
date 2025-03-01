@@ -65,13 +65,13 @@ class AdminController extends Controller
     {
         $getData = $request->validate([
             'website-campus-images-tagline' => 'required|min:2',
-            'website-campus-images' => 'required|mimes:png,jpg,jpeg|max:200'
+            'website-campus-images' => 'required|mimes:png,jpg,jpeg|max:300'
         ], [
             'website-campus-images-tagline.required' => 'The campus images tagline is required!',
             'website-campus-images-tagline.min' => 'The campus images tagline must be at least 2 characters long!',
             'website-campus-images.required' => 'A Img file is required!',
             'website-campus-images.mimes' => 'The file must be an png, jpg, or jpeg file!',
-            'website-campus-images.max' => 'The Img file size must not exceed 200 KB!',
+            'website-campus-images.max' => 'The Img file size must not exceed 300 KB!',
 
         ]);
 
@@ -121,11 +121,11 @@ class AdminController extends Controller
             } else {
                 $getData = request()->validate([
                     'update-campus-modal-firstinput' => 'nullable|min:2',
-                    'update-campus-modal-secondinput' => 'nullable|mimes:png,jpg,jpeg|max:200',
+                    'update-campus-modal-secondinput' => 'nullable|mimes:png,jpg,jpeg|max:300',
                 ], [
                     'update-campus-modal-firstinput.min' => 'The campus images tagline must be at least 2 characters long!',
                     'update-campus-modal-secondinput.mimes' => 'The file must be an png, jpg, or jpeg file!',
-                    'update-campus-modal-secondinput.max' => 'The Img file size must not exceed 200 KB!',
+                    'update-campus-modal-secondinput.max' => 'The Img file size must not exceed 300 KB!',
                 ]);
                 $matchData = [
                     'img_tag' => $getData['update-campus-modal-firstinput'],
@@ -308,7 +308,7 @@ class AdminController extends Controller
                 $getData = request()->validate([
                     'update-course-modal-firstinput' => 'nullable|min:2',
                     'update-course-modal-thirdinput' => 'nullable|min:2',
-                    'update-course-modal-secondinput' => 'nullable|mimes:png,jpg,jpeg',
+                    'update-course-modal-secondinput' => 'nullable|mimes:png,jpg,jpeg|max:300',
                 ], [
                     'update-course-modal-firstinput.min' => 'About course must be at least 2 characters long!',
                     'update-course-modal-thirdinput.min' => 'Course image tags must be at least 2 characters long!',

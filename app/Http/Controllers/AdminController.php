@@ -249,14 +249,14 @@ class AdminController extends Controller
         $getData = $request->validate([
             'website-course-about' => 'required|min:2',
             'website-course-image-tags' => 'required',
-            'website-course-image' => 'required|mimes:png,jpg,jpeg|max:250'
+            'website-course-image' => 'required|mimes:png,jpg,jpeg|max:300'
         ], [
             'website-course-about.required' => 'The course content is required!',
             'website-course-about.min' => 'The course content must be at least 2 characters long!',
             'website-course-image-tags.required' => 'The course img tags are required!',
             'website-course-image.required' => 'A course img file is required!',
             'website-course-image.mimes' => 'The course img must be an PNG, JPG, JPEG file!',
-            'website-course-image.max' => 'The course Img file size must not exceed 250 KB!',
+            'website-course-image.max' => 'The course Img file size must not exceed 300 KB!',
 
         ]);
 

@@ -1733,9 +1733,9 @@
             $('#update-youtube-modal').on('submit', function(e) {
                 e.preventDefault();
                 let formData = new FormData(this);
-                const courseId = $('#update-youtube-modal').data('id');
+                const videoId = $('#update-youtube-modal').data('id');
                 $.ajax({
-                    url: "{{ route('update-youtube-content', ['id' => '__ID__']) }}".replace('__ID__', courseId),
+                    url: "{{ route('update-youtube-content', ['id' => '__ID__']) }}".replace('__ID__', videoId),
                     method: 'POST',
                     data: formData,
                     processData: false,

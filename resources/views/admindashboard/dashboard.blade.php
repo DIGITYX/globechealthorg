@@ -1721,13 +1721,13 @@
                 });
             });
 
-            $(document).on('click', '.update-course-tr', function() {
-                const CourseContent = $(this).closest('tr').find('td').eq(0).text().trim();
-                $('#update-course-modal-firstinput').val(CourseContent);
-                const CourseImgtags = $(this).closest('tr').find('td').eq(2).text().trim();
-                $('#update-course-modal-thirdinput').val(CourseImgtags);
-                const courseId = $(this).data('id');
-                $('#update-course-modal').data('id', courseId);
+            $(document).on('click', '.youtube-video-delete', function() {
+                const VideoimgTags = $(this).closest('tr').find('td').eq(0).text().trim();
+                $('#update-youtube-modal-firstinput').val(VideoimgTags);
+                const VideoUrl = $(this).closest('tr').find('td').eq(2).text().trim();
+                $('#update-youtube-modal-thirdinput').val(VideoUrl);
+                const videoId = $(this).data('id');
+                $('#update-youtube-modal').data('id', videoId);
             });
 
             $('#update-course-modal-form').on('submit', function(e) {

@@ -1030,7 +1030,6 @@
                 $('.notice-body').html(content);
             }).fail(() => alert('An error occurred while fetching data.'));
 
-
         });
     </script>
     @endsection

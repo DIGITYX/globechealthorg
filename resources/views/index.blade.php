@@ -319,7 +319,7 @@
                             <h2 class="fw-bold fze-4 main-font text-capitalize">important notices<i class="fa-solid fa-angles-right ms-2"></i></h2>
                         </div>
                     </div>
-                    <div class="card border-0 shadow-sm rounded-2" style="height: 50vh !important; background-color: #fbd13a;">
+                    <div class="card border-0 shadow-sm rounded-2 overflow-hidden" style="height: 50vh !important; background-color: #fbd13a;">
                         <div class="card-body">
                             <marquee behavior="scroll" direction="up" class="h-100 w-100 notice-body" onmouseenter="this.stop();" onmouseleave="this.start();">
                             </marquee>

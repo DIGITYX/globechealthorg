@@ -359,6 +359,7 @@
                                             <div class="card shadow-sm bg-transparent border-top-0 __data" style="height: 25vh; overflow-y: scroll;">
                                                 <div class="card-body">
                                                     <table id="youtube-videos-content-view-data-table" class="table table-bordered table-striped table-hover">
+                                                        <div class="show-youtube-content-view-data"></div>
                                                         <tbody>
                                                         </tbody>
                                                     </table>
@@ -1701,7 +1702,7 @@
                     type: "DELETE",
                     data: form.serialize(),
                     success: function(response) {
-                        $('.show-result-courses-content-view-data').html(`                        
+                        $('.show-youtube-content-view-data').html(`                        
                             <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">
                                 <strong>${response.message}</strong>
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -1710,7 +1711,7 @@
                         fetchCoursesContent();
                     },
                     error: function(response) {
-                        $('.show-result-courses-content-view-data').html(`                        
+                        $('.show-youtube-content-view-data').html(`                        
                             <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">
                                 <strong>${response.message}</strong>
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>

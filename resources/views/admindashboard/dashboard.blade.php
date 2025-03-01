@@ -1730,19 +1730,19 @@
                 $('#update-youtube-modal').data('id', videoId);
             });
 
-            $('#update-course-modal-form').on('submit', function(e) {
+            $('#update-youtube-modal').on('submit', function(e) {
                 e.preventDefault();
                 let formData = new FormData(this);
-                const courseId = $('#update-course-modal').data('id');
+                const courseId = $('#update-youtube-modal').data('id');
                 $.ajax({
-                    url: "{{ route('update-course-content', ['id' => '__ID__']) }}".replace('__ID__', courseId),
+                    url: "{{ route('update-youtube-content', ['id' => '__ID__']) }}".replace('__ID__', courseId),
                     method: 'POST',
                     data: formData,
                     processData: false,
                     contentType: false,
                     success: function(response) {
                         if (response.status == 'success') {
-                            $('#update-course-modal').find('.update-course-modal-result').html(`
+                            $('#update-youtube-modal').find('.update-youtube-modal-result').html(`
                                 <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
                                     <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
                                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -1750,7 +1750,7 @@
                             `);
                             fetchCoursesContent();
                             setTimeout(() => {
-                                $('#update-course-modal .btn-close').click();
+                                $('#update-youtube-modal .btn-close').click();
                             }, 2000);
                         }
                     },
@@ -1762,14 +1762,14 @@
                                 errorMessages += errors[key];
                             }
                         }
-                        $('#update-course-modal').find('.update-course-modal-result').html(`
+                        $('#update-youtube-modal').find('.update-youtube-modal-result').html(`
                             <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
                                 <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         `);
                         setTimeout(() => {
-                            $('#update-course-modal .btn-close').click();
+                            $('#update-youtube-modal .btn-close').click();
                         }, 2000);
                     }
                 });

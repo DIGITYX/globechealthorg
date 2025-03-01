@@ -337,7 +337,7 @@ class AdminController extends Controller
                 ]);
             }
         } catch (\Exception $e) {
-            return response()->json(['message' => 'An error occurred while updating the notice.']);
+            return response()->json(['message' => 'An error occurred while updating the course content.']);
         }
     }
 
@@ -393,6 +393,50 @@ class AdminController extends Controller
             return response()->json(['message' => 'Youtube content deleted successfully.']);
         } catch (\Exception $e) {
             return response()->json(['message' => 'An error occurred while deleting the content.']);
+        }
+    }
+
+    public function UpdateVideosContent($id)
+    {
+        try {
+            $updateVideosContent = CourseContent::find($id);
+
+            if (!$updateVideosContent) {
+                return response()->json(['message' => 'Video content not found.']);
+            } else {
+                $getData = request()->validate([
+                    'update-youtube-modal-firstinput' => 'nullable|min:2',
+                    'update-youtube-modal-thirdinput' => 'nullable|min:2',
+                    'update-youtube-modal-secondinput' => 'nullable|mimes:png,jpg,jpeg|max:300',
+                ], [
+                    'update-youtube-modal-firstinput.min' => 'About course must be at least 2 characters long!',
+                    'update-youtube-modal-thirdinput.min' => 'Course image tags must be at least 2 characters long!',
+                    'update-youtube-modal-secondinput.mimes' => 'Course image must be a png jpg or jpeg file!',
+                ]);
+                $matchData = [
+                    'video_img_tag' => $getData['update-youtube-modal-firstinput'],
+                    'video_url' => $getData['update-youtube-modal-thirdinput'],
+                ];
+
+                if (request()->hasFile('update-youtube-modal-secondinput')) {
+                    if ($updateVideosContent->course_img) {
+                        $oldFilePath = public_path('storage/app/public/' . $updateVideosContent->course_img);
+                        if (file_exists($oldFilePath)) {
+                            unlink($oldFilePath);
+                        }
+                    }
+
+                    $matchData['video_img'] = request()->file('update-youtube-modal-secondinput')->store('landingyoutubevideos', 'public');
+                }
+
+                $updateVideosContent->update($matchData);
+                return response()->json([
+                    'status' => 'success',
+                    'message' => 'Video content updated successfully!'
+                ]);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'An error occurred while updating the video content.']);
         }
     }
 

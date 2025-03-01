@@ -955,11 +955,11 @@
                     return;
 
                 }
-                if (Videosimg.size > 256000) {
+                if (Videosimg.size > 307200) {
                     $(this).find('.youtube-videos-content-view-data-form-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
-                            <i class="bi bi-dash-circle me-3"></i><strong>Video image file size should be less than 250KB!</strong>
+                            <i class="bi bi-dash-circle me-3"></i><strong>Video image file size should be less than 300KB!</strong>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
 

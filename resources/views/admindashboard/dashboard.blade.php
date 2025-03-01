@@ -1724,7 +1724,7 @@
             $(document).on('click', '.update-youtube-tr', function() {
                 const VideoimgTags = $(this).closest('tr').find('td').eq(0).text().trim();
                 $('#update-youtube-modal-firstinput').val(VideoimgTags);
-                const VideoUrl = $(this).closest('tr').find('td').eq(2).text().trim();
+                const VideoUrl = $(this).closest('tr').find('td').eq(1).text().trim();
                 $('#update-youtube-modal-thirdinput').val(VideoUrl);
                 const videoId = $(this).data('id');
                 $('#update-youtube-modal').data('id', videoId);

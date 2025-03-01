@@ -1721,7 +1721,7 @@
                 });
             });
 
-            $(document).on('click', '.youtube-video-delete', function() {
+            $(document).on('click', '.update-youtube-tr', function() {
                 const VideoimgTags = $(this).closest('tr').find('td').eq(0).text().trim();
                 $('#update-youtube-modal-firstinput').val(VideoimgTags);
                 const VideoUrl = $(this).closest('tr').find('td').eq(2).text().trim();

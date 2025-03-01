@@ -308,11 +308,11 @@ class AdminController extends Controller
                 $getData = request()->validate([
                     'update-course-modal-firstinput' => 'nullable|min:2',
                     'update-course-modal-thirdinput' => 'nullable|min:2',
-                    'update-course-modal-secondinput' => 'nullable|mimes:pdf',
+                    'update-course-modal-secondinput' => 'nullable|mimes:png,jpg,jpeg',
                 ], [
                     'update-course-modal-firstinput.min' => 'About course must be at least 2 characters long!',
                     'update-course-modal-thirdinput.min' => 'Course image tags must be at least 2 characters long!',
-                    'update-course-modal-secondinput.mimes' => 'Course image must be a pdf file!',
+                    'update-course-modal-secondinput.mimes' => 'Course image must be a png jpg or jpeg file!',
                 ]);
                 $matchData = [
                     'about_course' => $getData['update-course-modal-firstinput'],
@@ -385,12 +385,12 @@ class AdminController extends Controller
     public function DeleteVideoContent($id)
     {
         try {
-            $deleteCoursecontent = CourseContent::find($id);
-            if (!$deleteCoursecontent) {
-                return response()->json(['message' => 'Course content not found.']);
+            $deleteVideoscontent = YoutubeContent::find($id);
+            if (!$deleteVideoscontent) {
+                return response()->json(['message' => 'Youtube content not found.']);
             }
-            $deleteCoursecontent->delete();
-            return response()->json(['message' => 'Course content deleted successfully.']);
+            $deleteVideoscontent->delete();
+            return response()->json(['message' => 'Youtube content deleted successfully.']);
         } catch (\Exception $e) {
             return response()->json(['message' => 'An error occurred while deleting the content.']);
         }

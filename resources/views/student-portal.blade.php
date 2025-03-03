@@ -91,7 +91,7 @@
                 </ul>
             </div>
             <div class="dropdown">
-                <button class="" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <button class="" type="button" data-bs-toggle="dropdown">
                     Gender
                 </button>
                 <ul class="dropdown-menu">

@@ -3,7 +3,7 @@
     @section('extracss')
     <style>
         #online-application-form {
-            margin-top: 10%;
+            margin-top: 13%;
         }
     </style>
     @endsection

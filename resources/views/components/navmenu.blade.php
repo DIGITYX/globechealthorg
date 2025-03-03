@@ -17,7 +17,7 @@
                                     <div class="card-body p-0">
                                         <ul class="list-group list-group-flush">
                                             @foreach($chunk as $menuitem)
-                                            <a @endif class="list-group-item text-capitalize fze main-font font-500 border-bottom-0">{{ $menuitem['label'] }}</a>
+                                            <a href="{{ route('who-we-are') }}" class="list-group-item text-capitalize fze main-font font-500 border-bottom-0">{{ $menuitem['label'] }}</a>
                                             @endforeach
                                         </ul>
                                     </div>

@@ -36,3 +36,4 @@
 <x-Adminmodals modalId="update-youtube-modal" firstInputlabel="Youtube image tags" secondInputlabel="Videos image" thirdInputlabel="videos url" accept=".png,.jpg,.jpeg" />
 <x-Adminmodals modalId="update-placement-modal" firstInputlabel="Partner name" secondInputlabel="partner image" accept=".png,.jpg,.jpeg" />
 <x-Adminmodals modalId="update-member-modal" firstInputlabel="Member name" secondInputlabel="Member image" accept=".png,.jpg,.jpeg" />
+<x-Adminmodals modalId="update-blog-modal" firstInputlabel="blog title" secondInputlabel="blog image"  thirdInputlabel="blog content" accept=".png,.jpg,.jpeg" />

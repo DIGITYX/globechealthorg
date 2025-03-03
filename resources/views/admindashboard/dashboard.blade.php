@@ -1972,6 +1972,60 @@
                 });
             });
 
+            $(document).on('click', '.update-blogs-tr', function() {
+                const BlogTitle = $(this).closest('tr').find('td').eq(0).text().trim();
+                $('#update-blog-modal-firstinput').val(BlogTitle);
+                const BlogContent = $(this).closest('tr').find('td').eq(1).text().trim();
+                $('#update-blog-modal-thirdinput').val(BlogContent);
+                const BlogImg = $(this).data('id');
+                $('#update-blog-modal').data('id', BlogImg);
+            });
+
+            $('#update-blog-modal-form').on('submit', function(e) {
+                e.preventDefault();
+                let formData = new FormData(this);
+                const MemberId = $('#update-blog-modal').data('id');
+                $.ajax({
+                    url: "{{ route('update-blog-content', ['id' => '__ID__']) }}".replace('__ID__', MemberId),
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#update-blog-modal').find('.update-blog-modal-result').html(`
+                                <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                    <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                            fetchMemberContent();
+                            setTimeout(() => {
+                                $('#update-blog-modal .btn-close').click();
+                            }, 2000);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#update-blog-modal').find('.update-blog-modal-result').html(`
+                            <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        `);
+                        setTimeout(() => {
+                            $('#update-blog-modal .btn-close').click();
+                        }, 2000);
+                    }
+                });
+            });
+
 
         });
     </script>

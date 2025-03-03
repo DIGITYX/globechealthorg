@@ -661,7 +661,7 @@ class AdminController extends Controller
         $fetchBlogcontent = BlogsContent::all();
         return response()->json($fetchBlogcontent);
     }
-    
+
     public function DeleteBlogContent($id)
     {
         try {
@@ -673,6 +673,50 @@ class AdminController extends Controller
             return response()->json(['message' => 'Blogs content deleted successfully.']);
         } catch (\Exception $e) {
             return response()->json(['message' => 'An error occurred while deleting the content.']);
+        }
+    }
+
+    public function UpdateBlogContent($id)
+    {
+        try {
+            $updateBlogContent = BlogsContent::find($id);
+
+            if (!$updateBlogContent) {
+                return response()->json(['message' => 'Blog not found.']);
+            } else {
+                $getData = request()->validate([
+                    'update-blog-modal-firstinput' => 'nullable|min:2',
+                    'update-blog-modal-thirdinput' => 'nullable|min:2',
+                    'update-blog-modal-secondinput' => 'nullable|mimes:png,jpg,jpeg|max:300',
+                ], [
+                    'update-blog-modal-firstinput.min' => 'Blog title must be at least 2 characters long!',
+                    'update-blog-modal-thirdinput.min' => 'Blog content must be at least 2 characters long!',
+                    'update-blog-modal-secondinput.mimes' => 'Blog image must be a png jpg or jpeg file!',
+                ]);
+                $matchData = [
+                    'blog_title' => $getData['update-blog-modal-firstinput'],
+                    'blog_content' => $getData['update-blog-modal-thirdinput'],
+                ];
+
+                if (request()->hasFile('update-blog-modal-secondinput')) {
+                    if ($updateBlogContent->notice_file) {
+                        $oldFilePath = public_path('storage/app/public/' . $updateBlogContent->member_img);
+                        if (file_exists($oldFilePath)) {
+                            unlink($oldFilePath);
+                        }
+                    }
+
+                    $matchData['member_img'] = request()->file('update-blog-modal-secondinput')->store('landingblogs', 'public');
+                }
+
+                $updateBlogContent->update($matchData);
+                return response()->json([
+                    'status' => 'success',
+                    'message' => 'Blog updated successfully!'
+                ]);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'An error occurred while updating the blog.']);
         }
     }
 

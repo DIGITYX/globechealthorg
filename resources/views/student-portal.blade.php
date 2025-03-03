@@ -3,7 +3,7 @@
     @section('extracss')
     <style>
         #section{
-            padding-top:10vh;
+            padding-top:25vh;
         }
     </style>
     @endsection

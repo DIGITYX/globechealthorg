@@ -47,16 +47,16 @@
                             about us
                         </a>
                         <x-Navmenu :menuitems="[
-                            ['label' => 'who we are', 'route' => ],
-                            ['label' => 'our vision & mission', 'route' => ],
-                            ['label' => 'director message', 'route' => ],
-                            ['label' => 'why choose us?', 'route' => ],
-                            ['label' => 'Accreditations & Affiliations', 'route' => ],
-                            ['label' => 'Student Success Stories', 'route' => ],
-                            ['label' => 'Our Facilities', 'route' => ],
-                            ['label' => 'Quality Policy', 'route' => ],
-                            ['label' => 'Social Responsibility', 'route' => ],
-                            ['label' => 'Careers & Opportunities', 'route' => )]
+                            ['label' => 'who we are', 'route' => route('who.we.are')],
+                            ['label' => 'our vision & mission', 'route' => route('who.we.are')],
+                            ['label' => 'director message', 'route' => route('who.we.are')],
+                            ['label' => 'why choose us?', 'route' => route('who.we.are')],
+                            ['label' => 'Accreditations & Affiliations', 'route' => route('who.we.are')],
+                            ['label' => 'Student Success Stories', 'route' => route('who.we.are')],
+                            ['label' => 'Our Facilities', 'route' => route('who.we.are')],
+                            ['label' => 'Quality Policy', 'route' => route('who.we.are')],
+                            ['label' => 'Social Responsibility', 'route' => route('who.we.are')],
+                            ['label' => 'Careers & Opportunities', 'route' => route('who.we.are')]
                             ]" />
                     </li>
                     <li class="nav-item _customdropdown">

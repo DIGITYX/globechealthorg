@@ -47,7 +47,7 @@
                             about us
                         </a>
                         <x-Navmenu :menuitems="[
-                            ['label' => 'who we are', 'route' => route('who.we.are')],
+                            ['label' => 'who we are', 'route' => ],
                             ['label' => 'our vision & mission', 'route' => ],
                             ['label' => 'director message', 'route' => ],
                             ['label' => 'why choose us?', 'route' => ],

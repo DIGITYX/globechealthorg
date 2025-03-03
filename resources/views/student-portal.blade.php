@@ -106,9 +106,9 @@
                 <option value="3">Christan</option>
             </select>
             <div class="form-check">
-                <p>Physiacally challenged</p>
+                <p>Physiacally challenged:</p>
                 <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
-                <label class="form-check-label" for="flexCheckDefault">
+                <label class="form-check-label" for="flexCheckDefault ms-3">
                     yes
                 </label>
             </div>

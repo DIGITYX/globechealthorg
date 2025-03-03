@@ -95,8 +95,8 @@
                     Gender
                 </button>
                 <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="#">FEMALE</a></li>
-                    <li><a class="dropdown-item" href="#">MALE</a></li>
+                    <li><a class="dropdown-item">FEMALE</a></li>
+                    <li><a class="dropdown-item">MALE</a></li>
                 </ul>
             </div>
            

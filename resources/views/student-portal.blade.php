@@ -133,7 +133,16 @@
                     <li><a class="dropdown-item">Exam-2</a></li>
                     <li><a class="dropdown-item">Exam-3</a></li>
                     <li><a class="dropdown-item">Exam-3</a></li>
-
+                </ul>
+            </div>
+            <div class="dropdown">
+                <button class="" type="button" data-bs-toggle="dropdown">
+                   Nationality
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item">Indian</a></li>
+                    <li><a class="dropdown-item">Others</a></li>
+                    
                 </ul>
             </div>
         </div>

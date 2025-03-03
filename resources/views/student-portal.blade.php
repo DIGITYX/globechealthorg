@@ -147,7 +147,7 @@
             </div>
             <div class="col">
                     <div class="form-floating">
-                        <Address><input type="text-area"></Address>
+                        <input type="text-area">
                     </div>
         </div>
         <x-Footer />

@@ -55,4 +55,9 @@ class AboutUsController extends Controller
     {
         return view('aboutus.careersopportunities');
     }
+
+    public function admissionForm()
+    {
+        return view('StudentSupport.student-portal');
+    }
 }

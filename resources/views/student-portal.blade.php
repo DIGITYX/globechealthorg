@@ -2,11 +2,18 @@
     <x-Navbar />
     <div class="container-fluid">
         <div class="section">
-            <div class="row p-5">
-                <div class="col-md-12">
+            <div class="container text-center">
+                <div class="row">
+                    <div class="col-sm-8">col-sm-8</div>
+                    <div class="col-sm-4">col-sm-4</div>
+                </div>
+                <div class="row">
+                    <div class="col-sm">col-sm</div>
+                    <div class="col-sm">col-sm</div>
+                    <div class="col-sm">col-sm</div>
                 </div>
             </div>
-            </div>
         </div>
-        <x-Footer />
+    </div>
+    <x-Footer />
 </x-DefaultLayout>

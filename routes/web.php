@@ -37,6 +37,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('update-video-content/{id}', 'UpdateVideosContent')->name('update-youtube-content');
         Route::post('create-partner-content', 'CreatepartnerContent')->name('create-partner-content');
         Route::get('fetch-partner-content', 'FetchPartnerContent')->name('fetch-partner-content');
+        Route::delete('delete-partner-content/{id}', 'DeletePlacementContent')->name('delete-placement-content');
         Route::post('create-member-content', 'CreatememberContent')->name('create-member-content');
         Route::get('fetch-member-content', 'FetchMemberContent')->name('fetch-member-content');
         Route::post('create-blog-content', 'CreateblogContent')->name('create-blog-content');

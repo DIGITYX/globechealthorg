@@ -476,6 +476,20 @@ class AdminController extends Controller
         return response()->json($fetchPartnercontent);
     }
 
+    public function DeletePlacementContent($id)
+    {
+        try {
+            $deletePartnerscontent = PlacementpartnerContent::find($id);
+            if (!$deletePartnerscontent) {
+                return response()->json(['message' => 'Partner content not found.']);
+            }
+            $deletePartnerscontent->delete();
+            return response()->json(['message' => 'Partner content deleted successfully.']);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'An error occurred while deleting the content.']);
+        }
+    }
+
     public function CreatememberContent(Request $request)
     {
         $getData = $request->validate([

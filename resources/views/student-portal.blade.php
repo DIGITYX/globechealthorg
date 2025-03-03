@@ -80,6 +80,16 @@
                     </div>
                 </div>
             </div>
+            <div class="dropdown">
+                <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Caste
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item">ST</a></li>
+                    <li><a class="dropdown-item">SC</a></li>
+                    <li><a class="dropdown-item">OBC</a></li>
+                </ul>
+            </div>
         </div>
         <x-Footer />
 </x-DefaultLayout>

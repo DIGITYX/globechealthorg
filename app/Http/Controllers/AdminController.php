@@ -661,6 +661,20 @@ class AdminController extends Controller
         $fetchBlogcontent = BlogsContent::all();
         return response()->json($fetchBlogcontent);
     }
+    
+    public function DeleteBlogContent($id)
+    {
+        try {
+            $deleteBlogscontent = MemberContent::find($id);
+            if (!$deleteBlogscontent) {
+                return response()->json(['message' => 'Blogs content not found.']);
+            }
+            $deleteBlogscontent->delete();
+            return response()->json(['message' => 'Blogs content deleted successfully.']);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'An error occurred while deleting the content.']);
+        }
+    }
 
     public function destroy(Request $request)
     {

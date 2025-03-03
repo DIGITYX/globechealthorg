@@ -46,37 +46,48 @@
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             about us
                         </a>
-                        <x-Navmenu :menuitems="['who we are', 'our vision & mission', 'director message', 'why choose us?', 'Accreditations & Affiliations', 'Student Success Stories', 'Our Facilities', 'Quality Policy', 'Social Responsibility', 'Careers & Opportunities']" />
+                        <x-Navmenu :menuitems="[
+                            ['label' => 'who we are', 'route' => route('who-we-are')],
+                            ['label' => 'our vision & mission', 'route' => route('vission-mission')],
+                            ['label' => 'director message', 'route' => route('director-message')],
+                            ['label' => 'why choose us?', 'route' => route('why-choose-us')],
+                            ['label' => 'Accreditations & Affiliations', 'route' => route('accereditations-affiliations')],
+                            ['label' => 'Student Success Stories', 'route' => route('student-success')],
+                            ['label' => 'Our Facilities', 'route' => route('our-facilities')],
+                            ['label' => 'Quality Policy', 'route' => route('quality-policy')],
+                            ['label' => 'Social Responsibility', 'route' => route('social-responsibility')],
+                            ['label' => 'Careers & Opportunities', 'route' => route('career-opportunity')]
+                            ]" />
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             academics
                         </a>
-                        <x-Navmenu :menuitems="['Programs & Courses', 'Admission Process', 'Internationalization Strategy', 'Faculty & Mentors', 'Global Connect', 'Internships & Practical Training', 'Research & Innovation', 'Student Resources', 'Certifications & Examinations', 'Alumni Network']" />
+                        <!-- <x-Navmenu :menuitems="['Programs & Courses', 'Admission Process', 'Internationalization Strategy', 'Faculty & Mentors', 'Global Connect', 'Internships & Practical Training', 'Research & Innovation', 'Student Resources', 'Certifications & Examinations', 'Alumni Network']" /> -->
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Student Support
                         </a>
-                        <x-Navmenu :menuitems="['Academic Guidance & Career Advisor', 'Earn While You Learn', 'Internships & Placements', 'Scholarships & Financial Aid', 'Student Portal', 'Anti Ragging Policy', 'Health & Wellbeing Services', 'Grievances', 'Enrollment Verification', 'FAQs & Help Center']" />
+                        <!-- <x-Navmenu :menuitems="['Academic Guidance & Career Advisor', 'Earn While You Learn', 'Internships & Placements', 'Scholarships & Financial Aid', 'Student Portal', 'Anti Ragging Policy', 'Health & Wellbeing Services', 'Grievances', 'Enrollment Verification', 'FAQs & Help Center']" /> -->
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             institute zone
                         </a>
-                        <x-Navmenu :menuitems="['Accreditations & Recognitions', 'Online Affiliation', 'Affiliation Process', 'Affiliated Institutes', 'Campus & Facilities', 'Research & Development', 'Governance & Policies', 'Industry Collaborations', 'Innovation & Incubation Center', 'Events & Conferences']" />
+                        <!-- <x-Navmenu :menuitems="['Accreditations & Recognitions', 'Online Affiliation', 'Affiliation Process', 'Affiliated Institutes', 'Campus & Facilities', 'Research & Development', 'Governance & Policies', 'Industry Collaborations', 'Innovation & Incubation Center', 'Events & Conferences']" /> -->
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             placement
                         </a>
-                        <x-Navmenu :menuitems="['Career Opportunities', 'Placement Process', 'Capacity Development & Skill Enhancement Initiatives', 'Hiring Partners & Hospitals', 'Industries Institute Partnership Cell', 'Placement Statistics', 'Internship Programs', 'Entrepreneurship Development Cell', 'Success Stories', 'Industry Connect & Networking', 'International Job Opportunities', 'Employer Registration']" />
+                        <!-- <x-Navmenu :menuitems="['Career Opportunities', 'Placement Process', 'Capacity Development & Skill Enhancement Initiatives', 'Hiring Partners & Hospitals', 'Industries Institute Partnership Cell', 'Placement Statistics', 'Internship Programs', 'Entrepreneurship Development Cell', 'Success Stories', 'Industry Connect & Networking', 'International Job Opportunities', 'Employer Registration']" /> -->
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             media
                         </a>
-                        <x-Navmenu :menuitems="['Latest News & Announcements', 'Video Gallery', 'Photo Gallery', 'Press & Media Coverage', 'Live Events & Webinars', 'Public Notices & Circulars', 'Publications & Research Papers', 'Social Media Highlights', 'Infographics & Reports', 'Student & Alumni Spotlight']" />
+                        <!-- <x-Navmenu :menuitems="['Latest News & Announcements', 'Video Gallery', 'Photo Gallery', 'Press & Media Coverage', 'Live Events & Webinars', 'Public Notices & Circulars', 'Publications & Research Papers', 'Social Media Highlights', 'Infographics & Reports', 'Student & Alumni Spotlight']" /> -->
                     </li>
                     <li class="nav-item">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button">

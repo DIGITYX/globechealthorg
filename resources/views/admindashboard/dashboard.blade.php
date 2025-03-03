@@ -1815,8 +1815,7 @@
 
             $('#update-placement-modal').on('submit', function(e) {
                 e.preventDefault();
-                let form = $(this);
-                let formData = new FormData(form);
+                let formData = new FormData(this);
                 const partnerId = $('#update-placement-modal').data('id');
                 $.ajax({
                     url: "{{ route('update-partner-content', ['id' => '__ID__']) }}".replace('__ID__', partnerId),

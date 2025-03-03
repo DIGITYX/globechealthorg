@@ -399,7 +399,7 @@ class AdminController extends Controller
     public function UpdateVideosContent($id)
     {
         try {
-            $updateVideosContent = CourseContent::find($id);
+            $updateVideosContent = YoutubeContent::find($id);
 
             if (!$updateVideosContent) {
                 return response()->json(['message' => 'Video content not found.']);

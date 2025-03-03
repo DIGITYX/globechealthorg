@@ -137,18 +137,19 @@
             </div>
             <div class="dropdown mt-3">
                 <button class="" type="button" data-bs-toggle="dropdown">
-                   Nationality
+                    Nationality
                 </button>
                 <ul class="dropdown-menu">
                     <li><a class="dropdown-item">Indian</a></li>
                     <li><a class="dropdown-item">Others</a></li>
-                    
                 </ul>
             </div>
             <div class="col">
-                    <div class="form-floating">Adress:
-                        <input type="text-area">
-                    </div>
+                <div class="form-floating">Adress:
+                    <input type="text-area">
+                </div>
+            </div>
         </div>
-        <x-Footer />
+    </div>
+    <x-Footer />
 </x-DefaultLayout>

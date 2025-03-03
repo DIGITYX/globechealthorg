@@ -1806,6 +1806,58 @@
                 });
             });
 
+            $(document).on('click', '.update-placement-tr', function() {
+                const partnerName = $(this).closest('tr').find('td').eq(0).text().trim();
+                $('#update-notice-modal-firstinput').val(partnerName);
+                const PartnerId = $(this).data('id');
+                $('#update-notice-modal').data('id', PartnerId);
+            });
+
+            $('#update-placement-modal').on('submit', function(e) {
+                e.preventDefault();
+                let formData = new FormData(this);
+                const partnerId = $('#update-placement-modal').data('id');
+                $.ajax({
+                    url: "{{ route('update-partner-content', ['id' => '__ID__']) }}".replace('__ID__', partnerId),
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#update-placement-modal').find('.update-placement-modal-result').html(`
+                                <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                    <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                            fetchNoticesContent();
+                            setTimeout(() => {
+                                $('#update-placement-modal .btn-close').click();
+                            }, 2000);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#update-placement-modal').find('.update-placement-modal-result').html(`
+                            <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        `);
+                        setTimeout(() => {
+                            $('#update-placement-modal .btn-close').click();
+                        }, 2000);
+                    }
+                });
+            });
+
 
         });
     </script>

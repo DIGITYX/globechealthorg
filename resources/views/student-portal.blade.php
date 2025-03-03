@@ -100,10 +100,10 @@
                 </ul>
             </div>
             <select class="form-select">
-                <option selected>Select an option</option>
-                <option value="1">Option 1</option>
-                <option value="2">Option 2</option>
-                <option value="3">Option 3</option>
+                <option selected>Relign</option>
+                <option value="1">Hindu</option>
+                <option value="2">Muslim</option>
+                <option value="3">Christan</option>
             </select>
 
 

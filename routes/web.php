@@ -45,6 +45,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('update-member-content/{id}', 'UpdateMemberContent')->name('update-member-content');
         Route::post('create-blog-content', 'CreateblogContent')->name('create-blog-content');
         Route::get('fetch-blog-content', 'FetchBlogContent')->name('fetch-blog-content');
+        Route::delete('delete-blogs-content/{id}', 'DeleteBlogContent')->name('delete-blogs-content');
     });
 });
 

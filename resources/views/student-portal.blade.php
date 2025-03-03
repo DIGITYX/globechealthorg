@@ -118,12 +118,33 @@
                     no
                 </label>
             </div>
-            <select class="form-select" multiple aria-label="Multiple select example">
+            <select class="mt-3">
                 <option selected>Blood Ghroup</option>
-                <option value="1">A+</option>
-                <option value="2">B+</option>
-                <option value="3">AB</option>
+                <option value="">A+</option>
+                <option value="">B+</option>
+                <option value="">AB</option>
             </select>
+            <div class="dropdown mt-3">
+                <button class="" type="button" data-bs-toggle="dropdown">
+                    Course Department
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item">Exam-1</a></li>
+                    <li><a class="dropdown-item">Exam-2</a></li>
+                    <li><a class="dropdown-item">Exam-3</a></li>
+                    <li><a class="dropdown-item">Exam-3</a></li>
+                </ul>
+            </div>
+            <div class="dropdown mt-3">
+                <button class="" type="button" data-bs-toggle="dropdown">
+                   Nationality
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item">Indian</a></li>
+                    <li><a class="dropdown-item">Others</a></li>
+                    
+                </ul>
+            </div>
         </div>
         <x-Footer />
 </x-DefaultLayout>

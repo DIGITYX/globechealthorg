@@ -1732,7 +1732,7 @@
                 $('#update-youtube-modal').data('id', videoId);
             });
 
-            $('#update-youtube-modal').on('submit', function(e) {
+            $('#update-youtube-modal-form').on('submit', function(e) {
                 e.preventDefault();
                 let formData = new FormData(this);
                 const videoId = $('#update-youtube-modal').data('id');
@@ -1813,10 +1813,9 @@
                 $('#update-placement-modal').data('id', PartnerId);
             });
 
-            $('#update-placement-modal').on('submit', function(e) {
+            $('#update-placement-modal-form').on('submit', function(e) {
                 e.preventDefault();
                 let formData = new FormData(this);
-                console.log(formData);
                 const partnerId = $('#update-placement-modal').data('id');
                 $.ajax({
                     url: "{{ route('update-partner-content', ['id' => '__ID__']) }}".replace('__ID__', partnerId),

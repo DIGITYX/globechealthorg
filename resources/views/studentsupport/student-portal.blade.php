@@ -1,3 +1,4 @@
-<div>
-    <!-- Well begun is half done. - Aristotle -->
-</div>
+<x-DefaultLayout>
+    <x-Navbar />
+    <x-Footer />
+</x-DefaultLayout>

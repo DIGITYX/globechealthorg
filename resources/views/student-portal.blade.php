@@ -11,9 +11,19 @@
         <div class="container-fluid">
             <h4 class="text-center bg-primary text-white p-2">Sample Application</h4>
             <div class="container text-center">
-                <div class="row mt-3">
-                    <div class="col-sm-4">Applicant Form</div>
-                    <div class="col-sm-8"><input type="text"></div>
+                <div class="row my-3">
+                    <div class="col">
+                        <div class="form-floating">
+                            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                            <label for="floatingInput">Email address</label>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-floating">
+                            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                            <label for="floatingInput">Email address</label>
+                        </div>
+                    </div>
                 </div>
 
             </div>

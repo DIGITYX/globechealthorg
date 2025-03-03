@@ -1876,7 +1876,7 @@
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>                        
                         `);
-                        fetchPlacementPartnerContent();
+                        fetchMemberContent();
                     },
                     error: function(response) {
                         $('.show-member-content-view-data').html(`                        
@@ -1889,7 +1889,7 @@
                 });
             });
 
-            $(document).on('click', '.update-placement-tr', function() {
+            $(document).on('click', '.update-member-tr', function() {
                 const memberName = $(this).closest('tr').find('td').eq(0).text().trim();
                 $('#update-member-modal-firstinput').val(memberName);
                 const MemberId = $(this).data('id');
@@ -1914,7 +1914,7 @@
                                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
                             `);
-                            fetchPlacementPartnerContent();
+                            fetchMemberContent();
                             setTimeout(() => {
                                 $('#update-member-modal .btn-close').click();
                             }, 2000);

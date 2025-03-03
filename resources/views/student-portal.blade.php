@@ -118,13 +118,13 @@
                     no
                 </label>
             </div>
-            <select class="">
+            <select class="mt-3">
                 <option selected>Blood Ghroup</option>
                 <option value="">A+</option>
                 <option value="">B+</option>
                 <option value="">AB</option>
             </select>
-            <div class="dropdown">
+            <div class="dropdown mt-3">
                 <button class="" type="button" data-bs-toggle="dropdown">
                     Course Department
                 </button>
@@ -135,7 +135,7 @@
                     <li><a class="dropdown-item">Exam-3</a></li>
                 </ul>
             </div>
-            <div class="dropdown">
+            <div class="dropdown mt-3">
                 <button class="" type="button" data-bs-toggle="dropdown">
                    Nationality
                 </button>

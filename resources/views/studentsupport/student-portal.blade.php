@@ -2,9 +2,9 @@
     <x-Navbar />
     <main id="online-admission-portal">
         <section class="portal-form h-100">
-            <div class="row h-100">
-                <div class="card border-0 shadow-sm h-100">
-                    <div class="card-body">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="row h-100">
                         <div class="col-md-3 h-100">
                             <div class="card">
                                 <div class="card-body">

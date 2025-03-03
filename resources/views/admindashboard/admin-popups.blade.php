@@ -34,4 +34,4 @@
 <x-Adminmodals modalId="update-notice-modal" firstInputlabel="Notice content" secondInputlabel="notice file" accept=".pdf" />
 <x-Adminmodals modalId="update-course-modal" firstInputlabel="about course" secondInputlabel="course image tags" thirdInputlabel="course image" accept=".png,.jpg,.jpeg" />
 <x-Adminmodals modalId="update-youtube-modal" firstInputlabel="Youtube image tags" secondInputlabel="Videos image" thirdInputlabel="videos url" accept=".png,.jpg,.jpeg" />
-<x-Adminmodals modalId="update-placement-modal" firstInputlabel="Partner name" secondInputlabel="partner image" accept=".png,.jpg,.jpeg" action="{{ route('update-partner-content') }}" />
+<x-Adminmodals modalId="update-placement-modal" firstInputlabel="Partner name" secondInputlabel="partner image" accept=".png,.jpg,.jpeg" action="{{ route('update-partner-content', 2) }}" />

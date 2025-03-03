@@ -3,7 +3,7 @@
     @section('extracss')
     <style>
         #online-application-form {
-            padding-top: 25vh;
+            margin-top: 5vh;
         }
     </style>
     @endsection

@@ -10,6 +10,10 @@
         <div id="section">
             <div class="container-fluid">
                 <h4 class="text-center bg-primary text-white p-2">Sample Application</h4>
+                 <div>
+                    <label class="form-label">applicant name</label>
+                    <input type="text">
+                 </div>
 
             </div>
         </div>

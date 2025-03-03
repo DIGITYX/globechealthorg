@@ -1022,7 +1022,7 @@
                     response.map((item) => {
                         const NoticeFile = '{{ url("storage/app/public") }}/' + item.notice_file;
                         return `
-                                    <p class="py-2 px-2 rounded-2 mb-3 text-center" style="background-color: #7a0202;"><a href="${NoticeFile}" target="_blank" class="text-capitalize second-font fze">${item.notice_content}</a></p>
+                                    <p class="py-2 px-2 rounded-2 mb-3 text-center" style="background-color: #7a0202;"><a href="${NoticeFile}" target="_blank" class="second-font fze">${item.notice_content}</a></p>
                             `;
                     }).join('') :
                     '<p>No content found.</p>';

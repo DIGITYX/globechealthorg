@@ -1426,7 +1426,7 @@
                                     </td>
                                     <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
                                     <div class="d-flex justify-content-center align-items-center">
-                                        <button class="btn web-btn-2 fze me-2 update-blogs-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-blogs-modal"><i class="bi bi-pencil-square"></i></button>
+                                        <button class="btn web-btn-2 fze me-2 update-blogs-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-blog-modal"><i class="bi bi-pencil-square"></i></button>
                                         <form action="${deleteUrl}" method="POST" class="blogs-delete me-2">
                                             @csrf
                                             @method('DELETE')

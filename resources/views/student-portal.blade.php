@@ -106,15 +106,16 @@
                 <option value="3">Christan</option>
             </select>
             <div class="form-check">
+                <p>Physiacally challenged</p>
                 <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
                 <label class="form-check-label" for="flexCheckDefault">
-                    Default checkbox
+                    yes
                 </label>
             </div>
             <div class="form-check">
                 <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked" checked>
                 <label class="form-check-label" for="flexCheckChecked">
-                    Checked checkbox
+                    no
                 </label>
             </div>
         </div>

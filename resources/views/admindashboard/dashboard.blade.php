@@ -1808,9 +1808,9 @@
 
             $(document).on('click', '.update-placement-tr', function() {
                 const partnerName = $(this).closest('tr').find('td').eq(0).text().trim();
-                $('#update-notice-modal-firstinput').val(partnerName);
+                $('#update-placement-modal-firstinput').val(partnerName);
                 const PartnerId = $(this).data('id');
-                $('#update-notice-modal').data('id', PartnerId);
+                $('#update-placement-modal').data('id', PartnerId);
             });
 
             $('#update-placement-modal').on('submit', function(e) {

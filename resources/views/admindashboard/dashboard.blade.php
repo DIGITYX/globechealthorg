@@ -1813,10 +1813,9 @@
                 $('#update-placement-modal').data('id', PartnerId);
             });
 
-            $('#update-placement-modal').on('submit', function(e) {
+            $(document).on('submit', '#update-placement-modal', function(e) {
                 e.preventDefault();
-                let formData = new FormData(this);
-                console.log(formData);
+                let formData = new FormData($(this)[0]);
                 const partnerId = $('#update-placement-modal').data('id');
                 $.ajax({
                     url: "{{ route('update-partner-content', ['id' => '__ID__']) }}".replace('__ID__', partnerId),
@@ -1858,6 +1857,7 @@
                     }
                 });
             });
+
 
 
         });

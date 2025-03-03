@@ -1959,7 +1959,7 @@
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>                        
                         `);
-                        fetchMemberContent();
+                        fetchBlogsContent();
                     },
                     error: function(response) {
                         $('.show-blogs-content-view-data').html(`                        

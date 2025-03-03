@@ -2,14 +2,14 @@
     <x-Navbar />
     @section('extracss')
     <style>
-        #section {
+        #online-application-form {
             padding-top: 25vh;
         }
     </style>
     @endsection
-    <div id="section">
+    <section id="online-application-form">
         <div class="container-fluid px-0">
-            <h4 class="text-center py-4 text-capitalize fze-3 fw-bold" style="background-color: #FBD13A; color: #7A0202;">online application</h4>
+            <h2 class="text-center py-4 text-uppercase fze-3 fw-bold" style="background-color: #FBD13A; color: #7A0202;">online application</h2>
             <div class="row my-3">
                 <div class="col">
                     <div class="form-floating">
@@ -150,6 +150,6 @@
                 </div>
             </div>
         </div>
-    </div>
+    </section>
     <x-Footer />
 </x-DefaultLayout>

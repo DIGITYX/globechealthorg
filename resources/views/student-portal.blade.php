@@ -28,7 +28,7 @@
                 <div class="col">
                     <div class="form-floating">
                         <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                        <label for="floatingInput">Applicant Name</label>
+                        <label for="floatingInput">Parents Name</label>
                     </div>
                 </div>
                 <div class="col">
@@ -42,7 +42,7 @@
                 <div class="col">
                     <div class="form-floating">
                         <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                        <label for="floatingInput">Applicant Name</label>
+                        <label for="floatingInput">Mobile Number</label>
                     </div>
                 </div>
                 <div class="col">
@@ -56,7 +56,7 @@
                 <div class="col">
                     <div class="form-floating">
                         <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                        <label for="floatingInput">Applicant Name</label>
+                        <label for="floatingInput">Email Id</label>
                     </div>
                 </div>
                 <div class="col">
@@ -70,7 +70,7 @@
                 <div class="col">
                     <div class="form-floating">
                         <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                        <label for="floatingInput">Applicant Name</label>
+                        <label for="floatingInput">Aadhaar Number</label>
                     </div>
                 </div>
                 <div class="col">

@@ -124,6 +124,18 @@
                 <option value="">B+</option>
                 <option value="">AB</option>
             </select>
+            <div class="dropdown">
+                <button class="" type="button" data-bs-toggle="dropdown">
+                    Course Department
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item">Exam-1</a></li>
+                    <li><a class="dropdown-item">Exam-2</a></li>
+                    <li><a class="dropdown-item">Exam-3</a></li>
+                    <li><a class="dropdown-item">Exam-3</a></li>
+
+                </ul>
+            </div>
         </div>
         <x-Footer />
 </x-DefaultLayout>

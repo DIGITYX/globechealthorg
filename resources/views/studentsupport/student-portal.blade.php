@@ -1,9 +1,9 @@
 <x-DefaultLayout>
     <x-Navbar />
     <main id="online-admission-portal">
-        <section class="portal-form">
-            <div class="row">
-                <div class="card border-0 shadow-sm">
+        <section class="portal-form h-100">
+            <div class="row h-100">
+                <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="col-md-3">
 

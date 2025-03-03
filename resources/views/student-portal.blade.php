@@ -90,6 +90,16 @@
                     <li><a class="dropdown-item">OBC</a></li>
                 </ul>
             </div>
+            <div class="dropdown">
+                <button class="" type="button" data-bs-toggle="dropdown">
+                    Gender
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">FEMALE</a></li>
+                    <li><a class="dropdown-item" href="#">MALE</a></li>
+                </ul>
+            </div>
+           
         </div>
         <x-Footer />
 </x-DefaultLayout>

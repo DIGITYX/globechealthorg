@@ -59,6 +59,7 @@ Route::controller(AuthenticationController::class)->group(function () {
 });
 
 Route::controller(AboutUsController::class)->group(function () {
+    Route::get('who-we-are', 'WhoweAre')->name('who-we-are');
     Route::get('vission-mission', 'OurMissionVission')->name('vission-mission');
     Route::get('director-message', 'DirectorMessage')->name('director-message');
     Route::get('why-choose-us', 'WhyChooseUs')->name('why-choose-us');

@@ -145,6 +145,10 @@
                     
                 </ul>
             </div>
+            <div class="col">
+                    <div class="form-floating">
+                        <Address><input type="text-area"></Address>
+                    </div>
         </div>
         <x-Footer />
 </x-DefaultLayout>

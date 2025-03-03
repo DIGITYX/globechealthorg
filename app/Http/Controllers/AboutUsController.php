@@ -60,4 +60,9 @@ class AboutUsController extends Controller
     {
         return view('student-portal');
     }
+
+    public function admissionFormtwo()
+    {
+        return view('studentsupport.student-portal');
+    }
 }

@@ -99,7 +99,7 @@
                     <li><a class="dropdown-item">MALE</a></li>
                 </ul>
             </div>
-            <select class="form-select m-5">
+            <select class="form-select m-3">
                 <option selected>Relign</option>
                 <option value="1">Hindu</option>
                 <option value="2">Muslim</option>

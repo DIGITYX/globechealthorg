@@ -5,15 +5,15 @@
             <div class="row h-100">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
-                        <div class="col-md-3">
-                            <div class="card">
+                        <div class="col-md-3 h-100">
+                            <div class="card h-100">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-9">
-                            <div class="card">
+                        <div class="col-md-9 h-100">
+                            <div class="card h-100">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>

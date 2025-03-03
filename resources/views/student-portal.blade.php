@@ -118,6 +118,12 @@
                     no
                 </label>
             </div>
+            <select class="form-select" multiple aria-label="Multiple select example">
+                <option selected>Blood Ghroup</option>
+                <option value="1">A+</option>
+                <option value="2">B+</option>
+                <option value="3">AB</option>
+            </select>
         </div>
         <x-Footer />
 </x-DefaultLayout>

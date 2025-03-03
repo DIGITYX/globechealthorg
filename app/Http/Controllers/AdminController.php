@@ -476,6 +476,47 @@ class AdminController extends Controller
         return response()->json($fetchPartnercontent);
     }
 
+    public function UpdatePartnerContent($id)
+    {
+        try {
+            $updatePartnerContent = PlacementpartnerContent::find($id);
+
+            if (!$updatePartnerContent) {
+                return response()->json(['message' => 'Partner not found.']);
+            } else {
+                $getData = request()->validate([
+                    'update-placement-modal-firstinput' => 'nullable|min:2',
+                    'update-placement-modal-secondinput' => 'nullable|mimes:png,jpg,jpeg',
+                ], [
+                    'update-placement-modal-firstinput.min' => 'The partner name must be at least 2 characters long!',
+                    'update-placement-modal-secondinput.mimes' => 'The image must be a PNG, JPG, JPEG file!',
+                ]);
+                $matchData = [
+                    'partner_name' => $getData['update-placement-modal-firstinput'],
+                ];
+
+                if (request()->hasFile('update-placement-modal-secondinput')) {
+                    if ($updatePartnerContent->notice_file) {
+                        $oldFilePath = public_path('storage/app/public/' . $updatePartnerContent->partner_img);
+                        if (file_exists($oldFilePath)) {
+                            unlink($oldFilePath);
+                        }
+                    }
+
+                    $matchData['partner_img'] = request()->file('update-placement-modal-secondinput')->store('landingpartner', 'public');
+                }
+
+                $updatePartnerContent->update($matchData);
+                return response()->json([
+                    'status' => 'success',
+                    'message' => 'Partner updated successfully!'
+                ]);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'An error occurred while updating the partner.']);
+        }
+    }
+
     public function DeletePlacementContent($id)
     {
         try {

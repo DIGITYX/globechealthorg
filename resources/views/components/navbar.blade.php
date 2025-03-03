@@ -46,18 +46,7 @@
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             about us
                         </a>
-                        <x-Navmenu :menuitems="[
-                            ['label' => 'who we are', 'route' => route('who-we-are')],
-                            ['label' => 'our vision & mission', 'route' => route('vission-mission')],
-                            ['label' => 'director message', 'route' => route('director-message')],
-                            ['label' => 'why choose us?', 'route' => route('why-choose-us')],
-                            ['label' => 'Accreditations & Affiliations', 'route' => route('accereditations-affiliations')],
-                            ['label' => 'Student Success Stories', 'route' => route('student-success')],
-                            ['label' => 'Our Facilities', 'route' => route('our-facilities')],
-                            ['label' => 'Quality Policy', 'route' => route('quality-policy')],
-                            ['label' => 'Social Responsibility', 'route' => route('social-responsibility')],
-                            ['label' => 'Careers & Opportunities', 'route' => route('career-opportunity')]
-                            ]" />
+                        <x-Navmenu :menuitems="['who we are', 'our vision & mission', 'director message', 'why choose us?', 'Accreditations & Affiliations', 'Student Success Stories', 'Our Facilities', 'Quality Policy', 'Social Responsibility', 'Careers & Opportunities']" />
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">

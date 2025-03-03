@@ -14,13 +14,13 @@
                 <div class="col">
                     <div class="form-floating">
                         <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                        <label for="floatingInput">Email address</label>
+                        <label for="floatingInput">Applicant Name</label>
                     </div>
                 </div>
                 <div class="col">
                     <div class="form-floating">
                         <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                        <label for="floatingInput">Email address</label>
+                        <label for="floatingInput"></label>
                     </div>
                 </div>
             </div>

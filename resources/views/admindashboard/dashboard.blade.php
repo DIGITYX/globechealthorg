@@ -1732,7 +1732,7 @@
 
             $('#update-youtube-modal').on('submit', function(e) {
                 e.preventDefault();
-                let formData = new FormData($('#update-youtube-form')[0]);
+                let formData = new FormData($('#update-youtube-modal-form')[0]);
                 const videoId = $('#update-youtube-modal').data('id');
                 $.ajax({
                     url: "{{ route('update-youtube-content', ['id' => '__ID__']) }}".replace('__ID__', videoId),

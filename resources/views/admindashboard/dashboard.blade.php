@@ -1750,7 +1750,7 @@
                                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
                             `);
-                            fetchCoursesContent();
+                            fetchVideoContent();
                             setTimeout(() => {
                                 $('#update-youtube-modal .btn-close').click();
                             }, 2000);
@@ -1831,7 +1831,7 @@
                                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
                             `);
-                            fetchNoticesContent();
+                            fetchPlacementPartnerContent();
                             setTimeout(() => {
                                 $('#update-placement-modal .btn-close').click();
                             }, 2000);

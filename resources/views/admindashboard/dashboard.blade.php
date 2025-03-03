@@ -1999,7 +1999,7 @@
                                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
                             `);
-                            fetchMemberContent();
+                            fetchBlogsContent();
                             setTimeout(() => {
                                 $('#update-blog-modal .btn-close').click();
                             }, 2000);

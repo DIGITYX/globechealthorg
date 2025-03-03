@@ -9,7 +9,7 @@
     @endsection
     <div id="section">
         <div class="container-fluid px-0">
-            <h4 class="text-center text-white py-3" style="background-color: #FBD13A; color: #7A0202;">Sample Application</h4>
+            <h4 class="text-center  py-3" style="background-color: #FBD13A; color: #7A0202;">Sample Application</h4>
             <div class="row my-3">
                 <div class="col">
                     <div class="form-floating">

@@ -8,7 +8,7 @@
     </style>
     @endsection
     <div id="section">
-        <div class="container-fluid px-0">
+        <div class="container px-0">
             <h4 class="text-center  py-3" style="background-color: #FBD13A; color: #7A0202;">Sample Application</h4>
             <div class="row my-3">
                 <div class="col">
@@ -95,11 +95,18 @@
                     Gender
                 </button>
                 <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="#">FEMALE</a></li>
-                    <li><a class="dropdown-item" href="#">MALE</a></li>
+                    <li><a class="dropdown-item">FEMALE</a></li>
+                    <li><a class="dropdown-item">MALE</a></li>
                 </ul>
             </div>
-           
+            <select class="form-select m-3">
+                <option selected>Relign</option>
+                <option value="1">Hindu</option>
+                <option value="2">Muslim</option>
+                <option value="3">Christan</option>
+            </select>
+
+
         </div>
         <x-Footer />
 </x-DefaultLayout>

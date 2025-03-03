@@ -581,6 +581,47 @@ class AdminController extends Controller
         }
     }
 
+    public function UpdateMemberContent($id)
+    {
+        try {
+            $updateMemberContent = MemberContent::find($id);
+
+            if (!$updateMemberContent) {
+                return response()->json(['message' => 'Member not found.']);
+            } else {
+                $getData = request()->validate([
+                    'update-member-modal-firstinput' => 'nullable|min:2',
+                    'update-member-modal-secondinput' => 'nullable|mimes:png,jpg,jpeg',
+                ], [
+                    'update-member-modal-firstinput.min' => 'The member name must be at least 2 characters long!',
+                    'update-member-modal-secondinput.mimes' => 'The image must be a PNG, JPG, JPEG file!',
+                ]);
+                $matchData = [
+                    'member_name' => $getData['update-member-modal-firstinput'],
+                ];
+
+                if (request()->hasFile('update-member-modal-secondinput')) {
+                    if ($updateMemberContent->notice_file) {
+                        $oldFilePath = public_path('storage/app/public/' . $updateMemberContent->member_img);
+                        if (file_exists($oldFilePath)) {
+                            unlink($oldFilePath);
+                        }
+                    }
+
+                    $matchData['member_img'] = request()->file('update-member-modal-secondinput')->store('landingmember', 'public');
+                }
+
+                $updateMemberContent->update($matchData);
+                return response()->json([
+                    'status' => 'success',
+                    'message' => 'Partner updated successfully!'
+                ]);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'An error occurred while updating the partner.']);
+        }
+    }
+
     public function CreateblogContent(Request $request)
     {
         $getData = $request->validate([

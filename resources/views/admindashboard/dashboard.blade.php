@@ -1890,25 +1890,25 @@
             });
 
             $(document).on('click', '.update-placement-tr', function() {
-                const partnerName = $(this).closest('tr').find('td').eq(0).text().trim();
-                $('#update-placement-modal-firstinput').val(partnerName);
-                const PartnerId = $(this).data('id');
-                $('#update-placement-modal').data('id', PartnerId);
+                const memberName = $(this).closest('tr').find('td').eq(0).text().trim();
+                $('#update-member-modal-firstinput').val(memberName);
+                const MemberId = $(this).data('id');
+                $('#update-member-modal').data('id', MemberId);
             });
 
-            $('#update-placement-modal-form').on('submit', function(e) {
+            $('#update-member-modal-form').on('submit', function(e) {
                 e.preventDefault();
                 let formData = new FormData(this);
-                const partnerId = $('#update-placement-modal').data('id');
+                const MemberId = $('#update-member-modal').data('id');
                 $.ajax({
-                    url: "{{ route('update-partner-content', ['id' => '__ID__']) }}".replace('__ID__', partnerId),
+                    url: "{{ route('update-member-content', ['id' => '__ID__']) }}".replace('__ID__', MemberId),
                     method: 'POST',
                     data: formData,
                     processData: false,
                     contentType: false,
                     success: function(response) {
                         if (response.status == 'success') {
-                            $('#update-placement-modal').find('.update-placement-modal-result').html(`
+                            $('#update-member-modal').find('.update-member-modal-result').html(`
                                 <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
                                     <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
                                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -1916,7 +1916,7 @@
                             `);
                             fetchPlacementPartnerContent();
                             setTimeout(() => {
-                                $('#update-placement-modal .btn-close').click();
+                                $('#update-member-modal .btn-close').click();
                             }, 2000);
                         }
                     },
@@ -1928,14 +1928,14 @@
                                 errorMessages += errors[key];
                             }
                         }
-                        $('#update-placement-modal').find('.update-placement-modal-result').html(`
+                        $('#update-member-modal').find('.update-member-modal-result').html(`
                             <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
                                 <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         `);
                         setTimeout(() => {
-                            $('#update-placement-modal .btn-close').click();
+                            $('#update-member-modal .btn-close').click();
                         }, 2000);
                     }
                 });

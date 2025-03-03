@@ -665,7 +665,7 @@ class AdminController extends Controller
     public function DeleteBlogContent($id)
     {
         try {
-            $deleteBlogscontent = MemberContent::find($id);
+            $deleteBlogscontent = BlogsContent::find($id);
             if (!$deleteBlogscontent) {
                 return response()->json(['message' => 'Blogs content not found.']);
             }

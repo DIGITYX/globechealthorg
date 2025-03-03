@@ -47,16 +47,16 @@
                             about us
                         </a>
                         <x-Navmenu :menuitems="[
-                            ['label' => 'who we are', 'route' => route('who.we.are')],
-                            ['label' => 'our vision & mission', 'route' => route('who.we.are')],
-                            ['label' => 'director message', 'route' => route('who.we.are')],
-                            ['label' => 'why choose us?', 'route' => route('who.we.are')],
-                            ['label' => 'Accreditations & Affiliations', 'route' => route('who.we.are')],
-                            ['label' => 'Student Success Stories', 'route' => route('who.we.are')],
-                            ['label' => 'Our Facilities', 'route' => route('who.we.are')],
-                            ['label' => 'Quality Policy', 'route' => route('who.we.are')],
-                            ['label' => 'Social Responsibility', 'route' => route('who.we.are')],
-                            ['label' => 'Careers & Opportunities', 'route' => route('who.we.are')]
+                            ['label' => 'who we are', 'route' => route('who-we-are')],
+                            ['label' => 'our vision & mission', 'route' => route('vission-mission')],
+                            ['label' => 'director message', 'route' => route('director-message')],
+                            ['label' => 'why choose us?', 'route' => route('why-choose-us')],
+                            ['label' => 'Accreditations & Affiliations', 'route' => route('accereditations-affiliations')],
+                            ['label' => 'Student Success Stories', 'route' => route('student-success')],
+                            ['label' => 'Our Facilities', 'route' => route('our-facilities')],
+                            ['label' => 'Quality Policy', 'route' => route('quality-policy')],
+                            ['label' => 'Social Responsibility', 'route' => route('social-responsibility')],
+                            ['label' => 'Careers & Opportunities', 'route' => route('career-opportunity')]
                             ]" />
                     </li>
                     <li class="nav-item _customdropdown">

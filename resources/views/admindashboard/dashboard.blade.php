@@ -531,9 +531,9 @@
                                                             </div>
                                                             <h5 class="text-uppercase fze-2 fw-bold main-font text-center mt-3">student application</h5>
                                                             <div class="timeline">
-                                                                <div class="container-timeline left">
+                                                                <div class="container-timeline right">
                                                                     <div class="content">
-                                                                        <h2>2017</h2>
+                                                                        <h2>2016</h2>
                                                                         <p>Lorem ipsum..</p>
                                                                     </div>
                                                                 </div>
@@ -653,26 +653,11 @@
             z-index: 1;
         }
 
-        .left {
-            left: 0;
-        }
 
         .right {
             left: 50%;
         }
 
-        .left::before {
-            content: " ";
-            height: 0;
-            position: absolute;
-            top: 22px;
-            width: 0;
-            z-index: 1;
-            right: 30px;
-            border: medium solid white;
-            border-width: 10px 0 10px 10px;
-            border-color: transparent transparent transparent white;
-        }
 
         .right::before {
             content: " ";
@@ -718,7 +703,6 @@
                 border-color: transparent white transparent transparent;
             }
 
-            .left::after,
             .right::after {
                 left: 15px;
             }

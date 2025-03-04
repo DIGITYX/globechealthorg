@@ -533,7 +533,8 @@
                                                             <ul class="list-group mt-3">
                                                                 <li class="list-group-item bg-transparent text-capitalize border-0">
                                                                     <div class="d-flex justify-content-between align-items-center">
-                                                                    <p class="main-font font-500 fze">personal details</p>
+                                                                        <p class="main-font font-500 fze">personal details</p>
+                                                                        <i class="bi bi-node-plus main-font fze"></i>
                                                                     </div>
                                                                 </li>
                                                                 <li class="list-group-item bg-transparent text-capitalize border-0 main-font font-500 fze">academic details</li>

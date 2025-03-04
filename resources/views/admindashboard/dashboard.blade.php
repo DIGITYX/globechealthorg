@@ -526,9 +526,10 @@
                                                 <div class="card-body">
                                                     <div class="row h-100">
                                                         <div class="col-md-3">
-                                                            <div class="d-flex justify-content-center align-items-center">
+                                                            <div class="d-flex justify-content-center align-items-center pt-2">
                                                                 <img src="{{ asset('assets/images/logo.png') }}" alt="web-site-logo" class="web-site-logo">
                                                             </div>
+                                                            <h5 class="text-uppercase fze-2 fw-bold main-font text-center mt-3">student application</h5>
                                                         </div>
                                                         <div class="col-md-9"></div>
                                                     </div>

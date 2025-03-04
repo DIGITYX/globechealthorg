@@ -59,12 +59,12 @@
                                         </div>
                                         <div class="col-sm">
                                             <div class="dropdown-wrapper">
-                                                <input type="text" class="form-control" placeholder="country" aria-label="country">
-                                                <option selected disabled>Country</option>
-                                                <option value="usa">USA</option>
-                                                <option value="uk">UK</option>
-                                                <option value="india">India</option>
-                                                <option value="germany">Germany</option>
+                                                <select class="form-select custom-select">
+                                                    <option selected disabled></option>
+                                                    <option value="usa">USA</option>
+                                                    <option value="uk">UK</option>
+                                                    <option value="india">India</option>
+                                                    <option value="germany">Germany</option>
                                                 </select>
                                             </div>
                                         </div>

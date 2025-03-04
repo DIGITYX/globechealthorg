@@ -651,7 +651,7 @@
                                                                                 <option value="B+" class="main-font fze">example</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-12 mb-2 ps-1">
+                                                                        <div class="col-md-12 ps-1">
                                                                             <label for="applicant-address" class="form-label text-capitalize main-font fze">Address</label>
                                                                             <textarea class="form-control shadow-none" id="applicant-address" name="applicant-address" rows="3"></textarea>
                                                                         </div>

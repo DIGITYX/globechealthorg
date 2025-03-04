@@ -148,7 +148,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <button class="btn" type="submit">Save & Next<button>
+                                        <button class="btn btn-outline-success" type="submit">Save & Next<button>
                                     </form>
                                 </div>
                             </div>

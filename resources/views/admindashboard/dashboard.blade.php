@@ -557,7 +557,7 @@
                                                                 </li>
                                                             </ul>
                                                         </div>
-                                                        <div class="col-md-9">
+                                                        <div class="col-md-9 ps-2">
                                                             <div class="personal-details-form">
                                                                 <form class="p-3 rounded-2 shadow-sm">
                                                                     <div class="row">

@@ -26,10 +26,6 @@
                                             <div class="circle">4</div>
                                             <span>Payment Details</span>
                                         </div>
-                                        <div class="step">
-                                            <div class="circle">5</div>
-                                            <span>Receipt</span>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -58,7 +54,7 @@
         }
 
         #online-admission-portal .col-md-3 .card .website-logo {
-            height: 12vh;
+            height: 25vh;
         }
 
         body {

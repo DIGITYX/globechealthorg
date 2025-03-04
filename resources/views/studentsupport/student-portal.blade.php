@@ -1,4 +1,4 @@
-<x-DefaultLayout>
+<x-DefaultLayout subheading="Online Admission">
     <main id="online-admission-portal">
         <section class="portal-form h-100 p-5">
             <div class="card border-0 shadow-sm h-100">

@@ -80,7 +80,7 @@
                                             <input type="text" class="form-control" placeholder="Your Email Address" aria-label="First name">
                                         </div>
                                         <hr class="border  border-2 opacity-50">
-                                       <button type="button" class="btn btn-primary border-radious-2">Primary</button>
+                                       <button type="button" class="btn border-radious-2">Primary</button>
                                     </div>
                                 </div>
                             </div>
@@ -156,6 +156,9 @@
         .completed span {
             font-weight: bold;
             color: #000;
+        }
+        .btn{
+            width: 50px;
         }
     </style>
     @endsection

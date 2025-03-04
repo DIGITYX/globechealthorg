@@ -77,7 +77,7 @@
                                             </div>
                                         </div>
                                         <div class="col">
-                                            <input type="text" class="form-control" placeholder="First name" aria-label="First name">
+                                            <input type="text" class="form-control" placeholder="Your Email Address" aria-label="First name">
                                         </div>
                                     </div>
                                 </div>

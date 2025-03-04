@@ -589,6 +589,10 @@
         #dashboard .online-application-view-data .col-md-3 {
             background-color: #F0FAF9;
         }
+
+        #dashboard .online-application-view-data .col-md-9 {
+            background-color: #FCFCFC;
+        }
     </style>
     @endsection
     @section('extrajs')

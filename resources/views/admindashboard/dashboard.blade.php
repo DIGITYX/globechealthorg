@@ -2033,6 +2033,10 @@
                 });
             });
 
+            $('#students-navsubmenu').on('click', '.list-group-item', function() {
+                $('#students-navsubmenu').hide();
+            });
+
 
         });
     </script>

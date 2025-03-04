@@ -149,7 +149,7 @@
                                             </div>
                                         </div>
                                     </form>
-                                    <button class="btn btn-primary" type="submit">Button<button>
+                                    <button class="btn" type="submit">Save & Next<button>
                                 </div>
                             </div>
                         </div>

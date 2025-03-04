@@ -115,7 +115,7 @@
 
         .step {
             display: flex;
-            align-items: center;
+            align-items: start;
             position: relative;
             padding: 10px 0;
         }

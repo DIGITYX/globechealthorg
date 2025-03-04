@@ -561,13 +561,21 @@
                                                             <div class="personal-details-form">
                                                                 <form class="p-3">
                                                                     <div class="row">
-                                                                        <div class="col pe-1">
+                                                                        <div class="col-md-6 pe-1">
                                                                             <label for="applicant-first-name" class="form-label text-capitalize main-font fze">first name</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-first-name" name="applicant-first-name" placeholder="Enter first name">
                                                                         </div>
-                                                                        <div class="col ps-1">
+                                                                        <div class="col-md-6 ps-1">
                                                                             <label for="applicant-last-name" class="form-label text-capitalize main-font fze">last name</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-last-name" name="applicant-last-name" placeholder="Enter last name">
+                                                                        </div>
+                                                                        <div class="col-md-6 pe-1">
+                                                                            <label for="applicant-father-name" class="form-label text-capitalize main-font fze">father name</label>
+                                                                            <input type="text" class="form-control shadow-none main-font fze" id="applicant-father-name" name="applicant-father-name" placeholder="Enter father name">
+                                                                        </div>
+                                                                        <div class="col-md-6 ps-1">
+                                                                            <label for="applicant-mother-name" class="form-label text-capitalize main-font fze">mother name</label>
+                                                                            <input type="text" class="form-control shadow-none main-font fze" id="applicant-mother-name" name="applicant-mother-name" placeholder="Enter mother name">
                                                                         </div>
                                                                     </div>
                                                                 </form>

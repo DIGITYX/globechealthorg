@@ -162,7 +162,7 @@
             padding: 10px;
             background-color: #2c9f7e;
             color:white;
-            border-radius:10px;
+            border-radius:15px;
             margin-left: 900px;
         }
     </style>

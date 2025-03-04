@@ -619,7 +619,7 @@
                                                                         </div>
                                                                         <div class="col-md-6 mb-2 ps-1">
                                                                             <div class="form-check form-switch">
-                                                                                <input class="form-check-input shadow-none" type="checkbox" role="switch" id="physically-challenged" name="physically-challenged">
+                                                                                <input class="form-check-input shadow-none main-font fze" type="checkbox" role="switch" id="physically-challenged" name="physically-challenged">
                                                                                 <label class="form-check-label text-capitalize fze main-font" for="physically-challenged">physically challenged (No)</label>
                                                                             </div>
                                                                         </div>

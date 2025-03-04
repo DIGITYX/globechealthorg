@@ -591,8 +591,8 @@
                                                                         </div>
                                                                         <div class="col-md-6 mb-2 ps-1">
                                                                             <label for="applicant-email-id" class="form-label text-capitalize main-font fze">caste</label>
-                                                                            <select class="form-select shadow-none py-2" aria-label="Default select example">
-                                                                                <option selected class="main-font fze">Choos your caste</option>
+                                                                            <select class="form-select shadow-none py-2 main-font fze" aria-label="Default select example">
+                                                                                <option selected class="main-font fze">Choose your caste</option>
                                                                                 <option value="Hindu" class="main-font fze">Hindu</option>
                                                                                 <option value="Muslim" class="main-font fze">Muslim</option>
                                                                                 <option value="Chirstan" class="main-font fze">Chirstan</option>

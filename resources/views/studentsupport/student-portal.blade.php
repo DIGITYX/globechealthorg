@@ -117,7 +117,8 @@
             display: flex;
             align-items: start;
             position: relative;
-            padding: 25px 0;
+            padding: 20px 0;
+            margin: 0;
         }
 
         .step:not(:last-child)::after {

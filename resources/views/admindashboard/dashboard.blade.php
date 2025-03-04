@@ -530,7 +530,7 @@
                                                                 <img src="{{ asset('assets/images/logo.png') }}" alt="web-site-logo" class="web-site-logo">
                                                             </div>
                                                             <h5 class="text-uppercase fze-2 fw-bold main-font text-center mt-3">student application</h5>
-                                                            <ul class="list-group">
+                                                            <ul class="list-group mt-3">
                                                                 <li class="list-group-item bg-transparent text-capitalize border-0 main-font font-500 fze">personal details</li>
                                                                 <li class="list-group-item bg-transparent text-capitalize border-0 main-font font-500 fze">academic details</li>
                                                                 <li class="list-group-item bg-transparent text-capitalize border-0 main-font font-500 fze">upload documents</li>

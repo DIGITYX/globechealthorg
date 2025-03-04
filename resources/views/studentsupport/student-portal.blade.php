@@ -75,11 +75,12 @@
                                             </div>
                                         </div>
                                         <div class="col ms-1">
-                                            <select class="form-select" aria-label="Default select example">
-                                                <option selected>Open this select menu</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                            <select class="form-select py-3" aria-label="Default select example">
+                                                <option selected>Choose your Caste</option>
+                                                <option value="Hindu">Hindu</option>
+                                                <option value="Muslim">Muslim</option>
+                                                <option value="Christan">Christan</option>
+                                                <option value="Others">Others</option>
                                             </select>
                                         </div>
                                     </div>

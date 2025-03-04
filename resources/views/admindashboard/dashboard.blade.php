@@ -531,16 +531,14 @@
                                                             </div>
                                                             <h5 class="text-uppercase fze-2 fw-bold main-font text-center mt-3">student application</h5>
                                                             <div class="timeline">
-                                                                <div class="container-timeline left">
+                                                                <div class="container-timeline right">
                                                                     <div class="content">
-                                                                        <h2>2017</h2>
-                                                                        <p>Lorem ipsum..</p>
+                                                                        <h5 class="fze main-font text-capitalize">personal details</h5>
                                                                     </div>
                                                                 </div>
                                                                 <div class="container-timeline right">
                                                                     <div class="content">
                                                                         <h2>2016</h2>
-                                                                        <p>Lorem ipsum..</p>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -629,7 +627,7 @@
             background-color: white;
             top: 0;
             bottom: 0;
-            left: 50%;
+            left: 20%;
             margin-left: -3px;
         }
 
@@ -653,26 +651,11 @@
             z-index: 1;
         }
 
-        .left {
-            left: 0;
-        }
 
         .right {
             left: 50%;
         }
 
-        .left::before {
-            content: " ";
-            height: 0;
-            position: absolute;
-            top: 22px;
-            width: 0;
-            z-index: 1;
-            right: 30px;
-            border: medium solid white;
-            border-width: 10px 0 10px 10px;
-            border-color: transparent transparent transparent white;
-        }
 
         .right::before {
             content: " ";
@@ -689,13 +672,6 @@
 
         .right::after {
             left: -16px;
-        }
-
-        #dashboard .online-application-view-data .col-md-3 .content {
-            padding: 20px 30px;
-            background-color: white;
-            position: relative;
-            border-radius: 6px;
         }
 
         @media screen and (max-width: 600px) {
@@ -718,7 +694,6 @@
                 border-color: transparent white transparent transparent;
             }
 
-            .left::after,
             .right::after {
                 left: 15px;
             }

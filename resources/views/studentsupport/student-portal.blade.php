@@ -27,6 +27,7 @@
     <style>
         #online-admission-portal {
             height: 100vh;
+            background-color: #7A0202;
         }
 
         #online-admission-portal .col-md-3 .card {

@@ -5,14 +5,14 @@
                 <div class="card-body">
                     <div class="row h-100">
                         <div class="col-md-3 h-100">
-                            <div class="card h-100">
+                            <div class="card h-100 border-0">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-9 h-100">
-                            <div class="card h-100">
+                            <div class="card h-100 border-0">
                                 <div class="card-body">
                                     This is some text within a card body.
                                 </div>

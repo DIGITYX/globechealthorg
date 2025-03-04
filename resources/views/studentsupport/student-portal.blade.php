@@ -162,6 +162,7 @@
             padding: 5px;
             background-color: #2c9f7e;
             color:white;
+            border-radius:4;
         }
     </style>
     @endsection

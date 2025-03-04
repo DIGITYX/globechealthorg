@@ -533,14 +533,12 @@
                                                             <div class="timeline">
                                                                 <div class="container-timeline right">
                                                                     <div class="content">
-                                                                        <h2>2016</h2>
-                                                                        <p>Lorem ipsum..</p>
+                                                                        <h5 class="fze-1 text-capitalize">personal details</h5>
                                                                     </div>
                                                                 </div>
                                                                 <div class="container-timeline right">
                                                                     <div class="content">
                                                                         <h2>2016</h2>
-                                                                        <p>Lorem ipsum..</p>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -674,13 +672,6 @@
 
         .right::after {
             left: -16px;
-        }
-
-        #dashboard .online-application-view-data .col-md-3 .content {
-            padding: 20px 30px;
-            background-color: white;
-            position: relative;
-            border-radius: 6px;
         }
 
         @media screen and (max-width: 600px) {

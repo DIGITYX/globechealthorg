@@ -33,60 +33,149 @@
                         <div class="col-md-9 h-100">
                             <div class="card h-100 border-0">
                                 <div class="card-body">
-                                    <div class="row g-3">
-                                        <div class="col">
-                                            <input type="text" class="form-control" placeholder="First name" aria-label="First name">
-                                        </div>
-                                        <div class="col">
-                                            <input type="text" class="form-control" placeholder="Last name" aria-label="Last name">
+                                    <div class="col">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                            <label for="floatingInput">Applicant Name</label>
                                         </div>
                                     </div>
-                                    <div class="row g-3 pt-3">
-                                        <p>your Residential Address</p>
-                                        <div class="col">
-                                            <input type="text" class="form-control" placeholder="First name" aria-label="First name">
-                                        </div>
-                                        <div class="col">
-                                            <input type="text" class="form-control" placeholder="Last name" aria-label="Last name">
+                                    <div class="col">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                            <label for="floatingInput"></label>
                                         </div>
                                     </div>
-                                    <div class="row g-3 mt-3">
-                                        <div class="col-sm-7">
-                                            <input type="text" class="form-control" placeholder="pincode" aria-label="code">
+                                </div>
+                                <div class="row my-3">
+                                    <div class="col">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                            <label for="floatingInput">Parents Name</label>
                                         </div>
-                                        <div class="col-sm">
-                                            <input type="text" class="form-control" placeholder="city" aria-label="city">
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                            <label for="floatingInput"></label>
                                         </div>
-                                        <div class="col-sm">
-                                            <div class="dropdown-wrapper">
-                                                <select class="form-select custom-select">
-                                                    <option selected>Country</option>
-                                                    <option value="usa">USA</option>
-                                                    <option value="uk">UK</option>
-                                                    <option value="india">India</option>
-                                                    <option value="germany">Germany</option>
-                                                </select>
-                                            </div>
+                                    </div>
+                                </div>
+                                <div class="row my-3">
+                                    <div class="col">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                            <label for="floatingInput">Mobile Number</label>
                                         </div>
-                                        <div class="row g-3">
-                                            <div class="col-sm-3">
-                                                <input type="text" class="form-control" placeholder="+91" aria-label="First name">
-                                            </div>
-                                            <div class="col-sm">
-                                                <input type="text" class="form-control" placeholder="Your phone number" aria-label="Last name">
-                                            </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                            <label for="floatingInput"></label>
                                         </div>
-                                        <div class="col">
-                                            <input type="text" class="form-control" placeholder="Your Email Address" aria-label="First name">
+                                    </div>
+                                </div>
+                                <div class="row my-3">
+                                    <div class="col">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                            <label for="floatingInput">Email Id</label>
                                         </div>
-                                        <hr class="border  border-2 opacity-50">
-                                       <button type="button" class="btn">next</button>
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                            <label for="floatingInput"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row my-3">
+                                    <div class="col">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                            <label for="floatingInput">Aadhaar Number</label>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                            <label for="floatingInput"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="dropdown">
+                                    <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Caste
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item">ST</a></li>
+                                        <li><a class="dropdown-item">SC</a></li>
+                                        <li><a class="dropdown-item">OBC</a></li>
+                                    </ul>
+                                </div>
+                                <div class="dropdown">
+                                    <button class="" type="button" data-bs-toggle="dropdown">
+                                        Gender
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item">FEMALE</a></li>
+                                        <li><a class="dropdown-item">MALE</a></li>
+                                    </ul>
+                                </div>
+                                <select class="form-select m-3">
+                                    <option selected>Relign</option>
+                                    <option value="1">Hindu</option>
+                                    <option value="2">Muslim</option>
+                                    <option value="3">Christan</option>
+                                </select>
+                                <div class="form-check">
+                                    <p>Physiacally challenged:</p>
+                                    <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+                                    <label class="form-check-label" for="flexCheckDefault ms-3">
+                                        yes
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked" checked>
+                                    <label class="form-check-label" for="flexCheckChecked">
+                                        no
+                                    </label>
+                                </div>
+                                <select class="mt-3">
+                                    <option selected>Blood Ghroup</option>
+                                    <option value="">A+</option>
+                                    <option value="">B+</option>
+                                    <option value="">AB</option>
+                                </select>
+                                <div class="dropdown mt-3">
+                                    <button class="" type="button" data-bs-toggle="dropdown">
+                                        Course Department
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item">Exam-1</a></li>
+                                        <li><a class="dropdown-item">Exam-2</a></li>
+                                        <li><a class="dropdown-item">Exam-3</a></li>
+                                        <li><a class="dropdown-item">Exam-3</a></li>
+                                    </ul>
+                                </div>
+                                <div class="dropdown mt-3">
+                                    <button class="" type="button" data-bs-toggle="dropdown">
+                                        Nationality
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item">Indian</a></li>
+                                        <li><a class="dropdown-item">Others</a></li>
+                                    </ul>
+                                </div>
+                                <div class="col">
+                                    <div class="form-floating">Adress:
+                                        <input type="text-area">
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
             </div>
         </section>
     </main>
@@ -158,12 +247,13 @@
             font-weight: bold;
             color: #000;
         }
-        .btn{
+
+        .btn {
             width: 100px;
             padding: 10px;
             background-color: #2c9f7e;
-            color:white;
-            border-radius:15px;
+            color: white;
+            border-radius: 15px;
             margin-left: 900px;
         }
     </style>

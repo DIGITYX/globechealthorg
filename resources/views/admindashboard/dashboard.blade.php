@@ -617,11 +617,13 @@
                                                                                 <option value="Others" class="main-font fze">Others</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-6 my-2 ps-1">
-                                                                            <div class="form-check form-switch">
-                                                                                <input class="form-check-input shadow-none main-font fze" type="checkbox" role="switch" id="physically-challenged" name="physically-challenged">
-                                                                                <label class="form-check-label text-capitalize fze main-font" for="physically-challenged">physically challenged (No)</label>
-                                                                            </div>
+                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                            <label for="applicant-blood-grp" class="form-label text-capitalize main-font fze">physically challenged</label>
+                                                                            <select class="form-select shadow-none main-font fze" aria-label="Default select example">
+                                                                                <option selected class="main-font fze">Yes/No</option>
+                                                                                <option value="Yes" class="main-font fze">Yes</option>
+                                                                                <option value="No" class="main-font fze">No</option>
+                                                                            </select>
                                                                         </div>
                                                                         <div class="col-md-6 mb-2 ps-1">
                                                                             <label for="applicant-blood-grp" class="form-label text-capitalize main-font fze">blood group</label>

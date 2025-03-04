@@ -42,7 +42,7 @@
                                         </div>
                                     </div>
                                     <div class="row g-3">
-                                        <p>rrrr</p>
+                                        <p>your Residential Address</p>
                                         <div class="col">
                                             <input type="text" class="form-control" placeholder="First name" aria-label="First name">
                                         </div>

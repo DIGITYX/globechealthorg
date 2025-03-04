@@ -50,14 +50,14 @@
                                             <input type="text" class="form-control" placeholder="Last name" aria-label="Last name">
                                         </div>
                                     </div>
-                                    <div class="row g-3">
+                                    <div class="row g-3 mt-3">
                                         <div class="col-sm-7">
                                             <input type="text" class="form-control" placeholder="pin" aria-label="code">
                                         </div>
                                         <div class="col-sm">
                                             <input type="text" class="form-control" placeholder="city" aria-label="city">
                                         </div>
-                                        <div class="col-sm mt-3">
+                                        <div class="col-sm">
                                             <div class="dropdown-wrapper">
                                                 <select class="form-select custom-select">
                                                     <option selected disabled></option>

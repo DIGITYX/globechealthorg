@@ -562,12 +562,12 @@
                                                                 <form class="p-3">
                                                                     <div class="row">
                                                                         <div class="col pe-1">
-                                                                            <label for="applicant-first-name" class="form-label text-capitalize">first name</label>
-                                                                            <input type="text" class="form-control" id="applicant-first-name" name="applicant-first-name" placeholder="Enter first name">
+                                                                            <label for="applicant-first-name" class="form-label text-capitalize main-font fze">first name</label>
+                                                                            <input type="text" class="form-control shadow-none" id="applicant-first-name" name="applicant-first-name" placeholder="Enter first name">
                                                                         </div>
                                                                         <div class="col ps-1">
-                                                                            <label for="applicant-last-name" class="form-label">last name</label>
-                                                                            <input type="text" class="form-control" id="applicant-last-name" name="applicant-last-name" placeholder="Enter last name">
+                                                                            <label for="applicant-last-name" class="form-label text-capitalize main-font fze">last name</label>
+                                                                            <input type="text" class="form-control shadow-none" id="applicant-last-name" name="applicant-last-name" placeholder="Enter last name">
                                                                         </div>
                                                                     </div>
                                                                 </form>

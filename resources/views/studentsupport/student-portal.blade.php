@@ -9,6 +9,7 @@
                                 <div class="card-body">
                                     <img src="{{ asset('assets/images/logo.png') }}" alt="website-logo" class="website-logo">
                                     <h4 class="text-uppercase fze">online admission</h4>
+                                    <p class="text-muted">personal details</p>
                                 </div>
                             </div>
                         </div>

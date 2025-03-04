@@ -33,13 +33,14 @@
                         <div class="col-md-9 h-100">
                             <div class="card h-100 border-0">
                                 <div class="card-body">
+                                    
+                                    <div class="row my-3">
                                     <div class="col">
                                         <div class="form-floating">
                                             <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
                                             <label for="floatingInput">Applicant Name</label>
                                         </div>
                                     </div>
-                                    <div class="row my-3">
                                         <div class="col me-1">
                                             <div class="form-floating">
                                                 <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">

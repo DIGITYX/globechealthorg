@@ -1,6 +1,6 @@
 <x-DefaultLayout>
     <main id="online-admission-portal">
-        <section class="portal-form h-100">
+        <section class="portal-form h-100 p-5">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
                     <div class="row h-100">

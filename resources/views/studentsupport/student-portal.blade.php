@@ -41,7 +41,7 @@
                                             <input type="text" class="form-control" placeholder="Last name" aria-label="Last name">
                                         </div>
                                     </div>
-                                    <div class="row g-3">
+                                    <div class="row g-3 pt-3">
                                         <p>your Residential Address</p>
                                         <div class="col">
                                             <input type="text" class="form-control" placeholder="First name" aria-label="First name">

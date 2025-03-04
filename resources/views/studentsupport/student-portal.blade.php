@@ -163,6 +163,7 @@
             background-color: #2c9f7e;
             color:white;
             border-radius:4;
+            margin-left: 500px;
         }
     </style>
     @endsection

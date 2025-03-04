@@ -533,7 +533,7 @@
                                                             <div class="timeline">
                                                                 <div class="container-timeline right">
                                                                     <div class="content">
-                                                                        <h5 class="fze-1 text-capitalize">personal details</h5>
+                                                                        <h5 class="fze main-font text-capitalize">personal details</h5>
                                                                     </div>
                                                                 </div>
                                                                 <div class="container-timeline right">

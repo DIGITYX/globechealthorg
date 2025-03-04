@@ -530,12 +530,11 @@
                                                                 <img src="{{ asset('assets/images/logo.png') }}" alt="web-site-logo" class="web-site-logo">
                                                             </div>
                                                             <h5 class="text-uppercase fze-2 fw-bold main-font text-center mt-3">student application</h5>
-                                                            <ul class="list-group border-0">
-                                                                <li class="list-group-item bg-transparent border-bottom-0">An item</li>
-                                                                <li class="list-group-item bg-transparent border-bottom-0">A second item</li>
-                                                                <li class="list-group-item bg-transparent border-bottom-0">A third item</li>
-                                                                <li class="list-group-item bg-transparent border-bottom-0">A fourth item</li>
-                                                                <li class="list-group-item bg-transparent border-bottom-0">And a fifth one</li>
+                                                            <ul class="list-group">
+                                                                <li class="list-group-item bg-transparent text-capitalize border-0 main-font font-500 fze">personal details</li>
+                                                                <li class="list-group-item bg-transparent text-capitalize border-0 main-font font-500 fze">academic details</li>
+                                                                <li class="list-group-item bg-transparent text-capitalize border-0 main-font font-500 fze">upload documents</li>
+                                                                <li class="list-group-item bg-transparent text-capitalize border-0 main-font font-500 fze">payment details</li>
                                                             </ul>
                                                         </div>
                                                         <div class="col-md-9"></div>

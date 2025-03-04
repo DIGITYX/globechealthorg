@@ -531,7 +531,7 @@
                                                             </div>
                                                             <h5 class="text-uppercase fze-2 fw-bold main-font text-center mt-3">student application</h5>
                                                             <ul class="list-group mt-5 px-3">
-                                                                <li class="list-group-item bg-transparent text-capitalize border-0">
+                                                                <li class="list-group-item text-capitalize border-0 student-application-list rounded-2">
                                                                     <div class="d-flex justify-content-between align-items-center">
                                                                         <p class="main-font font-500 fze">personal details</p>
                                                                         <i class="bi bi-plus main-font fze font-500"></i>
@@ -626,6 +626,10 @@
 
         #dashboard .online-application-view-data .col-md-3 .web-site-logo {
             height: 10vh;
+        }
+
+        #dashboard .online-application-view-data .list-group .student-application-list{
+            background-color: #7a020214;
         }
 
         /* application-form */

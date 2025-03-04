@@ -596,7 +596,7 @@
         }
 
         #dashboard .online-application-view-data .col-md-3 .web-site-logo {
-            height: 12vh;
+            height: 10vh;
         }
 
         /* application-form */

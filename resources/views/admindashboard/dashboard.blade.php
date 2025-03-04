@@ -531,7 +531,7 @@
                                                             </div>
                                                             <h5 class="text-uppercase fze-2 fw-bold main-font text-center mt-3">student application</h5>
                                                             <ul class="list-group mt-5 px-3">
-                                                                <li class="list-group-item text-capitalize border-0 student-application-list rounded-2 mb-2">
+                                                                <li class="list-group-item text-capitalize personal-details-li border-0 student-application-list rounded-2 mb-2">
                                                                     <div class="d-flex justify-content-between align-items-center">
                                                                         <p class="main-font font-500 fze">personal details</p>
                                                                         <i class="bi bi-plus main-font fze font-500"></i>
@@ -557,7 +557,14 @@
                                                                 </li>
                                                             </ul>
                                                         </div>
-                                                        <div class="col-md-9"></div>
+                                                        <div class="col-md-9">
+                                                            <div class="personal-details-form">
+                                                                personal details
+                                                            </div>
+                                                            <div class="academic-details-form">
+                                                                academic details
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -628,11 +635,11 @@
             height: 10vh;
         }
 
-        #dashboard .online-application-view-data .list-group .student-application-list{
+        #dashboard .online-application-view-data .list-group .student-application-list {
             background-color: #7a020214;
         }
 
-        #dashboard .online-application-view-data .list-group .list-group-item{
+        #dashboard .online-application-view-data .list-group .list-group-item {
             cursor: pointer;
         }
 
@@ -2100,10 +2107,20 @@
                 $('#students-navsubmenu').hide();
             });
 
-            $('.online-application-view-data .list-group').find('.list-group-item').on('click', function(){
+            $('.online-application-view-data .list-group').find('.list-group-item').on('click', function() {
                 $(this).siblings().removeClass('student-application-list').addClass('bg-transparent');
                 $(this).removeClass('bg-transparent').addClass('student-application-list');
             });
+
+            $('.online-application-view-data .col-md-9 .personal-details-form').siblings().hide();
+            function studentapplicationBody(StudentListLi, StudentListViewForm) {
+                $(StudentListLi).on('click', function() {
+                    $(StudentListViewForm).siblings().hide();
+                    $(StudentListViewForm).show();
+                });
+            }
+
+            studentapplicationBody('.online-application-view-data .list-group .personal-details-li', '.online-application-view-data .personal-details-form');
 
 
         });

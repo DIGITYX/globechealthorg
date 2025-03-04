@@ -569,13 +569,21 @@
                                                                             <label for="applicant-last-name" class="form-label text-capitalize main-font fze">last name</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-last-name" name="applicant-last-name" placeholder="Enter last name">
                                                                         </div>
-                                                                        <div class="col-md-6 pe-1">
+                                                                        <div class="col-md-6 mb-2 pe-1">
                                                                             <label for="applicant-father-name" class="form-label text-capitalize main-font fze">father name</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-father-name" name="applicant-father-name" placeholder="Enter father name">
                                                                         </div>
-                                                                        <div class="col-md-6 ps-1">
+                                                                        <div class="col-md-6 mb-2 ps-1">
                                                                             <label for="applicant-mother-name" class="form-label text-capitalize main-font fze">mother name</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-mother-name" name="applicant-mother-name" placeholder="Enter mother name">
+                                                                        </div>
+                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                            <label for="applicant-mobile-no" class="form-label text-capitalize main-font fze">mobile no.</label>
+                                                                            <input type="text" class="form-control shadow-none main-font fze" id="applicant-mobile-no" name="applicant-mobile-no" placeholder="Enter mother name">
+                                                                        </div>
+                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                            <label for="applicant-email-id" class="form-label text-capitalize main-font fze">email id</label>
+                                                                            <input type="text" class="form-control shadow-none main-font fze" id="applicant-email-id" name="applicant-email-id" placeholder="Enter mother name">
                                                                         </div>
                                                                     </div>
                                                                 </form>

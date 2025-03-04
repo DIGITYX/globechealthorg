@@ -23,7 +23,7 @@
                 <div class="col">
                     <div class="form-floating">
                         <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                        <label for="floatingInput">Parents Name</label>
+                        <label for="floatingInput">Parent Name</label>
                     </div>
                 </div>
                 <div class="col">

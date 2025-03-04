@@ -38,13 +38,13 @@
                                         <div class="row">
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="floatingInput" placeholder=" ">
+                                                    <input type="text" class="form-control" id="floatingInput">
                                                     <label for="floatingInput">Applicant Name</label>
                                                 </div>
                                             </div>
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="floatingInput" placeholder="">
+                                                    <input type="text" class="form-control" id="floatingInput">
                                                     <label for="floatingInput">Father Name</label>
                                                 </div>
                                             </div>

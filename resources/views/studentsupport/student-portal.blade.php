@@ -9,26 +9,18 @@
                                 <div class="card-body">
                                     <img src="{{ asset('assets/images/logo.png') }}" alt="website-logo" class="website-logo">
                                     <h4 class="text-uppercase fze">online admission</h4>
-                                    <div class="stepper">
-                                        <div class="step completed">
-                                            <div class="circle">&#10003;</div>
-                                            <span>Personal Details</span>
+                                    <div class="timeline">
+                                        <div class="container left">
+                                            <div class="content">
+                                                <h2>2017</h2>
+                                                <p>Lorem ipsum..</p>
+                                            </div>
                                         </div>
-                                        <div class="step">
-                                            <div class="circle">2</div>
-                                            <span>Account Details</span>
-                                        </div>
-                                        <div class="step">
-                                            <div class="circle">3</div>
-                                            <span>Tax Details</span>
-                                        </div>
-                                        <div class="step">
-                                            <div class="circle">4</div>
-                                            <span>Summary</span>
-                                        </div>
-                                        <div class="step">
-                                            <div class="circle">5</div>
-                                            <span>Receipt</span>
+                                        <div class="container right">
+                                            <div class="content">
+                                                <h2>2016</h2>
+                                                <p>Lorem ipsum..</p>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

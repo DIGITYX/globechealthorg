@@ -559,7 +559,16 @@
                                                         </div>
                                                         <div class="col-md-9">
                                                             <div class="personal-details-form">
-                                                                personal details
+                                                                <div class="row">
+                                                                    <div class="col">
+                                                                        <label for="formGroupExampleInput" class="form-label">Example label</label>
+                                                                        <input type="text" class="form-control" id="formGroupExampleInput" placeholder="Example input placeholder">
+                                                                    </div>
+                                                                    <div class="col">
+                                                                        <label for="formGroupExampleInput2" class="form-label">Another label</label>
+                                                                        <input type="text" class="form-control" id="formGroupExampleInput2" placeholder="Another input placeholder">
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                             <div class="academic-details-form">
                                                                 academic details
@@ -2113,6 +2122,7 @@
             });
 
             $('.online-application-view-data .col-md-9 .personal-details-form').siblings().hide();
+
             function studentapplicationBody(StudentListLi, StudentListViewForm) {
                 $(StudentListLi).on('click', function() {
                     $(StudentListViewForm).siblings().hide();

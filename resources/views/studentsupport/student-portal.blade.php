@@ -158,9 +158,10 @@
             color: #000;
         }
         .btn{
-            width: 150px;
-            padding: 10px;
+            width: 50px;
+            padding: 5px;
             background-color: #2c9f7e;
+            color:white;
         }
     </style>
     @endsection

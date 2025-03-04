@@ -56,17 +56,6 @@
         #online-admission-portal .col-md-3 .card .website-logo {
             height: 25vh;
         }
-
-        /* body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f7f5;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        } */
-
         .stepper {
             display: flex;
             flex-direction: column;
@@ -74,15 +63,7 @@
             background-color: #F0FAF9;
             padding: 20px;
         }
-
-        /* .step {
-            display: flex;
-            align-items: center;
-            position: relative;
-            padding: 10px 0;
-        } */
-
-        .step:not(:last-child)::after {
+         .step:not(:last-child)::after {
             content: "";
             width: 2px;
             height: 40px;

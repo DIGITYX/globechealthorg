@@ -33,7 +33,14 @@
                         <div class="col-md-9 h-100">
                             <div class="card h-100 border-0">
                                 <div class="card-body">
-                                    This is some text within a card body.
+                                    <div class="row g-3">
+                                        <div class="col">
+                                            <input type="text" class="form-control" placeholder="First name" aria-label="First name">
+                                        </div>
+                                        <div class="col">
+                                            <input type="text" class="form-control" placeholder="Last name" aria-label="Last name">
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

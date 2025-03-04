@@ -16,15 +16,15 @@
                                         </div>
                                         <div class="step">
                                             <div class="circle">2</div>
-                                            <span>Account Details</span>
+                                            <span>Aceademic Details</span>
                                         </div>
                                         <div class="step">
                                             <div class="circle">3</div>
-                                            <span>Tax Details</span>
+                                            <span>upload Documents</span>
                                         </div>
                                         <div class="step">
                                             <div class="circle">4</div>
-                                            <span>Summary</span>
+                                            <span>Payment Details</span>
                                         </div>
                                         <div class="step">
                                             <div class="circle">5</div>

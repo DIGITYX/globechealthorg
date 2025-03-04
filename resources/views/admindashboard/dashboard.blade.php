@@ -557,9 +557,9 @@
                                                                 </li>
                                                             </ul>
                                                         </div>
-                                                        <div class="col-md-9">
+                                                        <div class="col-md-9 ps-2">
                                                             <div class="personal-details-form">
-                                                                <form class="p-3">
+                                                                <form class="p-3 rounded-2 shadow-sm">
                                                                     <div class="row">
                                                                         <div class="col-md-6 mb-2 pe-1">
                                                                             <label for="applicant-first-name" class="form-label text-capitalize main-font fze">first name</label>

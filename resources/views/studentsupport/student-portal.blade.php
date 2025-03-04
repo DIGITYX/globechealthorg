@@ -37,19 +37,19 @@
                                         <div class="row">
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
-                                                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                    <input type="text" class="form-control" id="floatingInput" placeholder=" ">
                                                     <label for="floatingInput">Applicant Name</label>
                                                 </div>
                                             </div>
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                    <input type="text" class="form-control" id="floatingInput" placeholder="">
                                                     <label for="floatingInput">Father Name</label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">
                                                 <div class="form-floating">
-                                                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                    <input type="text" class="form-control" id="floatingInput" placeholder="">
                                                     <label for="floatingInput">Mother Name</label>
                                                 </div>
                                             </div>
@@ -57,13 +57,13 @@
                                         <div class="row my-3">
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                    <input type="text" class="form-control" id="floatingInput" placeholder="">
                                                     <label for="floatingInput">Mobile Number</label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">
                                                 <div class="form-floating">
-                                                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                    <input type="text" class="form-control" id="floatingInput" placeholder="">
                                                     <label for="floatingInput">Email Id</label>
                                                 </div>
                                             </div>
@@ -71,7 +71,7 @@
                                         <div class="row my-3">
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                    <input type="text" class="form-control" id="floatingInput" placeholder="">
                                                     <label for="floatingInput">Aadhaar No.</label>
                                                 </div>
                                             </div>

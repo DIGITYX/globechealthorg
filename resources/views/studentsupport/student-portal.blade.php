@@ -68,17 +68,19 @@
                                         </div>
                                     </div>
                                     <div class="row my-3">
-                                        <div class="col">
+                                        <div class="col me-1">
                                             <div class="form-floating">
                                                 <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                                                <label for="floatingInput">Email Id</label>
+                                                <label for="floatingInput">Aadhaar No.</label>
                                             </div>
                                         </div>
-                                        <div class="col">
-                                            <div class="form-floating">
-                                                <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                                                <label for="floatingInput"></label>
-                                            </div>
+                                        <div class="col ms-1">
+                                            <select class="form-select" aria-label="Default select example">
+                                                <option selected>Open this select menu</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
                                         </div>
                                     </div>
                                     <div class="row my-3">

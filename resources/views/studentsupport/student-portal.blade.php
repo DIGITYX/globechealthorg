@@ -76,6 +76,9 @@
                                                 <input type="text" class="form-control" placeholder="Your phone number" aria-label="Last name">
                                             </div>
                                         </div>
+                                        <div class="col">
+                                            <input type="text" class="form-control" placeholder="First name" aria-label="First name">
+                                        </div>
                                     </div>
                                 </div>
                             </div>

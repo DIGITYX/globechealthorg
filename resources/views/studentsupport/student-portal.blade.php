@@ -79,11 +79,7 @@
                                         <div class="col">
                                             <input type="text" class="form-control" placeholder="Your Email Address" aria-label="First name">
                                         </div>
-                                        <hr>
-                                       <div class="">
-                                        <hr>
-                                       </div>
-                                     <hr class="border  border-2 opacity-50">
+                                       
                                      <button type="button" class="btn btn-primary border-radious-2">Primary</button>
                                     </div>
                                 </div>

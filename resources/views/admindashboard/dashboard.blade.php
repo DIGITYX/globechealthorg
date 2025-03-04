@@ -635,6 +635,14 @@
                                                                                 <option value="O+" class="main-font fze">O+</option>
                                                                             </select>
                                                                         </div>
+                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                            <label for="applicant-blood-grp" class="form-label text-capitalize main-font fze">course department</label>
+                                                                            <select class="form-select shadow-none main-font fze" aria-label="Default select example">
+                                                                                <option selected class="main-font fze">Choose course department</option>
+                                                                                <option value="A+" class="main-font fze">example</option>
+                                                                                <option value="B+" class="main-font fze">example</option>
+                                                                            </select>
+                                                                        </div>
                                                                     </div>
                                                                 </form>
                                                             </div>

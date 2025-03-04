@@ -602,8 +602,8 @@
                                                                             <label for="applicant-gender" class="form-label text-capitalize main-font fze">gender</label>
                                                                             <select class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose your gender</option>
-                                                                                <option value="Hindu" class="main-font fze">Male</option>
-                                                                                <option value="Muslim" class="main-font fze">Female</option>
+                                                                                <option value="Male" class="main-font fze">Male</option>
+                                                                                <option value="Female" class="main-font fze">Female</option>
                                                                                 <option value="Others" class="main-font fze">Others</option>
                                                                             </select>
                                                                         </div>

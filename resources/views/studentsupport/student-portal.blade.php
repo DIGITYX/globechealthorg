@@ -158,7 +158,7 @@
             color: #000;
         }
         .btn{
-            width: 50px;
+            width: 70px;
             padding: 5px;
             background-color: #2c9f7e;
             color:white;

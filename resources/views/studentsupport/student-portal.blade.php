@@ -70,10 +70,10 @@
                                         </div>
                                         <div class="row g-3">
                                             <div class="col-sm-3">
-                                                <input type="text" class="form-control" placeholder="First name" aria-label="First name">
+                                                <input type="text" class="form-control" placeholder="+91" aria-label="First name">
                                             </div>
                                             <div class="col-sm">
-                                                <input type="text" class="form-control" placeholder="Last name" aria-label="Last name">
+                                                <input type="text" class="form-control" placeholder="Your phone number" aria-label="Last name">
                                             </div>
                                         </div>
                                     </div>

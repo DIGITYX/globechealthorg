@@ -2100,9 +2100,8 @@
                 $('#students-navsubmenu').hide();
             });
 
-            $('.online-application-view-data .list-group').on('click', '.list-group-item', function(){
-                let mainSelector = $('.online-application-view-data .list-group .list-group-item');
-                $(mainSelector).removeClass('bg-transparent').addClass('student-application-list');
+            $('.online-application-view-data .list-group').find('.list-group-item').on('click', function(){
+                $(this).removeClass('bg-transparent').addClass('student-application-list');
             });
 
 

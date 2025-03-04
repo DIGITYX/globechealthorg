@@ -561,11 +561,11 @@
                                                             <div class="personal-details-form">
                                                                 <form class="p-3">
                                                                     <div class="row">
-                                                                        <div class="col-md-6 pe-1">
+                                                                        <div class="col-md-6 mb-2 pe-1">
                                                                             <label for="applicant-first-name" class="form-label text-capitalize main-font fze">first name</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-first-name" name="applicant-first-name" placeholder="Enter first name">
                                                                         </div>
-                                                                        <div class="col-md-6 ps-1">
+                                                                        <div class="col-md-6 mb-2 ps-1">
                                                                             <label for="applicant-last-name" class="form-label text-capitalize main-font fze">last name</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-last-name" name="applicant-last-name" placeholder="Enter last name">
                                                                         </div>

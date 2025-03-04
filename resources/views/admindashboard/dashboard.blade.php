@@ -2100,6 +2100,11 @@
                 $('#students-navsubmenu').hide();
             });
 
+            $('.online-application-view-data .list-group').on('click', '.list-group-item', function(){
+                let mainSelector = $('.online-application-view-data .list-group .list-group-item');
+                $(mainSelector).removeClass('.student-application-list').addClass('.bg-transparent');
+            });
+
 
         });
     </script>

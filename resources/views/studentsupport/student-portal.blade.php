@@ -9,7 +9,28 @@
                                 <div class="card-body">
                                     <img src="{{ asset('assets/images/logo.png') }}" alt="website-logo" class="website-logo">
                                     <h4 class="text-uppercase fze">online admission</h4>
-                                    <p class="text-muted">personal details</p>
+                                    <div class="stepper">
+                                        <div class="step completed">
+                                            <div class="circle">&#10003;</div>
+                                            <span>Personal Details</span>
+                                        </div>
+                                        <div class="step">
+                                            <div class="circle">2</div>
+                                            <span>Account Details</span>
+                                        </div>
+                                        <div class="step">
+                                            <div class="circle">3</div>
+                                            <span>Tax Details</span>
+                                        </div>
+                                        <div class="step">
+                                            <div class="circle">4</div>
+                                            <span>Summary</span>
+                                        </div>
+                                        <div class="step">
+                                            <div class="circle">5</div>
+                                            <span>Receipt</span>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

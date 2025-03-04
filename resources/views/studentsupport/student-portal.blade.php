@@ -159,7 +159,7 @@
         }
         .btn{
             width: 70px;
-            padding: 5px;
+            padding: 10px;
             background-color: #2c9f7e;
             color:white;
             border-radius:10px;

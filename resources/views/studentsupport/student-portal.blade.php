@@ -33,120 +33,122 @@
                         <div class="col-md-9 h-100">
                             <div class="card h-100 border-0">
                                 <div class="card-body">
-                                    <div class="row">
-                                        <div class="col-md-12 mb-3">
-                                            <div class="form-floating">
-                                                <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                                                <label for="floatingInput">Applicant Name</label>
+                                    <form>
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <div class="form-floating">
+                                                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                    <label for="floatingInput">Applicant Name</label>
+                                                </div>
+                                            </div>
+                                            <div class="col me-1">
+                                                <div class="form-floating">
+                                                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                    <label for="floatingInput">Father Name</label>
+                                                </div>
+                                            </div>
+                                            <div class="col ms-1">
+                                                <div class="form-floating">
+                                                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                    <label for="floatingInput">Mother Name</label>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="col me-1">
-                                            <div class="form-floating">
-                                                <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                                                <label for="floatingInput">Father Name</label>
+                                        <div class="row my-3">
+                                            <div class="col me-1">
+                                                <div class="form-floating">
+                                                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                    <label for="floatingInput">Mobile Number</label>
+                                                </div>
+                                            </div>
+                                            <div class="col ms-1">
+                                                <div class="form-floating">
+                                                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                    <label for="floatingInput">Email Id</label>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="col ms-1">
-                                            <div class="form-floating">
-                                                <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                                                <label for="floatingInput">Mother Name</label>
+                                        <div class="row my-3">
+                                            <div class="col me-1">
+                                                <div class="form-floating">
+                                                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                    <label for="floatingInput">Aadhaar No.</label>
+                                                </div>
+                                            </div>
+                                            <div class="col ms-1">
+                                                <select class="form-select py-3" aria-label="Default select example">
+                                                    <option selected>Choose your Caste</option>
+                                                    <option value="ST">ST</option>
+                                                    <option value="SC">SC</option>
+                                                    <option value="OBC">OBC</option>
+                                                    <option value="Others">Others</option>
+                                                </select>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="row my-3">
-                                        <div class="col me-1">
-                                            <div class="form-floating">
-                                                <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                                                <label for="floatingInput">Mobile Number</label>
+                                        <div class="row my-3">
+                                            <div class="col me-1">
+                                                <select class="form-select py-3" aria-label="Default select example">
+                                                    <option selected>Choose your Gender</option>
+                                                    <option value="Male">Male</option>
+                                                    <option value="Female">Female</option>
+                                                    <option value="Others">Others</option>
+                                                </select>
+                                            </div>
+                                            <div class="col ms-1">
+                                                <select class="form-select py-3" aria-label="Default select example">
+                                                    <option selected>Choose your Religion</option>
+                                                    <option value="Hindu">Hindu</option>
+                                                    <option value="Muslim">Muslim</option>
+                                                    <option value="Christan">Christan</option>
+                                                    <option value="Others">Others</option>
+                                                </select>
                                             </div>
                                         </div>
-                                        <div class="col ms-1">
-                                            <div class="form-floating">
-                                                <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                                                <label for="floatingInput">Email Id</label>
+                                        <div class="row my-3">
+                                            <div class="col me-1">
+                                                <select class="form-select py-3" aria-label="Default select example">
+                                                    <option selected>Are you Physically Challenged?</option>
+                                                    <option value="NO">NO</option>
+                                                    <option value="YES">YES</option>
+                                                </select>
+                                            </div>
+                                            <div class="col ms-1">
+                                                <select class="form-select py-3" aria-label="Default select example">
+                                                    <option selected>Blood Group</option>
+                                                    <option value="A+">A+</option>
+                                                    <option value="B+">B+</option>
+                                                    <option value="AB+">AB+</option>
+                                                    <option value="O+">O+</option>
+                                                </select>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="row my-3">
-                                        <div class="col me-1">
-                                            <div class="form-floating">
-                                                <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                                                <label for="floatingInput">Aadhaar No.</label>
+                                        <div class="row my-3">
+                                            <div class="col me-1">
+                                                <select class="form-select py-3" aria-label="Default select example">
+                                                    <option selected>Course Department</option>
+                                                    <option value="NO">Exam-1</option>
+                                                    <option value="YES">Exam-2</option>
+                                                </select>
+                                            </div>
+                                            <div class="col ms-1">
+                                                <select class="form-select py-3" aria-label="Default select example">
+                                                    <option selected>Nationality</option>
+                                                    <option value="A+">INDIA</option>
+                                                    <option value="B+">BANGLADESH</option>
+                                                    <option value="AB+">NEPAL</option>
+                                                    <option value="O+">Others</option>
+                                                </select>
                                             </div>
                                         </div>
-                                        <div class="col ms-1">
-                                            <select class="form-select py-3" aria-label="Default select example">
-                                                <option selected>Choose your Caste</option>
-                                                <option value="ST">ST</option>
-                                                <option value="SC">SC</option>
-                                                <option value="OBC">OBC</option>
-                                                <option value="Others">Others</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="row my-3">
-                                        <div class="col me-1">
-                                            <select class="form-select py-3" aria-label="Default select example">
-                                                <option selected>Choose your Gender</option>
-                                                <option value="Male">Male</option>
-                                                <option value="Female">Female</option>
-                                                <option value="Others">Others</option>
-                                            </select>
-                                        </div>
-                                        <div class="col ms-1">
-                                            <select class="form-select py-3" aria-label="Default select example">
-                                                <option selected>Choose your Religion</option>
-                                                <option value="Hindu">Hindu</option>
-                                                <option value="Muslim">Muslim</option>
-                                                <option value="Christan">Christan</option>
-                                                <option value="Others">Others</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="row my-3">
-                                        <div class="col me-1">
-                                            <select class="form-select py-3" aria-label="Default select example">
-                                                <option selected>Are you Physically Challenged?</option>
-                                                <option value="NO">NO</option>
-                                                <option value="YES">YES</option>
-                                            </select>
-                                        </div>
-                                        <div class="col ms-1">
-                                            <select class="form-select py-3" aria-label="Default select example">
-                                                <option selected>Blood Group</option>
-                                                <option value="A+">A+</option>
-                                                <option value="B+">B+</option>
-                                                <option value="AB+">AB+</option>
-                                                <option value="O+">O+</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="row my-3">
-                                        <div class="col me-1">
-                                            <select class="form-select py-3" aria-label="Default select example">
-                                                <option selected>Course Department</option>
-                                                <option value="NO">Exam-1</option>
-                                                <option value="YES">Exam-2</option>
-                                            </select>
-                                        </div>
-                                        <div class="col ms-1">
-                                            <select class="form-select py-3" aria-label="Default select example">
-                                                <option selected>Nationality</option>
-                                                <option value="A+">INDIA</option>
-                                                <option value="B+">BANGLADESH</option>
-                                                <option value="AB+">NEPAL</option>
-                                                <option value="O+">Others</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12 mb-3">
-                                            <div class="form-floating">
-                                                <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                                                <label for="floatingInput">Address</label>
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <div class="form-floating">
+                                                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                    <label for="floatingInput">Address</label>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </form>
                                 </div>
                             </div>
                         </div>

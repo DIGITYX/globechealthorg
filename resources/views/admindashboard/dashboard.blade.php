@@ -617,6 +617,12 @@
                                                                                 <option value="Others" class="main-font fze">Others</option>
                                                                             </select>
                                                                         </div>
+                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                            <div class="form-check form-switch">
+                                                                                <input class="form-check-input shadow-none" type="checkbox" role="switch" id="physically-challenged" name="physically-challenged">
+                                                                                <label class="form-check-label" for="physically-challenged">physically challenged (No)</label>
+                                                                            </div>
+                                                                        </div>
                                                                     </div>
                                                                 </form>
                                                             </div>

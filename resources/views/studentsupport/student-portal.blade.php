@@ -34,6 +34,7 @@
                             <div class="card h-100 border-0">
                                 <div class="card-body">
                                     <form>
+                                        @csrf
                                         <div class="row">
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">

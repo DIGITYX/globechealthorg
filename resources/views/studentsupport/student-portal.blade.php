@@ -75,12 +75,12 @@
             padding: 20px;
         }
 
-        .step {
+        /* .step {
             display: flex;
             align-items: center;
             position: relative;
             padding: 10px 0;
-        }
+        } */
 
         .step:not(:last-child)::after {
             content: "";

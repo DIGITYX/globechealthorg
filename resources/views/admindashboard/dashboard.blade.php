@@ -632,6 +632,10 @@
             background-color: #7a020214;
         }
 
+        #dashboard .online-application-view-data .list-group .list-group-item{
+            cursor: pointer;
+        }
+
         /* application-form */
     </style>
     @endsection

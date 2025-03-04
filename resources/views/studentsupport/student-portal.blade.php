@@ -35,7 +35,7 @@
                                 <div class="card-body">
                                     
                                     <div class="row my-3">
-                                    <div class="col">
+                                    <div class="col-md-12">
                                         <div class="form-floating">
                                             <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
                                             <label for="floatingInput">Applicant Name</label>

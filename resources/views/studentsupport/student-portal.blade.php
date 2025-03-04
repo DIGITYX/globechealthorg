@@ -118,6 +118,7 @@
             align-items: start;
             position: relative;
             padding: 20px 0;
+            margin: 0;
         }
 
         .step:not(:last-child)::after {

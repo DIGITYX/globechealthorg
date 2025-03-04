@@ -7,7 +7,7 @@
                         <div class="col-md-3 h-100">
                             <div class="card h-100 border-0">
                                 <div class="card-body">
-                                    This is some text within a card body.
+                                    <img src="{{ asset('assets/images/logo.png') }}" alt="website-logo" class="website-logo">
                                 </div>
                             </div>
                         </div>

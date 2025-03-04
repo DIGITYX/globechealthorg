@@ -520,6 +520,9 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="online-application-view-data">
+                                        <p>online-admission</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -672,6 +675,10 @@
                 {
                     nav: '.nav-blogs-content',
                     view: '.blogs-content-view-data'
+                },
+                {
+                    nav: '.nav-online-application',
+                    view: '.online-application-view-data'
                 }
             ];
             navItems.forEach(item => {

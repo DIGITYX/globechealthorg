@@ -85,17 +85,22 @@
                                         </div>
                                     </div>
                                     <div class="row my-3">
-                                        <div class="col">
-                                            <div class="form-floating">
-                                                <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                                                <label for="floatingInput">Aadhaar Number</label>
-                                            </div>
+                                    <div class="col me-1">
+                                            <select class="form-select py-3" aria-label="Default select example">
+                                                <option selected>Choose your Gender</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Others">Others</option>
+                                            </select>
                                         </div>
-                                        <div class="col">
-                                            <div class="form-floating">
-                                                <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                                                <label for="floatingInput"></label>
-                                            </div>
+                                        <div class="col ms-1">
+                                            <select class="form-select py-3" aria-label="Default select example">
+                                                <option selected>Choose your Religion</option>
+                                                <option value="Hindu">Hindu</option>
+                                                <option value="Muslim">Muslim</option>
+                                                <option value="Christan">Christan</option>
+                                                <option value="Others">Others</option>
+                                            </select>
                                         </div>
                                     </div>
                                     <div class="dropdown">

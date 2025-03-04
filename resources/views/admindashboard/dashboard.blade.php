@@ -559,16 +559,18 @@
                                                         </div>
                                                         <div class="col-md-9">
                                                             <div class="personal-details-form">
-                                                                <div class="row">
-                                                                    <div class="col">
-                                                                        <label for="formGroupExampleInput" class="form-label">Example label</label>
-                                                                        <input type="text" class="form-control" id="formGroupExampleInput" placeholder="Example input placeholder">
+                                                                <form class="p-3">
+                                                                    <div class="row">
+                                                                        <div class="col pe-1">
+                                                                            <label for="applicant-first-name" class="form-label text-capitalize main-font fze">first name</label>
+                                                                            <input type="text" class="form-control shadow-none main-font" id="applicant-first-name" name="applicant-first-name" placeholder="Enter first name">
+                                                                        </div>
+                                                                        <div class="col ps-1">
+                                                                            <label for="applicant-last-name" class="form-label text-capitalize main-font fze">last name</label>
+                                                                            <input type="text" class="form-control shadow-none main-font" id="applicant-last-name" name="applicant-last-name" placeholder="Enter last name">
+                                                                        </div>
                                                                     </div>
-                                                                    <div class="col">
-                                                                        <label for="formGroupExampleInput2" class="form-label">Another label</label>
-                                                                        <input type="text" class="form-control" id="formGroupExampleInput2" placeholder="Another input placeholder">
-                                                                    </div>
-                                                                </div>
+                                                                </form>
                                                             </div>
                                                             <div class="academic-details-form">
                                                                 academic details

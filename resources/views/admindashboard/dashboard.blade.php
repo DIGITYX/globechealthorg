@@ -590,14 +590,38 @@
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-aadhaar-no" name="applicant-aadhaar-no" placeholder="Enter aadhaar number">
                                                                         </div>
                                                                         <div class="col-md-6 mb-2 ps-1">
-                                                                            <label for="applicant-email-id" class="form-label text-capitalize main-font fze">caste</label>
+                                                                            <label for="applicant-caste" class="form-label text-capitalize main-font fze">caste</label>
                                                                             <select class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose your caste</option>
+                                                                                <option value="Hindu" class="main-font fze">Sc/St</option>
+                                                                                <option value="Muslim" class="main-font fze">Obc</option>
+                                                                                <option value="Chirstan" class="main-font fze">Gen</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                            <label for="applicant-gender" class="form-label text-capitalize main-font fze">gender</label>
+                                                                            <select class="form-select shadow-none main-font fze" aria-label="Default select example">
+                                                                                <option selected class="main-font fze">Choose your gender</option>
+                                                                                <option value="Male" class="main-font fze">Male</option>
+                                                                                <option value="Female" class="main-font fze">Female</option>
+                                                                                <option value="Others" class="main-font fze">Others</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                            <label for="applicant-religion" class="form-label text-capitalize main-font fze">religion</label>
+                                                                            <select class="form-select shadow-none main-font fze" aria-label="Default select example">
+                                                                                <option selected class="main-font fze">Choose your religion</option>
                                                                                 <option value="Hindu" class="main-font fze">Hindu</option>
                                                                                 <option value="Muslim" class="main-font fze">Muslim</option>
                                                                                 <option value="Chirstan" class="main-font fze">Chirstan</option>
                                                                                 <option value="Others" class="main-font fze">Others</option>
                                                                             </select>
+                                                                        </div>
+                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                            <div class="form-check form-switch">
+                                                                                <input class="form-check-input shadow-none" type="checkbox" role="switch" id="physically-challenged" name="physically-challenged">
+                                                                                <label class="form-check-label" for="physically-challenged">physically challenged (No)</label>
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                 </form>

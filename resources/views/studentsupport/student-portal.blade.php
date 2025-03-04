@@ -227,15 +227,6 @@
             font-weight: bold;
             color: #000;
         }
-
-        .btn {
-            width: 100px;
-            padding: 10px;
-            background-color: #2c9f7e;
-            color: white;
-            border-radius: 15px;
-            margin-left: 900px;
-        }
     </style>
     @endsection
 </x-DefaultLayout>

@@ -38,7 +38,7 @@
                                         <div class="row">
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="floatingInput">
+                                                    <input type="text" class="form-control" id="floatingInput" name="applicant-name">
                                                     <label for="floatingInput">Applicant Name</label>
                                                 </div>
                                             </div>

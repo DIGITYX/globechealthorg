@@ -526,7 +526,7 @@
                                                 <div class="card-body">
                                                     <div class="row h-100">
                                                         <div class="col-md-3">
-
+                                                            <img src="{{ asset('assets/images/logo.png') }}" alt="web-site-logo" class="web-site-logo">
                                                         </div>
                                                         <div class="col-md-9"></div>
                                                     </div>
@@ -592,6 +592,10 @@
 
         #dashboard .online-application-view-data .col-md-9 {
             background-color: #FCFCFC;
+        }
+
+        #dashboard .online-application-view-data .col-md-3 .web-site-logo {
+            height: 12vh;
         }
     </style>
     @endsection

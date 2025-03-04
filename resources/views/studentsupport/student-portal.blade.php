@@ -79,12 +79,8 @@
                                         <div class="col">
                                             <input type="text" class="form-control" placeholder="Your Email Address" aria-label="First name">
                                         </div>
-                                        <hr>
-                                       <div class="">
-                                            <hr>
-                                       </div>
-                                     <hr class="border  border-2 opacity-50">
-                                     <button type="button" class="btn">Next</button>
+                                        <hr class="border  border-2 opacity-50">
+                                       <button type="button" class="btn">next</button>
                                     </div>
                                 </div>
                             </div>
@@ -119,7 +115,7 @@
 
         .step {
             display: flex;
-            align-items: center;
+            align-items: start;
             position: relative;
             padding: 10px 0;
         }
@@ -160,6 +156,14 @@
         .completed span {
             font-weight: bold;
             color: #000;
+        }
+        .btn{
+            width: 100px;
+            padding: 10px;
+            background-color: #2c9f7e;
+            color:white;
+            border-radius:15px;
+            margin-left: 900px;
         }
     </style>
     @endsection

@@ -586,6 +586,7 @@
             border-top-right-radius: 0;
         }
 
+        /* application-form */
         #dashboard .online-application-view-data .col-md-3 {
             background-color: #F0FAF9;
         }
@@ -597,6 +598,8 @@
         #dashboard .online-application-view-data .col-md-3 .web-site-logo {
             height: 12vh;
         }
+
+        /* application-form */
     </style>
     @endsection
     @section('extrajs')

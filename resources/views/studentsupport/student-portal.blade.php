@@ -77,15 +77,15 @@
                                         <div class="col ms-1">
                                             <select class="form-select py-3" aria-label="Default select example">
                                                 <option selected>Choose your Caste</option>
-                                                <option value="Hindu">Hindu</option>
-                                                <option value="Muslim">Muslim</option>
-                                                <option value="Christan">Christan</option>
+                                                <option value="ST">ST</option>
+                                                <option value="SC">SC</option>
+                                                <option value="OBC">OBC</option>
                                                 <option value="Others">Others</option>
                                             </select>
                                         </div>
                                     </div>
                                     <div class="row my-3">
-                                    <div class="col me-1">
+                                        <div class="col me-1">
                                             <select class="form-select py-3" aria-label="Default select example">
                                                 <option selected>Choose your Gender</option>
                                                 <option value="Male">Male</option>

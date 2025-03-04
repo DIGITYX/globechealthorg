@@ -620,7 +620,7 @@
                                                                         <div class="col-md-6 mb-2 ps-1">
                                                                             <label for="applicant-blood-grp" class="form-label text-capitalize main-font fze">physically challenged</label>
                                                                             <select class="form-select shadow-none main-font fze" aria-label="Default select example">
-                                                                                <option selected class="main-font fze">Yes or No</option>
+                                                                                <option selected class="main-font fze">Choose an option</option>
                                                                                 <option value="Yes" class="main-font fze">Yes</option>
                                                                                 <option value="No" class="main-font fze">No</option>
                                                                             </select>

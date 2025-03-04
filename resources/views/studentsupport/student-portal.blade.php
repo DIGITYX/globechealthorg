@@ -57,7 +57,7 @@
                                         <div class="col-sm">
                                             <input type="text" class="form-control" placeholder="city" aria-label="city">
                                         </div>
-                                        <div class="col-sm">
+                                        <div class="col-sm mt-3">
                                             <div class="dropdown-wrapper">
                                                 <select class="form-select custom-select">
                                                     <option selected disabled></option>

@@ -627,7 +627,7 @@
             background-color: white;
             top: 0;
             bottom: 0;
-            left: 50%;
+            left: 20%;
             margin-left: -3px;
         }
 

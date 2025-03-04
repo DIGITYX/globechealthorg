@@ -60,7 +60,7 @@
                                         <div class="col-sm">
                                             <div class="dropdown-wrapper">
                                                 <select class="form-select custom-select">
-                                                    <option selected disabled></option>
+                                                    <option selected>Country</option>
                                                     <option value="usa">USA</option>
                                                     <option value="uk">UK</option>
                                                     <option value="india">India</option>
@@ -76,6 +76,10 @@
                                                 <input type="text" class="form-control" placeholder="Your phone number" aria-label="Last name">
                                             </div>
                                         </div>
+                                        <div class="col">
+                                            <input type="text" class="form-control" placeholder="Your Email Address" aria-label="First name">
+                                        </div>
+                                        <button type="button" class="btn">Next</button>
                                     </div>
                                 </div>
                             </div>

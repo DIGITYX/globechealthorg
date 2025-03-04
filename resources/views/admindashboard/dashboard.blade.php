@@ -530,18 +530,12 @@
                                                                 <img src="{{ asset('assets/images/logo.png') }}" alt="web-site-logo" class="web-site-logo">
                                                             </div>
                                                             <h5 class="text-uppercase fze-2 fw-bold main-font text-center mt-3">student application</h5>
-                                                            <div class="timeline">
-                                                                <div class="container-timeline right">
-                                                                    <div class="content">
-                                                                        <h5 class="fze main-font text-capitalize">personal details</h5>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="container-timeline right">
-                                                                    <div class="content">
-                                                                        <h2>2016</h2>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
+                                                            <ul class="list-group mt-3">
+                                                                <li class="list-group-item bg-transparent text-capitalize border-0 main-font font-500 fze">personal details</li>
+                                                                <li class="list-group-item bg-transparent text-capitalize border-0 main-font font-500 fze">academic details</li>
+                                                                <li class="list-group-item bg-transparent text-capitalize border-0 main-font font-500 fze">upload documents</li>
+                                                                <li class="list-group-item bg-transparent text-capitalize border-0 main-font font-500 fze">payment details</li>
+                                                            </ul>
                                                         </div>
                                                         <div class="col-md-9"></div>
                                                     </div>
@@ -612,95 +606,6 @@
 
         #dashboard .online-application-view-data .col-md-3 .web-site-logo {
             height: 10vh;
-        }
-
-        #dashboard .online-application-view-data .col-md-3 .timeline {
-            position: relative;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        #dashboard .online-application-view-data .col-md-3 .timeline::after {
-            content: '';
-            position: absolute;
-            width: 6px;
-            background-color: white;
-            top: 0;
-            bottom: 0;
-            left: 20%;
-            margin-left: -3px;
-        }
-
-        #dashboard .online-application-view-data .col-md-3 .container-timeline {
-            padding: 10px 40px;
-            position: relative;
-            background-color: inherit;
-            width: 50%;
-        }
-
-        #dashboard .online-application-view-data .col-md-3 .container-timeline::after {
-            content: '';
-            position: absolute;
-            width: 25px;
-            height: 25px;
-            right: -17px;
-            background-color: white;
-            border: 4px solid #FF9F55;
-            top: 15px;
-            border-radius: 50%;
-            z-index: 1;
-        }
-
-
-        .right {
-            left: 50%;
-        }
-
-
-        .right::before {
-            content: " ";
-            height: 0;
-            position: absolute;
-            top: 22px;
-            width: 0;
-            z-index: 1;
-            left: 30px;
-            border: medium solid white;
-            border-width: 10px 10px 10px 0;
-            border-color: transparent white transparent transparent;
-        }
-
-        .right::after {
-            left: -16px;
-        }
-
-        @media screen and (max-width: 600px) {
-
-            /* Place the timelime to the left */
-            #dashboard .online-application-view-data .col-md-3 .timeline::after {
-                left: 31px;
-            }
-
-            #dashboard .online-application-view-data .col-md-3 .container-timeline {
-                width: 100%;
-                padding-left: 70px;
-                padding-right: 25px;
-            }
-
-            #dashboard .online-application-view-data .col-md-3 .container-timeline::before {
-                left: 60px;
-                border: medium solid white;
-                border-width: 10px 10px 10px 0;
-                border-color: transparent white transparent transparent;
-            }
-
-            .right::after {
-                left: 15px;
-            }
-
-            .right {
-                left: 0%;
-            }
         }
 
         /* application-form */

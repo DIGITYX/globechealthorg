@@ -34,7 +34,7 @@
             background-color: #F0FAF9;
         }
 
-        #online-admission-portal .col-md-9 .card .website-logo {
+        #online-admission-portal .col-md-3 .card .website-logo {
             height: 15vh;
         }
     </style>

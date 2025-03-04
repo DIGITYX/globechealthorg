@@ -149,6 +149,7 @@
                                             </div>
                                         </div>
                                     </form>
+                                    <button class="btn btn-primary" type="submit">Button<button>
                                 </div>
                             </div>
                         </div>

@@ -520,11 +520,11 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="online-application-view-data">
-                                        <div class="container-fluid">
-                                            <div class="card shadow-sm bg-transparent">
+                                    <div class="online-application-view-data h-100">
+                                        <div class="container-fluid h-100">
+                                            <div class="card shadow-sm border-0 h-100">
                                                 <div class="card-body">
-                                                    <div class="row">
+                                                    <div class="row h-100">
                                                         <div class="col-md-3">
 
                                                         </div>

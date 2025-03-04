@@ -84,7 +84,7 @@
                                             <hr>
                                        </div>
                                      <hr class="border  border-2 opacity-50">
-                                     <button type="button" class="btn">Base class</button>
+                                     <button type="button" class="btn">Next</button>
                                     </div>
                                 </div>
                             </div>

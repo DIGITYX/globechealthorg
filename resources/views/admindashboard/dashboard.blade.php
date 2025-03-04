@@ -592,11 +592,11 @@
                                                                         <div class="col-md-6 mb-2 ps-1">
                                                                             <label for="applicant-email-id" class="form-label text-capitalize main-font fze">caste</label>
                                                                             <select class="form-select" aria-label="Default select example">
-                                                                                <option selected>Choos your caste</option>
-                                                                                <option value="Hindu">Hindu</option>
-                                                                                <option value="Muslim">Muslim</option>
-                                                                                <option value="Chirstan">Chirstan</option>
-                                                                                <option value="Others">Others</option>
+                                                                                <option selected class="main-font fze">Choos your caste</option>
+                                                                                <option value="Hindu" class="main-font fze">Hindu</option>
+                                                                                <option value="Muslim" class="main-font fze">Muslim</option>
+                                                                                <option value="Chirstan" class="main-font fze">Chirstan</option>
+                                                                                <option value="Others" class="main-font fze">Others</option>
                                                                             </select>
                                                                         </div>
                                                                     </div>

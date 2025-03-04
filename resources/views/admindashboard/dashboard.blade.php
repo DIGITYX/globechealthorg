@@ -2034,7 +2034,7 @@
             });
 
             $('#students-navsubmenu').on('click', '.list-group-item', function() {
-                $(this).hide();
+                $('#students-navsubmenu').hide();
             });
 
 

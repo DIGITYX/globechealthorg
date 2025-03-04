@@ -561,35 +561,35 @@
                                                             <div class="personal-details-form">
                                                                 <form class="p-3 rounded-2 shadow-sm">
                                                                     <div class="row">
-                                                                        <div class="col-md-6 mb-2 pe-1">
+                                                                        <div class="col-md-6 pe-1">
                                                                             <label for="applicant-first-name" class="form-label text-capitalize main-font fze">first name</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-first-name" name="applicant-first-name" placeholder="Enter first name">
                                                                         </div>
-                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                        <div class="col-md-6 ps-1">
                                                                             <label for="applicant-last-name" class="form-label text-capitalize main-font fze">last name</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-last-name" name="applicant-last-name" placeholder="Enter last name">
                                                                         </div>
-                                                                        <div class="col-md-6 mb-2 pe-1">
+                                                                        <div class="col-md-6 pe-1">
                                                                             <label for="applicant-father-name" class="form-label text-capitalize main-font fze">father name</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-father-name" name="applicant-father-name" placeholder="Enter father name">
                                                                         </div>
-                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                        <div class="col-md-6 ps-1">
                                                                             <label for="applicant-mother-name" class="form-label text-capitalize main-font fze">mother name</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-mother-name" name="applicant-mother-name" placeholder="Enter mother name">
                                                                         </div>
-                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                        <div class="col-md-6 ps-1">
                                                                             <label for="applicant-mobile-no" class="form-label text-capitalize main-font fze">mobile no.</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-mobile-no" name="applicant-mobile-no" placeholder="Enter mobile no.">
                                                                         </div>
-                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                        <div class="col-md-6 ps-1">
                                                                             <label for="applicant-email-id" class="form-label text-capitalize main-font fze">email id</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-email-id" name="applicant-email-id" placeholder="Enter email id">
                                                                         </div>
-                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                        <div class="col-md-6 ps-1">
                                                                             <label for="applicant-aadhaar-no" class="form-label text-capitalize main-font fze">aadhaar number</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-aadhaar-no" name="applicant-aadhaar-no" placeholder="Enter aadhaar number">
                                                                         </div>
-                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                        <div class="col-md-6 ps-1">
                                                                             <label for="applicant-caste" class="form-label text-capitalize main-font fze">caste</label>
                                                                             <select class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose caste</option>
@@ -598,7 +598,7 @@
                                                                                 <option value="Chirstan" class="main-font fze">Gen</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                        <div class="col-md-6 ps-1">
                                                                             <label for="applicant-gender" class="form-label text-capitalize main-font fze">gender</label>
                                                                             <select class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose gender</option>
@@ -607,7 +607,7 @@
                                                                                 <option value="Others" class="main-font fze">Others</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                        <div class="col-md-6 ps-1">
                                                                             <label for="applicant-religion" class="form-label text-capitalize main-font fze">religion</label>
                                                                             <select class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose religion</option>
@@ -617,7 +617,7 @@
                                                                                 <option value="Others" class="main-font fze">Others</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                        <div class="col-md-6 ps-1">
                                                                             <label for="applicant-blood-grp" class="form-label text-capitalize main-font fze">physically challenged</label>
                                                                             <select class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose an option</option>
@@ -625,7 +625,7 @@
                                                                                 <option value="No" class="main-font fze">No</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                        <div class="col-md-6 ps-1">
                                                                             <label for="applicant-blood-grp" class="form-label text-capitalize main-font fze">blood group</label>
                                                                             <select class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose blood group</option>
@@ -635,7 +635,7 @@
                                                                                 <option value="O+" class="main-font fze">O+</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                        <div class="col-md-6 ps-1">
                                                                             <label for="applicant-blood-grp" class="form-label text-capitalize main-font fze">course department</label>
                                                                             <select class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose course department</option>
@@ -643,7 +643,7 @@
                                                                                 <option value="B+" class="main-font fze">example</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-6 mb-2 ps-1">
+                                                                        <div class="col-md-6 ps-1">
                                                                             <label for="applicant-blood-grp" class="form-label text-capitalize main-font fze">course nationality</label>
                                                                             <select class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose nationality</option>
@@ -738,6 +738,10 @@
 
         #dashboard .online-application-view-data .list-group .list-group-item {
             cursor: pointer;
+        }
+
+        #dashboard .online-application-view-data .col-md-6{
+            margin-bottom: .5vh;
         }
 
         /* application-form */

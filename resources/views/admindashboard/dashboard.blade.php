@@ -537,7 +537,7 @@
                                                                         <i class="bi bi-plus main-font fze font-500"></i>
                                                                     </div>
                                                                 </li>
-                                                                <li class="list-group-item text-capitalize border-0 rounded-2 mb-2 bg-transparent">
+                                                                <li class="list-group-item text-capitalize border-0 academic-details-li rounded-2 mb-2 bg-transparent">
                                                                     <div class="d-flex justify-content-between align-items-center">
                                                                         <p class="main-font font-500 fze">academic details</p>
                                                                         <i class="bi bi-plus main-font fze font-500"></i>
@@ -2121,6 +2121,7 @@
             }
 
             studentapplicationBody('.online-application-view-data .list-group .personal-details-li', '.online-application-view-data .personal-details-form');
+            studentapplicationBody('.online-application-view-data .list-group .academic-details-li', '.online-application-view-data .academic-details-form');
 
 
         });

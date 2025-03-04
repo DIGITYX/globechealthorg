@@ -30,7 +30,7 @@
         }
 
         #online-admission-portal .col-md-3 .card {
-            background-color: #1b6f1b78;
+            background-color: #F0FAF9;
         }
     </style>
     @endsection

@@ -54,7 +54,7 @@
         }
 
         #online-admission-portal .col-md-3 .card .website-logo {
-            height: 25vh;
+            height: 15vh;
         }
 
         /* body {

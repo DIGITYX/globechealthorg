@@ -57,15 +57,15 @@
             height: 12vh;
         }
 
-        /* body {
+        body {
             font-family: Arial, sans-serif;
-            background-color: #f0f7f5;
+        
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
-        } */
+        }
 
         .stepper {
             display: flex;

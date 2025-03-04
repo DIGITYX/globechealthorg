@@ -80,11 +80,11 @@
                                             <input type="text" class="form-control" placeholder="Your Email Address" aria-label="First name">
                                         </div>
                                         <hr>
-
-                                        <div class="">
+                                       <div class="">
                                             <hr>
-                                        </div>
-                                     <hr class="border border-danger border-2 opacity-50">
+                                       </div>
+                                     <hr class="border  border-2 opacity-50">
+                                     <button type="button" class="btn">Base class</button>
                                     </div>
                                 </div>
                             </div>

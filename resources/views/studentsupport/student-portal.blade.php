@@ -54,16 +54,16 @@
                                         </div>
                                     </div>
                                     <div class="row my-3">
-                                        <div class="col">
+                                        <div class="col me-1">
                                             <div class="form-floating">
                                                 <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
                                                 <label for="floatingInput">Mobile Number</label>
                                             </div>
                                         </div>
-                                        <div class="col">
+                                        <div class="col ms-1">
                                             <div class="form-floating">
                                                 <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                                                <label for="floatingInput"></label>
+                                                <label for="floatingInput">Email Id</label>
                                             </div>
                                         </div>
                                     </div>

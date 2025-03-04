@@ -148,8 +148,8 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        <button class="btn" type="submit">Save & Next<button>
                                     </form>
-                                    <button class="btn" type="submit">Save & Next<button>
                                 </div>
                             </div>
                         </div>

@@ -121,6 +121,24 @@
                                             </select>
                                         </div>
                                     </div>
+                                    <div class="row my-3">
+                                        <div class="col me-1">
+                                            <select class="form-select py-3" aria-label="Default select example">
+                                                <option selected>Course Department</option>
+                                                <option value="NO">Exam-1</option>
+                                                <option value="YES">Exam-2</option>
+                                            </select>
+                                        </div>
+                                        <div class="col ms-1">
+                                            <select class="form-select py-3" aria-label="Default select example">
+                                                <option selected>Nationality</option>
+                                                <option value="A+">INDIA</option>
+                                                <option value="B+">BANGLADESH</option>
+                                                <option value="AB+">NEPAL</option>
+                                                <option value="O+">Others</option>
+                                            </select>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

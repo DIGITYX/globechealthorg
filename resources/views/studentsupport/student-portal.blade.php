@@ -52,7 +52,7 @@
                                     </div>
                                     <div class="row g-3 mt-3">
                                         <div class="col-sm-7">
-                                            <input type="text" class="form-control" placeholder="pin" aria-label="code">
+                                            <input type="text" class="form-control" placeholder="pincode" aria-label="code">
                                         </div>
                                         <div class="col-sm">
                                             <input type="text" class="form-control" placeholder="city" aria-label="city">

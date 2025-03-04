@@ -50,6 +50,17 @@
                                             <input type="text" class="form-control" placeholder="Last name" aria-label="Last name">
                                         </div>
                                     </div>
+                                    <div class="row g-3">
+                                        <div class="col-sm-7">
+                                            <input type="text" class="form-control" placeholder="pin" aria-label="code">
+                                        </div>
+                                        <div class="col-sm">
+                                            <input type="text" class="form-control" placeholder="city" aria-label="city">
+                                        </div>
+                                        <div class="col-sm">
+                                            <input type="text" class="form-control" placeholder="Zip" aria-label="Zip">
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

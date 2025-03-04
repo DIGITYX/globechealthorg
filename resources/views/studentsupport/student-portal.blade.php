@@ -60,7 +60,7 @@
                                         <div class="col-sm">
                                             <div class="dropdown-wrapper">
                                                 <select class="form-select custom-select">
-                                                    <option selected disabled></option>
+                                                    <option selected>Country</option>
                                                     <option value="usa">USA</option>
                                                     <option value="uk">UK</option>
                                                     <option value="india">India</option>

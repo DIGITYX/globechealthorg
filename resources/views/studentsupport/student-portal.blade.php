@@ -103,6 +103,24 @@
                                             </select>
                                         </div>
                                     </div>
+                                    <div class="row my-3">
+                                        <div class="col me-1">
+                                            <select class="form-select py-3" aria-label="Default select example">
+                                                <option selected>Are you Physically Challenged?</option>
+                                                <option value="NO">NO</option>
+                                                <option value="YES">YES</option>
+                                            </select>
+                                        </div>
+                                        <div class="col ms-1">
+                                            <select class="form-select py-3" aria-label="Default select example">
+                                                <option selected>Blood Group</option>
+                                                <option value="A+">A+</option>
+                                                <option value="B+">B+</option>
+                                                <option value="AB+">AB+</option>
+                                                <option value="O+">O+</option>
+                                            </select>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

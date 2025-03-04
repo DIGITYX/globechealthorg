@@ -1,5 +1,4 @@
 <x-DefaultLayout>
-    <x-Navbar />
     <main id="online-admission-portal">
         <section class="portal-form h-100">
             <div class="card border-0 shadow-sm h-100">
@@ -35,5 +34,4 @@
         }
     </style>
     @endsection
-    <x-Footer />
 </x-DefaultLayout>

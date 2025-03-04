@@ -33,6 +33,10 @@
         #online-admission-portal .col-md-3 .card {
             background-color: #F0FAF9;
         }
+
+        #online-admission-portal .col-md-9 .card .website-logo {
+            height: 15vh;
+        }
     </style>
     @endsection
 </x-DefaultLayout>

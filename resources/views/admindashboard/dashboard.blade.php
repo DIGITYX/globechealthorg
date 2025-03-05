@@ -659,7 +659,21 @@
                                                                 </form>
                                                             </div>
                                                             <div class="academic-details-form">
-                                                                academic details
+                                                                <form>
+                                                                    <div class="row">
+                                                                        <div class="col-md-6 pe-1">
+                                                                            <label for="applicant-last-qualification" class="form-label text-capitalize main-font fze">last qualification</label>
+                                                                            <input type="text" class="form-control shadow-none" id="applicant-last-qualification">
+                                                                        </div>
+                                                                        <div class="col-md-6 ps-1">
+
+                                                                        </div>
+                                                                        <div class="col-md-6"></div>
+                                                                        <div class="col-md-6"></div>
+                                                                        <div class="col-md-6"></div>
+                                                                        <div class="col-md-6"></div>
+                                                                    </div>
+                                                                </form>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -740,7 +754,7 @@
             cursor: pointer;
         }
 
-        #dashboard .online-application-view-data .col-md-6{
+        #dashboard .online-application-view-data .col-md-6 {
             margin-bottom: .5vh;
         }
 

@@ -149,13 +149,13 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <button class="btn btn-outline-success" type="submit">Save & Next</button>
+                                        <button class="btn btn-outline-success Shruti" type="submit">Save & Next</button>
                                     </form>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>            
+                </div>
             </div>
         </section>
     </main>
@@ -173,7 +173,7 @@
         #online-admission-portal .col-md-3 .card .website-logo {
             height: 12vh;
             align-items: center;
-        
+
 
         }
 
@@ -231,5 +231,14 @@
             color: #000;
         }
     </style>
+    @endsection
+    @section('extrajs')
+    <script>
+        $(document).ready(function() {
+            $('.Shruti').click(function() {
+                console.log("Saraswati")
+            });
+        });
+    </script>
     @endsection
 </x-DefaultLayout>

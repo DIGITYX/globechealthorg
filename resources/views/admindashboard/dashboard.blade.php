@@ -2208,6 +2208,8 @@
                 $('#students-navsubmenu').hide();
             });
 
+            
+
             $('.online-application-view-data .list-group').find('.list-group-item').on('click', function() {
                 $(this).siblings().removeClass('student-application-list').addClass('bg-transparent');
                 $(this).removeClass('bg-transparent').addClass('student-application-list');

@@ -661,18 +661,13 @@
                                                             <div class="academic-details-form">
                                                                 <form>
                                                                     <div class="row">
-                                                                        <div class="col-md-6 pe-1">
-                                                                            <label for="applicant-last-qualification" class="form-label text-capitalize main-font fze">last qualification</label>
-                                                                            <input type="text" class="form-control shadow-none" id="applicant-last-qualification">
+                                                                        <div class="col-md-6 pe-1 d-flex justify-content-between align-items-center">
+                                                                            <p class="main-font fze text-capitalize">class 10th details</p>
+                                                                            <button class="btn shadow-none text-capitalize web-btn-2 fze">add<i class="fa-solid fa-plus ms-2"></i></button>
                                                                         </div>
-                                                                        <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-last-qualification-percent" class="form-label text-capitalize main-font fze">last qualification marks (%)</label>
-                                                                            <input type="number" class="form-control shadow-none" id="applicant-last-qualification-percent">
+                                                                        <div class="col-md-6 ps-1 d-flex justify-content-between align-items-center">
+                                                                            
                                                                         </div>
-                                                                        <div class="col-md-6"></div>
-                                                                        <div class="col-md-6"></div>
-                                                                        <div class="col-md-6"></div>
-                                                                        <div class="col-md-6"></div>
                                                                     </div>
                                                                 </form>
                                                             </div>

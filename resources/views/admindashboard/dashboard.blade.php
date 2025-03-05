@@ -666,7 +666,8 @@
                                                                             <input type="text" class="form-control shadow-none" id="applicant-last-qualification">
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-
+                                                                            <label for="applicant-last-qualification-percent" class="form-label text-capitalize main-font fze">last qualification marks (%)</label>
+                                                                            <input type="number" class="form-control shadow-none" id="applicant-last-qualification-percent">
                                                                         </div>
                                                                         <div class="col-md-6"></div>
                                                                         <div class="col-md-6"></div>
@@ -2222,7 +2223,7 @@
                 $('#students-navsubmenu').hide();
             });
 
-            
+
 
             $('.online-application-view-data .list-group').find('.list-group-item').on('click', function() {
                 $(this).siblings().removeClass('student-application-list').addClass('bg-transparent');

@@ -234,7 +234,7 @@
     @endsection
     @section('extrajs')
     <script>
-        $(document).ready(function() {
+        $(document).focus(function() {
             $('.Shruti').keypress(function() {
                 alert("saraswati");
             });

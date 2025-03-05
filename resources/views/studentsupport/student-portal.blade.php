@@ -135,13 +135,13 @@
                                                 </select>
                                             </div>
                                             <div class="col ms-1">
-                                                <selectm id="applicant-Nationality" class="form-select py-3" aria-label="Default select example">
+                                                <select id="applicant-Nationality" class="form-select py-3" aria-label="Default select example">
                                                     <option selected>Nationality</option>
                                                     <option value="A+">INDIA</option>
                                                     <option value="B+">BANGLADESH</option>
                                                     <option value="AB+">NEPAL</option>
                                                     <option value="O+">Others</option>
-                                                    </select>
+                                                </select>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -258,7 +258,7 @@
                     $('#show-onlineapplicationfromresult').html(`
                         <div class="alert alert-warning alert-dismissible fade show" role="alert">
                             <strong>All field required</strong>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"                   aria-label="Close"></button>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"  aria-label="Close"></button>
                         </div>
                     `)
                 }

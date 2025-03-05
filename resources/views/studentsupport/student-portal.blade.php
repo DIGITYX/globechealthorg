@@ -252,10 +252,17 @@
             let ApplicantNationality = $('#applicant-Nationality').val().trim();
             let Address = $('#address').val().trim();
 
-            $('#online-application-form').on('submit', function(e) {
-                e.preventDefault();
+            $('#online-application-form').submit(function(e) {
+                if (ApplicantName === "" || FatherName === "" || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
+                    e.preventDefault();
+                    $('#show-onlineapplicationfromresult').html(`
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <strong>Holy guacamole!</strong> You should check in on some of those fields below.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"                   aria-label="Close"></button>
+                        </div>
+                    `)
+                }
             });
-            
 
         });
     </script>

@@ -257,7 +257,7 @@
                     e.preventDefault();
                     $('#show-onlineapplicationfromresult').html(`
                         <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                            <strong>Holy guacamole!</strong> You should check in on some of those fields below.
+                            <strong>All field required</strong>
                             <button type="button" class="btn-close" data-bs-dismiss="alert"                   aria-label="Close"></button>
                         </div>
                     `)

@@ -238,19 +238,7 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-            let ApplicantName = $('#applicant-name').val().trim();
-            let FatherName = $('#father-name').val().trim();
-            let MotherName = $('#mother-name').val().trim();
-            let MobileNumber = $('#mobile-number').val.trim()();
-            let EmailId = $('#email-id').val().trim();
-            let AadhaarNo = $('#aadhaar-no').val().trim();
-            let ApplicantCaste = $('#applicant-caste').val().trim();
-            let ApplicantGender = $('#applicant-Gender').val().trim();
-            let ApplicantPhysicall = $('#applicant-physicall').val().trim();
-            let ApplicantBG = $('#applicant-BG').val().trim();
-            let ApplicantCD = $('#applicant-CD').val().trim();
-            let ApplicantNationality = $('#applicant-Nationality').val().trim();
-            let Address = $('#address').val().trim();
+            
 
             $('#online-application-form').on('submit', function(e) {
                 e.preventDefault();

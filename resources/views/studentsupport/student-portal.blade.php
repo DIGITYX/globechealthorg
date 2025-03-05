@@ -235,7 +235,7 @@
     @section('extrajs')
     <script>
         $(document).focus(function() {
-            $('.Shruti').keypress(function() {
+            $('.Shruti').focus(function() {
                 alert("saraswati");
             });
             $('#online-application-form').on('submit', function(e) {

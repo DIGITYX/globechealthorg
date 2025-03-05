@@ -64,7 +64,7 @@
                                             </div>
                                             <div class="col ms-1">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="floatingInput" name="applicant-email" placeholder="name">
+                                                    <input type="email" class="form-control" id="floatingInput" name="applicant-email" placeholder="name">
                                                     <label for="floatingInput">Email Id</label>
                                                 </div>
                                             </div>
@@ -144,7 +144,7 @@
                                         <div class="row">
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
-                                                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                    <input type="text" class="form-control" id="floatingInput" placeholder="name@example.com">
                                                     <label for="floatingInput">Address</label>
                                                 </div>
                                             </div>
@@ -173,7 +173,7 @@
         #online-admission-portal .col-md-3 .card .website-logo {
             height: 12vh;
             align-items: center;
-            justify-content: center;
+        
 
         }
 

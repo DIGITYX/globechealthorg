@@ -38,42 +38,42 @@
                                         <div class="row">
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="floatingInput" placeholder="name" name="applicant-name">
-                                                    <label for="floatingInput">Applicant Name</label>
+                                                    <input type="text" class="form-control" id="applicant-name" placeholder="name" name="applicant-name">
+                                                    <label for="applicant-name">Applicant Name</label>
                                                 </div>
                                             </div>
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="floatingInput" name="applicant-name" placeholder="name">
-                                                    <label for="floatingInput">Father Name</label>
+                                                    <input type="text" class="form-control" id="father-name" name="father-name" placeholder="name">
+                                                    <label for="father-name">Father Name</label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="floatingInput" name="applicant-name" placeholder="name">
-                                                    <label for="floatingInput">Mother Name</label>
+                                                    <input type="text" class="form-control" id="mother-name" name="mother-name" placeholder="name">
+                                                    <label for="mother-name">Mother Name</label>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="number" class="form-control" id="floatingInput" name="applicant-name" placeholder="name">
-                                                    <label for="floatingInput">Mobile Number</label>
+                                                    <input type="number" class="form-control" id="mobile-number" name="mobile-number" placeholder="name">
+                                                    <label for="mobile-number">Mobile Number</label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">
                                                 <div class="form-floating">
-                                                    <input type="email" class="form-control" id="floatingInput" name="applicant-email" placeholder="name">
-                                                    <label for="floatingInput">Email Id</label>
+                                                    <input type="email" class="form-control" id="email-id" name="email-id" placeholder="name">
+                                                    <label for="email-id">Email Id</label>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="number" class="form-control" id="floatingInput" name="applicant-Aadhaar" placeholder="name">
-                                                    <label for="floatingInput">Aadhaar No.</label>
+                                                    <input type="number" class="form-control" id="aadhaar-no" name="applicant-Aadhaar" placeholder="name">
+                                                    <label for="aadhaar-no">Aadhaar No.</label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">

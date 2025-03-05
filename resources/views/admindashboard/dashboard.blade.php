@@ -659,7 +659,19 @@
                                                                 </form>
                                                             </div>
                                                             <div class="academic-details-form">
-                                                                academic details
+                                                                <form>
+                                                                    <div class="row">
+                                                                        <div class="col-md-6 pe-1">
+                                                                            <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center">
+                                                                                class 10th details
+                                                                                <i class="fa-solid fa-plus ms-2"></i>
+                                                                            </button>
+                                                                        </div>
+                                                                        <div class="col-md-6 ps-1 d-flex justify-content-between align-items-center">
+
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -740,7 +752,7 @@
             cursor: pointer;
         }
 
-        #dashboard .online-application-view-data .col-md-6{
+        #dashboard .online-application-view-data .col-md-6 {
             margin-bottom: .5vh;
         }
 
@@ -2208,7 +2220,7 @@
                 $('#students-navsubmenu').hide();
             });
 
-            
+
 
             $('.online-application-view-data .list-group').find('.list-group-item').on('click', function() {
                 $(this).siblings().removeClass('student-application-list').addClass('bg-transparent');

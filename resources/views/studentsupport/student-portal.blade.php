@@ -58,7 +58,7 @@
                                         <div class="row my-3">
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="floatingInput" name="applicant-name" placeholder="name">
+                                                    <input type="number" class="form-control" id="floatingInput" name="applicant-name" placeholder="name">
                                                     <label for="floatingInput">Mobile Number</label>
                                                 </div>
                                             </div>
@@ -72,7 +72,7 @@
                                         <div class="row my-3">
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="floatingInput" name="applicant-Aadhaar" placeholder="name">
+                                                    <input type="number" class="form-control" id="floatingInput" name="applicant-Aadhaar" placeholder="name">
                                                     <label for="floatingInput">Aadhaar No.</label>
                                                 </div>
                                             </div>

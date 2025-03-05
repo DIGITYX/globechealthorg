@@ -235,7 +235,7 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-            $('.Shruti').mouseleave(function() {
+            $('.Shruti').mouseover(function() {
                 alert("saraswati");
             });
             $('#online-application-form').on('submit', function(e) {

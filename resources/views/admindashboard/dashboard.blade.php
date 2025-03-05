@@ -661,12 +661,14 @@
                                                             <div class="academic-details-form">
                                                                 <form>
                                                                     <div class="row">
-                                                                        <div class="col-md-6 pe-1 d-flex justify-content-between align-items-center">
-                                                                            <p class="main-font fze text-capitalize">class 10th details</p>
-                                                                            <button type="button" class="btn shadow-none text-capitalize fze main-font"><i class="fa-solid fa-plus ms-2"></i></button>
+                                                                        <div class="col-md-6 pe-1">
+                                                                            <button type="button" class="btn shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center">
+                                                                                class 10th details
+                                                                                <i class="fa-solid fa-plus ms-2"></i>
+                                                                            </button>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1 d-flex justify-content-between align-items-center">
-                                                                            
+
                                                                         </div>
                                                                     </div>
                                                                 </form>

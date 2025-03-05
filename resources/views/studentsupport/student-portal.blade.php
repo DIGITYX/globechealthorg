@@ -236,7 +236,7 @@
     <script>
         $(document).ready(function() {
             $('.Shruti').click(function() {
-                console.log("Saraswati")
+                alert("saraswati");
             });
             $('#online-application-form').on('submit', function(e) {
                 e.preventDefault();

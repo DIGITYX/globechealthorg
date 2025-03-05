@@ -662,7 +662,7 @@
                                                                 <form>
                                                                     <div class="row">
                                                                         <div class="col-md-6 pe-1">
-                                                                            <button type="button" class="btn w-100 py-2 border-0 shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center">
+                                                                            <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center">
                                                                                 class 10th details
                                                                                 <i class="fa-solid fa-plus ms-2"></i>
                                                                             </button>

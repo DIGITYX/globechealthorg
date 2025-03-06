@@ -3,7 +3,10 @@
         <div class="container align-item-center justify-content-center d-flex">
             <div class="card border-0">
                 <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-cener">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <img src="{{ asset('assets/images/logo.png') }}" alt="website logo">
+                        </div>
                         <div>
                             <h5 class="card-title">Globe Allied</h5>
                             <p class="card-text text-uppercase">Healthcare Skill Council</p>

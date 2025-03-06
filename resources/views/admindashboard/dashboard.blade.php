@@ -672,7 +672,7 @@
                                                                                 </div>
                                                                             </div>
                                                                         </div>
-                                                                        <div class="col-md-6 ps-1 d-flex justify-content-between align-items-center">
+                                                                        <div class="col-md-6 ps-1">
                                                                             <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center  class-twelvethdetails">
                                                                                 class 12th details
                                                                                 <i class="fa-solid fa-plus ms-2"></i>

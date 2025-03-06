@@ -722,11 +722,11 @@
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-md-12">
-                                                                            <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center class-tenthdetails">
-                                                                                class 10th details
+                                                                            <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center professional-course">
+                                                                                For Graduation/Professional Diploma/PG Diploma
                                                                                 <i class="fa-solid fa-plus ms-2"></i>
                                                                             </button>
-                                                                            <div class="card border-top-0 class-tenthdetails-form" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
+                                                                            <div class="card border-top-0 professional-course-form" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
                                                                                 <div class="card-body">
                                                                                     <div class="row">
                                                                                         <div class="col-md-12">
@@ -2312,6 +2312,9 @@
             });
             $(document).on('click', '.class-twelvethdetails', function() {
                 $('.class-twelvethdetails-form').slideToggle();
+            });
+            $(document).on('click', '.professional-course', function() {
+                $('.professional-course-form').slideToggle();
             });
 
 

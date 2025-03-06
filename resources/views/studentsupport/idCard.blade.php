@@ -5,7 +5,7 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <img src="{{ asset('assets/images/logo.png') }}" alt="website logo">
+                            <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="website logo">
                         </div>
                         <div>
                             <h5 class="card-title">Globe Allied</h5>
@@ -17,4 +17,11 @@
             </div>
         </div>
     </section>
+    @section('extracss')
+    <style>
+        #student-id-card .website-logo {
+            height: 12vh;
+        }
+    </style>
+    @endsection
 </x-DefaultLayout>

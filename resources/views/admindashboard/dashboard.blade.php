@@ -666,7 +666,7 @@
                                                                                 class 10th details
                                                                                 <i class="fa-solid fa-plus ms-2"></i>
                                                                             </button>
-                                                                            <div class="card border-top-0 ">
+                                                                            <div class="card border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
                                                                                 <div class="card-body">
                                                                                     This is some text within a card body.
                                                                                 </div>

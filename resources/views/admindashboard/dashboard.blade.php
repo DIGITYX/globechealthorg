@@ -668,7 +668,29 @@
                                                                             </button>
                                                                             <div class="card border-top-0 class-tenthdetails-form" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
                                                                                 <div class="card-body">
-                                                                                    This is some text within a card body.
+                                                                                    <form>
+                                                                                        <div class="row">
+                                                                                            <div class="col-md-6">
+                                                                                                <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">School/Institution</label>
+                                                                                                <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                            </div>
+                                                                                            <div class="col-md-6">
+                                                                                                <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">board/council</label>
+                                                                                                <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="row">
+                                                                                            <div class="col-md-6">
+                                                                                                <label for="applicant-class-tenfullmarks" class="form-label fze main-font text-capitalize">full marks</label>
+                                                                                                <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                            </div>
+                                                                                            <div class="col-md-6">
+                                                                                                <label for="applicant-class-tenmarksobtained" class="form-label fze main-font text-capitalize">marks obtained</label>
+                                                                                                <input type="text" class="form-control shadow-none" id="applicant-class-tenmarksobtained">
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <button type="submit" class="btn btn-primary">Submit</button>
+                                                                                    </form>
                                                                                 </div>
                                                                             </div>
                                                                         </div>
@@ -2253,10 +2275,10 @@
             studentapplicationBody('.online-application-view-data .list-group .academic-details-li', '.online-application-view-data .academic-details-form');
 
             $('.academic-details-form-view .class-tenthdetails-form, .class-twelvethdetails-form').hide();
-            $(document).on('click', '.class-tenthdetails', function(){
+            $(document).on('click', '.class-tenthdetails', function() {
                 $('.class-tenthdetails-form').slideToggle();
             });
-            $(document).on('click', '.class-twelvethdetails', function(){
+            $(document).on('click', '.class-twelvethdetails', function() {
                 $('.class-twelvethdetails-form').slideToggle();
             });
 

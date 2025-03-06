@@ -238,45 +238,37 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-            $('#online-application-form').submit(function(e) {
-                // Getting the form field values
-                var ApplicantName = $('#ApplicantName').val();
-                var FatherName = $('#FatherName').val();
-                var MotherName = $('#MotherName').val();
-                var MobileNumber = $('#MobileNumber').val();
-                var EmailId = $('#EmailId').val();
-                var AadhaarNo = $('#AadhaarNo').val();
-                var ApplicantCaste = $('#ApplicantCaste').val();
-                var ApplicantGender = $('#ApplicantGender').val();
-                var ApplicantPhysicall = $('#ApplicantPhysicall').val();
-                var ApplicantBG = $('#ApplicantBG').val();
-                var ApplicantCD = $('#ApplicantCD').val();
-                var ApplicantNationality = $('#ApplicantNationality').val();
-                var Address = $('#Address').val();
+            let ApplicantName = $('#applicant-name').val().trim();
+            let FatherName = $('#father-name').val().trim();
+            let MotherName = $('#mother-name').val().trim();
+            let MobileNumber = $('#mobile-number').val().trim();
+            let EmailId = $('#email-id').val().trim();
+            let AadhaarNo = $('#aadhaar-no').val().trim();
+            let ApplicantCaste = $('#applicant-caste').val().trim();
+            let ApplicantGender = $('#applicant-Gender').val().trim();
+            let ApplicantPhysicall = $('#applicant-physicall').val().trim();
+            let ApplicantBG = $('#applicant-BG').val().trim();
+            let ApplicantCD = $('#applicant-CD').val().trim();
+            let ApplicantNationality = $('#applicant-Nationality').val().trim();
+            let Address = $('#address').val().trim();
 
-                // Check if any required field is empty
+            $('#online-application-form').submit(function(e) {
                 if (ApplicantName === "" || FatherName === "" || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
                     e.preventDefault();
-                    $('#show-onlineapplicationfromresult').html('All fields are required.');
+                    $('#show-onlineapplicationfromresult').html(`
+                        shruti
+                    `)
                     return;
                 }
 
-                // Email validation
                 var emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
                 if (emailRegex.test(EmailId)) {
                     console.log(EmailId + " is a valid EmailId.");
                 } else {
-                    e.preventDefault();
-                    console.log(EmailId + " is an Invalid EmailId.");
-                    $('#show-onlineapplicationfromresult').html('Please enter a valid email address.');
+                    console.log(EmailId + " Invalid EmailId");
                     return;
                 }
-
-                // If all validations pass, submit the form
-                console.log("Form is valid. Submitting...");
-                // Proceed with form submission (no need for `return` here if everything is fine)
             });
-
 
         });
     </script>

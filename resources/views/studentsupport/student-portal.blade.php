@@ -256,11 +256,13 @@
                 if (ApplicantName === "" || FatherName === "" || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
                     e.preventDefault();
                     $('#show-onlineapplicationfromresult').html(`
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            <strong>All field required</strong>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"  aria-label="Close"></button>
-                        </div>
+                        shruti
                     `)
+                }
+                if (EmailId.match(/([a-z])+\.(com|net)+/igm)) {
+                    console.log(EmailId + " valid EmailId");
+                } else {
+                    console.log(EmailId + " Invalid EmailId");
                 }
             });
 

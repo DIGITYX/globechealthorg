@@ -75,8 +75,8 @@ Route::controller(AboutUsController::class)->group(function () {
     Route::get('quality-policy', 'QualityPolicy')->name('quality-policy');
     Route::get('social-responsibility', 'SocialResponsibility')->name('social-responsibility');
     Route::get('career-opportunities', 'CareersOpportunities')->name('career-opportunity');
-    Route::get('admission-form', 'admissionForm');
     Route::get('admission-form-2', 'admissionFormtwo');
+    Route::get('id-card', 'idCard');
 });
 
 

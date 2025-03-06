@@ -721,7 +721,7 @@
                                                                                 </div>
                                                                             </div>
                                                                         </div>
-                                                                        <div class="col-md-12">
+                                                                        <div class="col-md-12 mt-2">
                                                                             <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center professional-course">
                                                                                 For Graduation/Professional Diploma/PG Diploma
                                                                                 <i class="fa-solid fa-plus ms-2"></i>

@@ -63,6 +63,6 @@ class AboutUsController extends Controller
 
     public function idCard()
     {
-        return view('studentsupport.idcard');
+        return view('studentsupport.idCard');
     }
 }

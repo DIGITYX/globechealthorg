@@ -258,11 +258,15 @@
                     $('#show-onlineapplicationfromresult').html(`
                         shruti
                     `)
+                    return;
                 }
+              
                 if (EmailId.match(/([a-z])+\.(com|net)+/igm)) {
                     console.log(EmailId + " valid EmailId");
+                    return;
                 } else {
                     console.log(EmailId + " Invalid EmailId");
+                    return;
                 }
             });
 

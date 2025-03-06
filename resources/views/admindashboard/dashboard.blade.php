@@ -729,9 +729,21 @@
                                                                             <div class="card border-top-0 professional-course-form" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
                                                                                 <div class="card-body">
                                                                                     <div class="row">
-                                                                                        <div class="col-md-12">
-                                                                                            <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">School/Institution</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                        <div class="col-md-6 pe-1">
+                                                                                            <label for="applicant-class-professionalinstitution" class="form-label fze main-font text-capitalize">College/Institution</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalinstitution">
+                                                                                        </div>
+                                                                                        <div class="col-md-6 ps-1">
+                                                                                            <label for="applicant-class-professionalboard" class="form-label fze main-font text-capitalize">University/Board/Council</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalboard">
+                                                                                        </div>
+                                                                                        <div class="col-md-6 pe-1">
+                                                                                            <label for="applicant-class-professionalfullmarks" class="form-label fze main-font text-capitalize">Full Marks</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalfullmarks">
+                                                                                        </div>
+                                                                                        <div class="col-md-6 ps-1">
+                                                                                            <label for="applicant-class-professionalmarksobtained" class="form-label fze main-font text-capitalize">Marks Obtained</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalmarksobtained">
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>

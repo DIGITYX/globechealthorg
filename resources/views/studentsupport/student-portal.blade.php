@@ -92,9 +92,15 @@
                                         <div class="row my-3">
                                             <div class="col me-1">
                                                 <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">Gender
+                                                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
                                                     <label class="form-check-label" for="flexRadioDefault1">
                                                         Male
+                                                    </label>
+                                                    <label class="form-check-label" for="flexRadioDefault1">
+                                                        Female
+                                                    </label>
+                                                    <label class="form-check-label" for="flexRadioDefault1">
+                                                        Transgender
                                                     </label>
                                                 </div>
                                             </div>

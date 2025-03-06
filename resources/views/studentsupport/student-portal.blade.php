@@ -259,6 +259,11 @@
                         shruti
                     `)
                 }
+                if (EmailId.match(/([a-z])+\.(com|net)+/igm)) {
+                    console.log(EmailId + " valid EmailId");
+                } else {
+                    console.log(EmailId + " Invalid EmailId");
+                }
             });
 
         });

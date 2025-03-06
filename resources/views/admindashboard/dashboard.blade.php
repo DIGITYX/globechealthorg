@@ -662,10 +662,15 @@
                                                                 <form>
                                                                     <div class="row">
                                                                         <div class="col-md-6 pe-1">
-                                                                            <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center">
+                                                                            <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center class-tenthdetails">
                                                                                 class 10th details
                                                                                 <i class="fa-solid fa-plus ms-2"></i>
                                                                             </button>
+                                                                            <div class="card border-top-0 ">
+                                                                                <div class="card-body">
+                                                                                    This is some text within a card body.
+                                                                                </div>
+                                                                            </div>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1 d-flex justify-content-between align-items-center">
                                                                             <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center">

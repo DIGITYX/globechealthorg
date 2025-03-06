@@ -2306,7 +2306,7 @@
             studentapplicationBody('.online-application-view-data .list-group .personal-details-li', '.online-application-view-data .personal-details-form');
             studentapplicationBody('.online-application-view-data .list-group .academic-details-li', '.online-application-view-data .academic-details-form');
 
-            $('.academic-details-form-view .class-tenthdetails-form, .class-twelvethdetails-form').hide();
+            $('.academic-details-form-view .class-tenthdetails-form, .class-twelvethdetails-form, .professional-course-form').hide();
             $(document).on('click', '.class-tenthdetails', function() {
                 $('.class-tenthdetails-form').slideToggle();
             });

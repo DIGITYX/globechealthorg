@@ -36,6 +36,9 @@
                                     <form id="online-application-form">
                                         @csrf
                                         <div class="row">
+                                            <div class="col-md-12">
+                                                <div id="show-onlineapplicationfromresult"></div>
+                                            </div>
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
                                                     <input type="text" class="form-control" id="applicant-name" placeholder="name" name="applicant-name">
@@ -77,7 +80,7 @@
                                                 </div>
                                             </div>
                                             <div class="col ms-1">
-                                                <select class="form-select py-3" aria-label="Default select example">
+                                                <select id="applicant-caste" class="form-select py-3" idaria-label="Default select example">
                                                     <option selected>Choose your Caste</option>
                                                     <option value="ST">ST</option>
                                                     <option value="SC">SC</option>
@@ -88,7 +91,7 @@
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
-                                                <select class="form-select py-3" aria-label="Default select example">
+                                                <select id="applicant-Gender" class="form-select py-3" aria-label="Default select example">
                                                     <option selected>Choose your Gender</option>
                                                     <option value="Male">Male</option>
                                                     <option value="Female">Female</option>
@@ -96,7 +99,7 @@
                                                 </select>
                                             </div>
                                             <div class="col ms-1">
-                                                <select class="form-select py-3" aria-label="Default select example">
+                                                <select id="applicant-religion" class="form-select py-3" aria-label="Default select example">
                                                     <option selected>Choose your Religion</option>
                                                     <option value="Hindu">Hindu</option>
                                                     <option value="Muslim">Muslim</option>
@@ -107,14 +110,14 @@
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
-                                                <select class="form-select py-3" aria-label="Default select example">
+                                                <select id="applicant-physicall" class="form-select py-3" aria-label="Default select example">
                                                     <option selected>Are you Physically Challenged?</option>
                                                     <option value="NO">NO</option>
                                                     <option value="YES">YES</option>
                                                 </select>
                                             </div>
                                             <div class="col ms-1">
-                                                <select class="form-select py-3" aria-label="Default select example">
+                                                <select id="applicant-BG" class="form-select py-3" aria-label="Default select example">
                                                     <option selected>Blood Group</option>
                                                     <option value="A+">A+</option>
                                                     <option value="B+">B+</option>
@@ -125,14 +128,14 @@
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
-                                                <select class="form-select py-3" aria-label="Default select example">
+                                                <select id="applicant-CD" class="form-select py-3" aria-label="Default select example">
                                                     <option selected>Course Department</option>
                                                     <option value="NO">Exam-1</option>
                                                     <option value="YES">Exam-2</option>
                                                 </select>
                                             </div>
                                             <div class="col ms-1">
-                                                <select class="form-select py-3" aria-label="Default select example">
+                                                <select id="applicant-Nationality" class="form-select py-3" aria-label="Default select example">
                                                     <option selected>Nationality</option>
                                                     <option value="A+">INDIA</option>
                                                     <option value="B+">BANGLADESH</option>
@@ -144,7 +147,7 @@
                                         <div class="row">
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                    <input type="text" class="form-control" id="address" placeholder="name@example.com">
                                                     <label for="floatingInput">Address</label>
                                                 </div>
                                             </div>
@@ -235,12 +238,32 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-            $('.Shruti').scroll(function() {
-                alert("saraswati");
+            let ApplicantName = $('#applicant-name').val().trim();
+            let FatherName = $('#father-name').val().trim();
+            let MotherName = $('#mother-name').val().trim();
+            let MobileNumber = $('#mobile-number').val().trim();
+            let EmailId = $('#email-id').val().trim();
+            let AadhaarNo = $('#aadhaar-no').val().trim();
+            let ApplicantCaste = $('#applicant-caste').val().trim();
+            let ApplicantGender = $('#applicant-Gender').val().trim();
+            let ApplicantPhysicall = $('#applicant-physicall').val().trim();
+            let ApplicantBG = $('#applicant-BG').val().trim();
+            let ApplicantCD = $('#applicant-CD').val().trim();
+            let ApplicantNationality = $('#applicant-Nationality').val().trim();
+            let Address = $('#address').val().trim();
+
+            $('#online-application-form').submit(function(e) {
+                if (ApplicantName === "" || FatherName === "" || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
+                    e.preventDefault();
+                    $('#show-onlineapplicationfromresult').html(`
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <strong>All field required</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"  aria-label="Close"></button>
+                        </div>
+                    `)
+                }
             });
-            $('#online-application-form').on('submit', function(e) {
-                e.preventDefault();
-            });
+
         });
     </script>
     @endsection

@@ -1,6 +1,6 @@
 <x-DefaultLayout>
     <section id="student-id-card">
-        <div class="container ps-5">
+        <div class="container align-item-center d-flex">
             <div class="card border-0">
                 <div class="card-body container">
                     <h5 class="card-title">Globe Allied</h5>

@@ -100,7 +100,7 @@
                                                     <label class="form-check-label" for="inlineRadio2">B2:Female</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio3" value="option3" disabled>
+                                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio3" value="option3">
                                                     <label class="form-check-label" for="inlineRadio3">Transgender</label>
                                                 </div>
                                             </div>

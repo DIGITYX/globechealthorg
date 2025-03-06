@@ -659,19 +659,29 @@
                                                                 </form>
                                                             </div>
                                                             <div class="academic-details-form">
-                                                                <form>
-                                                                    <div class="row">
+                                                                <form class="academic-details-form-view">
+                                                                    <div class="row align-items-baseline">
                                                                         <div class="col-md-6 pe-1">
-                                                                            <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center">
+                                                                            <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center class-tenthdetails">
                                                                                 class 10th details
                                                                                 <i class="fa-solid fa-plus ms-2"></i>
                                                                             </button>
+                                                                            <div class="card border-top-0 class-tenthdetails-form" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
+                                                                                <div class="card-body">
+                                                                                    This is some text within a card body.
+                                                                                </div>
+                                                                            </div>
                                                                         </div>
-                                                                        <div class="col-md-6 ps-1 d-flex justify-content-between align-items-center">
-                                                                            <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center">
+                                                                        <div class="col-md-6 ps-1">
+                                                                            <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center  class-twelvethdetails">
                                                                                 class 12th details
                                                                                 <i class="fa-solid fa-plus ms-2"></i>
                                                                             </button>
+                                                                            <div class="card border-top-0 class-twelvethdetails-form" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
+                                                                                <div class="card-body">
+                                                                                    This is some text within a card body.
+                                                                                </div>
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                 </form>
@@ -2241,6 +2251,14 @@
 
             studentapplicationBody('.online-application-view-data .list-group .personal-details-li', '.online-application-view-data .personal-details-form');
             studentapplicationBody('.online-application-view-data .list-group .academic-details-li', '.online-application-view-data .academic-details-form');
+
+            $('.academic-details-form-view .class-tenthdetails-form, .class-twelvethdetails-form').hide();
+            $(document).on('click', '.class-tenthdetails', function(){
+                $('.class-tenthdetails-form').slideToggle();
+            });
+            $(document).on('click', '.class-twelvethdetails', function(){
+                $('.class-twelvethdetails-form').slideToggle();
+            });
 
 
         });

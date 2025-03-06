@@ -91,17 +91,17 @@
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
-                                                    <label class="form-check-label" for="flexRadioDefault1">
-                                                        Male
-                                                    </label>
-                                                    <label class="form-check-label" for="flexRadioDefault1">
-                                                        Female
-                                                    </label>
-                                                    <label class="form-check-label" for="flexRadioDefault1">
-                                                        Transgender
-                                                    </label>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1">
+                                                    <label class="form-check-label" for="inlineRadio1">A1:Male</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2">
+                                                    <label class="form-check-label" for="inlineRadio2">B2:Female</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio3" value="option3" disabled>
+                                                    <label class="form-check-label" for="inlineRadio3">Transgender</label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">
@@ -264,15 +264,11 @@
                     $('#show-onlineapplicationfromresult').html(`
                         shruti
                     `)
-                    return;
                 }
-
-                var emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-                if (emailRegex.test(EmailId)) {
-                    console.log(EmailId + " is a valid EmailId.");
+                if (EmailId.match(/([a-z])+\.(com|net)+/igm)) {
+                    console.log(EmailId + " valid EmailId");
                 } else {
                     console.log(EmailId + " Invalid EmailId");
-                    return;
                 }
             });
 

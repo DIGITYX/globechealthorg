@@ -2248,6 +2248,9 @@
             studentapplicationBody('.online-application-view-data .list-group .academic-details-li', '.online-application-view-data .academic-details-form');
 
             $('.academic-details-form-view .class-tenthdetails-form').hide();
+            $(document).on('click', '.class-tenthdetails', function(){
+                $('.class-tenthdetails-form').slideToggle();
+            });
 
 
         });

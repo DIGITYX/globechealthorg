@@ -94,15 +94,15 @@
                                                 <P>Gender<sup>*</sup></P>
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1">
-                                                    <label class="form-check-label" for="inlineRadio1">A1:Male<sup>*</sup></label>
+                                                    <label class="form-check-label" for="inlineRadio1">A1: Male<sup>*</sup></label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2">
-                                                    <label class="form-check-label" for="inlineRadio2">B2:Female<sup>*</sup></label>
+                                                    <label class="form-check-label" for="inlineRadio2">B2: Female<sup>*</sup></label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio3" value="option3">
-                                                    <label class="form-check-label" for="inlineRadio3">C3:Transgender<sup>*</sup></label>
+                                                    <label class="form-check-label" for="inlineRadio3">C3: Transgender<sup>*</sup></label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">

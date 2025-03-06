@@ -81,7 +81,7 @@
                                             </div>
                                             <div class="col ms-1">
                                                 <select id="applicant-caste" class="form-select py-3" idaria-label="Default select example">
-                                                    <option selected>Choose your Caste</option>
+                                                    <option selected>Category</option>
                                                     <option value="ST">ST</option>
                                                     <option value="SC">SC</option>
                                                     <option value="OBC">OBC</option>
@@ -91,16 +91,16 @@
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
-                                                <select id="applicant-Gender" class="form-select py-3" aria-label="Default select example">
-                                                    <option selected>Choose your Gender</option>
-                                                    <option value="Male">Male</option>
-                                                    <option value="Female">Female</option>
-                                                    <option value="Others">Others</option>
-                                                </select>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
+                                                    <label class="form-check-label" for="flexRadioDefault1">
+                                                        Default radio
+                                                    </label>
+                                                </div>
                                             </div>
                                             <div class="col ms-1">
                                                 <select id="applicant-religion" class="form-select py-3" aria-label="Default select example">
-                                                    <option selected>Choose your Religion</option>
+                                                    <option selected>Religion</option>
                                                     <option value="Hindu">Hindu</option>
                                                     <option value="Muslim">Muslim</option>
                                                     <option value="Christan">Christan</option>

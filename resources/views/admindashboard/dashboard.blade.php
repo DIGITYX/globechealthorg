@@ -668,29 +668,26 @@
                                                                             </button>
                                                                             <div class="card border-top-0 class-tenthdetails-form" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
                                                                                 <div class="card-body">
-                                                                                    <form>
-                                                                                        <div class="row">
-                                                                                            <div class="col-md-6">
-                                                                                                <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">School/Institution</label>
-                                                                                                <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
-                                                                                            </div>
-                                                                                            <div class="col-md-6">
-                                                                                                <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">board/council</label>
-                                                                                                <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
-                                                                                            </div>
+                                                                                    <div class="row">
+                                                                                        <div class="col-md-6">
+                                                                                            <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">School/Institution</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
                                                                                         </div>
-                                                                                        <div class="row">
-                                                                                            <div class="col-md-6">
-                                                                                                <label for="applicant-class-tenfullmarks" class="form-label fze main-font text-capitalize">full marks</label>
-                                                                                                <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
-                                                                                            </div>
-                                                                                            <div class="col-md-6">
-                                                                                                <label for="applicant-class-tenmarksobtained" class="form-label fze main-font text-capitalize">marks obtained</label>
-                                                                                                <input type="text" class="form-control shadow-none" id="applicant-class-tenmarksobtained">
-                                                                                            </div>
+                                                                                        <div class="col-md-6">
+                                                                                            <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">board/council</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
                                                                                         </div>
-                                                                                        <button type="submit" class="btn btn-primary">Submit</button>
-                                                                                    </form>
+                                                                                    </div>
+                                                                                    <div class="row">
+                                                                                        <div class="col-md-6">
+                                                                                            <label for="applicant-class-tenfullmarks" class="form-label fze main-font text-capitalize">full marks</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                        </div>
+                                                                                        <div class="col-md-6">
+                                                                                            <label for="applicant-class-tenmarksobtained" class="form-label fze main-font text-capitalize">marks obtained</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenmarksobtained">
+                                                                                        </div>
+                                                                                    </div>
                                                                                 </div>
                                                                             </div>
                                                                         </div>

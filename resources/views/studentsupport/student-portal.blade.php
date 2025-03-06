@@ -91,7 +91,7 @@
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
-                                                <P>Gender <sub></sub></P>
+                                                <P>Gender <sub>*</sub></P>
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1">
                                                     <label class="form-check-label" for="inlineRadio1">A1:Male</label>

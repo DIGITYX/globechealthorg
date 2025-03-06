@@ -81,7 +81,7 @@
                                             </div>
                                             <div class="col ms-1">
                                                 <select id="applicant-caste" class="form-select py-3" idaria-label="Default select example">
-                                                    <option selected>Choose your Caste</option>
+                                                    <option selected>Category</option>
                                                     <option value="ST">ST</option>
                                                     <option value="SC">SC</option>
                                                     <option value="OBC">OBC</option>
@@ -91,16 +91,23 @@
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
-                                                <select id="applicant-Gender" class="form-select py-3" aria-label="Default select example">
-                                                    <option selected>Choose your Gender</option>
-                                                    <option value="Male">Male</option>
-                                                    <option value="Female">Female</option>
-                                                    <option value="Others">Others</option>
-                                                </select>
+                                                <P>Gender<sup>*</sup></P>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1">
+                                                    <label class="form-check-label" for="inlineRadio1">A1: Male<sup>*</sup></label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2">
+                                                    <label class="form-check-label" for="inlineRadio2">B2: Female<sup>*</sup></label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio3" value="option3">
+                                                    <label class="form-check-label" for="inlineRadio3">C3: Transgender<sup>*</sup></label>
+                                                </div>
                                             </div>
                                             <div class="col ms-1">
                                                 <select id="applicant-religion" class="form-select py-3" aria-label="Default select example">
-                                                    <option selected>Choose your Religion</option>
+                                                    <option selected>Religion</option>
                                                     <option value="Hindu">Hindu</option>
                                                     <option value="Muslim">Muslim</option>
                                                     <option value="Christan">Christan</option>
@@ -258,15 +265,11 @@
                     $('#show-onlineapplicationfromresult').html(`
                         shruti
                     `)
-                    return;
                 }
-
-                var emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-                if (emailRegex.test(EmailId)) {
-                    console.log(EmailId + " is a valid EmailId.");
+                if (EmailId.match(/([a-z])+\.(com|net)+/igm)) {
+                    console.log(EmailId + " valid EmailId");
                 } else {
                     console.log(EmailId + " Invalid EmailId");
-                    return;
                 }
             });
 

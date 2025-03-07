@@ -15,25 +15,10 @@
                     <div class="student-profile d-flex justify-content-center align-item-center">
                         <img class="rounded-circle student-photo" src="https://img.freepik.com/free-photo/user-profile-icon-front-side_187299-39596.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
                     </div>
-                    <div class="row">
-                        <div class="col-sm-6 mb-3 mb-sm-0">
-                            <div class="card">
-                                <div class="card-body">
-                                    <h5 class="card-title">Special title treatment</h5>
-                                    <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-                                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-sm-6">
-                            <div class="card">
-                                <div class="card-body">
-                                    <h5 class="card-title">Special title treatment</h5>
-                                    <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-                                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="d-flex justify-content-start align-items-center">
+                        <div>g</div>
+                        <div>:</div>
+                        <div>g</div>
                     </div>
                 </div>
             </div>

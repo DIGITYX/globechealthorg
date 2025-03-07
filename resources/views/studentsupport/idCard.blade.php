@@ -16,13 +16,13 @@
                         <img class="rounded-circle student-photo" src="https://img.freepik.com/free-photo/user-profile-icon-front-side_187299-39596.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
                     </div>
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-5">
-                        <div style="width: 30%;">
+                        <div style="width: 40%;">
                             <ul>
                                 <li class="text-capitalize">student name</li>
                                 <li class="text-capitalize">enrollment number</li>
                                 <li class="text-capitalize">d.o.b</li>
                                 <li class="text-capitalize">blood group</li>
-                                <li class="text-capitalize">address</li>
+                                <li class="text-capitalize mb-2">address</li>
                                 <li class="text-capitalize">course</li>
                                 <li class="text-capitalize">issue date</li>
                                 <li class="text-capitalize">valid upto</li>
@@ -35,12 +35,12 @@
                                 <li class="text-capitalize">:</li>
                                 <li class="text-capitalize">:</li>
                                 <li class="text-capitalize">:</li>
-                                <li class="text-capitalize">:</li>
+                                <li class="text-capitalize mb-2">:</li>
                                 <li class="text-capitalize">:</li>
                                 <li class="text-capitalize">:</li>
                             </ul>
                         </div>
-                        <div style="width: 60%;">
+                        <div style="width: 50%;">
                             <ul>
                                 <li class="text-capitalize">Shruti pal</li>
                                 <li class="text-capitalize">446998762</li>

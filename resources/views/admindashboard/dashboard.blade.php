@@ -773,7 +773,7 @@
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
-                                                                            <div class="card applicant-payment-mode">
+                                                                            <div class="card applicant-payment-mode" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
                                                                                 <div class="card-body">
                                                                                     <div class="row">
                                                                                         <div class="col-md-6 pe-1">

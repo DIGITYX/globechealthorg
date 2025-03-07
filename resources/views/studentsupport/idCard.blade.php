@@ -58,7 +58,9 @@
                         <div class="me-1">
                             <img src="{{ asset('assets/images/stamp.png') }}" alt="stamp-img">
                         </div>
-                        <div class="ms-1">vbvv</div>
+                        <div class="ms-1">
+                            <img src="{{ asset('assets/images/stamp.png') }}" alt="sign-img">
+                        </div>
                     </div>
                 </div>
             </div>

@@ -52,6 +52,11 @@
                                 <li class="text-capitalize">56</li>
                             </ul>
                         </div>
+                        
+                    </div>
+                    <div class="d-flex justify-content-center ps-5 align-items-center mt-3">
+                        <div>hhh</div>
+                        <div>vbvv</div>
                     </div>
                 </div>
             </div>

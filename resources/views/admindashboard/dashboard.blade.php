@@ -781,7 +781,7 @@
                                                                                         </div>
                                                                                         <div class="col-md-6 ps-1">
                                                                                             <div class="float-end">
-                                                                                                <button type="button" class="btn btn-info text-capitalize shadow-none border-0 fze">online</button>
+                                                                                                <button type="button" class="btn btn-info text-capitalize shadow-none border-0 fze me-2">online</button>
                                                                                                 <button type="button" class="btn btn-primary shadow-none text-capitalize border-0 fze">offline</button>
                                                                                             </div>
                                                                                         </div>

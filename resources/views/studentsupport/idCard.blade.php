@@ -18,7 +18,7 @@
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-5">
                         <div style="width: 35%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fw-bold fze-1">student name</li>
+                                <li class="text-capitalize fw-bold fze">student name</li>
                                 <li class="text-capitalize fze">enrollment number</li>
                                 <li class="text-capitalize fze">d.o.b</li>
                                 <li class="text-capitalize fze">blood group</li>
@@ -30,7 +30,7 @@
                         </div>
                         <div style="width: 5%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze fw-bold fze-1">:</li>
+                                <li class="text-capitalize fze fw-bold fze">:</li>
                                 <li class="text-capitalize fze">:</li>
                                 <li class="text-capitalize fze">:</li>
                                 <li class="text-capitalize fze">:</li>
@@ -42,7 +42,7 @@
                         </div>
                         <div style="width: 60%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze fw-bold fze-1">Shruti pal</li>
+                                <li class="text-capitalize fze fw-bold fze">Shruti pal</li>
                                 <li class="text-capitalize fze">446998762</li>
                                 <li class="text-capitalize fze">09/11/1999</li>
                                 <li class="text-capitalize fze">b+</li>

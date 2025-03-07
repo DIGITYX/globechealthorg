@@ -19,12 +19,17 @@
     </section>
     @section('extracss')
     <style>
-          #student-id-card .container .card {
-            background-image:url("{{ asset('assets/images/id-card-bg.png') }}") ;
-            background-size:cover;
-            background-repeat:no-repeat;
-            height: 150vh;
-          }
+        #student-id-card {
+            height: 100vh;
+        }
+
+        #student-id-card .container .card {
+            background-image: url("{{ asset('assets/images/id-card-bg.png') }}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            height: 90%;
+        }
+
         #student-id-card .website-logo {
             height: 12vh;
         }

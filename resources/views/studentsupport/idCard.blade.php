@@ -16,8 +16,8 @@
                         <img class="rounded-circle student-photo" src="https://img.freepik.com/free-photo/user-profile-icon-front-side_187299-39596.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
                     </div>
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-3">
-                        <div>Student Name</div>
-                        <div>:</div>
+                        <div><p>Student Name</p></div>
+                        <div class="px-3">:</div>
                         <div>Shruti kumar</div>
                     </div>
                 </div>

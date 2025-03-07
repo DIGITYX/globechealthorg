@@ -27,6 +27,7 @@
             background-image: url("{{ asset('assets/images/id-card-bg.png') }}");
             background-repeat: no-repeat;
             height: 100%;
+            border-radius: 0px;
         }
 
         #student-id-card .website-logo {

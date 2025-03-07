@@ -44,7 +44,7 @@
         #student-id-card .student-profile .student-photo {
             height: 25vh;
             width: 25vh;
-            margin-top: 108px;
+            margin-top: 65px;
         }
     </style>
     @endsection

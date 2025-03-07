@@ -768,8 +768,23 @@
                                                                                 <div class="card-body d-flex justify-content-between align-items-center">
                                                                                     <p class="text-capitalize fze main-font">payment status</p>
                                                                                     <div class="d-flex justify-content-end align-items-center">
-                                                                                        <button type="button" class="btn btn-success text-capitalize fze px-2 me-2">done</button>
+                                                                                        <button type="button" class="btn btn-success text-capitalize fze px-2 me-2 border-0 shadow-none">done</button>
                                                                                         <a href="javascript:void(0)" class="btn btn-warning text-capitalize fze px-2">pending</a>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="card">
+                                                                                <div class="card-body">
+                                                                                    <div class="row">
+                                                                                        <div class="col-md-6 pe-1">
+                                                                                            <p class="text-capitalize fze main-font">payment mode</p>
+                                                                                        </div>
+                                                                                        <div class="col-md-6 ps-1">
+                                                                                            <div class="float-end">
+                                                                                                <button type="button" class="btn btn-info shadow-none border-0">online</button>
+                                                                                                <button type="button">offline</button>
+                                                                                            </div>
+                                                                                        </div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>

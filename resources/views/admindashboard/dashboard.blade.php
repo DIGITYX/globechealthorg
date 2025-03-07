@@ -2397,9 +2397,11 @@
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode').slideToggle();
             });
             $(document).on('click', '.applicant-payment-mode-online-form', function() {
+                $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').hide();
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').slideToggle();
             });
             $(document).on('click', '.applicant-payment-mode-offline-form', function() {
+                $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').slideToggle();
             });
 

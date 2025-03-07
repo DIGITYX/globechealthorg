@@ -788,7 +788,7 @@
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
-                                                                            <div class="card applicant-payment-mode-online border-top-0">
+                                                                            <div class="card applicant-payment-mode-online border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
                                                                                 <div class="card-body">
                                                                                     <div class="mb-3">
                                                                                         <label for="applicant-transaction-id" class="form-label text-capitalize fze main-font">transaction id</label>
@@ -800,7 +800,7 @@
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
-                                                                            <div class="card applicant-payment-mode-offline border-top-0">
+                                                                            <div class="card applicant-payment-mode-offline border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
                                                                                 <div class="card-body">
                                                                                     <div>
                                                                                         <label for="applicant-transaction-supported-document-offline" class="form-label text-capitalize fze main-font">supported document</label>

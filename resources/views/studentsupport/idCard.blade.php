@@ -30,7 +30,7 @@
                         </div>
                         <div style="width: 10%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize" fw-bold>:</li>
+                                <li class="text-capitalize fw-bold">:</li>
                                 <li class="text-capitalize">:</li>
                                 <li class="text-capitalize">:</li>
                                 <li class="text-capitalize">:</li>

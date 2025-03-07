@@ -35,10 +35,9 @@
         #student-id-card .website-logo {
             height: 12vh;
         }
-
         #student-id-card .student-profile .student-photo {
-            height: 20vh;
-            width: 20vh;
+            height: 30vh;
+            width: 30vh;
         }
     </style>
     @endsection

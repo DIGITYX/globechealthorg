@@ -55,8 +55,8 @@
                         
                     </div>
                     <div class="d-flex justify-content-center ps-5 align-items-center mt-3">
-                        <div>hhh</div>
-                        <div>vbvv</div>
+                        <div class="me-1">hhh</div>
+                        <div class="ms-1">vbvv</div>
                     </div>
                 </div>
             </div>

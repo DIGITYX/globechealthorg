@@ -3,7 +3,7 @@
         <div class="container align-item-center h-100 justify-content-center d-flex">
             <div class="card border-0 w-50">
                 <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center px-5">
+                    <div class="d-flex justify-content-between align-items-center px-3">
                         <div>
                             <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="website logo">
                         </div>

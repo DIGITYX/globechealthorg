@@ -21,6 +21,10 @@
     <style>
           #student-id-card .container .card {
             background-image:url("{{ asset('assets/images/id-card-bg.png') }}") ;
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+            height: 20vh;
           }
         #student-id-card .website-logo {
             height: 12vh;

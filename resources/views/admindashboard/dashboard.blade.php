@@ -768,12 +768,12 @@
                                                                                 <div class="card-body d-flex justify-content-between align-items-center">
                                                                                     <p class="text-capitalize fze main-font">payment status</p>
                                                                                     <div class="d-flex justify-content-end align-items-center">
-                                                                                        <button type="button" class="btn btn-success text-capitalize fze px-2 me-2 border-0 shadow-none">done</button>
+                                                                                        <button type="button" class="btn btn-success applicant-payment-done text-capitalize fze px-2 me-2 border-0 shadow-none">done</button>
                                                                                         <a href="javascript:void(0)" class="btn btn-warning text-capitalize fze px-2">pending</a>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
-                                                                            <div class="card">
+                                                                            <div class="card applicant-payment-mode border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
                                                                                 <div class="card-body">
                                                                                     <div class="row">
                                                                                         <div class="col-md-6 pe-1">
@@ -2368,6 +2368,11 @@
             });
             $(document).on('click', '.professional-course', function() {
                 $('.professional-course-form').slideToggle();
+            });
+
+            $('.online-application-view-data .payment-details-form .applicant-payment-mode').hide();
+            $(document).on('click', '.applicant-payment-done', function() {
+                $('.online-application-view-data .payment-details-form .applicant-payment-mode').slideToggle();
             });
 
 

@@ -27,7 +27,7 @@
     @section('extracss')
     <style>
         #student-id-card {
-            height: 1512px;
+            height: 1100px;
         }
 
         #student-id-card .container .card {
@@ -44,7 +44,7 @@
         #student-id-card .student-profile .student-photo {
             height: 25vh;
             width: 25vh;
-            margin-top: 10vh;
+            margin-top: 108px;
         }
     </style>
     @endsection

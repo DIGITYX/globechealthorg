@@ -18,12 +18,12 @@
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-3">
                         <div>
                             <ul>
-                                <li class="text-captalize">student name</li>
-                                <li class="text-captalize"></li>
-                                <li class="text-captalize"></li>
-                                <li class="text-captalize"></li>
-                                <li class="text-captalize"></li>
-                                <li class="text-captalize"></li>
+                                <li class="text-capitalize">student name</li>
+                                <li class="text-capitalize"></li>
+                                <li class="text-capitalize"></li>
+                                <li class="text-capitalize"></li>
+                                <li class="text-capitalize"></li>
+                                <li class="text-capitalize"></li>
                             </ul>
                         </div>
                         <div class="px-3">:</div>

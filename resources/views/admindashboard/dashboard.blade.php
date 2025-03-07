@@ -644,8 +644,8 @@
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-blood-grp" class="form-label text-capitalize main-font fze">course nationality</label>
-                                                                            <select class="form-select shadow-none main-font fze" aria-label="Default select example">
+                                                                            <label for="applicant-nationality" class="form-label text-capitalize main-font fze">nationality</label>
+                                                                            <select id="applicant-nationality" name="applicant-nationality" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose nationality</option>
                                                                                 <option value="A+" class="main-font fze">example</option>
                                                                                 <option value="B+" class="main-font fze">example</option>
@@ -671,21 +671,21 @@
                                                                                     <div class="row">
                                                                                         <div class="col-md-6 pe-1">
                                                                                             <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">School/Institution</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution" name="applicant-class-tenschoolorinstitution">
                                                                                         </div>
                                                                                         <div class="col-md-6 ps-1">
                                                                                             <label for="applicant-class-tenboardorcouncil" class="form-label fze main-font text-capitalize">board/council</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenboardorcouncil">
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenboardorcouncil" name="applicant-class-tenboardorcouncil">
                                                                                         </div>
                                                                                     </div>
                                                                                     <div class="row">
                                                                                         <div class="col-md-6 pe-1">
                                                                                             <label for="applicant-class-tenfullmarks" class="form-label fze main-font text-capitalize">full marks</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenfullmarks" name="applicant-class-tenfullmarks">
                                                                                         </div>
                                                                                         <div class="col-md-6 ps-1">
                                                                                             <label for="applicant-class-tenmarksobtained" class="form-label fze main-font text-capitalize">marks obtained</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenmarksobtained">
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenmarksobtained" name="applicant-class-tenmarksobtained">
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
@@ -700,28 +700,28 @@
                                                                                 <div class="card-body">
                                                                                     <div class="row">
                                                                                         <div class="col-md-6 pe-1">
-                                                                                            <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">School/Institution</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                            <label for="applicant-class-twschoolinstitution" class="form-label fze main-font text-capitalize">School/Institution</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-twschoolinstitution" name="applicant-class-twschoolinstitution">
                                                                                         </div>
                                                                                         <div class="col-md-6 ps-1">
-                                                                                            <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">board/council</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                            <label for="applicant-class-twboardorcouncil" class="form-label fze main-font text-capitalize">board/council</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-twboardorcouncil" name="applicant-class-twboardorcouncil">
                                                                                         </div>
                                                                                     </div>
                                                                                     <div class="row">
                                                                                         <div class="col-md-6 pe-1">
-                                                                                            <label for="applicant-class-tenfullmarks" class="form-label fze main-font text-capitalize">full marks</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                            <label for="applicant-class-twfullmarks" class="form-label fze main-font text-capitalize">full marks</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-twfullmarks" name="applicant-class-twfullmarks">
                                                                                         </div>
                                                                                         <div class="col-md-6 ps-1">
-                                                                                            <label for="applicant-class-tenmarksobtained" class="form-label fze main-font text-capitalize">marks obtained</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenmarksobtained">
+                                                                                            <label for="applicant-class-twmarksobtained" class="form-label fze main-font text-capitalize">marks obtained</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-twmarksobtained" name="applicant-class-twmarksobtained">
                                                                                         </div>
                                                                                     </div>
                                                                                     <div class="row">
                                                                                         <div class="col-md-12">
-                                                                                            <label for="applicant-class-tensupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                                                            <input type="file" class="form-control shadow-none" id="applicant-class-tensupporteddocument">
+                                                                                            <label for="applicant-class-twsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
+                                                                                            <input type="file" class="form-control shadow-none" id="applicant-class-twsupporteddocument" name="applicant-class-twsupporteddocument">
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
@@ -737,23 +737,23 @@
                                                                                     <div class="row">
                                                                                         <div class="col-md-6 pe-1">
                                                                                             <label for="applicant-class-professionalinstitution" class="form-label fze main-font text-capitalize">College/Institution</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalinstitution">
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalinstitution" name="applicant-class-professionalinstitution">
                                                                                         </div>
                                                                                         <div class="col-md-6 ps-1">
                                                                                             <label for="applicant-class-professionalboard" class="form-label fze main-font text-capitalize">University/Board/Council</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalboard">
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalboard" name="applicant-class-professionalboard">
                                                                                         </div>
                                                                                         <div class="col-md-6 pe-1">
                                                                                             <label for="applicant-class-professionalfullmarks" class="form-label fze main-font text-capitalize">Full Marks</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalfullmarks">
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalfullmarks" name="applicant-class-professionalfullmarks">
                                                                                         </div>
                                                                                         <div class="col-md-6 ps-1">
                                                                                             <label for="applicant-class-professionalmarksobtained" class="form-label fze main-font text-capitalize">Marks Obtained</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalmarksobtained">
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalmarksobtained" name="applicant-class-professionalmarksobtained">
                                                                                         </div>
                                                                                         <div class="col-md-12">
-                                                                                            <label for="applicant-class-professionalmarksobtained" class="form-label fze main-font text-capitalize">supported document</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalmarksobtained">
+                                                                                            <label for="applicant-class-professionalsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>

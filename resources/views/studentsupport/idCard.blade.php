@@ -92,6 +92,10 @@
             height: 100px;
             width: 100px;
         }
+        #student-id-card .sign-img{
+            height: 100px;
+            width: 100px;
+        }
     </style>
     @endsection
 </x-DefaultLayout>

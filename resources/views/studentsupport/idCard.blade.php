@@ -15,7 +15,16 @@
                     <div class="student-profile d-flex justify-content-center align-item-center">
                         <img class="rounded-circle student-photo" src="https://img.freepik.com/free-photo/user-profile-icon-front-side_187299-39596.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
                     </div>
-                    
+                    <div class="container overflow-hidden text-center">
+                        <div class="row gx-5">
+                            <div class="col">
+                                <div class="p-3">Custom column padding</div>
+                            </div>
+                            <div class="col">
+                                <div class="p-3">Custom column padding</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

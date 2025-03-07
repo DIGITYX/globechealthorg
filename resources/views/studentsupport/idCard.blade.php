@@ -59,7 +59,7 @@
                             <img src="{{ asset('assets/images/stamp.png') }}" alt="stamp-img">
                         </div>
                         <div class="ms-1">
-                            <img src="{{ asset('assets/images/sign.png') }}" alt="sign-img">
+                            <img src="{{ asset('assets/images/sign-img.png') }}" alt="sign-img">
                         </div>
                     </div>
                 </div>

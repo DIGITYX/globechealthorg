@@ -687,6 +687,10 @@
                                                                                             <label for="applicant-class-tenmarksobtained" class="form-label fze main-font text-capitalize">marks obtained</label>
                                                                                             <input type="text" class="form-control shadow-none" id="applicant-class-tenmarksobtained" name="applicant-class-tenmarksobtained">
                                                                                         </div>
+                                                                                        <div class="col-md-12">
+                                                                                            <label for="applicant-class-tensupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
+                                                                                            <input type="file" class="form-control shadow-none" id="applicant-class-tensupporteddocument" name="applicant-class-tensupporteddocument">
+                                                                                        </div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -753,7 +757,7 @@
                                                                                         </div>
                                                                                         <div class="col-md-12">
                                                                                             <label for="applicant-class-professionalsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
+                                                                                            <input type="file" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>

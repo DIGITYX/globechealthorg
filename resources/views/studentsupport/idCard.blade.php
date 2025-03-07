@@ -10,8 +10,7 @@
                         <div>
                             <h5 class="card-title text-uppercase fw-bold text-center main-font fze-1">Globe Allied</h5>
                             <p style="background-color: #FFDC83;" class="card-text text-uppercase rounded-pill p-2 fw-bold fze-2 main-font">Healthcare Skill Council</p>
-                        </div>
-                        <div></div>
+                        </div>                        
                     </div>
                 </div>
             </div>

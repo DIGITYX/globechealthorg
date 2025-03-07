@@ -773,7 +773,7 @@
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
-                                                                            <div class="card">
+                                                                            <div class="card applicant-payment-mode">
                                                                                 <div class="card-body">
                                                                                     <div class="row">
                                                                                         <div class="col-md-6 pe-1">
@@ -2369,6 +2369,8 @@
             $(document).on('click', '.professional-course', function() {
                 $('.professional-course-form').slideToggle();
             });
+
+            $('.online-application-view-data .payment-details-form .applicant-payment-mode').hide();
 
 
         });

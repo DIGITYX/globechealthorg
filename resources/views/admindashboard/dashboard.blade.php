@@ -2388,7 +2388,7 @@
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode').slideToggle();
             });
             $(document).on('click', '.applicant-payment-mode-online-form', function() {
-                $('.online-application-view-data .payment-details-form .applicant-payment-mode').slideToggle();
+                $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').slideToggle();
             });
 
 

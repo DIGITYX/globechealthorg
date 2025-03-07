@@ -19,6 +19,9 @@
     </section>
     @section('extracss')
     <style>
+          #student-id-card .container .card {
+            background-image:url("{{ asset('assets/images/id-card-bg.png') }}") ;
+          }
         #student-id-card .website-logo {
             height: 12vh;
         }

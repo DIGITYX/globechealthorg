@@ -88,6 +88,10 @@
             width: 25vh;
             margin-top: 65px;
         }
+        #student-id-card .stamp-img{
+            height: 100px;
+            width: 100px;
+        }
     </style>
     @endsection
 </x-DefaultLayout>

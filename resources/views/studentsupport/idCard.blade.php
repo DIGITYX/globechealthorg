@@ -29,7 +29,7 @@
                             </ul>
                         </div>
                         <div style="width: 10%;">
-                            <ul>
+                            <ul class="ps-0">
                                 <li class="text-capitalize" fw-bold>:</li>
                                 <li class="text-capitalize">:</li>
                                 <li class="text-capitalize">:</li>
@@ -41,7 +41,7 @@
                             </ul>
                         </div>
                         <div style="width: 60%;">
-                            <ul>
+                            <ul class="ps-0">
                                 <li class="text-capitalize fw-bold">Shruti pal</li>
                                 <li class="text-capitalize">446998762</li>
                                 <li class="text-capitalize">09/11/1999</li>

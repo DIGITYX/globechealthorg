@@ -8,9 +8,10 @@
                             <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="website logo">
                         </div>
                         <div>
-                            <h5 class="card-title text-uppercase fw-bold text-center">Globe Allied</h5>
-                            <p style="background-color: #FFDC83;" class="card-text text-uppercase rounded-pill p-2 fw-bold fze-2">Healthcare Skill Council</p>
+                            <h5 class="card-title text-uppercase fw-bold text-center main-font fze">Globe Allied</h5>
+                            <p style="background-color: #FFDC83;" class="card-text text-uppercase rounded-pill p-2 fw-bold fze-1 main-font">Healthcare Skill Council</p>
                         </div>
+                        <div></div>
                     </div>
                 </div>
             </div>

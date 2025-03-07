@@ -47,7 +47,7 @@
                                 <li class="text-capitalize">09/11/1999</li>
                                 <li class="text-capitalize">b+</li>
                                 <li class="text-capitalize">Dhaniakhali,..barasat, chapadali
-                                    sonarpur,dumdum,jit mondol, arpan, samapti, samaj sheba club.
+                                    sonarpur,dumdum.
                                 </li>
                                 <li class="text-capitalize">BCA</li>
                                 <li class="text-capitalize">09/11/29</li>

@@ -17,7 +17,7 @@
                     </div>
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-3">
                         <div>Student Name</div>
-                        <div>:</div>
+                        <div class="px-3">:</div>
                         <div>Shruti kumar</div>
                     </div>
                 </div>

@@ -2394,9 +2394,6 @@
             $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
             $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').hide();
             $(document).on('click', '.applicant-payment-done', function() {
-                $(this).text("").html(`
-                    <i class="fa-solid fa-xmark px-2"></i>
-                `);
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode').slideToggle();
             });
             $(document).on('click', '.applicant-payment-mode-online-form', function() {

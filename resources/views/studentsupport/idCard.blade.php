@@ -94,7 +94,7 @@
             width: 100px;
         }
         #student-id-card .sign-img{
-            height: 100px;
+            height: 50px;
             width: 100px;
         }
     </style>

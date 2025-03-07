@@ -768,7 +768,7 @@
                                                                                 <div class="card-body d-flex justify-content-between align-items-center">
                                                                                     <p class="text-capitalize fze main-font">payment status</p>
                                                                                     <div class="d-flex justify-content-end align-items-center">
-                                                                                        <button type="button" class="btn btn-success text-capitalize fze px-2">done</button>
+                                                                                        <button type="button" class="btn btn-success text-capitalize fze px-2 me-2">done</button>
                                                                                         <a href="javascript:void(0)" class="btn btn-warning text-capitalize fze px-2">pending</a>
                                                                                     </div>
                                                                                 </div>

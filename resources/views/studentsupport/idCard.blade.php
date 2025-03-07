@@ -9,7 +9,7 @@
                         </div>
                         <div>
                             <h5 class="card-title text-uppercase">Globe Allied</h5>
-                            <p class="card-text text-uppercase bg-warning  rounded-pill px-3">Healthcare Skill Council</p>
+                            <p class="card-text text-uppercase bg-warning  rounded-pill p-2">Healthcare Skill Council</p>
                         </div>
                     </div>
 

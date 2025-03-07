@@ -8,8 +8,8 @@
                             <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="website logo">
                         </div>
                         <div>
-                            <h5 class="card-title">Globe Allied</h5>
-                            <p class="card-text text-uppercase">Healthcare Skill Council</p>
+                            <h5 class="card-title text-uppercase">Globe Allied</h5>
+                            <p class="card-text text-uppercase bg $yellow-400">Healthcare Skill Council</p>
                         </div>
                     </div>
 
@@ -33,6 +33,7 @@
         #student-id-card .website-logo {
             height: 12vh;
         }
+
     </style>
     @endsection
 </x-DefaultLayout>

@@ -543,13 +543,7 @@
                                                                         <i class="bi bi-plus main-font fze font-500"></i>
                                                                     </div>
                                                                 </li>
-                                                                <li class="list-group-item text-capitalize border-0 upload-documents-li rounded-2 mb-2 bg-transparent">
-                                                                    <div class="d-flex justify-content-between align-items-center">
-                                                                        <p class="main-font font-500 fze">upload documents</p>
-                                                                        <i class="bi bi-plus main-font fze font-500"></i>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="list-group-item text-capitalize border-0 rounded-2 mb-2 bg-transparent">
+                                                                <li class="list-group-item text-capitalize border-0 payment-details-li rounded-2 mb-2 bg-transparent">
                                                                     <div class="d-flex justify-content-between align-items-center">
                                                                         <p class="main-font font-500 fze">payment details</p>
                                                                         <i class="bi bi-plus main-font fze font-500"></i>
@@ -766,8 +760,8 @@
                                                                     </div>
                                                                 </form>
                                                             </div>
-                                                            <div class="upload-documents-form">
-                                                                <form class="upload-documents-form-view">
+                                                            <div class="payment-details-form">
+                                                                <form class="payment-details-form-view">
 
                                                                 </form>
                                                             </div>
@@ -2336,7 +2330,7 @@
 
             studentapplicationBody('.online-application-view-data .list-group .personal-details-li', '.online-application-view-data .personal-details-form');
             studentapplicationBody('.online-application-view-data .list-group .academic-details-li', '.online-application-view-data .academic-details-form');
-            studentapplicationBody('.online-application-view-data .list-group .upload-documents-li', '.online-application-view-data .upload-documents-form');
+            studentapplicationBody('.online-application-view-data .list-group .payment-details-li', '.online-application-view-data .payment-details-form');
 
             $('.academic-details-form-view .class-tenthdetails-form, .class-twelvethdetails-form, .professional-course-form').hide();
             $(document).on('click', '.class-tenthdetails', function() {

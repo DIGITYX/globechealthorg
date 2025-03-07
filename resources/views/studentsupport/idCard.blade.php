@@ -37,6 +37,7 @@
         }
         .student-photo{
             height: 15vh;
+            width: 15vh;
         }
     </style>
     @endsection

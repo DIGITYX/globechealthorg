@@ -22,7 +22,7 @@
                                 <li class="text-capitalize">enrollment number</li>
                                 <li class="text-capitalize">d.o.b</li>
                                 <li class="text-capitalize">blood group</li>
-                                <li class="text-capitalize mb-2">address</li>
+                                <li class="text-capitalize mb-4">address</li>
                                 <li class="text-capitalize">course</li>
                                 <li class="text-capitalize">issue date</li>
                                 <li class="text-capitalize">valid upto</li>
@@ -34,7 +34,7 @@
                                 <li class="text-capitalize">:</li>
                                 <li class="text-capitalize">:</li>
                                 <li class="text-capitalize">:</li>
-                                <li class="text-capitalize mb-2">:</li>
+                                <li class="text-capitalize mb-4">:</li>
                                 <li class="text-capitalize">:</li>
                                 <li class="text-capitalize">:</li>
                                 <li class="text-capitalize">:</li>

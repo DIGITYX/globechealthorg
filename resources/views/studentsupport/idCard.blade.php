@@ -60,6 +60,7 @@
                         </div>
                         <div class="ms-1">
                             <img class="sign-img" src="{{ asset('assets/images/sign-img.png') }}" alt="sign-img">
+                            <p>Director Sign...</p>
                         </div>
                     </div>
                 </div>

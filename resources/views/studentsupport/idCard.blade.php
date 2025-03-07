@@ -28,7 +28,7 @@
                                 <li class="text-capitalize">valid upto</li>
                             </ul>
                         </div>
-                        <div style="width: 10%;">
+                        <div style="width: 5%;">
                             <ul class="ps-0">
                                 <li class="text-capitalize" fw-bold>:</li>
                                 <li class="text-capitalize">:</li>
@@ -40,7 +40,7 @@
                                 <li class="text-capitalize">:</li>
                             </ul>
                         </div>
-                        <div style="width: 55%;">
+                        <div style="width: 60%;">
                             <ul class="ps-0">
                                 <li class="text-capitalize fw-bold">Shruti pal</li>
                                 <li class="text-capitalize">446998762</li>

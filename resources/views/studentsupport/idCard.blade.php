@@ -17,13 +17,13 @@
                     </div>
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-3">
                         <div>
-                            <ul class="text-captalize">
-                                <li>student name</li>
-                                <li></li>
-                                <li></li>
-                                <li></li>
-                                <li></li>
-                                <li></li>
+                            <ul>
+                                <li class="text-captalize">student name</li>
+                                <li class="text-captalize"></li>
+                                <li class="text-captalize"></li>
+                                <li class="text-captalize"></li>
+                                <li class="text-captalize"></li>
+                                <li class="text-captalize"></li>
                             </ul>
                         </div>
                         <div class="px-3">:</div>

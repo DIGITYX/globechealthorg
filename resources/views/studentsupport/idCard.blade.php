@@ -28,7 +28,18 @@
                                 <li class="text-capitalize">valid upto</li>
                             </ul>
                         </div>
-                        <div class="px-3">:</div>
+                        <div class="px-3">
+                            <ul>
+                                <li class="text-capitalize">:</li>
+                                <li class="text-capitalize">:</li>
+                                <li class="text-capitalize">:</li>
+                                <li class="text-capitalize">:</li>
+                                <li class="text-capitalize">:</li>
+                                <li class="text-capitalize">:</li>
+                                <li class="text-capitalize">:</li>
+                                <li class="text-capitalize">:</li>
+                            </ul>
+                        </div>
                         <div>Shruti kumar</div>
                     </div>
                 </div>

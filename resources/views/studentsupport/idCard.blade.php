@@ -15,7 +15,7 @@
                     <div class="student-profile d-flex justify-content-center align-item-center">
                         <img class="rounded-circle student-photo" src="https://img.freepik.com/free-photo/user-profile-icon-front-side_187299-39596.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
                     </div>
-                    <div class="d-flex justify-content-start ps-5 align-items-center mt-3">
+                    <div class="d-flex justify-content-start ps-5 align-items-center mt-5">
                         <div>
                             <ul>
                                 <li class="text-capitalize">student name</li>
@@ -55,7 +55,9 @@
                         
                     </div>
                     <div class="d-flex justify-content-center ps-5 align-items-center mt-3">
-                        <div class="me-1">hhh</div>
+                        <div class="me-1">
+                            <img src="{{ asset('assets/images/logo.png') }}" alt="stamp-img">
+                        </div>
                         <div class="ms-1">vbvv</div>
                     </div>
                 </div>

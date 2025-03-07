@@ -781,7 +781,7 @@
                                                                                         </div>
                                                                                         <div class="col-md-6 ps-1">
                                                                                             <div class="float-end">
-                                                                                                <button type="button" class="btn btn-info text-capitalize shadow-none border-0 fze me-2">online</button>
+                                                                                                <button type="button" class="btn btn-info text-capitalize shadow-none border-0 fze me-2 applicant-payment-mode-online-form">online</button>
                                                                                                 <button type="button" class="btn btn-primary shadow-none text-capitalize border-0 fze">offline</button>
                                                                                             </div>
                                                                                         </div>
@@ -2383,7 +2383,11 @@
             });
 
             $('.online-application-view-data .payment-details-form .applicant-payment-mode').hide();
+            $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
             $(document).on('click', '.applicant-payment-done', function() {
+                $('.online-application-view-data .payment-details-form .applicant-payment-mode').slideToggle();
+            });
+            $(document).on('click', '.applicant-payment-mode-online-form', function() {
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode').slideToggle();
             });
 

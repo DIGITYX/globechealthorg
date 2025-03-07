@@ -775,13 +775,13 @@
                                                                             </div>
                                                                             <div class="card applicant-payment-mode border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
                                                                                 <div class="card-body">
-                                                                                    <div class="row">
+                                                                                    <div class="row align-items-center">
                                                                                         <div class="col-md-6 pe-1">
                                                                                             <p class="text-capitalize fze main-font">payment mode</p>
                                                                                         </div>
                                                                                         <div class="col-md-6 ps-1">
                                                                                             <div class="float-end">
-                                                                                                <button type="button" class="btn btn-info text-capitalize shadow-none border-0 fze">online</button>
+                                                                                                <button type="button" class="btn btn-info text-capitalize shadow-none border-0 fze me-2">online</button>
                                                                                                 <button type="button" class="btn btn-primary shadow-none text-capitalize border-0 fze">offline</button>
                                                                                             </div>
                                                                                         </div>

@@ -19,11 +19,13 @@
                         <div>
                             <ul>
                                 <li class="text-capitalize">student name</li>
-                                <li class="text-capitalize"></li>
-                                <li class="text-capitalize"></li>
-                                <li class="text-capitalize"></li>
-                                <li class="text-capitalize"></li>
-                                <li class="text-capitalize"></li>
+                                <li class="text-capitalize">enrollment number</li>
+                                <li class="text-capitalize">d.o.b</li>
+                                <li class="text-capitalize">blood group</li>
+                                <li class="text-capitalize">address</li>
+                                <li class="text-capitalize">course</li>
+                                <li class="text-capitalize">issue date</li>
+                                <li class="text-capitalize">valid upto</li>
                             </ul>
                         </div>
                         <div class="px-3">:</div>

@@ -34,8 +34,8 @@
                                 <li class="text-capitalize">:</li>
                                 <li class="text-capitalize">:</li>
                                 <li class="text-capitalize">:</li>
-                                <li class="text-capitalize">:</li>
                                 <li class="text-capitalize mb-2">:</li>
+                                <li class="text-capitalize">:</li>
                                 <li class="text-capitalize">:</li>
                                 <li class="text-capitalize">:</li>
                             </ul>

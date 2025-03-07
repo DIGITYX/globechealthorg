@@ -17,14 +17,14 @@
                     </div>
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-3">
                         <div>
-                            <p>Student Name</p>
-                            <p>enrollment number</p>
-                            <p>d.o.b</p>
-                            <p>blood group</p>
-                            <p>address</p>
-                            <p>course</p>
-                            <p>issue date</p>
-                            <p>valid upto</p>
+                            <ul class="text-captalize">
+                                <li>student name</li>
+                                <li></li>
+                                <li></li>
+                                <li></li>
+                                <li></li>
+                                <li></li>
+                            </ul>
                         </div>
                         <div class="px-3">:</div>
                         <div>Shruti kumar</div>

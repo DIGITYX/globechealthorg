@@ -12,6 +12,9 @@
                             <p style="background-color: #FFDC83;" class="card-text text-uppercase rounded-pill p-2 fw-bold fze-2 main-font">Healthcare Skill Council</p>
                         </div>                        
                     </div>
+                    <div class="rounded-circle">
+
+                    </div>
                 </div>
             </div>
         </div>

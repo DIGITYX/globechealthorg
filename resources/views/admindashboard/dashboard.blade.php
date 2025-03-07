@@ -543,7 +543,7 @@
                                                                         <i class="bi bi-plus main-font fze font-500"></i>
                                                                     </div>
                                                                 </li>
-                                                                <li class="list-group-item text-capitalize border-0 rounded-2 mb-2 bg-transparent">
+                                                                <li class="list-group-item text-capitalize border-0 upload-documents-li rounded-2 mb-2 bg-transparent">
                                                                     <div class="d-flex justify-content-between align-items-center">
                                                                         <p class="main-font font-500 fze">upload documents</p>
                                                                         <i class="bi bi-plus main-font fze font-500"></i>
@@ -659,6 +659,100 @@
                                                                 </form>
                                                             </div>
                                                             <div class="academic-details-form">
+                                                                <form class="academic-details-form-view">
+                                                                    <div class="row align-items-baseline">
+                                                                        <div class="col-md-6 pe-1">
+                                                                            <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center class-tenthdetails">
+                                                                                class 10th details
+                                                                                <i class="fa-solid fa-plus ms-2"></i>
+                                                                            </button>
+                                                                            <div class="card border-top-0 class-tenthdetails-form" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
+                                                                                <div class="card-body">
+                                                                                    <div class="row">
+                                                                                        <div class="col-md-6 pe-1">
+                                                                                            <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">School/Institution</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                        </div>
+                                                                                        <div class="col-md-6 ps-1">
+                                                                                            <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">board/council</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="row">
+                                                                                        <div class="col-md-6 pe-1">
+                                                                                            <label for="applicant-class-tenfullmarks" class="form-label fze main-font text-capitalize">full marks</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                        </div>
+                                                                                        <div class="col-md-6 ps-1">
+                                                                                            <label for="applicant-class-tenmarksobtained" class="form-label fze main-font text-capitalize">marks obtained</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenmarksobtained">
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-6 ps-1">
+                                                                            <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center  class-twelvethdetails">
+                                                                                class 12th details
+                                                                                <i class="fa-solid fa-plus ms-2"></i>
+                                                                            </button>
+                                                                            <div class="card border-top-0 class-twelvethdetails-form" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
+                                                                                <div class="card-body">
+                                                                                    <div class="row">
+                                                                                        <div class="col-md-6 pe-1">
+                                                                                            <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">School/Institution</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                        </div>
+                                                                                        <div class="col-md-6 ps-1">
+                                                                                            <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">board/council</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="row">
+                                                                                        <div class="col-md-6 pe-1">
+                                                                                            <label for="applicant-class-tenfullmarks" class="form-label fze main-font text-capitalize">full marks</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution">
+                                                                                        </div>
+                                                                                        <div class="col-md-6 ps-1">
+                                                                                            <label for="applicant-class-tenmarksobtained" class="form-label fze main-font text-capitalize">marks obtained</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-tenmarksobtained">
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-12 mt-2">
+                                                                            <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center professional-course">
+                                                                                For Graduation/Professional Diploma/PG Diploma
+                                                                                <i class="fa-solid fa-plus ms-2"></i>
+                                                                            </button>
+                                                                            <div class="card border-top-0 professional-course-form" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
+                                                                                <div class="card-body">
+                                                                                    <div class="row">
+                                                                                        <div class="col-md-6 pe-1">
+                                                                                            <label for="applicant-class-professionalinstitution" class="form-label fze main-font text-capitalize">College/Institution</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalinstitution">
+                                                                                        </div>
+                                                                                        <div class="col-md-6 ps-1">
+                                                                                            <label for="applicant-class-professionalboard" class="form-label fze main-font text-capitalize">University/Board/Council</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalboard">
+                                                                                        </div>
+                                                                                        <div class="col-md-6 pe-1">
+                                                                                            <label for="applicant-class-professionalfullmarks" class="form-label fze main-font text-capitalize">Full Marks</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalfullmarks">
+                                                                                        </div>
+                                                                                        <div class="col-md-6 ps-1">
+                                                                                            <label for="applicant-class-professionalmarksobtained" class="form-label fze main-font text-capitalize">Marks Obtained</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalmarksobtained">
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                            <div class="upload-documents-form">
                                                                 <form class="academic-details-form-view">
                                                                     <div class="row align-items-baseline">
                                                                         <div class="col-md-6 pe-1">
@@ -2317,6 +2411,7 @@
 
             studentapplicationBody('.online-application-view-data .list-group .personal-details-li', '.online-application-view-data .personal-details-form');
             studentapplicationBody('.online-application-view-data .list-group .academic-details-li', '.online-application-view-data .academic-details-form');
+            studentapplicationBody('.online-application-view-data .list-group .upload-documents-li', '.online-application-view-data .upload-documents-form');
 
             $('.academic-details-form-view .class-tenthdetails-form, .class-twelvethdetails-form, .professional-course-form').hide();
             $(document).on('click', '.class-tenthdetails', function() {

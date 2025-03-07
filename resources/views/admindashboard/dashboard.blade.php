@@ -781,10 +781,30 @@
                                                                                         </div>
                                                                                         <div class="col-md-6 ps-1">
                                                                                             <div class="float-end">
-                                                                                                <button type="button" class="btn btn-info text-capitalize shadow-none border-0 fze me-2">online</button>
-                                                                                                <button type="button" class="btn btn-primary shadow-none text-capitalize border-0 fze">offline</button>
+                                                                                                <button type="button" class="btn btn-info text-capitalize shadow-none border-0 fze me-2 applicant-payment-mode-online-form">online</button>
+                                                                                                <button type="button" class="btn btn-primary shadow-none text-capitalize border-0 fze applicant-payment-mode-offline-form">offline</button>
                                                                                             </div>
                                                                                         </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="card applicant-payment-mode-online border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
+                                                                                <div class="card-body">
+                                                                                    <div class="mb-3">
+                                                                                        <label for="applicant-transaction-id" class="form-label text-capitalize fze main-font">transaction id</label>
+                                                                                        <input type="text" class="form-control shadow-none" id="applicant-transaction-id" name="applicant-transaction-id">
+                                                                                    </div>
+                                                                                    <div>
+                                                                                        <label for="applicant-transaction-supported-document" class="form-label text-capitalize fze main-font">supported document</label>
+                                                                                        <input type="file" class="form-control" id="applicant-transaction-supported-document" name="applicant-transaction-supported-document">
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="card applicant-payment-mode-offline border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
+                                                                                <div class="card-body">
+                                                                                    <div>
+                                                                                        <label for="applicant-transaction-supported-document-offline" class="form-label text-capitalize fze main-font">supported document</label>
+                                                                                        <input type="file" class="form-control" id="applicant-transaction-supported-document-offline" name="applicant-transaction-supported-document-offline">
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -2371,8 +2391,20 @@
             });
 
             $('.online-application-view-data .payment-details-form .applicant-payment-mode').hide();
+            $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
+            $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').hide();
             $(document).on('click', '.applicant-payment-done', function() {
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode').slideToggle();
+                $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
+                $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').hide();
+            });
+            $(document).on('click', '.applicant-payment-mode-online-form', function() {
+                $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').hide();
+                $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').slideToggle();
+            });
+            $(document).on('click', '.applicant-payment-mode-offline-form', function() {
+                $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
+                $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').slideToggle();
             });
 
 

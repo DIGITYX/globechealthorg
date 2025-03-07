@@ -56,7 +56,7 @@
                     </div>
                     <div class="d-flex justify-content-center ps-5 align-items-center mt-3">
                         <div class="me-1">
-                            <img src="{{ asset('assets/images/logo.png') }}" alt="stamp-img">
+                            <img src="{{ asset('assets/images/stamp.png') }}" alt="stamp-img">
                         </div>
                         <div class="ms-1">vbvv</div>
                     </div>

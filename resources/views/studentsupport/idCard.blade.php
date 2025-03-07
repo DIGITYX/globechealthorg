@@ -30,7 +30,7 @@
                         </div>
                         <div style="width: 5%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze fw-bold fze" style="font-size: 20px;" >:</li>
+                                <li class="text-capitalize fze fw-bold" style="font-size: 20px;" >:</li>
                                 <li class="text-capitalize fze">:</li>
                                 <li class="text-capitalize fze">:</li>
                                 <li class="text-capitalize fze">:</li>
@@ -42,7 +42,7 @@
                         </div>
                         <div style="width: 60%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze fw-bold fze">Shruti pal</li>
+                                <li class="text-capitalize fze fw-bold" style="font-size: 20px;">Shruti pal</li>
                                 <li class="text-capitalize fze">446998762</li>
                                 <li class="text-capitalize fze">09/11/1999</li>
                                 <li class="text-capitalize fze">b+</li>

@@ -788,6 +788,18 @@
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
+                                                                            <div class="card applicant-payment-mode-online border-top-0">
+                                                                                <div class="card-body">
+                                                                                    <div class="mb-3">
+                                                                                        <label for="applicant-transaction-id" class="form-label text-capitalize fze main-font">transaction id</label>
+                                                                                        <input type="text" class="form-control shadow-none" id="applicant-transaction-id" name="applicant-transaction-id">
+                                                                                    </div>
+                                                                                    <div>
+                                                                                        <label for="applicant-transaction-supported-document" class="form-label text-capitalize fze main-font">supported document</label>
+                                                                                        <input type="file" class="form-control" id="applicant-transaction-supported-document" name="applicant-transaction-supported-document">
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                 </form>

@@ -718,6 +718,12 @@
                                                                                             <input type="text" class="form-control shadow-none" id="applicant-class-tenmarksobtained">
                                                                                         </div>
                                                                                     </div>
+                                                                                    <div class="row">
+                                                                                        <div class="col-md-12">
+                                                                                            <label for="applicant-class-tensupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
+                                                                                            <input type="file" class="form-control shadow-none" id="applicant-class-tensupporteddocument">
+                                                                                        </div>
+                                                                                    </div>
                                                                                 </div>
                                                                             </div>
                                                                         </div>
@@ -745,6 +751,10 @@
                                                                                             <label for="applicant-class-professionalmarksobtained" class="form-label fze main-font text-capitalize">Marks Obtained</label>
                                                                                             <input type="text" class="form-control shadow-none" id="applicant-class-professionalmarksobtained">
                                                                                         </div>
+                                                                                        <div class="col-md-12">
+                                                                                            <label for="applicant-class-professionalmarksobtained" class="form-label fze main-font text-capitalize">supported document</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalmarksobtained">
+                                                                                        </div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -754,7 +764,7 @@
                                                             </div>
                                                             <div class="upload-documents-form">
                                                                 <form class="upload-documents-form-view">
-                                                                    
+
                                                                 </form>
                                                             </div>
                                                         </div>

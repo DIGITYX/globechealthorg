@@ -10,10 +10,10 @@
                         <div>
                             <h5 class="card-title text-uppercase fw-bold text-center main-font fze-1">Globe Allied</h5>
                             <p style="background-color: #FFDC83;" class="card-text text-uppercase rounded-pill p-2 fw-bold fze-2 main-font">Healthcare Skill Council</p>
-                        </div>                        
+                        </div>
                     </div>
                     <div class="rounded-circle">
-
+                        <img src="https://img.freepik.com/free-photo/user-profile-icon-front-side_187299-39596.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
                     </div>
                 </div>
             </div>

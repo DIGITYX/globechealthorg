@@ -23,7 +23,7 @@
                                 <li class="text-capitalize">d.o.b</li>
                                 <li class="text-capitalize">blood group</li>
                                 <li class="text-capitalize">address</li>
-                                <li class="text-capitalize">course</li>`
+                                <li class="text-capitalize">course</li>
                                 <li class="text-capitalize">issue date</li>
                                 <li class="text-capitalize">valid upto</li>
                             </ul>

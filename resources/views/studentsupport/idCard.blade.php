@@ -40,7 +40,18 @@
                                 <li class="text-capitalize">:</li>
                             </ul>
                         </div>
-                        <div>Shruti kumar</div>
+                        <div>
+                            <ul>
+                                <li class="text-capitalize">Shruti pal</li>
+                                <li class="text-capitalize">446998762</li>
+                                <li class="text-capitalize">09/11/1999</li>
+                                <li class="text-capitalize">b+</li>
+                                <li class="text-capitalize">Dhaniakhali</li>
+                                <li class="text-capitalize">BCA</li>
+                                <li class="text-capitalize">09/11/29</li>
+                                <li class="text-capitalize">56</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>

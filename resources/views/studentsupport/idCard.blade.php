@@ -20,7 +20,7 @@
     @section('extracss')
     <style>
         #student-id-card {
-            height: 150vh;
+            height: 140vh;
         }
 
         #student-id-card .container .card {

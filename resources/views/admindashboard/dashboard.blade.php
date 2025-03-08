@@ -556,6 +556,7 @@
                                                                 <form id="personal-details-form-show" enctype="multipart/form-data">
                                                                     @csrf
                                                                     <div class="row">
+                                                                        <div class="personal-details-form-show-result"></div>
                                                                         <div class="col-md-6 pe-1">
                                                                             <label for="applicant-first-name" class="form-label text-capitalize main-font fze">first name</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-first-name" name="applicant-first-name" placeholder="Enter first name">
@@ -2411,15 +2412,31 @@
             });
             $(document).on('submit', '#personal-details-form-show', function(e) {
                 e.preventDefault();
-                function PersonalDetailsValidation(FormInputId)
-                {
-                    let Indput = $('#dashboard .online-application-view-data #personal-details-form-show').find(FormInputId).val();
-                    if(Indput == ''){
-                        alert('Please fill the required field');
-                    }
+                let applicantName = $('#personal-details-form-show #applicant-first-name').val();
+                let applicantFatherName = $('#personal-details-form-show #applicant-father-name').val();
+                let applicantMotherName = $('#personal-details-form-show #applicant-mother-name').val();
+                let applicantMobileno = $('#personal-details-form-show #applicant-mobile-no').val();
+                let applicantEmail = $('#personal-details-form-show #applicant-email-id').val();
+                let applicantAAdhaarno = $('#personal-details-form-show #applicant-aadhaar-no').val();
+                let applicantCaste = $('#personal-details-form-show #applicant-caste').val();
+                let applicantGender = $('#personal-details-form-show #applicant-gender').val();
+                let applicantReligion = $('#personal-details-form-show #applicant-religion').val();
+                let applicantPhysical = $('#personal-details-form-show #applicant-physicallychallenged').val();
+                let applicantBloodGrp = $('#personal-details-form-show #applicant-blood-grp').val();
+                let applicantCourseDepartment = $('#personal-details-form-show #applicant-course-department').val();
+                let applicantNationality = $('#personal-details-form-show #applicant-nationality').val();
+                let applicantAddress = $('#personal-details-form-show #applicant-address').val();
+
+                if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantAddress == "") {
+                    $('#personal-details-form-show #personal-details-form-show-result').html(`
+                    
+                    <div class="alert alert-danger alert-dismissible text-center fade show" role="alert">
+                        <strong>All fields are required!</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    
+                    `);
                 }
-                PersonalDetailsValidation('#applicant-first-name');
-                PersonalDetailsValidation('#applicant-last-name');
             });
             $(document).on('submit', '.academic-details-form-view', function(e) {
                 e.preventDefault();

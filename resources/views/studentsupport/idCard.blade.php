@@ -8,8 +8,8 @@
                             <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="website logo">
                         </div>
                         <div>
-                            <h5 class="card-title text-uppercase fw-bold text-center main-font fze-1">Globe Allied</h5>
-                            <p style="background-color: #FFDC83;" class="card-text text-uppercase rounded-pill p-2 fw-bold fze-2 main-font">Healthcare Skill Council</p>
+                            <h5 class="card-title text-uppercase fw-bold text-center main-font" style="font-size: 22px;">Globe Allied</h5>
+                            <p style="background-color: #FFDC83; font-size: 19px;" class="card-text text-uppercase rounded-pill p-2 fw-bold  main-font">Healthcare Skill Council</p>
                         </div>
                     </div>
                     <div class="student-profile d-flex justify-content-center align-item-center">
@@ -18,49 +18,49 @@
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-5">
                         <div style="width: 35%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze fw-bold  mb-1 mt-5" style="font-size: 20px;">student name</li>
-                                <li class="text-capitalize fze mb-1">enrollment number</li>
-                                <li class="text-capitalize fze mb-1">d.o.b</li>
-                                <li class="text-capitalize fze mb-1">blood group</li>
-                                <li class="text-capitalize fze mb-4">address</li>
-                                <li class="text-capitalize fze mb-1">course</li>
-                                <li class="text-capitalize fze mb-1">issue date</li>
-                                <li class="text-capitalize fze mb-1">valid upto</li>
+                                <li class="text-capitalize fze  main-font   fw-bold  mb-1 mt-5" style="font-size: 20px;">student name</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">enrollment number</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">d.o.b</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">blood group</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-4">address</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">course</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">issue date</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">valid upto</li>
                             </ul>
                         </div>
                         <div style="width: 5%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze fw-bold" style="font-size: 20px;">:</li>
-                                <li class="text-capitalize fze mb-1">:</li>
-                                <li class="text-capitalize fze mb-1">:</li>
-                                <li class="text-capitalize fze mb-1">:</li>
-                                <li class="text-capitalize fze mb-4">:</li>
-                                <li class="text-capitalize fze mb-1">:</li>
-                                <li class="text-capitalize fze mb-1">:</li>
-                                <li class="text-capitalize fze mb-1">:</li>
+                                <li class="text-capitalize fze  main-font   fw-bold mt-5" style="font-size: 20px;">:</li>
+                                <li class="text-capitalize fze  main-font   font-500  font-500 mb-1">:</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">:</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">:</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-4">:</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">:</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">:</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">:</li>
                             </ul>
                         </div>
                         <div style="width: 60%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze mb-1 fw-bold" style="font-size: 20px;">Shruti pal</li>
-                                <li class="text-capitalize fze mb-1">446998762</li>
-                                <li class="text-capitalize fze mb-1">09/11/1999</li>
-                                <li class="text-capitalize fze mb-1">b+</li>
-                                <li class="text-capitalize fze mb-1">Dhaniakhali,..barasat, chapadali
+                                <li class="text-capitalize fze  main-font   font-500 mb-1 fw-bold mt-5" style="font-size: 20px;">Shruti pal</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">446998762</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">09/11/1999</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">b+</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">Dhaniakhali,..barasat, chapadali
                                     sonarpur,dumdum.
                                 </li>
-                                <li class="text-capitalize fze mb-1">BCA</li>
-                                <li class="text-capitalize fze mb-1">09/11/29</li>
-                                <li class="text-capitalize fze mb-1">56</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">BCA</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">09/11/29</li>
+                                <li class="text-capitalize fze  main-font   font-500 mb-1">56</li>
                             </ul>
                         </div>
 
                     </div>
                     <div class="d-flex justify-content-center ps-5 align-items-center mt-3">
-                        <div class="me-2 mt-5">
+                        <div class="me-2">
                             <img class="stamp-img" src="{{ asset('assets/images/stamp.png') }}" alt="stamp-img">
                         </div>
-                        <div class="ms-1 mt-5">
+                        <div class="ms-1">
                             <img class="sign-img" src="{{ asset('assets/images/sign-img.png') }}" alt="sign-img">
                             <p style="color:#780E4F">Director Sign...</p>
                         </div>
@@ -83,13 +83,13 @@
         }
 
         #student-id-card .website-logo {
-            height: 12vh;
+            height: 93px;
         }
 
         #student-id-card .student-profile .student-photo {
-            height: 25vh;
-            width: 25vh;
-            margin-top: 65px;
+            height: 194px;
+            width: 194px;
+            margin-top: 100px;
         }
 
         #student-id-card .stamp-img {

@@ -68,10 +68,10 @@
                         <div style="width: 20%;">
                             Head Office Address
                         </div>
-                        <div style="width: 20%;">
+                        <div style="width: 10%;">
                             :
                         </div>
-                        <div style="width: 20%";>
+                        <div style="width: 70%";>
                             Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074
                         </div>
                     </div>

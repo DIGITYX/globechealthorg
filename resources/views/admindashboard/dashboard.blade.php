@@ -553,7 +553,8 @@
                                                         </div>
                                                         <div class="col-md-9 ps-2">
                                                             <div class="personal-details-form">
-                                                                <form class="p-3 rounded-2 shadow-sm" id="personal-details-form-show">
+                                                                <form id="personal-details-form-show" enctype="multipart/form-data">
+                                                                    @csrf
                                                                     <div class="row">
                                                                         <div class="col-md-6 pe-1">
                                                                             <label for="applicant-first-name" class="form-label text-capitalize main-font fze">first name</label>
@@ -592,8 +593,7 @@
                                                                                 <option value="Chirstan" class="main-font fze">Gen</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-gender" class="form-label text-capitalize main-font fze">gender</label>
+                                                                        <div class="col-md-6 ps-1 my-2">
                                                                             <select id="applicant-gender" name="applicant-gender" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose gender</option>
                                                                                 <option value="Male" class="main-font fze">Male</option>
@@ -601,8 +601,7 @@
                                                                                 <option value="Others" class="main-font fze">Others</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-religion" class="form-label text-capitalize main-font fze">religion</label>
+                                                                        <div class="col-md-6 ps-1 my-2">
                                                                             <select id="applicant-religion" name="applicant-religion" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose religion</option>
                                                                                 <option value="Hindu" class="main-font fze">Hindu</option>
@@ -611,16 +610,14 @@
                                                                                 <option value="Others" class="main-font fze">Others</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-physicallychallenged" class="form-label text-capitalize main-font fze">physically challenged</label>
+                                                                        <div class="col-md-6 ps-1 mb-2">
                                                                             <select id="applicant-physicallychallenged" name="applicant-physicallychallenged" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose an option</option>
                                                                                 <option value="Yes" class="main-font fze">Yes</option>
                                                                                 <option value="No" class="main-font fze">No</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-blood-grp" class="form-label text-capitalize main-font fze">blood group</label>
+                                                                        <div class="col-md-6 ps-1 mb-2">
                                                                             <select id="applicant-blood-grp" name="applicant-blood-grp" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose blood group</option>
                                                                                 <option value="A+" class="main-font fze">A+</option>
@@ -630,7 +627,6 @@
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-course-department" class="form-label text-capitalize main-font fze">course department</label>
                                                                             <select id="applicant-course-department" name="applicant-course-department" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose course department</option>
                                                                                 <option value="A+" class="main-font fze">example</option>
@@ -638,7 +634,6 @@
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-nationality" class="form-label text-capitalize main-font fze">nationality</label>
                                                                             <select id="applicant-nationality" name="applicant-nationality" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose nationality</option>
                                                                                 <option value="A+" class="main-font fze">example</option>
@@ -650,10 +645,12 @@
                                                                             <textarea class="form-control shadow-none fze main-font" id="applicant-address" name="applicant-address" rows="3"></textarea>
                                                                         </div>
                                                                     </div>
+                                                                    <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize float-end mt-2">save & next</button>
                                                                 </form>
                                                             </div>
                                                             <div class="academic-details-form">
-                                                                <form class="academic-details-form-view">
+                                                                <form class="academic-details-form-view" enctype="multipart/form-data">
+                                                                    @csrf
                                                                     <div class="row align-items-baseline">
                                                                         <div class="col-md-6 pe-1">
                                                                             <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center class-tenthdetails">
@@ -758,10 +755,12 @@
                                                                             </div>
                                                                         </div>
                                                                     </div>
+                                                                    <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize float-end mt-2">save & next</button>
                                                                 </form>
                                                             </div>
                                                             <div class="payment-details-form">
-                                                                <form class="payment-details-form-view">
+                                                                <form class="payment-details-form-view" enctype="multipart/form-data">
+                                                                    @csrf
                                                                     <div class="row">
                                                                         <div class="col-md-12">
                                                                             <div class="card bg-transparent w-100">
@@ -810,6 +809,7 @@
                                                                             </div>
                                                                         </div>
                                                                     </div>
+                                                                    <button type="submit" class="text-capitalize fze float-end mt-2 btn btn-outline-success shadow-none">save all</button>
                                                                 </form>
                                                             </div>
                                                         </div>
@@ -2406,8 +2406,15 @@
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').slideToggle();
             });
-
-
+            $(document).on('submit', '.payment-details-form-view', function(e) {
+                e.preventDefault();
+            });
+            $(document).on('submit', '.personal-details-form-show', function(e) {
+                e.preventDefault();
+            });
+            $(document).on('submit', '.academic-details-form-view', function(e) {
+                e.preventDefault();
+            });
         });
     </script>
     @endsection

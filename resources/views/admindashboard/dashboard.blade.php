@@ -2418,7 +2418,7 @@
                 let applicantMobileno = $('#personal-details-form-show #applicant-mobile-no').val();
                 let applicantEmail = $('#personal-details-form-show #applicant-email-id').val();
                 let applicantAAdhaarno = $('#personal-details-form-show #applicant-aadhaar-no').val();
-                let applicantCaste = $('#personal-details-form-show #applicant-caste').val();
+                let applicantCaste = $('#personal-details-form-show #applicant-caste').find(":selected").val();
                 let applicantGender = $('#personal-details-form-show #applicant-gender').val();
                 let applicantReligion = $('#personal-details-form-show #applicant-religion').val();
                 let applicantPhysical = $('#personal-details-form-show #applicant-physicallychallenged').val();
@@ -2428,9 +2428,9 @@
                 let applicantAddress = $('#personal-details-form-show #applicant-address').val();
 
                 if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantAddress == "") {
-                    $('#personal-details-form-show #personal-details-form-show-result').html(`
+                    $('#personal-details-form-show .personal-details-form-show-result').html(`
                     
-                    <div class="alert alert-danger alert-dismissible text-center fade show" role="alert">
+                    <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
                         <strong>All fields are required!</strong>
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>

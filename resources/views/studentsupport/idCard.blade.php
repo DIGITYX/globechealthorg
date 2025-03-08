@@ -18,7 +18,7 @@
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-5">
                         <div style="width: 35%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze  main-font   fw-bold  mb-1 mt-5" style="font-size: 20px;">student name</li>
+                                <li class="text-capitalize fze  main-font  fw-bold  mb-1 mt-5" style="font-size: 20px;">student name</li>
                                 <li class="text-capitalize fze  main-font   font-500 mb-1">enrollment number</li>
                                 <li class="text-capitalize fze  main-font   font-500 mb-1">d.o.b</li>
                                 <li class="text-capitalize fze  main-font   font-500 mb-1">blood group</li>

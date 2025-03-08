@@ -2419,6 +2419,7 @@
                     }
                 }
                 PersonalDetailsValidation('#applicant-first-name');
+                PersonalDetailsValidation('#applicant-last-name');
             });
             $(document).on('submit', '.academic-details-form-view', function(e) {
                 e.preventDefault();

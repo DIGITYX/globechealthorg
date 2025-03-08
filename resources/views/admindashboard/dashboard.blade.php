@@ -2411,6 +2411,14 @@
             });
             $(document).on('submit', '#personal-details-form-show', function(e) {
                 e.preventDefault();
+                function PersonalDetailsValidation(FormInputId)
+                {
+                    let Indput = $('#dashboard .online-application-view-data .personal-details-form-show').find(FormInputId).val().trim();
+                    if(Indput == ''){
+                        alert('Please fill the required field');
+                    }
+                }
+                PersonalDetailsValidation('#applicant-first-name');
             });
             $(document).on('submit', '.academic-details-form-view', function(e) {
                 e.preventDefault();

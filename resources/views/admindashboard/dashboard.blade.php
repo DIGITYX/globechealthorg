@@ -645,6 +645,7 @@
                                                                             <textarea class="form-control shadow-none fze main-font" id="applicant-address" name="applicant-address" rows="3"></textarea>
                                                                         </div>
                                                                     </div>
+                                                                    <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize float-end mt-2">save & next</button>
                                                                 </form>
                                                             </div>
                                                             <div class="academic-details-form">
@@ -2405,7 +2406,7 @@
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').slideToggle();
             });
-            $(document).on('submit', '.payment-details-form-view', function(e){
+            $(document).on('submit', '.payment-details-form-view', function(e) {
                 e.preventDefault();
             });
 

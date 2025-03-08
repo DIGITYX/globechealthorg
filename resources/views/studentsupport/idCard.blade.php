@@ -9,7 +9,7 @@
                         </div>
                         <div>
                             <h5 class="card-title text-uppercase text-center main-font" style="font-size: 23px; font-weight: 800 !important;">Globe Allied</h5>
-                            <p style="background-color: #FFDC83; font-size: 21px; font-weight: 800 !important;" class="card-text text-uppercase rounded-pill p-2 main-font">Healthcare Skill Council</p>
+                            <p style="background-color: #FFDC83; font-size: 21px; font-weight: 600 !important;" class="card-text text-uppercase rounded-pill p-2 main-font">Healthcare Skill Council</p>
                         </div>
                     </div>
                     <div class="student-profile d-flex justify-content-center align-item-center">

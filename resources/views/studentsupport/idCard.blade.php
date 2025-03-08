@@ -56,7 +56,7 @@
                         </div>
 
                     </div>
-                    <div class="d-flex justify-content-center ps-5 align-items-center mt-3">
+                    <div class="d-flex justify-content-center ps-5 align-items-center">
                         <div class="me-2 mt-5">
                             <img class="stamp-img" src="{{ asset('assets/images/stamp.png') }}" alt="stamp-img">
                         </div>
@@ -87,8 +87,8 @@
         }
 
         #student-id-card .student-profile .student-photo {
-            height: 25vh;
-            width: 25vh;
+            height: 194px;
+            width: 194px;
             margin-top: 75px;
         }
 

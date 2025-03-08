@@ -83,7 +83,7 @@
         }
 
         #student-id-card .website-logo {
-            height: 12vh;
+            height: 93px;
         }
 
         #student-id-card .student-profile .student-photo {

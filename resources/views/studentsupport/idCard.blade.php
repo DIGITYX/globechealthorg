@@ -31,27 +31,27 @@
                         <div style="width: 5%;">
                             <ul class="ps-0">
                                 <li class="text-capitalize fze fw-bold" style="font-size: 20px;" >:</li>
-                                <li class="text-capitalize fze">:</li>
-                                <li class="text-capitalize fze">:</li>
-                                <li class="text-capitalize fze">:</li>
-                                <li class="text-capitalize fze mb-4">:</li>
-                                <li class="text-capitalize fze">:</li>
-                                <li class="text-capitalize fze">:</li>
-                                <li class="text-capitalize fze">:</li>
+                                <li class="text-capitalize fze mb-1">:</li>
+                                <li class="text-capitalize fze mb-1">:</li>
+                                <li class="text-capitalize fze mb-1">:</li>
+                                <li class="text-capitalize fze mb-4 mb-1">:</li>
+                                <li class="text-capitalize fze mb-1">:</li>
+                                <li class="text-capitalize fze mb-1">:</li>
+                                <li class="text-capitalize fze mb-1">:</li>
                             </ul>
                         </div>
                         <div style="width: 60%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze fw-bold" style="font-size: 20px;">Shruti pal</li>
-                                <li class="text-capitalize fze">446998762</li>
-                                <li class="text-capitalize fze">09/11/1999</li>
-                                <li class="text-capitalize fze">b+</li>
-                                <li class="text-capitalize fze">Dhaniakhali,..barasat, chapadali
+                                <li class="text-capitalize fze mb-1 fw-bold" style="font-size: 20px;">Shruti pal</li>
+                                <li class="text-capitalize fze mb-1">446998762</li>
+                                <li class="text-capitalize fze mb-1">09/11/1999</li>
+                                <li class="text-capitalize fze mb-1">b+</li>
+                                <li class="text-capitalize fze mb-1">Dhaniakhali,..barasat, chapadali
                                     sonarpur,dumdum.
                                 </li>
-                                <li class="text-capitalize fze">BCA</li>
-                                <li class="text-capitalize fze">09/11/29</li>
-                                <li class="text-capitalize fze">56</li>
+                                <li class="text-capitalize fze mb-1">BCA</li>
+                                <li class="text-capitalize fze mb-1">09/11/29</li>
+                                <li class="text-capitalize fze mb-1">56</li>
                             </ul>
                         </div>
 

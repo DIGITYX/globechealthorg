@@ -2428,7 +2428,7 @@
                 let applicantAddress = $('#personal-details-form-show #applicant-address').val();
 
                 if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantAddress == "") {
-                    $('#personal-details-form-show #personal-details-form-show-result').html(`
+                    $('#personal-details-form-show .personal-details-form-show-result').html(`
                     
                     <div class="alert alert-danger alert-dismissible text-center fade show" role="alert">
                         <strong>All fields are required!</strong>

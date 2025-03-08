@@ -18,8 +18,8 @@
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-5">
                         <div style="width: 35%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fw-bold" style="font-size: 20px mb-1;">student name</li>
-                                <li class="text-capitalize fze mb-4">enrollment number</li>
+                                <li class="text-capitalize fw-bold" style="font-size: 20px mb-1 mt-5;">student name</li>
+                                <li class="text-capitalize fze mb-1">enrollment number</li>
                                 <li class="text-capitalize fze mb-1">d.o.b</li>
                                 <li class="text-capitalize fze mb-1">blood group</li>
                                 <li class="text-capitalize fze mb-4 mb-1">address</li>
@@ -31,36 +31,36 @@
                         <div style="width: 5%;">
                             <ul class="ps-0">
                                 <li class="text-capitalize fze fw-bold" style="font-size: 20px;" >:</li>
-                                <li class="text-capitalize fze">:</li>
-                                <li class="text-capitalize fze">:</li>
-                                <li class="text-capitalize fze">:</li>
-                                <li class="text-capitalize fze mb-4">:</li>
-                                <li class="text-capitalize fze">:</li>
-                                <li class="text-capitalize fze">:</li>
-                                <li class="text-capitalize fze">:</li>
+                                <li class="text-capitalize fze mb-1">:</li>
+                                <li class="text-capitalize fze mb-1">:</li>
+                                <li class="text-capitalize fze mb-1">:</li>
+                                <li class="text-capitalize fze mb-4 mb-1">:</li>
+                                <li class="text-capitalize fze mb-1">:</li>
+                                <li class="text-capitalize fze mb-1">:</li>
+                                <li class="text-capitalize fze mb-1">:</li>
                             </ul>
                         </div>
                         <div style="width: 60%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze fw-bold" style="font-size: 20px;">Shruti pal</li>
-                                <li class="text-capitalize fze">446998762</li>
-                                <li class="text-capitalize fze">09/11/1999</li>
-                                <li class="text-capitalize fze">b+</li>
-                                <li class="text-capitalize fze">Dhaniakhali,..barasat, chapadali
+                                <li class="text-capitalize fze mb-1 fw-bold" style="font-size: 20px;">Shruti pal</li>
+                                <li class="text-capitalize fze mb-1">446998762</li>
+                                <li class="text-capitalize fze mb-1">09/11/1999</li>
+                                <li class="text-capitalize fze mb-1">b+</li>
+                                <li class="text-capitalize fze mb-1">Dhaniakhali,..barasat, chapadali
                                     sonarpur,dumdum.
                                 </li>
-                                <li class="text-capitalize fze">BCA</li>
-                                <li class="text-capitalize fze">09/11/29</li>
-                                <li class="text-capitalize fze">56</li>
+                                <li class="text-capitalize fze mb-1">BCA</li>
+                                <li class="text-capitalize fze mb-1">09/11/29</li>
+                                <li class="text-capitalize fze mb-1">56</li>
                             </ul>
                         </div>
 
                     </div>
                     <div class="d-flex justify-content-center ps-5 align-items-center mt-3">
-                        <div class="me-1">
+                        <div class="me-2 mt-5">
                             <img class="stamp-img" src="{{ asset('assets/images/stamp.png') }}" alt="stamp-img">
                         </div>
-                        <div class="ms-1">
+                        <div class="ms-1 mt-5">
                             <img class="sign-img" src="{{ asset('assets/images/sign-img.png') }}" alt="sign-img">
                             <p style="#780E4F">Director Sign...</p>
                         </div>

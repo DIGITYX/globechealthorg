@@ -65,9 +65,9 @@
                         </div>
                     </div>
                     <div class="container text-center">
-                        <div class="row">
+                        <div class="row mt -5">
                             <div class="col">
-                                Column
+                                
                             </div>
                             <div class="col">
                                 Column

@@ -30,7 +30,7 @@
                         </div>
                         <div style="width: 5%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze fw-bold" style="font-size: 20px;" >:</li>
+                                <li class="text-capitalize fze fw-bold" style="font-size: 20px;">:</li>
                                 <li class="text-capitalize fze mb-1">:</li>
                                 <li class="text-capitalize fze mb-1">:</li>
                                 <li class="text-capitalize fze mb-1">:</li>
@@ -62,7 +62,7 @@
                         </div>
                         <div class="ms-1 mt-5">
                             <img class="sign-img" src="{{ asset('assets/images/sign-img.png') }}" alt="sign-img">
-                            <p style="#780E4F">Director Sign...</p>
+                            <p style="color:#780E4F">Director Sign...</p>
                         </div>
                     </div>
                 </div>

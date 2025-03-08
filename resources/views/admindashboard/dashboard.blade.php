@@ -629,7 +629,7 @@
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <select id="applicant-course-department" name="applicant-course-department" class="form-select shadow-none main-font fze">
-                                                                                <option class="main-font fze">Choose course department</option>
+                                                                                <option selected class="main-font fze">Choose course department</option>
                                                                                 <option value="A+" class="main-font fze">example</option>
                                                                                 <option value="B+" class="main-font fze">example</option>
                                                                             </select>

@@ -761,7 +761,7 @@
                                                                 </form>
                                                             </div>
                                                             <div class="payment-details-form">
-                                                                <form class="payment-details-form-view">
+                                                                <form class="payment-details-form-view" enctype="multipart/form-data">
                                                                     <div class="row">
                                                                         <div class="col-md-12">
                                                                             <div class="card bg-transparent w-100">
@@ -2407,7 +2407,9 @@
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').slideToggle();
             });
-
+            $(document).on('submit', '.payment-details-form-view', function(e){
+                e.preventDefault();
+            });
 
         });
     </script>

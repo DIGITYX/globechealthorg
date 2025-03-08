@@ -587,7 +587,7 @@
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <label for="applicant-caste" class="form-label text-capitalize main-font fze">caste</label>
-                                                                            <select id="applicant-caste" name="applicant-caste" class="form-select shadow-none main-font fze" multiple>
+                                                                            <select id="applicant-caste" name="applicant-caste" class="form-select shadow-none main-font fze">
                                                                                 <option class="main-font fze">Choose caste</option>
                                                                                 <option value="Hindu" class="main-font fze">Sc/St</option>
                                                                                 <option value="Muslim" class="main-font fze">Obc</option>

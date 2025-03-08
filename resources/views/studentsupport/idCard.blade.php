@@ -18,40 +18,40 @@
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-5">
                         <div style="width: 35%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze fw-bold  mb-1 mt-5" style="font-size: 20px;">student name</li>
-                                <li class="text-capitalize fze mb-1">enrollment number</li>
-                                <li class="text-capitalize fze mb-1">d.o.b</li>
-                                <li class="text-capitalize fze mb-1">blood group</li>
-                                <li class="text-capitalize fze mb-4">address</li>
-                                <li class="text-capitalize fze mb-1">course</li>
-                                <li class="text-capitalize fze mb-1">issue date</li>
-                                <li class="text-capitalize fze mb-1">valid upto</li>
+                                <li class="text-capitalize fze  fw-bold  mb-1 mt-5" style="font-size: 20px;">student name</li>
+                                <li class="text-capitalize fze  font-500 mb-1">enrollment number</li>
+                                <li class="text-capitalize fze  font-500 mb-1">d.o.b</li>
+                                <li class="text-capitalize fze  font-500 mb-1">blood group</li>
+                                <li class="text-capitalize fze  font-500 mb-4">address</li>
+                                <li class="text-capitalize fze  font-500 mb-1">course</li>
+                                <li class="text-capitalize fze  font-500 mb-1">issue date</li>
+                                <li class="text-capitalize fze  font-500 mb-1">valid upto</li>
                             </ul>
                         </div>
                         <div style="width: 5%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze fw-bold mt-5" style="font-size: 20px;">:</li>
-                                <li class="text-capitalize fze mb-1">:</li>
-                                <li class="text-capitalize fze mb-1">:</li>
-                                <li class="text-capitalize fze mb-1">:</li>
-                                <li class="text-capitalize fze mb-4">:</li>
-                                <li class="text-capitalize fze mb-1">:</li>
-                                <li class="text-capitalize fze mb-1">:</li>
-                                <li class="text-capitalize fze mb-1">:</li>
+                                <li class="text-capitalize fze  fw-bold mt-5" style="font-size: 20px;">:</li>
+                                <li class="text-capitalize fze  font-500  font-500 mb-1">:</li>
+                                <li class="text-capitalize fze  font-500 mb-1">:</li>
+                                <li class="text-capitalize fze  font-500 mb-1">:</li>
+                                <li class="text-capitalize fze  font-500 mb-4">:</li>
+                                <li class="text-capitalize fze  font-500 mb-1">:</li>
+                                <li class="text-capitalize fze  font-500 mb-1">:</li>
+                                <li class="text-capitalize fze  font-500 mb-1">:</li>
                             </ul>
                         </div>
                         <div style="width: 60%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze mb-1 fw-bold mt-5" style="font-size: 20px;">Shruti pal</li>
-                                <li class="text-capitalize fze mb-1">446998762</li>
-                                <li class="text-capitalize fze mb-1">09/11/1999</li>
-                                <li class="text-capitalize fze mb-1">b+</li>
-                                <li class="text-capitalize fze mb-1">Dhaniakhali,..barasat, chapadali
+                                <li class="text-capitalize fze  font-500 mb-1 fw-bold mt-5" style="font-size: 20px;">Shruti pal</li>
+                                <li class="text-capitalize fze  font-500 mb-1">446998762</li>
+                                <li class="text-capitalize fze  font-500 mb-1">09/11/1999</li>
+                                <li class="text-capitalize fze  font-500 mb-1">b+</li>
+                                <li class="text-capitalize fze  font-500 mb-1">Dhaniakhali,..barasat, chapadali
                                     sonarpur,dumdum.
                                 </li>
-                                <li class="text-capitalize fze mb-1">BCA</li>
-                                <li class="text-capitalize fze mb-1">09/11/29</li>
-                                <li class="text-capitalize fze mb-1">56</li>
+                                <li class="text-capitalize fze  font-500 mb-1">BCA</li>
+                                <li class="text-capitalize fze  font-500 mb-1">09/11/29</li>
+                                <li class="text-capitalize fze  font-500 mb-1">56</li>
                             </ul>
                         </div>
 

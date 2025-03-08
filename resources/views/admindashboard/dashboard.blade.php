@@ -2409,7 +2409,12 @@
             $(document).on('submit', '.payment-details-form-view', function(e) {
                 e.preventDefault();
             });
-
+            $(document).on('submit', '.personal-details-form-show', function(e) {
+                e.preventDefault();
+            });
+            $(document).on('submit', '.academic-details-form-view', function(e) {
+                e.preventDefault();
+            });
         });
     </script>
     @endsection

@@ -587,7 +587,7 @@
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <label for="applicant-caste" class="form-label text-capitalize main-font fze">caste</label>
-                                                                            <select id="applicant-caste" name="applicant-caste" class="form-select shadow-none main-font fze">
+                                                                            <select id="applicant-caste" name="applicant-caste" class="form-select shadow-none main-font fze" multiple>
                                                                                 <option class="main-font fze">Choose caste</option>
                                                                                 <option value="Hindu" class="main-font fze">Sc/St</option>
                                                                                 <option value="Muslim" class="main-font fze">Obc</option>
@@ -2418,7 +2418,7 @@
                 let applicantMobileno = $('#personal-details-form-show #applicant-mobile-no').val();
                 let applicantEmail = $('#personal-details-form-show #applicant-email-id').val();
                 let applicantAAdhaarno = $('#personal-details-form-show #applicant-aadhaar-no').val();
-                let applicantCaste = $('#personal-details-form-show #applicant-caste').val();
+                let applicantCaste = $('#personal-details-form-show #applicant-caste option:selected');
                 let applicantGender = $('#personal-details-form-show #applicant-gender').val();
                 let applicantReligion = $('#personal-details-form-show #applicant-religion').val();
                 let applicantPhysical = $('#personal-details-form-show #applicant-physicallychallenged').val();

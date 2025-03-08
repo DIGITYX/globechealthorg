@@ -575,15 +575,15 @@
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <label for="applicant-mobile-no" class="form-label text-capitalize main-font fze">mobile no.</label>
-                                                                            <input type="text" class="form-control shadow-none main-font fze" id="applicant-mobile-no" name="applicant-mobile-no" placeholder="Enter mobile no.">
+                                                                            <input type="number" class="form-control shadow-none main-font fze" id="applicant-mobile-no" name="applicant-mobile-no" placeholder="Enter mobile no.">
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <label for="applicant-email-id" class="form-label text-capitalize main-font fze">email id</label>
-                                                                            <input type="text" class="form-control shadow-none main-font fze" id="applicant-email-id" name="applicant-email-id" placeholder="Enter email id">
+                                                                            <input type="email" class="form-control shadow-none main-font fze" id="applicant-email-id" name="applicant-email-id" placeholder="Enter email id">
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <label for="applicant-aadhaar-no" class="form-label text-capitalize main-font fze">aadhaar number</label>
-                                                                            <input type="text" class="form-control shadow-none main-font fze" id="applicant-aadhaar-no" name="applicant-aadhaar-no" placeholder="Enter aadhaar number">
+                                                                            <input type="number" class="form-control shadow-none main-font fze" id="applicant-aadhaar-no" name="applicant-aadhaar-no" placeholder="Enter aadhaar number">
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <label for="applicant-caste" class="form-label text-capitalize main-font fze">caste</label>

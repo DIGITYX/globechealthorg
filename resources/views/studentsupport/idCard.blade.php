@@ -64,7 +64,7 @@
                             <p style="color:#780E4F">Director Sign...</p>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center" style="margin-top: 100px;">
+                    <div class="d-flex align-items-center text-capitalize font-500 mb-1 fw-bold" style="margin-top: 100px;">
                         <div style="width: 30%;">
                             <p class="main-font">Head Office Address</p>
                         </div>

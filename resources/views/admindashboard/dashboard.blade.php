@@ -587,15 +587,15 @@
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <label for="applicant-caste" class="form-label text-capitalize main-font fze">caste</label>
-                                                                            <select id="applicant-caste" name="applicant-caste" class="form-select shadow-none main-font fze" aria-label="Default select example">
-                                                                                <option selected class="main-font fze">Choose caste</option>
+                                                                            <select id="applicant-caste" name="applicant-caste" class="form-select shadow-none main-font fze">
+                                                                                <option class="main-font fze">Choose caste</option>
                                                                                 <option value="Hindu" class="main-font fze">Sc/St</option>
                                                                                 <option value="Muslim" class="main-font fze">Obc</option>
                                                                                 <option value="Chirstan" class="main-font fze">Gen</option>
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1 my-2">
-                                                                            <select id="applicant-gender" name="applicant-gender" class="form-select shadow-none main-font fze" aria-label="Default select example">
+                                                                            <select id="applicant-gender" name="applicant-gender" class="form-select shadow-none main-font fze">
                                                                                 <option selected class="main-font fze">Choose gender</option>
                                                                                 <option value="Male" class="main-font fze">Male</option>
                                                                                 <option value="Female" class="main-font fze">Female</option>
@@ -628,8 +628,8 @@
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <select id="applicant-course-department" name="applicant-course-department" class="form-select shadow-none main-font fze" aria-label="Default select example">
-                                                                                <option selected class="main-font fze">Choose course department</option>
+                                                                            <select id="applicant-course-department" name="applicant-course-department" class="form-select shadow-none main-font fze">
+                                                                                <option class="main-font fze">Choose course department</option>
                                                                                 <option value="A+" class="main-font fze">example</option>
                                                                                 <option value="B+" class="main-font fze">example</option>
                                                                             </select>

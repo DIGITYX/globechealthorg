@@ -18,7 +18,7 @@
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-5">
                         <div style="width: 35%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze  main-font  fw-bold  mb-1 mt-5" style="font-size: 20px;">student name</li>
+                                <li class="text-capitalize fze  main-font   fw-bold  mb-1 mt-5" style="font-size: 20px;">student name</li>
                                 <li class="text-capitalize fze  main-font   font-500 mb-1">enrollment number</li>
                                 <li class="text-capitalize fze  main-font   font-500 mb-1">d.o.b</li>
                                 <li class="text-capitalize fze  main-font   font-500 mb-1">blood group</li>
@@ -54,7 +54,6 @@
                                 <li class="text-capitalize fze  main-font   font-500 mb-1">56</li>
                             </ul>
                         </div>
-
                     </div>
                     <div class="d-flex justify-content-center ps-5 align-items-center mt-3">
                         <div class="me-2">
@@ -65,6 +64,21 @@
                             <p style="color:#780E4F">Director Sign...</p>
                         </div>
                     </div>
+                    <div class="container text-center mt-5">
+                        <div class="row">
+                            <div class="col">
+                            Head Office Address 
+                            </div>
+                            <div class="col">
+                               :
+                            </div>
+                            <div class="col">
+                            Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074
+                            </div>
+                        </div>
+                    </div>
+
+
                 </div>
             </div>
         </div>

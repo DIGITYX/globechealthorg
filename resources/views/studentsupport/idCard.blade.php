@@ -18,14 +18,14 @@
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-5">
                         <div style="width: 35%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fw-bold" style="font-size: 20px;">student name</li>
-                                <li class="text-capitalize fze">enrollment number</li>
-                                <li class="text-capitalize fze">d.o.b</li>
-                                <li class="text-capitalize fze">blood group</li>
-                                <li class="text-capitalize fze mb-4">address</li>
-                                <li class="text-capitalize fze">course</li>
-                                <li class="text-capitalize fze">issue date</li>
-                                <li class="text-capitalize fze">valid upto</li>
+                                <li class="text-capitalize fw-bold" style="font-size: 20px mb-1;">student name</li>
+                                <li class="text-capitalize fze mb-4">enrollment number</li>
+                                <li class="text-capitalize fze mb-1">d.o.b</li>
+                                <li class="text-capitalize fze mb-1">blood group</li>
+                                <li class="text-capitalize fze mb-4 mb-1">address</li>
+                                <li class="text-capitalize fze mb-1">course</li>
+                                <li class="text-capitalize fze mb-1">issue date</li>
+                                <li class="text-capitalize fze mb-1">valid upto</li>
                             </ul>
                         </div>
                         <div style="width: 5%;">

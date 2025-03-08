@@ -553,7 +553,7 @@
                                                         </div>
                                                         <div class="col-md-9 ps-2">
                                                             <div class="personal-details-form">
-                                                                <form id="personal-details-form-show" enctype="multipart/form-data">
+                                                                <form id="personal-details-form-show" enctype="multipart/form-data" class="pt-2">
                                                                     @csrf
                                                                     <div class="row">
                                                                         <div class="personal-details-form-show-result"></div>
@@ -2418,7 +2418,7 @@
                 let applicantMobileno = $('#personal-details-form-show #applicant-mobile-no').val();
                 let applicantEmail = $('#personal-details-form-show #applicant-email-id').val();
                 let applicantAAdhaarno = $('#personal-details-form-show #applicant-aadhaar-no').val();
-                let applicantCaste = $('#personal-details-form-show #applicant-caste').find(":selected").val();
+                let applicantCaste = $('#personal-details-form-show #applicant-caste').val();
                 let applicantGender = $('#personal-details-form-show #applicant-gender').val();
                 let applicantReligion = $('#personal-details-form-show #applicant-religion').val();
                 let applicantPhysical = $('#personal-details-form-show #applicant-physicallychallenged').val();

@@ -2418,7 +2418,7 @@
                 let applicantMobileno = $('#personal-details-form-show #applicant-mobile-no').val();
                 let applicantEmail = $('#personal-details-form-show #applicant-email-id').val();
                 let applicantAAdhaarno = $('#personal-details-form-show #applicant-aadhaar-no').val();
-                let applicantCaste = $('#personal-details-form-show #applicant-caste').find(":selected").val();
+                let applicantCaste = $('#personal-details-form-show #applicant-caste').val();
                 let applicantGender = $('#personal-details-form-show #applicant-gender').val();
                 let applicantReligion = $('#personal-details-form-show #applicant-religion').val();
                 let applicantPhysical = $('#personal-details-form-show #applicant-physicallychallenged').val();

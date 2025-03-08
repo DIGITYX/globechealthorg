@@ -553,7 +553,8 @@
                                                         </div>
                                                         <div class="col-md-9 ps-2">
                                                             <div class="personal-details-form">
-                                                                <form class="p-3 rounded-2 shadow-sm" id="personal-details-form-show">
+                                                                <form class="p-3 rounded-2 shadow-sm" id="personal-details-form-show" enctype="multipart/form-data">
+                                                                    @csrf
                                                                     <div class="row">
                                                                         <div class="col-md-6 pe-1">
                                                                             <label for="applicant-first-name" class="form-label text-capitalize main-font fze">first name</label>

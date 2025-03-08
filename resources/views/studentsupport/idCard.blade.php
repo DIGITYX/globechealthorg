@@ -89,7 +89,7 @@
         #student-id-card .student-profile .student-photo {
             height: 25vh;
             width: 25vh;
-            margin-top: 65px;
+            margin-top: 75px;
         }
 
         #student-id-card .stamp-img {

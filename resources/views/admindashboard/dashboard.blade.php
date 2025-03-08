@@ -2436,6 +2436,7 @@
                     </div>
                     
                     `);
+                    return;
                 }
             });
             $(document).on('submit', '.academic-details-form-view', function(e) {

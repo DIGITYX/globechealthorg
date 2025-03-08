@@ -2413,7 +2413,7 @@
                 e.preventDefault();
                 function PersonalDetailsValidation(FormInputId)
                 {
-                    let Indput = $('#dashboard .online-application-view-data .personal-details-form-show').find(FormInputId).val().trim();
+                    let Indput = $('#dashboard .online-application-view-data .personal-details-form-show').find(FormInputId).val();
                     if(Indput == ''){
                         alert('Please fill the required field');
                     }

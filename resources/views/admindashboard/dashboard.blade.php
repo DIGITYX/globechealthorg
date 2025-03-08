@@ -653,7 +653,8 @@
                                                                 </form>
                                                             </div>
                                                             <div class="academic-details-form">
-                                                                <form class="academic-details-form-view">
+                                                                <form class="academic-details-form-view" enctype="multipart/form-data">
+                                                                    @csrf
                                                                     <div class="row align-items-baseline">
                                                                         <div class="col-md-6 pe-1">
                                                                             <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center class-tenthdetails">
@@ -758,6 +759,7 @@
                                                                             </div>
                                                                         </div>
                                                                     </div>
+                                                                    <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize">save & next</button>
                                                                 </form>
                                                             </div>
                                                             <div class="payment-details-form">

@@ -57,10 +57,10 @@
 
                     </div>
                     <div class="d-flex justify-content-center ps-5 align-items-center mt-3">
-                        <div class="me-1">
+                        <div class="me-1 mt-5">
                             <img class="stamp-img" src="{{ asset('assets/images/stamp.png') }}" alt="stamp-img">
                         </div>
-                        <div class="ms-1">
+                        <div class="ms-1 mt-5">
                             <img class="sign-img" src="{{ asset('assets/images/sign-img.png') }}" alt="sign-img">
                             <p style="#780E4F">Director Sign...</p>
                         </div>

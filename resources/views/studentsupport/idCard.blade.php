@@ -72,7 +72,7 @@
                             <p class="main-font">:</p>
                         </div>
                         <div style="width: 65%;">
-                            <p class="main-font">Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074</p>
+                            <p class="main-font text-center">Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074</p>
                         </div>
                     </div>
                 </div>

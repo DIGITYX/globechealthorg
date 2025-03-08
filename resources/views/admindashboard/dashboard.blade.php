@@ -553,7 +553,7 @@
                                                         </div>
                                                         <div class="col-md-9 ps-2">
                                                             <div class="personal-details-form">
-                                                                <form id="personal-details-form-show" enctype="multipart/form-data">
+                                                                <form id="personal-details-form-show" enctype="multipart/form-data" class="pt-2">
                                                                     @csrf
                                                                     <div class="row">
                                                                         <div class="personal-details-form-show-result"></div>

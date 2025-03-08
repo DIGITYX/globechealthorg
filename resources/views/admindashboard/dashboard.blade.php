@@ -594,7 +594,6 @@
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-gender" class="form-label text-capitalize main-font fze">gender</label>
                                                                             <select id="applicant-gender" name="applicant-gender" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose gender</option>
                                                                                 <option value="Male" class="main-font fze">Male</option>
@@ -603,7 +602,6 @@
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-religion" class="form-label text-capitalize main-font fze">religion</label>
                                                                             <select id="applicant-religion" name="applicant-religion" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose religion</option>
                                                                                 <option value="Hindu" class="main-font fze">Hindu</option>
@@ -613,7 +611,6 @@
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-physicallychallenged" class="form-label text-capitalize main-font fze">physically challenged</label>
                                                                             <select id="applicant-physicallychallenged" name="applicant-physicallychallenged" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose an option</option>
                                                                                 <option value="Yes" class="main-font fze">Yes</option>
@@ -621,7 +618,6 @@
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-blood-grp" class="form-label text-capitalize main-font fze">blood group</label>
                                                                             <select id="applicant-blood-grp" name="applicant-blood-grp" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose blood group</option>
                                                                                 <option value="A+" class="main-font fze">A+</option>
@@ -631,7 +627,6 @@
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-course-department" class="form-label text-capitalize main-font fze">course department</label>
                                                                             <select id="applicant-course-department" name="applicant-course-department" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose course department</option>
                                                                                 <option value="A+" class="main-font fze">example</option>
@@ -639,7 +634,6 @@
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-nationality" class="form-label text-capitalize main-font fze">nationality</label>
                                                                             <select id="applicant-nationality" name="applicant-nationality" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose nationality</option>
                                                                                 <option value="A+" class="main-font fze">example</option>

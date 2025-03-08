@@ -637,8 +637,9 @@
                                                                         <div class="col-md-6 ps-1">
                                                                             <select id="applicant-nationality" name="applicant-nationality" class="form-select shadow-none main-font fze">
                                                                                 <option selected class="main-font fze">Choose nationality</option>
-                                                                                <option value="indian" class="main-font fze">Indian</option>
-                                                                                <option value="B+" class="main-font fze">example</option>
+                                                                                <option value="Indian" class="main-font fze">Indian</option>
+                                                                                <option value="Nepal" class="main-font fze">Nepal</option>
+                                                                                <option value="Bangladesh" class="main-font fze">Bangladesh</option>
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-12 ps-1">

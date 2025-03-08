@@ -64,15 +64,15 @@
                             <p style="color:#780E4F">Director Sign...</p>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center" style="margin-top: 100px; color:#780000">
-                        <div style="width: 35%" ;>
-                            <p>Head Office Address</p>
+                    <div class="d-flex align-items-center" style="margin-top: 100px;">
+                        <div style="width: 30%;">
+                            <p class="main-font">Head Office Address</p>
                         </div>
-                        <div style="width: 5%" ;>
-                            <p>:</p>
+                        <div style="width: 5%;">
+                            <p class="main-font">:</p>
                         </div>
-                        <div style="width: 60%" ;>
-                            <p>Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074</p>
+                        <div style="width: 65%;">
+                            <p class="main-font">Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074</p>
                         </div>
                     </div>
                 </div>

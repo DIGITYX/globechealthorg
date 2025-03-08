@@ -810,7 +810,7 @@
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <button type="submit" class="text-capitalize fze main-font btn btn-outline-success shadow-none">save</button>
+                                                                    <button type="submit" class="text-capitalize fze float-end mt-2 btn btn-outline-success shadow-none">save</button>
                                                                 </form>
                                                             </div>
                                                         </div>

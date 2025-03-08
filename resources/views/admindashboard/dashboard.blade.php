@@ -593,7 +593,7 @@
                                                                                 <option value="Chirstan" class="main-font fze">Gen</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-6 ps-1">
+                                                                        <div class="col-md-6 ps-1 my-2">
                                                                             <select id="applicant-gender" name="applicant-gender" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose gender</option>
                                                                                 <option value="Male" class="main-font fze">Male</option>
@@ -601,7 +601,7 @@
                                                                                 <option value="Others" class="main-font fze">Others</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-6 ps-1">
+                                                                        <div class="col-md-6 ps-1 my-2">
                                                                             <select id="applicant-religion" name="applicant-religion" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose religion</option>
                                                                                 <option value="Hindu" class="main-font fze">Hindu</option>
@@ -610,14 +610,14 @@
                                                                                 <option value="Others" class="main-font fze">Others</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-6 ps-1">
+                                                                        <div class="col-md-6 ps-1 mb-2">
                                                                             <select id="applicant-physicallychallenged" name="applicant-physicallychallenged" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose an option</option>
                                                                                 <option value="Yes" class="main-font fze">Yes</option>
                                                                                 <option value="No" class="main-font fze">No</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-6 ps-1">
+                                                                        <div class="col-md-6 ps-1 mb-2">
                                                                             <select id="applicant-blood-grp" name="applicant-blood-grp" class="form-select shadow-none main-font fze" aria-label="Default select example">
                                                                                 <option selected class="main-font fze">Choose blood group</option>
                                                                                 <option value="A+" class="main-font fze">A+</option>

@@ -66,7 +66,7 @@
                     </div>
                     <div class="d-flex align-items-center">
                         <div>
-                           <p style="width: 20%;">Head Office Address</p>
+                           <p style="width: 10%;">Head Office Address</p>
                         </div>
                         <div>
                             <p style="width: 10%;">:</p>

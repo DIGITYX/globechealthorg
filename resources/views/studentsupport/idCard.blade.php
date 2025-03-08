@@ -19,7 +19,7 @@
                         <div style="width: 35%;">
                             <ul class="ps-0">
                                 <li class="text-capitalize fw-bold" style="font-size: 20px mb-1;">student name</li>
-                                <li class="text-capitalize fze mb-4">enrollment number</li>
+                                <li class="text-capitalize fze mb-1">enrollment number</li>
                                 <li class="text-capitalize fze mb-1">d.o.b</li>
                                 <li class="text-capitalize fze mb-1">blood group</li>
                                 <li class="text-capitalize fze mb-4 mb-1">address</li>

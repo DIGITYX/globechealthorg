@@ -64,17 +64,15 @@
                             <p style="color:#780E4F">Director Sign...</p>
                         </div>
                     </div>
-                    <div class=" ">
-                        <div class="row">
-                            <div class="col">
-                                Head Office Address
-                            </div>
-                            <div class="col">
-                                :
-                            </div>
-                            <div class="col">
-                                Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074
-                            </div>
+                    <div class="d-flex align-items-center">
+                        <div style="width: 20%;">
+                            Head Office Address
+                        </div>
+                        <div style="width: 20%;">
+                            :
+                        </div>
+                        <div style="width: 20%";>
+                            Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074
                         </div>
                     </div>
                 </div>

@@ -18,7 +18,7 @@
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-5">
                         <div style="width: 35%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize fze  main-font  fw-bold  mb-1 mt-5" style="font-size: 20px;">student name</li>
+                                <li class="text-capitalize fze  main-font   fw-bold  mb-1 mt-5" style="font-size: 20px;">student name</li>
                                 <li class="text-capitalize fze  main-font   font-500 mb-1">enrollment number</li>
                                 <li class="text-capitalize fze  main-font   font-500 mb-1">d.o.b</li>
                                 <li class="text-capitalize fze  main-font   font-500 mb-1">blood group</li>
@@ -54,7 +54,6 @@
                                 <li class="text-capitalize fze  main-font   font-500 mb-1">56</li>
                             </ul>
                         </div>
-
                     </div>
                     <div class="d-flex justify-content-center ps-5 align-items-center mt-3">
                         <div class="me-2">
@@ -65,10 +64,20 @@
                             <p style="color:#780E4F">Director Sign...</p>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-sm-8">col-sm-8</div>
-                        <div class="col-sm-4">col-sm-4</div>
+                    <div class="container text-center">
+                        <div class="row">
+                            <div class="col">
+                                Column
+                            </div>
+                            <div class="col">
+                                Column
+                            </div>
+                            <div class="col">
+                                Column
+                            </div>
+                        </div>
                     </div>
+
 
                 </div>
             </div>

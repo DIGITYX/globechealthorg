@@ -56,11 +56,11 @@
                         </div>
 
                     </div>
-                    <div class="d-flex justify-content-center ps-5 align-items-center">
-                        <div class="me-2 mt-5">
+                    <div class="d-flex justify-content-center ps-5 align-items-center mt-3">
+                        <div class="me-2">
                             <img class="stamp-img" src="{{ asset('assets/images/stamp.png') }}" alt="stamp-img">
                         </div>
-                        <div class="ms-1 mt-5">
+                        <div class="ms-1">
                             <img class="sign-img" src="{{ asset('assets/images/sign-img.png') }}" alt="sign-img">
                             <p style="color:#780E4F">Director Sign...</p>
                         </div>

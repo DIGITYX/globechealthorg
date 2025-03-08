@@ -762,6 +762,7 @@
                                                             </div>
                                                             <div class="payment-details-form">
                                                                 <form class="payment-details-form-view" enctype="multipart/form-data">
+                                                                    @csrf
                                                                     <div class="row">
                                                                         <div class="col-md-12">
                                                                             <div class="card bg-transparent w-100">

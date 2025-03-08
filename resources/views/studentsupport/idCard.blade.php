@@ -65,14 +65,14 @@
                         </div>
                     </div>
                     <div class="d-flex align-items-center">
-                        <div>
-                           <p style="width: 10%;">Head Office Address</p>
+                        <div style="width: 20%;">
+                           <p>Head Office Address</p>
                         </div>
-                        <div>
-                            <p style="width: 10%;">:</p>
+                        <div style="width: 10%;">
+                            <p>:</p>
                         </div>
-                        <div>
-                            <p style="width: 70%";>Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074</p>
+                        <div style="width: 70%";>
+                            <p>Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074</p>
                         </div>
                     </div>
                 </div>

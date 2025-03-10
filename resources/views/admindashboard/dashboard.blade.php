@@ -620,7 +620,7 @@
                                                                         </div>
                                                                         <div class="col-md-6 ps-1 mb-2">
                                                                             <select id="applicant-physicallychallenged" name="applicant-physicallychallenged" class="form-select shadow-none main-font fze">
-                                                                                <option value="" class="main-font fze">Choose an option</option>
+                                                                                <option value="" class="main-font fze">Physically challenged</option>
                                                                                 <option value="Yes" class="main-font fze">Yes</option>
                                                                                 <option value="No" class="main-font fze">No</option>
                                                                             </select>

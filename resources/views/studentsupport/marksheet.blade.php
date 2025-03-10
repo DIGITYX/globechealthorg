@@ -3,7 +3,7 @@
         <div class="container w-50 h-100">
             <div class="card">
                 <div class="card-body">
-                    
+
                 </div>
             </div>
         </div>
@@ -11,14 +11,15 @@
     @section('extracss')
     <style>
         #student-marksheet {
-            height: 100vh;
+            height: 1225px;
         }
 
-        #student-marksheet .container .card{
+        #student-marksheet .container .card {
             background-image: url("{{ asset('assets/images/marksheet.png') }}");
             background-repeat: no-repeat;
-            width: 100%;
-            height: 100px;        
+            height: 297mm;
+            width: 210mm;
+            border: 0;
             border-radius: 0;
         }
     </style>

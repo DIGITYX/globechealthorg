@@ -18,7 +18,7 @@
             background-image: url("{{ asset('assets/images/marksheet.png') }}");
             background-repeat: no-repeat;
             width: 100%;
-        
+            height: 100%;        
             border-radius: 0;
         }
     </style>

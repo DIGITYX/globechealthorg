@@ -1,5 +1,14 @@
 <x-DefaultLayout>
-    <section id="marksheet">
-        
+    <section id="student-marksheet">
+        <div class="container w-50 h-100 bg-dark">
+            
+        </div>
     </section>
+    @section('extracss')
+    <style>
+        #student-marksheet {
+            height: 100vh;
+        }
+    </style>
+    @endsection
 </x-DefaultLayout>

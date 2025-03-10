@@ -588,7 +588,7 @@
                                                                         <div class="col-md-6 ps-1">
                                                                             <label for="applicant-caste" class="form-label text-capitalize main-font fze">caste</label>
                                                                             <select id="applicant-caste" name="applicant-caste" class="form-select shadow-none main-font fze">
-                                                                                <option value="" class="main-font fze">Choose caste</option>
+                                                                                <option value="" class="main-font fze">Choose category</option>
                                                                                 <option value="Unreversed" class="main-font fze">Unreversed</option>
                                                                                 <option value="SC" class="main-font fze">Sc</option>
                                                                                 <option value="ST" class="main-font fze">ST</option>

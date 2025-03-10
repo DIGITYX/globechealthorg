@@ -722,25 +722,54 @@ class AdminController extends Controller
 
     public function AddStudentPersonalDetails(Request $request)
     {
-        $getData = $request->validate([
-            'applicant-first-name' => 'required|min:2',
-            'applicant-last-name' => 'required|min:2',
-            'applicant-father-name' => 'required|min:2',
-            'applicant-mother-name' => 'required|min:2',
-            'applicant-mobile-no' => 'required|numeric|min:10',
-            'applicant-email-id' => 'required|email',
-            'applicant-aadhaar-no' => 'required|numeric',
-            'applicant-caste' => 'required',
-            'applicant-gender' => 'required',
-            'applicant-religion' => 'required',
-            'applicant-physicallychallenged' => 'required',
-            'applicant-blood-grp' => 'required',
-            'applicant-course-department' => 'required',
-            'applicant-nationality' => 'required',
-            'applicant-address' => 'required',
-        ]);
+        $getData = $request->validate(
+            [
+                'applicant-first-name' => 'required|min:2',
+                'applicant-last-name' => 'required|min:2',
+                'applicant-father-name' => 'required|min:2',
+                'applicant-mother-name' => 'required|min:2',
+                'applicant-mobile-no' => 'required|numeric|min:10',
+                'applicant-email-id' => 'required|email',
+                'applicant-aadhaar-no' => 'required|numeric',
+                'applicant-caste' => 'required',
+                'applicant-gender' => 'required',
+                'applicant-religion' => 'required',
+                'applicant-physicallychallenged' => 'required',
+                'applicant-blood-grp' => 'required',
+                'applicant-course-department' => 'required',
+                'applicant-nationality' => 'required',
+                'applicant-address' => 'required',
+            ],
+            [
+                'applicant-first-name.required' => 'Please enter your first name.',
+                'applicant-first-name.min' => 'First name should be at least 2 characters.',
+                'applicant-last-name.required' => 'Please enter your last name.',
+                'applicant-last-name.min' => 'Last name should be at least 2 characters.',
+                'applicant-father-name.required' => 'Please enter your father name.',
+                'applicant-father-name.min' => 'Father name should be at least 2 characters.',
+                'applicant-mother-name.required' => 'Please enter your mother name.',
+                'applicant-mother-name.min' => 'Mother name should be at least 2 characters.',
+                'applicant-mobile-no.required' => 'Please enter your mobile number.',
+                'applicant-mobile-no.numeric' => 'Mobile number should be numeric.',
+                'applicant-mobile-no.min' => 'Mobile number should be at least 10 digits.',
+                'applicant-email-id.required' => 'Please enter your email id.',
+                'applicant-email-id.email' => 'Invalid email id.',
+                'applicant-aadhaar-no.required' => 'Please enter your aadhaar number.',
+                'applicant-aadhaar-no.numeric' => 'Aadhaar number should be numeric.',
+                'applicant-caste.required' => 'Please select your caste.',
+                'applicant-gender.required' => 'Please select your gender.',
+                'applicant-religion.required' => 'Please select your religion.',
+                'applicant-physicallychallenged.required' => 'Please select your physically challenged status.',
+                'applicant-blood-grp.required' => 'Please select your blood group.',
+                'applicant-course-department.required' => 'Please select your course department.',
+                'applicant-nationality.required' => 'Please select your nationality.',
+                'applicant-address.required' => 'Please enter your address.',
+            ]
+        );
 
-        dump($getData);
+        $matchData = [
+
+        ];
     }
 
     public function destroy(Request $request)

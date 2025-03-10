@@ -17,7 +17,8 @@
         #student-marksheet .container .card{
             background-image: url("{{ asset('assets/images/marksheet.png') }}");
             background-repeat: no-repeat;
-            /* height: 100%; */
+            height: 50px;
+        
             border-radius: 0;
         }
     </style>

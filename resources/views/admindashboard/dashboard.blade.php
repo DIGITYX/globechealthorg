@@ -2412,7 +2412,6 @@
                 e.preventDefault();
             });
             $(document).on('submit', '#personal-details-form-show', function(e) {
-                e.preventDefault();
                 let applicantName = $('#personal-details-form-show #applicant-first-name').val();
                 let applicantFatherName = $('#personal-details-form-show #applicant-father-name').val();
                 let applicantMotherName = $('#personal-details-form-show #applicant-mother-name').val();

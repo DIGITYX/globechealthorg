@@ -11,7 +11,20 @@ class StudentPersonalDetails extends Model
     public $table = 'studentpersonaldetails';
     public $timestamps = false;
     protected $fillable = [
-        'partner_name',
-        'partner_img',
+        'applicant-first-name',
+        'applicant-last-name',
+        'applicant-father-name',
+        'applicant-mother-name',
+        'applicant-mobile-no',
+        'applicant-email-id',
+        'applicant-aadhaar-no',
+        'applicant-caste',
+        'applicant-gender',
+        'applicant-religion',
+        'applicant-physicallychallenged',
+        'applicant-blood-grp',
+        'applicant-course-department',
+        'applicant-nationality',
+        'applicant-address'
     ];
 }

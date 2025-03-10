@@ -9,6 +9,7 @@ use App\Models\LandingContents;
 use App\Models\MemberContent;
 use App\Models\NoticeContent;
 use App\Models\PlacementpartnerContent;
+use App\Models\StudentPersonalDetails;
 use App\Models\YoutubeContent;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -767,9 +768,11 @@ class AdminController extends Controller
             ]
         );
 
-        $matchData = [
-
-        ];
+        StudentPersonalDetails::create($getData);
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Student details added successfully!'
+        ]);
     }
 
     public function destroy(Request $request)

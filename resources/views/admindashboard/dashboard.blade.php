@@ -2431,10 +2431,10 @@
                 if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantAddress == "") {
                     $('#personal-details-form-show .personal-details-form-show-result').html(`
                     
-                    <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
-                        <strong>All fields are required!</strong>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
+                        <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
+                            <strong>All fields are required!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
                     
                     `);
                     return;
@@ -2442,6 +2442,7 @@
 
                 $.post({
                     url: "{{ route('add-student-personal-details') }}",
+                
                 });
             });
             $(document).on('submit', '.academic-details-form-view', function(e) {

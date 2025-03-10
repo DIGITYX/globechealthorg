@@ -3,10 +3,11 @@
         <div class="container w-50 h-100">
             <div class="card">
                 <div class="card-body">
-                    <div>
+                    <div class="d-flex justify-content-between align-items-center">
                         <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
                         <h5>GLOBE ALLIED</h5>
                         <p>HEALTHCARE SKILL COUNCIL</p>
+                        <h3>Sr No. : 57003</h3>
                     </div>
                 </div>
             </div>

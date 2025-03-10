@@ -9,7 +9,7 @@
                             <h5>GLOBE ALLIED</h5>
                             <p>HEALTHCARE SKILL COUNCIL</p>
                         </div>
-                        <h3>Sr No. : 57003</h3>
+                        <p>Sr No. : 57003</p>
                     </div>
                 </div>
             </div>

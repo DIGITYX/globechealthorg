@@ -17,8 +17,8 @@
             background-image: url("{{ asset('assets/images/marksheet.png') }}");
             background-repeat: no-repeat;
             height: 297mm;  
-                            
-            /* border-radius: 0; */
+            border: 0;               
+            border-radius: 0;
         }
     </style>
     @endsection

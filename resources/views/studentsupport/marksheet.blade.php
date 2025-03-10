@@ -4,7 +4,9 @@
             <div class="card">
                 <div class="card-body">
                     <div>
-                        <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="">
+                        <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
+                        <h5>GLOBE ALLIED</h5>
+                        <p>HEALTHCARE SKILL COUNCIL</p>
                     </div>
                 </div>
             </div>

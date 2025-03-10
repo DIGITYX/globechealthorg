@@ -15,6 +15,9 @@
         #student-marksheet {
             height: 1225px;
         }
+        #student-marksheet .website-logo{
+            width: 100px;
+        }
 
         #student-marksheet .container .card {
             height: 297mm;

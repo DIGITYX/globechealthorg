@@ -1,6 +1,6 @@
 <x-DefaultLayout>
     <section id="student-marksheet">
-        <div class="container">
+        <div class="container w-100 h-100">
             <div class="bg-dark">
 
             </div>

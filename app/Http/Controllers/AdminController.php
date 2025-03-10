@@ -722,10 +722,25 @@ class AdminController extends Controller
 
     public function AddStudentPersonalDetails(Request $request)
     {
-        dump($request);
-        // $getData = $request->validate([
-        //     'applicant-first-name' => 'required|min:2',
-        // ]);
+        $getData = $request->validate([
+            'applicant-first-name' => 'required|min:2',
+            'applicant-last-name' => 'required|min:2',
+            'applicant-father-name' => 'required|min:2',
+            'applicant-mother-name' => 'required|min:2',
+            'applicant-mobile-no' => 'required|numeric|min:10',
+            'applicant-email-id' => 'required|email',
+            'applicant-aadhaar-no' => 'required|numeric',
+            'applicant-caste' => 'required',
+            'applicant-gender' => 'required',
+            'applicant-religion' => 'required',
+            'applicant-physicallychallenged' => 'required',
+            'applicant-blood-grp' => 'required',
+            'applicant-course-department' => 'required',
+            'applicant-nationality' => 'required',
+            'applicant-address' => 'required',
+        ]);
+
+        dump($getData);
     }
 
     public function destroy(Request $request)

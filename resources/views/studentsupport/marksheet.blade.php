@@ -15,12 +15,15 @@
         }
 
         #student-marksheet .container .card {
-            background-image: url("{{ asset('assets/images/marksheet.png') }}");
-            background-repeat: no-repeat;
             height: 297mm;
             width: 210mm;
             border: 0;
             border-radius: 0;
+        }
+
+        #student-marksheet .container .card .card-body {
+            background-image: url("{{ asset('assets/images/marksheet.png') }}");
+            background-repeat: no-repeat;
         }
     </style>
     @endsection

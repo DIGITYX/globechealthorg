@@ -5,8 +5,10 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
-                        <h5>GLOBE ALLIED</h5>
-                        <p>HEALTHCARE SKILL COUNCIL</p>
+                        <div>
+                            <h5>GLOBE ALLIED</h5>
+                            <p>HEALTHCARE SKILL COUNCIL</p>
+                        </div>
                         <h3>Sr No. : 57003</h3>
                     </div>
                 </div>

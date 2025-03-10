@@ -589,9 +589,11 @@
                                                                             <label for="applicant-caste" class="form-label text-capitalize main-font fze">caste</label>
                                                                             <select id="applicant-caste" name="applicant-caste" class="form-select shadow-none main-font fze">
                                                                                 <option value="" class="main-font fze">Choose caste</option>
-                                                                                <option value="Hindu" class="main-font fze">Sc/St</option>
-                                                                                <option value="Muslim" class="main-font fze">Obc</option>
-                                                                                <option value="Chirstan" class="main-font fze">Gen</option>
+                                                                                <option value="Unreversed" class="main-font fze">Unreversed</option>
+                                                                                <option value="SC" class="main-font fze">Sc</option>
+                                                                                <option value="ST" class="main-font fze">ST</option>
+                                                                                <option value="OBC" class="main-font fze">OBC</option>
+                                                                                <option value="Economically Weaker Section" class="main-font fze">Economically Weaker Section</option>
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1 my-2">

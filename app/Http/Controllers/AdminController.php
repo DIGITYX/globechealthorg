@@ -720,6 +720,14 @@ class AdminController extends Controller
         }
     }
 
+    public function AddStudentPersonalDetails(Request $request)
+    {
+        dump($request);
+        // $getData = $request->validate([
+        //     'applicant-first-name' => 'required|min:2',
+        // ]);
+    }
+
     public function destroy(Request $request)
     {
         Auth::guard('admin')->logout();

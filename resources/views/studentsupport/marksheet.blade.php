@@ -12,7 +12,7 @@
         #student-marksheet .container{
             background-image: url("{{ asset('assets/images/marksheet.png') }}");
             background-repeat: no-repeat;
-            height: 210mm;
+            height: 100;
             border-radius: 0;
         }
     </style>

@@ -15,8 +15,9 @@
         #student-marksheet {
             height: 1225px;
         }
-        #student-marksheet .website-logo{
-            height: 93px;
+
+        #student-marksheet .website-logo {
+            height: 95px;
         }
 
         #student-marksheet .container .card {
@@ -28,9 +29,9 @@
 
         #student-marksheet .container .card .card-body {
             background-image: url(" {{ asset('assets/images/marksheet.png') }}");
-                            background-repeat: no-repeat;
-                            background-size: contain;
-                            }
-                            </style>
-                        @endsection
+            background-repeat: no-repeat;
+            background-size: contain;
+        }
+    </style>
+    @endsection
 </x-DefaultLayout>

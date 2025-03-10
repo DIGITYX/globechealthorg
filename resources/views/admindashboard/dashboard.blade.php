@@ -2442,7 +2442,7 @@
 
                 $.post({
                     url: "{{ route('add-student-personal-details') }}",
-                
+
                 });
             });
             $(document).on('submit', '.academic-details-form-view', function(e) {

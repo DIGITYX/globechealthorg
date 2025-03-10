@@ -566,11 +566,11 @@
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-last-name" name="applicant-last-name" placeholder="Enter last name">
                                                                         </div>
                                                                         <div class="col-md-6 pe-1">
-                                                                            <label for="applicant-father-name" class="form-label text-capitalize main-font fze">father name</label>
+                                                                            <label for="applicant-father-name" class="form-label text-capitalize main-font fze">father's name</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-father-name" name="applicant-father-name" placeholder="Enter father name">
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-mother-name" class="form-label text-capitalize main-font fze">mother name</label>
+                                                                            <label for="applicant-mother-name" class="form-label text-capitalize main-font fze">mother's name</label>
                                                                             <input type="text" class="form-control shadow-none main-font fze" id="applicant-mother-name" name="applicant-mother-name" placeholder="Enter mother name">
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">

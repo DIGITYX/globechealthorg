@@ -553,7 +553,7 @@
                                                         </div>
                                                         <div class="col-md-9 ps-2">
                                                             <div class="personal-details-form">
-                                                                <form action="{{ route('add-student-personal-details') }}" method="POST"  id="personal-details-form-show" enctype="multipart/form-data" class="pt-2">
+                                                                <form action="{{ route('add-student-personal-details') }}" method="POST" id="personal-details-form-show" enctype="multipart/form-data" class="pt-2">
                                                                     @csrf
                                                                     <div class="row">
                                                                         <div class="personal-details-form-show-result"></div>
@@ -2412,6 +2412,7 @@
                 e.preventDefault();
             });
             $(document).on('submit', '#personal-details-form-show', function(e) {
+                e.preventDefault();
                 let applicantName = $('#personal-details-form-show #applicant-first-name').val();
                 let applicantFatherName = $('#personal-details-form-show #applicant-father-name').val();
                 let applicantMotherName = $('#personal-details-form-show #applicant-mother-name').val();
@@ -2440,7 +2441,45 @@
                     return;
                 }
 
-                
+                $.post({
+                    url: "{{ route('add-student-personal-details') }}",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#personal-details-form-show').find('.personal-details-form-show-result').html(`
+                            
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+                            fetchCampusContent();
+                        }
+
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#personal-details-form-show').find('.personal-details-form-show-result').html(`
+                        
+                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                            <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        
+                        `);
+                    }
+                });
+
+
             });
             $(document).on('submit', '.academic-details-form-view', function(e) {
                 e.preventDefault();

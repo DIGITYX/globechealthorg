@@ -1,6 +1,6 @@
 <x-DefaultLayout>
     <section id="student-marksheet">
-        <div class="container w-50 h-100 bg-dark">
+        <div class="container w-50 h-100">
             
         </div>
     </section>
@@ -10,7 +10,7 @@
             height: 100vh;
         }
         #student-marksheet .container{
-            background-image: url("{{ asset('assets/images/id-card-bg.png') }}");
+            background-image: url("{{ asset('assets/images/marksheet.png') }}");
             background-repeat: no-repeat;
             height: 100%;
             border-radius: 0px;

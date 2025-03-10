@@ -553,7 +553,7 @@
                                                         </div>
                                                         <div class="col-md-9 ps-2">
                                                             <div class="personal-details-form">
-                                                                <form id="personal-details-form-show" enctype="multipart/form-data" class="pt-2">
+                                                                <form action="{{ route('add-student-personal-details') }}" method="POST"  id="personal-details-form-show" enctype="multipart/form-data" class="pt-2">
                                                                     @csrf
                                                                     <div class="row">
                                                                         <div class="personal-details-form-show-result"></div>
@@ -2441,27 +2441,7 @@
                     return;
                 }
 
-                $.post({
-                    url: "{{ route('add-student-personal-details') }}",
-                    data: FormData,
-                    processData: false,
-                    contentType: false,
-                    success: function(response) {
-                        if (response.status == 'success') {
-                            $('#personal-details-form-show').find('.personal-details-form-show-result').html(`
-                            
-                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
-                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
-                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-                            
-                            `);
-                        }
-                    },
-                    error: function(xhr, status, error) {
-
-                    }
-                });
+                
             });
             $(document).on('submit', '.academic-details-form-view', function(e) {
                 e.preventDefault();

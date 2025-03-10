@@ -2427,6 +2427,7 @@
                 let applicantCourseDepartment = $('#personal-details-form-show #applicant-course-department').val();
                 let applicantNationality = $('#personal-details-form-show #applicant-nationality').val();
                 let applicantAddress = $('#personal-details-form-show #applicant-address').val();
+                let formData = new FormData(this);
 
                 if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantAddress == "") {
                     $('#personal-details-form-show .personal-details-form-show-result').html(`
@@ -2442,7 +2443,24 @@
 
                 $.post({
                     url: "{{ route('add-student-personal-details') }}",
+                    data: FormData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#personal-details-form-show').find('.personal-details-form-show-result').html(`
+                            
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+                        }
+                    },
+                    error: function(xhr, status, error) {
 
+                    }
                 });
             });
             $(document).on('submit', '.academic-details-form-view', function(e) {

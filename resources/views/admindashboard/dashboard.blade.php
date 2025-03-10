@@ -610,6 +610,9 @@
                                                                                 <option value="Hindu" class="main-font fze">Hindu</option>
                                                                                 <option value="Muslim" class="main-font fze">Muslim</option>
                                                                                 <option value="Chirstan" class="main-font fze">Chirstan</option>
+                                                                                <option value="Sikh" class="main-font fze">Sikh</option>
+                                                                                <option value="Jain" class="main-font fze">Jain</option>
+                                                                                <option value="Buddhist" class="main-font fze">Buddhist</option>
                                                                                 <option value="Others" class="main-font fze">Others</option>
                                                                             </select>
                                                                         </div>

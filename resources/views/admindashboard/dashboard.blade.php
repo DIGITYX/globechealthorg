@@ -2456,7 +2456,6 @@
                             </div>
                             
                             `);
-                            fetchCampusContent();
                         }
 
                     },

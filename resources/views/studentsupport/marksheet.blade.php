@@ -3,7 +3,9 @@
         <div class="container w-50 h-100">
             <div class="card">
                 <div class="card-body">
-
+                    <div>
+                        <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="">
+                    </div>
                 </div>
             </div>
         </div>
@@ -22,10 +24,10 @@
         }
 
         #student-marksheet .container .card .card-body {
-            background-image: url("{{ asset('assets/images/marksheet.png') }}");
-            background-repeat: no-repeat;
-            background-size: contain;
-        }
-    </style>
-    @endsection
+            background-image: url(" {{ asset('assets/images/marksheet.png') }}");
+                            background-repeat: no-repeat;
+                            background-size: contain;
+                            }
+                            </style>
+                        @endsection
 </x-DefaultLayout>

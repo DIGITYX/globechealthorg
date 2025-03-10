@@ -11,7 +11,7 @@
     @section('extracss')
     <style>
         #student-marksheet {
-            height: 100vh;
+            height: 773px;
         }
         #student-marksheet .container .card{
             background-image: url("{{ asset('assets/images/marksheet.png') }}");

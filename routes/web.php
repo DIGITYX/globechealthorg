@@ -78,6 +78,7 @@ Route::controller(AboutUsController::class)->group(function () {
     Route::get('career-opportunities', 'CareersOpportunities')->name('career-opportunity');
     Route::get('admission-form-2', 'admissionFormtwo');
     Route::get('id-card', 'idCard');
+    Route::get('marksheet', 'marksheet');
 });
 
 

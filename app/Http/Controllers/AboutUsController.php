@@ -65,4 +65,8 @@ class AboutUsController extends Controller
     {
         return view('studentsupport.idCard');
     }
+    public function marksheet()
+    {
+        return view('studentsupport.marksheet');
+    }
 }

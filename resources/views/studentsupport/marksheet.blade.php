@@ -1,7 +1,7 @@
 <x-DefaultLayout>
     <section id="student-marksheet">
         <div class="container w-50 h-100">
-            <div class="card h-100">
+            <div class="card">
                 <div class="card-body">
                     
                 </div>
@@ -16,8 +16,9 @@
         #student-marksheet .container .card{
             background-image: url("{{ asset('assets/images/marksheet.png') }}");
             background-repeat: no-repeat;
-            width: 100%;                  
-            border-radius: 0;
+            height: 297mm;  
+                            
+            /* border-radius: 0; */
         }
     </style>
     @endsection

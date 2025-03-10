@@ -654,6 +654,7 @@
                                                                 <form class="academic-details-form-view" enctype="multipart/form-data">
                                                                     @csrf
                                                                     <div class="row align-items-baseline">
+                                                                        <div class="academic-details-form-view-result"></div>
                                                                         <div class="col-md-6 pe-1">
                                                                             <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center class-tenthdetails">
                                                                                 class 10th details
@@ -2477,11 +2478,73 @@
                         `);
                     }
                 });
-
-
             });
             $(document).on('submit', '.academic-details-form-view', function(e) {
                 e.preventDefault();
+                let applicantClassTenschoolorinstitution = $('.academic-details-form-view #applicant-class-tenschoolorinstitution').val();
+                let applicantClassTenBoardCouncil = $('.academic-details-form-view #applicant-class-tenboardorcouncil').val();
+                let applicantClassTenFullMarks = $('.academic-details-form-view #applicant-class-tenfullmarks').val();
+                let applicantClassTenMarksObtained = $('.academic-details-form-view #applicant-class-tenmarksobtained').val();
+                let applicantClasstenSupportedDocument = $('.academic-details-form-view #applicant-class-tensupporteddocument')[0].files[0];
+                let applicantClassTwSchoolorInstitution = $('.academic-details-form-view #applicant-class-twschoolinstitution').val();
+                let applicantClasstwBoardorCouncil = $('.academic-details-form-view #applicant-class-twboardorcouncil').val();
+                let applicantTwFullmarks = $('.academic-details-form-view #applicant-class-twfullmarks').val();
+                let applicantTwMarksObtained = $('.academic-details-form-view #applicant-class-twmarksobtained').val();
+                let applicantTwSupporteddocument = $('.academic-details-form-view #applicant-class-twsupporteddocument')[0].files[0];
+                let applicantProfessionalInstitution = $('.academic-details-form-view #applicant-class-professionalinstitution').val();
+                let applicantProfessionalFullmarks = $('.academic-details-form-view #applicant-class-professionalfullmarks').val();
+                let applicantProfessionalMarksObtained = $('.academic-details-form-view #applicant-class-professionalmarksobtained').val();
+                let applicantProfessionalSupporteddocument = $('.academic-details-form-view #applicant-class-professionalsupporteddocument')[0].files[0];
+                let formData = new FormData(this);
+
+                if (applicantClassTenschoolorinstitution == "" || applicantClassTenBoardCouncil == "" || applicantClassTenFullMarks == "" || applicantClassTenMarksObtained == "" || !applicantClasstenSupportedDocument || applicantClassTwSchoolorInstitution == "" || applicantClasstwBoardorCouncil == "" || applicantTwFullmarks == "" || applicantTwMarksObtained == "" || !applicantTwSupporteddocument || applicantProfessionalInstitution == "" || applicantProfessionalFullmarks == "" || applicantProfessionalMarksObtained == "" || !applicantProfessionalSupporteddocument) {
+                    $('.academic-details-form-view .academic-details-form-view-result').html(`
+                    
+                        <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
+                            <strong>All fields are required!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    
+                    `);
+                    return;
+                }
+
+                $.post({
+                    url: "{{ route('add-student-personal-details') }}",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('.academic-details-form-view').find('.academic-details-form-view-result').html(`
+                            
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+                        }
+
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('.academic-details-form-view').find('.academic-details-form-view-result').html(`
+                        
+                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                            <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        
+                        `);
+                    }
+                });
             });
         });
     </script>

@@ -658,7 +658,7 @@
                                                                 </form>
                                                             </div>
                                                             <div class="academic-details-form">
-                                                                <form class="academic-details-form-view" method="POST" action="{{ route('add-student-academic-details') }}" enctype="multipart/form-data">
+                                                                <form class="academic-details-form-view" enctype="multipart/form-data">
                                                                     @csrf
                                                                     <div class="row align-items-baseline">
                                                                         <div class="academic-details-form-view-result"></div>
@@ -2517,7 +2517,7 @@
                 }
 
                 $.post({
-                    url: "{{ route('add-student-personal-details') }}",
+                    url: "{{ route('add-student-academic-details') }}",
                     data: formData,
                     processData: false,
                     contentType: false,

@@ -2390,7 +2390,7 @@
             studentapplicationBody('.online-application-view-data .list-group .academic-details-li', '.online-application-view-data .academic-details-form');
             studentapplicationBody('.online-application-view-data .list-group .payment-details-li', '.online-application-view-data .payment-details-form');
 
-            $('.academic-basic-details-form-view .class-tenthdetails-form, .class-twelvethdetails-form, .professional-course-form').hide();
+            $(document).find('.class-tenthdetails-form, .class-twelvethdetails-form, .professional-course-form').hide();
             $(document).on('click', '.class-tenthdetails', function() {
                 $('.class-tenthdetails-form').slideToggle();
             });

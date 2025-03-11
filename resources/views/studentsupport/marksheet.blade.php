@@ -159,6 +159,7 @@
 
         .border-right{
             border-right: 2px solid #7a0202;
+            text-align: center;
         }
     </style>
     @endsection

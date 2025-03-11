@@ -11,7 +11,7 @@
                         </div>
                         <p>Sr No. : 57003</p>
                     </div>
-                    <div class="d-flex justify-content-between">
+                    <div class="d-flex mt-4 justify-content-between">
                         <div></div>
                         <div>
                             <p class="text-center mb-4" style="font-size: 12px;">An Autonomous Council Registered by Government of India</p>

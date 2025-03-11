@@ -53,15 +53,81 @@
                             <td class="main-font border-right">M.Q</td>
                         </tr>
                         <tr>
-                            <td class="main-font border-right">F.M</td>
-                            <td class="main-font border-right">M.Q</td>
-                            <td class="main-font border-right">F.M</td>
-                            <td class="main-font border-right">M.Q</td>
-                            <td class="main-font border-right">F.M</td>
-                            <td class="main-font border-right">M.Q</td>
-                            <td class="main-font border-right">F.M</td>
-                            <td class="main-font border-right">M.Q</td>
-                            <td class="main-font border-right">M.Q</td>
+                            <td class="main-font border-right">1</td>
+                            <td class="main-font border-right">GDA-01</td>
+                            <td class="main-font border-right">Introduction to Healthcare</td>
+                            <td class="main-font border-right">70</td>
+                            <td class="main-font border-right">45</td>
+                            <td class="main-font border-right">30</td>
+                            <td class="main-font border-right">15</td>
+                            <td class="main-font border-right text-uppercase">B</td>
+                            <td class="main-font border-right">7</td>
+                        </tr>
+                        <tr>
+                            <td class="main-font border-right">2</td>
+                            <td class="main-font border-right">GDA-01</td>
+                            <td class="main-font border-right">Introduction to Healthcare</td>
+                            <td class="main-font border-right">70</td>
+                            <td class="main-font border-right">45</td>
+                            <td class="main-font border-right">30</td>
+                            <td class="main-font border-right">15</td>
+                            <td class="main-font border-right text-uppercase">B</td>
+                            <td class="main-font border-right">7</td>
+                        </tr>
+                        <tr>
+                            <td class="main-font border-right">3</td>
+                            <td class="main-font border-right">GDA-01</td>
+                            <td class="main-font border-right">Introduction to Healthcare</td>
+                            <td class="main-font border-right">70</td>
+                            <td class="main-font border-right">45</td>
+                            <td class="main-font border-right">30</td>
+                            <td class="main-font border-right">15</td>
+                            <td class="main-font border-right text-uppercase">B</td>
+                            <td class="main-font border-right">7</td>
+                        </tr>
+                        <tr>
+                            <td class="main-font border-right">4</td>
+                            <td class="main-font border-right">GDA-01</td>
+                            <td class="main-font border-right">Introduction to Healthcare</td>
+                            <td class="main-font border-right">70</td>
+                            <td class="main-font border-right">45</td>
+                            <td class="main-font border-right">30</td>
+                            <td class="main-font border-right">15</td>
+                            <td class="main-font border-right text-uppercase">B</td>
+                            <td class="main-font border-right">7</td>
+                        </tr>
+                        <tr>
+                            <td class="main-font border-right">5</td>
+                            <td class="main-font border-right">GDA-01</td>
+                            <td class="main-font border-right">Introduction to Healthcare</td>
+                            <td class="main-font border-right">70</td>
+                            <td class="main-font border-right">45</td>
+                            <td class="main-font border-right">30</td>
+                            <td class="main-font border-right">15</td>
+                            <td class="main-font border-right text-uppercase">B</td>
+                            <td class="main-font border-right">7</td>
+                        </tr>
+                        <tr>
+                            <td class="main-font border-right">6</td>
+                            <td class="main-font border-right">GDA-01</td>
+                            <td class="main-font border-right">Introduction to Healthcare</td>
+                            <td class="main-font border-right">70</td>
+                            <td class="main-font border-right">45</td>
+                            <td class="main-font border-right">30</td>
+                            <td class="main-font border-right">15</td>
+                            <td class="main-font border-right text-uppercase">B</td>
+                            <td class="main-font border-right">7</td>
+                        </tr>
+                        <tr>
+                            <td class="main-font border-right">7</td>
+                            <td class="main-font border-right">GDA-01</td>
+                            <td class="main-font border-right">Introduction to Healthcare</td>
+                            <td class="main-font border-right">70</td>
+                            <td class="main-font border-right">45</td>
+                            <td class="main-font border-right">30</td>
+                            <td class="main-font border-right">15</td>
+                            <td class="main-font border-right text-uppercase">B</td>
+                            <td class="main-font border-right">7</td>
                         </tr>
                     </table>
                     <table class="mt-2" style="border: 2px solid #7a0202;">

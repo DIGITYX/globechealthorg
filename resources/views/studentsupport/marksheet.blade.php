@@ -70,10 +70,50 @@
                                 <td>21</td>
                                 <td>C</td>
                             </tr>
-                            <tr></tr>
-                            <tr></tr>
-                            <tr></tr>
-                            <tr></tr>
+                            <tr>
+                                <td>1</td>
+                                <td>2</td>
+                                <td>GDA-02</td>
+                                <td>Basic Human Anatomy and Physiology</td>
+                                <td>70</td>
+                                <td>37</td>
+                                <td>30</td>
+                                <td>21</td>
+                                <td>C</td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>2</td>
+                                <td>GDA-02</td>
+                                <td>Basic Human Anatomy and Physiology</td>
+                                <td>70</td>
+                                <td>37</td>
+                                <td>30</td>
+                                <td>21</td>
+                                <td>C</td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>2</td>
+                                <td>GDA-02</td>
+                                <td>Basic Human Anatomy and Physiology</td>
+                                <td>70</td>
+                                <td>37</td>
+                                <td>30</td>
+                                <td>21</td>
+                                <td>C</td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>2</td>
+                                <td>GDA-02</td>
+                                <td>Basic Human Anatomy and Physiology</td>
+                                <td>70</td>
+                                <td>37</td>
+                                <td>30</td>
+                                <td>21</td>
+                                <td>C</td>
+                            </tr>
                         </table>
                     </div>
                 </div>

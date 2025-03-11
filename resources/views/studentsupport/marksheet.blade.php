@@ -76,6 +76,18 @@
                             <th rowspan="2" class="main-font p-2 border-right">Grand Total</th>
                             <th colspan="2" class="main-font p-2" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Result Overall</th>
                         </tr>
+                        <tr>
+                            <td class="main-font border-right">F.M</td>
+                            <td class="main-font border-right">M.Q</td>
+                            <td class="main-font border-right">F.M</td>
+                            <td class="main-font border-right">M.Q</td>
+                            <td class="main-font border-right">F.M</td>
+                            <td class="main-font border-right">M.Q</td>
+                            <td class="main-font border-right">F.M</td>
+                            <td class="main-font border-right">M.Q</td>
+                            <td class="main-font border-right">M.Q</td>
+                            <td class="main-font border-right">M.Q</td>
+                        </tr>
                     </table>
                 </div>
             </div>

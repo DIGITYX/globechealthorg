@@ -153,9 +153,13 @@
                             <td class="main-font border-right">M.Q</td>
                         </tr>
                     </table>
-                    <div class="d-flex justify-content-between align-items-center mt-3">
+                    <div class="d-flex justify-content-between align-items-center mt-4">
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">result declaired : 23-05-2025</p>
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">qualitiative value : good</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">prepaired by</p>
+                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">checked by</p>
                     </div>
                 </div>
             </div>

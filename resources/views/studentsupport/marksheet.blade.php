@@ -2,7 +2,7 @@
     <section id="student-marksheet">
         <div class="container w-50 h-100">
             <div class="card">
-                <div class="card-body">
+                <div class="card-body py-1">
                     <div class="d-flex justify-content-between align-items-center">
                         <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
                         <div>

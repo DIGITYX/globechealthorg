@@ -730,6 +730,9 @@
                                                                                                 <input type="file" class="form-control shadow-none" id="applicant-class-twsupporteddocument" name="applicant-class-twsupporteddocument">
                                                                                             </div>
                                                                                         </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
                                                                             <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize mt-2">save & next</button>
                                                                         </div>
                                                                     </form>
@@ -766,7 +769,7 @@
                                                                                 </div>
                                                                             </div>
                                                                         </div>
-                                                                        <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize float-end mt-2">save & next</button>
+                                                                        <button type="submit" class="btn shadow-none btn-outline-success w-100 fze text-capitalize float-end mt-2">save & next</button>
                                                                     </form>
                                                                 </div>
                                                             </div>

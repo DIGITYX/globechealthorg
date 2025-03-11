@@ -23,7 +23,7 @@
                         </div>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">
-                        <div>
+                        <div class="text-capitalized" style="font-size: 10px;">
                             <p>NAME : Sneha.V</p>
                             <p>FATHER'S/HUSBAND'S NAME : Mohanan</p>
                             <p>ENROLLMENT NO. : G241000002</p>

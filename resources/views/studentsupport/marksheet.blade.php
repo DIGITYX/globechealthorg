@@ -78,7 +78,7 @@
         }
 
         #student-marksheet .container .card .card-body {
-            background-image: url(" {{ asset('assets/images/marksheet.jpg') }}");
+            background-image: url(" {{ asset('assets/images/marksheet1.jpg') }}");
             background-repeat: no-repeat;
             background-size: contain;
         }

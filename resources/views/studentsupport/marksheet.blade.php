@@ -38,13 +38,13 @@
                     </div>
                     <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
-                            <th rowspan="2" class="main-font px-1 py-2 border-right">SL NO.</th>
-                            <th rowspan="2" class="main-font px-1 py-2 border-right">Subject Code</th>
-                            <th rowspan="2" class="main-font px-1 py-2 px-3 border-right">SUBJECT(S)/PAPER(S)</th>
-                            <th colspan="2" class="main-font px-1 py-2 border-right">Theory Assessment</th>
-                            <th colspan="2" class="main-font px-1 py-2 border-right">Practical / Internal Assessment</th>
-                            <th rowspan="2" class="main-font px-1 py-2 border-right">Grade</th>
-                            <th rowspan="2" class="main-font px-1 py-2" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Grade Point</th>
+                            <th rowspan="2" class="main-font p-1 border-right">SL NO.</th>
+                            <th rowspan="2" class="main-font p-1 border-right">Subject Code</th>
+                            <th rowspan="2" class="main-font p-1 px-3 border-right">SUBJECT(S)/PAPER(S)</th>
+                            <th colspan="2" class="main-font p-1 border-right">Theory Assessment</th>
+                            <th colspan="2" class="main-font p-1 border-right">Practical / Internal Assessment</th>
+                            <th rowspan="2" class="main-font p-1 border-right">Grade</th>
+                            <th rowspan="2" class="main-font p-1" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Grade Point</th>
                         </tr>
                         <tr>
                             <td class="main-font border-right">F.M</td>
@@ -192,7 +192,7 @@
             font-size: 12px;
             border-bottom: 2px solid #7a0202;
             font-weight: 600;
-            padding: 1px 2px;
+            padding: 1px 0px;
         }
     </style>
     @endsection

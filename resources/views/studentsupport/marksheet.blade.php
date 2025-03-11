@@ -13,18 +13,15 @@
                     </div>
                     <div>
                         <div class="d-flex  align-items-center">
-                            <div>
-                                <h5>An Autonomous Council Registered by Government of India</h5>
-                                <p>STATEMENT OF MARKS</p>
-                            </div>
+                            <h5>An Autonomous Council Registered by Government of India</h5>
+                            <p>STATEMENT OF MARKS</p>
                             <h5>2024</h5>
                         </div>
-                        <div>
-                            <img src="" alt="">
-                        </div>
+                        <img src="" alt="">
                     </div>
                 </div>
             </div>
+        </div>
         </div>
     </section>
     @section('extracss')

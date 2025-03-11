@@ -15,8 +15,8 @@
                         <div></div>
                         <div>
                             <p class="text-center my-4" style="font-size: 12px;">An Autonomous Council Registered by Government of India</p>
-                            <h5 class="text-center" style="font-size: 25px; font-family: serif;">STATEMENT OF MARKS</h5>
-                            <p class="text-center" style="font-weight: 700;">2024</p>
+                            <h5 class="text-center my-4" style="font-size: 25px; font-family: serif;">STATEMENT OF MARKS</h5>
+                            <p class="text-center my-4" style="font-weight: 700;">2024</p>
                         </div>
                         <div>
                             <img class="student-photo" src="https://img.freepik.com/free-photo/portrait-smiling-blonde-woman_23-2148316635.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">

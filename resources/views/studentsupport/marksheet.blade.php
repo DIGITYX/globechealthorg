@@ -31,7 +31,6 @@
                             <p class="main-font text-capitalized">INSTITUTE/COLLEGE NAME : SMEG EDULABS</p>
                         </div>
                         <div>
-
                             <p class="main-font text-capitalized">YEAR/SEMESTER : 1st Semester</p>
                             <p class="main-font text-capitalized">EXAM HELD : May, 2024</p>
                             <p class="main-font text-capitalized">COURSE DURATION : 3 Months</p>
@@ -39,13 +38,13 @@
                     </div>
                     <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
-                            <th class="main-font p-2 border-right">SL NO.</th>
-                            <th class="main-font p-2 border-right">Subject Code</th>
-                            <th class="main-font p-2 px-3 border-right">SUBJECT(S)/PAPER(S)</th>
-                            <th class="main-font p-2 border-right">Theory Assessment</th>
-                            <th class="main-font p-2 border-right">Practical / Internal Assessment</th>
-                            <th class="main-font p-2 border-right">Grade</th>
-                            <th class="main-font p-2" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Grade Point</th>
+                            <th rowspan="2" class="main-font p-2 border-right">SL NO.</th>
+                            <th rowspan="2" class="main-font p-2 border-right">Subject Code</th>
+                            <th rowspan="2" class="main-font p-2 px-3 border-right">SUBJECT(S)/PAPER(S)</th>
+                            <th colspan="2" class="main-font p-2 border-right">Theory Assessment</th>
+                            <th rowspan="2" class="main-font p-2 border-right">Practical / Internal Assessment</th>
+                            <th rowspan="2" class="main-font p-2 border-right">Grade</th>
+                            <th rowspan="2" class="main-font p-2" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Grade Point</th>
                         </tr>
                         <tr>
                             <td class="main-font border-right">1</td>

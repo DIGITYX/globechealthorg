@@ -659,7 +659,7 @@
                                                             </div>
                                                             <div class="academic-details-form">
                                                                 <div class="row align-items-baseline">
-                                                                    <form id="academic-basic-details-form-view" class="p-2 border" enctype="multipart/form-data">
+                                                                    <form id="academic-basic-details-form-view" class="p-2 border rounded-2" enctype="multipart/form-data">
                                                                         @csrf
                                                                         <div class="row align-items-baseline">
                                                                             <div class="academic-basic-details-form-view-result"></div>

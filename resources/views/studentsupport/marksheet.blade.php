@@ -13,7 +13,7 @@
                     </div>
                     <div>
                         <div>
-                            <h1>An Autonomous Council Registered by Government of India</h1>
+                            <h5>An Autonomous Council Registered by Government of India</h5>
                             <p>STATEMENT OF MARKS</p>
                             <h5>2024</h5>
                         </div>

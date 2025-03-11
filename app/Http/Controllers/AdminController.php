@@ -776,7 +776,7 @@ class AdminController extends Controller
         ]);
     }
 
-    public function AddStudentAcademicDetails(Request $request)
+    public function AddStudentAcademicBasicDetails(Request $request)
     {
         $getData = $request->validate(
             [
@@ -790,11 +790,6 @@ class AdminController extends Controller
                 'applicant-class-twfullmarks' => 'required|numeric',
                 'applicant-class-twmarksobtained' => 'required|numeric',
                 'applicant-class-twsupporteddocument' => 'required|mimes:png,jpg,jpeg,pdf|max:300',
-                'applicant-class-professionalinstitution' => 'required|min:2',
-                'applicant-class-professionalboard' => 'required|min:2',
-                'applicant-class-professionalfullmarks' => 'required|numeric',
-                'applicant-class-professionalmarksobtained' => 'required|numeric',
-                'applicant-class-professionalsupporteddocument' => 'required|mimes:png,jpg,jpeg,pdf|max:300',
             ],
             [
                 'applicant-class-tenschoolorinstitution.required' => 'Please enter student 10th institution name.',
@@ -818,17 +813,6 @@ class AdminController extends Controller
                 'applicant-class-twmarksobtained.numeric' => 'Student 12th marks obtained should be numeric.',
                 'applicant-class-twsupporteddocument.required' => 'Please attach student 12th supported document.',
                 'applicant-class-twsupporteddocument.mimes' => 'Attached document should be in png, jpg, jpeg, pdf format.',
-                'applicant-class-professionalinstitution.required' => 'Please enter student professional institution name.',
-                'applicant-class-professionalinstitution.min' => 'Student professional institution name should be at least 2 characters.',
-                'applicant-class-professionalboard.required' => 'Please enter student professional board name.',
-                'applicant-class-professionalboard.min' => 'Student professional board name should be at least 2 characters.',
-                'applicant-class-professionalfullmarks.required' => 'Please enter students professional full marks.',
-                'applicant-class-professionalfullmarks.numeric' => 'Student professional full marks should be numeric.',
-                'applicant-class-professionalmarksobtained.required' => 'Please enter student professional marks obtained.',
-                'applicant-class-professionalmarksobtained.numeric' => 'Student professional marks obtained should be numeric.',
-                'applicant-class-professionalsupporteddocument.required' => 'Please attach student professional supported document.',
-                'applicant-class-professionalsupporteddocument.mimes' => 'Attached document should be in png, jpg, jpeg, pdf format.',
-                'applicant-class-professionalsupporteddocument.max' => 'Attached document should be 300KB or less.',
             ]
         );
 
@@ -841,10 +825,6 @@ class AdminController extends Controller
             'class-tw-board-council' => $getData['applicant-class-twboardorcouncil'],
             'class-tw-full-marks' => $getData['applicant-class-twfullmarks'],
             'class-tw-marks-obtained' => $getData['applicant-class-twmarksobtained'],
-            'professional-institution' => $getData['applicant-class-professionalinstitution'],
-            'professional-board' => $getData['applicant-class-professionalboard'],
-            'professional-fullmarks' => $getData['applicant-class-professionalfullmarks'],
-            'professional-marks-obtained' => $getData['applicant-class-professionalmarksobtained'],
         ];
 
         if ($request->hasFile('applicant-class-tensupporteddocument')) {
@@ -853,10 +833,6 @@ class AdminController extends Controller
 
         if ($request->hasFile('applicant-class-twsupporteddocument')) {
             $matchData['class-tw-supported-document'] = $request->file('applicant-class-twsupporteddocument')->store('studentdetails', 'public');
-        }
-
-        if ($request->hasFile('applicant-class-professionalsupporteddocument')) {
-            $matchData['professional-marks-document'] = $request->file('applicant-class-professionalsupporteddocument')->store('studentdetails', 'public');
         }
 
         studentacademicdetails::create($matchData);

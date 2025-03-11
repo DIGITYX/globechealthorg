@@ -658,10 +658,9 @@
                                                                 </form>
                                                             </div>
                                                             <div class="academic-details-form">
-                                                                <form class="academic-details-form-view" enctype="multipart/form-data">
-                                                                    @csrf
-                                                                    <div class="row align-items-baseline">
-                                                                        <div class="academic-details-form-view-result"></div>
+                                                                <div class="row align-items-baseline">
+                                                                    <form id="academic-basic-details-form-view">
+                                                                        <div class="academic-basic-details-form-view-result"></div>
                                                                         <div class="col-md-6 pe-1">
                                                                             <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center class-tenthdetails">
                                                                                 class 10th details
@@ -732,41 +731,41 @@
                                                                                 </div>
                                                                             </div>
                                                                         </div>
-                                                                        <div class="col-md-12 mt-2">
-                                                                            <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center professional-course">
-                                                                                For Graduation/Professional Diploma/PG Diploma
-                                                                                <i class="fa-solid fa-plus ms-2"></i>
-                                                                            </button>
-                                                                            <div class="card border-top-0 professional-course-form" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
-                                                                                <div class="card-body">
-                                                                                    <div class="row">
-                                                                                        <div class="col-md-6 pe-1">
-                                                                                            <label for="applicant-class-professionalinstitution" class="form-label fze main-font text-capitalize">College/Institution</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalinstitution" name="applicant-class-professionalinstitution">
-                                                                                        </div>
-                                                                                        <div class="col-md-6 ps-1">
-                                                                                            <label for="applicant-class-professionalboard" class="form-label fze main-font text-capitalize">University/Board/Council</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalboard" name="applicant-class-professionalboard">
-                                                                                        </div>
-                                                                                        <div class="col-md-6 pe-1">
-                                                                                            <label for="applicant-class-professionalfullmarks" class="form-label fze main-font text-capitalize">Full Marks</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalfullmarks" name="applicant-class-professionalfullmarks">
-                                                                                        </div>
-                                                                                        <div class="col-md-6 ps-1">
-                                                                                            <label for="applicant-class-professionalmarksobtained" class="form-label fze main-font text-capitalize">Marks Obtained</label>
-                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalmarksobtained" name="applicant-class-professionalmarksobtained">
-                                                                                        </div>
-                                                                                        <div class="col-md-12">
-                                                                                            <label for="applicant-class-professionalsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                                                            <input type="file" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
-                                                                                        </div>
+                                                                        <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize float-end mt-2">save & next</button>
+                                                                    </form>
+                                                                    <div class="col-md-12 mt-2">
+                                                                        <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center professional-course">
+                                                                            For Graduation/Professional Diploma/PG Diploma
+                                                                            <i class="fa-solid fa-plus ms-2"></i>
+                                                                        </button>
+                                                                        <div class="card border-top-0 professional-course-form" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
+                                                                            <div class="card-body">
+                                                                                <div class="row">
+                                                                                    <div class="col-md-6 pe-1">
+                                                                                        <label for="applicant-class-professionalinstitution" class="form-label fze main-font text-capitalize">College/Institution</label>
+                                                                                        <input type="text" class="form-control shadow-none" id="applicant-class-professionalinstitution" name="applicant-class-professionalinstitution">
+                                                                                    </div>
+                                                                                    <div class="col-md-6 ps-1">
+                                                                                        <label for="applicant-class-professionalboard" class="form-label fze main-font text-capitalize">University/Board/Council</label>
+                                                                                        <input type="text" class="form-control shadow-none" id="applicant-class-professionalboard" name="applicant-class-professionalboard">
+                                                                                    </div>
+                                                                                    <div class="col-md-6 pe-1">
+                                                                                        <label for="applicant-class-professionalfullmarks" class="form-label fze main-font text-capitalize">Full Marks</label>
+                                                                                        <input type="text" class="form-control shadow-none" id="applicant-class-professionalfullmarks" name="applicant-class-professionalfullmarks">
+                                                                                    </div>
+                                                                                    <div class="col-md-6 ps-1">
+                                                                                        <label for="applicant-class-professionalmarksobtained" class="form-label fze main-font text-capitalize">Marks Obtained</label>
+                                                                                        <input type="text" class="form-control shadow-none" id="applicant-class-professionalmarksobtained" name="applicant-class-professionalmarksobtained">
+                                                                                    </div>
+                                                                                    <div class="col-md-12">
+                                                                                        <label for="applicant-class-professionalsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
+                                                                                        <input type="file" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize float-end mt-2">save & next</button>
-                                                                </form>
+                                                                </div>
                                                             </div>
                                                             <div class="payment-details-form">
                                                                 <form class="payment-details-form-view" enctype="multipart/form-data">
@@ -2486,26 +2485,22 @@
                     }
                 });
             });
-            $(document).on('submit', '.academic-details-form-view', function(e) {
+            $(document).on('submit', '.academic-basic-details-form-view', function(e) {
                 e.preventDefault();
-                let applicantClassTenschoolorinstitution = $('.academic-details-form-view #applicant-class-tenschoolorinstitution').val();
-                let applicantClassTenBoardCouncil = $('.academic-details-form-view #applicant-class-tenboardorcouncil').val();
-                let applicantClassTenFullMarks = $('.academic-details-form-view #applicant-class-tenfullmarks').val();
-                let applicantClassTenMarksObtained = $('.academic-details-form-view #applicant-class-tenmarksobtained').val();
-                let applicantClasstenSupportedDocument = $('.academic-details-form-view #applicant-class-tensupporteddocument')[0].files[0];
-                let applicantClassTwSchoolorInstitution = $('.academic-details-form-view #applicant-class-twschoolinstitution').val();
-                let applicantClasstwBoardorCouncil = $('.academic-details-form-view #applicant-class-twboardorcouncil').val();
-                let applicantTwFullmarks = $('.academic-details-form-view #applicant-class-twfullmarks').val();
-                let applicantTwMarksObtained = $('.academic-details-form-view #applicant-class-twmarksobtained').val();
-                let applicantTwSupporteddocument = $('.academic-details-form-view #applicant-class-twsupporteddocument')[0].files[0];
-                let applicantProfessionalInstitution = $('.academic-details-form-view #applicant-class-professionalinstitution').val();
-                let applicantProfessionalFullmarks = $('.academic-details-form-view #applicant-class-professionalfullmarks').val();
-                let applicantProfessionalMarksObtained = $('.academic-details-form-view #applicant-class-professionalmarksobtained').val();
-                let applicantProfessionalSupporteddocument = $('.academic-details-form-view #applicant-class-professionalsupporteddocument')[0].files[0];
+                let applicantClassTenschoolorinstitution = $('.academic-basic-details-form-view #applicant-class-tenschoolorinstitution').val();
+                let applicantClassTenBoardCouncil = $('.academic-basic-details-form-view #applicant-class-tenboardorcouncil').val();
+                let applicantClassTenFullMarks = $('.academic-basic-details-form-view #applicant-class-tenfullmarks').val();
+                let applicantClassTenMarksObtained = $('.academic-basic-details-form-view #applicant-class-tenmarksobtained').val();
+                let applicantClasstenSupportedDocument = $('.academic-basic-details-form-view #applicant-class-tensupporteddocument')[0].files[0];
+                let applicantClassTwSchoolorInstitution = $('.academic-basic-details-form-view #applicant-class-twschoolinstitution').val();
+                let applicantClasstwBoardorCouncil = $('.academic-basic-details-form-view #applicant-class-twboardorcouncil').val();
+                let applicantTwFullmarks = $('.academic-basic-details-form-view #applicant-class-twfullmarks').val();
+                let applicantTwMarksObtained = $('.academic-basic-details-form-view #applicant-class-twmarksobtained').val();
+                let applicantTwSupporteddocument = $('.academic-basic-details-form-view #applicant-class-twsupporteddocument')[0].files[0];
                 let formData = new FormData(this);
 
-                if (applicantClassTenschoolorinstitution == "" || applicantClassTenBoardCouncil == "" || applicantClassTenFullMarks == "" || applicantClassTenMarksObtained == "" || !applicantClasstenSupportedDocument || applicantClassTwSchoolorInstitution == "" || applicantClasstwBoardorCouncil == "" || applicantTwFullmarks == "" || applicantTwMarksObtained == "" || !applicantTwSupporteddocument || applicantProfessionalInstitution == "" || applicantProfessionalFullmarks == "" || applicantProfessionalMarksObtained == "" || !applicantProfessionalSupporteddocument) {
-                    $('.academic-details-form-view .academic-details-form-view-result').html(`
+                if (applicantClassTenschoolorinstitution == "" || applicantClassTenBoardCouncil == "" || applicantClassTenFullMarks == "" || applicantClassTenMarksObtained == "" || !applicantClasstenSupportedDocument || applicantClassTwSchoolorInstitution == "" || applicantClasstwBoardorCouncil == "" || applicantTwFullmarks == "" || applicantTwMarksObtained == "" || !applicantTwSupporteddocument) {
+                    $('.academic-basic-details-form-view .academic-basic-details-form-view-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
                             <strong>All fields are required!</strong>
@@ -2517,13 +2512,13 @@
                 }
 
                 $.post({
-                    url: "{{ route('add-student-academic-details') }}",
+                    url: "{{ route('add-student-academic-basic-details') }}",
                     data: formData,
                     processData: false,
                     contentType: false,
                     success: function(response) {
                         if (response.status == 'success') {
-                            $('.academic-details-form-view').find('.academic-details-form-view-result').html(`
+                            $('.academic-basic-details-form-view').find('.academic-basic-details-form-view-result').html(`
                             
                             <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
                                 <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
@@ -2542,7 +2537,7 @@
                                 errorMessages += errors[key];
                             }
                         }
-                        $('.academic-details-form-view').find('.academic-details-form-view-result').html(`
+                        $('.academic-basic-details-form-view').find('.academic-basic-details-form-view-result').html(`
                         
                         <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
                             <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>

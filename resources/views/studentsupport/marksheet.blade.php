@@ -41,7 +41,7 @@
                         <tr>
                             <th class="main-font p-2 border-right">SL NO.</th>
                             <th class="main-font p-2 border-right">Subject Code</th>
-                            <th class="main-font p-2 border-right">SUBJECT(S)/PAPER(S)</th>
+                            <th class="main-font p-3 border-right">SUBJECT(S)/PAPER(S)</th>
                             <th class="main-font p-2 border-right">Theory Assessment</th>
                             <th class="main-font p-2 border-right">Practical / Internal Assessment</th>
                             <th class="main-font p-2 border-right">Grade</th>

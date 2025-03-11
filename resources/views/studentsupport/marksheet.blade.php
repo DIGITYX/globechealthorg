@@ -64,7 +64,7 @@
                             <td class="main-font border-right">M.Q</td>
                         </tr>
                     </table>
-                    <table class="mt-2">
+                    <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
                             <th rowspan="2" class="main-font p-2 border-right">SL NO.</th>
                             <th rowspan="2" class="main-font p-2 border-right">Subject Code</th>

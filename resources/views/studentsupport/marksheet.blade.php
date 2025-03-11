@@ -12,12 +12,15 @@
                         <p>Sr No. : 57003</p>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">
+                        <div></div>
                         <div>
                             <p>An Autonomous Council Registered by Government of India</p>
                             <h5>STATEMENT OF MARKS</h5>
                             <p>2024</p>
                         </div>
-                        <img class="rounded-circle student-photo" src="https://img.freepik.com/free-photo/portrait-smiling-blonde-woman_23-2148316635.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
+                        <div>
+                            <img class="rounded-circle student-photo" src="https://img.freepik.com/free-photo/portrait-smiling-blonde-woman_23-2148316635.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -47,6 +50,10 @@
             background-size: contain;
         }
 
+        #student-marksheet .student-photo {
+            height: 100px;
+            width: 100px;
+        }
     </style>
     @endsection
 </x-DefaultLayout>

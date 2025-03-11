@@ -763,7 +763,7 @@
                                                                                         </div>
                                                                                         <div class="col-md-12">
                                                                                             <label for="applicant-class-professionalsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                                                            <input type="file" accept=".pdf, .png, .jpeg, .jpg" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
+                                                                                            <input type="file" accept=".pdf, .jpg" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>

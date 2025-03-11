@@ -31,11 +31,101 @@
                             <p class="main-font text-capitalized">INSTITUTE/COLLEGE NAME : SMEG EDULABS</p>
                         </div>
                         <div>
-                            
+
                             <p class="main-font text-capitalized">YEAR/SEMESTER : 1st Semester</p>
                             <p class="main-font text-capitalized">EXAM HELD : May, 2024</p>
                             <p class="main-font text-capitalized">COURSE DURATION : 3 Months</p>
                         </div>
+                    </div>
+                    <div>
+                        <table>
+                            <tr>
+                                <th class="main-font" style="font-size: 10px;">SL NO.</th >
+                                <th class="main-font" style="font-size: 10px;">Subject Code</th >
+                                <th class="main-font" style="font-size: 10px;">SUBJECT(S)/PAPER(S)</th >
+                                <th class="main-font" style="font-size: 10px;">Th eory Assessment</th >
+                                <th class="main-font" style="font-size: 10px;">Practical / Internal Assessment</th >
+                                <th class="main-font" style="font-size: 10px;">Grade</th >
+                                <th class="main-font" style="font-size: 10px;">Grade Point</th >
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>GDA-01 </td>
+                                <td>Introduction to Health care </td>
+                                <td>70</td>
+                                <td>45</td>
+                                <td>30</td>
+                                <td>15</td>
+                                <td>B</td>
+                                <td>7</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>2</td>
+                                <td>GDA-02</td>
+                                <td>Basic Human Anatomy and Physiology</td>
+                                <td>70</td>
+                                <td>37</td>
+                                <td>30</td>
+                                <td>21</td>
+                                <td>C</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>2</td>
+                                <td>GDA-02</td>
+                                <td>Basic Human Anatomy and Physiology</td>
+                                <td>70</td>
+                                <td>37</td>
+                                <td>30</td>
+                                <td>21</td>
+                                <td>C</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>2</td>
+                                <td>GDA-02</td>
+                                <td>Basic Human Anatomy and Physiology</td>
+                                <td>70</td>
+                                <td>37</td>
+                                <td>30</td>
+                                <td>21</td>
+                                <td>C</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>2</td>
+                                <td>GDA-02</td>
+                                <td>Basic Human Anatomy and Physiology</td>
+                                <td>70</td>
+                                <td>37</td>
+                                <td>30</td>
+                                <td>21</td>
+                                <td>C</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>2</td>
+                                <td>GDA-02</td>
+                                <td>Basic Human Anatomy and Physiology</td>
+                                <td>70</td>
+                                <td>37</td>
+                                <td>30</td>
+                                <td>21</td>
+                                <td>C</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>2</td>
+                                <td>GDA-02</td>
+                                <td>Basic Human Anatomy and Physiology</td>
+                                <td>70</td>
+                                <td>37</td>
+                                <td>30</td>
+                                <td>21</td>
+                                <td>C</td>
+                            </tr>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -59,7 +149,7 @@
         }
 
         #student-marksheet .container .card .card-body {
-            background-image: url(" {{ asset('assets/images/marksheet.png') }}");
+            background-image: url(" {{ asset('assets/images/marksheet1.jpg') }}");
             background-repeat: no-repeat;
             background-size: contain;
         }

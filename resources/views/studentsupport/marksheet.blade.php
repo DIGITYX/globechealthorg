@@ -47,10 +47,10 @@
                             <th rowspan="2" class="main-font p-2" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Grade Point</th>
                         </tr>
                         <tr>
-                            <td class="main-font border-right">1</td>
-                            <td class="main-font border-right">GDA-01 </td>
-                            <td class="main-font border-right">Introduction to Health care </td>
-                            <td class="main-font border-right">70</td>
+                            <td class="main-font border-right">F.M</td>
+                            <td class="main-font border-right">M.Q</td>
+                            <td class="main-font border-right">F.M</td>
+                            <td class="main-font border-right">M.Q</td>
                            
                         </tr>
                     </table>

@@ -662,7 +662,7 @@
                                                                     @csrf
                                                                     <div class="row align-items-baseline">
                                                                         <div class="academic-details-form-view-result"></div>
-                                                                        <div class="col-md-6 pe-1">
+                                                                        <div class="col-md-12">
                                                                             <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center class-tenthdetails">
                                                                                 class 10th details
                                                                                 <i class="fa-solid fa-plus ms-2"></i>
@@ -696,7 +696,7 @@
                                                                                 </div>
                                                                             </div>
                                                                         </div>
-                                                                        <div class="col-md-6 ps-1">
+                                                                        <div class="col-md-12">
                                                                             <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center  class-twelvethdetails">
                                                                                 class 12th details
                                                                                 <i class="fa-solid fa-plus ms-2"></i>

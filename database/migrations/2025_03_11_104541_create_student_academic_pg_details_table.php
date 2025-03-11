@@ -1,0 +1,25 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('student_academic_pg_details', function (Blueprint $table) {
+            $table->id();
+            $table->text('professionalinstitution')->nullable();
+            $table->text('professionalboard')->nullable();
+            $table->integer('professionalfullmarks')->nullable();
+            $table->integer('professionalmarksobtained')->nullable();
+            $table->string('professionalsupporteddocument')->nullable();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('student_academic_pg_details');
+    }
+};

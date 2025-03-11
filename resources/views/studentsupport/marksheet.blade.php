@@ -94,6 +94,7 @@
             text-align: center;
             font-size: 12px;
             border-bottom: 2px solid #7a0202;
+            font-weight: 600;
         }
     </style>
     @endsection

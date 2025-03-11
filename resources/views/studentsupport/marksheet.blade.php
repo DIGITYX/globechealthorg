@@ -37,6 +37,25 @@
                             <p class="main-font text-capitalized">COURSE DURATION : 3 Months</p>
                         </div>
                     </div>
+                    <div>
+                        <table>
+                            <tr>
+                                <th>SL NO.</th>
+                                <th>Subject Code</th>
+                                <th>SUBJECT(S)/PAPER(S)</th>
+                                <th>Theory Assessment</th>
+                                <th>Practical / Internal Assessment</th>
+                                <th>Grade</th>
+                                <th>Grade Point</th>
+                            </tr>
+                            <tr></tr>
+                            <tr></tr>
+                            <tr></tr>
+                            <tr></tr>
+                            <tr></tr>
+                            <tr></tr>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>

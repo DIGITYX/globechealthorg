@@ -659,7 +659,7 @@
                                                             </div>
                                                             <div class="academic-details-form">
                                                                 <div class="row align-items-baseline">
-                                                                    <form id="academic-basic-details-form-view">
+                                                                    <form id="academic-basic-details-form-view" enctype="multipart/form-data">
                                                                         <div class="row align-items-baseline">
                                                                             <div class="academic-basic-details-form-view-result"></div>
                                                                             <div class="col-md-6 pe-1">

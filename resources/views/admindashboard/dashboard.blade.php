@@ -776,36 +776,36 @@
                                                                 </div>
                                                             </div>
                                                             <div class="payment-details-form">
-                                                                <form class="payment-details-form-view" enctype="multipart/form-data">
-                                                                    @csrf
-                                                                    <div class="row">
-                                                                        <div class="col-md-12">
-                                                                            <div class="card bg-transparent w-100">
-                                                                                <div class="card-body d-flex justify-content-between align-items-center">
-                                                                                    <p class="text-capitalize fze main-font">payment status</p>
-                                                                                    <div class="d-flex justify-content-end align-items-center">
-                                                                                        <button type="button" class="btn btn-success applicant-payment-done text-capitalize fze px-2 me-2 border-0 shadow-none">done</button>
-                                                                                        <a href="javascript:void(0)" class="btn btn-warning text-capitalize fze px-2">pending</a>
-                                                                                    </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-12">
+                                                                        <div class="card bg-transparent w-100">
+                                                                            <div class="card-body d-flex justify-content-between align-items-center">
+                                                                                <p class="text-capitalize fze main-font">payment status</p>
+                                                                                <div class="d-flex justify-content-end align-items-center">
+                                                                                    <button type="button" class="btn btn-success applicant-payment-done text-capitalize fze px-2 me-2 border-0 shadow-none">done</button>
+                                                                                    <a href="javascript:void(0)" class="btn btn-warning text-capitalize fze px-2">pending</a>
                                                                                 </div>
                                                                             </div>
-                                                                            <div class="card applicant-payment-mode border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
-                                                                                <div class="card-body">
-                                                                                    <div class="row align-items-center">
-                                                                                        <div class="col-md-6 pe-1">
-                                                                                            <p class="text-capitalize fze main-font">payment mode</p>
-                                                                                        </div>
-                                                                                        <div class="col-md-6 ps-1">
-                                                                                            <div class="float-end">
-                                                                                                <button type="button" class="btn btn-info text-capitalize shadow-none border-0 fze me-2 applicant-payment-mode-online-form">online</button>
-                                                                                                <button type="button" class="btn btn-primary shadow-none text-capitalize border-0 fze applicant-payment-mode-offline-form">offline</button>
-                                                                                            </div>
+                                                                        </div>
+                                                                        <div class="card applicant-payment-mode border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
+                                                                            <div class="card-body">
+                                                                                <div class="row align-items-center">
+                                                                                    <div class="col-md-6 pe-1">
+                                                                                        <p class="text-capitalize fze main-font">payment mode</p>
+                                                                                    </div>
+                                                                                    <div class="col-md-6 ps-1">
+                                                                                        <div class="float-end">
+                                                                                            <button type="button" class="btn btn-info text-capitalize shadow-none border-0 fze me-2 applicant-payment-mode-online-form">online</button>
+                                                                                            <button type="button" class="btn btn-primary shadow-none text-capitalize border-0 fze applicant-payment-mode-offline-form">offline</button>
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
-                                                                            <div class="card applicant-payment-mode-online border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
-                                                                                <div class="card-body">
+                                                                        </div>
+                                                                        <div class="card applicant-payment-mode-online border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
+                                                                            <div class="card-body">
+                                                                                <form id="applicant-payment-online" enctype="multipart/form-data">
+                                                                                    @csrf
                                                                                     <div class="mb-3">
                                                                                         <label for="applicant-transaction-id" class="form-label text-capitalize fze main-font">transaction id</label>
                                                                                         <input type="text" class="form-control shadow-none" id="applicant-transaction-id" name="applicant-transaction-id">
@@ -814,20 +814,21 @@
                                                                                         <label for="applicant-transaction-supported-document" class="form-label text-capitalize fze main-font">supported document</label>
                                                                                         <input type="file" class="form-control" id="applicant-transaction-supported-document" name="applicant-transaction-supported-document">
                                                                                     </div>
-                                                                                </div>
+                                                                                    <button type="submit" class="text-capitalize fze w-100 mt-2 btn btn-outline-success shadow-none">save</button>
+                                                                                </form>
                                                                             </div>
-                                                                            <div class="card applicant-payment-mode-offline border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
-                                                                                <div class="card-body">
-                                                                                    <div>
-                                                                                        <label for="applicant-transaction-supported-document-offline" class="form-label text-capitalize fze main-font">supported document</label>
-                                                                                        <input type="file" class="form-control" id="applicant-transaction-supported-document-offline" name="applicant-transaction-supported-document-offline">
-                                                                                    </div>
-                                                                                </div>
+                                                                        </div>
+                                                                        <div class="card applicant-payment-mode-offline border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
+                                                                            <div class="card-body">
+                                                                                <form id="applicant-payment-offline">
+                                                                                    @csrf
+                                                                                    <label for="applicant-transaction-supported-document-offline" class="form-label text-capitalize fze main-font">supported document</label>
+                                                                                    <input type="file" class="form-control" id="applicant-transaction-supported-document-offline" name="applicant-transaction-supported-document-offline">
+                                                                                </form>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <button type="submit" class="text-capitalize fze float-end mt-2 btn btn-outline-success shadow-none">save all</button>
-                                                                </form>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>

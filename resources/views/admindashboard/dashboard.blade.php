@@ -769,7 +769,7 @@
                                                                                 </div>
                                                                             </div>
                                                                         </div>
-                                                                        <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize float-end mt-2">save & next</button>
+                                                                        <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize w-100 mt-2">save & next</button>
                                                                     </form>
                                                                 </div>
                                                             </div>

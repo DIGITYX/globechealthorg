@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class StudentOnlinePayment extends Model
 {
     use HasFactory;
-    public $table = 'student_academic_pg_details';
+    public $table = 'student_online_payments';
     public $timestamps = false;
     protected $fillable = [
         'online-tr-id',

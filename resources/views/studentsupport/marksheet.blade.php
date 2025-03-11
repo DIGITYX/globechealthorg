@@ -151,7 +151,10 @@
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right">M.Q</td>
-                            <td colspan="2" class="main-font border-right">M.Q</td>
+                            <td colspan="2" class="main-font border-right">
+                            <td colspan="1" class="main-font border-right">M.Q</td>
+                            <td colspan="1" class="main-font border-right">M.Q</td>
+                            </td>
                         </tr>
                     </table>
                     <div class="d-flex justify-content-between align-items-center mt-4">

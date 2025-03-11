@@ -7,9 +7,9 @@
                         <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
                         <div>
                             <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 18px; font-weight: 800 !important;">GLOBE ALLIED</h5>
-                            <p style="background-color: #F59B29; font-size: 18px; font-weight: 700 !important;" class="card-text text-uppercase rounded-pill py-2 px-3 main-font">HEALTHCARE SKILL COUNCIL</p>
+                            <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
                         </div>
-                        <p>Sr No. : 57003</p>
+                        <p class="main-font" style="font-size: 10px;">Sr No. : 57003</p>
                     </div>
                     <div class="d-flex mt-4 justify-content-between">
                         <div></div>

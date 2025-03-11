@@ -737,6 +737,7 @@
                                                                         </div>
                                                                     </form>
                                                                     <form id="academic-pg-details-form-view" class="p-2 border rounded-2" enctype="multipart/form-data">
+                                                                        <div class="academic-pg-details-form-view-result"></div>
                                                                         <div class="col-md-12 mt-2">
                                                                             <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center professional-course">
                                                                                 For Graduation/Professional Diploma/PG Diploma
@@ -2426,6 +2427,69 @@
                 let PgCollegeorInstitution = $('#academic-pg-details-form-view #applicant-class-professionalinstitution').val();
                 let PgUniversityorBoardorCouncil = $('#academic-pg-details-form-view #applicant-class-professionalboard').val();
                 let PgFullmarks = $('#academic-pg-details-form-view #applicant-class-professionalfullmarks').val();
+                let PgMarksObtained = $('#academic-pg-details-form-view #applicant-class-professionalmarksobtained').val();
+                let PgSupportedDocument = $('#academic-pg-details-form-view #applicant-class-professionalsupporteddocument')[0].files[0];
+                let formData = new FormData(this);
+
+                if (PgCollegeorInstitution == '' || PgUniversityorBoardorCouncil == "" || PgFullmarks == '' || PgMarksObtained == '' || !PgSupportedDocument) {
+                    $('#academic-pg-details-form-view .academic-pg-details-form-view-result').html(`
+                    
+                        <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
+                            <strong>All fields are required!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    
+                    `);
+
+                    setTimeout(() => {
+                        $('#academic-pg-details-form-view .btn-close').click();
+                    }, 2000);
+                }
+
+                $.post({
+                    url: "{{ route('add-student-academic-pg-details') }}",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#academic-pg-details-form-view').find('.academic-pg-details-form-view-result').html(`
+                            
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+
+                            setTimeout(() => {
+                                $('#academic-pg-details-form-view .btn-close').click();
+                            }, 2000);
+                        }
+
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#academic-pg-details-form-view').find('.academic-pg-details-form-view-result').html(`
+                        
+                            <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        
+                        `);
+
+                        setTimeout(() => {
+                            $('#academic-pg-details-form-view .btn-close').click();
+                        }, 2000);
+                    }
+                });
             });
             $(document).on('submit', '#personal-details-form-show', function(e) {
                 e.preventDefault();
@@ -2474,6 +2538,10 @@
                             `);
                         }
 
+                        setTimeout(() => {
+                            $('#personal-details-form-show .btn-close').click();
+                        }, 2000);
+
                     },
                     error: function(xhr, status, error) {
                         let errors = xhr.responseJSON.errors;
@@ -2491,6 +2559,10 @@
                         </div>
                         
                         `);
+
+                        setTimeout(() => {
+                            $('#personal-details-form-show .btn-close').click();
+                        }, 2000);
                     }
                 });
             });
@@ -2518,6 +2590,10 @@
                     
                     `);
                     return;
+
+                    setTimeout(() => {
+                        $('#academic-basic-details-form-view .btn-close').click();
+                    }, 2000);
                 }
 
                 $.post({

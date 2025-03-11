@@ -49,6 +49,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('update-blog-content/{id}', 'UpdateBlogContent')->name('update-blog-content');
         Route::post('add-student-personal-details', 'AddStudentPersonalDetails')->name('add-student-personal-details');
         Route::post('add-student-academic-basic-details', 'AddStudentAcademicBasicDetails')->name('add-student-academic-basic-details');
+        Route::post('add-student-academic-pg-details', 'AddStudentAcademicPgDetails')->name('add-student-academic-pg-details');
     });
 });
 

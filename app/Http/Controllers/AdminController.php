@@ -10,6 +10,7 @@ use App\Models\MemberContent;
 use App\Models\NoticeContent;
 use App\Models\PlacementpartnerContent;
 use App\Models\studentacademicdetails;
+use App\Models\StudentAcademicPgDetails;
 use App\Models\StudentPersonalDetails;
 use App\Models\YoutubeContent;
 use Illuminate\Http\Request;
@@ -839,6 +840,49 @@ class AdminController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Student basic academic details added successfully!'
+        ]);
+    }
+
+    public function AddStudentAcademicPgDetails(Request $request)
+    {
+        $getData = $request->validate(
+            [
+                'applicant-class-professionalinstitution' => 'required|min:2',
+                'applicant-class-professionalboard' => 'required|min:2',
+                'applicant-class-professionalfullmarks' => 'required|numeric',
+                'applicant-class-professionalmarksobtained' => 'required|numeric',
+                'applicant-class-professionalsupporteddocument' => 'required|mimes:png,jpg,jpeg,pdf|max:300',
+            ],
+            [
+                'applicant-class-professionalinstitution.required' => 'Please enter student 10th institution name.',
+                'applicant-class-professionalinstitution.min' => 'Student institution name should be at least 2 characters.',
+                'applicant-class-professionalboard.required' => 'Please enter student 10th board or council name.',
+                'applicant-class-professionalboard.min' => 'Student 10th board or council name should be at least 2 characters.',
+                'applicant-class-professionalfullmarks.required' => 'Please enter students 10th full marks.',
+                'applicant-class-professionalfullmarks.numeric' => 'Student 10th full marks should be numeric.',
+                'applicant-class-professionalmarksobtained.required' => 'Please enter students 10th marks obtained.',
+                'applicant-class-professionalmarksobtained.numeric' => 'Student 10th marks obtained should be numeric.',
+                'applicant-class-professionalsupporteddocument.required' => 'Please attached student 10th supported document.',
+                'applicant-class-professionalsupporteddocument.mimes' => 'Attached document should be in png, jpg, jpeg, pdf format.',
+                'applicant-class-professionalsupporteddocument.max' => 'Attached document size should not be more than 300 KB.',
+            ]
+        );
+
+        $matchData = [
+            'professionalinstitution' => $getData['applicant-class-professionalinstitution'],
+            'professionalboard' => $getData['applicant-class-professionalboard'],
+            'professionalfullmarks' => $getData['applicant-class-professionalfullmarks'],
+            'professionalmarksobtained' => $getData['applicant-class-professionalmarksobtained'],
+        ];
+
+        if ($request->hasFile('applicant-class-professionalsupporteddocument')) {
+            $matchData['professionalsupporteddocument'] = $request->file('applicant-class-professionalsupporteddocument')->store('studentdetails', 'public');
+        }
+
+        StudentAcademicPgDetails::create($matchData);
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Student Pg academic details added successfully!'
         ]);
     }
 

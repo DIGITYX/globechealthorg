@@ -54,7 +54,7 @@
                             <td class="main-font border-right">70</td>
                             <td class="main-font border-right">45</td>
                             <td class="main-font border-right">30</td>
-                            <td class="main-font" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">15</td>                            
+                            <td class="main-font" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202; font-weight: 600;">15</td>                            
                         </tr>
                     </table>
                 </div>

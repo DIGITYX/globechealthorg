@@ -153,6 +153,10 @@
                             <td class="main-font border-right">M.Q</td>
                         </tr>
                     </table>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <p class="text-uppercase main-font" style="font-size: 12px;">result declaired : 23-05-2025</p>
+                        <p class="text-uppercase main-font" style="font-size: 12px;">qualitiative value : good</p>
+                    </div>
                 </div>
             </div>
         </div>

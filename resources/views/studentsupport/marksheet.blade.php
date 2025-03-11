@@ -16,7 +16,7 @@
                         <div class="ps-5 ms-5">
                             <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
                             <h5 class="text-center my-4 main-font" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
-                            <p class="text-center mt-2" style="font-weight: 700;">2024</p>
+                            <p class="text-center mt-2 main-font" style="font-weight: 700;">2024</p>
                         </div>
                         <div>
                             <img class="student-photo" src="https://img.freepik.com/free-photo/portrait-smiling-blonde-woman_23-2148316635.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
@@ -87,6 +87,7 @@
         #student-marksheet .student-photo {
             height: 115px;
             width: 115px;
+            border: 2px solid #7a0202;
         }
 
         .border-right{

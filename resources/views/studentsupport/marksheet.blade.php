@@ -11,17 +11,33 @@
                         </div>
                         <p>Sr No. : 57003</p>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div class="d-block">
-                            <p>An Autonomous Council Registered by Government of India</p>
-                            <h5>STATEMENT OF MARKS</h5>
-                            <p>2024</p>
+                    <div class="d-flex mt-4 justify-content-between">
+                        <div></div>
+                        <div class="ps-5 ms-5">
+                            <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
+                            <h5 class="text-center my-4" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
+                            <p class="text-center mt-2" style="font-weight: 700;">2024</p>
                         </div>
-                        <img src="https://img.freepik.com/free-photo/portrait-smiling-blonde-woman_23-2148316635.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
+                        <div>
+                            <img class="student-photo" src="https://img.freepik.com/free-photo/portrait-smiling-blonde-woman_23-2148316635.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="text-capitalized" style="font-size: 10px;">
+                            <p>NAME : Sneha.V</p>
+                            <p>FATHER'S/HUSBAND'S NAME : Mohanan</p>
+                            <p>ENROLLMENT NO. : G241000002</p>
+                            <p>COURSE NAME : Certificate in General Duty Assistant</p>
+                            <p>INSTITUTE/COLLEGE NAME : SMEG EDULABS</p>
+                        </div>
+                        <div>
+                            <p>YEAR/SEMESTER : 1st Semester</p>
+                            <p>EXAM HELD : May, 2024</p>
+                            <p>COURSE DURATION : 3 Months</p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
         </div>
     </section>
     @section('extracss')
@@ -45,6 +61,11 @@
             background-image: url(" {{ asset('assets/images/marksheet.png') }}");
             background-repeat: no-repeat;
             background-size: contain;
+        }
+
+        #student-marksheet .student-photo {
+            height: 115px;
+            width: 115px;
         }
     </style>
     @endsection

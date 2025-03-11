@@ -69,7 +69,7 @@
                             <th rowspan="2" class="main-font p-2 border-right">Sem/Year</th>
                             <th rowspan="2" class="main-font p-2 border-right">First Sem/Year</th>
                             <th rowspan="2" class="main-font p-2 px-3 border-right">Second Sem/Year</th>
-                            <th colspan="2" class="main-font p-2 border-right">Third Sem/Year</th>
+                            <th rowspan="2" class="main-font p-2 border-right">Third Sem/Year</th>
                             <th rowspan="2" class="main-font p-2 border-right">Fourth Sem/Year</th>
                             <th rowspan="2" class="main-font p-2 border-right">Fifth Sem/Year</th>
                             <th rowspan="2" class="main-font p-2 border-right">Sixth Sem/Year</th>

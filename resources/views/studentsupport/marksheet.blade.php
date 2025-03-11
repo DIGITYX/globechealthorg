@@ -40,7 +40,7 @@
                     <div>
                         <table>
                             <tr>
-                                <th class="main-font" style="font-size: 10px;">SL NO.</th >
+                                <th class="main-font" style="font-size: 20px;">SL NO.</th >
                                 <th class="main-font" style="font-size: 10px;">Subject Code</th >
                                 <th class="main-font" style="font-size: 10px;">SUBJECT(S)/PAPER(S)</th >
                                 <th class="main-font" style="font-size: 10px;">Th eory Assessment</th >
@@ -49,81 +49,81 @@
                                 <th class="main-font" style="font-size: 10px;">Grade Point</th >
                             </tr>
                             <tr>
-                                <td>1</td>
-                                <td>GDA-01 </td>
-                                <td>Introduction to Health care </td>
-                                <td>70</td>
-                                <td>45</td>
-                                <td>30</td>
-                                <td>15</td>
-                                <td>B</td>
-                                <td>7</td>
+                                <td class="main-font" style="font-size: 10px;">>1</td>
+                                <td class="main-font" style="font-size: 10px;">>GDA-01 </td>
+                                <td class="main-font" style="font-size: 10px;">>Introduction to Health care </td>
+                                <td class="main-font" style="font-size: 10px;">>70</td>
+                                <td class="main-font" style="font-size: 10px;">>45</td>
+                                <td class="main-font" style="font-size: 10px;">>30</td>
+                                <td class="main-font" style="font-size: 10px;">>15</td>
+                                <td class="main-font" style="font-size: 10px;">>B</td>
+                                <td class="main-font" style="font-size: 10px;">>7</td>
                             </tr>
                             <tr>
-                                <td>2</td>
-                                <td>2</td>
-                                <td>GDA-02</td>
-                                <td>Basic Human Anatomy and Physiology</td>
-                                <td>70</td>
-                                <td>37</td>
-                                <td>30</td>
-                                <td>21</td>
-                                <td>C</td>
+                                <td class="main-font" style="font-size: 10px;">>2</td>
+                                <td class="main-font" style="font-size: 10px;">>2</td>
+                                <td class="main-font" style="font-size: 10px;">>GDA-02</td>
+                                <td class="main-font" style="font-size: 10px;">>Basic Human Anatomy and Physiology</td>
+                                <td class="main-font" style="font-size: 10px;">>70</td>
+                                <td class="main-font" style="font-size: 10px;">>37</td>
+                                <td class="main-font" style="font-size: 10px;">>30</td>
+                                <td class="main-font" style="font-size: 10px;">>21</td>
+                                <td class="main-font" style="font-size: 10px;">>C</td>
                             </tr>
                             <tr>
-                                <td>3</td>
-                                <td>2</td>
-                                <td>GDA-02</td>
-                                <td>Basic Human Anatomy and Physiology</td>
-                                <td>70</td>
-                                <td>37</td>
-                                <td>30</td>
-                                <td>21</td>
-                                <td>C</td>
+                                <td class="main-font" style="font-size: 10px;">>3</td>
+                                <td class="main-font" style="font-size: 10px;">>2</td>
+                                <td class="main-font" style="font-size: 10px;">>GDA-02</td>
+                                <td class="main-font" style="font-size: 10px;">>Basic Human Anatomy and Physiology</td>
+                                <td class="main-font" style="font-size: 10px;">>70</td>
+                                <td class="main-font" style="font-size: 10px;">>37</td>
+                                <td class="main-font" style="font-size: 10px;">>30</td>
+                                <td class="main-font" style="font-size: 10px;">>21</td>
+                                <td class="main-font" style="font-size: 10px;">>C</td>
                             </tr>
                             <tr>
-                                <td>4</td>
-                                <td>2</td>
-                                <td>GDA-02</td>
-                                <td>Basic Human Anatomy and Physiology</td>
-                                <td>70</td>
-                                <td>37</td>
-                                <td>30</td>
-                                <td>21</td>
-                                <td>C</td>
+                                <td class="main-font" style="font-size: 10px;">>4</td>
+                                <td class="main-font" style="font-size: 10px;">>2</td>
+                                <td class="main-font" style="font-size: 10px;">>GDA-02</td>
+                                <td class="main-font" style="font-size: 10px;">>Basic Human Anatomy and Physiology</td>
+                                <td class="main-font" style="font-size: 10px;">>70</td>
+                                <td class="main-font" style="font-size: 10px;">>37</td>
+                                <td class="main-font" style="font-size: 10px;">>30</td>
+                                <td class="main-font" style="font-size: 10px;">>21</td>
+                                <td class="main-font" style="font-size: 10px;">>C</td>
                             </tr>
                             <tr>
-                                <td>5</td>
-                                <td>2</td>
-                                <td>GDA-02</td>
-                                <td>Basic Human Anatomy and Physiology</td>
-                                <td>70</td>
-                                <td>37</td>
-                                <td>30</td>
-                                <td>21</td>
-                                <td>C</td>
+                                <td class="main-font" style="font-size: 10px;">>5</td>
+                                <td class="main-font" style="font-size: 10px;">>2</td>
+                                <td class="main-font" style="font-size: 10px;">>GDA-02</td>
+                                <td class="main-font" style="font-size: 10px;">>Basic Human Anatomy and Physiology</td>
+                                <td class="main-font" style="font-size: 10px;">>70</td>
+                                <td class="main-font" style="font-size: 10px;">>37</td>
+                                <td class="main-font" style="font-size: 10px;">>30</td>
+                                <td class="main-font" style="font-size: 10px;">>21</td>
+                                <td class="main-font" style="font-size: 10px;">>C</td>
                             </tr>
                             <tr>
-                                <td>6</td>
-                                <td>2</td>
-                                <td>GDA-02</td>
-                                <td>Basic Human Anatomy and Physiology</td>
-                                <td>70</td>
-                                <td>37</td>
-                                <td>30</td>
-                                <td>21</td>
-                                <td>C</td>
+                                <td class="main-font" style="font-size: 10px;">>6</td>
+                                <td class="main-font" style="font-size: 10px;">>2</td>
+                                <td class="main-font" style="font-size: 10px;">>GDA-02</td>
+                                <td class="main-font" style="font-size: 10px;">>Basic Human Anatomy and Physiology</td>
+                                <td class="main-font" style="font-size: 10px;">>70</td>
+                                <td class="main-font" style="font-size: 10px;">>37</td>
+                                <td class="main-font" style="font-size: 10px;">>30</td>
+                                <td class="main-font" style="font-size: 10px;">>21</td>
+                                <td class="main-font" style="font-size: 10px;">>C</td>
                             </tr>
                             <tr>
-                                <td>7</td>
-                                <td>2</td>
-                                <td>GDA-02</td>
-                                <td>Basic Human Anatomy and Physiology</td>
-                                <td>70</td>
-                                <td>37</td>
-                                <td>30</td>
-                                <td>21</td>
-                                <td>C</td>
+                                <td class="main-font" style="font-size: 10px;">>7</td>
+                                <td class="main-font" style="font-size: 10px;">>2</td>
+                                <td class="main-font" style="font-size: 10px;">>GDA-02</td>
+                                <td class="main-font" style="font-size: 10px;">>Basic Human Anatomy and Physiology</td>
+                                <td class="main-font" style="font-size: 10px;">>70</td>
+                                <td class="main-font" style="font-size: 10px;">>37</td>
+                                <td class="main-font" style="font-size: 10px;">>30</td>
+                                <td class="main-font" style="font-size: 10px;">>21</td>
+                                <td class="main-font" style="font-size: 10px;">>C</td>
                             </tr>
                         </table>
                     </div>

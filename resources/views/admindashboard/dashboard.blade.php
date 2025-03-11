@@ -2517,7 +2517,7 @@
                 }
 
                 $.post({
-                    url: "{{ route('add-student-personal-details') }}",
+                    url: "{{ route('add-student-academic-details') }}",
                     data: formData,
                     processData: false,
                     contentType: false,

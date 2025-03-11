@@ -38,13 +38,13 @@
                     </div>
                     <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
-                            <th rowspan="2" class="main-font p-2 border-right">SL NO.</th>
-                            <th rowspan="2" class="main-font p-2 border-right">Subject Code</th>
-                            <th rowspan="2" class="main-font p-2 px-3 border-right">SUBJECT(S)/PAPER(S)</th>
-                            <th colspan="2" class="main-font p-2 border-right">Theory Assessment</th>
-                            <th colspan="2" class="main-font p-2 border-right">Practical / Internal Assessment</th>
-                            <th rowspan="2" class="main-font p-2 border-right">Grade</th>
-                            <th rowspan="2" class="main-font p-2" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Grade Point</th>
+                            <th rowspan="2" class="main-font border-right">SL NO.</th>
+                            <th rowspan="2" class="main-font border-right">Subject Code</th>
+                            <th rowspan="2" class="main-font px-3 border-right">SUBJECT(S)/PAPER(S)</th>
+                            <th colspan="2" class="main-font border-right">Theory Assessment</th>
+                            <th colspan="2" class="main-font border-right">Practical / Internal Assessment</th>
+                            <th rowspan="2" class="main-font border-right">Grade</th>
+                            <th rowspan="2" class="main-font" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Grade Point</th>
                         </tr>
                         <tr>
                             <td class="main-font border-right">F.M</td>
@@ -132,15 +132,15 @@
                     </table>
                     <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
-                            <th rowspan="2" class="main-font border-right">Sem/Year</th>
-                            <th rowspan="2" class="main-font border-right">First Sem/Year</th>
-                            <th rowspan="2" class="main-font px-3 border-right">Second Sem/Year</th>
-                            <th rowspan="2" class="main-font border-right">Third Sem/Year</th>
-                            <th rowspan="2" class="main-font border-right">Fourth Sem/Year</th>
-                            <th rowspan="2" class="main-font border-right">Fifth Sem/Year</th>
-                            <th rowspan="2" class="main-font border-right">Sixth Sem/Year</th>
-                            <th rowspan="2" class="main-font border-right">Grand Total</th>
-                            <th rowspan="2" class="main-font" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Result Overall</th>
+                            <th rowspan="2" class="main-font p-2 border-right">Sem/Year</th>
+                            <th rowspan="2" class="main-font p-2 border-right">First Sem/Year</th>
+                            <th rowspan="2" class="main-font p-2 px-3 border-right">Second Sem/Year</th>
+                            <th rowspan="2" class="main-font p-2 border-right">Third Sem/Year</th>
+                            <th rowspan="2" class="main-font p-2 border-right">Fourth Sem/Year</th>
+                            <th rowspan="2" class="main-font p-2 border-right">Fifth Sem/Year</th>
+                            <th rowspan="2" class="main-font p-2 border-right">Sixth Sem/Year</th>
+                            <th rowspan="2" class="main-font p-2 border-right">Grand Total</th>
+                            <th rowspan="2" class="main-font p-2" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Result Overall</th>
                         </tr>
                         <tr>
                             <td class="main-font border-right">F.M</td>

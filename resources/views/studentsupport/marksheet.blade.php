@@ -151,8 +151,8 @@
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right">M.Q</td>
-                            <td class="main-font border-right W-50">GRADE</td>
-                            <td class="main-font border-right W-50">C</td>
+                            <td class="main-font border-right" style="width: 50%;">GRADE</td>
+                            <td class="main-font border-right" style="width: 50%;">C</td>
                         </tr>
                     </table>
                     <div class="d-flex justify-content-between align-items-center mt-4">

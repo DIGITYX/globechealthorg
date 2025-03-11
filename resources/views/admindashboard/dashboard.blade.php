@@ -730,9 +730,6 @@
                                                                                                 <input type="file" class="form-control shadow-none" id="applicant-class-twsupporteddocument" name="applicant-class-twsupporteddocument">
                                                                                             </div>
                                                                                         </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
                                                                             <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize mt-2">save & next</button>
                                                                         </div>
                                                                     </form>

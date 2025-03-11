@@ -22,18 +22,18 @@
                             <img class="student-photo" src="https://img.freepik.com/free-photo/portrait-smiling-blonde-woman_23-2148316635.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
                         </div>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center text-capitalized main-font" style="font-size: 14px; font-family: serif; font-weight: 700">
+                    <div class="d-flex justify-content-between align-items-center" style="font-size: 14px; font-family: serif; font-weight: 700">
                         <div>
-                            <p>NAME : Sneha.V</p>
-                            <p>FATHER'S/HUSBAND'S NAME : Mohanan</p>
-                            <p>ENROLLMENT NO. : G241000002</p>
-                            <p>COURSE NAME : Certificate in General Duty Assistant</p>
-                            <p>INSTITUTE/COLLEGE NAME : SMEG EDULABS</p>
+                            <p class="main-font text-capitalized">NAME : Sneha.V</p>
+                            <p class="main-font text-capitalized">FATHER'S/HUSBAND'S NAME : Mohanan</p>
+                            <p class="main-font text-capitalized">ENROLLMENT NO. : G241000002</p>
+                            <p class="main-font text-capitalized">COURSE NAME : Certificate in General Duty Assistant</p>
+                            <p class="main-font text-capitalized">INSTITUTE/COLLEGE NAME : SMEG EDULABS</p>
                         </div>
                         <div>
-                            <p>YEAR/SEMESTER : 1st Semester</p>
-                            <p>EXAM HELD : May, 2024</p>
-                            <p>COURSE DURATION : 3 Months</p>
+                            <p class="main-font text-capitalized">YEAR/SEMESTER : 1st Semester</p>
+                            <p class="main-font text-capitalized">EXAM HELD : May, 2024</p>
+                            <p class="main-font text-capitalized">COURSE DURATION : 3 Months</p>
                         </div>
                     </div>
                 </div>

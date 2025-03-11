@@ -22,7 +22,7 @@
                             <img class="student-photo" src="https://img.freepik.com/free-photo/portrait-smiling-blonde-woman_23-2148316635.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
                         </div>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center text-capitalized main-font" style="font-size: 12px; font-family: serif; font-weight: 700">
+                    <div class="d-flex justify-content-between align-items-center text-capitalized main-font" style="font-size: 15px; font-family: serif; font-weight: 700">
                         <div>
                             <p>NAME : Sneha.V</p>
                             <p>FATHER'S/HUSBAND'S NAME : Mohanan</p>

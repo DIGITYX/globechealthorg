@@ -11,6 +11,7 @@ use App\Models\NoticeContent;
 use App\Models\PlacementpartnerContent;
 use App\Models\studentacademicdetails;
 use App\Models\StudentAcademicPgDetails;
+use App\Models\StudentOnlinePayment;
 use App\Models\StudentPersonalDetails;
 use App\Models\YoutubeContent;
 use Illuminate\Http\Request;
@@ -883,6 +884,37 @@ class AdminController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Student Pg academic details added successfully!'
+        ]);
+    }
+
+    public function AddapplicantonlinePaymentDetails(Request $request)
+    {
+        $getData = $request->validate(
+            [
+                'applicant-transaction-id' => 'required|min:2',
+                'applicant-transaction-supported-document' => 'required|mimes:png,jpg,jpeg,pdf|max:300',
+            ],
+            [
+                'applicant-transaction-id.required' => 'Please enter transaction id.',
+                'applicant-transaction-id.min' => 'Transaction id should be at least 2 characters.',
+                'applicant-transaction-supported-document.required' => 'Please attached supported document.',
+                'applicant-transaction-supported-document.mimes' => 'Attached document should be in png, jpg, jpeg, pdf format.',
+                'applicant-transaction-supported-document.max' => 'Attached document size should not be more than 300 KB.',
+            ]
+        );
+
+        $matchData = [
+            'online-tr-id' => $getData['applicant-transaction-id'],
+        ];
+
+        if ($request->hasFile('applicant-transaction-supported-document')) {
+            $matchData['online-tr-supported-document'] = $request->file('applicant-transaction-supported-document')->store('studentpaymentdetails', 'public');
+        }
+
+        StudentOnlinePayment::create($matchData);
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Student online payment details added successfully!'
         ]);
     }
 

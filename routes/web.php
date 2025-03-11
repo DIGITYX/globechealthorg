@@ -50,6 +50,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('add-student-personal-details', 'AddStudentPersonalDetails')->name('add-student-personal-details');
         Route::post('add-student-academic-basic-details', 'AddStudentAcademicBasicDetails')->name('add-student-academic-basic-details');
         Route::post('add-student-academic-pg-details', 'AddStudentAcademicPgDetails')->name('add-student-academic-pg-details');
+        Route::post('add-applicant-online-payment-details', 'AddapplicantonlinePaymentDetails')->name('add-applicant-online-payment-details');
     });
 });
 

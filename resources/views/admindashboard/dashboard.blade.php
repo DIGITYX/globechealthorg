@@ -806,6 +806,7 @@
                                                                             <div class="card-body">
                                                                                 <form id="applicant-payment-online" enctype="multipart/form-data">
                                                                                     @csrf
+                                                                                    <div class="applicant-transaction-online-show-result"></div>
                                                                                     <div class="mb-3">
                                                                                         <label for="applicant-transaction-id" class="form-label text-capitalize fze main-font">transaction id</label>
                                                                                         <input type="text" class="form-control shadow-none" id="applicant-transaction-id" name="applicant-transaction-id">
@@ -2630,6 +2631,70 @@
                             }
                         }
                         $('#academic-basic-details-form-view').find('.academic-basic-details-form-view-result').html(`
+                        
+                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                            <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        
+                        `);
+                    }
+                });
+            });
+
+            $(document).on('submit', '#applicant-payment-online', function(e) {
+                e.preventDefault();
+                let applicantTransactionId = $('#applicant-payment-online #applicant-transaction-id').val();
+                let applicantTwSupporteddocument = $('#applicant-payment-online #applicant-transaction-supported-document')[0].files[0];
+                let formData = new FormData(this);
+
+                if (applicantTransactionId == "" || !applicantTwSupporteddocument) {
+                    $('#applicant-payment-online .applicant-transaction-online-show-result').html(`
+                    
+                        <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
+                            <strong>All fields are required!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    
+                    `);
+                    return;
+
+                    setTimeout(() => {
+                        $('#applicant-payment-online .btn-close').click();
+                    }, 2000);
+                }
+
+                $.post({
+                    url: "{{ route('add-applicant-online-payment-details') }}",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#applicant-payment-online').find('.applicant-transaction-online-show-result').html(`
+                            
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+                        }
+
+                        setTimeout(() => {
+                            $('#applicant-payment-online .btn-close').click();
+                        }, 2000);
+
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#applicant-payment-online').find('.applicant-transaction-online-show-result').html(`
                         
                         <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
                             <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>

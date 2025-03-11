@@ -50,7 +50,7 @@
         }
 
         #student-marksheet .student-photo {
-            height: 120px;
+            height: 110px;
             width: 100px;
         }
     </style>

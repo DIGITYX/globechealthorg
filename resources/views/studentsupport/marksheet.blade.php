@@ -13,9 +13,9 @@
                     </div>
                     <div>
                         <div class="d-flex  align-items-center">
-                            <h5>An Autonomous Council Registered by Government of India</h5>
-                            <p>STATEMENT OF MARKS</p>
-                            <h5>2024</h5>
+                            <p>An Autonomous Council Registered by Government of India</p>
+                            <h5>STATEMENT OF MARKS</h5>
+                            <h3>2024</h3>
                         </div>
                         <img src="" alt="">
                     </div>

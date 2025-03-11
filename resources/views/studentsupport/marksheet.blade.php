@@ -39,13 +39,13 @@
                     </div>
                     <table style="border: 2px solid #7a0202;">
                         <tr>
-                            <th class="main-font p-2 border-right" style="font-size: 15px;">SL NO.</th>
-                            <th class="main-font p-2 border-right" style="font-size: 15px;">Subject Code</th>
-                            <th class="main-font p-2 border-right" style="font-size: 15px;">SUBJECT(S)/PAPER(S)</th>
-                            <th class="main-font p-2 border-right" style="font-size: 15px;">Theory Assessment</th>
-                            <th class="main-font p-2 border-right" style="font-size: 15px;">Practical / Internal Assessment</th>
-                            <th class="main-font p-2 border-right" style="font-size: 15px;">Grade</th>
-                            <th class="main-font p-2" style="font-size: 15px;">Grade Point</th>
+                            <th class="main-font p-2 border-right">SL NO.</th>
+                            <th class="main-font p-2 border-right">Subject Code</th>
+                            <th class="main-font p-2 border-right">SUBJECT(S)/PAPER(S)</th>
+                            <th class="main-font p-2 border-right">Theory Assessment</th>
+                            <th class="main-font p-2 border-right">Practical / Internal Assessment</th>
+                            <th class="main-font p-2 border-right">Grade</th>
+                            <th class="main-font p-2">Grade Point</th>
                         </tr>
                         <tr>
                             <td class="main-font" style="font-size: 15px;">1</td>
@@ -160,6 +160,7 @@
         .border-right{
             border-right: 2px solid #7a0202;
             text-align: center;
+            font-size: 12px;
         }
     </style>
     @endsection

@@ -691,7 +691,7 @@
                                                                                             </div>
                                                                                             <div class="col-md-12">
                                                                                                 <label for="applicant-class-tensupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                                                                <input type="file" class="form-control shadow-none" id="applicant-class-tensupporteddocument" name="applicant-class-tensupporteddocument">
+                                                                                                <input accept=".pdf, .jpg, .jpeg, .png" type="file" class="form-control shadow-none" id="applicant-class-tensupporteddocument" name="applicant-class-tensupporteddocument">
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
@@ -727,7 +727,7 @@
                                                                                         <div class="row">
                                                                                             <div class="col-md-12">
                                                                                                 <label for="applicant-class-twsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                                                                <input type="file" class="form-control shadow-none" id="applicant-class-twsupporteddocument" name="applicant-class-twsupporteddocument">
+                                                                                                <input accept=".pdf, .jpg, .jpeg, .png" type="file" class="form-control shadow-none" id="applicant-class-twsupporteddocument" name="applicant-class-twsupporteddocument">
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
@@ -763,7 +763,7 @@
                                                                                         </div>
                                                                                         <div class="col-md-12">
                                                                                             <label for="applicant-class-professionalsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                                                            <input type="file" accept=".pdf, .jpg" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
+                                                                                            <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>

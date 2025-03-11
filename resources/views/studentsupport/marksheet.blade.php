@@ -40,90 +40,90 @@
                     <div>
                         <table>
                             <tr>
-                                <th class="main-font" style="font-size: 18px;">SL NO.</th >
-                                <th class="main-font" style="font-size: 18px;">Subject Code</th>
-                                <th class="main-font" style="font-size: 18px;">SUBJECT(S)/PAPER(S)</th >
-                                <th class="main-font" style="font-size: 18px;">Th eory Assessment</th >
-                                <th class="main-font" style="font-size: 18px;">Practical / Internal Assessment</th >
-                                <th class="main-font" style="font-size: 18px;">Grade</th >
-                                <th class="main-font" style="font-size: 18px;">Grade Point</th >
+                                <th class="main-font" style="font-size: 15px;">SL NO.</th >
+                                <th class="main-font" style="font-size: 15px;">Subject Code</th>
+                                <th class="main-font" style="font-size: 15px;">SUBJECT(S)/PAPER(S)</th >
+                                <th class="main-font" style="font-size: 15px;">Th eory Assessment</th >
+                                <th class="main-font" style="font-size: 15px;">Practical / Internal Assessment</th >
+                                <th class="main-font" style="font-size: 15px;">Grade</th >
+                                <th class="main-font" style="font-size: 15px;">Grade Point</th >
                             </tr>
                             <tr>
-                                <td class="main-font" style="font-size: 18px;">1</td>
-                                <td class="main-font" style="font-size: 18px;">GDA-01 </td>
-                                <td class="main-font" style="font-size: 18px;">Introduction to Health care </td>
-                                <td class="main-font" style="font-size: 18px;">70</td>
-                                <td class="main-font" style="font-size: 18px;">45</td>
-                                <td class="main-font" style="font-size: 18px;">30</td>
-                                <td class="main-font" style="font-size: 18px;">15</td>
-                                <td class="main-font" style="font-size: 18px;">B</td>
-                                <td class="main-font" style="font-size: 18px;">7</td>
+                                <td class="main-font" style="font-size: 15px;">1</td>
+                                <td class="main-font" style="font-size: 15px;">GDA-01 </td>
+                                <td class="main-font" style="font-size: 15px;">Introduction to Health care </td>
+                                <td class="main-font" style="font-size: 15px;">70</td>
+                                <td class="main-font" style="font-size: 15px;">45</td>
+                                <td class="main-font" style="font-size: 15px;">30</td>
+                                <td class="main-font" style="font-size: 15px;">15</td>
+                                <td class="main-font" style="font-size: 15px;">B</td>
+                                <td class="main-font" style="font-size: 15px;">7</td>
                             </tr>
                             <tr>
-                                <td class="main-font" style="font-size: 18px;">2</td>
-                                <td class="main-font" style="font-size: 18px;">2</td>
-                                <td class="main-font" style="font-size: 18px;">GDA-02</td>
-                                <td class="main-font" style="font-size: 18px;">Basic Human Anatomy and Physiology</td>
-                                <td class="main-font" style="font-size: 18px;">70</td>
-                                <td class="main-font" style="font-size: 18px;">37</td>
-                                <td class="main-font" style="font-size: 18px;">30</td>
-                                <td class="main-font" style="font-size: 18px;">21</td>
-                                <td class="main-font" style="font-size: 18px;">C</td>
+                                <td class="main-font" style="font-size: 15px;">2</td>
+                                <td class="main-font" style="font-size: 15px;">2</td>
+                                <td class="main-font" style="font-size: 15px;">GDA-02</td>
+                                <td class="main-font" style="font-size: 15px;">Basic Human Anatomy and Physiology</td>
+                                <td class="main-font" style="font-size: 15px;">70</td>
+                                <td class="main-font" style="font-size: 15px;">37</td>
+                                <td class="main-font" style="font-size: 15px;">30</td>
+                                <td class="main-font" style="font-size: 15px;">21</td>
+                                <td class="main-font" style="font-size: 15px;">C</td>
                             </tr>
                             <tr>
-                                <td class="main-font" style="font-size: 18px;">3</td>
-                                <td class="main-font" style="font-size: 18px;">2</td>
-                                <td class="main-font" style="font-size: 18px;">GDA-02</td>
-                                <td class="main-font" style="font-size: 18px;">Basic Human Anatomy and Physiology</td>
-                                <td class="main-font" style="font-size: 18px;">70</td>
-                                <td class="main-font" style="font-size: 18px;">37</td>
-                                <td class="main-font" style="font-size: 18px;">30</td>
-                                <td class="main-font" style="font-size: 18px;">21</td>
-                                <td class="main-font" style="font-size: 18px;">C</td>
+                                <td class="main-font" style="font-size: 15px;">3</td>
+                                <td class="main-font" style="font-size: 15px;">2</td>
+                                <td class="main-font" style="font-size: 15px;">GDA-02</td>
+                                <td class="main-font" style="font-size: 15px;">Basic Human Anatomy and Physiology</td>
+                                <td class="main-font" style="font-size: 15px;">70</td>
+                                <td class="main-font" style="font-size: 15px;">37</td>
+                                <td class="main-font" style="font-size: 15px;">30</td>
+                                <td class="main-font" style="font-size: 15px;">21</td>
+                                <td class="main-font" style="font-size: 15px;">C</td>
                             </tr>
                             <tr>
-                                <td class="main-font" style="font-size: 18px;">4</td>
-                                <td class="main-font" style="font-size: 18px;">2</td>
-                                <td class="main-font" style="font-size: 18px;">GDA-02</td>
-                                <td class="main-font" style="font-size: 18px;">Basic Human Anatomy and Physiology</td>
-                                <td class="main-font" style="font-size: 18px;">70</td>
-                                <td class="main-font" style="font-size: 18px;">37</td>
-                                <td class="main-font" style="font-size: 18px;">30</td>
-                                <td class="main-font" style="font-size: 18px;">21</td>
-                                <td class="main-font" style="font-size: 18px;">C</td>
+                                <td class="main-font" style="font-size: 15px;">4</td>
+                                <td class="main-font" style="font-size: 15px;">2</td>
+                                <td class="main-font" style="font-size: 15px;">GDA-02</td>
+                                <td class="main-font" style="font-size: 15px;">Basic Human Anatomy and Physiology</td>
+                                <td class="main-font" style="font-size: 15px;">70</td>
+                                <td class="main-font" style="font-size: 15px;">37</td>
+                                <td class="main-font" style="font-size: 15px;">30</td>
+                                <td class="main-font" style="font-size: 15px;">21</td>
+                                <td class="main-font" style="font-size: 15px;">C</td>
                             </tr>
                             <tr>
-                                <td class="main-font" style="font-size: 18px;">5</td>
-                                <td class="main-font" style="font-size: 18px;">2</td>
-                                <td class="main-font" style="font-size: 18px;">GDA-02</td>
-                                <td class="main-font" style="font-size: 18px;">Basic Human Anatomy and Physiology</td>
-                                <td class="main-font" style="font-size: 18px;">70</td>
-                                <td class="main-font" style="font-size: 18px;">37</td>
-                                <td class="main-font" style="font-size: 18px;">30</td>
-                                <td class="main-font" style="font-size: 18px;">21</td>
-                                <td class="main-font" style="font-size: 18px;">C</td>
+                                <td class="main-font" style="font-size: 15px;">5</td>
+                                <td class="main-font" style="font-size: 15px;">2</td>
+                                <td class="main-font" style="font-size: 15px;">GDA-02</td>
+                                <td class="main-font" style="font-size: 15px;">Basic Human Anatomy and Physiology</td>
+                                <td class="main-font" style="font-size: 15px;">70</td>
+                                <td class="main-font" style="font-size: 15px;">37</td>
+                                <td class="main-font" style="font-size: 15px;">30</td>
+                                <td class="main-font" style="font-size: 15px;">21</td>
+                                <td class="main-font" style="font-size: 15px;">C</td>
                             </tr>
                             <tr>
-                                <td class="main-font" style="font-size: 18px;">6</td>
-                                <td class="main-font" style="font-size: 18px;">2</td>
-                                <td class="main-font" style="font-size: 18px;">GDA-02</td>
-                                <td class="main-font" style="font-size: 18px;">Basic Human Anatomy and Physiology</td>
-                                <td class="main-font" style="font-size: 18px;">70</td>
-                                <td class="main-font" style="font-size: 18px;">37</td>
-                                <td class="main-font" style="font-size: 18px;">30</td>
-                                <td class="main-font" style="font-size: 18px;">21</td>
-                                <td class="main-font" style="font-size: 18px;">C</td>
+                                <td class="main-font" style="font-size: 15px;">6</td>
+                                <td class="main-font" style="font-size: 15px;">2</td>
+                                <td class="main-font" style="font-size: 15px;">GDA-02</td>
+                                <td class="main-font" style="font-size: 15px;">Basic Human Anatomy and Physiology</td>
+                                <td class="main-font" style="font-size: 15px;">70</td>
+                                <td class="main-font" style="font-size: 15px;">37</td>
+                                <td class="main-font" style="font-size: 15px;">30</td>
+                                <td class="main-font" style="font-size: 15px;">21</td>
+                                <td class="main-font" style="font-size: 15px;">C</td>
                             </tr>
                             <tr>
-                                <td class="main-font" style="font-size: 18px;">7</td>
-                                <td class="main-font" style="font-size: 18px;">2</td>
-                                <td class="main-font" style="font-size: 18px;">GDA-02</td>
-                                <td class="main-font" style="font-size: 18px;">Basic Human Anatomy and Physiology</td>
-                                <td class="main-font" style="font-size: 18px;">70</td>
-                                <td class="main-font" style="font-size: 18px;">37</td>
-                                <td class="main-font" style="font-size: 18px;">30</td>
-                                <td class="main-font" style="font-size: 18px;">21</td>
-                                <td class="main-font" style="font-size: 18px;">C</td>
+                                <td class="main-font" style="font-size: 15px;">7</td>
+                                <td class="main-font" style="font-size: 15px;">2</td>
+                                <td class="main-font" style="font-size: 15px;">GDA-02</td>
+                                <td class="main-font" style="font-size: 15px;">Basic Human Anatomy and Physiology</td>
+                                <td class="main-font" style="font-size: 15px;">70</td>
+                                <td class="main-font" style="font-size: 15px;">37</td>
+                                <td class="main-font" style="font-size: 15px;">30</td>
+                                <td class="main-font" style="font-size: 15px;">21</td>
+                                <td class="main-font" style="font-size: 15px;">C</td>
                             </tr>
                         </table>
                     </div>

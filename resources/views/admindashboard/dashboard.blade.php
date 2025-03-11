@@ -824,6 +824,7 @@
                                                                                     @csrf
                                                                                     <label for="applicant-transaction-supported-document-offline" class="form-label text-capitalize fze main-font">supported document</label>
                                                                                     <input type="file" class="form-control" id="applicant-transaction-supported-document-offline" name="applicant-transaction-supported-document-offline">
+                                                                                    <button type="submit" class="text-capitalize fze w-100 mt-2 btn btn-outline-success shadow-none">save</button>
                                                                                 </form>
                                                                             </div>
                                                                         </div>

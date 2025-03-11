@@ -40,7 +40,7 @@
                     <div>
                         <table>
                             <tr>
-                                <th class="main-font" style="font-size: 15px;">SL NO.</th >
+                                <th class="main-font" style="font-size: 25px;">SL NO.</th >
                                 <th class="main-font" style="font-size: 10px;">Subject Code</th >
                                 <th class="main-font" style="font-size: 10px;">SUBJECT(S)/PAPER(S)</th >
                                 <th class="main-font" style="font-size: 10px;">Th eory Assessment</th >

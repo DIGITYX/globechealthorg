@@ -37,7 +37,7 @@
                             <p class="main-font text-capitalized">COURSE DURATION : 3 Months</p>
                         </div>
                     </div>
-                    <table style="border: 2px solid #7a0202;">
+                    <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
                             <th class="main-font p-2 border-right">SL NO.</th>
                             <th class="main-font p-2 border-right">Subject Code</th>

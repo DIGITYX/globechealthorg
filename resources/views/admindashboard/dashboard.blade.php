@@ -2531,6 +2531,10 @@
                             `);
                         }
 
+                        setTimeout(() => {
+                            $('#academic-basic-details-form-view .btn-close').click();
+                        }, 2000);
+
                     },
                     error: function(xhr, status, error) {
                         let errors = xhr.responseJSON.errors;

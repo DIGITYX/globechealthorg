@@ -838,7 +838,7 @@ class AdminController extends Controller
         studentacademicdetails::create($matchData);
         return response()->json([
             'status' => 'success',
-            'message' => 'Student academic details added successfully!'
+            'message' => 'Student basic academic details added successfully!'
         ]);
     }
 

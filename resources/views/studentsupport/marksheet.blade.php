@@ -38,7 +38,7 @@
                         </div>
                     </div>
                     <div>
-                        <table>
+                        <table style="border: 2px solid #7a0202;">
                             <tr>
                                 <th class="main-font" style="font-size: 15px;">SL NO.</th >
                                 <th class="main-font" style="font-size: 15px;">Subject Code</th>

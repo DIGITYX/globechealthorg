@@ -30,7 +30,11 @@
                             <p>COURSE NAME : Certificate in General Duty Assistant</p>
                             <p>INSTITUTE/COLLEGE NAME : SMEG EDULABS</p>
                         </div>
-                        <div></div>
+                        <div>
+                            <p>YEAR/SEMESTER : 1st Semester</p>
+                            <p>EXAM HELD : May, 2024</p>
+                            <p>COURSE DURATION : 3 Months</p>
+                        </div>
                     </div>
                 </div>
             </div>

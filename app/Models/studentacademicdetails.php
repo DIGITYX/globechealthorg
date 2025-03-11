@@ -21,10 +21,5 @@ class studentacademicdetails extends Model
         'class-tw-full-marks',
         'class-tw-marks-obtained',
         'class-tw-supported-document',
-        'professional-institution',
-        'professional-board',
-        'professional-fullmarks',
-        'professional-marks-obtained',
-        'professional-marks-document',
     ];
 }

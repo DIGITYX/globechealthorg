@@ -48,7 +48,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::delete('delete-blogs-content/{id}', 'DeleteBlogContent')->name('delete-blogs-content');
         Route::post('update-blog-content/{id}', 'UpdateBlogContent')->name('update-blog-content');
         Route::post('add-student-personal-details', 'AddStudentPersonalDetails')->name('add-student-personal-details');
-        Route::post('add-student-academic-details', 'AddStudentAcademicDetails')->name('add-student-academic-details');
+        Route::post('add-student-academic-basic-details', 'AddStudentAcademicBasicDetails')->name('add-student-academic-basic-details');
     });
 });
 

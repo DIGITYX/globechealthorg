@@ -9,6 +9,7 @@ use App\Models\LandingContents;
 use App\Models\MemberContent;
 use App\Models\NoticeContent;
 use App\Models\PlacementpartnerContent;
+use App\Models\studentacademicdetails;
 use App\Models\StudentPersonalDetails;
 use App\Models\YoutubeContent;
 use Illuminate\Http\Request;
@@ -771,7 +772,7 @@ class AdminController extends Controller
         StudentPersonalDetails::create($getData);
         return response()->json([
             'status' => 'success',
-            'message' => 'Student details added successfully!'
+            'message' => 'Student personal details added successfully!'
         ]);
     }
 
@@ -831,10 +832,37 @@ class AdminController extends Controller
             ]
         );
 
-        StudentPersonalDetails::create($getData);
+        $matchData = [
+            'class-ten-school-institution' => $getData['applicant-class-tenschoolorinstitution'],
+            'class-ten-board-council' => $getData['applicant-class-tenboardorcouncil'],
+            'class-ten-full-marks' => $getData['applicant-class-tenfullmarks'],
+            'class-ten-marks-obtained' => $getData['applicant-class-tenmarksobtained'],
+            'class-tw-school-institution' => $getData['applicant-class-twschoolinstitution'],
+            'class-tw-board-council' => $getData['applicant-class-twboardorcouncil'],
+            'class-tw-full-marks' => $getData['applicant-class-twfullmarks'],
+            'class-tw-marks-obtained' => $getData['applicant-class-twmarksobtained'],
+            'professional-institution' => $getData['applicant-class-professionalinstitution'],
+            'professional-board' => $getData['applicant-class-professionalboard'],
+            'professional-fullmarks' => $getData['applicant-class-professionalfullmarks'],
+            'professional-marks-obtained' => $getData['applicant-class-professionalmarksobtained'],
+        ];
+
+        if ($request->hasFile('applicant-class-tensupporteddocument')) {
+            $matchData['class-ten-supported-document'] = $request->file('applicant-class-tensupporteddocument')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('applicant-class-twsupporteddocument')) {
+            $matchData['class-tw-supported-document'] = $request->file('applicant-class-twsupporteddocument')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('applicant-class-professionalsupporteddocument')) {
+            $matchData['professional-marks-document'] = $request->file('applicant-class-professionalsupporteddocument')->store('studentdetails', 'public');
+        }
+
+        studentacademicdetails::create($matchData);
         return response()->json([
             'status' => 'success',
-            'message' => 'Student details added successfully!'
+            'message' => 'Student academic details added successfully!'
         ]);
     }
 

@@ -24,7 +24,11 @@
                     </div>
                     <div>
                         <div>
-
+                            <p>NAME : Sneha.V</p>
+                            <p>FATHER'S/HUSBAND'S NAME : Mohanan</p>
+                            <p>ENROLLMENT NO. : G241000002</p>
+                            <p>COURSE NAME : Certificate in General Duty Assistant</p>
+                            <p>INSTITUTE/COLLEGE NAME : SMEG EDULABS</p>
                         </div>
                         <div></div>
                     </div>

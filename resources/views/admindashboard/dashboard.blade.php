@@ -2487,22 +2487,22 @@
                     }
                 });
             });
-            $(document).on('submit', '.academic-basic-details-form-view', function(e) {
+            $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 e.preventDefault();
-                let applicantClassTenschoolorinstitution = $('.academic-basic-details-form-view #applicant-class-tenschoolorinstitution').val();
-                let applicantClassTenBoardCouncil = $('.academic-basic-details-form-view #applicant-class-tenboardorcouncil').val();
-                let applicantClassTenFullMarks = $('.academic-basic-details-form-view #applicant-class-tenfullmarks').val();
-                let applicantClassTenMarksObtained = $('.academic-basic-details-form-view #applicant-class-tenmarksobtained').val();
-                let applicantClasstenSupportedDocument = $('.academic-basic-details-form-view #applicant-class-tensupporteddocument')[0].files[0];
-                let applicantClassTwSchoolorInstitution = $('.academic-basic-details-form-view #applicant-class-twschoolinstitution').val();
-                let applicantClasstwBoardorCouncil = $('.academic-basic-details-form-view #applicant-class-twboardorcouncil').val();
-                let applicantTwFullmarks = $('.academic-basic-details-form-view #applicant-class-twfullmarks').val();
-                let applicantTwMarksObtained = $('.academic-basic-details-form-view #applicant-class-twmarksobtained').val();
-                let applicantTwSupporteddocument = $('.academic-basic-details-form-view #applicant-class-twsupporteddocument')[0].files[0];
+                let applicantClassTenschoolorinstitution = $('#academic-basic-details-form-view #applicant-class-tenschoolorinstitution').val();
+                let applicantClassTenBoardCouncil = $('#academic-basic-details-form-view #applicant-class-tenboardorcouncil').val();
+                let applicantClassTenFullMarks = $('#academic-basic-details-form-view #applicant-class-tenfullmarks').val();
+                let applicantClassTenMarksObtained = $('#academic-basic-details-form-view #applicant-class-tenmarksobtained').val();
+                let applicantClasstenSupportedDocument = $('#academic-basic-details-form-view #applicant-class-tensupporteddocument')[0].files[0];
+                let applicantClassTwSchoolorInstitution = $('#academic-basic-details-form-view #applicant-class-twschoolinstitution').val();
+                let applicantClasstwBoardorCouncil = $('#academic-basic-details-form-view #applicant-class-twboardorcouncil').val();
+                let applicantTwFullmarks = $('#academic-basic-details-form-view #applicant-class-twfullmarks').val();
+                let applicantTwMarksObtained = $('#academic-basic-details-form-view #applicant-class-twmarksobtained').val();
+                let applicantTwSupporteddocument = $('#academic-basic-details-form-view #applicant-class-twsupporteddocument')[0].files[0];
                 let formData = new FormData(this);
 
                 if (applicantClassTenschoolorinstitution == "" || applicantClassTenBoardCouncil == "" || applicantClassTenFullMarks == "" || applicantClassTenMarksObtained == "" || !applicantClasstenSupportedDocument || applicantClassTwSchoolorInstitution == "" || applicantClasstwBoardorCouncil == "" || applicantTwFullmarks == "" || applicantTwMarksObtained == "" || !applicantTwSupporteddocument) {
-                    $('.academic-basic-details-form-view .academic-basic-details-form-view-result').html(`
+                    $('#academic-basic-details-form-view .academic-basic-details-form-view-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
                             <strong>All fields are required!</strong>
@@ -2520,7 +2520,7 @@
                     contentType: false,
                     success: function(response) {
                         if (response.status == 'success') {
-                            $('.academic-basic-details-form-view').find('.academic-basic-details-form-view-result').html(`
+                            $('#academic-basic-details-form-view').find('.academic-basic-details-form-view-result').html(`
                             
                             <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
                                 <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
@@ -2539,7 +2539,7 @@
                                 errorMessages += errors[key];
                             }
                         }
-                        $('.academic-basic-details-form-view').find('.academic-basic-details-form-view-result').html(`
+                        $('#academic-basic-details-form-view').find('.academic-basic-details-form-view-result').html(`
                         
                         <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
                             <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>

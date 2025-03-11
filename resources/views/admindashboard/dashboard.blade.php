@@ -820,7 +820,7 @@
                                                                         </div>
                                                                         <div class="card applicant-payment-mode-offline border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
                                                                             <div class="card-body">
-                                                                                <form id="applicant-payment-offline">
+                                                                                <form id="applicant-payment-offline" enctype="multipart/form-data">
                                                                                     @csrf
                                                                                     <label for="applicant-transaction-supported-document-offline" class="form-label text-capitalize fze main-font">supported document</label>
                                                                                     <input type="file" class="form-control" id="applicant-transaction-supported-document-offline" name="applicant-transaction-supported-document-offline">

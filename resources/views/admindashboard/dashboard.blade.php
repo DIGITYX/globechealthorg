@@ -691,7 +691,7 @@
                                                                                             </div>
                                                                                             <div class="col-md-12">
                                                                                                 <label for="applicant-class-tensupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                                                                <input type="file" class="form-control shadow-none" id="applicant-class-tensupporteddocument" name="applicant-class-tensupporteddocument">
+                                                                                                <input accept=".pdf, .jpg, .jpeg, .png" type="file" class="form-control shadow-none" id="applicant-class-tensupporteddocument" name="applicant-class-tensupporteddocument">
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
@@ -727,7 +727,7 @@
                                                                                         <div class="row">
                                                                                             <div class="col-md-12">
                                                                                                 <label for="applicant-class-twsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                                                                <input type="file" class="form-control shadow-none" id="applicant-class-twsupporteddocument" name="applicant-class-twsupporteddocument">
+                                                                                                <input accept=".pdf, .jpg, .jpeg, .png" type="file" class="form-control shadow-none" id="applicant-class-twsupporteddocument" name="applicant-class-twsupporteddocument">
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
@@ -736,38 +736,41 @@
                                                                             <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize float-end mt-2">save & next</button>
                                                                         </div>
                                                                     </form>
-                                                                    <div class="col-md-12 mt-2">
-                                                                        <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center professional-course">
-                                                                            For Graduation/Professional Diploma/PG Diploma
-                                                                            <i class="fa-solid fa-plus ms-2"></i>
-                                                                        </button>
-                                                                        <div class="card border-top-0 professional-course-form" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
-                                                                            <div class="card-body">
-                                                                                <div class="row">
-                                                                                    <div class="col-md-6 pe-1">
-                                                                                        <label for="applicant-class-professionalinstitution" class="form-label fze main-font text-capitalize">College/Institution</label>
-                                                                                        <input type="text" class="form-control shadow-none" id="applicant-class-professionalinstitution" name="applicant-class-professionalinstitution">
-                                                                                    </div>
-                                                                                    <div class="col-md-6 ps-1">
-                                                                                        <label for="applicant-class-professionalboard" class="form-label fze main-font text-capitalize">University/Board/Council</label>
-                                                                                        <input type="text" class="form-control shadow-none" id="applicant-class-professionalboard" name="applicant-class-professionalboard">
-                                                                                    </div>
-                                                                                    <div class="col-md-6 pe-1">
-                                                                                        <label for="applicant-class-professionalfullmarks" class="form-label fze main-font text-capitalize">Full Marks</label>
-                                                                                        <input type="text" class="form-control shadow-none" id="applicant-class-professionalfullmarks" name="applicant-class-professionalfullmarks">
-                                                                                    </div>
-                                                                                    <div class="col-md-6 ps-1">
-                                                                                        <label for="applicant-class-professionalmarksobtained" class="form-label fze main-font text-capitalize">Marks Obtained</label>
-                                                                                        <input type="text" class="form-control shadow-none" id="applicant-class-professionalmarksobtained" name="applicant-class-professionalmarksobtained">
-                                                                                    </div>
-                                                                                    <div class="col-md-12">
-                                                                                        <label for="applicant-class-professionalsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                                                        <input type="file" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
+                                                                    <form id="academic-pg-details-form-view" class="p-2 border rounded-2" enctype="multipart/form-data">
+                                                                        <div class="col-md-12 mt-2">
+                                                                            <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center professional-course">
+                                                                                For Graduation/Professional Diploma/PG Diploma
+                                                                                <i class="fa-solid fa-plus ms-2"></i>
+                                                                            </button>
+                                                                            <div class="card border-top-0 professional-course-form" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
+                                                                                <div class="card-body">
+                                                                                    <div class="row">
+                                                                                        <div class="col-md-6 pe-1">
+                                                                                            <label for="applicant-class-professionalinstitution" class="form-label fze main-font text-capitalize">College/Institution</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalinstitution" name="applicant-class-professionalinstitution">
+                                                                                        </div>
+                                                                                        <div class="col-md-6 ps-1">
+                                                                                            <label for="applicant-class-professionalboard" class="form-label fze main-font text-capitalize">University/Board/Council</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalboard" name="applicant-class-professionalboard">
+                                                                                        </div>
+                                                                                        <div class="col-md-6 pe-1">
+                                                                                            <label for="applicant-class-professionalfullmarks" class="form-label fze main-font text-capitalize">Full Marks</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalfullmarks" name="applicant-class-professionalfullmarks">
+                                                                                        </div>
+                                                                                        <div class="col-md-6 ps-1">
+                                                                                            <label for="applicant-class-professionalmarksobtained" class="form-label fze main-font text-capitalize">Marks Obtained</label>
+                                                                                            <input type="text" class="form-control shadow-none" id="applicant-class-professionalmarksobtained" name="applicant-class-professionalmarksobtained">
+                                                                                        </div>
+                                                                                        <div class="col-md-12">
+                                                                                            <label for="applicant-class-professionalsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
+                                                                                            <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
+                                                                                        </div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
                                                                         </div>
-                                                                    </div>
+                                                                        <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize w-100 mt-2">save & next</button>
+                                                                    </form>
                                                                 </div>
                                                             </div>
                                                             <div class="payment-details-form">
@@ -2418,8 +2421,11 @@
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').slideToggle();
             });
-            $(document).on('submit', '.payment-details-form-view', function(e) {
+            $(document).on('submit', '#academic-pg-details-form-view', function(e) {
                 e.preventDefault();
+                let PgCollegeorInstitution = $('#academic-pg-details-form-view #applicant-class-professionalinstitution').val();
+                let PgUniversityorBoardorCouncil = $('#academic-pg-details-form-view #applicant-class-professionalboard').val();
+                let PgFullmarks = $('#academic-pg-details-form-view #applicant-class-professionalfullmarks').val();
             });
             $(document).on('submit', '#personal-details-form-show', function(e) {
                 e.preventDefault();

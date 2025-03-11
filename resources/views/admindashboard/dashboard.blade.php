@@ -2641,7 +2641,6 @@
                     }
                 });
             });
-
             $(document).on('submit', '#applicant-payment-online', function(e) {
                 e.preventDefault();
                 let applicantTransactionId = $('#applicant-payment-online #applicant-transaction-id').val();

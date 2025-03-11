@@ -6,17 +6,17 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
                         <div>
-                            <h5 class="card-title text-uppercase text-center main-font" style="font-size: 23px; font-weight: 800 !important;">GLOBE ALLIED</h5>
-                            <p style="background-color: #FFDC83; font-size: 21px; font-weight: 700 !important;" class="card-text text-uppercase rounded-pill py-2 px-3 main-font">HEALTHCARE SKILL COUNCIL</p>
+                            <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 18px; font-weight: 800 !important;">GLOBE ALLIED</h5>
+                            <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
                         </div>
-                        <p>Sr No. : 57003</p>
+                        <p class="main-font" style="font-size: 15px;">Sr No. : 57003</p>
                     </div>
-                    <div class="d-flex mt-4 justify-content-between">
+                    <div class="d-flex mt-2 justify-content-between">
                         <div></div>
                         <div class="ps-5 ms-5">
                             <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
-                            <h5 class="text-center my-4" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
-                            <p class="text-center mt-2" style="font-weight: 700;">2024</p>
+                            <h5 class="text-center my-4 main-font" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
+                            <p class="text-center mt-2 main-font" style="font-weight: 700;">2024</p>
                         </div>
                         <div>
                             <img class="student-photo" src="https://img.freepik.com/free-photo/portrait-smiling-blonde-woman_23-2148316635.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
@@ -37,96 +37,26 @@
                             <p class="main-font text-capitalized">COURSE DURATION : 3 Months</p>
                         </div>
                     </div>
-                    <div>
-                        <table>
-                            <tr>
-                                <th class="main-font" style="font-size: 15px; width:15px">SL NO.</th>
-                                <th class="main-font" style="font-size: 15px; width:15px">Subject Code</th>
-                                <th class="main-font" style="font-size: 15px; width:15px">SUBJECT(S)/PAPER(S)</th>
-                                <th class="main-font" style="font-size: 15px; width:15px">Theory Assessment</th>
-                                <th class="main-font" style="font-size: 15px; width:15px">Practical / Internal Assessment</th>
-                                <th class="main-font" style="font-size: 15px; width:15px">Grade</th>
-                                <th class="main-font" style="font-size: 15px; width:15px">Grade Point</th>
-                            </tr>
-                            <tr>
-                                <td class="main-font" style="font-size: 15px; width:15px">1</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">GDA-01 </td>
-                                <td class="main-font" style="font-size: 15px; width:15px">Introduction to Health care </td>
-                                <td class="main-font" style="font-size: 15px; width:15px">70</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">45</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">30</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">15</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">B</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">7</td>
-                            </tr>
-                            <tr>
-                                <td class="main-font" style="font-size: 15px; width:15px">2</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">2</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">GDA-02</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">Basic Human Anatomy and Physiology</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">70</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">37</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">30</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">21</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">C</td>
-                            </tr>
-                            <tr>
-                                <td class="main-font" style="font-size: 15px; width:15px">3</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">2</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">GDA-02</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">Basic Human Anatomy and Physiology</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">70</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">37</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">30</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">21</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">C</td>
-                            </tr>
-                            <tr>
-                                <td class="main-font" style="font-size: 15px; width:15px">4</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">2</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">GDA-02</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">Basic Human Anatomy and Physiology</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">70</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">37</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">30</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">21</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">C</td>
-                            </tr>
-                            <tr>
-                                <td class="main-font" style="font-size: 15px; width:15px">5</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">2</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">GDA-02</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">Basic Human Anatomy and Physiology</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">70</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">37</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">30</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">21</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">C</td>
-                            </tr>
-                            <tr>
-                                <td class="main-font" style="font-size: 15px; width:15px">6</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">2</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">GDA-02</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">Basic Human Anatomy and Physiology</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">70</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">37</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">30</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">21</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">C</td>
-                            </tr>
-                            <tr>
-                                <td class="main-font" style="font-size: 15px; width:15px">7</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">2</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">GDA-02</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">Basic Human Anatomy and Physiology</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">70</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">37</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">30</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">21</td>
-                                <td class="main-font" style="font-size: 15px; width:15px">C</td>
-                            </tr>
-                        </table>
-                    </div>
+                    <table class="mt-2" style="border: 2px solid #7a0202;">
+                        <tr>
+                            <th class="main-font p-2 border-right">SL NO.</th>
+                            <th class="main-font p-2 border-right">Subject Code</th>
+                            <th class="main-font p-2 px-3 border-right">SUBJECT(S)/PAPER(S)</th>
+                            <th class="main-font p-2 border-right">Theory Assessment</th>
+                            <th class="main-font p-2 border-right">Practical / Internal Assessment</th>
+                            <th class="main-font p-2 border-right">Grade</th>
+                            <th class="main-font p-2" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Grade Point</th>
+                        </tr>
+                        <tr>
+                            <td class="main-font border-right">1</td>
+                            <td class="main-font border-right">GDA-01 </td>
+                            <td class="main-font border-right">Introduction to Health care </td>
+                            <td class="main-font border-right">70</td>
+                            <td class="main-font border-right">45</td>
+                            <td class="main-font border-right">30</td>
+                            <td class="main-font" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202; font-weight: 600;">15</td>                            
+                        </tr>
+                    </table>
                 </div>
             </div>
         </div>
@@ -157,6 +87,15 @@
         #student-marksheet .student-photo {
             height: 115px;
             width: 115px;
+            border: 2px solid #7a0202;
+        }
+
+        .border-right{
+            border-right: 2px solid #7a0202;
+            text-align: center;
+            font-size: 12px;
+            border-bottom: 2px solid #7a0202;
+            font-weight: 600;
         }
     </style>
     @endsection

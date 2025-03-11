@@ -43,7 +43,7 @@
                                 <th class="main-font" style="font-size: 15px;">SL NO.</th >
                                 <th class="main-font" style="font-size: 15px;">Subject Code</th>
                                 <th class="main-font" style="font-size: 15px;">SUBJECT(S)/PAPER(S)</th >
-                                <th class="main-font" style="font-size: 15px;">Th eory Assessment</th >
+                                <th class="main-font" style="font-size: 15px;">Theory Assessment</th >
                                 <th class="main-font" style="font-size: 15px;">Practical / Internal Assessment</th >
                                 <th class="main-font" style="font-size: 15px;">Grade</th >
                                 <th class="main-font" style="font-size: 15px;">Grade Point</th >

@@ -14,8 +14,8 @@
                     <div class="d-flex mt-4 justify-content-between">
                         <div></div>
                         <div>
-                            <p class="text-center mb-4 text-danger" style="font-size: 12px;">An Autonomous Council Registered by Government of India</p>
-                            <h5 class="text-center my-4" style="font-size: 25px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
+                            <p class="text-center mb-2 text-danger" style="font-size: 11px;">An Autonomous Council Registered by Government of India</p>
+                            <h5 class="text-center my-4" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
                             <p class="text-center mt-4" style="font-weight: 700;">2024</p>
                         </div>
                         <div>
@@ -30,7 +30,7 @@
                     </div>
                 </div>
             </div>
-        </div>    
+        </div>
     </section>
     @section('extracss')
     <style>

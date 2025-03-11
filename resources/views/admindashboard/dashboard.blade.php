@@ -823,6 +823,7 @@
                                                                             <div class="card-body">
                                                                                 <form id="applicant-payment-offline" enctype="multipart/form-data">
                                                                                     @csrf
+                                                                                    <div class="applicant-payment-offline-show-result"></div>
                                                                                     <label for="applicant-transaction-supported-document-offline" class="form-label text-capitalize fze main-font">supported document</label>
                                                                                     <input type="file" class="form-control" id="applicant-transaction-supported-document-offline" name="applicant-transaction-supported-document-offline">
                                                                                     <button type="submit" class="text-capitalize fze w-100 mt-2 btn btn-outline-success shadow-none">save</button>
@@ -2694,6 +2695,67 @@
                             }
                         }
                         $('#applicant-payment-online').find('.applicant-transaction-online-show-result').html(`
+                        
+                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                            <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        
+                        `);
+                    }
+                });
+            });
+            $(document).on('submit', '#applicant-payment-offline', function(e) {
+                e.preventDefault();
+                let applicantTwSupporteddocument = $('#applicant-payment-offline #applicant-transaction-supported-document-offline')[0].files[0];
+                let formData = new FormData(this);
+                if (!applicantTwSupporteddocument) {
+                    $('#applicant-payment-offline .applicant-payment-offline-show-result').html(`
+                    
+                        <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
+                            <strong>All fields are required!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    
+                    `);
+                    return;
+
+                    setTimeout(() => {
+                        $('#applicant-payment-offline .btn-close').click();
+                    }, 2000);
+                }
+
+                $.post({
+                    url: "{{ route('add-applicant-offline-payment-details') }}",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#applicant-payment-offline').find('.applicant-payment-offline-show-result').html(`
+                            
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+                        }
+
+                        setTimeout(() => {
+                            $('#applicant-payment-offline .btn-close').click();
+                        }, 2000);
+
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#applicant-payment-offline').find('.applicant-payment-offline-show-result').html(`
                         
                         <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
                             <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>

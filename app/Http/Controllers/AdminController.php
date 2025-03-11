@@ -918,6 +918,30 @@ class AdminController extends Controller
         ]);
     }
 
+    public function AddapplicantofflinePaymentDetails(Request $request)
+    {
+        $getData = $request->validate(
+            [
+                'applicant-transaction-supported-document-offline' => 'required|mimes:png,jpg,jpeg,pdf|max:300',
+            ],
+            [
+                'applicant-transaction-supported-document-offline.required' => 'Please attached supported document.',
+                'applicant-transaction-supported-document-offline.mimes' => 'Attached document should be in png, jpg, jpeg, pdf format.',
+                'applicant-transaction-supported-document-offline.max' => 'Attached document size should not be more than 300 KB.',
+            ]
+        );
+
+        if ($request->hasFile('applicant-transaction-supported-document-offline')) {
+            $matchData['online-tr-supported-document'] = $request->file('applicant-transaction-supported-document-offline')->store('studentpaymentdetails', 'public');
+        }
+
+        StudentOnlinePayment::create($matchData);
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Student offline payment details added successfully!'
+        ]);
+    }
+
     public function destroy(Request $request)
     {
         Auth::guard('admin')->logout();

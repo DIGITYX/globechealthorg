@@ -14,7 +14,7 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <div></div>
                         <div>
-                            <p class="text-center" style="font-size: 12px;">An Autonomous Council Registered by Government of India</p>
+                            <p class="text-center my-4" style="font-size: 12px;">An Autonomous Council Registered by Government of India</p>
                             <h5 class="text-center" style="font-size: 25px; font-family: serif;">STATEMENT OF MARKS</h5>
                             <p class="text-center" style="font-weight: 700;">2024</p>
                         </div>

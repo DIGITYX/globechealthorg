@@ -12,7 +12,7 @@
                         <p>Sr No. : 57003</p>
                     </div>
                     <div>
-                        <div class="d-flex  align-items-center">
+                        <div class="d-flex justify-content-center align-items-center">
                             <p>An Autonomous Council Registered by Government of India</p>
                             <h5>STATEMENT OF MARKS</h5>
                             <h3>2024</h3>

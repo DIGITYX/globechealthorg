@@ -192,7 +192,7 @@
             font-size: 12px;
             border-bottom: 2px solid #7a0202;
             font-weight: 600;
-            padding: 5px;
+            padding: 1px 2px;
         }
     </style>
     @endsection

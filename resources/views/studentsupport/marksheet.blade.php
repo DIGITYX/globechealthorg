@@ -54,9 +54,7 @@
                             <td class="main-font" style="font-size: 15px;">70</td>
                             <td class="main-font" style="font-size: 15px;">45</td>
                             <td class="main-font" style="font-size: 15px;">30</td>
-                            <td class="main-font" style="font-size: 15px;">15</td>
-                            <td class="main-font" style="font-size: 15px;">B</td>
-                            <td class="main-font" style="font-size: 15px;">7</td>
+                            <td class="main-font" style="font-size: 15px;">15</td>                            
                         </tr>
                         <tr>
                             <td class="main-font" style="font-size: 15px;">2</td>

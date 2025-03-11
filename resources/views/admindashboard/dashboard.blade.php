@@ -763,7 +763,7 @@
                                                                                         </div>
                                                                                         <div class="col-md-12">
                                                                                             <label for="applicant-class-professionalsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                                                            <input type="file" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
+                                                                                            <input type="file" accept=".pdf, .png, .jpeg, .jpg" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
@@ -2421,8 +2421,11 @@
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
                 $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').slideToggle();
             });
-            $(document).on('submit', '.payment-details-form-view', function(e) {
+            $(document).on('submit', '#academic-pg-details-form-view', function(e) {
                 e.preventDefault();
+                let PgCollegeorInstitution = $('#academic-pg-details-form-view #applicant-class-professionalinstitution').val();
+                let PgUniversityorBoardorCouncil = $('#academic-pg-details-form-view #applicant-class-professionalboard').val();
+                let PgFullmarks = $('#academic-pg-details-form-view #applicant-class-professionalfullmarks').val();
             });
             $(document).on('submit', '#personal-details-form-show', function(e) {
                 e.preventDefault();

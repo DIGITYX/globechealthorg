@@ -40,18 +40,18 @@
                     <div>
                         <table>
                             <tr>
-                                <th>SL NO.</th>
-                                <th>Subject Code</th>
-                                <th>SUBJECT(S)/PAPER(S)</th>
-                                <th>Theory Assessment</th>
-                                <th>Practical / Internal Assessment</th>
-                                <th>Grade</th>
-                                <th>Grade Point</th>
+                                <th class="main-font" style="font-size: 10px;">SL NO.</th >
+                                <th class="main-font" style="font-size: 10px;">Subject Code</th >
+                                <th class="main-font" style="font-size: 10px;">SUBJECT(S)/PAPER(S)</th >
+                                <th class="main-font" style="font-size: 10px;">Th eory Assessment</th >
+                                <th class="main-font" style="font-size: 10px;">Practical / Internal Assessment</th >
+                                <th class="main-font" style="font-size: 10px;">Grade</th >
+                                <th class="main-font" style="font-size: 10px;">Grade Point</th >
                             </tr>
                             <tr>
                                 <td>1</td>
                                 <td>GDA-01 </td>
-                                <td>Introduction to Healthcare </td>
+                                <td>Introduction to Health care </td>
                                 <td>70</td>
                                 <td>45</td>
                                 <td>30</td>

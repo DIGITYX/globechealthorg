@@ -73,8 +73,8 @@
                             <th rowspan="2" class="main-font p-2 border-right">Grade</th>
                             <th rowspan="2" class="main-font p-2" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Grade Point</th>
                             <th rowspan="2" class="main-font p-2 border-right">Grade</th>
-                            <th rowspan="2" class="main-font p-2" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Grade Point</th>
-                            <th colspan="2" class="main-font p-2 border-right">Practical / Internal Assessment</th>
+                            <th rowspan="2" class="main-font p-2 border-right">Grade Point</th>
+                            <th colspan="2" class="main-font p-2" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Practical / Internal Assessment</th>
                         </tr>
                     </table>
                 </div>

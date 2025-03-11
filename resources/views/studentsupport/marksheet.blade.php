@@ -45,7 +45,7 @@
                             <th class="main-font p-2 border-right" style="font-size: 15px;">Theory Assessment</th>
                             <th class="main-font p-2 border-right" style="font-size: 15px;">Practical / Internal Assessment</th>
                             <th class="main-font p-2 border-right" style="font-size: 15px;">Grade</th>
-                            <th class="main-font p-2 border-right" style="font-size: 15px;">Grade Point</th>
+                            <th class="main-font p-2" style="font-size: 15px;">Grade Point</th>
                         </tr>
                         <tr>
                             <td class="main-font" style="font-size: 15px;">1</td>

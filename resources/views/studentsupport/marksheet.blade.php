@@ -48,8 +48,28 @@
                                 <th>Grade</th>
                                 <th>Grade Point</th>
                             </tr>
-                            <tr></tr>
-                            <tr></tr>
+                            <tr>
+                                <td>1</td>
+                                <td>GDA-01 </td>
+                                <td>Introduction to Healthcare </td>
+                                <td>70</td>
+                                <td>45</td>
+                                <td>30</td>
+                                <td>15</td>
+                                <td>B</td>
+                                <td>7</td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>2</td>
+                                <td>GDA-02</td>
+                                <td>Basic Human Anatomy and Physiology</td>
+                                <td>70</td>
+                                <td>37</td>
+                                <td>30</td>
+                                <td>21</td>
+                                <td>C</td>
+                            </tr>
                             <tr></tr>
                             <tr></tr>
                             <tr></tr>

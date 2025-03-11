@@ -733,7 +733,7 @@
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
-                                                                            <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize mt-2">save & next</button>
+                                                                            <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize float-end mt-2">save & next</button>
                                                                         </div>
                                                                     </form>
                                                                     <form id="academic-pg-details-form-view" class="p-2 border rounded-2" enctype="multipart/form-data">
@@ -769,7 +769,6 @@
                                                                                 </div>
                                                                             </div>
                                                                         </div>
-                                                                        <button type="submit" class="btn shadow-none btn-outline-success w-100 fze text-capitalize float-end mt-2">save & next</button>
                                                                     </form>
                                                                 </div>
                                                             </div>

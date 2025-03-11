@@ -31,6 +31,7 @@
                             <p class="main-font text-capitalized">INSTITUTE/COLLEGE NAME : SMEG EDULABS</p>
                         </div>
                         <div>
+                            
                             <p class="main-font text-capitalized">YEAR/SEMESTER : 1st Semester</p>
                             <p class="main-font text-capitalized">EXAM HELD : May, 2024</p>
                             <p class="main-font text-capitalized">COURSE DURATION : 3 Months</p>

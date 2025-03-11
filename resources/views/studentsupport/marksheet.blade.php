@@ -48,13 +48,13 @@
                             <th class="main-font p-2" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Grade Point</th>
                         </tr>
                         <tr>
-                            <td class="main-font" style="font-size: 15px;">1</td>
-                            <td class="main-font" style="font-size: 15px;">GDA-01 </td>
-                            <td class="main-font" style="font-size: 15px;">Introduction to Health care </td>
-                            <td class="main-font" style="font-size: 15px;">70</td>
-                            <td class="main-font" style="font-size: 15px;">45</td>
-                            <td class="main-font" style="font-size: 15px;">30</td>
-                            <td class="main-font" style="font-size: 15px;">15</td>                            
+                            <td class="main-font border-right">1</td>
+                            <td class="main-font border-right">GDA-01 </td>
+                            <td class="main-font border-right">Introduction to Health care </td>
+                            <td class="main-font border-right">70</td>
+                            <td class="main-font border-right">45</td>
+                            <td class="main-font border-right">30</td>
+                            <td class="main-font" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">15</td>                            
                         </tr>
                     </table>
                 </div>

@@ -660,6 +660,7 @@
                                                             <div class="academic-details-form">
                                                                 <div class="row align-items-baseline">
                                                                     <form id="academic-basic-details-form-view" enctype="multipart/form-data" method="POST" action="{{ route('add-student-academic-basic-details') }}">
+                                                                        @csrf
                                                                         <div class="row align-items-baseline">
                                                                             <div class="academic-basic-details-form-view-result"></div>
                                                                             <div class="col-md-6 pe-1">

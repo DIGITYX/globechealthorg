@@ -39,7 +39,7 @@
                     </div>
                     <table style="border: 2px solid #7a0202;">
                         <tr>
-                            <th class="main-font p-2" style="font-size: 15px;">SL NO.</th>
+                            <th class="main-font p-2" style="font-size: 15px; border-right: 2px solid  #7a0202">SL NO.</th>
                             <th class="main-font p-2" style="font-size: 15px;">Subject Code</th>
                             <th class="main-font p-2" style="font-size: 15px;">SUBJECT(S)/PAPER(S)</th>
                             <th class="main-font p-2" style="font-size: 15px;">Theory Assessment</th>

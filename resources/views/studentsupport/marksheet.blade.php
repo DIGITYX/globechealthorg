@@ -11,7 +11,7 @@
                         </div>
                         <p class="main-font" style="font-size: 15px;">Sr No. : 57003</p>
                     </div>
-                    <div class="d-flex mt-4 justify-content-between">
+                    <div class="d-flex mt-2 justify-content-between">
                         <div></div>
                         <div class="ps-5 ms-5">
                             <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>

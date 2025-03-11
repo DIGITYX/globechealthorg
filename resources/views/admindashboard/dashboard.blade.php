@@ -659,7 +659,7 @@
                                                             </div>
                                                             <div class="academic-details-form">
                                                                 <div class="row align-items-baseline">
-                                                                    <form id="academic-basic-details-form-view" enctype="multipart/form-data" method="POST" action="{{ route('add-student-academic-basic-details') }}">
+                                                                    <form id="academic-basic-details-form-view" enctype="multipart/form-data">
                                                                         @csrf
                                                                         <div class="row align-items-baseline">
                                                                             <div class="academic-basic-details-form-view-result"></div>
@@ -2488,69 +2488,69 @@
                     }
                 });
             });
-            // $(document).on('submit', '#academic-basic-details-form-view', function(e) {
-            //     e.preventDefault();
-            //     let applicantClassTenschoolorinstitution = $('#academic-basic-details-form-view #applicant-class-tenschoolorinstitution').val();
-            //     let applicantClassTenBoardCouncil = $('#academic-basic-details-form-view #applicant-class-tenboardorcouncil').val();
-            //     let applicantClassTenFullMarks = $('#academic-basic-details-form-view #applicant-class-tenfullmarks').val();
-            //     let applicantClassTenMarksObtained = $('#academic-basic-details-form-view #applicant-class-tenmarksobtained').val();
-            //     let applicantClasstenSupportedDocument = $('#academic-basic-details-form-view #applicant-class-tensupporteddocument')[0].files[0];
-            //     let applicantClassTwSchoolorInstitution = $('#academic-basic-details-form-view #applicant-class-twschoolinstitution').val();
-            //     let applicantClasstwBoardorCouncil = $('#academic-basic-details-form-view #applicant-class-twboardorcouncil').val();
-            //     let applicantTwFullmarks = $('#academic-basic-details-form-view #applicant-class-twfullmarks').val();
-            //     let applicantTwMarksObtained = $('#academic-basic-details-form-view #applicant-class-twmarksobtained').val();
-            //     let applicantTwSupporteddocument = $('#academic-basic-details-form-view #applicant-class-twsupporteddocument')[0].files[0];
-            //     let formData = new FormData(this);
+            $(document).on('submit', '#academic-basic-details-form-view', function(e) {
+                e.preventDefault();
+                let applicantClassTenschoolorinstitution = $('#academic-basic-details-form-view #applicant-class-tenschoolorinstitution').val();
+                let applicantClassTenBoardCouncil = $('#academic-basic-details-form-view #applicant-class-tenboardorcouncil').val();
+                let applicantClassTenFullMarks = $('#academic-basic-details-form-view #applicant-class-tenfullmarks').val();
+                let applicantClassTenMarksObtained = $('#academic-basic-details-form-view #applicant-class-tenmarksobtained').val();
+                let applicantClasstenSupportedDocument = $('#academic-basic-details-form-view #applicant-class-tensupporteddocument')[0].files[0];
+                let applicantClassTwSchoolorInstitution = $('#academic-basic-details-form-view #applicant-class-twschoolinstitution').val();
+                let applicantClasstwBoardorCouncil = $('#academic-basic-details-form-view #applicant-class-twboardorcouncil').val();
+                let applicantTwFullmarks = $('#academic-basic-details-form-view #applicant-class-twfullmarks').val();
+                let applicantTwMarksObtained = $('#academic-basic-details-form-view #applicant-class-twmarksobtained').val();
+                let applicantTwSupporteddocument = $('#academic-basic-details-form-view #applicant-class-twsupporteddocument')[0].files[0];
+                let formData = new FormData(this);
 
-            //     if (applicantClassTenschoolorinstitution == "" || applicantClassTenBoardCouncil == "" || applicantClassTenFullMarks == "" || applicantClassTenMarksObtained == "" || !applicantClasstenSupportedDocument || applicantClassTwSchoolorInstitution == "" || applicantClasstwBoardorCouncil == "" || applicantTwFullmarks == "" || applicantTwMarksObtained == "" || !applicantTwSupporteddocument) {
-            //         $('#academic-basic-details-form-view .academic-basic-details-form-view-result').html(`
+                if (applicantClassTenschoolorinstitution == "" || applicantClassTenBoardCouncil == "" || applicantClassTenFullMarks == "" || applicantClassTenMarksObtained == "" || !applicantClasstenSupportedDocument || applicantClassTwSchoolorInstitution == "" || applicantClasstwBoardorCouncil == "" || applicantTwFullmarks == "" || applicantTwMarksObtained == "" || !applicantTwSupporteddocument) {
+                    $('#academic-basic-details-form-view .academic-basic-details-form-view-result').html(`
                     
-            //             <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
-            //                 <strong>All fields are required!</strong>
-            //                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            //             </div>
+                        <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
+                            <strong>All fields are required!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
                     
-            //         `);
-            //         return;
-            //     }
+                    `);
+                    return;
+                }
 
-            //     $.post({
-            //         url: "{{ route('add-student-academic-basic-details') }}",
-            //         data: formData,
-            //         processData: false,
-            //         contentType: false,
-            //         success: function(response) {
-            //             if (response.status == 'success') {
-            //                 $('#academic-basic-details-form-view').find('.academic-basic-details-form-view-result').html(`
+                $.post({
+                    url: "{{ route('add-student-academic-basic-details') }}",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#academic-basic-details-form-view').find('.academic-basic-details-form-view-result').html(`
                             
-            //                 <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
-            //                     <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
-            //                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            //                 </div>
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
                             
-            //                 `);
-            //             }
+                            `);
+                        }
 
-            //         },
-            //         error: function(xhr, status, error) {
-            //             let errors = xhr.responseJSON.errors;
-            //             let errorMessages = '';
-            //             for (var key in errors) {
-            //                 if (errors.hasOwnProperty(key)) {
-            //                     errorMessages += errors[key];
-            //                 }
-            //             }
-            //             $('#academic-basic-details-form-view').find('.academic-basic-details-form-view-result').html(`
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#academic-basic-details-form-view').find('.academic-basic-details-form-view-result').html(`
                         
-            //             <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
-            //                 <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
-            //                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            //             </div>
+                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                            <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
                         
-            //             `);
-            //         }
-            //     });
-            // });
+                        `);
+                    }
+                });
+            });
         });
     </script>
     @endsection

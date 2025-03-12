@@ -553,7 +553,7 @@
                                                         </div>
                                                         <div class="col-md-9 ps-2">
                                                             <div class="personal-details-form">
-                                                                <form action="{{ route('add-student-personal-details') }}" method="POST" id="personal-details-form-show" enctype="multipart/form-data" class="pt-2">
+                                                                <form id="personal-details-form-show" enctype="multipart/form-data" class="pt-2">
                                                                     @csrf
                                                                     <div class="row">
                                                                         <div class="personal-details-form-show-result"></div>
@@ -648,6 +648,12 @@
                                                                                 <option value="Nepal" class="main-font fze">Nepal</option>
                                                                                 <option value="Bangladesh" class="main-font fze">Bangladesh</option>
                                                                             </select>
+                                                                        </div>
+                                                                        <div class="col-md-6 ps-1">
+                                                                            <input type="date" class="form-control shadow-none main-font fze" id="applicant-dob" name="applicant-dob" placeholder="Enter dob">
+                                                                        </div>
+                                                                        <div class="col-md-6 ps-1">
+                                                                            <input type="file" class="form-control shadow-none main-font fze" id="applicant-profile-img" name="applicant-profile-img" placeholder="Attach image">
                                                                         </div>
                                                                         <div class="col-md-12 ps-1">
                                                                             <label for="applicant-address" class="form-label text-capitalize main-font fze">Address</label>
@@ -2548,9 +2554,11 @@
                 let applicantCourseDepartment = $('#personal-details-form-show #applicant-course-department').val();
                 let applicantNationality = $('#personal-details-form-show #applicant-nationality').val();
                 let applicantAddress = $('#personal-details-form-show #applicant-address').val();
+                let applicantDob = $('#personal-details-form-show #applicant-dob').val();
+                let applicantProfileImg = $('#personal-details-form-show #applicant-profile-img')[0].files[0];
                 let formData = new FormData(this);
 
-                if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantAddress == "") {
+                if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantAddress == "" || applicantDob == "" || !applicantProfileImg) {
                     $('#personal-details-form-show .personal-details-form-show-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">

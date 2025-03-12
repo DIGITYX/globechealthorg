@@ -3,7 +3,18 @@
         <div class="container px-0" style="width: 297mm; height: 210mm;">
             <div class="card border-0 h-100 w-100">
                 <div class="card-body">
-
+                    <div>
+                        <img src="" alt="">
+                    </div>
+                    <div>
+                        <h5>GLOBE ALLIED </h5>
+                        <p>HEALTHCARE SKILL COUNCIL </p>
+                        <h1>CERTIFICATE </h1>
+                        <p>OF COMPLETION </p>
+                    </div>
+                    <div>
+                        <p>SL NO. SJTRK </p>
+                    </div>
                 </div>
             </div>
         </div>

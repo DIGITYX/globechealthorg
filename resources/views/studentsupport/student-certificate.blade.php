@@ -4,7 +4,7 @@
             <div class="card border-0 h-100 w-100">
                 <div class="card-body">
                     <div>
-                        <img src="" alt="">
+                    <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
                     </div>
                     <div>
                         <h5>GLOBE ALLIED </h5>

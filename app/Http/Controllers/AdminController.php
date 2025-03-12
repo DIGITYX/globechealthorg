@@ -743,6 +743,8 @@ class AdminController extends Controller
                 'applicant-course-department' => 'required',
                 'applicant-nationality' => 'required',
                 'applicant-address' => 'required',
+                'applicant-dob' => 'required',
+                'applicant-profile-img' => 'required|mimes:png,jpg,jpeg,pdf|max:300',
             ],
             [
                 'applicant-first-name.required' => 'Please enter students first name.',
@@ -768,8 +770,16 @@ class AdminController extends Controller
                 'applicant-course-department.required' => 'Please select student course department.',
                 'applicant-nationality.required' => 'Please select student nationality.',
                 'applicant-address.required' => 'Please enter student address.',
+                'applicant-dob.required' => 'Please enter DOB.' ,
+                'applicant-profile-img.required' => 'Please upload student profile image.',
+                'applicant-profile-img.mimes' => 'Only png, jpg, jpeg, pdf file is allowed.',
+                'applicant-profile-img.max' => 'File size should not be greater than 300KB.'
             ]
         );
+
+        if($request->hasFile('applicant-profile-img')){
+            $matchData['applicant-profile-img'] = $request->file('applicant-profile-img')->store('studentdetails', 'public');
+        }
 
         $matchData = [
             'applicant_first_name' => $getData['applicant-first-name'],
@@ -787,6 +797,8 @@ class AdminController extends Controller
             'applicant_course_department' => $getData['applicant-course-department'],
             'applicant_nationality' => $getData['applicant-nationality'],
             'applicant_address' => $getData['applicant-address'],
+            'applicant_dob' => $getData['applicant-dob'],
+            'applicant_profile_img' => $getData['applicant-profile-img'],
         ];
 
         StudentPersonalDetails::create($matchData);

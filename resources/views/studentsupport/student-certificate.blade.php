@@ -5,13 +5,16 @@
             <div>
             <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
             </div>
-            <div>
+            <div class="d-flex justify-content-center text-align-center">
                 <h3>GLOBE ALLIED</h3>
                 <p>HEALTHCARE SKILL COUNCIL</p>
                 <h1>CERTIFICATE </h1>
                 <p>OF COMPLETION </p>
             </div>
-            <div></div>
+            <div>
+                <p>SL NO. SJTRK </p>
+
+            </div>
           </div>
        </div>
     </section>

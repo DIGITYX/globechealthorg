@@ -839,6 +839,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <x-view-id-card />
                                 </div>
                             </div>
                         </div>
@@ -1018,6 +1019,10 @@
                 {
                     nav: '.nav-blogs-content',
                     view: '.blogs-content-view-data'
+                },
+                {
+                    nav: '.nav-online-application',
+                    view: '.online-application-view-data'
                 },
                 {
                     nav: '.nav-online-application',

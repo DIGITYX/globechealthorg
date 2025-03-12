@@ -1803,7 +1803,7 @@
                     const content = response.length ?
                         response.map((item) => {
                             return `
-                                <div class="col-md-6 pe-1">
+                                <div class="col-md-6 p-1">
                                     <div class="card border-0 shadow-sm">
                                         <div class="row g-0">
                                             <div class="col-md-4">

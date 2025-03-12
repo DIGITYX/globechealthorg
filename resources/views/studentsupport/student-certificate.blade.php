@@ -1,7 +1,7 @@
 <x-DefaultLayout>
     <section id="Student-certificate">
-        <div class="container">
-            <div  class="d-flex justify-content-center text-align-center">
+        <div class="container w-50 h-100">
+            <div class="d-flex justify-content-center text-align-center">
                 <div>
                     <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
                 </div>
@@ -13,24 +13,22 @@
                 </div>
                 <div>
                     <p>SL NO. SJTRK </p>
-
-
                 </div>
             </div>
         </div>
     </section>
     @section('extracss')
     <style>
-       #Student-certificate .website-logo{
-        width: 100px;
-        height: 100px;
-       }
-       #Student-certificate .container{
-        background-image: url(" {{ asset('assets/images/certificate.jpg') }}");
+        #Student-certificate .website-logo {
+            width: 100px;
+            height: 100px;
+        }
+
+        #Student-certificate .container {
+            background-image: url(" {{ asset('assets/images/certificate.jpg') }}");
             background-repeat: no-repeat;
             background-size: contain;
-       }
-
+        }
     </style>
     @endsection
 </x-DefaultLayout>

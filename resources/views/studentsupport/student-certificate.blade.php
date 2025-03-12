@@ -1,26 +1,29 @@
 <x-DefaultLayout>
     <section id="Student-certificate">
-       <div class="container">
-          <div>
+        <div class="container">
             <div>
-            <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
-            </div>
-            <div class="d-flex justify-content-center text-align-center">
-                <h3>GLOBE ALLIED</h3>
-                <p>HEALTHCARE SKILL COUNCIL</p>
-                <h1>CERTIFICATE </h1>
-                <p>OF COMPLETION </p>
-            </div>
-            <div>
-                <p>SL NO. SJTRK </p>
+                <div>
+                    <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
+                </div>
+                <div class="d-flex justify-content-center text-align-center">
+                    <h3>GLOBE ALLIED</h3>
+                    <p>HEALTHCARE SKILL COUNCIL</p>
+                    <h1>CERTIFICATE </h1>
+                    <p>OF COMPLETION </p>
+                </div>
+                <div>
+                    <p>SL NO. SJTRK </p>
 
+                </div>
             </div>
-          </div>
-       </div>
+        </div>
     </section>
-@section('extracss')
-<style>
-
-</style>
-@endsection
+    @section('extracss')
+    <style>
+       #Student-certificate .website-logo{
+        width: 100px;
+        height: 100px;
+       }
+    </style>
+    @endsection
 </x-DefaultLayout>

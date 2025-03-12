@@ -23,7 +23,7 @@
                         <p class="main font fw-bold" style="color: #7A0203;">CERTIFICATE NO: 00508 </p>
                         <p class="main-font fw-bold" style="color: #7A0203;">ENROLLMENT NO: G241000646</p>
                     </div>
-                    <div>
+                    <div class="d-flex justify-content-center align-items-center">
                         <p>This is to certify that Mr./Ms. MAYA KH </p>
                         <p>Son/Daughter of HAMSANANDAN K</p>
                         <p>has passed ADVANCE CERTIFICATE IN GENERAL DUTY ASSISTANT</p>

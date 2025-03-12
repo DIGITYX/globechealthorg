@@ -23,17 +23,16 @@
                         <p class="main font fw-bold" style="color: #7A0203;">CERTIFICATE NO: 00508 </p>
                         <p class="main-font fw-bold" style="color: #7A0203;">ENROLLMENT NO: G241000646</p>
                     </div>
-                    <div class="d-flex justify-content-center align-items-center">
-                        <p>This is to certify that Mr./Ms. MAYA KH </p>
+                    <div class="text-center">
+                        <p>This is to certify that Mr./Ms. MAYA KH</p>
                         <p>Son/Daughter of HAMSANANDAN K</p>
                         <p>has passed ADVANCE CERTIFICATE IN GENERAL DUTY ASSISTANT</p>
                         <p>in DEC,2024 Examination bearing Enrollment no. G241000646</p>
-                        <p>He/She completed all requirements and criteria for the said certification </p>
+                        <p>He/She completed all requirements and criteria for the said certification</p>
                         <p>through examination.</p>
                         <p>His/Her conduct as per our official record is satisfactory.</p>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>

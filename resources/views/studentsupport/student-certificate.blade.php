@@ -1,6 +1,6 @@
 <x-DefaultLayout>
     <section id="Student-certificate">
-        <div class="container" style="width: 297mm; height: 210mm;">
+        <div class="container px-0" style="width: 297mm; height: 210mm;">
             <div class="card border-0 h-100 w-100">
                 <div class="card-body">
 

@@ -1798,6 +1798,38 @@
                 }).fail(() => alert('An error occurred while fetching data.'));
             }
 
+            function fetchIdCard(){
+                $.get('{{ route("fetch-id-card") }}', (response) => {
+                    const content = response.length ?
+                        response.map((item) => {
+                            const BlogImg = '{{ url("storage/app/public") }}/' + item.blog_image;
+                            return `
+                                <tr>
+                                    <th scope="row" class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">${index + 1}</th>
+                                    <td class="text-capitalize fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.blog_title}</td>
+                                    <td class="text-capitalize fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">${item.blog_content}</td>
+                                    <td class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;">
+                                         <a href="${BlogImg}" target="_blank" class="fze main-font"><i class="bi bi-images"></i></a>
+                                    </td>
+                                    <td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;">
+                                    <div class="d-flex justify-content-center align-items-center">
+                                        <button class="btn web-btn-2 fze me-2 update-blogs-tr" data-id="${item.id}" type="button" data-bs-toggle="modal" data-bs-target="#update-blog-modal"><i class="bi bi-pencil-square"></i></button>
+                                        <form action="${deleteUrl}" method="POST" class="blogs-delete me-2">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button>
+                                        </form>
+                                    </div>
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('') :
+                        '<p>No content found.</p>';
+
+                    $('#blogs-content-view-data-table tbody').html(content);
+                }).fail(() => alert('An error occurred while fetching data.'));
+            }
+
             setTimeout(() => {
                 fetchCampusContent();
                 fetchNoticesContent();

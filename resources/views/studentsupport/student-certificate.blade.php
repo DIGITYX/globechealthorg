@@ -7,8 +7,8 @@
                         <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
                     </div>
                     <div>
-                        <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 18px; font-weight: 800">GLOBE ALLIED </h5>
-                        <p>HEALTHCARE SKILL COUNCIL </p>
+                        <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 25px; font-weight: 800">GLOBE ALLIED </h5>
+                        <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>>HEALTHCARE SKILL COUNCIL </p>
                         <h1>CERTIFICATE </h1>
                         <p>OF COMPLETION </p>
                     </div>

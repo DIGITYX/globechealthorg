@@ -1821,7 +1821,7 @@
                                     <div class="card border-0 shadow-sm">
                                         <div class="row g-0">
                                             <div class="col-md-4">
-                                                <img src="${StudentProfile}" style="height: 150px; width: 100%;" alt="student-profile">
+                                                <img src="${StudentProfile}" class="rounded-start" style="height: 150px; width: 100%;" alt="student-profile">
                                             </div>
                                             <div class="col-md-8">
                                                 <div class="card-body">

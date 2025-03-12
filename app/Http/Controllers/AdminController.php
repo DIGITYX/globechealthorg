@@ -778,7 +778,7 @@ class AdminController extends Controller
         );
 
         if($request->hasFile('applicant-profile-img')){
-            $matchData['applicant-profile-img'] = $request->file('applicant-profile-img')->store('studentdetails', 'public');
+            $matchData['applicant_profile'] = $request->file('applicant-profile-img')->store('studentdetails', 'public');
         }
 
         $matchData = [
@@ -798,7 +798,6 @@ class AdminController extends Controller
             'applicant_nationality' => $getData['applicant-nationality'],
             'applicant_address' => $getData['applicant-address'],
             'applicant_dob' => $getData['applicant-dob'],
-            'applicant_profile_img' => $getData['applicant-profile-img'],
         ];
 
         StudentPersonalDetails::create($matchData);

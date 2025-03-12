@@ -38,11 +38,3 @@
         </div>
     </div>
 </div>
-
-@section('extrajs')
-<script>
-    $(document).ready(function() {
-        console.log('added');
-    });
-</script>
-@endsection

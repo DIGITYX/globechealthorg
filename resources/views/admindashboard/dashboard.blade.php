@@ -1815,12 +1815,13 @@
                     const content = response.length ?
                         response.map((item) => {
                             const studentId = '{{ route("student-id-card", ":id") }}'.replace(':id', item.id);
+                            const StudentProfile = '{{ url("storage/app/public") }}/' + item.applicant_profile;
                             return `
                                 <div class="col-md-6 p-1">
                                     <div class="card border-0 shadow-sm">
                                         <div class="row g-0">
                                             <div class="col-md-4">
-                                                <img src="..." class="img-fluid rounded-start" alt="...">
+                                                <img src="StudentProfile" style="height: 100px; width: 100%;" alt="student-profile">
                                             </div>
                                             <div class="col-md-8">
                                                 <div class="card-body">

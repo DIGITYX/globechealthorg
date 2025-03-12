@@ -15,7 +15,7 @@
                         </div>
                         <div class="mt-5">
                             <p style="color:#7A0203;">SL NO. SJTRK</p>
-                            <img class="w-35 h-35" src="https://www.researchgate.net/publication/340398294/figure/fig3/AS:876175308103681@1585907880294/Sample-Figure-of-QR-Code-QR-code-works-in-a-simple-way-It-all-starts-of-by-feeding-in.ppm" alt="QR-code">
+                            <img class="w-20 h-20" src="https://www.researchgate.net/publication/340398294/figure/fig3/AS:876175308103681@1585907880294/Sample-Figure-of-QR-Code-QR-code-works-in-a-simple-way-It-all-starts-of-by-feeding-in.ppm" alt="QR-code">
                         </div>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">

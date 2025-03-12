@@ -87,6 +87,8 @@ Route::controller(AboutUsController::class)->group(function () {
 Route::controller(StudentSupportController::class)->group(function () {
     Route::get('studentidcard', 'StudentIdCard');
     Route::get('studentmarksheet', 'StudentMarkSheet');
+    Route::get('studentmarksheet', 'StuentCertificate');
+
 });
 
 Route::fallback(function () {

@@ -1,9 +1,9 @@
 <div class="id-card-view-data h-100">
-    <div class="card border-0 shadow-sm">
+    <div class="card border-0 bg-transparent">
         <div class="card-body py-0">
             <div class="row">
                 <div class="col-md-6 pe-1">
-                    <div class="card border-0">
+                    <div class="card border-0 shadow-sm">
                         <div class="row g-0">
                             <div class="col-md-4">
                                 <img src="..." class="img-fluid rounded-start" alt="...">
@@ -19,7 +19,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 ps-1">
-                    <div class="card border-0">
+                    <div class="card border-0 shadow-sm">
                         <div class="row g-0">
                             <div class="col-md-4">
                                 <img src="..." class="img-fluid rounded-start" alt="...">

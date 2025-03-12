@@ -1,6 +1,6 @@
 <x-DefaultLayout>
     <section id="Student-certificate">
-        <div class="container w-50 h-100">
+        <div class="container h-100 w-100">
             <div class="d-flex justify-content-center text-align-center">
                 <div>
                     <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
@@ -21,6 +21,7 @@
     <style>
         #Student-certificate {
             height: 250mm;
+            width: 210mm;
         }
 
         #Student-certificate .website-logo {

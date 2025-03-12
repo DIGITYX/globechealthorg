@@ -1025,8 +1025,8 @@
                     view: '.online-application-view-data'
                 },
                 {
-                    nav: '.nav-online-application',
-                    view: '.online-application-view-data'
+                    nav: '.nav-id-card',
+                    view: '.id-card-view-data'
                 }
             ];
             navItems.forEach(item => {

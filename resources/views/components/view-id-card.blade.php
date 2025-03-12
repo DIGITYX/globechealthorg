@@ -1,3 +1,3 @@
-<div>
-    <!-- Do what you can, with what you have, where you are. - Theodore Roosevelt -->
+<div class="id-card-view-data h-100">
+    lkbnkgrf
 </div>

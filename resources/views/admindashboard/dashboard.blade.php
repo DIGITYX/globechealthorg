@@ -637,8 +637,8 @@
                                                                         <div class="col-md-6 ps-1">
                                                                             <select id="applicant-course-department" name="applicant-course-department" class="form-select shadow-none main-font fze">
                                                                                 <option value="" class="main-font fze">Choose course department</option>
-                                                                                <option value="A+" class="main-font fze">example</option>
-                                                                                <option value="B+" class="main-font fze">example</option>
+                                                                                <option value="example" class="main-font fze">example</option>
+                                                                                <option value="example" class="main-font fze">example</option>
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
@@ -2414,8 +2414,6 @@
             $('#students-navsubmenu').on('click', '.list-group-item', function() {
                 $('#students-navsubmenu').hide();
             });
-
-
 
             $('.online-application-view-data .list-group').find('.list-group-item').on('click', function() {
                 $(this).siblings().removeClass('student-application-list').addClass('bg-transparent');

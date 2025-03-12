@@ -524,7 +524,7 @@
                                         <div class="container-fluid h-100">
                                             <div class="card shadow-sm border-0 h-100">
                                                 <div class="card-body">
-                                                    <div class="row h-100 mt-3">
+                                                    <div class="row h-100 pt-3">
                                                         <div class="col-md-3">
                                                             <div class="d-flex justify-content-center align-items-center pt-2">
                                                                 <img src="{{ asset('assets/images/logo.png') }}" alt="web-site-logo" class="web-site-logo">

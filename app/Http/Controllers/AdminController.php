@@ -944,7 +944,7 @@ class AdminController extends Controller
 
     public function FetchIdCard()
     {
-        $idcardDetails = StudentPersonalDetails::select('applicant-first-name', 'applicant-last-name', 'applicant-blood-grp', 'applicant-address', 'applicant-course-department');
+        $idcardDetails = StudentPersonalDetails::select('applicant-first-name', 'applicant-last-name', 'applicant-blood-grp', 'applicant-address', 'applicant-course-department')->get();
         return response()->json($idcardDetails);
     }
 

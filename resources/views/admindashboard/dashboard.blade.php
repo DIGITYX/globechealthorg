@@ -1802,7 +1802,6 @@
                 $.get('{{ route("fetch-id-card") }}', (response) => {
                     const content = response.length ?
                         response.map((item) => {
-                            const BlogImg = '{{ url("storage/app/public") }}/' + item.blog_image;
                             return `
                                 <div class="col-md-6 pe-1">
                                     <div class="card border-0 shadow-sm">

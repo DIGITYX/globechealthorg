@@ -14,9 +14,8 @@
                             <p class="main-font text-center" style="color:#7A0203; font-size:15px;">OF COMPLETION </p>
                         </div>
                         <div class="mt-5">
-
-
-                            <p style="color:#7A0203;">SL NO. SJTRK </p>
+                            <p style="color:#7A0203;">SL NO. SJTRK</p>
+                            <img src="https://img.freepik.com/premium-vector/qr-code-icon-vector-isolated-white-background-vector-illustration_612390-356.jpg?w=740" alt="QR-code">
                         </div>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">
@@ -24,7 +23,7 @@
                         <p class="main-font fw-bold" style="color: #7A0203;">ENROLLMENT NO: G241000646</p>
                     </div>
                     <div class="text-center">
-                        <p>This is to certify that Mr./Ms. MAYA KH</p>
+                        <p>This is to certify that Mr./Ms. <span>MAYA KH</span></p>
                         <p>Son/Daughter of HAMSANANDAN K</p>
                         <p>has passed ADVANCE CERTIFICATE IN GENERAL DUTY ASSISTANT</p>
                         <p>in DEC,2024 Examination bearing Enrollment no. G241000646</p>

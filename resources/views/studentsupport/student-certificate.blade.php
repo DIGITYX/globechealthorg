@@ -16,7 +16,7 @@
             align-items: center;
         }
 
-        #student-certificate .card{
+        #student-certificate .container .card .card-body{
             background-image: url(" {{ asset('assets/images/certificate.jpg') }}");
             background-repeat: no-repeat;
         }

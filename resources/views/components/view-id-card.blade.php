@@ -1,16 +1,36 @@
 <div class="id-card-view-data h-100">
     <div class="card border-0 shadow-sm">
         <div class="card-body py-0">
-            <div class="card border-0">
-                <div class="row g-0">
-                    <div class="col-md-4">
-                        <img src="..." class="img-fluid rounded-start" alt="...">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card border-0">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="..." class="img-fluid rounded-start" alt="...">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title main-font fze-2 text-capitalize font-500">student name</h5>
+                                    <p class="card-text fze main-font my-2 text-capitalize">course name</p>
+                                    <a href="javascript:void(0)" class="btn web-btn-2 shadow-none text-capitalize fze"><i class="fa-solid fa-id-card-clip me-2"></i>view id card</a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="col-md-8">
-                        <div class="card-body">
-                            <h5 class="card-title main-font fze-2 text-capitalize font-500">student name</h5>
-                            <p class="card-text fze main-font my-2 text-capitalize">course name</p>
-                            <a href="javascript:void(0)" class="btn web-btn-2 shadow-none text-capitalize fze"><i class="fa-solid fa-id-card-clip me-2"></i>view id card</a>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="..." class="img-fluid rounded-start" alt="...">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title main-font fze-2 text-capitalize font-500">student name</h5>
+                                    <p class="card-text fze main-font my-2 text-capitalize">course name</p>
+                                    <a href="javascript:void(0)" class="btn web-btn-2 shadow-none text-capitalize fze"><i class="fa-solid fa-id-card-clip me-2"></i>view id card</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

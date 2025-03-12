@@ -19,39 +19,37 @@
                         <div style="width: 35%;">
                             <ul class="ps-0">
                                 <li class="text-capitalize main-font fw-bold mb-1 mt-5" style="font-size: 20px;">student name</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>enrollment number</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>d.o.b</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>blood group</li>
-                                <li class="text-capitalize main-font font-500 mb-4" style="font-size: 16px" ;>address</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>course</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>issue date</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>valid upto</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">enrollment number</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">d.o.b</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">blood group</li>
+                                <li class="text-capitalize main-font font-500 mb-4" style="font-size: 16px;">address</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">course</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">issue date</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">valid upto</li>
                             </ul>
                         </div>
                         <div style="width: 5%;">
                             <ul class="ps-0">
                                 <li class="text-capitalize main-font fw-bold mt-5" style="font-size: 20px;">:</li>
                                 <li class="text-capitalize main-font font-500  font-500 mb-1">:</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>:</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>:</li>
-                                <li class="text-capitalize main-font font-500 mb-4" style="font-size: 16px" ;>:</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>:</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>:</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>:</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">:</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">:</li>
+                                <li class="text-capitalize main-font font-500 mb-4" style="font-size: 16px;">:</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">:</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">:</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">:</li>
                             </ul>
                         </div>
                         <div style="width: 60%;">
                             <ul class="ps-0">
-                                <li class="text-capitalize main-font font-500 mb-1 fw-bold mt-5" style="font-size: 20px;">Shruti pal</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>446998762</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>09/11/1999</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>b+</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>Dhaniakhali,..barasat, chapadali
-                                    sonarpur,dumdum.
-                                </li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>BCA</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>09/11/29</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>56</li>
+                                <li class="text-capitalize main-font font-500 mb-1 fw-bold mt-5" style="font-size: 20px;">{{ $StudentDetails->applicant_first_name }} {{ $StudentDetails->applicant_last_name }}</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">446998762</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">09/11/1999</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_blood_grp }}</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_address }}</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_course_department }}</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">09/11/29</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">56</li>
                             </ul>
                         </div>
                     </div>

@@ -2,13 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\StudentPersonalDetails;
 use Illuminate\Http\Request;
 
 class StudentSupportController extends Controller
 {
-    public function StudentIdCard()
+    public function StudentIdCard($id)
     {
-        return view('studentsupport.idCard');
+        $StudentDetails = StudentPersonalDetails::find($id);
+        return view('studentsupport.idCard', compact('StudentDetails'));
     }
     public function StudentMarksheet()
     {

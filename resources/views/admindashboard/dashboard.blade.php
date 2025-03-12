@@ -2576,6 +2576,8 @@
                             `);
                         }
 
+                        fetchIdCard();
+
                         setTimeout(() => {
                             $('#personal-details-form-show .btn-close').click();
                         }, 2000);

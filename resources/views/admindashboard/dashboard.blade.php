@@ -1802,6 +1802,7 @@
                 $.get('{{ route("fetch-id-card") }}', (response) => {
                     const content = response.length ?
                         response.map((item) => {
+                            const studentId = '{{ route("student-id-card", ":id") }}'.replace(':id', item.id);
                             return `
                                 <div class="col-md-6 p-1">
                                     <div class="card border-0 shadow-sm">
@@ -1813,7 +1814,7 @@
                                                 <div class="card-body">
                                                     <h5 class="card-title main-font fze-2 text-capitalize font-500">${item.applicant_first_name}</h5>
                                                     <p class="card-text fze main-font my-2 text-capitalize">${item.applicant_course_department}</p>
-                                                    <a href="{{ route('student-id-card', 5) }}" target="_blank" class="btn web-btn-2 shadow-none text-capitalize fze">
+                                                    <a href="${StudentId}" target="_blank" class="btn web-btn-2 shadow-none text-capitalize fze">
                                                         <i class="fa-solid fa-id-card-clip me-2"></i>View ID Card
                                                     </a>
                                                 </div>

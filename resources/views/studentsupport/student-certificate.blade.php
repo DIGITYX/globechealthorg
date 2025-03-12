@@ -32,6 +32,11 @@
             background-repeat: no-repeat;
             background-size: contain;
         }
+        #Student-certificate .website-logo {
+              width: 100px;
+              height: 100px;
+        }
+        
     </style>
     @endsection
 </x-DefaultLayout>

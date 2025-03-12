@@ -42,8 +42,7 @@
                         </div>
                         <div style="width: 60%;">
                             <ul class="ps-0">
-                                @foreach($StudentDetails as $StudentDetail)
-                                <li class="text-capitalize main-font font-500 mb-1 fw-bold mt-5" style="font-size: 20px;">{{ $StudentDetail->applicant_first_name }}</li>
+                                <li class="text-capitalize main-font font-500 mb-1 fw-bold mt-5" style="font-size: 20px;">{{ $StudentDetails->applicant_first_name }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>446998762</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>09/11/1999</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>b+</li>
@@ -53,7 +52,6 @@
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>BCA</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>09/11/29</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px" ;>56</li>
-                                @endforeach
                             </ul>
                         </div>
                     </div>

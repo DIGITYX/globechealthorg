@@ -1812,7 +1812,7 @@
                                             <div class="col-md-8">
                                                 <div class="card-body">
                                                     <h5 class="card-title main-font fze-2 text-capitalize font-500">${item.applicant_first_name}</h5>
-                                                    <p class="card-text fze main-font my-2 text-capitalize">course name</p>
+                                                    <p class="card-text fze main-font my-2 text-capitalize">${item.applicant_course_department}</p>
                                                     <a href="javascript:void(0)" class="btn web-btn-2 shadow-none text-capitalize fze"><i class="fa-solid fa-id-card-clip me-2"></i>view id card</a>
                                                 </div>
                                             </div>

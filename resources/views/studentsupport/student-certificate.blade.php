@@ -13,7 +13,7 @@
                         <p class="main-font" style="color:#7A0203; font-size:15px">OF COMPLETION </p>
                     </div>
                     <div>
-                        <p>SL NO. SJTRK </p>
+                        <p style="color:#7A0203">SL NO. SJTRK </p>
                     </div>
                 </div>
             </div>

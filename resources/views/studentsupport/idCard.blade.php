@@ -48,7 +48,10 @@
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_blood_grp }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px; height: 45px;">{{ $StudentDetails->applicant_address }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_course_department }}</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->created_at->format('d-m-y') }}</li>
+                                @php
+                                $issue_date = date('d-m-Y', strtotime($StudentDetails->applicant_issue_date));
+                                @endphp
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $issue_date }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">56</li>
                             </ul>
                         </div>

@@ -4,13 +4,13 @@
             <div class="card border-0 h-100 w-100">
                 <div class="card-body d-flex justify-content-between mt-5">
                     <div>
-                        <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
+                        <img class="website-logo" src="{{ asset('assets/images/logo.png') }} mt-5" alt="web-logo">
                     </div>
                     <div>
-                        <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 25px; font-weight: 800">GLOBE ALLIED </h5>
-                        <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
-                        <h1 class="main-font" style="color: #7A0203; font: size 20px; font-weight: 800;">CERTIFICATE </h1>
-                        <p class="main-font" style="color:#7A0203; font-size:15px">OF COMPLETION </p>
+                        <h5 class="card-title text-uppercase text-center main-font mb-0 mt-5" style="font-size: 25px; font-weight: 800">GLOBE ALLIED </h5>
+                        <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font mt-5">HEALTHCARE SKILL COUNCIL</p>
+                        <h1 class="main-font mt-5" style="color: #7A0203; font: size 20px; font-weight: 800;">CERTIFICATE </h1>
+                        <p class="main-font mt-5" style="color:#7A0203; font-size:15px">OF COMPLETION </p>
                     </div>
                     <div>
                         <p style="color:#7A0203">SL NO. SJTRK </p>

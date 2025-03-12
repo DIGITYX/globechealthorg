@@ -26,8 +26,7 @@
 
         #Student-certificate .container {
             background-image: url(" {{ asset('assets/images/certificate.jpg') }}");
-            background-repeat: no-repeat;
-            background-size: contain;
+            background-repeat: no-repeat;           
         }
     </style>
     @endsection

@@ -553,7 +553,7 @@
                                                         </div>
                                                         <div class="col-md-9 ps-2">
                                                             <div class="personal-details-form">
-                                                                <form id="personal-details-form-show" enctype="multipart/form-data" class="pt-2">
+                                                                <form id="personal-details-form-show" action="{{ route('add-student-personal-details') }}" method="POST" enctype="multipart/form-data" class="pt-2">
                                                                     @csrf
                                                                     <div class="row">
                                                                         <div class="personal-details-form-show-result"></div>
@@ -1815,12 +1815,13 @@
                     const content = response.length ?
                         response.map((item) => {
                             const studentId = '{{ route("student-id-card", ":id") }}'.replace(':id', item.id);
+                            const StudentProfile = '{{ url("storage/app/public") }}/' + item.applicant_profile;
                             return `
                                 <div class="col-md-6 p-1">
                                     <div class="card border-0 shadow-sm">
                                         <div class="row g-0">
                                             <div class="col-md-4">
-                                                <img src="..." class="img-fluid rounded-start" alt="...">
+                                                <img src="${StudentProfile}" class="rounded-start" style="height: 150px; width: 100%;" alt="student-profile">
                                             </div>
                                             <div class="col-md-8">
                                                 <div class="card-body">

@@ -25,6 +25,8 @@ class StudentPersonalDetails extends Model
         'applicant_blood_grp',
         'applicant_course_department',
         'applicant_nationality',
-        'applicant_address'
+        'applicant_address',
+        'applicant_dob',
+        'applicant_profile'
     ];
 }

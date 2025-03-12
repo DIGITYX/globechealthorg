@@ -13,7 +13,7 @@
                         </div>
                     </div>
                     <div class="student-profile d-flex justify-content-center align-item-center">
-                        <img class="rounded-circle student-photo" src="https://img.freepik.com/free-photo/user-profile-icon-front-side_187299-39596.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
+                        <img class="rounded-circle student-photo" src="{{ url('storage/app/public'). '/' . $StudentDetails->applicant_profile }}" alt="student-photo">
                     </div>
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-5">
                         <div style="width: 35%;">
@@ -44,7 +44,10 @@
                             <ul class="ps-0">
                                 <li class="text-capitalize main-font font-500 mb-1 fw-bold mt-5" style="font-size: 20px;">{{ $StudentDetails->applicant_first_name }} {{ $StudentDetails->applicant_last_name }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">446998762</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">09/11/1999</li>
+                                @php
+                                $dob = date('d-m-Y', strtotime($StudentDetails->applicant_dob));
+                                @endphp
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $dob }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_blood_grp }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px; height: 45px;">{{ $StudentDetails->applicant_address }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_course_department }}</li>

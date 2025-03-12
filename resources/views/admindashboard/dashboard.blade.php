@@ -2560,11 +2560,9 @@
                 let applicantCourseDepartment = $('#personal-details-form-show #applicant-course-department').val();
                 let applicantNationality = $('#personal-details-form-show #applicant-nationality').val();
                 let applicantAddress = $('#personal-details-form-show #applicant-address').val();
-                let applicantDob = $('#personal-details-form-show #applicant-dob').val();
-                let applicantProfileImg = $('#personal-details-form-show #applicant-profile-img')[0].files[0];
                 let formData = new FormData(this);
 
-                if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantAddress == "" || applicantDob == "" || !applicantProfileImg) {
+                if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantAddress == "") {
                     $('#personal-details-form-show .personal-details-form-show-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">

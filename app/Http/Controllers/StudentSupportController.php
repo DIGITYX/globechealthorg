@@ -10,4 +10,8 @@ class StudentSupportController extends Controller
     {
         return view('studentsupport.idCard');
     }
+    public function StudentMarksheet()
+    {
+        return view('studentsupport.marksheet');
+    }
 }

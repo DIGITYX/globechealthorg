@@ -20,7 +20,7 @@
     @section('extracss')
     <style>
         #Student-certificate {
-            height: 1100px;
+            height: 250mm;
         }
 
         #Student-certificate .website-logo {

@@ -651,14 +651,14 @@
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <div class="input-group">
-                                                                                <span class="input-group-text main-font" id="applicant-dob">DOB</span>
-                                                                                <input type="date" class="form-control shadow-none main-font" id="applicant-dob" name="applicant-dob" aria-describedby="applicant-dob">
+                                                                                <span class="input-group-text main-font" id="dob">DOB</span>
+                                                                                <input type="date" class="form-control shadow-none main-font" id="applicant-dob" name="applicant-dob" aria-describedby="dob">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <div class="input-group">
-                                                                                <span class="input-group-text main-font" id="applicant-profile-img">Profile</span>
-                                                                                <input type="file" class="form-control shadow-none main-font" id="applicant-profile-img" name="applicant-profile-img" aria-describedby="applicant-profile-img">
+                                                                                <span class="input-group-text main-font" id="profile">Profile</span>
+                                                                                <input type="file" class="form-control shadow-none main-font" id="applicant-profile-img" name="applicant-profile-img" aria-describedby="profile">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-md-12 ps-1">
@@ -2560,9 +2560,11 @@
                 let applicantCourseDepartment = $('#personal-details-form-show #applicant-course-department').val();
                 let applicantNationality = $('#personal-details-form-show #applicant-nationality').val();
                 let applicantAddress = $('#personal-details-form-show #applicant-address').val();
+                let applicantDob = $('#personal-details-form-show #applicant-dob').val();
+                let applicantProfile = $('#personal-details-form-show #applicant-profile-img')[0].files[0];
                 let formData = new FormData(this);
 
-                if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantAddress == "") {
+                if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantAddress == "" || applicantDob == "" || !applicantProfile) {
                     $('#personal-details-form-show .personal-details-form-show-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">

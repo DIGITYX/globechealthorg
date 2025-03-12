@@ -1,6 +1,6 @@
 <x-DefaultLayout>
     <section id="Student-certificate">
-        <div class="container h-100 w-100">
+        <div class="container">
             <div class="d-flex justify-content-center text-align-center">
                 <div>
                     <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
@@ -20,7 +20,7 @@
     @section('extracss')
     <style>
         #Student-certificate {
-            height: 250mm;
+            height: 320mm;
             width: 210mm;
         }
 
@@ -32,6 +32,8 @@
         #Student-certificate .container {
             background-image: url(" {{ asset('assets/images/certificate.jpg') }}");
             background-repeat: no-repeat;
+            width: 210mm;
+            height: 297mm;
         }
     </style>
     @endsection

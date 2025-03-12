@@ -16,6 +16,6 @@ class StudentSupportController extends Controller
     }
     public function StudentCertificate()
     {
-        return view('studentsupport.StuentCertificate');
+        return view('studentsupport.stuentCertificate');
     }
 }

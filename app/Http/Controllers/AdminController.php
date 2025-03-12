@@ -942,6 +942,12 @@ class AdminController extends Controller
         ]);
     }
 
+    public function FetchIdCard()
+    {
+        $idcardDetails = StudentPersonalDetails::select('applicant-first-name', 'applicant-last-name', 'applicant-blood-grp', 'applicant-address', 'applicant-course-department');
+        return response()->json([$idcardDetails]);
+    }
+
     public function destroy(Request $request)
     {
         Auth::guard('admin')->logout();

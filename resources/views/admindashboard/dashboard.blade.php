@@ -1836,6 +1836,7 @@
                 fetchPlacementPartnerContent();
                 fetchMemberContent();
                 fetchBlogsContent();
+                fetchIdCard();
             }, 1000);
 
             $(document).on('submit', '.campus-img-delete', function(e) {

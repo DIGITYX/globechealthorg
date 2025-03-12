@@ -651,13 +651,13 @@
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <div class="input-group">
-                                                                                <span class="input-group-text" id="applicant-dob">DOB</span>
+                                                                                <span class="input-group-text main-font" id="applicant-dob">DOB</span>
                                                                                 <input type="date" class="form-control shadow-none main-font" id="applicant-dob" name="applicant-dob" aria-describedby="applicant-dob">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <div class="input-group">
-                                                                                <span class="input-group-text" id="applicant-profile-img">Profile</span>
+                                                                                <span class="input-group-text main-font" id="applicant-profile-img">Profile</span>
                                                                                 <input type="file" class="form-control shadow-none main-font" id="applicant-profile-img" name="applicant-profile-img" aria-describedby="applicant-profile-img">
                                                                             </div>
                                                                         </div>

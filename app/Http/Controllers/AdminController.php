@@ -771,7 +771,25 @@ class AdminController extends Controller
             ]
         );
 
-        StudentPersonalDetails::create($getData);
+        $matchData = [
+            'applicant_first_name' => $getData['applicant-first-name'],
+            'applicant_last_name' => $getData['applicant-last-name'],
+            'applicant_father_name' => $getData['applicant-father-name'],
+            'applicant_mother_name' => $getData['applicant-mother-name'],
+            'applicant_mobile_no' => $getData['applicant-mobile-no'],
+            'applicant_email_id' => $getData['applicant-email-id'],
+            'applicant_aadhaar_no' => $getData['applicant-aadhaar-no'],
+            'applicant_caste' => $getData['applicant-caste'],
+            'applicant_gender' => $getData['applicant-gender'],
+            'applicant_religion' => $getData['applicant-religion'],
+            'applicant_physicallychallenged' => $getData['applicant-physicallychallenged'],
+            'applicant_blood_grp' => $getData['applicant-blood-grp'],
+            'applicant_course_department' => $getData['applicant-course-department'],
+            'applicant_nationality' => $getData['applicant-nationality'],
+            'applicant_address' => $getData['applicant-address'],
+        ];
+
+        StudentPersonalDetails::create($matchData);
         return response()->json([
             'status' => 'success',
             'message' => 'Student personal details added successfully!'

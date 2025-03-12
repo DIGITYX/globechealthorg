@@ -11,20 +11,20 @@ class StudentPersonalDetails extends Model
     public $table = 'studentpersonaldetails';
     public $timestamps = false;
     protected $fillable = [
-        'applicant-first-name',
-        'applicant-last-name',
-        'applicant-father-name',
-        'applicant-mother-name',
-        'applicant-mobile-no',
-        'applicant-email-id',
-        'applicant-aadhaar-no',
-        'applicant-caste',
-        'applicant-gender',
-        'applicant-religion',
-        'applicant-physicallychallenged',
-        'applicant-blood-grp',
-        'applicant-course-department',
-        'applicant-nationality',
-        'applicant-address'
+        'applicant_first_name',
+        'applicant_last_name',
+        'applicant_father_name',
+        'applicant_mother_name',
+        'applicant_mobile_no',
+        'applicant_email_id',
+        'applicant_aadhaar_no',
+        'applicant_caste',
+        'applicant_gender',
+        'applicant_religion',
+        'applicant_physicallychallenged',
+        'applicant_blood_grp',
+        'applicant_course_department',
+        'applicant_nationality',
+        'applicant_address'
     ];
 }

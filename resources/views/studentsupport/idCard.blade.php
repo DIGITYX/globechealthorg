@@ -44,7 +44,10 @@
                             <ul class="ps-0">
                                 <li class="text-capitalize main-font font-500 mb-1 fw-bold mt-5" style="font-size: 20px;">{{ $StudentDetails->applicant_first_name }} {{ $StudentDetails->applicant_last_name }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">446998762</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">09/11/1999</li>
+                                @php
+                                $dob = date('d-m-Y', strtotime($StudentDetails->applicant_dob));
+                                @endphp
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $dob }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_blood_grp }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px; height: 45px;">{{ $StudentDetails->applicant_address }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_course_department }}</li>

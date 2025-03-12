@@ -8,9 +8,9 @@
                     </div>
                     <div class="col-md-8">
                         <div class="card-body">
-                            <h5 class="card-title">Card title</h5>
-                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                            <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                            <h5 class="card-title main-font fze-1 text-capitalize font-500">student name</h5>
+                            <p class="card-text fze main-font">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                            <a href="javascript:void(0)" class="btn web-btn-2 shadow-none text-capitalize fze"><i class="fa-solid fa-id-card-clip me-2"></i>view id card</a>
                         </div>
                     </div>
                 </div>

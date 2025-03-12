@@ -48,7 +48,7 @@
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_blood_grp }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px; height: 45px;">{{ $StudentDetails->applicant_address }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_course_department }}</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">09/11/29</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->created_at }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">56</li>
                             </ul>
                         </div>

@@ -11,11 +11,11 @@
                             <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 25px; font-weight: 800;">GLOBE ALLIED </h5>
                             <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
                             <h1 class="main-font" style="color: #7A0203; font: size 20px; font-weight: 800;">CERTIFICATE </h1>
-                            <p class="main-font text-center" style="color:#7A0203; font-size:15px;">OF COMPLETION </p>
+                            <p class="main-font text-center" style="color:#7A0203; font-size:15px;">OF COMPLETION</p>
                         </div>
                         <div class="mt-5">
                             <p style="color:#7A0203;">SL NO. SJTRK</p>
-                            <img class="w-50 h-50" src="https://www.researchgate.net/publication/340398294/figure/fig3/AS:876175308103681@1585907880294/Sample-Figure-of-QR-Code-QR-code-works-in-a-simple-way-It-all-starts-of-by-feeding-in.ppm" alt="QR-code">
+                            <img class="w-20 h-20" src="https://www.researchgate.net/publication/340398294/figure/fig3/AS:876175308103681@1585907880294/Sample-Figure-of-QR-Code-QR-code-works-in-a-simple-way-It-all-starts-of-by-feeding-in.ppm" alt="QR-code">
                         </div>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">

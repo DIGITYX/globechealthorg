@@ -1,6 +1,6 @@
 <x-DefaultLayout>
     <section id="Student-certificate">
-        <div class="container">
+        <div class="container" style="width: 297mm; height: 210mm;">
             
         </div>
     </section>
@@ -10,8 +10,6 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            width: 297mm;
-            height: 210mm;
         }
 
     </style>

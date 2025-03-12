@@ -19,6 +19,10 @@
     </section>
     @section('extracss')
     <style>
+        #Student-certificate {
+            height: 1100px;
+        }
+
         #Student-certificate .website-logo {
             width: 100px;
             height: 100px;
@@ -26,7 +30,7 @@
 
         #Student-certificate .container {
             background-image: url(" {{ asset('assets/images/certificate.jpg') }}");
-            background-repeat: no-repeat;           
+            background-repeat: no-repeat;
         }
     </style>
     @endsection

@@ -658,7 +658,7 @@
                                                                         <div class="col-md-6 ps-1">
                                                                             <div class="input-group">
                                                                                 <span class="input-group-text" id="applicant-profile-img">Profile</span>
-                                                                                <input type="date" class="form-control shadow-none" id="applicant-profile-img" name="applicant-profile-img" aria-describedby="applicant-profile-img">
+                                                                                <input type="file" class="form-control shadow-none" id="applicant-profile-img" name="applicant-profile-img" aria-describedby="applicant-profile-img">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-md-12 ps-1">

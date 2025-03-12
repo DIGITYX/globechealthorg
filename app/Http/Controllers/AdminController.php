@@ -777,10 +777,6 @@ class AdminController extends Controller
             ]
         );
 
-        if($request->hasFile('applicant-profile-img')){
-            $matchData['applicant_profile'] = $request->file('applicant-profile-img')->store('studentdetails', 'public');
-        }
-
         $matchData = [
             'applicant_first_name' => $getData['applicant-first-name'],
             'applicant_last_name' => $getData['applicant-last-name'],
@@ -799,6 +795,10 @@ class AdminController extends Controller
             'applicant_address' => $getData['applicant-address'],
             'applicant_dob' => $getData['applicant-dob'],
         ];
+
+        if($request->hasFile('applicant-profile-img')){
+            $matchData['applicant_profile'] = $request->file('applicant-profile-img')->store('studentdetails', 'public');
+        }
 
         StudentPersonalDetails::create($matchData);
         return response()->json([

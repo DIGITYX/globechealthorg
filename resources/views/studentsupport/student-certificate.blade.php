@@ -18,7 +18,6 @@
 
         #student-certificate .container .card .card-body {
             background-image: url("https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?ga=GA1.1.720814485.1741770732&semt=ais_hybrid");
-            background-repeat: no-repeat;
         }
     </style>
     @endsection

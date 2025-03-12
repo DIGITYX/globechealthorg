@@ -4,10 +4,10 @@
             <div class="card border-0 h-100 w-100">
                 <div class="card-body d-flex justify-content-between align-items-center">
                     <div>
-                    <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
+                        <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
                     </div>
                     <div>
-                        <h5>GLOBE ALLIED </h5>
+                        <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 18px; font-weight: 800">GLOBE ALLIED </h5>
                         <p>HEALTHCARE SKILL COUNCIL </p>
                         <h1>CERTIFICATE </h1>
                         <p>OF COMPLETION </p>
@@ -32,11 +32,11 @@
             background-repeat: no-repeat;
             background-size: contain;
         }
+
         #Student-certificate .website-logo {
-              width: 100px;
-              height: 100px;
+            width: 100px;
+            height: 100px;
         }
-        
     </style>
     @endsection
 </x-DefaultLayout>

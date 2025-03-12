@@ -20,8 +20,8 @@
                         </div>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">
-                        <p>CERTIFICATE NO: 00508 </p>
-                        <p>ENROLLMENT NO: G241000646</p>
+                        <p class="main font" style="color: #7A0203;">CERTIFICATE NO: 00508 </p>
+                        <p class="main-font" style="color: #7A0203;">ENROLLMENT NO: G241000646</p>
                     </div>
                     <div>
                         <p>This is to certify that Mr./Ms. MAYA KH </p>

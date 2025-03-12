@@ -15,8 +15,7 @@
                     <div class="mt-5">
                         <p style="color:#7A0203;">SL NO. SJTRK </p>
                     </div>
-                </div>
-                <div>
+                    <div>
                     <p>CERTIFICATE NO: 00508 </p>
                     <p>ENROLLMENT NO: G241000646</p>
                 </div>
@@ -29,6 +28,8 @@
                     <p>through examination.</p>
                     <p>His/Her conduct as per our official record is satisfactory.</p>
                 </div>
+                </div>
+                
             </div>
         </div>
     </section>

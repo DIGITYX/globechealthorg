@@ -86,7 +86,7 @@ Route::controller(AboutUsController::class)->group(function () {
 });
 
 Route::controller(StudentSupportController::class)->group(function () {
-    Route::get('studentidcard', 'StudentIdCard')->name('student-id-card');
+    Route::get('studentidcard/student={id}', 'StudentIdCard')->name('student-id-card');
     Route::get('studentmarksheet', 'StudentMarkSheet');
     Route::get('studentcertificate', 'StudentCertificate');
 

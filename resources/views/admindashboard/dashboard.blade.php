@@ -2544,85 +2544,85 @@
                     }
                 });
             });
-            // $(document).on('submit', '#personal-details-form-show', function(e) {
-            //     e.preventDefault();
-            //     let applicantName = $('#personal-details-form-show #applicant-first-name').val();
-            //     let applicantFatherName = $('#personal-details-form-show #applicant-father-name').val();
-            //     let applicantMotherName = $('#personal-details-form-show #applicant-mother-name').val();
-            //     let applicantMobileno = $('#personal-details-form-show #applicant-mobile-no').val();
-            //     let applicantEmail = $('#personal-details-form-show #applicant-email-id').val();
-            //     let applicantAAdhaarno = $('#personal-details-form-show #applicant-aadhaar-no').val();
-            //     let applicantCaste = $('#personal-details-form-show #applicant-caste').val();
-            //     let applicantGender = $('#personal-details-form-show #applicant-gender').val();
-            //     let applicantReligion = $('#personal-details-form-show #applicant-religion').val();
-            //     let applicantPhysical = $('#personal-details-form-show #applicant-physicallychallenged').val();
-            //     let applicantBloodGrp = $('#personal-details-form-show #applicant-blood-grp').val();
-            //     let applicantCourseDepartment = $('#personal-details-form-show #applicant-course-department').val();
-            //     let applicantNationality = $('#personal-details-form-show #applicant-nationality').val();
-            //     let applicantAddress = $('#personal-details-form-show #applicant-address').val();
-            //     let applicantDob = $('#personal-details-form-show #applicant-dob').val();
-            //     let applicantProfile = $('#personal-details-form-show #applicant-profile-img')[0].files[0];
-            //     let formData = new FormData(this);
+            $(document).on('submit', '#personal-details-form-show', function(e) {
+                e.preventDefault();
+                let applicantName = $('#personal-details-form-show #applicant-first-name').val();
+                let applicantFatherName = $('#personal-details-form-show #applicant-father-name').val();
+                let applicantMotherName = $('#personal-details-form-show #applicant-mother-name').val();
+                let applicantMobileno = $('#personal-details-form-show #applicant-mobile-no').val();
+                let applicantEmail = $('#personal-details-form-show #applicant-email-id').val();
+                let applicantAAdhaarno = $('#personal-details-form-show #applicant-aadhaar-no').val();
+                let applicantCaste = $('#personal-details-form-show #applicant-caste').val();
+                let applicantGender = $('#personal-details-form-show #applicant-gender').val();
+                let applicantReligion = $('#personal-details-form-show #applicant-religion').val();
+                let applicantPhysical = $('#personal-details-form-show #applicant-physicallychallenged').val();
+                let applicantBloodGrp = $('#personal-details-form-show #applicant-blood-grp').val();
+                let applicantCourseDepartment = $('#personal-details-form-show #applicant-course-department').val();
+                let applicantNationality = $('#personal-details-form-show #applicant-nationality').val();
+                let applicantAddress = $('#personal-details-form-show #applicant-address').val();
+                let applicantDob = $('#personal-details-form-show #applicant-dob').val();
+                let applicantProfile = $('#personal-details-form-show #applicant-profile-img')[0].files[0];
+                let formData = new FormData(this);
 
-            //     if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantAddress == "" || applicantDob == "" || !applicantProfile) {
-            //         $('#personal-details-form-show .personal-details-form-show-result').html(`
+                if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantAddress == "" || applicantDob == "" || !applicantProfile) {
+                    $('#personal-details-form-show .personal-details-form-show-result').html(`
                     
-            //             <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
-            //                 <strong>All fields are required!</strong>
-            //                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            //             </div>
+                        <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
+                            <strong>All fields are required!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
                     
-            //         `);
-            //         return;
-            //     }
+                    `);
+                    return;
+                }
 
-            //     $.post({
-            //         url: "{{ route('add-student-personal-details') }}",
-            //         data: formData,
-            //         processData: false,
-            //         contentType: false,
-            //         success: function(response) {
-            //             if (response.status == 'success') {
-            //                 $('#personal-details-form-show').find('.personal-details-form-show-result').html(`
+                $.post({
+                    url: "{{ route('add-student-personal-details') }}",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status == 'success') {
+                            $('#personal-details-form-show').find('.personal-details-form-show-result').html(`
                             
-            //                 <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
-            //                     <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
-            //                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            //                 </div>
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
                             
-            //                 `);
-            //             }
+                            `);
+                        }
 
-            //             fetchIdCard();
+                        fetchIdCard();
 
-            //             setTimeout(() => {
-            //                 $('#personal-details-form-show .btn-close').click();
-            //             }, 2000);
+                        setTimeout(() => {
+                            $('#personal-details-form-show .btn-close').click();
+                        }, 2000);
 
-            //         },
-            //         error: function(xhr, status, error) {
-            //             let errors = xhr.responseJSON.errors;
-            //             let errorMessages = '';
-            //             for (var key in errors) {
-            //                 if (errors.hasOwnProperty(key)) {
-            //                     errorMessages += errors[key];
-            //                 }
-            //             }
-            //             $('#personal-details-form-show').find('.personal-details-form-show-result').html(`
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#personal-details-form-show').find('.personal-details-form-show-result').html(`
                         
-            //             <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
-            //                 <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
-            //                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            //             </div>
+                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                            <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
                         
-            //             `);
+                        `);
 
-            //             setTimeout(() => {
-            //                 $('#personal-details-form-show .btn-close').click();
-            //             }, 2000);
-            //         }
-            //     });
-            // });
+                        setTimeout(() => {
+                            $('#personal-details-form-show .btn-close').click();
+                        }, 2000);
+                    }
+                });
+            });
             $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 e.preventDefault();
                 let applicantClassTenschoolorinstitution = $('#academic-basic-details-form-view #applicant-class-tenschoolorinstitution').val();

@@ -1824,7 +1824,7 @@
                         }).join('') :
                         '<p>No content found.</p>';
 
-                    $('.id-card-view-data .id-card-view-data-show').html(content);
+                    $('#id-card-view-data-show').html(content);
                 }).fail(() => alert('An error occurred while fetching data.'));
             }
 

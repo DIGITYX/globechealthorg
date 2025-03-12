@@ -6,8 +6,8 @@ use Illuminate\Http\Request;
 
 class StudentSupportController extends Controller
 {
-    public function StudentPortal()
+    public function StudentIdCard()
     {
-        return view('aboutus.studentportal');
+        return view('studentsupport.idCard');
     }
 }

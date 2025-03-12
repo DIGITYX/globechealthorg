@@ -19,6 +19,7 @@
         #Student-certificate .container .card .card-body {
             background-image: url("{{ asset('assets/images/certificate.jpg') }}");
             background-repeat: no-repeat;
+            background-size: contain;
         }
     </style>
     @endsection

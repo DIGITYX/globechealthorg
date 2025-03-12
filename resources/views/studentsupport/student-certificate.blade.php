@@ -1,3 +1,23 @@
-<div>
-    <!-- Simplicity is the consequence of refined emotions. - Jean D'Alembert -->
-</div>
+<x-DefaultLayout>
+    <section id="Student-certificate">
+       <div class="container">
+          <div>
+            <div>
+            <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
+            </div>
+            <div>
+                <h3>GLOBE ALLIED</h3>
+                <p>HEALTHCARE SKILL COUNCIL</p>
+                <h1>CERTIFICATE </h1>
+                <p>OF COMPLETION </p>
+            </div>
+            <div></div>
+          </div>
+       </div>
+    </section>
+@section('extracss')
+<style>
+
+</style>
+@endsection
+</x-DefaultLayout>

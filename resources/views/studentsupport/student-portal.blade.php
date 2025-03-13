@@ -96,16 +96,16 @@
                                             <div class="col me-1">
                                                 <P class="text-capitalize main-font fze">Gender</P>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="Male">
-                                                    <label class="form-check-label main-font fze" for="inlineRadio1">Male</label>
+                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="genderMale" value="Male">
+                                                    <label class="form-check-label main-font fze" for="genderMale">Male</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="Female">
-                                                    <label class="form-check-label main-font fze" for="inlineRadio2">Female</label>
+                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="genderFemale" value="Female">
+                                                    <label class="form-check-label main-font fze" for="genderFemale">Female</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="inlineRadio3" value="Others">
-                                                    <label class="form-check-label main-font fze" for="inlineRadio3">Others</label>
+                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="genderOthers" value="Others">
+                                                    <label class="form-check-label main-font fze" for="genderOthers">Others</label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">

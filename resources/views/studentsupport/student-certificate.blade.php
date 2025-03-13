@@ -12,8 +12,8 @@
                             <center>
                                 <p style="background-color: #F59B29; font-size: 18px; font-weight: 700 !important; width: 75%;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font text-center">HEALTHCARE SKILL COUNCIL</p>
                             </center>
-                            <h1 class="main-font text-center" style="color: #7A0203; font-size: 60px; font-weight: 500; font-family: serif;">CERTIFICATE</h1>
-                            <p class="main-font text-center" style="color:#7A0203; font-size:18px; font-weight: 600; font-family:serif;">OF COMPLETION</p>
+                            <h1 class="main-font text-center" style="color: #7A0203; font-size: 60px; font-weight: 500; font-family: serif; margin-block: -10px;">CERTIFICATE</h1>
+                            <p class="main-font text-center" style="color:#7A0203; font-size:18px; font-weight: 600; font-family:serif; margin-top: -15px;">OF COMPLETION</p>
                         </div>
                         <div class="mt-5" style="width: 25%;">
                             <p class="fw-bold" style="color:#7A0203; margin-left: 85px; font-size: 15px; margin-bottom: 5px;">SL NO. SJTRK</p>

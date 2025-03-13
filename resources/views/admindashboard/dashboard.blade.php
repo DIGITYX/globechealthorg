@@ -852,6 +852,7 @@
                                         </div>
                                     </div>
                                     <x-view-id-card />
+                                    <x-online-application />
                                 </div>
                             </div>
                         </div>
@@ -1039,6 +1040,10 @@
                 {
                     nav: '.nav-id-card',
                     view: '.id-card-view-data'
+                },
+                {
+                    nav: '.nav-online-application-from-website',
+                    view: '.online-application-from-website-view'
                 }
             ];
             navItems.forEach(item => {

@@ -39,7 +39,19 @@
                     <div>
                         <h3 class="main-font fw-bold" style="font-size: 15px;">Note:</h3>
                         <p class="main-font text-center" style="font-weight: 500; font-size: 14px; font-family: serif;">1.The Advanced Diploma/Diploma/Certificate is only valid, if presented with the statement of marks. <br>
-                        2. Employers are requested/advised to obtain a verified photocopy of the Advanced Diploma, Diploma, or Certificate from the Council Head Office. Until the Council Head Office has verified the document, employers are requested/advised not to appoint or consider the individual for any position.</p>
+                            2. Employers are requested/advised to obtain a verified photocopy of the Advanced Diploma, Diploma, or Certificate from the Council Head Office. Until the Council Head Office has verified the document, employers are requested/advised not to appoint or consider the individual for any position.</p>
+                    </div>
+                    <div>
+                        <div>
+                            <img src="https://img.freepik.com/free-psd/barcode-illustration-isolated_23-2150584090.jpg?t=st=1741862740~exp=1741866340~hmac=bb765dc2e954c2ef78226409f4fef93da93269b1217b83148ba64aadf7fb7d1f&w=1060" alt="bar-code">
+                            <p>DATE : 28-02-2025</p>
+                        </div>
+                        <div>
+                            <img src="" alt="">
+                            <p>Director (Academic) <br>
+                            Globe Allied Healthcare Skill Council
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -47,9 +47,11 @@
                             <p class="main-font">DATE : 28-02-2025</p>
                         </div>
                         <div>
-                            <img style="width: 20px; height: 20px;" src="{{ asset('assets/images/sign-img.png') }}" alt="web-logo" alt="">
+                            <div class="content-center">
+                                <img style="width: 20px; height: 20px;" src="{{ asset('assets/images/sign-img.png') }}" alt="web-logo" alt="">
+                            </div>
                             <p class="main-font text-center" style="font-weight: 600;">Director (Academic) <br>
-                            Globe Allied Healthcare Skill Council
+                                Globe Allied Healthcare Skill Council
                             </p>
                         </div>
                     </div>

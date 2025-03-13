@@ -906,27 +906,27 @@
         }
 
         /* application-form */
-        #dashboard .online-application-view-data .col-md-3 {
+        #dashboard .student-application-admin-view-data .col-md-3 {
             background-color: #F0FAF9;
         }
 
-        #dashboard .online-application-view-data .col-md-9 {
+        #dashboard .student-application-admin-view-data .col-md-9 {
             background-color: #FCFCFC;
         }
 
-        #dashboard .online-application-view-data .col-md-3 .web-site-logo {
+        #dashboard .student-application-admin-view-data .col-md-3 .web-site-logo {
             height: 10vh;
         }
 
-        #dashboard .online-application-view-data .list-group .student-application-list {
+        #dashboard .student-application-admin-view-data .list-group .student-application-list {
             background-color: #7a020214;
         }
 
-        #dashboard .online-application-view-data .list-group .list-group-item {
+        #dashboard .student-application-admin-view-data .list-group .list-group-item {
             cursor: pointer;
         }
 
-        #dashboard .online-application-view-data .col-md-6 {
+        #dashboard .student-application-admin-view-data .col-md-6 {
             margin-bottom: .5vh;
         }
 

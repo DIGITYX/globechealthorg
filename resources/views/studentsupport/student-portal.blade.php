@@ -214,7 +214,9 @@
             padding: 20px 0;
             margin: 0;
             cursor: pointer;
-            background-color: #FBD13A;
+            background-color: #fbd13a5e;
+            margin-bottom: 2.5vh;
+            width: 100%;
         }
 
         #online-admission-portal .circle {

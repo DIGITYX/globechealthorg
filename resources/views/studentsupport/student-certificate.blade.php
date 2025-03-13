@@ -44,11 +44,11 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <img style="height: 50px; width: 160px;" src="https://img.freepik.com/free-psd/barcode-illustration-isolated_23-2150584090.jpg?t=st=1741862740~exp=1741866340~hmac=bb765dc2e954c2ef78226409f4fef93da93269b1217b83148ba64aadf7fb7d1f&w=1060" alt="bar-code">
-                            <p>DATE : 28-02-2025</p>
+                            <p class="main-font">DATE : 28-02-2025</p>
                         </div>
                         <div>
                             <img style="width: 20px; height: 20px;" src="{{ asset('assets/images/sign-img.png') }}" alt="web-logo" alt="">
-                            <p class="main-font">Director (Academic) <br>
+                            <p class="main-font text-center" style="font-weight: 600;">Director (Academic) <br>
                             Globe Allied Healthcare Skill Council
                             </p>
                         </div>

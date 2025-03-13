@@ -2,7 +2,7 @@
     <section id="Student-certificate">
         <div class="container px-0" style="width: 297mm; height: 210mm;">
             <div class="card border-0 h-100 w-100">
-                <div class="card-body  pt-5" style="padding-inline:165px;">
+                <div class="card-body  pt-5" style="padding-right:165px; padding-left: 140px;">
                     <div class="d-flex justify-content-between">
                         <div class="mt-5" style="width: 25%;">
                             <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
@@ -28,9 +28,9 @@
                     </div>
                     <div class="text-center">
                         <p class="main-font font-500" style="font-family: serif; font-size:17px">This is to certify that Mr./Ms. <span class="fw-bold">MAYA KH</span><br>
-                            Son/Daughter of <span class="fw-bold">HAMSANANDAN K</span><br>
-                            has passed ADVANCE <span class="fw-bold">CERTIFICATE IN GENERAL DUTY ASSISTANT</span><br>
-                            <span class="fw-bold">in DEC,2024</span> Examination bearing Enrollment no. <span>G241000646</span><br>
+                            Son/Daughter of <span class="fw-bold text-uppercase">HAMSANANDAN K</span><br>
+                            has passed  <span class="fw-bold text-uppercase">ADVANCE CERTIFICATE IN GENERAL DUTY ASSISTANT</span><br>
+                            <span class="fw-bold">in DEC,2024</span> Examination bearing Enrollment no. <span class="text-uppercase">G241000646</span><br>
                             He/She completed all requirements and criteria for the said certification <br>
                             through examination. <br>
                             His/Her conduct as per our official record is satisfactory.
@@ -38,7 +38,7 @@
                     </div>
                     <div>
                         <h3 class="main-font fw-bold" style="font-size: 15px;">Note:</h3>
-                        <p class="main-font text-center" style="font-weight: 500; font-size: 14px; font-family: serif;">1.The Advanced Diploma/Diploma/Certificate is only valid, if presented with the statement of marks. <br>
+                        <p class="main-font text-center ps-5 font-500" style="font-size: 14px; font-family: serif;">1.The Advanced Diploma/Diploma/Certificate is only valid, if presented with the statement of marks. <br>
                             2. Employers are requested/advised to obtain a verified photocopy of the Advanced Diploma, Diploma, or Certificate from the Council Head Office. Until the Council Head Office has verified the document, employers are requested/advised not to appoint or consider the individual for any position.</p>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">

@@ -9,7 +9,7 @@
                                 <div class="card-body">
                                     <center>
                                         <img src="{{ asset('assets/images/logo.png') }}" alt="website-logo" class="website-logo">
-                                        <h4 class="text-uppercase fze mt-3">online admission</h4>
+                                        <h4 class="text-uppercase fze-1 mt-3 fw-bold main-font">online admission</h4>
                                     </center>
                                     <div class="stepper">
                                         <div class="step completed">

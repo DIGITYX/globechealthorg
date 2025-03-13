@@ -7,8 +7,10 @@
                         <div class="col-md-3 h-100">
                             <div class="card h-100 border-0">
                                 <div class="card-body">
-                                    <img src="{{ asset('assets/images/logo.png') }}" alt="website-logo" class="website-logo">
-                                    <h4 class="text-uppercase fze">online admission</h4>
+                                    <center>
+                                        <img src="{{ asset('assets/images/logo.png') }}" alt="website-logo" class="website-logo">
+                                        <h4 class="text-uppercase fze-1 mt-3 fw-bold main-font">online admission</h4>
+                                    </center>
                                     <div class="stepper">
                                         <div class="step completed">
                                             <div class="circle">&#10003;</div>

@@ -14,19 +14,19 @@
                                     <div class="stepper">
                                         <div class="step">
                                             <div class="circle main-font fze">1</div>
-                                            <span class="main-font fze">Personal Details</span>
+                                            <span class="main-font fze text-capitalize">Personal Details</span>
                                         </div>
                                         <div class="step main-font fze">
                                             <div class="circle main-font fze">2</div>
-                                            <span class="main-font fze">Aceademic Details</span>
+                                            <span class="main-font fze text-capitalize">Aceademic Details</span>
                                         </div>
                                         <div class="step main-font fze">
                                             <div class="circle main-font fze">3</div>
-                                            <span class="main-font fze">upload Documents</span>
+                                            <span class="main-font fze text-capitalize">upload Documents</span>
                                         </div>
                                         <div class="step main-font fze">
                                             <div class="circle main-font fze">4</div>
-                                            <span class="main-font fze">Payment Details</span>
+                                            <span class="main-font fze text-capitalize">Payment Details</span>
                                         </div>
                                     </div>
                                 </div>

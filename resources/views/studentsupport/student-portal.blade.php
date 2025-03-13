@@ -96,15 +96,15 @@
                                             <div class="col me-1">
                                                 <P class="text-capitalize main-font fze">Gender</P>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="genderMale" value="Male">
+                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="applicant-gender-male" id="genderMale" value="Male">
                                                     <label class="form-check-label main-font fze" for="genderMale">Male</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="genderFemale" value="Female">
+                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="applicant-gender-female" id="genderFemale" value="Female">
                                                     <label class="form-check-label main-font fze" for="genderFemale">Female</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="genderOthers" value="Others">
+                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="applicant-gender-others" id="genderOthers" value="Others">
                                                     <label class="form-check-label main-font fze" for="genderOthers">Others</label>
                                                 </div>
                                             </div>

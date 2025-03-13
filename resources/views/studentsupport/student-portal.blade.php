@@ -257,7 +257,10 @@
                 let Address = $('#online-application-form #applicant-address').val();
                 if (ApplicantName === "" || FatherName === "" || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
                     $('#online-application-form #show-onlineapplicationfromresult').html(`
-                        shruti
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <strong></strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
                     `)
                 }
             });

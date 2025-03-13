@@ -43,8 +43,8 @@
                                             </div>
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="applicant-name" placeholder="name" name="applicant-name">
-                                                    <label for="applicant-name">Applicant Name</label>
+                                                    <input type="text" class="form-control shadow-none main-font fze" id="applicant-name" placeholder="name" name="applicant-name">
+                                                    <label for="applicant-name" class="main-font fze">Applicant Name</label>
                                                 </div>
                                             </div>
                                             <div class="col me-1">

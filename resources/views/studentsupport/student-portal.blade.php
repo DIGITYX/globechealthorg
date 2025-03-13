@@ -12,19 +12,19 @@
                                         <h4 class="text-uppercase fze-1 mt-3 fw-bold main-font">online admission</h4>
                                     </center>
                                     <div class="stepper">
-                                        <div class="step rounded-pill rounded-end-0">
+                                        <div class="step rounded-2">
                                             <div class="circle">1</div>
                                             <span class="main-font text-capitalize">Personal Details</span>
                                         </div>
-                                        <div class="step rounded-pill rounded-end-0">
+                                        <div class="step rounded-2">
                                             <div class="circle">2</div>
                                             <span class="main-font text-capitalize">Aceademic Details</span>
                                         </div>
-                                        <div class="step rounded-pill rounded-end-0">
+                                        <div class="step rounded-2">
                                             <div class="circle">3</div>
                                             <span class="main-font text-capitalize">upload Documents</span>
                                         </div>
-                                        <div class="step rounded-pill rounded-end-0">
+                                        <div class="step rounded-2">
                                             <div class="circle">4</div>
                                             <span class="main-font text-capitalize">Payment Details</span>
                                         </div>

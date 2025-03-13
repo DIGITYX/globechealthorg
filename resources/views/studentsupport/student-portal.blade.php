@@ -211,7 +211,7 @@
             display: flex;
             align-items: start;
             position: relative;
-            padding: 20px 0;
+            padding: 20px 0px 20px 10px;
             margin: 0;
             cursor: pointer;
             background-color: #fbd13a5e;

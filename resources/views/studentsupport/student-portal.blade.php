@@ -255,7 +255,7 @@
                 let ApplicantCD = $('#online-application-form #applicant-CD').val();
                 let ApplicantNationality = $('#online-application-form #applicant-Nationality').val();
                 let Address = $('#online-application-form #applicant-address').val();
-                let formData = new FormData(this);
+                let formData = $(this).serialize();
                 if (ApplicantName === "" || FatherName === "" || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
                     $('#online-application-form #show-onlineapplicationfromresult').html(`
                         <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">

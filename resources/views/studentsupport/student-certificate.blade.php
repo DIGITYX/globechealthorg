@@ -47,7 +47,7 @@
                             <p>DATE : 28-02-2025</p>
                         </div>
                         <div>
-                            <img src="" alt="">
+                            <img  src="{{ asset('assets/images/sign-img.png') }}" alt="web-logo" alt="">
                             <p>Director (Academic) <br>
                             Globe Allied Healthcare Skill Council
                             </p>

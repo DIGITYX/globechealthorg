@@ -125,7 +125,7 @@
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
-                                                <select id="applicant-physicall" class="form-select py-3" aria-label="Default select example">
+                                                <select id="applicant-physicall" class="form-select py-3 shadow-none main-font fze">
                                                     <option class="fze main-font" value="">Are you Physically Challenged?</option>
                                                     <option class="fze main-font" value="NO">NO</option>
                                                     <option class="fze main-font" value="YES">YES</option>

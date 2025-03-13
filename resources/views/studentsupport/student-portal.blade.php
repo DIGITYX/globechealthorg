@@ -195,8 +195,6 @@
         #online-admission-portal .col-md-3 .card .website-logo {
             height: 12vh;
             align-items: center;
-
-
         }
 
         #online-admission-portal .stepper {

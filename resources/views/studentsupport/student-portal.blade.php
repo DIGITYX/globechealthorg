@@ -272,6 +272,8 @@
                 $.post({
                     url: "{{ route('online-application') }}",
                     data: formData,
+                    processData: false,
+                    contentType: false,
                     success: function(response) {
                         if (response.status === 'success') {
                             $('#online-application-form').find('#show-onlineapplicationfromresult').html(`

@@ -19,7 +19,7 @@
                         </div>
                         <div class="mt-5" style="width: 25%;">
                             <p class="fw-bold" style="color:#7A0203; margin-left: 85px; font-size: 15px; margin-bottom: 5px;">SL NO. SJTRK</p>
-                            <img style="height: 100px; width: 100px;margin-left:90px;" src="https://img.freepik.com/free-photo/contactless-payment-qr-code-smartphone-screen_53876-98433.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_authors_boost" alt="QR-code" />
+                            <img style="height: 100px; width: 100px; margin-left:90px;" src="https://img.freepik.com/free-photo/contactless-payment-qr-code-smartphone-screen_53876-98433.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_authors_boost" alt="QR-code" />
                         </div>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">
@@ -43,7 +43,7 @@
                     </div>
                     <div>
                         <div>
-                            <img src="https://img.freepik.com/free-psd/barcode-illustration-isolated_23-2150584090.jpg?t=st=1741862740~exp=1741866340~hmac=bb765dc2e954c2ef78226409f4fef93da93269b1217b83148ba64aadf7fb7d1f&w=1060" alt="bar-code">
+                            <img style="height: 100px; width: 100px;" src="https://img.freepik.com/free-psd/barcode-illustration-isolated_23-2150584090.jpg?t=st=1741862740~exp=1741866340~hmac=bb765dc2e954c2ef78226409f4fef93da93269b1217b83148ba64aadf7fb7d1f&w=1060" alt="bar-code">
                             <p>DATE : 28-02-2025</p>
                         </div>
                         <div>

@@ -13,7 +13,7 @@
                                     </center>
                                     <div class="stepper">
                                         <div class="step completed">
-                                            <div class="circle">&#10003;</div>
+                                            <div class="circle">1</div>
                                             <span>Personal Details</span>
                                         </div>
                                         <div class="step">

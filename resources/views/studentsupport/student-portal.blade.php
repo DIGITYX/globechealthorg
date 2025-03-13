@@ -171,7 +171,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <button class="btn btn-outline-success fze" type="submit">Save & Next</button>
+                                        <button class="btn btn-outline-success fze shadow-none" type="submit">Save & Next</button>
                                     </form>
                                 </div>
                             </div>

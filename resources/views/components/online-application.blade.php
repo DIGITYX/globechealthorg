@@ -5,10 +5,10 @@
                 <div class="card-body">
                     <h5 class="card-title">Special title treatment</h5>
                     <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-                    <div class="d-flex justify-content-start align-items-center">
-                        <a href="javascript:void(0)" class="btn btn-info shadow-none border-0"><i class="fa-solid fa-eye"></i></a>
-                        <a href="javascript:void(0)" class="btn web-btn-2 shadow-none border-0"><i class="fa-solid fa-check"></i></a>
-                        <a href="javascript:void(0)" class="btn btn-danger shadow-none border-0"><i class="fa-solid fa-trash"></i></a>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="javascript:void(0)" class="btn btn-info shadow-none border-0 w-100"><i class="fa-solid fa-eye"></i></a>
+                        <a href="javascript:void(0)" class="btn web-btn-2 shadow-none border-0 w-100"><i class="fa-solid fa-check"></i></a>
+                        <a href="javascript:void(0)" class="btn btn-danger shadow-none border-0 w-100"><i class="fa-solid fa-trash"></i></a>
                     </div>
                 </div>
             </div>

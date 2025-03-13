@@ -257,11 +257,15 @@
                 let Address = $('#online-application-form #applicant-address').val();
                 if (ApplicantName === "" || FatherName === "" || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
                     $('#online-application-form #show-onlineapplicationfromresult').html(`
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">
                             <strong>All fields required!</strong>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
-                    `)
+                    `);
+
+                    setTimeout(() => {
+                        $('#online-application-form .btn-close').click();
+                    }, 2000);
                 }
             });
 

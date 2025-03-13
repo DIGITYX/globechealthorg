@@ -78,7 +78,7 @@
                                             <div class="col me-1">
                                                 <div class="form-floating">
                                                     <input type="number" class="form-control shadow-none main-font fze" id="aadhaar-no" name="applicant-Aadhaar" placeholder="name">
-                                                    <label for="aadhaar-no">Aadhaar No.</label>
+                                                    <label for="aadhaar-no" class="main-font fze">Aadhaar No.</label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">

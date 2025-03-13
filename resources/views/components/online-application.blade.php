@@ -5,7 +5,7 @@
                 <div class="card-body">
                     <h5 class="card-title fze font-500 text-capitalize main-font">student name</h5>
                     <div class="mb-2">
-                        <a href="tel:+91 9163715179" class="text-capitalize main-font d-block mb-2"><i class="fa-solid fa-phone me-2"></i>+91 9163715179</a>
+                        <a href="tel:+91 9163715179" class="text-capitalize main-font d-block mb-1"><i class="fa-solid fa-phone me-2"></i>+91 9163715179</a>
                         <a href="mailto:example@gmail.com" class="main-font d-block"><i class="fa-solid fa-envelope-open-text me-2"></i>exampl@gmail.com</a>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">

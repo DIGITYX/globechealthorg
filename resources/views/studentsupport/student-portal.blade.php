@@ -166,7 +166,7 @@
                                         <div class="row">
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control shadow-none main-font fze" id="applicant-address" placeholder="address">
+                                                    <textarea class="form-control main-font fze" placeholder="Leave a comment here" id="applicant-address" style="height: 100px"></textarea>
                                                     <label for="applicant-address" class="fze main-font">Address</label>
                                                 </div>
                                             </div>

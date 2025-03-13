@@ -239,8 +239,8 @@
         }
 
         .completed .circle {
-            background-color: #2c9f7e;
-            color: white;
+            background-color: #7a0202;
+            color: #FBD13A;
         }
 
         .step span {

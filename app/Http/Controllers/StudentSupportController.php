@@ -25,4 +25,9 @@ class StudentSupportController extends Controller
     {
         return view('studentsupport.student-portal');
     }
+
+    public function onlineApplication(Request $request)
+    {
+
+    }
 }

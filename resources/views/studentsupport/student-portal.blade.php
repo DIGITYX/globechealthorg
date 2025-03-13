@@ -255,6 +255,7 @@
                 let ApplicantCD = $('#online-application-form #applicant-CD').val();
                 let ApplicantNationality = $('#online-application-form #applicant-Nationality').val();
                 let Address = $('#online-application-form #applicant-address').val();
+                let formData = new FormData();
                 if (ApplicantName === "" || FatherName === "" || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
                     $('#online-application-form #show-onlineapplicationfromresult').html(`
                         <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">
@@ -268,7 +269,40 @@
                     }, 2000);
                 }
 
-                
+                $.post({
+                    url: "{{ route('online-application') }}",
+                    data: formData,
+                    success: function(response) {
+                        if (response.status === 'success') {
+                            $('#online-application-form').find('#show-onlineapplicationfromresult').html(`
+                            
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#online-application-form').find('#show-onlineapplicationfromresult').html(`
+                        
+                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                            <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        
+                        `);
+                    }
+                });
+
             });
 
         });

@@ -89,7 +89,7 @@ Route::controller(StudentSupportController::class)->group(function () {
     Route::get('studentmarksheet', 'StudentMarkSheet');
     Route::get('studentcertificate', 'StudentCertificate');
     Route::get('online-admission', 'Onlineapply')->name('online-application');
-
+    Route::post('online-application', 'onlineApplication')->name('online-application-data');
 });
 
 Route::fallback(function () {

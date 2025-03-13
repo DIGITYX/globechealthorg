@@ -202,7 +202,7 @@
         #online-admission-portal .stepper {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            align-items: flex-center;
             background-color: #F0FAF9;
             padding: 20px;
         }

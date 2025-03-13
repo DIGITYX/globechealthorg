@@ -14,7 +14,7 @@
                             <p class="main-font text-center" style="color:#7A0203; font-size:15px;">OF COMPLETION</p>
                         </div>
                         <div class="mt-5" style="width: 33%;">
-                            <p style="color:#7A0203; margin-left: 160px">SL NO. SJTRK</p>
+                            <p style="color:#7A0203; margin-left: 160px; font: size 10px;">SL NO. SJTRK</p>
                             <img style="height: 100px; width: 100px;margin-left:160px;" src="https://img.freepik.com/free-photo/contactless-payment-qr-code-smartphone-screen_53876-98433.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_authors_boost" alt="QR-code"/>
                         </div>
                     </div>

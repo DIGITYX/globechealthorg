@@ -38,7 +38,7 @@
                     </div>
                     <div>
                         <h3 class="main-font fw-bold" style="font-size: 15px;">Note:</h3>
-                        <p class="main-font text-center" style="font-weight: 500; font-size: 14px; font-family: serif;">1.The Advanced Diploma/Diploma/Certificate is only valid, if presented with the statement of marks. <br>
+                        <p class="main-font text-center ps-5" style="font-weight: 500; font-size: 14px; font-family: serif;">1.The Advanced Diploma/Diploma/Certificate is only valid, if presented with the statement of marks. <br>
                             2. Employers are requested/advised to obtain a verified photocopy of the Advanced Diploma, Diploma, or Certificate from the Council Head Office. Until the Council Head Office has verified the document, employers are requested/advised not to appoint or consider the individual for any position.</p>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">

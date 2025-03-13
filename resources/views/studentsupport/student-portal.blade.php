@@ -235,7 +235,7 @@
             justify-content: center;
             align-items: center;
             font-weight: bold;
-            margin-right: 10px;
+            margin-right: 15px;
         }
 
         .completed .circle {

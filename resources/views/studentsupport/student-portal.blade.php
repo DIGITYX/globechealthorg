@@ -156,10 +156,10 @@
                                             <div class="col ms-1">
                                                 <select id="applicant-Nationality" class="form-select py-3 shadow-none main-font fze">
                                                     <option class="fze main-font" value="">Nationality</option>
-                                                    <option class="fze main-font" value="INDIA">INDIA</option>
-                                                    <option class="fze main-font" value="BANGLADESH">BANGLADESH</option>
-                                                    <option class="fze main-font" value="NEPAL">NEPAL</option>
-                                                    <option class="fze main-font" value="OTHERS">Others</option>
+                                                    <option class="fze main-font" value="India">India</option>
+                                                    <option class="fze main-font" value="Bangladesh">Bangladesh</option>
+                                                    <option class="fze main-font" value="Nepal">Nepal</option>
+                                                    <option class="fze main-font" value="Others">Others</option>
                                                 </select>
                                             </div>
                                         </div>

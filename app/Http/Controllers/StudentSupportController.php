@@ -20,4 +20,9 @@ class StudentSupportController extends Controller
     {
         return view('studentsupport.student-certificate');
     }
+
+    public function Onlineapply()
+    {
+        return view('studentsupport.student-portal');
+    }
 }

@@ -81,14 +81,14 @@ Route::controller(AboutUsController::class)->group(function () {
     Route::get('our-facilities', 'OurFacilities')->name('our-facilities');
     Route::get('quality-policy', 'QualityPolicy')->name('quality-policy');
     Route::get('social-responsibility', 'SocialResponsibility')->name('social-responsibility');
-    Route::get('career-opportunities', 'CareersOpportunities')->name('career-opportunity');
-    Route::get('admission-form-2', 'admissionFormtwo');    
+    Route::get('career-opportunities', 'CareersOpportunities')->name('career-opportunity');   
 });
 
 Route::controller(StudentSupportController::class)->group(function () {
     Route::get('studentidcard/studentid={id}', 'StudentIdCard')->name('student-id-card');
     Route::get('studentmarksheet', 'StudentMarkSheet');
     Route::get('studentcertificate', 'StudentCertificate');
+    Route::get('online-admission', 'Onlineapply')->name('online-application');
 
 });
 

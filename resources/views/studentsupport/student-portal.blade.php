@@ -35,7 +35,7 @@
                         <div class="col-md-9 h-100">
                             <div class="card h-100 border-0">
                                 <div class="card-body">
-                                    <form id="online-application-form" method="POST" action="{{ route('online-application-data') }}">
+                                    <form id="online-application-form">
                                         @csrf
                                         <div class="row">
                                             <div class="col-md-12">
@@ -240,80 +240,80 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-            // $('#online-application-form').submit(function(e) {
-            //     e.preventDefault();
-            //     let ApplicantName = $('#online-application-form #applicant-name').val();
-            //     let FatherName = $('#online-application-form #applicant-father-name').val();
-            //     let MotherName = $('#online-application-form #applicant-mother-name').val();
-            //     let MobileNumber = $('#online-application-form #applicant-mobile-number').val();
-            //     let EmailId = $('#online-application-form #applicant-email-id').val();
-            //     let AadhaarNo = $('#online-application-form #applicant-aadhaar-no').val();
-            //     let ApplicantCaste = $('#online-application-form #applicant-caste').val();
-            //     let ApplicantGender = $('#online-application-form #applicant-Gender').val();
-            //     let ApplicantPhysicall = $('#online-application-form #applicant-physicall').val();
-            //     let ApplicantBG = $('#online-application-form #applicant-BG').val();
-            //     let ApplicantCD = $('#online-application-form #applicant-CD').val();
-            //     let ApplicantNationality = $('#online-application-form #applicant-Nationality').val();
-            //     let Address = $('#online-application-form #applicant-address').val();
-            //     let formData = new FormData(this);
-            //     if (ApplicantName === "" || FatherName === "" || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
-            //         $('#online-application-form #show-onlineapplicationfromresult').html(`
-            //             <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">
-            //                 <strong>All fields required!</strong>
-            //                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            //             </div>
-            //         `);
+            $('#online-application-form').submit(function(e) {
+                e.preventDefault();
+                let ApplicantName = $('#online-application-form #applicant-name').val();
+                let FatherName = $('#online-application-form #applicant-father-name').val();
+                let MotherName = $('#online-application-form #applicant-mother-name').val();
+                let MobileNumber = $('#online-application-form #applicant-mobile-number').val();
+                let EmailId = $('#online-application-form #applicant-email-id').val();
+                let AadhaarNo = $('#online-application-form #applicant-aadhaar-no').val();
+                let ApplicantCaste = $('#online-application-form #applicant-caste').val();
+                let ApplicantGender = $('#online-application-form #applicant-Gender').val();
+                let ApplicantPhysicall = $('#online-application-form #applicant-physicall').val();
+                let ApplicantBG = $('#online-application-form #applicant-BG').val();
+                let ApplicantCD = $('#online-application-form #applicant-CD').val();
+                let ApplicantNationality = $('#online-application-form #applicant-Nationality').val();
+                let Address = $('#online-application-form #applicant-address').val();
+                let formData = new FormData(this);
+                if (ApplicantName === "" || FatherName === "" || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
+                    $('#online-application-form #show-onlineapplicationfromresult').html(`
+                        <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">
+                            <strong>All fields required!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
 
-            //         setTimeout(() => {
-            //             $('#online-application-form .btn-close').click();
-            //         }, 2000);
-            //     }
+                    setTimeout(() => {
+                        $('#online-application-form .btn-close').click();
+                    }, 2000);
+                }
 
-            //     $.post({
-            //         url: "{{ route('online-application') }}",
-            //         data: formData,
-            //         processData: false,
-            //         contentType: false,
-            //         success: function(response) {
-            //             if (response.status === 'success') {
-            //                 $('#online-application-form').find('#show-onlineapplicationfromresult').html(`
+                $.post({
+                    url: "{{ route('online-application') }}",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.status === 'success') {
+                            $('#online-application-form').find('#show-onlineapplicationfromresult').html(`
                             
-            //                 <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
-            //                     <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
-            //                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            //                 </div>
+                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
                             
-            //                 `);
+                            `);
 
-            //                 setTimeout(() => {
-            //                     $('#online-application-form .btn-close').click();
-            //                 }, 2000);
-            //             }
-            //         },
-            //         error: function(xhr, status, error) {
-            //             let errors = xhr.responseJSON.errors;
-            //             let errorMessages = '';
-            //             for (var key in errors) {
-            //                 if (errors.hasOwnProperty(key)) {
-            //                     errorMessages += errors[key];
-            //                 }
-            //             }
-            //             $('#online-application-form').find('#show-onlineapplicationfromresult').html(`
+                            setTimeout(() => {
+                                $('#online-application-form .btn-close').click();
+                            }, 2000);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessages = '';
+                        for (var key in errors) {
+                            if (errors.hasOwnProperty(key)) {
+                                errorMessages += errors[key];
+                            }
+                        }
+                        $('#online-application-form').find('#show-onlineapplicationfromresult').html(`
                         
-            //             <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
-            //                 <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
-            //                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            //             </div>
+                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
+                            <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
                         
-            //             `);
+                        `);
 
-            //             setTimeout(() => {
-            //                 $('#online-application-form .btn-close').click();
-            //             }, 2000);
-            //         }
-            //     });
+                        setTimeout(() => {
+                            $('#online-application-form .btn-close').click();
+                        }, 2000);
+                    }
+                });
 
-            // });
+            });
 
         });
     </script>

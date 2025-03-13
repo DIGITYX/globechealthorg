@@ -215,16 +215,6 @@
             margin: 0;
         }
 
-        .step:not(:last-child)::after {
-            content: "";
-            width: 2px;
-            height: 40px;
-            background-color: #7a0202;
-            position: absolute;
-            left: 15px;
-            top: 30px;
-        }
-
         .circle {
             width: 30px;
             height: 30px;

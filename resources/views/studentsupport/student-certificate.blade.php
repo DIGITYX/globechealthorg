@@ -27,10 +27,10 @@
                         <p class="main-font fw-bold">ENROLLMENT NO: G241000646</p>
                     </div>
                     <div class="text-center">
-                        <p class="main-font font-500">This is to certify that Mr./Ms. <span class="fw-bold">MAYA KH</span><br>
+                        <p class="main-font font-500" style="font-family: serif;">This is to certify that Mr./Ms. <span class="fw-bold">MAYA KH</span><br>
                             Son/Daughter of <span class="fw-bold">HAMSANANDAN K</span><br>
                             has passed ADVANCE <span class="fw-bold">CERTIFICATE IN GENERAL DUTY ASSISTANT</span><br>
-                            <span class="fw-bold">in DEC,2024</span>Examination bearing Enrollment no. <span>G241000646</span><br>
+                            <span class="fw-bold">in DEC,2024</span> Examination bearing Enrollment no. <span>G241000646</span><br>
                             He/She completed all requirements and criteria for the said certification <br>
                             through examination. <br>
                             His/Her conduct as per our official record is satisfactory.

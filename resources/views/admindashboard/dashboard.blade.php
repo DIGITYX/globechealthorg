@@ -520,7 +520,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="student-application-admin-view-data h-100">
+                                    <div class="online-application-view-data h-100">
                                         <div class="container-fluid h-100">
                                             <div class="card shadow-sm border-0 h-100">
                                                 <div class="card-body">
@@ -852,7 +852,6 @@
                                         </div>
                                     </div>
                                     <x-view-id-card />
-                                    <x-online-application />
                                 </div>
                             </div>
                         </div>
@@ -906,27 +905,27 @@
         }
 
         /* application-form */
-        #dashboard .student-application-admin-view-data .col-md-3 {
+        #dashboard .online-application-view-data .col-md-3 {
             background-color: #F0FAF9;
         }
 
-        #dashboard .student-application-admin-view-data .col-md-9 {
+        #dashboard .online-application-view-data .col-md-9 {
             background-color: #FCFCFC;
         }
 
-        #dashboard .student-application-admin-view-data .col-md-3 .web-site-logo {
+        #dashboard .online-application-view-data .col-md-3 .web-site-logo {
             height: 10vh;
         }
 
-        #dashboard .student-application-admin-view-data .list-group .student-application-list {
+        #dashboard .online-application-view-data .list-group .student-application-list {
             background-color: #7a020214;
         }
 
-        #dashboard .student-application-admin-view-data .list-group .list-group-item {
+        #dashboard .online-application-view-data .list-group .list-group-item {
             cursor: pointer;
         }
 
-        #dashboard .student-application-admin-view-data .col-md-6 {
+        #dashboard .online-application-view-data .col-md-6 {
             margin-bottom: .5vh;
         }
 
@@ -1034,16 +1033,12 @@
                     view: '.blogs-content-view-data'
                 },
                 {
-                    nav: '.nav-student-application-admin',
-                    view: '.student-application-admin-view-data'
+                    nav: '.nav-online-application',
+                    view: '.online-application-view-data'
                 },
                 {
                     nav: '.nav-id-card',
                     view: '.id-card-view-data'
-                },
-                {
-                    nav: '.nav-online-application',
-                    view: '.online-application-from-website'
                 }
             ];
             navItems.forEach(item => {

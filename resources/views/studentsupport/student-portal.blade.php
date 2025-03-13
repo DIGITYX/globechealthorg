@@ -13,20 +13,20 @@
                                     </center>
                                     <div class="stepper">
                                         <div class="step">
-                                            <div class="circle main-font fze">1</div>
-                                            <span class="main-font fze">Personal Details</span>
+                                            <div class="circle">1</div>
+                                            <span class="main-font text-capitalize">Personal Details</span>
                                         </div>
-                                        <div class="step main-font fze">
-                                            <div class="circle main-font fze">2</div>
-                                            <span class="main-font fze">Aceademic Details</span>
+                                        <div class="step">
+                                            <div class="circle">2</div>
+                                            <span class="main-font text-capitalize">Aceademic Details</span>
                                         </div>
-                                        <div class="step main-font fze">
-                                            <div class="circle main-font fze">3</div>
-                                            <span class="main-font fze">upload Documents</span>
+                                        <div class="step">
+                                            <div class="circle">3</div>
+                                            <span class="main-font text-capitalize">upload Documents</span>
                                         </div>
-                                        <div class="step main-font fze">
-                                            <div class="circle main-font fze">4</div>
-                                            <span class="main-font fze">Payment Details</span>
+                                        <div class="step">
+                                            <div class="circle">4</div>
+                                            <span class="main-font text-capitalize">Payment Details</span>
                                         </div>
                                     </div>
                                 </div>
@@ -199,15 +199,15 @@
 
         }
 
-        .stepper {
+        #online-admission-portal .stepper {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            align-items: flex-center;
             background-color: #F0FAF9;
             padding: 20px;
         }
 
-        .step {
+        #online-admission-portal .step {
             display: flex;
             align-items: start;
             position: relative;
@@ -215,7 +215,7 @@
             margin: 0;
         }
 
-        .circle {
+        #online-admission-portal .circle {
             width: 30px;
             height: 30px;
             border-radius: 50%;
@@ -228,12 +228,7 @@
             margin-right: 15px;
         }
 
-        .completed .circle {
-            background-color: #7a0202;
-            color: #FBD13A;
-        }
-
-        .step span {
+        #online-admission-portal .step span {
             font-size: 2vh;
             color: #7a0202;
             font-weight: 600;

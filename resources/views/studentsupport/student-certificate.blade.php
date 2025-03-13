@@ -28,9 +28,9 @@
                     </div>
                     <div class="text-center">
                         <p class="main-font font-500" style="font-family: serif; font-size:17px">This is to certify that Mr./Ms. <span class="fw-bold">MAYA KH</span><br>
-                            Son/Daughter of <span class="fw-bold">HAMSANANDAN K</span><br>
-                            has passed  <span class="fw-bold">ADVANCE CERTIFICATE IN GENERAL DUTY ASSISTANT</span><br>
-                            <span class="fw-bold">in DEC,2024</span> Examination bearing Enrollment no. <span>G241000646</span><br>
+                            Son/Daughter of <span class="fw-bold text-uppercase">HAMSANANDAN K</span><br>
+                            has passed  <span class="fw-bold text-uppercase">ADVANCE CERTIFICATE IN GENERAL DUTY ASSISTANT</span><br>
+                            <span class="fw-bold">in DEC,2024</span> Examination bearing Enrollment no. <span class="text-uppercase">G241000646</span><br>
                             He/She completed all requirements and criteria for the said certification <br>
                             through examination. <br>
                             His/Her conduct as per our official record is satisfactory.

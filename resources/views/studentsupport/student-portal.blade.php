@@ -13,7 +13,7 @@
                                     </center>
                                     <div class="stepper">
                                         <div class="step completed">
-                                            <div class="circle">&#10003;</div>
+                                            <div class="circle">1</div>
                                             <span>Personal Details</span>
                                         </div>
                                         <div class="step">
@@ -43,14 +43,14 @@
                                             </div>
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="applicant-name" placeholder="name" name="applicant-name">
-                                                    <label for="applicant-name">Applicant Name</label>
+                                                    <input type="text" class="form-control shadow-none main-font fze" id="applicant-name" placeholder="name" name="applicant-name">
+                                                    <label for="applicant-name" class="main-font fze">Applicant Name</label>
                                                 </div>
                                             </div>
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="father-name" name="father-name" placeholder="name">
-                                                    <label for="father-name">Father Name</label>
+                                                    <input type="text" class="form-control shadow-none main-font fze" id="father-name" name="father-name" placeholder="name">
+                                                    <label for="father-name" class="main-font fze">Father Name</label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">

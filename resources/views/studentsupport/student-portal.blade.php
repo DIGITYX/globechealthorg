@@ -219,7 +219,7 @@
             content: "";
             width: 2px;
             height: 40px;
-            background-color: #d4d4d4;
+            background-color: #7a0202;
             position: absolute;
             left: 15px;
             top: 30px;
@@ -229,8 +229,8 @@
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            background-color: #d4d4d4;
-            color: white;
+            background-color: #7a0202;
+            color: #FBD13A;
             display: flex;
             justify-content: center;
             align-items: center;

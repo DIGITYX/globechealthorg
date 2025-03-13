@@ -10,25 +10,25 @@
                                     <center>
                                         <img src="{{ asset('assets/images/logo.png') }}" alt="website-logo" class="website-logo">
                                         <h4 class="text-uppercase fze-1 mt-3 fw-bold main-font">online admission</h4>
+                                        <div class="stepper">
+                                            <div class="step">
+                                                <div class="circle">1</div>
+                                                <span class="main-font text-capitalize">Personal Details</span>
+                                            </div>
+                                            <div class="step">
+                                                <div class="circle">2</div>
+                                                <span class="main-font text-capitalize">Aceademic Details</span>
+                                            </div>
+                                            <div class="step">
+                                                <div class="circle">3</div>
+                                                <span class="main-font text-capitalize">upload Documents</span>
+                                            </div>
+                                            <div class="step">
+                                                <div class="circle">4</div>
+                                                <span class="main-font text-capitalize">Payment Details</span>
+                                            </div>
+                                        </div>
                                     </center>
-                                    <div class="stepper">
-                                        <div class="step">
-                                            <div class="circle">1</div>
-                                            <span class="main-font text-capitalize">Personal Details</span>
-                                        </div>
-                                        <div class="step">
-                                            <div class="circle">2</div>
-                                            <span class="main-font text-capitalize">Aceademic Details</span>
-                                        </div>
-                                        <div class="step">
-                                            <div class="circle">3</div>
-                                            <span class="main-font text-capitalize">upload Documents</span>
-                                        </div>
-                                        <div class="step">
-                                            <div class="circle">4</div>
-                                            <span class="main-font text-capitalize">Payment Details</span>
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -233,7 +233,6 @@
             color: #7a0202;
             font-weight: 600;
         }
-
     </style>
     @endsection
     @section('extrajs')

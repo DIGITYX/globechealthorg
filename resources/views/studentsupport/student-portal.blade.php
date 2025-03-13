@@ -49,28 +49,28 @@
                                             </div>
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control shadow-none main-font fze" id="father-name" name="father-name" placeholder="name">
-                                                    <label for="father-name" class="main-font fze">Father Name</label>
+                                                    <input type="text" class="form-control shadow-none main-font fze" id="applicant-father-name" name="applicant-father-name" placeholder="name">
+                                                    <label for="applicant-father-name" class="main-font fze">Father Name</label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control shadow-none main-font fze" id="mother-name" name="mother-name" placeholder="name">
-                                                    <label for="mother-name" class="main-font fze">Mother Name</label>
+                                                    <input type="text" class="form-control shadow-none main-font fze" id="applicant-mother-name" name="applicant-mother-name" placeholder="name">
+                                                    <label for="applicant-mother-name" class="main-font fze">Mother Name</label>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="number" class="form-control shadow-none main-font fze" id="mobile-number" name="mobile-number" placeholder="name">
-                                                    <label for="mobile-number" class="main-font fze">Mobile Number</label>
+                                                    <input type="number" class="form-control shadow-none main-font fze" id="applicant-mobile-number" name="applicant-mobile-number" placeholder="name">
+                                                    <label for="applicant-mobile-number" class="main-font fze">Mobile Number</label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">
                                                 <div class="form-floating">
-                                                    <input type="email" class="form-control shadow-none main-font fze" id="email-id" name="email-id" placeholder="name">
-                                                    <label for="email-id" class="main-font fze">Email Id</label>
+                                                    <input type="email" class="form-control shadow-none main-font fze" id="applicant-email-id" name="applicant-email-id" placeholder="name">
+                                                    <label for="applicant-email-id" class="main-font fze">Email Id</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -96,16 +96,16 @@
                                             <div class="col me-1">
                                                 <P class="text-capitalize main-font fze">Gender</P>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="genderMale" value="Male">
-                                                    <label class="form-check-label main-font fze" for="genderMale">Male</label>
+                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Male">
+                                                    <label class="form-check-label main-font fze" for="applicant-Gender">Male</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="genderFemale" value="Female">
-                                                    <label class="form-check-label main-font fze" for="genderFemale">Female</label>
+                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Female">
+                                                    <label class="form-check-label main-font fze" for="applicant-Gender">Female</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="genderOthers" value="Others">
-                                                    <label class="form-check-label main-font fze" for="genderOthers">Others</label>
+                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Others">
+                                                    <label class="form-check-label main-font fze" for="applicant-Gender">Others</label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">
@@ -166,7 +166,7 @@
                                         <div class="row">
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
-                                                    <textarea class="form-control main-font fze" placeholder="Leave a comment here" id="applicant-address" style="height: 100px"></textarea>
+                                                    <textarea class="form-control main-font fze" placeholder="Leave a comment here" id="applicant-address" name="applicant-address" style="height: 100px"></textarea>
                                                     <label for="applicant-address" class="fze main-font">Address</label>
                                                 </div>
                                             </div>
@@ -240,31 +240,32 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-            let ApplicantName = $('#applicant-name').val().trim();
-            let FatherName = $('#father-name').val().trim();
-            let MotherName = $('#mother-name').val().trim();
-            let MobileNumber = $('#mobile-number').val().trim();
-            let EmailId = $('#email-id').val().trim();
-            let AadhaarNo = $('#aadhaar-no').val().trim();
-            let ApplicantCaste = $('#applicant-caste').val().trim();
-            let ApplicantGender = $('#applicant-Gender').val().trim();
-            let ApplicantPhysicall = $('#applicant-physicall').val().trim();
-            let ApplicantBG = $('#applicant-BG').val().trim();
-            let ApplicantCD = $('#applicant-CD').val().trim();
-            let ApplicantNationality = $('#applicant-Nationality').val().trim();
-            let Address = $('#address').val().trim();
-
             $('#online-application-form').submit(function(e) {
+                e.preventDefault();
+                let ApplicantName = $('#online-application-form #applicant-name').val();
+                let FatherName = $('#online-application-form #applicant-father-name').val();
+                let MotherName = $('#online-application-form #applicant-mother-name').val();
+                let MobileNumber = $('#online-application-form #applicant-mobile-number').val();
+                let EmailId = $('#online-application-form #applicant-email-id').val();
+                let AadhaarNo = $('#online-application-form #applicant-aadhaar-no').val();
+                let ApplicantCaste = $('#online-application-form #applicant-caste').val();
+                let ApplicantGender = $('#online-application-form #applicant-Gender').val();
+                let ApplicantPhysicall = $('#online-application-form #applicant-physicall').val();
+                let ApplicantBG = $('#online-application-form #applicant-BG').val();
+                let ApplicantCD = $('#online-application-form #applicant-CD').val();
+                let ApplicantNationality = $('#online-application-form #applicant-Nationality').val();
+                let Address = $('#online-application-form #applicant-address').val();
                 if (ApplicantName === "" || FatherName === "" || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
-                    e.preventDefault();
-                    $('#show-onlineapplicationfromresult').html(`
-                        shruti
-                    `)
-                }
-                if (EmailId.match(/([a-z])+\.(com|net)+/igm)) {
-                    console.log(EmailId + " valid EmailId");
-                } else {
-                    console.log(EmailId + " Invalid EmailId");
+                    $('#online-application-form #show-onlineapplicationfromresult').html(`
+                        <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">
+                            <strong>All fields required!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+
+                    setTimeout(() => {
+                        $('#online-application-form .btn-close').click();
+                    }, 2000);
                 }
             });
 

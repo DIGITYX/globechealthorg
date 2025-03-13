@@ -2,7 +2,7 @@
     <section id="Student-certificate">
         <div class="container px-0" style="width: 297mm; height: 210mm;">
             <div class="card border-0 h-100 w-100">
-                <div class="card-body  pt-5" style="padding-inline:165px;">
+                <div class="card-body  pt-5" style="padding-right:165px;">
                     <div class="d-flex justify-content-between">
                         <div class="mt-5" style="width: 25%;">
                             <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">

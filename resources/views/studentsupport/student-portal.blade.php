@@ -49,8 +49,8 @@
                                             </div>
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="father-name" name="father-name" placeholder="name">
-                                                    <label for="father-name">Father Name</label>
+                                                    <input type="text" class="form-control shadow-none main-font fze" id="father-name" name="father-name" placeholder="name">
+                                                    <label for="father-name" class="main-font fze">Father Name</label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">

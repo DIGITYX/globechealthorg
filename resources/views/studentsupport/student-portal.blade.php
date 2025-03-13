@@ -267,6 +267,8 @@
                         $('#online-application-form .btn-close').click();
                     }, 2000);
                 }
+
+                
             });
 
         });

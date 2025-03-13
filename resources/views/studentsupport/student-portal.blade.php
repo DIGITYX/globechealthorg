@@ -202,8 +202,8 @@
         #online-admission-portal .stepper {
             display: flex;
             flex-direction: column;
-            align-items: flex-center;
-            background-color: #F0FAF9;
+            align-items: flex-start;
+            background-color: transparent;
             padding: 20px;
         }
 
@@ -233,7 +233,6 @@
             color: #7a0202;
             font-weight: 600;
         }
-
     </style>
     @endsection
     @section('extrajs')

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\OnlineApplication;
 use App\Models\StudentPersonalDetails;
 use Illuminate\Http\Request;
 
@@ -65,6 +66,29 @@ class StudentSupportController extends Controller
             'applicant-CD.required' => 'Please select your course department.',
             'applicant-Nationality.required' => 'Please select your Nationality.',
             'applicant-address.required' => 'Please enter your address.',
+        ]);
+
+        $matchData = [
+            'online_applicant_name' => $getData['applicant-name'],
+            'online_applicant_father_name' => $getData['applicant-father-name'],
+            'online_applicant_mother_name' => $getData['applicant-mother-name'],
+            'online_applicant_mobile_no' => $getData['applicant-mobile-number'],
+            'online_applicant_email_id' => $getData['applicant-email-id'],
+            'online_applicant_aadhaar' => $getData['applicant-Aadhaar'],
+            'online_applicant_caste' => $getData['applicant-caste'],
+            'online_applicant_gender' => $getData['inlineRadioOptions'],
+            'online_applicant_religion' => $getData['applicant-religion'],
+            'online_applicant_physical_status' => $getData['applicant-physicall'],
+            'online_applicant_bg' => $getData['applicant-BG'],
+            'online_applicant_cd' => $getData['applicant-CD'],
+            'online_applicant_nationality' => $getData['applicant-Nationality'],
+            'online_applicant_address' => $getData['applicant-address']
+        ];
+
+        OnlineApplication::create($matchData);
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Online application submited successfully!'
         ]);
     }
 }

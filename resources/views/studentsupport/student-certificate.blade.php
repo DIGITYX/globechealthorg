@@ -37,7 +37,7 @@
                         </p>
                     </div>
                     <div>
-                        <h1>Note</h1>
+                        <h3>Note</h3>
                         <p>1.The Advanced Diploma/Diploma/Certificate is only valid, if presented with the statement of marks.
                         2. Employers are requested/advised to obtain a verified photocopy of the Advanced Diploma, Diploma, or Certificate from the Council Head Office. Until the Council Head Office has verified the document, employers are requested/advised not to appoint or consider the individual for any position.</p>
                     </div>

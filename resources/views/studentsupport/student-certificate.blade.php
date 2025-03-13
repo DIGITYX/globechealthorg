@@ -44,7 +44,7 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <img style="height: 50px; width: 160px;" src="https://img.freepik.com/free-psd/barcode-illustration-isolated_23-2150584090.jpg?t=st=1741862740~exp=1741866340~hmac=bb765dc2e954c2ef78226409f4fef93da93269b1217b83148ba64aadf7fb7d1f&w=1060" alt="bar-code">
-                            <p class="main-font">DATE : 28-02-2025</p>
+                            <p class="main-font fw-bold">DATE : 28-02-2025</p>
                         </div>
                         <div>
                             <div class="content-center">

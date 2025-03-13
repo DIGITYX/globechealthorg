@@ -282,6 +282,10 @@
                             </div>
                             
                             `);
+
+                            setTimeout(() => {
+                                $('#online-application-form .btn-close').click();
+                            }, 2000);
                         }
                     },
                     error: function(xhr, status, error) {
@@ -300,6 +304,10 @@
                         </div>
                         
                         `);
+
+                        setTimeout(() => {
+                            $('#online-application-form .btn-close').click();
+                        }, 2000);
                     }
                 });
 

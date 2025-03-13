@@ -213,6 +213,7 @@
             position: relative;
             padding: 20px 0;
             margin: 0;
+            cursor: pointer;
         }
 
         #online-admission-portal .circle {

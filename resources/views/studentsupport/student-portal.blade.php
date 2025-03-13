@@ -214,7 +214,7 @@
             padding: 20px 0px 20px 10px;
             margin: 0;
             cursor: pointer;
-            background-color: #fbd13a5e;
+            background-color: #fbd13a2b;
             margin-bottom: 2.5vh;
             width: 100%;
         }

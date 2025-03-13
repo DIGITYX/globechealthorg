@@ -42,7 +42,7 @@
                             2. Employers are requested/advised to obtain a verified photocopy of the Advanced Diploma, Diploma, or Certificate from the Council Head Office. Until the Council Head Office has verified the document, employers are requested/advised not to appoint or consider the individual for any position.</p>
                     </div>
                     <div>
-                        <div>
+                        <div class="d-flex justify-content-between align-items-center">
                             <img style="height: 50%; width: 50%;" src="https://img.freepik.com/free-psd/barcode-illustration-isolated_23-2150584090.jpg?t=st=1741862740~exp=1741866340~hmac=bb765dc2e954c2ef78226409f4fef93da93269b1217b83148ba64aadf7fb7d1f&w=1060" alt="bar-code">
                             <p>DATE : 28-02-2025</p>
                         </div>

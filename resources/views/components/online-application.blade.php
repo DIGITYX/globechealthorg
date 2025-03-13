@@ -1,4 +1,4 @@
-<div class="online-application-from-website-view h-100">
+<div class="online-application-from-website-view h-100 overflow-scroll">
     <div class="row">
         <div class="col-sm-3 p-2">
             <div class="card border-0 shadow-sm">

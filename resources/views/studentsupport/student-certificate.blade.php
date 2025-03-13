@@ -48,7 +48,7 @@
                         </div>
                         <div>
                             <div class="content-center">
-                                <img style="width: 20px; height: 20px;" src="{{ asset('assets/images/sign-img.png') }}" alt="web-logo" alt="">
+                                <img style="width: 60px; height: 32px;" src="{{ asset('assets/images/sign-img.png') }}" alt="web-logo" alt="">
                             </div>
                             <p class="main-font text-center" style="font-weight: 600;">Director (Academic) <br>
                                 Globe Allied Healthcare Skill Council

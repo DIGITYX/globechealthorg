@@ -14,7 +14,7 @@
                             </center>
                             <h1 class="main-font text-center" style="color: #7A0203; font-size: 60px; font-weight: 500; font-family: serif; margin-block: -10px;">CERTIFICATE</h1>
                             <p class="main-font text-center" style="color:#7A0203; font-size:18px; font-weight: 600; font-family:serif; margin-top: -15px;">OF COMPLETION</p>
-                            <img src="{{ asset('assets/images/logo2.png') }}" alt="logo2">
+                            <img src="{{ asset('assets/images/logo2.webp') }}" alt="logo2">
                             <style></style>
                         </div>
                         <div class="mt-5" style="width: 25%;">

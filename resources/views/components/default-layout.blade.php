@@ -97,6 +97,12 @@
             color: #1B6F1B;
         }
 
+        .content-center{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
         .web-btn {
             background-color: #7A0202;
             color: #FBD13A;

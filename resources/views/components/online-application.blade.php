@@ -3,8 +3,11 @@
         <div class="col-sm-3 p-2">
             <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title">Special title treatment</h5>
-                    <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+                    <h5 class="card-title fze font-500 text-capitalize main-font">student name</h5>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="tel:+91 9163715179" class="text-capitalize fze main-font"><i class="fa-solid fa-phone me-2"></i>+91 9163715179</a>
+                        <a href="mailto:example@gmail.com" class="fze main-font"><i class="fa-solid fa-envelope-open-text me-2"></i>exampl@gmail.com</a>
+                    </div>
                     <div class="d-flex justify-content-between align-items-center">
                         <a href="javascript:void(0)" class="btn btn-info shadow-none border-0 w-100 fze me-2"><i class="fa-solid fa-eye"></i></a>
                         <a href="javascript:void(0)" class="btn web-btn-2 shadow-none border-0 w-100 fze me-2"><i class="fa-solid fa-check"></i></a>

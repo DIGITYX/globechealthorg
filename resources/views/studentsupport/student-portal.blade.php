@@ -12,19 +12,19 @@
                                         <h4 class="text-uppercase fze-1 mt-3 fw-bold main-font">online admission</h4>
                                     </center>
                                     <div class="stepper">
-                                        <div class="step completed">
+                                        <div class="step main-font fze">
                                             <div class="circle">1</div>
                                             <span>Personal Details</span>
                                         </div>
-                                        <div class="step">
+                                        <div class="step main-font fze">
                                             <div class="circle">2</div>
                                             <span>Aceademic Details</span>
                                         </div>
-                                        <div class="step">
+                                        <div class="step main-font fze">
                                             <div class="circle">3</div>
                                             <span>upload Documents</span>
                                         </div>
-                                        <div class="step">
+                                        <div class="step main-font fze">
                                             <div class="circle">4</div>
                                             <span>Payment Details</span>
                                         </div>

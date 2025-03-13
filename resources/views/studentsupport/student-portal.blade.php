@@ -199,7 +199,7 @@
 
         }
 
-        .stepper {
+        #online-admission-portal .stepper {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
@@ -207,7 +207,7 @@
             padding: 20px;
         }
 
-        .step {
+        #online-admission-portal .step {
             display: flex;
             align-items: start;
             position: relative;
@@ -215,7 +215,7 @@
             margin: 0;
         }
 
-        .circle {
+        #online-admission-portal .circle {
             width: 30px;
             height: 30px;
             border-radius: 50%;
@@ -228,12 +228,7 @@
             margin-right: 15px;
         }
 
-        .completed .circle {
-            background-color: #7a0202;
-            color: #FBD13A;
-        }
-
-        .step span {
+        #online-admission-portal .step span {
             font-size: 2vh;
             color: #7a0202;
             font-weight: 600;

@@ -82,86 +82,96 @@
                                                 </div>
                                             </div>
                                             <div class="col ms-1">
-                                                <select id="applicant-caste" class="form-select py-3" idaria-label="Default select example">
-                                                    <option selected>Category</option>
-                                                    <option value="ST">ST</option>
-                                                    <option value="SC">SC</option>
-                                                    <option value="OBC">OBC</option>
-                                                    <option value="Others">Others</option>
+                                                <select id="applicant-caste" class="form-select py-3 shadow-none main-font fze" name="applicant-caste">
+                                                    <option class="fze main-font" value="">Category</option>
+                                                    <option class="fze main-font" value="Unreserved">Unreserved</option>
+                                                    <option class="fze main-font" value="ST">ST</option>
+                                                    <option class="fze main-font" value="SC">SC</option>
+                                                    <option class="fze main-font" value="OBC">OBC</option>
+                                                    <option class="fze main-font" value="Economically Weaker Section">Economically Weaker Section</option>
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
-                                                <P>Gender<sup>*</sup></P>
+                                                <P class="text-capitalize main-font fze">Gender</P>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1">
-                                                    <label class="form-check-label" for="inlineRadio1">A1: Male<sup>*</sup></label>
+                                                    <input class="form-check-input shadow-none main-font" type="radio" name="gender-male" id="male-gender" value="Male">
+                                                    <label class="form-check-label main-font fze" for="male-gender">Male</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2">
-                                                    <label class="form-check-label" for="inlineRadio2">B2: Female<sup>*</sup></label>
+                                                    <input class="form-check-input shadow-none main-font" type="radio" name="gender-female" id="female-gender" value="Female">
+                                                    <label class="form-check-label" for="female-gender">Female</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio3" value="option3">
-                                                    <label class="form-check-label" for="inlineRadio3">C3: Transgender<sup>*</sup></label>
+                                                    <input class="form-check-input shadow-none main-font" type="radio" name="gender-others" id="others-gender" value="Others">
+                                                    <label class="form-check-label main-font fze" for="others-gender">Others</label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">
-                                                <select id="applicant-religion" class="form-select py-3" aria-label="Default select example">
-                                                    <option selected>Religion</option>
-                                                    <option value="Hindu">Hindu</option>
-                                                    <option value="Muslim">Muslim</option>
-                                                    <option value="Christan">Christan</option>
-                                                    <option value="Others">Others</option>
+                                                <select id="applicant-religion" class="form-select py-3 shadow-none main-font fze">
+                                                    <option class="fze main-font" value="">Religion</option>
+                                                    <option class="fze main-font" value="Hindu">Hindu</option>
+                                                    <option class="fze main-font" value="Muslim">Muslim</option>
+                                                    <option class="fze main-font" value="Christan">Christan</option>
+                                                    <option class="fze main-font" value="Sikh">Sikh</option>
+                                                    <option class="fze main-font" value="Jain">Jain</option>
+                                                    <option class="fze main-font" value="Buddhist">Buddhist</option>
+                                                    <option class="fze main-font" value="Parsi">Parsi</option>
+                                                    <option class="fze main-font" value="Jews">Jews</option>
+                                                    <option class="fze main-font" value="Others">Others</option>
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
                                                 <select id="applicant-physicall" class="form-select py-3" aria-label="Default select example">
-                                                    <option selected>Are you Physically Challenged?</option>
-                                                    <option value="NO">NO</option>
-                                                    <option value="YES">YES</option>
+                                                    <option class="fze main-font" value="">Are you Physically Challenged?</option>
+                                                    <option class="fze main-font" value="NO">NO</option>
+                                                    <option class="fze main-font" value="YES">YES</option>
                                                 </select>
                                             </div>
                                             <div class="col ms-1">
-                                                <select id="applicant-BG" class="form-select py-3" aria-label="Default select example">
-                                                    <option selected>Blood Group</option>
-                                                    <option value="A+">A+</option>
-                                                    <option value="B+">B+</option>
-                                                    <option value="AB+">AB+</option>
-                                                    <option value="O+">O+</option>
+                                                <select id="applicant-BG" class="form-select py-3 shadow-none main-font fze">
+                                                    <option class="fze main-font" value="">Blood Group</option>
+                                                    <option class="fze main-font" value="A+">A+</option>
+                                                    <option class="fze main-font" value="A-">A-</option>
+                                                    <option class="fze main-font" value="B+">B+</option>
+                                                    <option class="fze main-font" value="B-">B-</option>
+                                                    <option class="fze main-font" value="AB+">AB+</option>
+                                                    <option class="fze main-font" value="AB-">AB-</option>
+                                                    <option class="fze main-font" value="O+">O+</option>
+                                                    <option class="fze main-font" value="O-">O-</option>
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
-                                                <select id="applicant-CD" class="form-select py-3" aria-label="Default select example">
-                                                    <option selected>Course Department</option>
-                                                    <option value="NO">Exam-1</option>
-                                                    <option value="YES">Exam-2</option>
+                                                <select id="applicant-CD" class="form-select py-3 shadow-none main-font fze">
+                                                    <option class="fze main-font" value="">Course Department</option>
+                                                    <option class="fze main-font text-capitalize" value="example">example</option>
+                                                    <option class="fze main-font text-capitalize" value="example">example</option>
                                                 </select>
                                             </div>
                                             <div class="col ms-1">
-                                                <select id="applicant-Nationality" class="form-select py-3" aria-label="Default select example">
-                                                    <option selected>Nationality</option>
-                                                    <option value="A+">INDIA</option>
-                                                    <option value="B+">BANGLADESH</option>
-                                                    <option value="AB+">NEPAL</option>
-                                                    <option value="O+">Others</option>
+                                                <select id="applicant-Nationality" class="form-select py-3 shadow-none main-font fze">
+                                                    <option class="fze main-font" value="">Nationality</option>
+                                                    <option class="fze main-font" value="INDIA">INDIA</option>
+                                                    <option class="fze main-font" value="BANGLADESH">BANGLADESH</option>
+                                                    <option class="fze main-font" value="NEPAL">NEPAL</option>
+                                                    <option class="fze main-font" value="OTHERS">Others</option>
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="address" placeholder="name@example.com">
-                                                    <label for="floatingInput">Address</label>
+                                                    <input type="text" class="form-control shadow-none main-font fze" id="applicant-address" placeholder="address">
+                                                    <label for="applicant-address" class="fze main-font">Address</label>
                                                 </div>
                                             </div>
                                         </div>
-                                        <button class="btn btn-outline-success Shruti" type="submit">Save & Next</button>
+                                        <button class="btn btn-outline-success fze" type="submit">Save & Next</button>
                                     </form>
                                 </div>
                             </div>

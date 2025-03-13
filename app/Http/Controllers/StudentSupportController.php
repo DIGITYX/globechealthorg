@@ -28,6 +28,43 @@ class StudentSupportController extends Controller
 
     public function onlineApplication(Request $request)
     {
-
+        $getData = $request->validate([
+            'applicant-name' => 'required|min:2',
+            'applicant-father-name' => 'required|min:2',
+            'applicant-mother-name' => 'required|min:2',
+            'applicant-mobile-number' => 'required|min:10|numeric',
+            'applicant-email-id' => 'required|email',
+            'applicant-Aadhaar' => 'required|numeric',
+            'applicant-caste' => 'required',
+            'inlineRadioOptions' => 'required',
+            'applicant-religion' => 'required',
+            'applicant-physicall' => 'required',
+            'applicant-BG' => 'required',
+            'applicant-CD' => 'required',
+            'applicant-Nationality' => 'required',
+            'applicant-address' => 'required',
+        ],[
+            'applicant-name.required' => 'Please enter your name.',
+            'applicant-name.min' => 'Please enter your full name.',
+            'applicant-father-name.required' => 'Please enter your father name.',
+            'applicant-father-name.min' => 'Please enter your father full name.',
+            'applicant-mother-name.required' => 'Please enter your mother name.',
+            'applicant-mother-name.min' => 'Please enter your mother full name.',
+            'applicant-mobile-number.required' => 'Please enter your mobile number.',
+            'applicant-mobile-number.min' => 'Please enter your 10 digit mobile number.',
+            'applicant-mobile-number.numeric' => 'Mobile number should be numeric.',
+            'applicant-email-id.required' => 'Please enter your email id.',
+            'applicant-email-id.email' => 'Please enter your valid email id.',
+            'applicant-Aadhaar.required' => 'Please enter your Aadhaar number.',
+            'applicant-Aadhaar.numeric' => 'Aadhaar number should be numeric.',
+            'applicant-caste.required' => 'Please select your caste.',
+            'inlineRadioOptions.required' => 'Please select your category.',
+            'applicant-religion.required' => 'Please select your religion.',
+            'applicant-physicall.required' => 'Please select your physical status.',
+            'applicant-BG.required' => 'Please select your Blood Group.',
+            'applicant-CD.required' => 'Please select your course department.',
+            'applicant-Nationality.required' => 'Please select your Nationality.',
+            'applicant-address.required' => 'Please enter your address.',
+        ]);
     }
 }

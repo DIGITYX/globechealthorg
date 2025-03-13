@@ -109,7 +109,7 @@
                                                 </div>
                                             </div>
                                             <div class="col ms-1">
-                                                <select id="applicant-religion" class="form-select py-3 shadow-none main-font fze">
+                                                <select id="applicant-religion" class="form-select py-3 shadow-none main-font fze" name="applicant-religion">
                                                     <option class="fze main-font" value="">Religion</option>
                                                     <option class="fze main-font" value="Hindu">Hindu</option>
                                                     <option class="fze main-font" value="Muslim">Muslim</option>
@@ -125,14 +125,14 @@
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
-                                                <select id="applicant-physicall" class="form-select py-3 shadow-none main-font fze">
+                                                <select id="applicant-physicall" class="form-select py-3 shadow-none main-font fze" name="applicant-physicall">
                                                     <option class="fze main-font" value="">Are you Physically Challenged?</option>
                                                     <option class="fze main-font" value="NO">NO</option>
                                                     <option class="fze main-font" value="YES">YES</option>
                                                 </select>
                                             </div>
                                             <div class="col ms-1">
-                                                <select id="applicant-BG" class="form-select py-3 shadow-none main-font fze">
+                                                <select id="applicant-BG" class="form-select py-3 shadow-none main-font fze" name="applicant-BG">
                                                     <option class="fze main-font" value="">Blood Group</option>
                                                     <option class="fze main-font" value="A+">A+</option>
                                                     <option class="fze main-font" value="A-">A-</option>
@@ -147,14 +147,14 @@
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
-                                                <select id="applicant-CD" class="form-select py-3 shadow-none main-font fze">
+                                                <select id="applicant-CD" class="form-select py-3 shadow-none main-font fze" name="applicant-CD">
                                                     <option class="fze main-font" value="">Course Department</option>
                                                     <option class="fze main-font text-capitalize" value="example">example</option>
                                                     <option class="fze main-font text-capitalize" value="example">example</option>
                                                 </select>
                                             </div>
                                             <div class="col ms-1">
-                                                <select id="applicant-Nationality" class="form-select py-3 shadow-none main-font fze">
+                                                <select id="applicant-Nationality" class="form-select py-3 shadow-none main-font fze" name="applicant-Nationality">
                                                     <option class="fze main-font" value="">Nationality</option>
                                                     <option class="fze main-font" value="India">India</option>
                                                     <option class="fze main-font" value="Bangladesh">Bangladesh</option>

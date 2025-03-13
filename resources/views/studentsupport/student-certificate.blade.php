@@ -9,7 +9,9 @@
                         </div>
                         <div class="mt-5" style="width: 50%;">
                             <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 25px; font-weight: 700;">GLOBE ALLIED </h5>
-                            <p style="background-color: #F59B29; font-size: 18px; font-weight: 700 !important;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font text-center">HEALTHCARE SKILL COUNCIL</p>
+                            <center>
+                                <p style="background-color: #F59B29; font-size: 18px; font-weight: 700 !important; width: 75%;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font text-center">HEALTHCARE SKILL COUNCIL</p>
+                            </center>
                             <h1 class="main-font text-center" style="color: #7A0203; font-size: 60px; font-weight: 500; font-family: serif;">CERTIFICATE</h1>
                             <p class="main-font text-center" style="color:#7A0203; font-size:15px;">OF COMPLETION</p>
                         </div>

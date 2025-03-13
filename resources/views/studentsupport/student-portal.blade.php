@@ -244,8 +244,9 @@
         }
 
         .step span {
-            font-size: 16px;
+            font-size: 2vh;
             color: #7a0202;
+            font-weight: 600;
         }
 
     </style>

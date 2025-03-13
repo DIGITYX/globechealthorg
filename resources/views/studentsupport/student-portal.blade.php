@@ -55,29 +55,29 @@
                                             </div>
                                             <div class="col ms-1">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control" id="mother-name" name="mother-name" placeholder="name">
-                                                    <label for="mother-name">Mother Name</label>
+                                                    <input type="text" class="form-control shadow-none main-font fze" id="mother-name" name="mother-name" placeholder="name">
+                                                    <label for="mother-name" class="main-font fze">Mother Name</label>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="number" class="form-control" id="mobile-number" name="mobile-number" placeholder="name">
-                                                    <label for="mobile-number">Mobile Number</label>
+                                                    <input type="number" class="form-control shadow-none main-font fze" id="mobile-number" name="mobile-number" placeholder="name">
+                                                    <label for="mobile-number" class="main-font fze">Mobile Number</label>
                                                 </div>
                                             </div>
                                             <div class="col ms-1">
                                                 <div class="form-floating">
-                                                    <input type="email" class="form-control" id="email-id" name="email-id" placeholder="name">
-                                                    <label for="email-id">Email Id</label>
+                                                    <input type="email" class="form-control shadow-none main-font fze" id="email-id" name="email-id" placeholder="name">
+                                                    <label for="email-id" class="main-font fze">Email Id</label>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="number" class="form-control" id="aadhaar-no" name="applicant-Aadhaar" placeholder="name">
+                                                    <input type="number" class="form-control shadow-none main-font fze" id="aadhaar-no" name="applicant-Aadhaar" placeholder="name">
                                                     <label for="aadhaar-no">Aadhaar No.</label>
                                                 </div>
                                             </div>

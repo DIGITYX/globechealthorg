@@ -48,7 +48,7 @@
                         </div>
                         <div>
                             <img style="width: 20px; height: 20px;" src="{{ asset('assets/images/sign-img.png') }}" alt="web-logo" alt="">
-                            <p>Director (Academic) <br>
+                            <p class="main-font">Director (Academic) <br>
                             Globe Allied Healthcare Skill Council
                             </p>
                         </div>

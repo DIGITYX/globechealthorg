@@ -520,7 +520,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="online-application-view-data h-100">
+                                    <div class="student-application-admin-view-data h-100">
                                         <div class="container-fluid h-100">
                                             <div class="card shadow-sm border-0 h-100">
                                                 <div class="card-body">
@@ -852,6 +852,7 @@
                                         </div>
                                     </div>
                                     <x-view-id-card />
+                                    <x-online-application />
                                 </div>
                             </div>
                         </div>
@@ -1033,12 +1034,16 @@
                     view: '.blogs-content-view-data'
                 },
                 {
-                    nav: '.nav-online-application',
-                    view: '.online-application-view-data'
+                    nav: '.nav-student-application-admin',
+                    view: '.student-application-admin-view-data'
                 },
                 {
                     nav: '.nav-id-card',
                     view: '.id-card-view-data'
+                },
+                {
+                    nav: '.nav-online-application',
+                    view: '.online-application-from-website'
                 }
             ];
             navItems.forEach(item => {

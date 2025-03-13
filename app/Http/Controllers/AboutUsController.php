@@ -56,17 +56,4 @@ class AboutUsController extends Controller
         return view('aboutus.careersopportunities');
     }
 
-    public function admissionFormtwo()
-    {
-        return view('studentsupport.student-portal');
-    }
-
-    public function idCard()
-    {
-        return view('studentsupport.idCard');
-    }
-    public function marksheet()
-    {
-        return view('studentsupport.marksheet');
-    }
 }

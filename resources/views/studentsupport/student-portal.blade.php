@@ -245,13 +245,9 @@
 
         .step span {
             font-size: 16px;
-            color: #666;
+            color: #7a0202;
         }
 
-        .completed span {
-            font-weight: bold;
-            color: #000;
-        }
     </style>
     @endsection
     @section('extrajs')

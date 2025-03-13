@@ -11,7 +11,7 @@
                                         <img src="{{ asset('assets/images/logo.png') }}" alt="website-logo" class="website-logo">
                                         <h4 class="text-uppercase fze-1 mt-3 fw-bold main-font">online admission</h4>
                                     </center>
-                                    <div class="stepper">
+                                    <div class="stepper mt-3">
                                         <div class="step rounded-2">
                                             <div class="circle">1</div>
                                             <span class="main-font text-capitalize">Personal Details</span>

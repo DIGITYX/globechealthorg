@@ -5,7 +5,7 @@
                 <div class="card-body">
                     <div class="row h-100">
                         <div class="col-md-3 h-100">
-                            <div class="card h-100 border-0 d-flex justify-content-start align-items-center">
+                            <div class="card h-100 border-0">
                                 <div class="card-body">
                                     <img src="{{ asset('assets/images/logo.png') }}" alt="website-logo" class="website-logo">
                                     <h4 class="text-uppercase fze">online admission</h4>

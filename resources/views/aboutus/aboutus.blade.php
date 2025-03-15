@@ -24,7 +24,7 @@
 
                 </div>
             </div>
-            <div class="col-md-8 ps-2">
+            <div class="col-md-8 ps-4">
                 <h1>About Us- Globe Allied Healthcare Skill Council</h1>
                 <p>Globe Allied Healthcare Skill Council(GAHSC) is a pioneering<br>
                     organiation dedicated to the development of healthcare professionals<br>

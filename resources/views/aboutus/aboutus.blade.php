@@ -10,7 +10,7 @@
         </section>
         @section('extracss')
         <style>
-            #aboutus .step-1 {
+            #aboutus .step-1 h1 {
                 background-image: url(" {{ asset('assets/images/step1.jpg') }}");
                 background-repeat: no-repeat;
                 background-size: cover;

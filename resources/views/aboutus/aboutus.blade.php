@@ -11,7 +11,7 @@
             </div>
             @endforeach
         </div>
-        <div class="row">
+        <div class="row py-3">
             <div class="col-md-4 d-flex">
                 <div>
                     <img class="ab-style-2" src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">

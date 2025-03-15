@@ -87,6 +87,6 @@ class StudentSupportController extends Controller
         ];
 
         OnlineApplication::create($matchData);
-        return back()->with('success', 'Application submitted successfully.');
+        return redirect()->back()->withInput()->with('success', 'Application submitted successfully.');
     }
 }

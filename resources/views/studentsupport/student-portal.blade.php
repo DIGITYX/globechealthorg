@@ -108,11 +108,11 @@
                                             <div class="col ms-1">
                                                 <select id="applicant-caste" class="form-select py-3 shadow-none main-font fze" name="applicant-caste" value="{{ old('applicant-caste') }}">
                                                     <option class="fze main-font" value="">Category</option>
-                                                    <option class="fze main-font" value="Unreserved">Unreserved</option>
-                                                    <option class="fze main-font" value="ST">ST</option>
-                                                    <option class="fze main-font" value="SC">SC</option>
-                                                    <option class="fze main-font" value="OBC">OBC</option>
-                                                    <option class="fze main-font" value="Economically Weaker Section">Economically Weaker Section</option>
+                                                    <option class="fze main-font" value="Unreserved" {{ old('applicant-caste') == 'Unreserved' ? 'checked' : '' }}>Unreserved</option>
+                                                    <option class="fze main-font" value="ST" {{ old('applicant-caste') == 'ST' ? 'checked' : '' }}>ST</option>
+                                                    <option class="fze main-font" value="SC" {{ old('applicant-caste') == 'SC' ? 'checked' : '' }}>SC</option>
+                                                    <option class="fze main-font" value="OBC" {{ old('applicant-caste') == 'OBC' ? 'checked' : '' }}>OBC</option>
+                                                    <option class="fze main-font" value="EWS" {{ old('applicant-caste') == 'EWS' ? 'checked' : '' }}>Economically Weaker Section</option>
                                                 </select>
                                                 @error('applicant-caste')
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
@@ -123,15 +123,15 @@
                                             <div class="col me-1">
                                                 <P class="text-capitalize main-font fze">Gender</P>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Male" {{ old('applicant-Gender') == 'Male' ? 'checked' : '' }}>
+                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Male" {{ old('inlineRadioOptions') == 'Male' ? 'checked' : '' }}>
                                                     <label class="form-check-label main-font fze" for="applicant-Gender">Male</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Female" {{ old('applicant-Gender') == 'Female' ? 'checked' : '' }}>
+                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Female" {{ old('inlineRadioOptions') == 'Female' ? 'checked' : '' }}>
                                                     <label class="form-check-label main-font fze" for="applicant-Gender">Female</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Others" {{ old('applicant-Gender') == 'Others' ? 'checked' : '' }}>
+                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Others" {{ old('inlineRadioOptions') == 'Others' ? 'checked' : '' }}>
                                                     <label class="form-check-label main-font fze" for="applicant-Gender">Others</label>
                                                 </div>
                                                 @error('inlineRadioOptions')

@@ -3,7 +3,7 @@
     <sectionn id="aboutus">
         <div class="container-fluid px-0" style="height: 100vh;">
             <div class="step-1">
-                <h1 class="about">About</h1>
+                About
             </div>
         </div>
         </section>

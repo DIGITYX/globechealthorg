@@ -50,9 +50,16 @@
                 border-radius: 50%;
             }
 
-            #aboutus .ab-style-2 {}
+            #aboutus .ab-style-2 {
+                height: 35vh;
+                width: 35vh;
 
-            #aboutus .ab-style-3 {}
+            }
+
+            #aboutus .ab-style-3 {
+                height: 35vh;
+                width: 35vh;
+            }
         </style>
         @endsection
         <x-Footer />

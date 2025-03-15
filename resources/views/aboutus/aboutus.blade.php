@@ -7,25 +7,25 @@
             </div>
             @foreach($headline as $line)
             <div style="height: 8%; background-color: #1b6f1b; color: white;" class="d-flex justify-content-center align-items-center">
-                <h2 class="fw-bold text-capitalize" style="font-size: 40px;">{{ $line->landing_headline }}</h2>
+                <h2 class="fw-bold text-capitalize fze-4">{{ $line->landing_headline }}</h2>
             </div>
             @endforeach
         </div>
         <div class="row py-5 align-items-center" style="background-color: #f9f0c9b0;">
             <div class="col-md-5 d-flex">
-                    <div class="pe-2">
-                        <img class="ab-style-2" src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">
-                        <div class="d-flex justify-content-center align-items-center mt-2">
-                            <img class="ab-style-1" src="{{ asset('assets/images/about-img-2.jpg') }}" alt="img3">
-                        </div>
+                <div class="pe-2">
+                    <img class="ab-style-2" src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">
+                    <div class="d-flex justify-content-center align-items-center mt-2">
+                        <img class="ab-style-1" src="{{ asset('assets/images/about-img-2.jpg') }}" alt="img3">
                     </div>
-                    <div>
-                        <div class="d-flex justify-content-center align-items-center mb-2">
-                            <img class="ab-style-1" src="{{ asset('assets/images/about-img-3.jpg') }}" alt="img4">
-                        </div>
-                        <img class="ab-style-3" src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">
+                </div>
+                <div>
+                    <div class="d-flex justify-content-center align-items-center mb-2">
+                        <img class="ab-style-1" src="{{ asset('assets/images/about-img-3.jpg') }}" alt="img4">
+                    </div>
+                    <img class="ab-style-3" src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">
 
-                    </div>
+                </div>
             </div>
             <div class="col-md-7">
                 <h1 class="main-font">About Us- Globe Allied Healthcare Skill Council</h1>

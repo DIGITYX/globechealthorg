@@ -49,7 +49,7 @@
                                             </div>
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control shadow-none main-font fze" id="applicant-name" placeholder="name" name="applicant-name">
+                                                    <input type="text" class="form-control shadow-none main-font fze" id="applicant-name" placeholder="name" name="applicant-name" value="{{ old('applicant-name') }}">
                                                     <label for="applicant-name" class="main-font fze">Applicant's Name</label>
                                                 </div>
                                                 @error('applicant-name')
@@ -58,7 +58,7 @@
                                             </div>
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control shadow-none main-font fze" id="applicant-father-name" name="applicant-father-name" placeholder="name">
+                                                    <input type="text" class="form-control shadow-none main-font fze" id="applicant-father-name" name="applicant-father-name" placeholder="name" value="{{ old('applicant-father-name') }}">
                                                     <label for="applicant-father-name" class="main-font fze">Father's Name</label>
                                                 </div>
                                                 @error('applicant-father-name')
@@ -67,7 +67,7 @@
                                             </div>
                                             <div class="col ms-1">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control shadow-none main-font fze" id="applicant-mother-name" name="applicant-mother-name" placeholder="name">
+                                                    <input type="text" class="form-control shadow-none main-font fze" id="applicant-mother-name" name="applicant-mother-name" placeholder="name" value="{{ old('applicant-mother-name') }}">
                                                     <label for="applicant-mother-name" class="main-font fze">Mother's Name</label>
                                                 </div>
                                                 @error('applicant-mother-name')
@@ -78,7 +78,7 @@
                                         <div class="row my-3">
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="tel" class="form-control shadow-none main-font fze" id="applicant-mobile-number" name="applicant-mobile-number" placeholder="name">
+                                                    <input type="tel" class="form-control shadow-none main-font fze" id="applicant-mobile-number" name="applicant-mobile-number" placeholder="name" value="{{ old('applicant-mobile-number') }}">
                                                     <label for="applicant-mobile-number" class="main-font fze">Mobile Number</label>
                                                 </div>
                                                 @error('applicant-mobile-number')
@@ -87,7 +87,7 @@
                                             </div>
                                             <div class="col ms-1">
                                                 <div class="form-floating">
-                                                    <input type="email" class="form-control shadow-none main-font fze" id="applicant-email-id" name="applicant-email-id" placeholder="name">
+                                                    <input type="email" class="form-control shadow-none main-font fze" id="applicant-email-id" name="applicant-email-id" placeholder="name" value="{{ old('applicant-email-id') }}">
                                                     <label for="applicant-email-id" class="main-font fze">Email Id</label>
                                                 </div>
                                                 @error('applicant-email-id')
@@ -98,7 +98,7 @@
                                         <div class="row my-3">
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="number" class="form-control shadow-none main-font fze" id="aadhaar-no" name="applicant-Aadhaar" placeholder="name">
+                                                    <input type="number" class="form-control shadow-none main-font fze" id="aadhaar-no" name="applicant-Aadhaar" placeholder="name" value="{{ old('applicant-Aadhaar') }}">
                                                     <label for="aadhaar-no" class="main-font fze">Aadhaar No.</label>
                                                 </div>
                                                 @error('applicant-Aadhaar')
@@ -106,7 +106,7 @@
                                                 @enderror
                                             </div>
                                             <div class="col ms-1">
-                                                <select id="applicant-caste" class="form-select py-3 shadow-none main-font fze" name="applicant-caste">
+                                                <select id="applicant-caste" class="form-select py-3 shadow-none main-font fze" name="applicant-caste" value="{{ old('applicant-caste') }}">
                                                     <option class="fze main-font" value="">Category</option>
                                                     <option class="fze main-font" value="Unreserved">Unreserved</option>
                                                     <option class="fze main-font" value="ST">ST</option>
@@ -123,15 +123,15 @@
                                             <div class="col me-1">
                                                 <P class="text-capitalize main-font fze">Gender</P>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Male">
+                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Male" {{ old('applicant-Gender') == 'Male' ? 'checked' : '' }}>
                                                     <label class="form-check-label main-font fze" for="applicant-Gender">Male</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Female">
+                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Female" {{ old('applicant-Gender') == 'Female' ? 'checked' : '' }}>
                                                     <label class="form-check-label main-font fze" for="applicant-Gender">Female</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Others">
+                                                    <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Others" {{ old('applicant-Gender') == 'Others' ? 'checked' : '' }}>
                                                     <label class="form-check-label main-font fze" for="applicant-Gender">Others</label>
                                                 </div>
                                                 @error('inlineRadioOptions')
@@ -139,7 +139,7 @@
                                                 @enderror
                                             </div>
                                             <div class="col ms-1">
-                                                <select id="applicant-religion" class="form-select py-3 shadow-none main-font fze" name="applicant-religion">
+                                                <select id="applicant-religion" class="form-select py-3 shadow-none main-font fze" name="applicant-religion" value="{{ old('applicant-religion') }}">
                                                     <option class="fze main-font" value="">Religion</option>
                                                     <option class="fze main-font" value="Hindu">Hindu</option>
                                                     <option class="fze main-font" value="Muslim">Muslim</option>
@@ -158,7 +158,7 @@
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
-                                                <select id="applicant-physicall" class="form-select py-3 shadow-none main-font fze" name="applicant-physicall">
+                                                <select id="applicant-physicall" class="form-select py-3 shadow-none main-font fze" name="applicant-physicall" value="{{ old('applicant-physicall') }}">
                                                     <option class="fze main-font" value="">Are you Physically Challenged?</option>
                                                     <option class="fze main-font" value="NO">NO</option>
                                                     <option class="fze main-font" value="YES">YES</option>
@@ -168,7 +168,7 @@
                                                 @enderror
                                             </div>
                                             <div class="col ms-1">
-                                                <select id="applicant-BG" class="form-select py-3 shadow-none main-font fze" name="applicant-BG">
+                                                <select id="applicant-BG" class="form-select py-3 shadow-none main-font fze" name="applicant-BG" value="{{ old('applicant-BG') }}">
                                                     <option class="fze main-font" value="">Blood Group</option>
                                                     <option class="fze main-font" value="A+">A+</option>
                                                     <option class="fze main-font" value="A-">A-</option>
@@ -186,7 +186,7 @@
                                         </div>
                                         <div class="row my-3">
                                             <div class="col me-1">
-                                                <select id="applicant-CD" class="form-select py-3 shadow-none main-font fze" name="applicant-CD">
+                                                <select id="applicant-CD" class="form-select py-3 shadow-none main-font fze" name="applicant-CD" value="{{ old('applicant-CD') }}">
                                                     <option class="fze main-font" value="">Course Department</option>
                                                     <option class="fze main-font text-capitalize" value="example">example</option>
                                                     <option class="fze main-font text-capitalize" value="example">example</option>
@@ -196,7 +196,7 @@
                                                 @enderror
                                             </div>
                                             <div class="col ms-1">
-                                                <select id="applicant-Nationality" class="form-select py-3 shadow-none main-font fze" name="applicant-Nationality">
+                                                <select id="applicant-Nationality" class="form-select py-3 shadow-none main-font fze" name="applicant-Nationality" value="{{ old('applicant-Nationality') }}">
                                                     <option class="fze main-font" value="">Nationality</option>
                                                     <option class="fze main-font" value="India">India</option>
                                                     <option class="fze main-font" value="Bangladesh">Bangladesh</option>
@@ -211,7 +211,7 @@
                                         <div class="row">
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
-                                                    <textarea class="form-control main-font fze" placeholder="Leave a comment here" id="applicant-address" name="applicant-address" style="height: 100px"></textarea>
+                                                    <textarea class="form-control main-font fze" placeholder="Leave a comment here" id="applicant-address" name="applicant-address" style="height: 100px" value="{{ old('applicant-address') }}"></textarea>
                                                     <label for="applicant-address" class="fze main-font">Address</label>
                                                 </div>
                                                 @error('applicant-address')

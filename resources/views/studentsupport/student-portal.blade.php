@@ -198,10 +198,10 @@
                                             <div class="col ms-1">
                                                 <select id="applicant-Nationality" class="form-select py-3 shadow-none main-font fze" name="applicant-Nationality" value="{{ old('applicant-Nationality') }}">
                                                     <option class="fze main-font" value="">Nationality</option>
-                                                    <option class="fze main-font" value="India">India</option>
-                                                    <option class="fze main-font" value="Bangladesh">Bangladesh</option>
-                                                    <option class="fze main-font" value="Nepal">Nepal</option>
-                                                    <option class="fze main-font" value="Others">Others</option>
+                                                    <option class="fze main-font" value="India" {{ old('applicant-Nationality') == 'India' ? 'selected' : '' }}>India</option>
+                                                    <option class="fze main-font" value="Bangladesh" {{ old('applicant-Nationality') == 'Bangladesh' ? 'selected' : '' }}>Bangladesh</option>
+                                                    <option class="fze main-font" value="Nepal" {{ old('applicant-Nationality') == 'Nepal' ? 'selected' : '' }}>Nepal</option>
+                                                    <option class="fze main-font" value="Others" {{ old('applicant-Nationality') == 'Others' ? 'selected' : '' }}>Others</option>
                                                 </select>
                                                 @error('applicant-Nationality')
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>

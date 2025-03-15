@@ -5,7 +5,7 @@
             <div class="step-1 d-flex justify-content-center align-items-center">
                 <h1 style="color: #1b6f1b; font-size: 120px;" class="fw-bold">ABOUT</h1>
             </div>
-            <div style="height: 8%; background-color: #1b6f1b; color: white;" class="d-flex justify-content-center align-items-center">
+            <div style="height: 8%; background-color: #1b6f1b; color: white;" class="d-flex justify-content-center align-items-center fw-bold">
                 <h2>Welcome To Globe Allied Healthcare Skill Counsil</h2>
             </div>
         </div>

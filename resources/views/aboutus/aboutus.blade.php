@@ -7,7 +7,7 @@
             </div>
             @foreach($headline as $line)
             <div style="height: 8%; background-color: #1b6f1b; color: white;" class="d-flex justify-content-center align-items-center">
-                <h2 class="fw-bold text-capitalize fze-4">{{ $line->landing_headline }}</h2>
+                <h2 class="fw-bold text-capitalize fze-5">{{ $line->landing_headline }}</h2>
             </div>
             @endforeach
         </div>

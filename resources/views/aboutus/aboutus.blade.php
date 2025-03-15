@@ -3,7 +3,7 @@
     <sectionn id="aboutus">
         <div class="container-fluid px-0" style="height: 100vh;">
             <div class="step-1">
-                <h1>About</h1>
+                <h1 class="about">About</h1>
             </div>
         </div>
         </section>
@@ -14,6 +14,10 @@
                 background-repeat: no-repeat;
                 background-size: cover;
                 height: 92%;
+            }
+            .about{
+                background: rgba(red, green, blue, alpha);
+                
             }
         </style>
         @endsection

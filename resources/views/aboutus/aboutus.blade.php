@@ -13,7 +13,10 @@
         </div>
            <div class="row">
             <div class="col-md-3">
-                ghghghjok
+                <img src="{{ asset('assets/images/about1.jpg') }}" alt="about1">
+                <img src="{{ asset('assets/images/about1.jpg') }}" alt="about2">
+                <img src="{{ asset('assets/images/about1.jpg') }}" alt="about3">
+                <img src="{{ asset('assets/images/about1.jpg') }}" alt="about4">
             </div>
             <div class="col-md-9">
                 fdfdhgh

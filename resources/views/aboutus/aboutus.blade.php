@@ -5,7 +5,7 @@
             <div class="step-1">
                 <h1>About</h1>
             </div>
-            <div style="height: 20%;" class="d-flex justify-content-center align-items-center">
+            <div style="height: 8%;" class="d-flex justify-content-center align-items-center">
                 <h2>Welcome To Globe Allied Healthcare Skill Counsil</h2>
             </div>
         </div>

@@ -274,8 +274,11 @@
                         $('#online-application-form .btn-close').click();
                     }, 2000);
                 }
-
             });
+
+            setTimeout(() => {
+                $('#online-application-form .btn-close').click();
+            }, 2000);
         });
     </script>
     @endsection

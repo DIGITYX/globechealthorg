@@ -2,7 +2,7 @@
     <x-Navbar />
     <sectionn id="aboutus">
         <div class="container-fluid px-0" style="height: 100vh;">
-            <div class="step-1 d-flex justify-content-center align-items-center" style="height: 100vh;">
+            <div class="step-1 d-flex justify-content-center align-items-center">
                 <h1>About</h1>
             </div>
             <div style="height: 8%;" class="d-flex justify-content-center align-items-center">

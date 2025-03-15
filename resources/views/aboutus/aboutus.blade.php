@@ -1,7 +1,7 @@
 <x-DefaultLayout>
     <x-Navbar />
     <sectionn id="aboutus">
-        <div class="container-fluid  px-0">
+        <div class="container-fluid px-0" style="height: 100vh;">
             <div class="step-1">
                 <h1>About</h1>
             </div>
@@ -14,7 +14,7 @@
                 background-repeat: no-repeat;
                 background-size: cover;
                 height: 80%;
-                width: 100%;
+          
             }
         </style>
         @endsection

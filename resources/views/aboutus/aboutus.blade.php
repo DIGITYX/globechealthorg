@@ -3,7 +3,8 @@
     <sectionn id="aboutus">
         <div class="container-fluid px-0" style="height: 100vh;">
             <div class="step-1">
-                About
+                <h1>About</h1>
+                <h2>Welcome To Globe Allied Healthcare Skill Counsil</h2>
             </div>
         </div>
         </section>
@@ -13,15 +14,9 @@
                 background-image: url(" {{ asset('assets/images/step1.jpg') }}");
                 background-repeat: no-repeat;
                 background-size: cover;
-                height: 92%;
-                position: relative;
+                height: 92%;                
             }
-            .about{
-                background: rgba(0, 0, 0, 0.5);
-                padding: 20px;
-                border-radius: 10px;
-                font-size: 3rem;
-            }
+            
         </style>
         @endsection
         <x-Footer />

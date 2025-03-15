@@ -9,8 +9,10 @@
         </section>
         @section('extracss')
         <style>
-            #aboutus .step1 {
-                background-image: url(" {{ asset('assets/images/step1.jpg') }}")
+            #aboutus .step-1 {
+                background-image: url(" {{ asset('assets/images/step1.jpg') }}");
+               height: 100px; 
+               width: 100px;
             }
         </style>
         @endsection

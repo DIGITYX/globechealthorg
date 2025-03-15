@@ -15,11 +15,13 @@
             <div class="col-md-3 d-flex">
                 <div>
                     <img src="{{ asset('assets/images/img2.jpg') }}" alt="img2">
-                    <img src="{{ asset('assets/images/img1.jpg') }}" alt="img1">
+                    <img src="{{ asset('assets/images/img3.jpg') }}" alt="img3">
+
                 </div>
                 <div>
-                    <img src="{{ asset('assets/images/img3.jpg') }}" alt="img3">
                     <img src="{{ asset('assets/images/img4.jpg') }}" alt="img4">
+                    <img src="{{ asset('assets/images/img1.jpg') }}" alt="img1">
+
                 </div>
             </div>
             <div class="col-md-9">

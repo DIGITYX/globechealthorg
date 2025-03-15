@@ -33,7 +33,7 @@ class StudentSupportController extends Controller
             'applicant-name' => 'required|min:2',
             'applicant-father-name' => 'required|min:2',
             'applicant-mother-name' => 'required|min:2',
-            'applicant-mobile-number' => 'required|min:10|numeric',
+            'applicant-mobile-number' => 'required|numeric|digits:10',
             'applicant-email-id' => 'required|email',
             'applicant-Aadhaar' => 'required|numeric',
             'applicant-caste' => 'required',
@@ -86,9 +86,6 @@ class StudentSupportController extends Controller
         ];
 
         OnlineApplication::create($matchData);
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Online application submited successfully!'
-        ]);
+        return back()->with('success', 'Application submitted successfully.');
     }
 }

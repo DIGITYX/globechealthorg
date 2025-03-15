@@ -19,6 +19,7 @@
                 background: rgba(0, 0, 0, 0.5);
                 padding: 20px;
                 border-radius: 10px;
+                font-size: 3rem;
             }
         </style>
         @endsection

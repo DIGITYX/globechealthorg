@@ -14,13 +14,13 @@
         <div class="row">
             <div class="col-md-3 d-flex">
                 <div>
-                    <img src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">
-                    <img src="{{ asset('assets/images/about-img-2.jpg') }}" alt="img3">
+                    <img class="ab-style-2" src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">
+                    <img class="ab-style-1" src="{{ asset('assets/images/about-img-2.jpg') }}" alt="img3">
 
                 </div>
                 <div>
-                    <img src="{{ asset('assets/images/about-img-3.jpg') }}" alt="img4">
-                    <img src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">
+                    <img class="ab-style-1" src="{{ asset('assets/images/about-img-3.jpg') }}" alt="img4">
+                    <img class="ab-style-3" src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">
 
                 </div>
             </div>
@@ -43,6 +43,16 @@
                 background-size: cover;
                 height: 92%;
             }
+
+            #aboutus .ab-style-1 {
+                height: 25vh;
+                width: 25vh;
+                border-radius: 50%;
+            }
+
+            #aboutus .ab-style-2 {}
+
+            #aboutus .ab-style-3 {}
         </style>
         @endsection
         <x-Footer />

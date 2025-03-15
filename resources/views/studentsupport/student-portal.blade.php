@@ -78,7 +78,7 @@
                                         <div class="row my-3">
                                             <div class="col me-1">
                                                 <div class="form-floating">
-                                                    <input type="number" class="form-control shadow-none main-font fze" id="applicant-mobile-number" name="applicant-mobile-number" placeholder="name">
+                                                    <input type="tel" class="form-control shadow-none main-font fze" id="applicant-mobile-number" name="applicant-mobile-number" placeholder="name">
                                                     <label for="applicant-mobile-number" class="main-font fze">Mobile Number</label>
                                                 </div>
                                                 @error('applicant-mobile-number')

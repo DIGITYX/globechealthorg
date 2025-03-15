@@ -53,7 +53,7 @@
             #aboutus .ab-style-2 {
                 height: 35vh;
                 width: 35vh;
-                border-radius: 40px 40px 0px 45px;
+                border-radius: 60px 60px 0px 60px;
             }
 
             #aboutus .ab-style-3 {

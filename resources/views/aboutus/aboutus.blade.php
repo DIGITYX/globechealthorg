@@ -6,7 +6,7 @@
                 <h1>About</h1>
             </div>
             <div style="height: 20%;">
-                <h2>Welcome To Globe Allied Healthcare Skill Counsil</h2>
+                <h2 class="text-center">Welcome To Globe Allied Healthcare Skill Counsil</h2>
             </div>
         </div>
         </section>

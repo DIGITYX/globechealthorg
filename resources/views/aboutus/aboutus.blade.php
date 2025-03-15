@@ -15,12 +15,12 @@
             <div class="col-md-4 d-flex">
                 <div class="pe-2">
                     <img class="ab-style-2" src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">
-                    <div class="d-flex justify-content-center align-items-center mb-2">
+                    <div class="d-flex justify-content-center align-items-center mt-2">
                         <img class="ab-style-1" src="{{ asset('assets/images/about-img-2.jpg') }}" alt="img3">
                     </div>
                 </div>
                 <div>
-                    <div class="d-flex justify-content-center align-items-center mt-2">
+                    <div class="d-flex justify-content-center align-items-center mb-2">
                         <img class="ab-style-1" src="{{ asset('assets/images/about-img-3.jpg') }}" alt="img4">
                     </div>
                     <img class="ab-style-3" src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">

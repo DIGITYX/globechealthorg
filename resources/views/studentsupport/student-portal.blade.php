@@ -312,7 +312,6 @@
                 });
 
             });
-
         });
     </script>
     @endsection

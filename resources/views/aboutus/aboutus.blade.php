@@ -11,18 +11,18 @@
             </div>
             @endforeach
         </div>
-           <div class="row">
+        <div class="row">
             <div class="col-md-3">
-                <img src="{{ asset('assets/images/img1.jpg') }}" alt="about1">
-                <img src="{{ asset('assets/images/img2.jpg') }}" alt="about2">
-                <img src="{{ asset('assets/images/img3.jpg') }}" alt="about3">
-                <img src="{{ asset('assets/images/img4.jpg') }}" alt="about4">
+                <img style="border-radius: 5 10 15 20;" src="{{ asset('assets/images/img1.jpg') }}" alt="img1">
+                <img src="{{ asset('assets/images/img2.jpg') }}" alt="img2">
+                <img src="{{ asset('assets/images/img3.jpg') }}" alt="img3">
+                <img src="{{ asset('assets/images/img4.jpg') }}" alt="img4">
             </div>
             <div class="col-md-9">
                 fdfdhgh
             </div>
-           </div>
-        </section> 
+        </div>
+        </section>
         @section('extracss')
         <style>
             #aboutus .step-1 {

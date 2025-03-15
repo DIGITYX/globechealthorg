@@ -17,7 +17,8 @@
             }
             .about{
                 background: rgba(red, green, blue, alpha);
-                
+                padding: 20px;
+                border-radius: 10px;
             }
         </style>
         @endsection

@@ -141,15 +141,15 @@
                                             <div class="col ms-1">
                                                 <select id="applicant-religion" class="form-select py-3 shadow-none main-font fze" name="applicant-religion" value="{{ old('applicant-religion') }}">
                                                     <option class="fze main-font" value="">Religion</option>
-                                                    <option class="fze main-font" value="Hindu">Hindu</option>
-                                                    <option class="fze main-font" value="Muslim">Muslim</option>
-                                                    <option class="fze main-font" value="Christan">Christan</option>
-                                                    <option class="fze main-font" value="Sikh">Sikh</option>
-                                                    <option class="fze main-font" value="Jain">Jain</option>
-                                                    <option class="fze main-font" value="Buddhist">Buddhist</option>
-                                                    <option class="fze main-font" value="Parsi">Parsi</option>
-                                                    <option class="fze main-font" value="Jews">Jews</option>
-                                                    <option class="fze main-font" value="Others">Others</option>
+                                                    <option class="fze main-font" value="Hindu" {{ old('applicant-religion') == 'Hindu' ? 'selected' : '' }}>Hindu</option>
+                                                    <option class="fze main-font" value="Muslim" {{ old('applicant-religion') == 'Muslim' ? 'selected' : '' }}>Muslim</option>
+                                                    <option class="fze main-font" value="Christan" {{ old('applicant-religion') == 'Christan' ? 'selected' : '' }}>Christan</option>
+                                                    <option class="fze main-font" value="Sikh" {{ old('applicant-religion') == 'Sikh' ? 'selected' : '' }}>Sikh</option>
+                                                    <option class="fze main-font" value="Jain" {{ old('applicant-religion') == 'Jain' ? 'selected' : '' }}>Jain</option>
+                                                    <option class="fze main-font" value="Buddhist" {{ old('applicant-religion') == 'Buddhist' ? 'selected' : '' }}>Buddhist</option>
+                                                    <option class="fze main-font" value="Parsi" {{ old('applicant-religion') == 'Parsi' ? 'selected' : '' }}>Parsi</option>
+                                                    <option class="fze main-font" value="Jews" {{ old('applicant-religion') == 'Jews' ? 'selected' : '' }}>Jews</option>
+                                                    <option class="fze main-font" value="Others" {{ old('applicant-religion') == 'Others' ? 'selected' : '' }}>Others</option>
                                                 </select>
                                                 @error('applicant-religion')
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
@@ -160,8 +160,8 @@
                                             <div class="col me-1">
                                                 <select id="applicant-physicall" class="form-select py-3 shadow-none main-font fze" name="applicant-physicall" value="{{ old('applicant-physicall') }}">
                                                     <option class="fze main-font" value="">Are you Physically Challenged?</option>
-                                                    <option class="fze main-font" value="NO">NO</option>
-                                                    <option class="fze main-font" value="YES">YES</option>
+                                                    <option class="fze main-font" value="NO" {{ old('applicant-physicall') == 'NO' ? 'selected' : '' }}>NO</option>
+                                                    <option class="fze main-font" value="YES" {{ old('applicant-physicall') == 'YES' ? 'selected' : '' }}>YES</option>
                                                 </select>
                                                 @error('applicant-physicall')
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
@@ -170,14 +170,14 @@
                                             <div class="col ms-1">
                                                 <select id="applicant-BG" class="form-select py-3 shadow-none main-font fze" name="applicant-BG" value="{{ old('applicant-BG') }}">
                                                     <option class="fze main-font" value="">Blood Group</option>
-                                                    <option class="fze main-font" value="A+">A+</option>
-                                                    <option class="fze main-font" value="A-">A-</option>
-                                                    <option class="fze main-font" value="B+">B+</option>
-                                                    <option class="fze main-font" value="B-">B-</option>
-                                                    <option class="fze main-font" value="AB+">AB+</option>
-                                                    <option class="fze main-font" value="AB-">AB-</option>
-                                                    <option class="fze main-font" value="O+">O+</option>
-                                                    <option class="fze main-font" value="O-">O-</option>
+                                                    <option class="fze main-font" value="A+" {{ old('applicant-BG') == 'A+' ? 'selected' : '' }}>A+</option>
+                                                    <option class="fze main-font" value="A-" {{ old('applicant-BG') == 'A-' ? 'selected' : '' }}>A-</option>
+                                                    <option class="fze main-font" value="B+" {{ old('applicant-BG') == 'B+' ? 'selected' : '' }}>B+</option>
+                                                    <option class="fze main-font" value="B-" {{ old('applicant-BG') == 'B-' ? 'selected' : '' }}>B-</option>
+                                                    <option class="fze main-font" value="AB+" {{ old('applicant-BG') == 'AB+' ? 'selected' : '' }}>AB+</option>
+                                                    <option class="fze main-font" value="AB-" {{ old('applicant-BG') == 'AB-' ? 'selected' : '' }}>AB-</option>
+                                                    <option class="fze main-font" value="O+" {{ old('applicant-BG') == 'O+' ? 'selected' : '' }}>O+</option>
+                                                    <option class="fze main-font" value="O-" {{ old('applicant-BG') == 'O-' ? 'selected' : '' }}>O-</option>
                                                 </select>
                                                 @error('applicant-BG')
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
@@ -188,8 +188,8 @@
                                             <div class="col me-1">
                                                 <select id="applicant-CD" class="form-select py-3 shadow-none main-font fze" name="applicant-CD" value="{{ old('applicant-CD') }}">
                                                     <option class="fze main-font" value="">Course Department</option>
-                                                    <option class="fze main-font text-capitalize" value="example">example</option>
-                                                    <option class="fze main-font text-capitalize" value="example">example</option>
+                                                    <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CD') == 'example' ? 'selected' : '' }}>example</option>
+                                                    <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CD') == 'example' ? 'selected' : '' }}>example</option>
                                                 </select>
                                                 @error('applicant-CD')
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>

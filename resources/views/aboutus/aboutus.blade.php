@@ -12,17 +12,21 @@
             @endforeach
         </div>
         <div class="row">
-            <div class="col-md-3">
-                <img style="height:40px" src="{{ asset('assets/images/img1.jpg') }}" alt="img1">
-                <img  src="{{ asset('assets/images/img2.jpg') }}" alt="img2">
-                <img  src="{{ asset('assets/images/img3.jpg') }}" alt="img3">
-                <img  src="{{ asset('assets/images/img4.jpg') }}" alt="img4">
+            <div class="col-md-3 d-flex">
+                <div>
+                    <img src="{{ asset('assets/images/img2.jpg') }}" alt="img2">
+                    <img src="{{ asset('assets/images/img1.jpg') }}" alt="img1">
+                </div>
+                <div>
+                    <img src="{{ asset('assets/images/img3.jpg') }}" alt="img3">
+                    <img src="{{ asset('assets/images/img4.jpg') }}" alt="img4">
+                </div>
             </div>
             <div class="col-md-9">
                 <h1>About Us- Globe Allied Healthcare Skill Council</h1>
                 <p>Globe Allied Healthcare Skill Council(GAHSC) is a pioneering<br>
-                   organiation dedicated to the development of healthcare professionals<br>
-                   through innovative training and skill development programs. Our mission<br>
+                    organiation dedicated to the development of healthcare professionals<br>
+                    through innovative training and skill development programs. Our mission<br>
                     is to empower healthcare professionals with the skills and knowledge <br>
                     required to deliver high-quality patient care<br>
                 </p>
@@ -36,9 +40,6 @@
                 background-repeat: no-repeat;
                 background-size: cover;
                 height: 92%;
-            }
-            #aboutus .step-1 h1 {
-
             }
         </style>
         @endsection

@@ -5,17 +5,11 @@
             <div class="step-1 d-flex justify-content-center align-items-center">
                 <h1 style="color: #1b6f1b; font-size: 120px;" class="fw-bold">ABOUT</h1>
             </div>
+            @foreach($headline as $line)
             <div style="height: 8%; background-color: #1b6f1b; color: white;" class="d-flex justify-content-center align-items-center">
-                <h2 class="fw-bold" style="font-size: 40px;">Welcome To Globe Allied Healthcare Skill Council</h2>
+                <h2 class="fw-bold" style="font-size: 40px;">Welcome To Globe Allied Healthcare Skill Counsil</h2>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-md-3">
-
-            </div>
-            <div class="col-md-9">
-
-            </div>
+            @endforeach
         </div>
 
         </section>

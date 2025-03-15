@@ -35,10 +35,10 @@
                         <div class="col-md-9 h-100">
                             <div class="card h-100 border-0">
                                 <div class="card-body">
-                                    <form action="{{ route('online-application-data') }}" method="POST" enctype="multipart/form-data">
+                                    <form id="online-application-form" action="{{ route('online-application-data') }}" method="POST" enctype="multipart/form-data">
                                         @csrf
                                         @if (session('success'))
-                                        <div class="alert alert-danger fze text-center text-capitalize alert-dismissible fade show" role="alert">
+                                        <div class="alert alert-success fze text-center text-capitalize alert-dismissible fade show" role="alert">
                                             <strong>{{ session('success') }}</strong>
                                             <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                                         </div>
@@ -247,7 +247,6 @@
     <script>
         $(document).ready(function() {
             $('#online-application-form').submit(function(e) {
-                e.preventDefault();
                 let ApplicantName = $('#online-application-form #applicant-name').val();
                 let FatherName = $('#online-application-form #applicant-father-name').val();
                 let MotherName = $('#online-application-form #applicant-mother-name').val();
@@ -263,6 +262,7 @@
                 let Address = $('#online-application-form #applicant-address').val();
                 let formData = $(this).serialize();
                 if (ApplicantName === "" || FatherName === "" || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
+                    e.preventDefault();
                     $('#online-application-form #show-onlineapplicationfromresult').html(`
                         <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">
                             <strong>All fields required!</strong>
@@ -274,48 +274,6 @@
                         $('#online-application-form .btn-close').click();
                     }, 2000);
                 }
-
-                $.post({
-                    url: "{{ route('online-application') }}",
-                    data: formData,
-                    success: function(response) {
-                        if (response.status === 'success') {
-                            $('#online-application-form').find('#show-onlineapplicationfromresult').html(`
-                            
-                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
-                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
-                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-                            
-                            `);
-
-                            setTimeout(() => {
-                                $('#online-application-form .btn-close').click();
-                            }, 2000);
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        let errors = xhr.responseJSON.errors;
-                        let errorMessages = '';
-                        for (var key in errors) {
-                            if (errors.hasOwnProperty(key)) {
-                                errorMessages += errors[key];
-                            }
-                        }
-                        $('#online-application-form').find('#show-onlineapplicationfromresult').html(`
-                        
-                        <div class="alert alert-info alert-dismissible fade show text-center fze" role="alert">
-                            <strong><i class="bi bi-emoji-frown me-3"></i>${errorMessages}</strong>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                        
-                        `);
-
-                        setTimeout(() => {
-                            $('#online-application-form .btn-close').click();
-                        }, 2000);
-                    }
-                });
 
             });
         });

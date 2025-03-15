@@ -21,7 +21,10 @@
             <div class="col-md-9">
                 <h1>About Us- Globe Allied Healthcare Skill Council</h1>
                 <p>Globe Allied Healthcare Skill Council(GAHSC) is a pioneering<br>
-                    
+                   organiation dedicated to the development of healthcare professionals<br>
+                   through innovative training and skill development programs. Our mission<br>
+                    is to empower healthcare professionals with the skills and knowledge <br>
+                    required to deliver high-quality patient care<br>
                 </p>
             </div>
         </div>
@@ -33,6 +36,9 @@
                 background-repeat: no-repeat;
                 background-size: cover;
                 height: 92%;
+            }
+            #aboutus .step-1 h1 {
+
             }
         </style>
         @endsection

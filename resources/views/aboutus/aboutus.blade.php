@@ -14,6 +14,7 @@
                 background-repeat: no-repeat;
                 background-size: cover;
                 height: 92%;
+                position: relative;
             }
             .about{
                 background: rgba(0, 0, 0, 0.5);

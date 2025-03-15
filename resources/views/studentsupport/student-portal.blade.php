@@ -211,7 +211,7 @@
                                         <div class="row">
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
-                                                    <textarea class="form-control main-font fze shadow-none" placeholder="Leave a comment here" id="applicant-address" name="applicant-address" style="height: 100px" value="{{ old('applicant-address') }}"></textarea>
+                                                    <textarea class="form-control main-font fze shadow-none" placeholder="Leave a comment here" id="applicant-address" name="applicant-address" style="height: 100px">{{ old('applicant-address') }}</textarea>
                                                     <label for="applicant-address" class="fze main-font">Address</label>
                                                 </div>
                                                 @error('applicant-address')

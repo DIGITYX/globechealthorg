@@ -11,7 +11,7 @@
             </div>
             @endforeach
         </div>
-        <div class="row py-5" style="background-color: #F9F0C9;">
+        <div class="row py-5" style="background-color: #f9f0c9b0;">
             <div class="col-md-4 d-flex">
                 <div class="pe-2">
                     <img class="ab-style-2" src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">
@@ -28,8 +28,8 @@
                 </div>
             </div>
             <div class="col-md-8 ps-4">
-                <h1>About Us- Globe Allied Healthcare Skill Council</h1>
-                <p>Globe Allied Healthcare Skill Council(GAHSC) is a pioneering<br>
+                <h1 class="main-font">About Us- Globe Allied Healthcare Skill Council</h1>
+                <p class="main-font">Globe Allied Healthcare Skill Council(GAHSC) is a pioneering<br>
                     organiation dedicated to the development of healthcare professionals<br>
                     through innovative training and skill development programs. Our mission<br>
                     is to empower healthcare professionals with the skills and knowledge <br>

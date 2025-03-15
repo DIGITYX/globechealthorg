@@ -37,6 +37,11 @@
                                 <div class="card-body">
                                     <form action="{{ route('online-application-data') }}" method="POST" enctype="multipart/form-data">
                                         @csrf
+                                        @if (session('success'))
+                                        <div class="alert alert-success text-center">
+                                            {{ session('success') }}
+                                        </div>
+                                        @endif
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <div id="show-onlineapplicationfromresult"></div>

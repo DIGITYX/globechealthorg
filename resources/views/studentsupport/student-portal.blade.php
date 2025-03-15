@@ -38,7 +38,7 @@
                                     <form action="{{ route('online-application-data') }}" method="POST" enctype="multipart/form-data">
                                         @csrf
                                         @if (session('success'))
-                                        <div class="alert alert-success text-center">
+                                        <div class="alert alert-success text-center fze tex-capitalize fw-bold">
                                             {{ session('success') }}
                                         </div>
                                         @endif

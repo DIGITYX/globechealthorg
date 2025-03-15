@@ -11,8 +11,15 @@
             </div>
             @endforeach
         </div>
-
-        </section>
+           <div class="row">
+            <div class="col-md-3">
+                ghghghjok
+            </div>
+            <div class="col-md-9">
+                fdfdhgh
+            </div>
+           </div>
+        </section> 
         @section('extracss')
         <style>
             #aboutus .step-1 {

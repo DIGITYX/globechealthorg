@@ -13,7 +13,7 @@
                 background-image: url(" {{ asset('assets/images/step1.jpg') }}");
                 background-repeat: no-repeat;
                 background-size: cover;
-                height: 80%;
+                height: 92%;
           
             }
         </style>

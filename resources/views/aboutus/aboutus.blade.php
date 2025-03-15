@@ -14,7 +14,6 @@
                 background-repeat: no-repeat;
                 background-size: cover;
                 height: 92%;
-          
             }
         </style>
         @endsection

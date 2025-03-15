@@ -12,8 +12,7 @@
             @endforeach
         </div>
         <div class="row py-5 align-items-center" style="background-color: #f9f0c9b0;">
-            <div class="col-md-5 d-flex justify-content-center align-items-center">
-                <div>
+            <div class="col-md-5 d-flex">
                     <div class="pe-2">
                         <img class="ab-style-2" src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">
                         <div class="d-flex justify-content-center align-items-center mt-2">
@@ -27,7 +26,6 @@
                         <img class="ab-style-3" src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">
 
                     </div>
-                </div>
             </div>
             <div class="col-md-7">
                 <h1 class="main-font">About Us- Globe Allied Healthcare Skill Council</h1>

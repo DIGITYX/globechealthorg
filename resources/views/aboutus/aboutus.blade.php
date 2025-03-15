@@ -19,7 +19,9 @@
 
                 </div>
                 <div>
-                    <img class="ab-style-1" src="{{ asset('assets/images/about-img-3.jpg') }}" alt="img4">
+                    <div class="d-flex justify-content-center align-items-center">
+                        <img class="ab-style-1" src="{{ asset('assets/images/about-img-3.jpg') }}" alt="img4">
+                    </div>
                     <img class="ab-style-3" src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">
 
                 </div>

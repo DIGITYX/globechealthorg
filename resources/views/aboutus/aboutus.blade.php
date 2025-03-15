@@ -3,7 +3,7 @@
     <sectionn id="aboutus">
         <div class="container-fluid px-0" style="height: 100vh;">
             <div class="step-1 d-flex justify-content-center align-items-center">
-                <h1 style="color: #1b6f1b; font-size: 50px;">About</h1>
+                <h1 style="color: #1b6f1b; font-size: 80px;">About</h1>
             </div>
             <div style="height: 8%;" class="d-flex justify-content-center align-items-center">
                 <h2>Welcome To Globe Allied Healthcare Skill Counsil</h2>

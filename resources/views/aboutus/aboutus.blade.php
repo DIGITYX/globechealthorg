@@ -15,8 +15,9 @@
             <div class="col-md-4 d-flex">
                 <div class="pe-2">
                     <img class="ab-style-2" src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">
-                    <img class="ab-style-1" src="{{ asset('assets/images/about-img-2.jpg') }}" alt="img3">
-
+                    <div class="d-flex justify-content-center align-items-center">
+                        <img class="ab-style-1" src="{{ asset('assets/images/about-img-2.jpg') }}" alt="img3">
+                    </div>
                 </div>
                 <div>
                     <div class="d-flex justify-content-center align-items-center">

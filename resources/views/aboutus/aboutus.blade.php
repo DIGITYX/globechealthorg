@@ -14,12 +14,15 @@
         <div class="row">
             <div class="col-md-3">
                 <img style="border-radius: 5 10 15 20;" src="{{ asset('assets/images/img1.jpg') }}" alt="img1">
-                <img src="{{ asset('assets/images/img2.jpg') }}" alt="img2">
-                <img src="{{ asset('assets/images/img3.jpg') }}" alt="img3">
-                <img src="{{ asset('assets/images/img4.jpg') }}" alt="img4">
+                <img style="border-radius: 10 15 20  5;" src="{{ asset('assets/images/img2.jpg') }}" alt="img2">
+                <img style="border-radius: 10 15 20  5;" src="{{ asset('assets/images/img3.jpg') }}" alt="img3">
+                <img style="border-radius: 10 15 20  5;" src="{{ asset('assets/images/img4.jpg') }}" alt="img4">
             </div>
             <div class="col-md-9">
-                fdfdhgh
+                <h1>About Us- Globe Allied Healthcare Skill Council</h1>
+                <p>Globe Allied Healthcare Skill Council(GAHSC) is a pioneering<br>
+                    
+                </p>
             </div>
         </div>
         </section>

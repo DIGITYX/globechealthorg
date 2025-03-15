@@ -12,7 +12,7 @@
             @endforeach
         </div>
         <div class="row">
-            <div class="col-md-3 d-flex">
+            <div class="col-md-4 d-flex">
                 <div>
                     <img class="ab-style-2" src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">
                     <img class="ab-style-1" src="{{ asset('assets/images/about-img-2.jpg') }}" alt="img3">
@@ -24,7 +24,7 @@
 
                 </div>
             </div>
-            <div class="col-md-9">
+            <div class="col-md-8">
                 <h1>About Us- Globe Allied Healthcare Skill Council</h1>
                 <p>Globe Allied Healthcare Skill Council(GAHSC) is a pioneering<br>
                     organiation dedicated to the development of healthcare professionals<br>

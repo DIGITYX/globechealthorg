@@ -16,7 +16,7 @@
                 height: 92%;
             }
             .about{
-                background: rgba(red, green, blue, alpha);
+                background: rgba(0, 0, 0, 0.5);
                 padding: 20px;
                 border-radius: 10px;
             }

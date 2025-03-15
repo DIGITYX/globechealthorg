@@ -38,8 +38,9 @@
                                     <form action="{{ route('online-application-data') }}" method="POST" enctype="multipart/form-data">
                                         @csrf
                                         @if (session('success'))
-                                        <div class="alert alert-success text-center fze tex-capitalize fw-bold">
-                                            {{ session('success') }}
+                                        <div class="alert alert-danger fze text-center text-capitalize alert-dismissible fade show" role="alert">
+                                            <strong>{{ session('success') }}</strong>
+                                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                                         </div>
                                         @endif
                                         <div class="row">

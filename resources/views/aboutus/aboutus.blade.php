@@ -11,10 +11,10 @@
         <style>
             #aboutus .step-1 {
                 background-image: url(" {{ asset('assets/images/step1.jpg') }}");
-               height: 100px; 
-               width: 100px;
+               height: 80px; 
+               width: 100%;
             }
         </style>
         @endsection
         <x-Footer />
-</x-DefaultLayout>
+</x-DefaultLayout> 

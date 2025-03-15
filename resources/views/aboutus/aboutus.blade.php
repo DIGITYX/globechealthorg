@@ -3,12 +3,10 @@
     <sectionn id="aboutus">
         <div class="container-fluid px-0" style="height: 100vh;">
             <div class="step-1">
-                <div>
-                    <h1>About</h1>
-                </div>
-                <div>
-                    <h2>Welcome To Globe Allied Healthcare Skill Counsil</h2>
-                </div>
+                <h1>About</h1>
+            </div>
+            <div>
+                <h2>Welcome To Globe Allied Healthcare Skill Counsil</h2>
             </div>
         </div>
         </section>

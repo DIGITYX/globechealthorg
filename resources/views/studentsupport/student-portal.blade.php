@@ -50,20 +50,29 @@
                                             <div class="col-md-12 mb-3">
                                                 <div class="form-floating">
                                                     <input type="text" class="form-control shadow-none main-font fze" id="applicant-name" placeholder="name" name="applicant-name">
-                                                    <label for="applicant-name" class="main-font fze">Applicant Name</label>
+                                                    <label for="applicant-name" class="main-font fze">Applicant's Name</label>
                                                 </div>
+                                                @error('applicant-name')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                             <div class="col me-1">
                                                 <div class="form-floating">
                                                     <input type="text" class="form-control shadow-none main-font fze" id="applicant-father-name" name="applicant-father-name" placeholder="name">
-                                                    <label for="applicant-father-name" class="main-font fze">Father Name</label>
+                                                    <label for="applicant-father-name" class="main-font fze">Father's Name</label>
                                                 </div>
+                                                @error('applicant-father-name')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                             <div class="col ms-1">
                                                 <div class="form-floating">
                                                     <input type="text" class="form-control shadow-none main-font fze" id="applicant-mother-name" name="applicant-mother-name" placeholder="name">
-                                                    <label for="applicant-mother-name" class="main-font fze">Mother Name</label>
+                                                    <label for="applicant-mother-name" class="main-font fze">Mother's Name</label>
                                                 </div>
+                                                @error('applicant-mother-name')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="row my-3">
@@ -72,12 +81,18 @@
                                                     <input type="number" class="form-control shadow-none main-font fze" id="applicant-mobile-number" name="applicant-mobile-number" placeholder="name">
                                                     <label for="applicant-mobile-number" class="main-font fze">Mobile Number</label>
                                                 </div>
+                                                @error('applicant-mobile-number')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                             <div class="col ms-1">
                                                 <div class="form-floating">
                                                     <input type="email" class="form-control shadow-none main-font fze" id="applicant-email-id" name="applicant-email-id" placeholder="name">
                                                     <label for="applicant-email-id" class="main-font fze">Email Id</label>
                                                 </div>
+                                                @error('applicant-email-id')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="row my-3">
@@ -86,6 +101,9 @@
                                                     <input type="number" class="form-control shadow-none main-font fze" id="aadhaar-no" name="applicant-Aadhaar" placeholder="name">
                                                     <label for="aadhaar-no" class="main-font fze">Aadhaar No.</label>
                                                 </div>
+                                                @error('applicant-Aadhaar')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                             <div class="col ms-1">
                                                 <select id="applicant-caste" class="form-select py-3 shadow-none main-font fze" name="applicant-caste">
@@ -96,6 +114,9 @@
                                                     <option class="fze main-font" value="OBC">OBC</option>
                                                     <option class="fze main-font" value="Economically Weaker Section">Economically Weaker Section</option>
                                                 </select>
+                                                @error('applicant-caste')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="row my-3">
@@ -113,6 +134,9 @@
                                                     <input class="form-check-input shadow-none main-font fze" type="radio" name="inlineRadioOptions" id="applicant-Gender" value="Others">
                                                     <label class="form-check-label main-font fze" for="applicant-Gender">Others</label>
                                                 </div>
+                                                @error('inlineRadioOptions')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                             <div class="col ms-1">
                                                 <select id="applicant-religion" class="form-select py-3 shadow-none main-font fze" name="applicant-religion">
@@ -127,6 +151,9 @@
                                                     <option class="fze main-font" value="Jews">Jews</option>
                                                     <option class="fze main-font" value="Others">Others</option>
                                                 </select>
+                                                @error('applicant-religion')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="row my-3">
@@ -136,6 +163,9 @@
                                                     <option class="fze main-font" value="NO">NO</option>
                                                     <option class="fze main-font" value="YES">YES</option>
                                                 </select>
+                                                @error('applicant-physicall')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                             <div class="col ms-1">
                                                 <select id="applicant-BG" class="form-select py-3 shadow-none main-font fze" name="applicant-BG">
@@ -149,6 +179,9 @@
                                                     <option class="fze main-font" value="O+">O+</option>
                                                     <option class="fze main-font" value="O-">O-</option>
                                                 </select>
+                                                @error('applicant-BG')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="row my-3">
@@ -158,6 +191,9 @@
                                                     <option class="fze main-font text-capitalize" value="example">example</option>
                                                     <option class="fze main-font text-capitalize" value="example">example</option>
                                                 </select>
+                                                @error('applicant-CD')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                             <div class="col ms-1">
                                                 <select id="applicant-Nationality" class="form-select py-3 shadow-none main-font fze" name="applicant-Nationality">
@@ -167,6 +203,9 @@
                                                     <option class="fze main-font" value="Nepal">Nepal</option>
                                                     <option class="fze main-font" value="Others">Others</option>
                                                 </select>
+                                                @error('applicant-Nationality')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="row">
@@ -175,6 +214,9 @@
                                                     <textarea class="form-control main-font fze" placeholder="Leave a comment here" id="applicant-address" name="applicant-address" style="height: 100px"></textarea>
                                                     <label for="applicant-address" class="fze main-font">Address</label>
                                                 </div>
+                                                @error('applicant-address')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                         </div>
                                         <button class="btn btn-outline-success fze shadow-none" type="submit">Save & Next</button>

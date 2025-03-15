@@ -35,7 +35,7 @@
                         <div class="col-md-9 h-100">
                             <div class="card h-100 border-0">
                                 <div class="card-body">
-                                    <form id="online-application-form">
+                                    <form action="{{ route('online-application-data') }}" method="POST" enctype="multipart/form-data">
                                         @csrf
                                         <div class="row">
                                             <div class="col-md-12">

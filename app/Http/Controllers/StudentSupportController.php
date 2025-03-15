@@ -86,9 +86,6 @@ class StudentSupportController extends Controller
         ];
 
         OnlineApplication::create($matchData);
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Online application submited successfully!'
-        ]);
+        return back()->with('success', 'Application submitted successfully.');
     }
 }

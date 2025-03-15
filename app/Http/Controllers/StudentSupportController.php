@@ -52,7 +52,7 @@ class StudentSupportController extends Controller
             'applicant-mother-name.required' => 'Please enter your mother name.',
             'applicant-mother-name.min' => 'Please enter your mother full name.',
             'applicant-mobile-number.required' => 'Please enter your mobile number.',
-            'applicant-mobile-number.min' => 'Please enter your 10 digit mobile number.',
+            'applicant-mobile-number.digits' => 'Please enter your 10 digit mobile number.',
             'applicant-mobile-number.numeric' => 'Mobile number should be numeric.',
             'applicant-email-id.required' => 'Please enter your email id.',
             'applicant-email-id.email' => 'Please enter your valid email id.',

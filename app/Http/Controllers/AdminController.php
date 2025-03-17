@@ -742,7 +742,10 @@ class AdminController extends Controller
                 'applicant-blood-grp' => 'required',
                 'applicant-course-department' => 'required',
                 'applicant-nationality' => 'required',
-                'applicant-address' => 'required',
+                'applicant-district' => 'required',
+                'applicant-village' => 'required',
+                'applicant-city' => 'required',
+                'applicant-zip' => 'required',
                 'applicant-dob' => 'required',
                 'applicant-profile-img' => 'required|mimes:png,jpg,jpeg,pdf|max:300',
             ],
@@ -769,8 +772,11 @@ class AdminController extends Controller
                 'applicant-blood-grp.required' => 'Please select student blood group.',
                 'applicant-course-department.required' => 'Please select student course department.',
                 'applicant-nationality.required' => 'Please select student nationality.',
-                'applicant-address.required' => 'Please enter student address.',
-                'applicant-dob.required' => 'Please enter DOB.' ,
+                'applicant-district.required' => 'Please enter student district.',
+                'applicant-village.required' => 'Please enter student village.',
+                'applicant-city.required' => 'Please enter student city.',
+                'applicant-zip.required' => 'Please enter student zip.',
+                'applicant-dob.required' => 'Please enter DOB.',
                 'applicant-profile-img.required' => 'Please upload student profile image.',
                 'applicant-profile-img.mimes' => 'Only png, jpg, jpeg, pdf file is allowed.',
                 'applicant-profile-img.max' => 'File size should not be greater than 300KB.'
@@ -792,11 +798,14 @@ class AdminController extends Controller
             'applicant_blood_grp' => $getData['applicant-blood-grp'],
             'applicant_course_department' => $getData['applicant-course-department'],
             'applicant_nationality' => $getData['applicant-nationality'],
-            'applicant_address' => $getData['applicant-address'],
+            'applicant_district' => $getData['applicant-district'],
+            'applicant_village' => $getData['applicant-village'],
+            'applicant_city' => $getData['applicant-city'],
+            'applicant_zip' => $getData['applicant-zip'],
             'applicant_dob' => $getData['applicant-dob'],
         ];
 
-        if($request->hasFile('applicant-profile-img')){
+        if ($request->hasFile('applicant-profile-img')) {
             $matchData['applicant_profile'] = $request->file('applicant-profile-img')->store('studentdetails', 'public');
         }
 

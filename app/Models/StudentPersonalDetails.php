@@ -25,7 +25,10 @@ class StudentPersonalDetails extends Model
         'applicant_blood_grp',
         'applicant_course_department',
         'applicant_nationality',
-        'applicant_address',
+        'applicant_district',
+        'applicant_village',
+        'applicant_city',
+        'applicant_zip',
         'applicant_dob',
         'applicant_profile'
     ];

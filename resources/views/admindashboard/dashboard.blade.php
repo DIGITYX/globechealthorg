@@ -672,6 +672,7 @@
                                                                         <div class="col-md-6 ps-1">
                                                                             <select id="applicant-session" name="applicant-session" class="form-select shadow-none main-font fze">
                                                                                 <option value="" class="main-font fze text-capitalize">Choose Session</option>
+
                                                                                 @php
                                                                                 $currentYear = Carbon::now()->year;
                                                                                 $years = [];
@@ -680,9 +681,13 @@
                                                                                     $years[]=$year;
                                                                                     }
                                                                                     @endphp
+
+                                                                                    @foreach($years as $year)
                                                                                     <option value="{{ $year }}" class="main-font fze text-capitalize">{{ $year }}</option>
+                                                                                    @endforeach
                                                                             </select>
                                                                         </div>
+
                                                                         <div class="col-md-6 ps-1">
                                                                             <select id="applicant-nationality" name="applicant-nationality" class="form-select shadow-none main-font fze">
                                                                                 <option value="" class="main-font fze text-capitalize">Choose Nationality</option>

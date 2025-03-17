@@ -42,7 +42,7 @@
                 <img style="width: 100%; height:80vh" src="{{ asset('assets/images/about-img-5.jpg') }}" alt="">
             </div>
             <div class=" col-md-6 main-font">
-                <h1 style="font-size:55px" class="fw-bold">Our Mission</h1>
+                <h1 style="font-size:55px ms-4" class="fw-bold">Our Mission</h1>
                 <p style="background-color: #FEBCBD;">Lorem ipsum dolor sit amet, consectetur<br>
                     adipisicing elit. Aliquid tenetur repudiandae incidunt<br>
                     error adipisci earum quia ratione ducimus, id dignissimos?

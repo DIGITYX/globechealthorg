@@ -1862,7 +1862,7 @@
                         '<p class="text-center fw-bold my-3 fze-1 main-font">No content found.</p>';
 
                     $('#id-card-view-data-show').html(content);
-                }).fail(() => alert('An error occurred while fetching data.'));
+                }).fail(() => alert('An error occurred while fetching id card data.'));
             }
 
             setTimeout(() => {

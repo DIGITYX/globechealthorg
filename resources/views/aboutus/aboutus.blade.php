@@ -50,8 +50,8 @@
             </div>
         </div>
         <div class="row align-items-center" style="background-color: #f9f0c9b0;">
-            <div class=" col-md-6 main-font">
-                <h1 style="margin-bottom: 144px;" class="fw-bold ms-4 fze-5">Our Vission</h1>
+            <div class=" col-md-6 main-font ps-4 pe-2">
+                <h1 style="margin-bottom: 144px;" class="fw-bold fze-5">Our Vission</h1>
                 <p class=" fw-bold py-3 ps-5 fze-3" style="background-color: #FEBCBD; border-radius: 0px 80px 80px 80px;">Lorem ipsum dolor sit amet, consectetur<br>
                     adipisicing elit. Aliquid tenetur repudiandae incidunt<br>
                     error adipisci earum quia ratione ducimus, id dignissimos?

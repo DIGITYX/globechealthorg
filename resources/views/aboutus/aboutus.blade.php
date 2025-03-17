@@ -71,7 +71,7 @@
             </div>
             <div class="col-md-4"></div>
             <div class="col-md-4"></div>
-            <div class="col-md-8" style="background-color: #FCE789;">
+            <div class="col-md-8" style="background-color: #FCE789; margin-top: 25px">
                 <h1>Practial Exposure</h1>
                 <p>Hands-on Training i well equipped labs and hospital</p>
             </div>

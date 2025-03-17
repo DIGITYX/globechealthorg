@@ -553,7 +553,7 @@
                                                         </div>
                                                         <div class="col-md-9 ps-2">
                                                             <div class="personal-details-form">
-                                                                <form id="personal-details-form-show" action="{{ route('add-student-personal-details') }}" method="POST" enctype="multipart/form-data" class="pt-2">
+                                                                <form id="personal-details-form-show" enctype="multipart/form-data" class="pt-2">
                                                                     @csrf
                                                                     <div class="row">
                                                                         <div class="personal-details-form-show-result"></div>
@@ -2632,16 +2632,21 @@
                 let applicantPhysical = $('#personal-details-form-show #applicant-physicallychallenged').val();
                 let applicantBloodGrp = $('#personal-details-form-show #applicant-blood-grp').val();
                 let applicantCourseDepartment = $('#personal-details-form-show #applicant-course-department').val();
+                let applicantCourse = $('#personal-details-form-show #applicant-course').val();
+                let applicantMonth = $('#personal-details-form-show #applicant-months').val();
+                let applicantSession = $('#personal-details-form-show #applicant-session').val();
                 let applicantNationality = $('#personal-details-form-show #applicant-nationality').val();
                 let applicantDistrict = $('#personal-details-form-show #applicant-district').val();
                 let applicantVillage = $('#personal-details-form-show #applicant-village').val();
                 let applicantCity = $('#personal-details-form-show #applicant-city').val();
                 let applicantZip = $('#personal-details-form-show #applicant-zip').val();
+                let applicantPost = $('#personal-details-form-show #applicant-post').val();
+                let applicantState = $('#personal-details-form-show #applicant-state').val();
                 let applicantDob = $('#personal-details-form-show #applicant-dob').val();
                 let applicantProfile = $('#personal-details-form-show #applicant-profile-img')[0].files[0];
                 let formData = new FormData(this);
 
-                if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantDistrict == "" || applicantVillage == "" || applicantCity == "" || applicantZip == "" || applicantDob == "" || !applicantProfile) {
+                if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantCourse == "" || applicantMonth == "" || applicantSession == "" || applicantNationality == "" || applicantDistrict == "" || applicantVillage == "" || applicantCity == "" || applicantZip == "" || applicantDob == "" || applicantPost == "" || applicantState == "" || !applicantProfile) {
                     $('#personal-details-form-show .personal-details-form-show-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">

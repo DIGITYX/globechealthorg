@@ -97,7 +97,7 @@
             color: #1B6F1B;
         }
 
-        .content-center{
+        .content-center {
             display: flex;
             justify-content: center;
             align-items: center;

@@ -702,10 +702,16 @@
                                                                                 <input type="date" class="form-control shadow-none main-font" id="applicant-dob" name="applicant-dob" aria-describedby="dob">
                                                                             </div>
                                                                         </div>
-                                                                        <div class="col-md-12 ps-1 mb-2">
+                                                                        <div class="col-md-6 ps-1 mb-2">
                                                                             <div class="input-group">
                                                                                 <span class="input-group-text main-font fze" id="profile">Profile</span>
                                                                                 <input type="file" class="form-control shadow-none main-font" id="applicant-profile-img" name="applicant-profile-img" aria-describedby="profile">
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-6 ps-1 mb-2">
+                                                                            <div class="input-group">
+                                                                                <span class="input-group-text main-font fze" id="applicantAadhaar">Aadhaar</span>
+                                                                                <input type="file" class="form-control shadow-none main-font" id="applicant-aadhaar-img" name="applicant-aadhaar-img" aria-describedby="applicantAadhaar">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-md-12 ps-1">
@@ -2643,9 +2649,10 @@
                 let applicantState = $('#personal-details-form-show #applicant-state').val();
                 let applicantDob = $('#personal-details-form-show #applicant-dob').val();
                 let applicantProfile = $('#personal-details-form-show #applicant-profile-img')[0].files[0];
+                let applicantAADHAR = $('#personal-details-form-show #applicant-aadhaar-img')[0].files[0];
                 let formData = new FormData(this);
 
-                if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantCourse == "" || applicantMonth == "" || applicantSession == "" || applicantNationality == "" || applicantDistrict == "" || applicantVillage == "" || applicantCity == "" || applicantZip == "" || applicantDob == "" || applicantPost == "" || applicantState == "" || !applicantProfile) {
+                if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantCourse == "" || applicantMonth == "" || applicantSession == "" || applicantNationality == "" || applicantDistrict == "" || applicantVillage == "" || applicantCity == "" || applicantZip == "" || applicantDob == "" || applicantPost == "" || applicantState == "" || !applicantProfile || !applicantAADHAR) {
                     $('#personal-details-form-show .personal-details-form-show-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">

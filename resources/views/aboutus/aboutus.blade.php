@@ -62,7 +62,7 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-md-12">
+            <div class="col-md-12 justify-content-center">
                 <h1>Why choose us</h1>
             </div>
             <div class="col-md-8">

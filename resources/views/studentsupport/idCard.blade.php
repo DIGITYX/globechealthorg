@@ -64,7 +64,7 @@
                         $studentName = strtoupper($StudentDetails->applicant_first_name . ' ' . $StudentDetails->applicant_last_name);
                         @endphp
                         <div class="me-2">
-                            <img class="qr-code" src="https://quickchart.io/qr?text=NAME: {{ $studentName }}, ENROLLMENTNO: {{ $StudentDetails->applicant_enrollment_no }}, DOB: {{ $dob }}, INSTITUTE NAME: GLOBE ALLIED HEALTHCARE SKILL COUNCIL" alt="QR">
+                            <img class="qr-code" src="https://quickchart.io/qr?text=NAME: {{ $studentName }}, ENROLLMENTNO: {{ $StudentDetails->applicant_enrollment_no }}, DOB: {{ $dob }}, ISSUE DATE: {{ $issue_date }}, VALID UPTO: DUE" alt="QR">
                         </div>
                         <div class="d-flex align-items-center">
                             <div class="me-2">

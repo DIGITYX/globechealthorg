@@ -72,7 +72,7 @@
             <div class="col-md-4"></div>
             <div class="col-md-4"></div>
             <div class="col-md-8" style="background-color: #FCE789; margin-top: 25px">
-                <h1><i class="fa-solid fa-circle-chevron-down"></i></h1>
+                <h1><i class="fa-solid fa-circle-chevron-down"></i>Pratical Exposure</h1>
                 <p>Hands-on Training i well equipped labs and hospital</p>
             </div>
             <div class="col-md-8" style="background-color: #FCE789; margin-top: 25px">

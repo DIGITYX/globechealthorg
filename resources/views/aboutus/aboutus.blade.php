@@ -27,8 +27,8 @@
                 </div>
             </div>
             <div class="col-md-8 ps-5">
-                <h1 class="main-font fw-bold text-capitalize mb-3" style="font-size: 5vh;">About Us- Globe Allied Healthcare Skill Council</h1>
-                <p class="main-font">Globe Allied Healthcare Skill Council(GAHSC) is a pioneering<br>
+                <h1 class="main-font fw-bold text-capitalize mb-4" style="font-size: 5vh;">About Us- Globe Allied Healthcare Skill Council</h1>
+                <p class="main-font fw-bold fze-1">Globe Allied Healthcare Skill Council(GAHSC) is a pioneering<br>
                     organiation dedicated to the development of healthcare professionals<br>
                     through innovative training and skill development programs. Our mission<br>
                     is to empower healthcare professionals with the skills and knowledge <br>

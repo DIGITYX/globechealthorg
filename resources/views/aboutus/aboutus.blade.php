@@ -36,11 +36,11 @@
                 </p>
             </div>
         </div>
-        <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex justify-content-between align-items-center" style="background-color: #F9F0C9;">
             <div>
                 <img style="width: 70vh; height:80vh" src="{{ asset('assets/images/about-img-5.jpg') }}" alt="">
             </div>
-            <div class="main-font" style="background-color: #F9F0C9;">
+            <div class="main-font">
                 <h1 style="font-size:55px" class="fw-bold">Our Mission</h1>
                 <p>Lorem ipsum dolor sit amet, consectetur<br>
                     adipisicing elit. Aliquid tenetur repudiandae incidunt<br>

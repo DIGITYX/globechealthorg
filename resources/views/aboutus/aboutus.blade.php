@@ -35,7 +35,7 @@
                     required to deliver high-quality patient care<br>
                 </p>
             </div>
-            <div style="height: 50px; background-color: #FEBCBD; margin-top: 15px;"></div>
+            <div style="height: 60px; background-color: #FEBCBD; margin-top: 15px;"></div>
         </div>
         <div class="row align-items-center" style="background-color: #f9f0c9b0;">
             <div class="col-md-6 overflow-hidden">

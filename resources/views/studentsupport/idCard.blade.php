@@ -73,7 +73,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center text-capitalize font-500 mb-1 fw-bold" style="margin-top: 100px;">
+                    <div class="d-flex align-items-center text-capitalize font-500 mb-1 fw-bold" style="margin-top: 90px;">
                         <div style="width: 30%;">
                             <p class="main-font">Head Office Address</p>
                         </div>

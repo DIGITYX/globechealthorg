@@ -24,7 +24,6 @@
                         <img class="ab-style-1" src="{{ asset('assets/images/about-img-3.jpg') }}" alt="img4">
                     </div>
                     <img class="ab-style-3" src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">
-
                 </div>
             </div>
             <div class="col-md-7">
@@ -34,6 +33,18 @@
                     through innovative training and skill development programs. Our mission<br>
                     is to empower healthcare professionals with the skills and knowledge <br>
                     required to deliver high-quality patient care<br>
+                </p>
+            </div>
+        </div>
+        <div>
+            <div>
+                <img src="" alt="">
+            </div>
+            <div>
+                <h1>Our Mission</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur
+                    adipisicing elit. Aliquid tenetur repudiandae incidunt
+                    error adipisci earum quia ratione ducimus, id dignissimos?
                 </p>
             </div>
         </div>
@@ -63,7 +74,6 @@
                 height: 35vh;
                 width: 35vh;
                 border-radius: 0px 90px 90px 90px;
-
             }
         </style>
         @endsection

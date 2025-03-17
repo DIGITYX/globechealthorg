@@ -38,7 +38,7 @@
         </div>
         <div>
             <div>
-                <img src="" alt="">
+                <img src="{{ asset('assets/images/about-img-5.jpg') }}" alt="">
             </div>
             <div>
                 <h1>Our Mission</h1>

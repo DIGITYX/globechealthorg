@@ -63,7 +63,7 @@
         </div>
         <div class="row main-font">
             <div class="col-md-12">
-                <h1 class="text-center fw-bold" style="text-decoration: underline; font-size: 65px;">Why choose us</h1>
+                <h1 class="text-center fw-bold" style="border: 1px solid #1B6F1A; font-size: 55px; ">Why choose us</h1>
             </div>
             <div class="col-md-8">
                 <h1>Insdustry-Oriented-Training</h1>

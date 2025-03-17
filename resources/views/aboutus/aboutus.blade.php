@@ -43,7 +43,7 @@
             </div>
             <div class=" col-md-6 main-font ps-4">
                 <h1 style="margin-bottom: 144px;" class="fw-bold fze-5">Our Mission</h1>
-                <p class=" fw-bold p-3 fze-3" style="background-color: #FEBCBD; border-radius: 0px 80px 80px 80px;">Lorem ipsum dolor sit amet, consectetur<br>
+                <p class=" fw-bold py-3 ps-5 fze-3" style="background-color: #FEBCBD; border-radius: 0px 80px 80px 80px;">Lorem ipsum dolor sit amet, consectetur<br>
                     adipisicing elit. Aliquid tenetur repudiandae incidunt<br>
                     error adipisci earum quia ratione ducimus, id dignissimos?
                 </p>

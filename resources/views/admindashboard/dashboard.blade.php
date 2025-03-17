@@ -653,23 +653,6 @@
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <select id="applicant-months" name="applicant-months" class="form-select shadow-none main-font fze">
-                                                                                <option value="" class="main-font fze text-capitalize">Choose Months</option>
-                                                                                <option value="January" class="main-font fze text-capitalize">January</option>
-                                                                                <option value="February" class="main-font fze text-capitalize">February</option>
-                                                                                <option value="March" class="main-font fze text-capitalize">March</option>
-                                                                                <option value="April" class="main-font fze text-capitalize">April</option>
-                                                                                <option value="May" class="main-font fze text-capitalize">May</option>
-                                                                                <option value="June" class="main-font fze text-capitalize">June</option>
-                                                                                <option value="July" class="main-font fze text-capitalize">July</option>
-                                                                                <option value="August" class="main-font fze text-capitalize">August</option>
-                                                                                <option value="September" class="main-font fze text-capitalize">September</option>
-                                                                                <option value="October" class="main-font fze text-capitalize">October</option>
-                                                                                <option value="November" class="main-font fze text-capitalize">November</option>
-                                                                                <option value="December" class="main-font fze text-capitalize">December</option>
-                                                                            </select>
-                                                                        </div>
-                                                                        <div class="col-md-6 ps-1">
                                                                             <select id="applicant-session" name="applicant-session" class="form-select shadow-none main-font fze">
                                                                                 <option value="" class="main-font fze text-capitalize">Choose Session</option>
 
@@ -687,7 +670,23 @@
                                                                                     @endforeach
                                                                             </select>
                                                                         </div>
-
+                                                                        <div class="col-md-6 ps-1">
+                                                                            <select id="applicant-months" name="applicant-months" class="form-select shadow-none main-font fze">
+                                                                                <option value="" class="main-font fze text-capitalize">Choose Months</option>
+                                                                                <option value="January" class="main-font fze text-capitalize">January</option>
+                                                                                <option value="February" class="main-font fze text-capitalize">February</option>
+                                                                                <option value="March" class="main-font fze text-capitalize">March</option>
+                                                                                <option value="April" class="main-font fze text-capitalize">April</option>
+                                                                                <option value="May" class="main-font fze text-capitalize">May</option>
+                                                                                <option value="June" class="main-font fze text-capitalize">June</option>
+                                                                                <option value="July" class="main-font fze text-capitalize">July</option>
+                                                                                <option value="August" class="main-font fze text-capitalize">August</option>
+                                                                                <option value="September" class="main-font fze text-capitalize">September</option>
+                                                                                <option value="October" class="main-font fze text-capitalize">October</option>
+                                                                                <option value="November" class="main-font fze text-capitalize">November</option>
+                                                                                <option value="December" class="main-font fze text-capitalize">December</option>
+                                                                            </select>
+                                                                        </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <select id="applicant-nationality" name="applicant-nationality" class="form-select shadow-none main-font fze">
                                                                                 <option value="" class="main-font fze text-capitalize">Choose Nationality</option>

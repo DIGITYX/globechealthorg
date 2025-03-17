@@ -37,11 +37,11 @@
             </div>
             <div style="height: 50px; background-color: #FEBCBD; margin-top: 10px;"></div>
         </div>
-        <div class="d-flex align-items-center" style="background-color: #f9f0c9b0;">
-            <div>
+        <div class="row align-items-center" style="background-color: #f9f0c9b0;">
+            <div class="col-md-6">
                 <img class="mt-5" style="width: 70vh; height:80vh" src="{{ asset('assets/images/about-img-5.jpg') }}" alt="">
             </div>
-            <div class="main-font">
+            <div class=" col-md-6 main-font">
                 <h1 style="font-size:55px" class="fw-bold">Our Mission</h1>
                 <p>Lorem ipsum dolor sit amet, consectetur<br>
                     adipisicing elit. Aliquid tenetur repudiandae incidunt<br>

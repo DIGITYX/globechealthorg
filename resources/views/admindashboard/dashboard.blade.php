@@ -711,7 +711,7 @@
                                                                         <div class="col-md-6 ps-1 mb-2">
                                                                             <div class="input-group">
                                                                                 <span class="input-group-text main-font fze" id="applicantAadhaar">Aadhaar</span>
-                                                                                <input type="file" class="form-control shadow-none main-font" id="applicant-aadhaar-img" name="applicant-aadhaar-img" aria-describedby="applicantAadhaar">
+                                                                                <input type="file" class="form-control shadow-none main-font" id="applicant-aadhaar-img" accept=".pdf" name="applicant-aadhaar-img" aria-describedby="applicantAadhaar">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-md-12 ps-1">

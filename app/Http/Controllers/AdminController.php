@@ -750,10 +750,10 @@ class AdminController extends Controller
                 'applicant-district' => 'required',
                 'applicant-state' => 'required',
                 'applicant-city' => 'required',
-                'applicant-zip' => 'required',
+                'applicant-zip' => 'required|digits:6',
                 'applicant-dob' => 'required',
                 'applicant-profile-img' => 'required|mimes:png,jpg,jpeg,pdf|max:300',
-                'applicant-aadhaar-img' => 'required|mimes:png,jpg,jpeg,pdf|max:300',
+                'applicant-aadhaar-img' => 'required|mimes:pdf',
             ],
             [
                 'applicant-first-name.required' => 'Please enter students first name.',
@@ -788,13 +788,13 @@ class AdminController extends Controller
                 'applicant-state.required' => 'Please enter student state.',
                 'applicant-city.required' => 'Please enter student city.',
                 'applicant-zip.required' => 'Please enter student zip.',
+                'applicant-zip.digits' => 'Pin code must be 6 digits long.',
                 'applicant-dob.required' => 'Please enter DOB.',
                 'applicant-profile-img.required' => 'Please upload student profile image.',
                 'applicant-profile-img.mimes' => 'Only png, jpg, jpeg, pdf file is allowed.',
                 'applicant-profile-img.max' => 'File size should not be greater than 300KB.',
                 'applicant-aadhaar-img.required' => 'Please upload student aadhaar.',
-                'applicant-aadhaar-img.mimes' => 'Only png, jpg, jpeg, pdf file is allowed.',
-                'applicant-aadhaar-img.max' => 'File size should not be greater than 300KB.'
+                'applicant-aadhaar-img.mimes' => 'Only pdf file is allowed.',
             ]
         );
 

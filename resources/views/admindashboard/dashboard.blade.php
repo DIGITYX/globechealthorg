@@ -708,7 +708,7 @@
                                                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="State" aria-label="State" id="applicant-state" name="applicant-state">
                                                                                 </div>
                                                                                 <div class="col-md-4">
-                                                                                    <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize float-end mt-2">save & next</button>
+                                                                                    <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize w-100 mt-2">save & next</button>
                                                                                 </div>
                                                                             </div>
                                                                         </div>

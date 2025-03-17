@@ -43,7 +43,7 @@
                         <div style="width: 60%;">
                             <ul class="ps-0">
                                 <li class="text-capitalize main-font font-500 mb-1 fw-bold mt-5" style="font-size: 20px;">{{ $StudentDetails->applicant_first_name }} {{ $StudentDetails->applicant_last_name }}</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">446998762</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_enrollment_no }}</li>
                                 @php
                                 $dob = date('d-m-Y', strtotime($StudentDetails->applicant_dob));
                                 @endphp

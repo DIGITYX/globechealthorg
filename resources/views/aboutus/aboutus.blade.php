@@ -42,9 +42,9 @@
             </div>
             <div>
                 <h1>Our Mission</h1>
-                <p>Lorem ipsum dolor sit amet, consectetur
-                    adipisicing elit. Aliquid tenetur repudiandae incidunt
-                    error adipisci earum quia ratione ducimus, id dignissimos?
+                <p>Lorem ipsum dolor sit amet, consectetur<br>
+                    adipisicing elit. Aliquid tenetur repudiandae incidunt<br>
+                    error adipisci earum quia ratione ducimus, id dignissimos?<br>
                 </p>
             </div>
         </div>

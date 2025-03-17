@@ -210,13 +210,20 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-md-12 mb-3">
-                                                <div class="form-floating">
-                                                    <textarea class="form-control main-font fze shadow-none" placeholder="Leave a comment here" id="applicant-address" name="applicant-address" style="height: 100px">{{ old('applicant-address') }}</textarea>
-                                                    <label for="applicant-address" class="fze main-font">Address</label>
+                                                <div class="row">
+                                                    <div class="col pe-1">
+                                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="District" aria-label="District" id="online-applicant-district" name="online-applicant-district">
+                                                    </div>
+                                                    <div class="col pe-1">
+                                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="Village" aria-label="Village" id="online-applicant-village" name="online-applicant-village">
+                                                    </div>
+                                                    <div class="col pe-1">
+                                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="City" aria-label="City" id="online-applicant-city" name="online-applicant-city">
+                                                    </div>
+                                                    <div class="col">
+                                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="Zip" aria-label="Zip" id="online-applicant-zip" name="online-applicant-zip">
+                                                    </div>
                                                 </div>
-                                                @error('applicant-address')
-                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
-                                                @enderror
                                             </div>
                                         </div>
                                         <button class="btn btn-outline-success fze shadow-none" type="submit">Save & Next</button>

@@ -28,6 +28,10 @@
                                             <div class="circle">4</div>
                                             <span class="main-font text-capitalize">Payment Details</span>
                                         </div>
+                                        <div class="step rounded-2">
+                                            <div class="circle">5</div>
+                                            <span class="main-font text-capitalize">status check</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

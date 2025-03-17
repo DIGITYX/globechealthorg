@@ -89,7 +89,7 @@
                 <h1>Placement Support<i class="fa-solid fa-circle-check"></i></h1>
                 <p>Guidence for opportunites in industry</p>
             </div>
-            <div class="col-md-4" style="background-color: #FCE789;"></div>
+            <div class="col-md-4" style="background-color: #FCE789; margin-top: 25px;"></div>
 
         </div>
 

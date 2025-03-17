@@ -95,8 +95,8 @@
             <h1 class="main-font text-center" style="border-bottom: 8px solid #1B6F1A; font-size: 55px;">Our Courses</h1>
         </div>
         </section>
-        @section('extracss')
-          
+        @section('extrajscdns')
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
         @endsection
         @section('extracss')
         <style>

@@ -689,28 +689,30 @@
                                                                         </div>
                                                                         <div class="col-md-12 ps-1">
                                                                             <div class="row">
-                                                                                <div class="col pe-1">
+                                                                                <div class="col-md-3 pe-1">
                                                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Village" aria-label="Village" id="applicant-village" name="applicant-village">
                                                                                 </div>
-                                                                                <div class="col pe-1">
+                                                                                <div class="col-md-3 pe-1">
                                                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Post" aria-label="Post" id="applicant-post" name="applicant-post">
                                                                                 </div>
-                                                                                <div class="col pe-1">
+                                                                                <div class="col-md-3 pe-1">
                                                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="City" aria-label="City" id="applicant-city" name="applicant-city">
                                                                                 </div>
-                                                                                <div class="col pe-1">
+                                                                                <div class="col-md-3 pe-1">
                                                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="District" aria-label="District" id="applicant-district" name="applicant-district">
                                                                                 </div>
-                                                                                <div class="col pe-1">
+                                                                                <div class="col-md-4 pe-1">
                                                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Pin" aria-label="Zip" id="applicant-zip" name="applicant-zip">
                                                                                 </div>
-                                                                                <div class="col">
+                                                                                <div class="col-md-4">
                                                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="State" aria-label="State" id="applicant-state" name="applicant-state">
+                                                                                </div>
+                                                                                <div class="col-md-4">
+                                                                                    <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize w-100 mt-2">save & next</button>
                                                                                 </div>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize float-end mt-2">save & next</button>
                                                                 </form>
                                                             </div>
                                                             <div class="academic-details-form">

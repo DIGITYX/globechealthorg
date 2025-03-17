@@ -85,11 +85,11 @@
             <div class="col-md-4"></div>
             <div class="col-md-4"></div>
             <div class="col-md-8 py-3" style="background-color: #FCE789;">
-                <h1>Recognized <i class="fa-solid fa-circle-chevron-down text-center"></i></h1>
+                <h1>Recognized <i class="fa-solid fa-circle-chevron-down text-success"></i></h1>
                 <p>Enhencing employability and career prospects</p>
             </div>
             <div class="col-md-8 my-5 py-3" style="background-color: #FCE789;">
-                <h1>Placement Support<i class="fa-solid fa-circle-chevron-down text-center"></i></h1>
+                <h1>Placement Support<i class="fa-solid fa-circle-chevron-down text-success"></i></h1>
                 <p>Guidence for opportunites in industry</p>
             </div>
             <div class="col-md-4"></div>

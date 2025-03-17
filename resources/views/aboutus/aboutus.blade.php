@@ -69,27 +69,27 @@
                 </center>
             </div>
             <div class="col-md-8 my-5 py-3" style="background-color: #FCE789;">
-                <h1 class="text-center fze-4 fw-bold">Insdustry-Oriented-Training<i class="fa-solid fa-circle-chevron-down text-success ms-2"></i></h1>
+                <h1 class="text-center fze-5 fw-bold">Insdustry-Oriented-Training<i class="fa-solid fa-circle-chevron-down text-success ms-2"></i></h1>
                 <p>Curriculam aligned with insdustry standards.</p>
             </div>
             <div class="col-md-4"></div>
             <div class="col-md-4"></div>
             <div class="col-md-8 mb-5 py-3" style="background-color: #FCE789;">
-                <h1 class="text-center"><i class="fa-solid fa-circle-chevron-down text-success"></i>Pratical Exposure</h1>
+                <h1 class="text-center fze-5 fw-bold"><i class="fa-solid fa-circle-chevron-down text-success"></i>Pratical Exposure</h1>
                 <p>Hands-on Training i well equipped labs and hospital</p>
             </div>
             <div class="col-md-8 mb-5 py-3" style="background-color: #FCE789;">
-                <h1><i class="fa-solid fa-circle-chevron-down text-success"></i>Expert Faculty</h1>
+                <h1 class="text-center fze-5 fw-bold"><i class="fa-solid fa-circle-chevron-down text-success"></i>Expert Faculty</h1>
                 <p>Experienced proffesinal with industry experience</p>
             </div>
             <div class="col-md-4"></div>
             <div class="col-md-4"></div>
             <div class="col-md-8 py-3" style="background-color: #FCE789;">
-                <h1>Recognized <i class="fa-solid fa-circle-chevron-down text-success"></i></h1>
+                <h1 class="text-center fze-5 fw-bold">Recognized <i class="fa-solid fa-circle-chevron-down text-success"></i></h1>
                 <p>Enhencing employability and career prospects</p>
             </div>
             <div class="col-md-8 my-5 py-3" style="background-color: #FCE789;">
-                <h1>Placement Support<i class="fa-solid fa-circle-chevron-down text-success"></i></h1>
+                <h1 class="text-center fze-5 fw-bold">Placement Support<i class="fa-solid fa-circle-chevron-down text-success"></i></h1>
                 <p>Guidence for opportunites in industry</p>
             </div>
             <div class="col-md-4"></div>

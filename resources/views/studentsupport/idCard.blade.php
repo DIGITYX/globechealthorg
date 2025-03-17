@@ -59,7 +59,7 @@
                             </ul>
                         </div>
                     </div>
-                    <div class="d-flex justify-content-between px-5 align-items-center mt-3">
+                    <div class="d-flex justify-content-evenly px-5 align-items-center mt-3">
                         <div class="me-2">
                             <img class="qr-code" src="https://quickchart.io/qr?text=Name:{{ $StudentDetails->applicant_first_name }} {{ $StudentDetails->applicant_last_name }},Enrollment-no:{{ $StudentDetails->applicant_enrollment_no }}" alt="stamp-img">
                         </div>

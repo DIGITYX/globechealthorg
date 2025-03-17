@@ -61,6 +61,37 @@
                 <img style="width: 95%; height:50vh; object-fit: cover;" src="{{ asset('assets/images/img-6.jpg') }}" alt="">
             </div>
         </div>
+        <div class="row">
+            <div class="col-md-12">
+                <h1 class="text-center">Why choose us</h1>
+            </div>
+            <div class="col-md-8">
+                <h1>Insdustry-Oriented-Training</h1>
+                <p>Curriculam aligned with insdustry standards.</p>
+            </div>
+            <div class="col-md-4"></div>
+            <div class="col-md-8"></div>
+            <div class="col-md-4">
+                <h1>Practial Exposure</h1>
+                <p>Hands-on Training i well equipped labs and hospital</p>
+            </div>
+            <div class="col-md-8">
+                <h1>Expert Faculty</h1>
+                <p>Experienced proffesinal with industry experience</p>
+            </div>
+            <div class="col-md-4"></div>
+            <div class="col-md-8"></div>
+            <div class="col-md-4">
+                <h1>Recognized Certification</h1>
+                <p>Enhencing employability and career prospects</p>
+            </div>
+            <div class="col-md-8">
+                <h1>Placement Support</h1>
+                <p>Guidence for opportunites in industry</p>
+            </div>
+            <div class="col-md-4"></div>
+            
+        </div>
 
         </section>
         @section('extracss')

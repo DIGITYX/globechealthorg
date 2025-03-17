@@ -41,7 +41,7 @@
             <div class="col-md-6 overflow-hidden">
                 <img style="width: 100%; height:80vh; object-fit: cover;" src="{{ asset('assets/images/about-img-5.jpg') }}" alt="">
             </div>
-            <div class=" col-md-6 main-font ps-4">
+            <div class=" col-md-6 main-font px-4">
                 <h1 style="margin-bottom: 144px;" class="fw-bold fze-5">Our Mission</h1>
                 <p class=" fw-bold py-3 ps-5 fze-3" style="background-color: #FEBCBD; border-radius: 0px 80px 80px 80px;">Lorem ipsum dolor sit amet, consectetur<br>
                     adipisicing elit. Aliquid tenetur repudiandae incidunt<br>

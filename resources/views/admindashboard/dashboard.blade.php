@@ -674,7 +674,7 @@
                                                                                 <option value="" class="main-font fze text-capitalize">Choose Session</option>
 
                                                                                 @php
-                                                                                $currentYear = Carbon::now()->year;
+                                                                                $currentYear = \Carbon\Carbon::now()->year;
                                                                                 $years = [];
 
                                                                                 for ($year = 2022; $year <= $currentYear; $year++) {

@@ -68,7 +68,7 @@
                     <div style="height: 1vh; width: 35%; background-color: #1B6F1A;"></div>
                 </center>
             </div>
-            <div class="col-md-8" style="background-color: #FCE789; margin-top: 25px;">
+            <div class="col-md-8 mt-5" style="background-color: #FCE789;">
                 <h1>Insdustry-Oriented-Training<i class="fa-solid fa-circle-chevron-down"></i></h1>
                 <p>Curriculam aligned with insdustry standards.</p>
             </div>

@@ -56,7 +56,16 @@
                     adipisicing elit. Aliquid tenetur repudiandae incidunt<br>
                     error adipisci earum quia ratione ducimus, id dignissimos?
                 </p>
-            </div>
+            </div>```php
+@foreach($headline as $line)
+    @php
+        \Log::info('Rendering headline: ' . $line->landing_headline);
+    @endphp
+    <div style="height: 8%; background-color: #1b6f1b; color: white;" class="d-flex justify-content-center align-items-center">
+        <h2 class="fw-bold text-uppercase fze-4">{{ $line->landing_headline }}</h2>
+    </div>
+@endforeach
+```
             <div class="col-md-6 overflow-hidden">
                 <img style="width: 100%; height:80vh; object-fit: cover;" src="{{ asset('assets/images/about-img-5.jpg') }}" alt="">
             </div>

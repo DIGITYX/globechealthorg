@@ -37,7 +37,7 @@
             </div>
             <div style="height: 50px; background-color: #FEBCBD; margin-top: 10px;"></div>
         </div>
-        <div class="d-flex justify-content-between align-items-center" style="background-color: #f9f0c9b0;">
+        <div class="d-flex align-items-center" style="background-color: #f9f0c9b0;">
             <div>
                 <img class="mt-5" style="width: 70vh; height:80vh" src="{{ asset('assets/images/about-img-5.jpg') }}" alt="">
             </div>

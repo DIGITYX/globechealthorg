@@ -43,7 +43,7 @@
             </div>
             <div class=" col-md-6 main-font">
                 <h1 style="font-size:55px" class="fw-bold ms-5">Our Mission</h1>
-                <p class="ms-3 text-cednter fw-bold p-3" style="background-color: #FEBCBD; height: 20vh; width: 55vh; border-radius: 0px 80px 80px 80px; font-size: 15px;">Lorem ipsum dolor sit amet, consectetur<br>
+                <p class="ms-3 text-cednter fw-bold p-5" style="background-color: #FEBCBD; height: 20vh; width: 55vh; border-radius: 0px 80px 80px 80px; font-size: 15px;">Lorem ipsum dolor sit amet, consectetur<br>
                     adipisicing elit. Aliquid tenetur repudiandae incidunt<br>
                     error adipisci earum quia ratione ducimus, id dignissimos?
                 </p>

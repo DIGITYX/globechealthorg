@@ -61,7 +61,7 @@
                 <img style="width: 95%; height:50vh; object-fit: cover;" src="{{ asset('assets/images/img-6.jpg') }}" alt="">
             </div>
         </div>
-        <div class="row">
+        <div class="row main-font">
             <div class="col-md-12">
                 <h1 class="text-center">Why choose us</h1>
             </div>

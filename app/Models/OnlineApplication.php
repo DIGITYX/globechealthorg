@@ -12,6 +12,7 @@ class OnlineApplication extends Model
     public $timestamps = false;
     protected $fillable = [
         'online_applicant_name',
+        'online_applicant_enrollment_no',
         'online_applicant_father_name',
         'online_applicant_mother_name',
         'online_applicant_mobile_no',

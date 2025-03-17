@@ -61,6 +61,9 @@
                     </div>
                     <div class="d-flex justify-content-center ps-5 align-items-center mt-3">
                         <div class="me-2">
+                            <img class="qr-code" src="https://quickchart.io/qr?text=Name:{{ $StudentDetails->applicant_first_name }} {{ $StudentDetails->applicant_last_name }},Enrollment-no:{{ $StudentDetails->applicant_enrollment_no }}" alt="stamp-img">
+                        </div>
+                        <div class="me-2">
                             <img class="stamp-img" src="{{ asset('assets/images/stamp.png') }}" alt="stamp-img">
                         </div>
                         <div class="ms-1">
@@ -112,6 +115,10 @@
         }
 
         #student-id-card .sign-img {
+            height: 50px;
+            width: 100px;
+        }
+        #student-id-card .qr-code {
             height: 50px;
             width: 100px;
         }

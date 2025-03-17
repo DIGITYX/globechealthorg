@@ -59,16 +59,18 @@
                             </ul>
                         </div>
                     </div>
-                    <div class="d-flex justify-content-evenly ps-5 align-items-center mt-3">
+                    <div class="d-flex justify-content-between ps-5 align-items-center mt-3">
                         <div class="me-2">
                             <img class="qr-code" src="https://quickchart.io/qr?text=Name:{{ $StudentDetails->applicant_first_name }} {{ $StudentDetails->applicant_last_name }},Enrollment-no:{{ $StudentDetails->applicant_enrollment_no }}" alt="stamp-img">
                         </div>
-                        <div class="me-2">
-                            <img class="stamp-img" src="{{ asset('assets/images/stamp.png') }}" alt="stamp-img">
-                        </div>
-                        <div class="ms-1">
-                            <img class="sign-img" src="{{ asset('assets/images/sign-img.png') }}" alt="sign-img">
-                            <p style="color:#780E4F">Director Sign...</p>
+                        <div>
+                            <div class="me-2">
+                                <img class="stamp-img" src="{{ asset('assets/images/stamp.png') }}" alt="stamp-img">
+                            </div>
+                            <div class="ms-1">
+                                <img class="sign-img" src="{{ asset('assets/images/sign-img.png') }}" alt="sign-img">
+                                <p style="color:#780E4F">Director Sign...</p>
+                            </div>
                         </div>
                     </div>
                     <div class="d-flex align-items-center text-capitalize font-500 mb-1 fw-bold" style="margin-top: 100px;">
@@ -118,9 +120,10 @@
             height: 50px;
             width: 100px;
         }
+
         #student-id-card .qr-code {
-            height: 130px;
-            width: 150px;
+            height: 100px;
+            width: 100px;
         }
     </style>
     @endsection

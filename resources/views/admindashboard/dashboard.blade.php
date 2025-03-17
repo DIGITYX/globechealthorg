@@ -672,9 +672,15 @@
                                                                         <div class="col-md-6 ps-1">
                                                                             <select id="applicant-session" name="applicant-session" class="form-select shadow-none main-font fze">
                                                                                 <option value="" class="main-font fze text-capitalize">Choose Session</option>
-                                                                                
-                                                                                <option value="example" class="main-font fze text-capitalize">example</option>
-                                                                                <option value="example" class="main-font fze text-capitalize">example</option>
+                                                                                @php
+                                                                                $currentYear = Carbon::now()->year;
+                                                                                $years = [];
+
+                                                                                for ($year = 2022; $year <= $currentYear; $year++) {
+                                                                                    $years[]=$year;
+                                                                                    }
+                                                                                    @endphp
+                                                                                    <option value="{{ $year }}" class="main-font fze text-capitalize">{{ $year }}</option>
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">

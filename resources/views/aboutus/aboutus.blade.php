@@ -63,8 +63,10 @@
         </div>
         <div class="row main-font pb-4 pt-5" style="background-color: #f9f0c9b0;">
             <div class="col-md-12">
-                <h1 class="text-center fw-bold fze-5">Why choose us</h1>
-                <div style="height: 2vh; width: 50%; background-color: #1B6F1A;"></div>
+                <h1 class="text-center fw-bold" style="font-size: 8vh;">Why choose us</h1>
+                <center>
+                    <div style="height: 1vh; width: 30%; background-color: #1B6F1A;"></div>
+                </center>
             </div>
             <div class="col-md-8" style="background-color: #FCE789; margin-top: 25px;">
                 <h1>Insdustry-Oriented-Training<i class="fa-solid fa-circle-chevron-down"></i></h1>

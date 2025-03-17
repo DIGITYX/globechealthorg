@@ -646,6 +646,27 @@
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
+                                                                            <select id="applicant-course" name="applicant-course" class="form-select shadow-none main-font fze">
+                                                                                <option value="" class="main-font fze text-capitalize">Choose Course</option>
+                                                                                <option value="example" class="main-font fze text-capitalize">example</option>
+                                                                                <option value="example" class="main-font fze text-capitalize">example</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="col-md-6 ps-1">
+                                                                            <select id="applicant-months" name="applicant-months" class="form-select shadow-none main-font fze">
+                                                                                <option value="" class="main-font fze text-capitalize">Choose Months</option>
+                                                                                <option value="example" class="main-font fze text-capitalize">example</option>
+                                                                                <option value="example" class="main-font fze text-capitalize">example</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="col-md-6 ps-1">
+                                                                            <select id="applicant-session" name="applicant-session" class="form-select shadow-none main-font fze">
+                                                                                <option value="" class="main-font fze text-capitalize">Choose Session</option>
+                                                                                <option value="example" class="main-font fze text-capitalize">example</option>
+                                                                                <option value="example" class="main-font fze text-capitalize">example</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="col-md-6 ps-1">
                                                                             <select id="applicant-nationality" name="applicant-nationality" class="form-select shadow-none main-font fze">
                                                                                 <option value="" class="main-font fze text-capitalize">Choose Nationality</option>
                                                                                 <option value="Indian" class="main-font fze">Indian</option>

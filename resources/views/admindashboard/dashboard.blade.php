@@ -2582,12 +2582,15 @@
                 let applicantBloodGrp = $('#personal-details-form-show #applicant-blood-grp').val();
                 let applicantCourseDepartment = $('#personal-details-form-show #applicant-course-department').val();
                 let applicantNationality = $('#personal-details-form-show #applicant-nationality').val();
-                let applicantAddress = $('#personal-details-form-show #applicant-address').val();
+                let applicantDistrict = $('#personal-details-form-show #applicant-district').val();
+                let applicantVillage = $('#personal-details-form-show #applicant-village').val();
+                let applicantCity = $('#personal-details-form-show #applicant-city').val();
+                let applicantZip = $('#personal-details-form-show #applicant-zip').val();
                 let applicantDob = $('#personal-details-form-show #applicant-dob').val();
                 let applicantProfile = $('#personal-details-form-show #applicant-profile-img')[0].files[0];
                 let formData = new FormData(this);
 
-                if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantAddress == "" || applicantDob == "" || !applicantProfile) {
+                if (applicantName == "" || applicantFatherName == "" || applicantMotherName == "" || applicantMobileno == "" || applicantEmail == "" || applicantAAdhaarno == "" || applicantCaste == "" || applicantGender == "" || applicantReligion == "" || applicantPhysical == "" || applicantBloodGrp == "" || applicantCourseDepartment == "" || applicantNationality == "" || applicantDistrict == "" || applicantVillage == "" || applicantCity == "" || applicantZip == "" || applicantDob == "" || !applicantProfile) {
                     $('#personal-details-form-show .personal-details-form-show-result').html(`
                     
                         <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">

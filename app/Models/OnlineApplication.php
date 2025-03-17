@@ -24,6 +24,9 @@ class OnlineApplication extends Model
         'online_applicant_bg',
         'online_applicant_cd',
         'online_applicant_nationality',
-        'online_applicant_address',
+        'online_applicant_district',
+        'online_applicant_village',
+        'online_applicant_city',
+        'online_applicant_zip',
     ];
 }

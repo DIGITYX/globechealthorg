@@ -83,8 +83,8 @@
                 <p>Experienced proffesinal with industry experience</p>
             </div>
             <div class="col-md-4"></div>
-            <div class="col-md-8"></div>
-            <div class="col-md-4 mb-5" style="background-color: #FCE789;">
+            <div class="col-md-4"></div>
+            <div class="col-md-8 mb-5" style="background-color: #FCE789;">
                 <h1>Recognized <i class="fa-solid fa-circle-check"></i></h1>
                 <p>Enhencing employability and career prospects</p>
             </div>

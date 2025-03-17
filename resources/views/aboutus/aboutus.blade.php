@@ -66,27 +66,27 @@
                 <h1 class="text-center fw-bold" style="border-bottom: 8px solid #1B6F1A; font-size: 55px; ">Why choose us</h1>
             </div>
             <div class="col-md-8" style="background-color: #FCE789; margin-top: 25px;">
-                <h1>Insdustry-Oriented-Training<i class="fa-solid fa-circle-check"></i></h1>
+                <h1>Insdustry-Oriented-Training <br><i class="fa-solid fa-circle-check"></i></h1>
                 <p>Curriculam aligned with insdustry standards.</p>
             </div>
             <div class="col-md-4"></div>
             <div class="col-md-4"></div>
             <div class="col-md-8" style="background-color: #FCE789; margin-top: 25px">
-                <h1>Practial Exposure</h1>
+                <h1>Practial Exposure<i class="fa-solid fa-circle-check"></i></h1>
                 <p>Hands-on Training i well equipped labs and hospital</p>
             </div>
             <div class="col-md-8" style="background-color: #FCE789; margin-top: 25px">
-                <h1>Expert Faculty</h1>
+                <h1>Expert Faculty<i class="fa-solid fa-circle-check"></i></h1>
                 <p>Experienced proffesinal with industry experience</p>
             </div>
             <div class="col-md-4"></div>
             <div class="col-md-8"></div>
             <div class="col-md-4" style="background-color: #FCE789; margin-top: 25px">
-                <h1>Recognized Certification</h1>
+                <h1>Recognized <i class="fa-solid fa-circle-check"></i></h1>
                 <p>Enhencing employability and career prospects</p>
             </div>
             <div class="col-md-8" style="background-color: #FCE789; margin-top: 25px">
-                <h1>Placement Support</h1>
+                <h1>Placement Support<i class="fa-solid fa-circle-check"></i></h1>
                 <p>Guidence for opportunites in industry</p>
             </div>
             <div class="col-md-4" style="background-color: #FCE789;"></div>

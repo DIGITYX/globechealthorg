@@ -92,9 +92,12 @@
             <div class="col-md-4" style="background-color: #FCE789; margin-top: 25px;"></div>
         </div>
         <div>
-            <h1 class="main-font text-center">Our Courses</h1>
+            <h1 class="main-font text-center" style="border-bottom: 8px solid #1B6F1A; font-size: 55px;">Our Courses</h1>
         </div>
         </section>
+        @section('extracss')
+          
+        @endsection
         @section('extracss')
         <style>
             #aboutus .step-1 {

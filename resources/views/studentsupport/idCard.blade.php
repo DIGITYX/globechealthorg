@@ -122,8 +122,8 @@
         }
 
         #student-id-card .qr-code {
-            height: 120px;
-            width: 120px;
+            height: 150px;
+            width: 150px;
         }
     </style>
     @endsection

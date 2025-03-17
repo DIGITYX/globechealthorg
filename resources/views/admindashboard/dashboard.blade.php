@@ -681,7 +681,7 @@
                                                                                 <input type="date" class="form-control shadow-none main-font" id="applicant-dob" name="applicant-dob" aria-describedby="dob">
                                                                             </div>
                                                                         </div>
-                                                                        <div class="col-md-6 ps-1">
+                                                                        <div class="col-md-12 ps-1">
                                                                             <div class="input-group">
                                                                                 <span class="input-group-text main-font fze" id="profile">Profile</span>
                                                                                 <input type="file" class="form-control shadow-none main-font" id="applicant-profile-img" name="applicant-profile-img" aria-describedby="profile">

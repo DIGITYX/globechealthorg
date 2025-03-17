@@ -75,21 +75,21 @@
                 <h1>Practial Exposure</h1>
                 <p>Hands-on Training i well equipped labs and hospital</p>
             </div>
-            <div class="col-md-8" style="background-color: #FCE789;">
+            <div class="col-md-8" style="background-color: #FCE789; margin-top: 25px">
                 <h1>Expert Faculty</h1>
                 <p>Experienced proffesinal with industry experience</p>
             </div>
             <div class="col-md-4"></div>
             <div class="col-md-8"></div>
-            <div class="col-md-4" style="background-color: #FCE789;">
+            <div class="col-md-4" style="background-color: #FCE789; margin-top: 25px">
                 <h1>Recognized Certification</h1>
                 <p>Enhencing employability and career prospects</p>
             </div>
-            <div class="col-md-8" style="background-color: #FCE789;">
+            <div class="col-md-8" style="background-color: #FCE789; margin-top: 25px">
                 <h1>Placement Support</h1>
                 <p>Guidence for opportunites in industry</p>
             </div>
-            <div class="col-md-4" style="background-color: #FCE789;"></div>
+            <div class="col-md-4" style="background-color: #FCE789; margin-top: 25px"></div>
             
         </div>
 

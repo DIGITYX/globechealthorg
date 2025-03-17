@@ -11,8 +11,8 @@
             </div>
             @endforeach
         </div>
-        <div class="row py-5 px-2 align-items-center" style="background-color: #f9f0c9b0;">
-            <div class="col-md-4 d-flex">
+        <div class="row py-5 align-items-center" style="background-color: #f9f0c9b0;">
+            <div class="col-md-4 ps-2 d-flex">
                 <div class="pe-2">
                     <img class="ab-style-2" src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">
                     <div class="d-flex justify-content-center align-items-center mt-2">
@@ -35,9 +35,7 @@
                     required to deliver high-quality patient care<br>
                 </p>
             </div>
-        </div>
-        <div class="my-2" style="background-color: #f9f0c9b0;">
-            <div style="height: 50px; background-color: #FEBCBD;"></div>
+            <div style="height: 50px; background-color: #FEBCBD; margin-top: 15px;"></div>
         </div>
         <div class="row align-items-center" style="background-color: #f9f0c9b0;">
             <div class="col-md-6 overflow-hidden">

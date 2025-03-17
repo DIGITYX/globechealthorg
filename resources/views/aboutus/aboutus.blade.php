@@ -92,7 +92,7 @@
                 <h1>Placement Support<i class="fa-solid fa-circle-check"></i></h1>
                 <p>Guidence for opportunites in industry</p>
             </div>
-            <div class="col-md-4" style="background-color: #FCE789;;"></div>
+            <div class="col-md-4 my-5" style="background-color: #FCE789;;"></div>
         </div>
         <div>
             <h1 class="main-font text-center" style="border-bottom: 8px solid #1B6F1A; font-size: 55px;">Our Courses</h1>

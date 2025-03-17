@@ -69,7 +69,7 @@
                 </center>
             </div>
             <div class="col-md-8 my-5 py-3" style="background-color: #FCE789;">
-                <h1 class="text-center">Insdustry-Oriented-Training<i class="fa-solid fa-circle-chevron-down text-success"></i></h1>
+                <h1 class="text-center fze-4 fw-bold">Insdustry-Oriented-Training<i class="fa-solid fa-circle-chevron-down text-success ms-2"></i></h1>
                 <p>Curriculam aligned with insdustry standards.</p>
             </div>
             <div class="col-md-4"></div>
@@ -79,7 +79,7 @@
                 <p>Hands-on Training i well equipped labs and hospital</p>
             </div>
             <div class="col-md-8 mb-5 py-3" style="background-color: #FCE789;">
-                <h1><i class="fa-solid fa-circle-chevron-down"></i>Expert Faculty</h1>
+                <h1><i class="fa-solid fa-circle-chevron-down text-success"></i>Expert Faculty</h1>
                 <p>Experienced proffesinal with industry experience</p>
             </div>
             <div class="col-md-4"></div>

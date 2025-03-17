@@ -36,7 +36,7 @@
                 </p>
             </div>
         </div>
-        <div class="my-2">
+        <div class="my-2" style="background-color: #f9f0c9b0;">
             <div style="height: 50px; background-color: #FEBCBD;"></div>
         </div>
         <div class="row align-items-center" style="background-color: #f9f0c9b0;">

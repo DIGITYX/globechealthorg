@@ -10,43 +10,43 @@
                 <h2 class="fw-bold text-uppercase fze-4">{{ $line->landing_headline }}</h2>
             </div>
             @endforeach
-            <div class="row py-5 align-items-center" style="background-color: #f9f0c9b0;">
-                <div class="col-md-5 d-flex">
-                    <div class="pe-2">
-                        <img class="ab-style-2" src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">
-                        <div class="d-flex justify-content-center align-items-center mt-2">
-                            <img class="ab-style-1" src="{{ asset('assets/images/about-img-2.jpg') }}" alt="img3">
-                        </div>
-                    </div>
-                    <div>
-                        <div class="d-flex justify-content-center align-items-center mb-2">
-                            <img class="ab-style-1" src="{{ asset('assets/images/about-img-3.jpg') }}" alt="img4">
-                        </div>
-                        <img class="ab-style-3" src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">
+        </div>
+        <div class="row py-5 align-items-center" style="background-color: #f9f0c9b0;">
+            <div class="col-md-5 d-flex">
+                <div class="pe-2">
+                    <img class="ab-style-2" src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">
+                    <div class="d-flex justify-content-center align-items-center mt-2">
+                        <img class="ab-style-1" src="{{ asset('assets/images/about-img-2.jpg') }}" alt="img3">
                     </div>
                 </div>
-                <div class="col-md-7">
-                    <h1 class="main-font fw-bold text-capitalize" style="font-size: 10vh;">About Us- Globe Allied Healthcare Skill Council</h1>
-                    <p class="main-font">Globe Allied Healthcare Skill Council(GAHSC) is a pioneering<br>
-                        organiation dedicated to the development of healthcare professionals<br>
-                        through innovative training and skill development programs. Our mission<br>
-                        is to empower healthcare professionals with the skills and knowledge <br>
-                        required to deliver high-quality patient care<br>
-                    </p>
+                <div>
+                    <div class="d-flex justify-content-center align-items-center mb-2">
+                        <img class="ab-style-1" src="{{ asset('assets/images/about-img-3.jpg') }}" alt="img4">
+                    </div>
+                    <img class="ab-style-3" src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">
                 </div>
-                <div style="height: 50px; background-color: #FEBCBD; margin-top: 15px;"></div>
             </div>
-            <div class="row align-items-center" style="background-color: #f9f0c9b0;">
-                <div class="col-md-6 overflow-hidden">
-                    <img style="width: 100%; height:80vh; object-fit: cover;" src="{{ asset('assets/images/about-img-5.jpg') }}" alt="">
-                </div>
-                <div class=" col-md-6 main-font">
-                    <h1 style="font-size:55px; margin-bottom: 144px;" class="fw-bold ms-5">Our Mission</h1>
-                    <p class="ms-3 text-center fw-bold p-3" style="background-color: #FEBCBD; height: 20vh; width: 50vh; border-radius: 0px 80px 80px 80px; font-size: 15px;">Lorem ipsum dolor sit amet, consectetur<br>
-                        adipisicing elit. Aliquid tenetur repudiandae incidunt<br>
-                        error adipisci earum quia ratione ducimus, id dignissimos?
-                    </p>
-                </div>
+            <div class="col-md-7">
+                <h1 class="main-font fw-bold text-capitalize" style="font-size: 10vh;">About Us- Globe Allied Healthcare Skill Council</h1>
+                <p class="main-font">Globe Allied Healthcare Skill Council(GAHSC) is a pioneering<br>
+                    organiation dedicated to the development of healthcare professionals<br>
+                    through innovative training and skill development programs. Our mission<br>
+                    is to empower healthcare professionals with the skills and knowledge <br>
+                    required to deliver high-quality patient care<br>
+                </p>
+            </div>
+            <div style="height: 50px; background-color: #FEBCBD; margin-top: 15px;"></div>
+        </div>
+        <div class="row align-items-center" style="background-color: #f9f0c9b0;">
+            <div class="col-md-6 overflow-hidden">
+                <img style="width: 100%; height:80vh; object-fit: cover;" src="{{ asset('assets/images/about-img-5.jpg') }}" alt="">
+            </div>
+            <div class=" col-md-6 main-font">
+                <h1 style="font-size:55px; margin-bottom: 144px;" class="fw-bold ms-5">Our Mission</h1>
+                <p class="ms-3 text-center fw-bold p-3" style="background-color: #FEBCBD; height: 20vh; width: 50vh; border-radius: 0px 80px 80px 80px; font-size: 15px;">Lorem ipsum dolor sit amet, consectetur<br>
+                    adipisicing elit. Aliquid tenetur repudiandae incidunt<br>
+                    error adipisci earum quia ratione ducimus, id dignissimos?
+                </p>
             </div>
         </div>
         </section>

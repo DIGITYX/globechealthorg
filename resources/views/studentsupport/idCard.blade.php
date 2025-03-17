@@ -61,7 +61,7 @@
                     </div>
                     <div class="d-flex justify-content-evenly px-5 align-items-center mt-3">
                         <div class="me-2">
-                            <img class="qr-code" src="https://quickchart.io/qr?text=Name:{{ $StudentDetails->applicant_first_name }} {{ $StudentDetails->applicant_last_name }},Enrollment-no:{{ $StudentDetails->applicant_enrollment_no }}" alt="stamp-img">
+                            <img class="qr-code" src="https://quickchart.io/qr?text=NAME: {{ $StudentDetails->applicant_first_name }} {{ $StudentDetails->applicant_last_name }}, ENROLLMENT-NO: {{ $StudentDetails->applicant_enrollment_no }}, DOB: {{ $StudentDetails->applicant_dob }}, INSTITUTE NAME: GLOBE ALLIED HEALTHCARE SKILL COUNCIL" alt="QR">
                         </div>
                         <div class="d-flex align-items-center">
                             <div class="me-2">

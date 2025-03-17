@@ -784,6 +784,7 @@ class AdminController extends Controller
         );
 
         $matchData = [
+            'applicant_enrollment_no' => rand(1000000000, 9999999999),
             'applicant_first_name' => $getData['applicant-first-name'],
             'applicant_last_name' => $getData['applicant-last-name'],
             'applicant_father_name' => $getData['applicant-father-name'],

@@ -58,7 +58,7 @@
                 </p>
             </div>
             <div class="col-md-6 overflow-hidden">
-                <img style="width: 100%; height:50vh; object-fit: cover;" src="{{ asset('assets/images/img-6.jpg') }}" alt="">
+                <img style="width: 95%; height:50vh; object-fit: cover;" src="{{ asset('assets/images/img-6.jpg') }}" alt="">
             </div>
         </div>
 

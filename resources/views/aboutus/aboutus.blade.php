@@ -62,8 +62,8 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-md-12 justify-content-center">
-                <h1>Why choose us</h1>
+            <div class="col-md-12">
+                <h1 class="text-center">Why choose us</h1>
             </div>
             <div class="col-md-8">
                 <h1>Insdustry-Oriented-Training</h1>

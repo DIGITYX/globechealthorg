@@ -36,7 +36,7 @@
                 </p>
             </div>
         </div>
-        <div class="d-flex justify-content-between align-items-center" style="background-color: #F9F0C9;">
+        <div class="d-flex justify-content-between align-items-center" style="background-color: #f9f0c9b0;">
             <div>
                 <img style="width: 70vh; height:80vh" src="{{ asset('assets/images/about-img-5.jpg') }}" alt="">
             </div>

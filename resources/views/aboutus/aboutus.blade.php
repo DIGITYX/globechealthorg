@@ -91,6 +91,9 @@
             </div>
             <div class="col-md-4" style="background-color: #FCE789; margin-top: 25px;"></div>
         </div>
+        <div>
+            <h1 class="main-font text-center">Our Courses</h1>
+        </div>
         </section>
         @section('extracss')
         <style>

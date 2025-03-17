@@ -68,27 +68,27 @@
                     <div style="height: 1vh; width: 35%; background-color: #1B6F1A;"></div>
                 </center>
             </div>
-            <div class="col-md-8 my-5" style="background-color: #FCE789;">
+            <div class="col-md-8 my-5 py-3" style="background-color: #FCE789;">
                 <h1>Insdustry-Oriented-Training<i class="fa-solid fa-circle-chevron-down"></i></h1>
                 <p>Curriculam aligned with insdustry standards.</p>
             </div>
             <div class="col-md-4"></div>
             <div class="col-md-4"></div>
-            <div class="col-md-8 mb-5" style="background-color: #FCE789;">
+            <div class="col-md-8 mb-5 py-3" style="background-color: #FCE789;">
                 <h1><i class="fa-solid fa-circle-chevron-down"></i>Pratical Exposure</h1>
                 <p>Hands-on Training i well equipped labs and hospital</p>
             </div>
-            <div class="col-md-8 mb-5" style="background-color: #FCE789;">
+            <div class="col-md-8 mb-5 py-3" style="background-color: #FCE789;">
                 <h1><i class="fa-solid fa-circle-chevron-down"></i>Expert Faculty</h1>
                 <p>Experienced proffesinal with industry experience</p>
             </div>
             <div class="col-md-4"></div>
             <div class="col-md-4"></div>
-            <div class="col-md-8" style="background-color: #FCE789;">
+            <div class="col-md-8 py-3" style="background-color: #FCE789;">
                 <h1>Recognized <i class="fa-solid fa-circle-check"></i></h1>
                 <p>Enhencing employability and career prospects</p>
             </div>
-            <div class="col-md-8 my-5" style="background-color: #FCE789;">
+            <div class="col-md-8 my-5 py-3" style="background-color: #FCE789;">
                 <h1>Placement Support<i class="fa-solid fa-circle-check"></i></h1>
                 <p>Guidence for opportunites in industry</p>
             </div>

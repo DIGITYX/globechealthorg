@@ -36,6 +36,7 @@ class StudentPersonalDetails extends Model
         'applicant_city',
         'applicant_zip',
         'applicant_dob',
-        'applicant_profile'
+        'applicant_profile',
+        'applicant_aadhaar'
     ];
 }

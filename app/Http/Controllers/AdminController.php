@@ -753,6 +753,7 @@ class AdminController extends Controller
                 'applicant-zip' => 'required',
                 'applicant-dob' => 'required',
                 'applicant-profile-img' => 'required|mimes:png,jpg,jpeg,pdf|max:300',
+                'applicant-aadhaar-img' => 'required|mimes:png,jpg,jpeg,pdf|max:300',
             ],
             [
                 'applicant-first-name.required' => 'Please enter students first name.',
@@ -790,7 +791,10 @@ class AdminController extends Controller
                 'applicant-dob.required' => 'Please enter DOB.',
                 'applicant-profile-img.required' => 'Please upload student profile image.',
                 'applicant-profile-img.mimes' => 'Only png, jpg, jpeg, pdf file is allowed.',
-                'applicant-profile-img.max' => 'File size should not be greater than 300KB.'
+                'applicant-profile-img.max' => 'File size should not be greater than 300KB.',
+                'applicant-aadhaar-img.required' => 'Please upload student aadhaar.',
+                'applicant-aadhaar-img.mimes' => 'Only png, jpg, jpeg, pdf file is allowed.',
+                'applicant-aadhaar-img.max' => 'File size should not be greater than 300KB.'
             ]
         );
 
@@ -824,6 +828,10 @@ class AdminController extends Controller
 
         if ($request->hasFile('applicant-profile-img')) {
             $matchData['applicant_profile'] = $request->file('applicant-profile-img')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('applicant-aadhaar-img')) {
+            $matchData['applicant_aadhaar'] = $request->file('applicant-aadhaar-img')->store('studentdetails', 'public');
         }
 
         StudentPersonalDetails::create($matchData);

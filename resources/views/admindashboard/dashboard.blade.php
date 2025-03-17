@@ -690,16 +690,22 @@
                                                                         <div class="col-md-12 ps-1">
                                                                             <div class="row">
                                                                                 <div class="col pe-1">
-                                                                                    <input type="text" class="form-control shadow-none fze main-font" placeholder="District" aria-label="District" id="applicant-district" name="applicant-district">
-                                                                                </div>
-                                                                                <div class="col pe-1">
                                                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="Village" aria-label="Village" id="applicant-village" name="applicant-village">
+                                                                                </div>
+                                                                                <div class="col">
+                                                                                    <input type="text" class="form-control shadow-none fze main-font" placeholder="Post" aria-label="Post" id="applicant-post" name="applicant-post">
                                                                                 </div>
                                                                                 <div class="col pe-1">
                                                                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="City" aria-label="City" id="applicant-city" name="applicant-city">
                                                                                 </div>
+                                                                                <div class="col pe-1">
+                                                                                    <input type="text" class="form-control shadow-none fze main-font" placeholder="District" aria-label="District" id="applicant-district" name="applicant-district">
+                                                                                </div>
                                                                                 <div class="col">
-                                                                                    <input type="text" class="form-control shadow-none fze main-font" placeholder="Zip" aria-label="Zip" id="applicant-zip" name="applicant-zip">
+                                                                                    <input type="text" class="form-control shadow-none fze main-font" placeholder="Pin" aria-label="Zip" id="applicant-zip" name="applicant-zip">
+                                                                                </div>
+                                                                                <div class="col">
+                                                                                    <input type="text" class="form-control shadow-none fze main-font" placeholder="State" aria-label="State" id="applicant-state" name="applicant-state">
                                                                                 </div>
                                                                             </div>
                                                                         </div>

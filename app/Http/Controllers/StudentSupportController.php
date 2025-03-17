@@ -43,10 +43,10 @@ class StudentSupportController extends Controller
             'applicant-BG' => 'required',
             'applicant-CD' => 'required',
             'applicant-Nationality' => 'required',
-            'applicant-district' => 'required',
-            'applicant-village' => 'required',
-            'applicant-city' => 'required',
-            'applicant-zip' => 'required',
+            'online-applicant-district' => 'required',
+            'online-applicant-village' => 'required',
+            'online-applicant-city' => 'required',
+            'online-applicant-zip' => 'required',
         ],[
             'applicant-name.required' => 'Please enter your name.',
             'applicant-name.min' => 'Please enter your full name.',
@@ -69,10 +69,10 @@ class StudentSupportController extends Controller
             'applicant-BG.required' => 'Please select your Blood Group.',
             'applicant-CD.required' => 'Please select your course department.',
             'applicant-Nationality.required' => 'Please select your Nationality.',
-            'applicant-district.required' => 'Please enter your district.',
-            'applicant-village.required' => 'Please enter your village.',
-            'applicant-city.required' => 'Please enter your city.',
-            'applicant-zip.required' => 'Please enter your zip.',
+            'online-applicant-district.required' => 'Please enter your district.',
+            'online-applicant-village.required' => 'Please enter your village.',
+            'online-applicant-city.required' => 'Please enter your city.',
+            'online-applicant-zip.required' => 'Please enter your zip.',
         ]);
 
         $matchData = [
@@ -89,10 +89,10 @@ class StudentSupportController extends Controller
             'online_applicant_bg' => $getData['applicant-BG'],
             'online_applicant_cd' => $getData['applicant-CD'],
             'online_applicant_nationality' => $getData['applicant-Nationality'],
-            'online_applicant_district' => $getData['applicant-district'],
-            'online_applicant_village' => $getData['applicant-village'],
-            'online_applicant_city' => $getData['applicant-city'],
-            'online_applicant_zip' => $getData['applicant-zip']
+            'online_applicant_district' => $getData['online-applicant-district'],
+            'online_applicant_village' => $getData['online-applicant-village'],
+            'online_applicant_city' => $getData['online-applicant-city'],
+            'online_applicant_zip' => $getData['online-applicant-zip']
         ];
 
         OnlineApplication::create($matchData);

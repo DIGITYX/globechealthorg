@@ -439,7 +439,7 @@
                 let ApplicantZip = $('#online-application-form #online-applicant-zip').val();
                 let ApplicantState = $('#online-application-form #online-applicant-state').val();
                 let formData = $(this).serialize();
-                if (ApplicantName === "" || FatherName === "" || !ApplicantProfile || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "" || ApplicantChCourse === "" || ApplicantSession === "" || ApplicantMonths === "" || ApplicantDOB === "" || !ApplicantAAdhaar || ApplicantVillage === "" || ApplicantPost === "" || ApplicantCity === "" || ApplicantDistrict === "") {
+                if (ApplicantName === "" || FatherName === "" || !ApplicantProfile || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "" || ApplicantChCourse === "" || ApplicantSession === "" || ApplicantMonths === "" || ApplicantDOB === "" || !ApplicantAAdhaar || ApplicantVillage === "" || ApplicantPost === "" || ApplicantCity === "" || ApplicantDistrict === "" || ApplicantZip === "" || ApplicantState === "") {
                     e.preventDefault();
                     $('#online-application-form #show-onlineapplicationfromresult').html(`
                         <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">

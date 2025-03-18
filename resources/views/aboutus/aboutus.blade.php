@@ -296,7 +296,7 @@
         /* Media Query */
         @media (max-width: 600px) {
             #aboutus .step-1 {
-                height: 84%;
+                height: 88%;
             }
 
             #aboutus .container-fluid .step-1 .main-heading {

@@ -117,7 +117,7 @@
             <div class="col-md-4"></div>
         </div>--}}
 
-        <div class="py-3" style="background-color: #f9f0c9b0;">
+        <div class="py-3 our-courses-section" style="background-color: #f9f0c9b0;">
             <div>
                 <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Courses</h1>
             </div>
@@ -298,39 +298,56 @@
             #aboutus .container-fluid .step-1 .main-heading {
                 font-size: 70px !important;
             }
+
             #aboutus .container-fluid .fze-4 {
                 font-size: 25px !important;
                 text-align: center;
             }
-            #aboutus .ab-style-1{
-              border-radius: 0px;  
-              width: 100%;
-              margin-bottom: 10px;
+
+            #aboutus .ab-style-1 {
+                border-radius: 0px;
+                width: 100%;
+                margin-bottom: 10px;
             }
-            #aboutus .main-section-heading{
+
+            #aboutus .ab-style-3 {
+                height: 35vh;
+                width: 100%;
+                border-radius: 0px;
+            }
+
+            #aboutus .ab-style-2 {
+                height: 35vh;
+                width: 100%;
+                border-radius: 0px;
+            }
+
+            #aboutus .main-section-heading {
                 font-size: 45px;
                 text-align: center;
 
             }
-            #aboutus .main-section{
+
+            #aboutus .main-section {
                 padding-inline: 2vh !important;
                 margin-block: 2vh !important;
-                
+
             }
-            #aboutus .main-section-subheading{
+
+            #aboutus .main-section-subheading {
                 font-size: 30px !important;
                 text-align: center;
             }
-            #aboutus .main-section>p{
+
+            #aboutus .main-section>p {
                 font-size: 1.8vh !important;
                 text-align: center;
             }
+
+            #aboutus .our-courses-section>h1 {
+                font-size: 4vh !important;
+            }
         }
-        
-
-      
-
-     
     </style>
     @endsection
 

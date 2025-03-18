@@ -6,7 +6,7 @@
                 <h1 class="text-uppercase fw-bold" style="color: #1b6f1b; font-size: 120px;">who we are</h1>
             </div>
             @foreach($headline as $line)
-            <div style="height: 8%; background-color: #1b6f1b; color: white;" class="d-flex justify-content-center align-items-center">
+            <div style="height: 10%; background-color: #1b6f1b; color: white;" class="d-flex justify-content-center align-items-center">
                 <h2 class="fw-bold text-uppercase fze-4">{{ $line->landing_headline }}</h2>
             </div>
             @endforeach

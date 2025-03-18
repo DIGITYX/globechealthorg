@@ -100,7 +100,7 @@
                 <div style="height: 1vh; width: 35%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
             </center>
             <hr class="mb-0" style="border: 1px solid black;">
-            <div class="row our-courses">
+            <div class="row our-courses px-5">
                 <div class="col">
                     <div class="card">
                         <img src="..." class="card-img-top" alt="...">

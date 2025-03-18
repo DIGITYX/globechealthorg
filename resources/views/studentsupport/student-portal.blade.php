@@ -51,21 +51,12 @@
                                             <div class="col-md-12">
                                                 <div id="show-onlineapplicationfromresult"></div>
                                             </div>
-                                            <div class="col-md-6">
+                                            <div class="col-md-12">
                                                 <div class="form-floating">
                                                     <input type="text" class="form-control shadow-none main-font fze" id="applicant-name" placeholder="name" name="applicant-name" value="{{ old('applicant-name') }}">
                                                     <label for="applicant-name" class="main-font fze">Applicant's Name</label>
                                                 </div>
                                                 @error('applicant-name')
-                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
-                                                @enderror
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="input-group">
-                                                    <span class="input-group-text fze main-font" id="basic-addon99">Profile</span>
-                                                    <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Profile" aria-label="Choose Your Profile" id="applicant-profile" name="applicant-profile" aria-describedby="basic-addon99">
-                                                </div>
-                                                @error('applicant-profile')
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                 @enderror
                                             </div>
@@ -238,7 +229,7 @@
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                 @enderror
                                             </div>
-                                            <div class="col ms-1">
+                                            <div class="col-md-6 ps-1">
                                                 <select id="applicant-Nationality" class="form-select py-3 shadow-none main-font fze" name="applicant-Nationality" value="{{ old('applicant-Nationality') }}">
                                                     <option class="fze main-font" value="">Nationality</option>
                                                     <option class="fze main-font" value="India" {{ old('applicant-Nationality') == 'India' ? 'selected' : '' }}>India</option>
@@ -250,31 +241,58 @@
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                 @enderror
                                             </div>
+                                            <div class="col-md-6 pe-1">
+                                                <div class="input-group">
+                                                    <span class="input-group-text fze main-font" id="DOB_input">DOB</span>
+                                                    <input type="date" class="form-control shadow-none main-font fze" id="applicant-DOB" name="applicant-DOB" placeholder="DOB" aria-label="DOB" aria-describedby="DOB_input">
+                                                </div>
+                                                @error('applicant-DOB')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
+                                            </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <div class="row">
-                                                    <div class="col pe-1">
+                                                    <div class="col-md-3 pe-1">
                                                         <input type="text" class="form-control shadow-none fze main-font" placeholder="District" aria-label="District" id="online-applicant-district" name="online-applicant-district">
                                                         @error('online-applicant-district')
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                         @enderror
                                                     </div>
-                                                    <div class="col pe-1">
+                                                    <div class="col-md-3 pe-1">
                                                         <input type="text" class="form-control shadow-none fze main-font" placeholder="Village" aria-label="Village" id="online-applicant-village" name="online-applicant-village">
                                                         @error('online-applicant-village')
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                         @enderror
                                                     </div>
-                                                    <div class="col pe-1">
+                                                    <div class="col-md-3 pe-1">
                                                         <input type="text" class="form-control shadow-none fze main-font" placeholder="City" aria-label="City" id="online-applicant-city" name="online-applicant-city">
                                                         @error('online-applicant-city')
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                         @enderror
                                                     </div>
-                                                    <div class="col">
+                                                    <div class="col-md-3">
                                                         <input type="text" class="form-control shadow-none fze main-font" placeholder="Zip" aria-label="Zip" id="online-applicant-zip" name="online-applicant-zip">
                                                         @error('online-applicant-zip')
+                                                        <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                        @enderror
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="input-group">
+                                                            <span class="input-group-text fze main-font" id="basic-addon99">Profile</span>
+                                                            <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Profile" aria-label="Choose Your Profile" id="applicant-profile" name="applicant-profile" aria-describedby="basic-addon99">
+                                                        </div>
+                                                        @error('applicant-profile')
+                                                        <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                        @enderror
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="input-group">
+                                                            <span class="input-group-text fze main-font" id="basic-addon">Aadhaar</span>
+                                                            <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Aadhaar" aria-label="Choose Your Aadhaar" id="applicant-aadhaar" name="applicant-aadhaar" aria-describedby="basic-addon">
+                                                        </div>
+                                                        @error('applicant-aadhaar')
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                         @enderror
                                                     </div>

@@ -1,7 +1,7 @@
 <x-DefaultLayout>
     <x-Navbar />
     <sectionn id="aboutus">
-        <div class="container-fluid px-0" style="height: 100vh;">
+        <div class="container-fluid px-0" style="height: 100vh; padding-top: 15vh;">
             <div class="step-1 d-flex justify-content-center align-items-center">
                 <h1 class="text-uppercase" style="color: #1b6f1b; font-size: 120px;" class="fw-bold">who we are</h1>
             </div>
@@ -214,9 +214,6 @@
 
         @section('extracss')
         <style>
-            #aboutus{
-                padding-top: 5vh;
-            }
             #aboutus .step-1 {
                 background-image: url(" {{ asset('assets/images/step1.jpg') }}");
                 background-repeat: no-repeat;

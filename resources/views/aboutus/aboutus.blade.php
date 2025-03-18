@@ -295,7 +295,7 @@
 
         /* Media Query */
         @media (min-width: 576px) {
-            #aboutus .main-heading {
+            #aboutus .container-fluid .step-1 .main-heading {
                 font-size: 70px !important;
             }
         }

@@ -62,7 +62,7 @@
                                             </div>
                                             <div class="col-md-6 mb-3">
                                                 <div class="input-group mb-3">
-                                                    <span class="input-group-text fze" id="basic-addon99">Profile</span>
+                                                    <span class="input-group-text fze main-font" id="basic-addon99">Profile</span>
                                                     <input type="file" class="form-control shadow-none fze" placeholder="Choose Your Profile" aria-label="Choose Your Profile" aria-describedby="basic-addon99">
                                                 </div>
                                                 @error('applicant-name')

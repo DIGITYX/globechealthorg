@@ -99,7 +99,7 @@
             <center>
                 <div style="height: 1vh; width: 35%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
             </center>
-            <hr class="border border-danger border-1 opacity-50">
+            <hr style="border: 1px solid black;">
         </div>
         </section>
         @section('extrajscdns')

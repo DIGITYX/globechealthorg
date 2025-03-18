@@ -7,7 +7,7 @@
                 <div class="col-md-4">
                     <img src="https://img.freepik.com/free-photo/creative-people-working-office_23-2147656715.jpg" class="img-fluid menu-img p-2 shadow-sm" alt="menu-img">
                 </div>
-                @if($menuitems)
+                @if(!empty($menuitems))
                 <div class="col-md-8">
                     <div class="card-body p-0">
                         <div class="row">
@@ -17,7 +17,7 @@
                                     <div class="card-body p-0">
                                         <ul class="list-group list-group-flush">
                                             @foreach($chunk as $menuitem)
-                                            <a href="" class="list-group-item text-capitalize fze main-font font-500 border-bottom-0">{{ $menuitem }}</a>
+                                            <a href="" class="list-group-item text-capitalize fze main-font font-500 border-bottom-0">{{ $menuitem['linkName'] }}</a>
                                             @endforeach
                                         </ul>
                                     </div>

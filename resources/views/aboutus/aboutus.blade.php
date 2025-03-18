@@ -208,7 +208,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col">
+                    <div class="col px-3">
                         <div class="card">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">

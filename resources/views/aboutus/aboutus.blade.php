@@ -152,8 +152,8 @@
         <script>
             $(document).ready(function() {
                 $('.our-courses').slick({
-                    dots: true,
-                    infinite: false,
+                    dots: false,
+                    infinite: true,
                     speed: 300,
                     slidesToShow: 3,
                     slidesToScroll: 1,

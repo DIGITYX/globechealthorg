@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class AboutUsController extends Controller
 {
-    public function WhyChooseUs()
+    public function WhoWeAre()
     {
         $headline = LandingContents::select('landing_headline')->get();
         return view("aboutus.aboutus", compact('headline'));

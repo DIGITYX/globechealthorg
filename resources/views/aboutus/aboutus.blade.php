@@ -72,7 +72,7 @@
                 <div style="background-color: #FCE789;">
                     <h1 class="text-center fze-5 fw-bold">Insdustry-Oriented-Training<i class="fa-solid fa-circle-chevron-down text-success ms-2"></i></h1>
                 </div>
-                <div style="background-color: #FCE789;>
+                <div style="background-color: #FCE789;">
                     <p class="text-center fze-1">Curriculam aligned with insdustry standards.</p>
                 </div>
             </div>

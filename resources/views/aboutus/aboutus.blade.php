@@ -12,7 +12,7 @@
             @endforeach
         </div>
         <div class="row pt-5 align-items-center" style="background-color: #f9f0c9b0;">
-            <div class="col-md-4 ps-2 d-flex">
+            <div class="col-md-4 ps-2 d-lg-flex">
                 <div class="pe-2">
                     <img class="ab-style-2" src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">
                     <div class="d-flex justify-content-center align-items-center mt-2">

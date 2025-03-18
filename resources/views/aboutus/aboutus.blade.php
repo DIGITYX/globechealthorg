@@ -184,7 +184,7 @@
                                 <img style="width: 50%; height: 50%;" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top" alt="...">
                             </div>
                             <div class="card-body">
-                                <h5 class="card-title">Skill-Based Certification Program </h5>
+                                <h5 class="card-title text-center">Skill-Based Certification Program </h5>
                             </div>
                         </div>
                     </div>
@@ -194,7 +194,7 @@
                                 <img style="width: 50%; height: 50%;" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top" alt="...">
                             </div>
                             <div class="card-body">
-                                <h5 class="card-title">Career Counseling & Guidence</h5>
+                                <h5 class="card-title text-center">Career Counseling & Guidence</h5>
                             </div>
                         </div>
                     </div>
@@ -204,7 +204,7 @@
                                 <img style="width: 50%; height: 50%;" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top" alt="...">
                             </div>
                             <div class="card-body">
-                                <h5 class="card-title">Workshopes & Seminers</h5>
+                                <h5 class="card-title text-center">Workshopes & Seminers</h5>
                             </div>
                         </div>
                     </div>
@@ -214,7 +214,7 @@
                                 <img style="width: 50%; height: 50%;" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top" alt="...">
                             </div>
                             <div class="card-body">
-                                <h5 class="card-title">Internships & Placement Assitence</h5>
+                                <h5 class="card-title text-center">Internships & Placement Assitence</h5>
                             </div>
                         </div>
                     </div>

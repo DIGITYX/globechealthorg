@@ -1,9 +1,9 @@
 <x-DefaultLayout>
     <x-Navbar />
-    <sectionn id="aboutus">
+    <section id="aboutus">
         <div class="container-fluid px-0" style="height: 100vh; padding-top: 15vh;">
             <div class="step-1 d-flex justify-content-center align-items-center">
-                <h1 class="text-uppercase fw-bold" style="color: #1b6f1b; font-size: 120px;">who we are</h1>
+                <h1 class="text-uppercase fw-bold main-heading" style="color: #1b6f1b; font-size: 120px;">who we are</h1>
             </div>
             @foreach($headline as $line)
             <div style="height: 12%; background-color: #1b6f1b; color: white;" class="d-flex justify-content-center align-items-center">
@@ -221,83 +221,101 @@
                 </div>
             </div>
         </div>
-        </section>
-        @section('extrajscdns')
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-        @endsection
+    </section>
+    @section('extrajscdns')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    @endsection
 
-        @section('extrajs')
-        <script>
-            $(document).ready(function() {
-                $('.our-courses').slick({
-                    dots: false,
-                    infinite: true,
-                    arrows: true,
-                    speed: 300,
-                    slidesToShow: 3,
-                    slidesToScroll: 1,
-                    responsive: [{
-                            breakpoint: 1024,
-                            settings: {
-                                slidesToShow: 3,
-                                slidesToScroll: 1,
-                                infinite: true,
-                                dots: false
-                            }
-                        },
-                        {
-                            breakpoint: 600,
-                            settings: {
-                                slidesToShow: 2,
-                                slidesToScroll: 1
-                            }
-                        },
-                        {
-                            breakpoint: 480,
-                            settings: {
-                                slidesToShow: 1,
-                                slidesToScroll: 1
-                            }
+    @section('extrajs')
+    <script>
+        $(document).ready(function() {
+            $('.our-courses').slick({
+                dots: false,
+                infinite: true,
+                arrows: true,
+                speed: 300,
+                slidesToShow: 3,
+                slidesToScroll: 1,
+                responsive: [{
+                        breakpoint: 1024,
+                        settings: {
+                            slidesToShow: 3,
+                            slidesToScroll: 1,
+                            infinite: true,
+                            dots: false
                         }
+                    },
+                    {
+                        breakpoint: 600,
+                        settings: {
+                            slidesToShow: 2,
+                            slidesToScroll: 1
+                        }
+                    },
+                    {
+                        breakpoint: 480,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1
+                        }
+                    }
 
-                    ]
-                });
-            })
-        </script>
-        @endsection
+                ]
+            });
+        })
+    </script>
+    @endsection
 
-        @section('extracss')
-        <style>
-            #aboutus .step-1 {
-                background-image: url(" {{ asset('assets/images/step1.jpg') }}");
-                background-repeat: no-repeat;
-                background-size: cover;
-                height: 88%;
+    @section('extracss')
+    <style>
+        #aboutus .step-1 {
+            background-image: url(" {{ asset('assets/images/step1.jpg') }}");
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 88%;
+        }
+
+        #aboutus .ab-style-1 {
+            height: 25vh;
+            width: 25vh;
+            border-radius: 50%;
+        }
+
+        #aboutus .ab-style-2 {
+            height: 35vh;
+            width: 35vh;
+            border-radius: 90px 90px 0px 90px;
+        }
+
+        #aboutus .ab-style-3 {
+            height: 35vh;
+            width: 35vh;
+            border-radius: 0px 90px 90px 90px;
+        }
+
+        /* Media Query */
+        @media (min-width: 576px) {
+            #aboutus .main-heading {
+                font-size: 70px !important;
             }
+        }
 
-            #aboutus .ab-style-1 {
-                height: 25vh;
-                width: 25vh;
-                border-radius: 50%;
-            }
+        @media (min-width: 768px) {}
 
-            #aboutus .ab-style-2 {
-                height: 35vh;
-                width: 35vh;
-                border-radius: 90px 90px 0px 90px;
-            }
+        /* // Large devices (desktops, 992px and up) */
+        @media (min-width: 992px) {}
 
-            #aboutus .ab-style-3 {
-                height: 35vh;
-                width: 35vh;
-                border-radius: 0px 90px 90px 90px;
-            }
-        </style>
-        @endsection
+        /* // X-Large devices (large desktops, 1200px and up) */
+        @media (min-width: 1200px) {}
 
-        @section('extracsscdns')
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css" integrity="sha512-yHknP1/AwR+yx26cB1y0cjvQUMvEa2PFzt1c9LlS4pRQ5NOTZFWbhBig+X9G9eYW/8m0/4OXNx8pxJ6z57x0dw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css" integrity="sha512-17EgCFERpgZKcm0j0fEq1YCJuyAWdz9KUtv1EjVuaOz8pDnh/0nZxmU6BBXwaaxqoi9PQXnRWqlcDB027hgv9A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-        @endsection
-        <x-Footer />
+        /* // XX-Large devices (larger desktops, 1400px and up) */
+        @media (min-width: 1400px) {}
+    </style>
+    @endsection
+
+    @section('extracsscdns')
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css" integrity="sha512-yHknP1/AwR+yx26cB1y0cjvQUMvEa2PFzt1c9LlS4pRQ5NOTZFWbhBig+X9G9eYW/8m0/4OXNx8pxJ6z57x0dw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css" integrity="sha512-17EgCFERpgZKcm0j0fEq1YCJuyAWdz9KUtv1EjVuaOz8pDnh/0nZxmU6BBXwaaxqoi9PQXnRWqlcDB027hgv9A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    @endsection
+    <x-Footer />
 </x-DefaultLayout>

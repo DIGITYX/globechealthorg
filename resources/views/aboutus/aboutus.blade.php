@@ -42,14 +42,14 @@
         {{--<div class="row align-items-center" style="background-color: #f9f0c9b0;">
             <div class="col-md-6 overflow-hidden">
                 <img style="width: 100%; height:80vh; object-fit: cover;" src="{{ asset('assets/images/about-img-5.jpg') }}" alt="">
-            </div>
-            <div class=" col-md-6 main-font px-4">
-                <h1 style="margin-bottom: 144px;" class="fw-bold fze-5">Our Mission</h1>
-                <p class=" fw-bold py-3 ps-5 fze-3" style="background-color: #FEBCBD; border-radius: 0px 80px 80px 80px;">Lorem ipsum dolor sit amet, consectetur<br>
-                    adipisicing elit. Aliquid tenetur repudiandae incidunt<br>
-                    error adipisci earum quia ratione ducimus, id dignissimos?
-                </p>
-            </div>
+        </div>
+        <div class=" col-md-6 main-font px-4">
+            <h1 style="margin-bottom: 144px;" class="fw-bold fze-5">Our Mission</h1>
+            <p class=" fw-bold py-3 ps-5 fze-3" style="background-color: #FEBCBD; border-radius: 0px 80px 80px 80px;">Lorem ipsum dolor sit amet, consectetur<br>
+                adipisicing elit. Aliquid tenetur repudiandae incidunt<br>
+                error adipisci earum quia ratione ducimus, id dignissimos?
+            </p>
+        </div>
         </div>
         <div class="row align-items-center" style="background-color: #f9f0c9b0;">
             <div class=" col-md-6 main-font ps-4 pe-2">
@@ -116,7 +116,7 @@
             </div>
             <div class="col-md-4"></div>
         </div>--}}
-        
+
         <div class="py-3" style="background-color: #f9f0c9b0;">
             <div>
                 <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Courses</h1>
@@ -126,6 +126,58 @@
             </center>
             <div class="px-5 py-3 mt-5" style="background-color: #FCE789;">
                 <div class="row our-courses">
+                    <div class="col">
+                        <div class="card">
+                            <img src="..." class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card">
+                            <img src="..." class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card">
+                            <img src="..." class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card">
+                            <img src="..." class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="py-3" style="background-color: #f9f0c9b0;">
+            <div>
+                <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Services</h1>
+            </div>
+            <center>
+                <div style="height: 1vh; width: 30%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
+            </center>
+            <div class="px-5 py-3 mt-5" style="background-color: #FCE789;">
+                <div class="row">
                     <div class="col">
                         <div class="card">
                             <img src="..." class="card-img-top" alt="...">

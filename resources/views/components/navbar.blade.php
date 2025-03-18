@@ -47,7 +47,7 @@
                             about us
                         </a>
                         <x-Navmenu :menuitems="[
-                            ['linkName' => 'who we are', 'linkAddress' => '{{ route('whychooseus') }}'],
+                            ['linkName' => 'who we are', 'linkAddress' => '/why-choose-us'],
                             ['linkName' => 'our vission & mission', 'linkAddress' => 'vendor-manage-products'],
                             ['linkName' => 'director message', 'linkAddress' => 'vendor-manage-products'],
                             ['linkName' => 'why choose us?', 'linkAddress' => 'vendor-manage-products'],

@@ -65,32 +65,42 @@
             <div class="col-md-12">
                 <h1 class="text-center fw-bold mb-2" style="font-size: 8vh;">Why choose us</h1>
                 <center>
-                    <div style="height: 1vh; width: 30%; background-color: #1B6F1A;"></div>
+                    <div style="height: 1vh; width: 33%; background-color: #1B6F1A;"></div>
                 </center>
             </div>
             <div class="col-md-8 my-5 py-3 rounded-end-pill" style="background-color: #FCE789;">
                 <h1 class="text-center fze-5 fw-bold">Insdustry-Oriented-Training<i class="fa-solid fa-circle-chevron-down text-success ms-2"></i></h1>
+                <div>
                 <p class="text-center fze-1">Curriculam aligned with insdustry standards.</p>
+                </div>
             </div>
             <div class="col-md-4"></div>
             <div class="col-md-4"></div>
             <div class="col-md-8 mb-5 py-3 rounded-start-pill" style="background-color: #FCE789;">
                 <h1 class="text-center fze-5 fw-bold"><i class="fa-solid fa-circle-chevron-down text-success me-2"></i>Pratical Exposure</h1>
+                <div>
                 <p class="text-center fze-1">Hands-on Training i well equipped labs and hospital</p>
+                </div>
             </div>
             <div class="col-md-8 mb-5 py-3 rounded-end-pill" style="background-color: #FCE789;">
                 <h1 class="text-center fze-5 fw-bold"><i class="fa-solid fa-circle-chevron-down text-success me-2"></i>Expert Faculty</h1>
+                <div>
                 <p class="text-center fze-1">Experienced proffesinal with industry experience</p>
+                </div>
             </div>
             <div class="col-md-4"></div>
             <div class="col-md-4"></div>
             <div class="col-md-8 py-3 rounded-start-pill" style="background-color: #FCE789;">
                 <h1 class="text-center fze-5 fw-bold">Recognized <i class="fa-solid fa-circle-chevron-down text-success ms-2"></i></h1>
+                <div>
                 <p class="text-center fze-1">Enhencing employability and career prospects</p>
+                </div>
             </div>
             <div class="col-md-8 my-5 py-3 rounded-end-pill" style="background-color: #FCE789;">
                 <h1 class="text-center fze-5 fw-bold">Placement Support<i class="fa-solid fa-circle-chevron-down text-success ms-2"></i></h1>
+                <div>
                 <p class="text-center fze-1">Guidence for opportunites in industry</p>
+                </div>
             </div>
             <div class="col-md-4"></div>
         </div>
@@ -163,16 +173,16 @@
                             breakpoint: 1024,
                             settings: {
                                 slidesToShow: 3,
-                                slidesToScroll: 3,
+                                slidesToScroll: 1,
                                 infinite: true,
-                                dots: true
+                                dots: false
                             }
                         },
                         {
                             breakpoint: 600,
                             settings: {
                                 slidesToShow: 2,
-                                slidesToScroll: 2
+                                slidesToScroll: 1
                             }
                         },
                         {
@@ -182,9 +192,7 @@
                                 slidesToScroll: 1
                             }
                         }
-                        // You can unslick at a given breakpoint now by adding:
-                        // settings: "unslick"
-                        // instead of a settings object
+                       
                     ]
                 });
             })

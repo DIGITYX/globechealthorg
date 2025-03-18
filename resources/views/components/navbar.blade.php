@@ -56,31 +56,31 @@
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             academics
                         </a>
-                        <!-- <x-Navmenu :menuitems="['Programs & Courses', 'Admission Process', 'Internationalization Strategy', 'Faculty & Mentors', 'Global Connect', 'Internships & Practical Training', 'Research & Innovation', 'Student Resources', 'Certifications & Examinations', 'Alumni Network']" /> -->
+                        
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Student Support
                         </a>
-                        <!-- <x-Navmenu :menuitems="['Academic Guidance & Career Advisor', 'Earn While You Learn', 'Internships & Placements', 'Scholarships & Financial Aid', 'Student Portal', 'Anti Ragging Policy', 'Health & Wellbeing Services', 'Grievances', 'Enrollment Verification', 'FAQs & Help Center']" /> -->
+                        
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             institute zone
                         </a>
-                        <!-- <x-Navmenu :menuitems="['Accreditations & Recognitions', 'Online Affiliation', 'Affiliation Process', 'Affiliated Institutes', 'Campus & Facilities', 'Research & Development', 'Governance & Policies', 'Industry Collaborations', 'Innovation & Incubation Center', 'Events & Conferences']" /> -->
+                        
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             placement
                         </a>
-                        <!-- <x-Navmenu :menuitems="['Career Opportunities', 'Placement Process', 'Capacity Development & Skill Enhancement Initiatives', 'Hiring Partners & Hospitals', 'Industries Institute Partnership Cell', 'Placement Statistics', 'Internship Programs', 'Entrepreneurship Development Cell', 'Success Stories', 'Industry Connect & Networking', 'International Job Opportunities', 'Employer Registration']" /> -->
+                        
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             media
                         </a>
-                        <!-- <x-Navmenu :menuitems="['Latest News & Announcements', 'Video Gallery', 'Photo Gallery', 'Press & Media Coverage', 'Live Events & Webinars', 'Public Notices & Circulars', 'Publications & Research Papers', 'Social Media Highlights', 'Infographics & Reports', 'Student & Alumni Spotlight']" /> -->
+                        
                     </li>
                     <li class="nav-item">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button">

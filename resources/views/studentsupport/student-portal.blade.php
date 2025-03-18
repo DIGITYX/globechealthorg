@@ -218,6 +218,26 @@
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                 @enderror
                                             </div>
+                                            <div class="col-md-6 pe-1 mb-3">
+                                                <select id="applicant-CSession" class="form-select py-3 shadow-none main-font fze" name="applicant-CSession" value="{{ old('applicant-CSession') }}">
+                                                    <option class="fze main-font" value="">Course Session</option>
+                                                    <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CSession') == 'example' ? 'selected' : '' }}>example</option>
+                                                    <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CSession') == 'example' ? 'selected' : '' }}>example</option>
+                                                </select>
+                                                @error('applicant-CSession')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
+                                            </div>
+                                            <div class="col-md-6 ps-1 mb-3">
+                                                <select id="applicant-CHMonths" class="form-select py-3 shadow-none main-font fze" name="applicant-CHMonths" value="{{ old('applicant-CHMonths') }}">
+                                                    <option class="fze main-font" value="">Choose Months</option>
+                                                    <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CHMonths') == 'example' ? 'selected' : '' }}>example</option>
+                                                    <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CHMonths') == 'example' ? 'selected' : '' }}>example</option>
+                                                </select>
+                                                @error('applicant-CHMonths')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
+                                            </div>
                                             <div class="col ms-1">
                                                 <select id="applicant-Nationality" class="form-select py-3 shadow-none main-font fze" name="applicant-Nationality" value="{{ old('applicant-Nationality') }}">
                                                     <option class="fze main-font" value="">Nationality</option>

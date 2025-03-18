@@ -323,6 +323,7 @@
             }
             #aboutus .main-section>p{
                 font-size: 1.8vh !important;
+                text-align: center;
             }
         }
         

@@ -309,13 +309,17 @@
             }
             #aboutus .main-section-heading{
                 font-size: 45px;
+                text-align: center;
+
             }
             #aboutus .main-section{
                 padding-inline: 2vh !important;
                 margin-block: 2vh !important;
+                
             }
             #aboutus .main-section-subheading{
                 font-size: 30px !important;
+                text-align: center;
             }
             #aboutus .main-section>p{
                 font-size: 1.8vh !important;

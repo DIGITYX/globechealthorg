@@ -115,7 +115,7 @@
             </div>
             <div class="col-md-4"></div>
         </div> -->
-        <div style="background-color: #f9f0c9b0;">
+        <div class="py-3" style="background-color: #f9f0c9b0;">
             <div>
                 <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Courses</h1>
             </div>

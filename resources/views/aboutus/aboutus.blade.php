@@ -240,6 +240,9 @@
                 width: 35vh;
                 border-radius: 0px 90px 90px 90px;
             }
+            #aboutus .step-3{
+                 justify-content: space-between;
+            }
         </style>
         @endsection
 

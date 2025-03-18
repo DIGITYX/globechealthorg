@@ -26,9 +26,9 @@
                     <img class="ab-style-3" src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">
                 </div>
             </div>
-            <div class="col-md-8" style="padding-left: 8vh;">
+            <div class="col-md-8 main-section" style="padding-left: 8vh;">
                 <h2 class="main-font fw-bold text-capitalize mb-2 fze-5  main-section-heading">who we are</h2>
-                <h1 class="main-font fw-bold text-capitalize mb-4 main-section" style="font-size: 5vh;">Globe Allied Healthcare Skill Council</h1>
+                <h1 class="main-font fw-bold text-capitalize mb-4 main-section-subheading" style="font-size: 5vh;">Globe Allied Healthcare Skill Council</h1>
                 <p class="main-font fw-bold fze-2">Globe Allied Healthcare Skill Council(GAHSC) is a pioneering<br>
                     organiation dedicated to the development of healthcare professionals<br>
                     through innovative training and skill development programs. Our mission<br>
@@ -308,6 +308,12 @@
               margin-bottom: 10px;
             }
             #aboutus .main-section-heading{
+                font-size: 45px;
+            }
+            #aboutus .main-section{
+                padding: 0px;
+            }
+            #aboutus .main-section-subheading{
                 font-size: 45px;
             }
         }

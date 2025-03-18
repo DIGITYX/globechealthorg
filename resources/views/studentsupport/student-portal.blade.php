@@ -332,11 +332,11 @@
                 let ApplicantPhysicall = $('#online-application-form #applicant-physicall').val();
                 let ApplicantBG = $('#online-application-form #applicant-BG').val();
                 let ApplicantCD = $('#online-application-form #applicant-CD').val();
-                let ApplicantProfile = $('#online-application-form #applicant-profile').val();
+                let ApplicantProfile = $('#online-application-form #applicant-profile')[0].files[0];
                 let ApplicantNationality = $('#online-application-form #applicant-Nationality').val();
                 let Address = $('#online-application-form #applicant-address').val();
                 let formData = $(this).serialize();
-                if (ApplicantName === "" || FatherName === "" || ApplicantProfile == "" || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
+                if (ApplicantName === "" || FatherName === "" || !ApplicantProfile || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
                     e.preventDefault();
                     $('#online-application-form #show-onlineapplicationfromresult').html(`
                         <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">

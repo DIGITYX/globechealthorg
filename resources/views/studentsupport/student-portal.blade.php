@@ -290,7 +290,7 @@
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                         @enderror
                                                     </div>
-                                                    <div class="col-md-3 pe-1 mb-1">
+                                                    <div class="col-md-3 mb-1">
                                                         <input type="text" class="form-control shadow-none fze main-font" placeholder="District" aria-label="District" id="online-applicant-district" name="online-applicant-district">
                                                         @error('online-applicant-district')
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>

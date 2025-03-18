@@ -47,11 +47,10 @@
                             about us
                         </a>
                         <x-Navmenu :menuitems="[
-                            
                             ['linkName' => 'all products', 'linkAddress' => 'vendor-all-products'],
                             ['linkName' => 'add products', 'linkAddress' => 'vendor-manage-products'],
-                            
-                            ]" />
+                        ]" />
+
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">

@@ -303,7 +303,6 @@
                                                         @enderror
                                                     </div>
                                                     <div class="col-md-4 pe-1 mb-1">
-                                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="State" aria-label="State" id="online-applicant-State" name="online-applicant-State">
                                                         <select class="form-select shadow-none fze main-font">
                                                             <option value="" class="main-font fze text-capitalize">Choose State</option>
                                                             <option value="Andhra Pradesh" class="main-font fze">Andhra Pradesh</option>

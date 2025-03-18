@@ -300,7 +300,11 @@
             }
         }
 
-        @media (min-width: 768px) {}
+        @media (min-width: 768px) {
+            #aboutus .container-fluid .step-1 .main-heading {
+                font-size: 70px !important;
+            }
+        }
 
         /* // Large devices (desktops, 992px and up) */
         @media (min-width: 992px) {}

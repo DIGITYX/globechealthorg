@@ -344,7 +344,7 @@
                 text-align: center;
             }
 
-            #aboutus .our-courses-section>h1 {
+            #aboutus .our-courses-section h1 {
                 font-size: 4vh !important;
             }
         }

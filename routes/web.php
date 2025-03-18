@@ -72,7 +72,7 @@ Route::controller(AuthenticationController::class)->group(function () {
 });
 
 Route::controller(AboutUsController::class)->group(function () {
-   Route::get('why-choose-us','WhyChooseUs')->name('whychooseus');  
+   Route::get('why-choose-us','WhyChooseUs')->name('why-choose-us');  
 });
 
 Route::controller(StudentSupportController::class)->group(function () {

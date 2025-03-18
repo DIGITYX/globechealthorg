@@ -300,6 +300,7 @@
             }
             #aboutus .container-fluid .fze-4 {
                 font-size: 25px !important;
+                text-align: center;
             }
         }
         

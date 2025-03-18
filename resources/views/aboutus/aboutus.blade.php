@@ -68,8 +68,8 @@
                     <div style="height: 1vh; width: 33%; background-color: #1B6F1A;"></div>
                 </center>
             </div>
-            <div class="col-md-8 my-5 py-3 rounded-end-pill" style="background-color: #FCE789;">
-                <div>
+            <div class="col-md-8 my-5 py-3 rounded-end-pill">
+                <div style="background-color: #FCE789;>
                     <h1 class="text-center fze-5 fw-bold">Insdustry-Oriented-Training<i class="fa-solid fa-circle-chevron-down text-success ms-2"></i></h1>
                 </div>
                 <div>

@@ -221,7 +221,7 @@
                                             </div>
                                             <div class="col-md-6 ps-1 mb-1">
                                                 <select id="applicant-CHMonths" class="form-select py-3 shadow-none main-font fze" name="applicant-CHMonths" value="{{ old('applicant-CHMonths') }}">
-                                                    <option class="fze main-font" value="">Choose Months</option>
+                                                    <option class="fze main-font" value="">Choose Month</option>
                                                     <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CHMonths') == 'example' ? 'selected' : '' }}>example</option>
                                                     <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CHMonths') == 'example' ? 'selected' : '' }}>example</option>
                                                 </select>
@@ -266,7 +266,7 @@
                                                     <div class="col-md-6 mb-1 ps-1">
                                                         <div class="input-group">
                                                             <span class="input-group-text fze main-font" id="basic-addon">Aadhaar</span>
-                                                            <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Aadhaar" aria-label="Choose Your Aadhaar" id="applicant-aadhaar" name="applicant-aadhaar" aria-describedby="basic-addon">
+                                                            <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Aadhaar" aria-label="Choose Your Aadhaar" id="applicant-aadhaar" accept=".pdf" name="applicant-aadhaar" aria-describedby="basic-addon">
                                                         </div>
                                                         @error('applicant-aadhaar')
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>

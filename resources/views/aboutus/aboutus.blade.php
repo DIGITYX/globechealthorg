@@ -311,10 +311,10 @@
                 font-size: 45px;
             }
             #aboutus .main-section{
-                padding-inline: 10px;
+                padding-inline: 2vh !important;
             }
             #aboutus .main-section-subheading{
-                font-size: 10px;
+                font-size: 25px !important;
             }
         }
         

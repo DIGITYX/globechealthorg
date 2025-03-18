@@ -317,6 +317,9 @@
             #aboutus .main-section-subheading{
                 font-size: 30px !important;
             }
+            #aboutus .main-section>p{
+                font-size: 1.8vh !important;
+            }
         }
         
 

@@ -94,11 +94,12 @@
             </div>
             <div class="col-md-4"></div>
         </div>
+       <div>
+        <h1>Our Courses</h1>
         <center>
-        <div style="height: 1vh; width: 35%; background-color: #1B6F1A;">            
-                Our Courses            
-        </div>
+            <div style="height: 1vh; width: 35%; background-color: #1B6F1A;"></div>
         </center>
+       </div>
         </section>
         @section('extrajscdns')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>

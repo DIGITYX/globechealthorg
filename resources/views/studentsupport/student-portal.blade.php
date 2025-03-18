@@ -229,7 +229,7 @@
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                 @enderror
                                             </div>
-                                            <div class="col-md-6 ps-1 mb-1">
+                                            <div class="col-md-6 pe-1 mb-1">
                                                 <select id="applicant-Nationality" class="form-select py-3 shadow-none main-font fze" name="applicant-Nationality" value="{{ old('applicant-Nationality') }}">
                                                     <option class="fze main-font" value="">Nationality</option>
                                                     <option class="fze main-font" value="India" {{ old('applicant-Nationality') == 'India' ? 'selected' : '' }}>India</option>
@@ -241,7 +241,7 @@
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                 @enderror
                                             </div>
-                                            <div class="col-md-6 pe-1 mb-1">
+                                            <div class="col-md-6 ps-1 mb-1">
                                                 <div class="input-group">
                                                     <span class="input-group-text fze main-font" id="DOB_input">DOB</span>
                                                     <input type="date" class="form-control shadow-none main-font fze" id="applicant-DOB" name="applicant-DOB" placeholder="DOB" aria-label="DOB" aria-describedby="DOB_input">

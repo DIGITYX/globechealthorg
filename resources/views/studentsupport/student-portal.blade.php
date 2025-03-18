@@ -254,25 +254,25 @@
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <div class="row">
-                                                    <div class="col pe-1">
+                                                    <div class="col-md-3 pe-1">
                                                         <input type="text" class="form-control shadow-none fze main-font" placeholder="District" aria-label="District" id="online-applicant-district" name="online-applicant-district">
                                                         @error('online-applicant-district')
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                         @enderror
                                                     </div>
-                                                    <div class="col pe-1">
+                                                    <div class="col-md-3 pe-1">
                                                         <input type="text" class="form-control shadow-none fze main-font" placeholder="Village" aria-label="Village" id="online-applicant-village" name="online-applicant-village">
                                                         @error('online-applicant-village')
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                         @enderror
                                                     </div>
-                                                    <div class="col pe-1">
+                                                    <div class="col-md-3 pe-1">
                                                         <input type="text" class="form-control shadow-none fze main-font" placeholder="City" aria-label="City" id="online-applicant-city" name="online-applicant-city">
                                                         @error('online-applicant-city')
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                         @enderror
                                                     </div>
-                                                    <div class="col">
+                                                    <div class="col-md-3">
                                                         <input type="text" class="form-control shadow-none fze main-font" placeholder="Zip" aria-label="Zip" id="online-applicant-zip" name="online-applicant-zip">
                                                         @error('online-applicant-zip')
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>

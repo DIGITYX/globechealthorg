@@ -61,9 +61,9 @@
                                                 @enderror
                                             </div>
                                             <div class="col-md-6 mb-3">
-                                                <div class="form-floating">
-                                                    <input type="file" class="form-control shadow-none main-font fze" id="applicant-profile" placeholder="name" name="applicant-profile" value="{{ old('applicant-profile') }}">
-                                                    <label for="applicant-profile" class="main-font fze">Profile Image</label>
+                                                <div class="input-group mb-3">
+                                                    <span class="input-group-text" id="basic-addon99">Profile</span>
+                                                    <input type="file" class="form-control shadow-none" placeholder="Choose Your Profile" aria-label="Choose Your Profile" aria-describedby="basic-addon99">
                                                 </div>
                                                 @error('applicant-name')
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>

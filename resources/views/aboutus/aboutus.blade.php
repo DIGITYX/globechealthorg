@@ -304,6 +304,7 @@
             }
             #aboutus .ab-style-1{
               border-radius: 0px;  
+              width: 100%;
             }
         }
         

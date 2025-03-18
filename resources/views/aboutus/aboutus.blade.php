@@ -65,7 +65,7 @@
             <div class="col-md-12">
                 <h1 class="text-center fw-bold mb-2" style="font-size: 8vh;">Why choose us</h1>
                 <center>
-                    <div style="height: 1vh; width: 35%; background-color: #1B6F1A;"></div>
+                    <div style="height: 1vh; width: 30%; background-color: #1B6F1A;"></div>
                 </center>
             </div>
             <div class="col-md-8 my-5 py-3 rounded-end-pill" style="background-color: #FCE789;">

@@ -61,7 +61,7 @@
                                                 @enderror
                                             </div>
                                             <div class="col-md-6">
-                                                <div class="input-group mb-3">
+                                                <div class="input-group">
                                                     <span class="input-group-text fze main-font" id="basic-addon99">Profile</span>
                                                     <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Profile" aria-label="Choose Your Profile" id="applicant-profile" name="applicant-profile" aria-describedby="basic-addon99">
                                                 </div>
@@ -88,7 +88,7 @@
                                                 @enderror
                                             </div>
                                         </div>
-                                        <div class="row my-3">
+                                        <div class="row">
                                             <div class="col me-1">
                                                 <div class="form-floating">
                                                     <input type="tel" class="form-control shadow-none main-font fze" id="applicant-mobile-number" name="applicant-mobile-number" placeholder="name" value="{{ old('applicant-mobile-number') }}">
@@ -108,7 +108,7 @@
                                                 @enderror
                                             </div>
                                         </div>
-                                        <div class="row my-3">
+                                        <div class="row">
                                             <div class="col me-1">
                                                 <div class="form-floating">
                                                     <input type="number" class="form-control shadow-none main-font fze" id="aadhaar-no" name="applicant-Aadhaar" placeholder="name" value="{{ old('applicant-Aadhaar') }}">

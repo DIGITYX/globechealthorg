@@ -180,8 +180,8 @@
                 <div class="row">
                     <div class="col">
                         <div class="card" style="border-radius: 35px; background-color: #FFE88B;">
-                            <div class="d-flex justify-content-center align-items-center rounded-circle">
-                                <img style="width: 50%; height: 50%;" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top" alt="...">
+                            <div class="d-flex justify-content-center align-items-center">
+                                <img style="width: 50%; height: 50%;" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top  rounded-circle" alt="...">
                             </div>
                             <div class="card-body">
                                 <h5 class="card-title text-center">Skill-Based <br> Certification Program </h5>
@@ -191,7 +191,7 @@
                     <div class="col px-4">
                         <div class="card" style="border-radius: 35px; background-color: #FFE88B;">
                             <div class="d-flex justify-content-center align-items-center">
-                                <img class="rounded-circle" style="width: 50%; height: 50%;" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top" alt="...">
+                                <img style="width: 50%; height: 50%;" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top  rounded-circle" alt="...">
                             </div>
                             <div class="card-body">
                                 <h5 class="card-title text-center">Career Counseling <br> & Guidence</h5>
@@ -201,7 +201,7 @@
                     <div class="col">
                         <div class="card" style="border-radius: 35px; background-color: #FFE88B;">
                             <div class="d-flex justify-content-center align-items-center">
-                                <img class="rounded-circle" style="width: 50%; height: 50%;" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top" alt="...">
+                                <img style="width: 50%; height: 50%;" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top  rounded-circle" alt="...">
                             </div>
                             <div class="card-body">
                                 <h5 class="card-title text-center">Workshopes <br> & Seminers</h5>
@@ -211,7 +211,7 @@
                     <div class="col px-4">
                         <div class="card" style="border-radius: 35px; background-color: #FFE88B;">
                             <div class="d-flex justify-content-center align-items-center">
-                                <img class="rounded-circle" style="width: 50%; height: 50%;" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top" alt="...">
+                                <img style="width: 50%; height: 50%;" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top rounded-circle" alt="...">
                             </div>
                             <div class="card-body">
                                 <h5 class="card-title text-center">Internships <br> & Placement Assitence</h5>

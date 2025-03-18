@@ -174,7 +174,7 @@
                 <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Services</h1>
             </div>
             <center>
-                <div style="height: 1vh; width: 33%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
+                <div style="height: 1vh; width: 30%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
             </center>
         </div>
         </section>

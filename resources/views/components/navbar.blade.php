@@ -47,8 +47,16 @@
                             about us
                         </a>
                         <x-Navmenu :menuitems="[
-                            ['linkName' => 'all products', 'linkAddress' => 'vendor-all-products'],
-                            ['linkName' => 'add products', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'who we are', 'linkAddress' => 'vendor-all-products'],
+                            ['linkName' => 'our vission & mission', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'director message', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'why choose us?', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'accreditations & affiliations', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'student success stories', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'our facilities', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'quality policy', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'social responsibility', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'career & opportunity', 'linkAddress' => 'vendor-manage-products'],
                         ]" />
 
                     </li>

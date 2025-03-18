@@ -48,8 +48,8 @@
                         </a>
                         <x-Navmenu :menuitems="[
                             
-                            ['linkName' => 'all products', 'lindAddress' => 'vendor-all-products'],
-                            ['linkName' => 'add products', 'lindAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'all products', 'linkAddress' => 'vendor-all-products'],
+                            ['linkName' => 'add products', 'linkAddress' => 'vendor-manage-products'],
                             
                             ]" />
                     </li>

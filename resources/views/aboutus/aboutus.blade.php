@@ -218,7 +218,7 @@
                 background-image: url(" {{ asset('assets/images/step1.jpg') }}");
                 background-repeat: no-repeat;
                 background-size: cover;
-                height: 82%;
+                height: 88%;
             }
 
             #aboutus .ab-style-1 {

@@ -69,25 +69,25 @@
                 </center>
             </div>
             <div class="col-md-8 my-5 py-3 rounded-end-pill">
-                <div style="background-color: #FCE789;>
+                <div style="background-color: #FCE789;">
                     <h1 class="text-center fze-5 fw-bold">Insdustry-Oriented-Training<i class="fa-solid fa-circle-chevron-down text-success ms-2"></i></h1>
                 </div>
-                <div>
+                <div style="background-color: #FCE789;>
                     <p class="text-center fze-1">Curriculam aligned with insdustry standards.</p>
                 </div>
             </div>
             <div class="col-md-4"></div>
             <div class="col-md-4"></div>
             <div class="col-md-8 mb-5 py-3 rounded-start-pill" style="background-color: #FCE789;">
-                <div>
+                <div style="background-color: #FCE789;">
                     <h1 class="text-center fze-5 fw-bold"><i class="fa-solid fa-circle-chevron-down text-success me-2"></i>Pratical Exposure</h1>
                 </div>
-                <div>
+                <div style="background-color: #FCE789;">
                     <p class="text-center fze-1">Hands-on Training i well equipped labs and hospital</p>
                 </div>
             </div>
             <div class="col-md-8 mb-5 py-3 rounded-end-pill" style="background-color: #FCE789;">
-                <div>
+                <div style="background-color: #FCE789;">
                     <h1 class="text-center fze-5 fw-bold"><i class="fa-solid fa-circle-chevron-down text-success me-2"></i>Expert Faculty</h1>
                 </div>
                 <div>

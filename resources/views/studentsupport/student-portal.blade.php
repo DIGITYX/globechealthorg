@@ -63,9 +63,9 @@
                                             <div class="col-md-6 mb-3">
                                                 <div class="input-group mb-3">
                                                     <span class="input-group-text fze main-font" id="basic-addon99">Profile</span>
-                                                    <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Profile" aria-label="Choose Your Profile" aria-describedby="basic-addon99">
+                                                    <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Profile" aria-label="Choose Your Profile" id="applicant-profile" name="applicant-profile" aria-describedby="basic-addon99">
                                                 </div>
-                                                @error('applicant-name')
+                                                @error('applicant-profile')
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                 @enderror
                                             </div>
@@ -198,13 +198,23 @@
                                             </div>
                                         </div>
                                         <div class="row my-3">
-                                            <div class="col me-1">
+                                            <div class="col-md-6 me-1">
                                                 <select id="applicant-CD" class="form-select py-3 shadow-none main-font fze" name="applicant-CD" value="{{ old('applicant-CD') }}">
                                                     <option class="fze main-font" value="">Course Department</option>
                                                     <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CD') == 'example' ? 'selected' : '' }}>example</option>
                                                     <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CD') == 'example' ? 'selected' : '' }}>example</option>
                                                 </select>
                                                 @error('applicant-CD')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
+                                            </div>
+                                            <div class="col-md-6 me-1">
+                                                <select id="applicant-CHcourse" class="form-select py-3 shadow-none main-font fze" name="applicant-CHcourse" value="{{ old('applicant-CHcourse') }}">
+                                                    <option class="fze main-font" value="">Choose Course</option>
+                                                    <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CHcourse') == 'example' ? 'selected' : '' }}>example</option>
+                                                    <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CHcourse') == 'example' ? 'selected' : '' }}>example</option>
+                                                </select>
+                                                @error('applicant-CHcourse')
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                 @enderror
                                             </div>
@@ -335,8 +345,9 @@
                 let ApplicantProfile = $('#online-application-form #applicant-profile')[0].files[0];
                 let ApplicantNationality = $('#online-application-form #applicant-Nationality').val();
                 let Address = $('#online-application-form #applicant-address').val();
+                let ApplicantChCourse = $('#online-application-form #applicant-CHcourse').val();
                 let formData = $(this).serialize();
-                if (ApplicantName === "" || FatherName === "" || !ApplicantProfile || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
+                if (ApplicantName === "" || FatherName === "" || !ApplicantProfile || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "" || ApplicantChCourse === "") {
                     e.preventDefault();
                     $('#online-application-form #show-onlineapplicationfromresult').html(`
                         <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">

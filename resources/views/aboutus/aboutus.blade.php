@@ -94,10 +94,8 @@
             </div>
             <div class="col-md-4"></div>
         </div>
-        <div>
-            <center>
-                <h1 style="height: 1vh; width: 35%; background-color: #1B6F1A;">Our Courses</h1>
-            </center>
+        <div style="height: 1vh; width: 35%; background-color: #1B6F1A;">            
+                 style="height: 1vh; width: 35%; background-color: #1B6F1A;">Our Courses            
         </div>
         </section>
         @section('extrajscdns')

@@ -3,7 +3,7 @@
     <sectionn id="aboutus">
         <div class="container-fluid px-0" style="height: 100vh; padding-top: 15vh;">
             <div class="step-1 d-flex justify-content-center align-items-center">
-                <h1 class="text-uppercase" style="color: #1b6f1b; font-size: 120px;" class="fw-bold">who we are</h1>
+                <h1 class="text-uppercase fw-bold" style="color: #1b6f1b; font-size: 120px;">who we are</h1>
             </div>
             @foreach($headline as $line)
             <div style="height: 8%; background-color: #1b6f1b; color: white;" class="d-flex justify-content-center align-items-center">

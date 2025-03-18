@@ -176,7 +176,7 @@
             <center>
                 <div class="services-bottom-line" style="height: 1vh; width: 30%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
             </center>
-            <div class="p-lg-5 py-5 px-3 mt-lg-5 mt-2">
+            <div class="p-lg-5 pt-5 pb-3 px-3 mt-lg-5 mt-2">
                 <div class="row">
                     <div class="col mb-lg-0 mb-2">
                         <div class="card py-5 shadow" style="border-radius: 35px; background-color: #FFE88B;">

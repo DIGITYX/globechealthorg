@@ -208,7 +208,7 @@
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                 @enderror
                                             </div>
-                                            <div class="col-md-6 pe-1">
+                                            <div class="col-md-6 ps-1">
                                                 <select id="applicant-CHcourse" class="form-select py-3 shadow-none main-font fze" name="applicant-CHcourse" value="{{ old('applicant-CHcourse') }}">
                                                     <option class="fze main-font" value="">Choose Course</option>
                                                     <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CHcourse') == 'example' ? 'selected' : '' }}>example</option>

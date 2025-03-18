@@ -178,7 +178,7 @@
             </center>
             <div class="px-5 py-3 mt-5" style="background-color: #FCE789;">
                 <div class="row">
-                    <div class="col px-3">
+                    <div class="col">
                         <div class="card">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">

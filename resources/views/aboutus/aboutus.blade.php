@@ -302,7 +302,7 @@
                 font-size: 25px !important;
                 text-align: center;
             }
-            #aboutus .container-fluid .step-img {
+            #aboutus .step-img {
                 width: 100% !important;
             }
         }

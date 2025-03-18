@@ -180,7 +180,7 @@
                 <div class="row">
                     <div class="col">
                         <div class="card" style="border-radius: 35px;">
-                            <img src="..." class="card-img-top" alt="...">
+                            <img src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
                                 <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
@@ -190,7 +190,7 @@
                     </div>
                     <div class="col px-4">
                         <div class="card" class="card" style="border-radius: 35px;">
-                            <img src="..." class="card-img-top" alt="...">
+                            <img src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
                                 <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
@@ -200,7 +200,7 @@
                     </div>
                     <div class="col">
                         <div class="card" class="card" style="border-radius: 35px;">
-                            <img src="..." class="card-img-top" alt="...">
+                            <img src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
                                 <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
@@ -210,7 +210,7 @@
                     </div>
                     <div class="col px-4">
                         <div class="card" class="card" style="border-radius: 35px;">
-                            <img src="..." class="card-img-top" alt="...">
+                            <img src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
                                 <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>

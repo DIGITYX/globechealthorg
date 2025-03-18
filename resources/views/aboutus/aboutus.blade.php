@@ -127,7 +127,7 @@
             <div class="px-5 py-3 mt-5" style="background-color: #FCE789;">
                 <div class="row our-courses">
                     <div class="col px-4">
-                        <div class="card rounded-4">
+                        <div class="card rounded-5">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
@@ -137,7 +137,7 @@
                         </div>
                     </div>
                     <div class="col">
-                        <div class="card rounded-4">
+                        <div class="card rounded-5">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
@@ -147,7 +147,7 @@
                         </div>
                     </div>
                     <div class="col px-4">
-                        <div class="card rounded-4">
+                        <div class="card rounded-5">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
@@ -157,7 +157,7 @@
                         </div>
                     </div>
                     <div class="col">
-                        <div class="card rounded-4">
+                        <div class="card rounded-5">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>
@@ -176,7 +176,7 @@
             <center>
                 <div style="height: 1vh; width: 30%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
             </center>
-            <div class="px-5 py-3 mt-5" style="background-color: #FCE789;">
+            <div class="px-5 py-3 mt-5">
                 <div class="row">
                     <div class="col">
                         <div class="card" style="border-radius: 35px;">

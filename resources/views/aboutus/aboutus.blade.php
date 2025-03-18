@@ -38,6 +38,7 @@
             </div>
             <div style="height: 60px; background-color: #FEBCBD; margin-top: 15px;"></div>
         </div>
+
         {{--<div class="row align-items-center" style="background-color: #f9f0c9b0;">
             <div class="col-md-6 overflow-hidden">
                 <img style="width: 100%; height:80vh; object-fit: cover;" src="{{ asset('assets/images/about-img-5.jpg') }}" alt="">
@@ -115,6 +116,7 @@
             </div>
             <div class="col-md-4"></div>
         </div>--}}
+        
         <div class="py-3" style="background-color: #f9f0c9b0;">
             <div>
                 <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Courses</h1>

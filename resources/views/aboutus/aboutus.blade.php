@@ -302,6 +302,7 @@
             #aboutus .container-fluid .step-1 .main-heading {
                 font-size: 70px !important;
                 text-align: center !important;
+                margin-top: 15vh;
             }
 
             #aboutus .container-fluid .fze-4 {

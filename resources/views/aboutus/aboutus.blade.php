@@ -38,7 +38,7 @@
             </div>
             <div style="height: 60px; background-color: #FEBCBD; margin-top: 15px;"></div>
         </div>
-        <div class="row align-items-center" style="background-color: #f9f0c9b0;">
+        <!-- <div class="row align-items-center" style="background-color: #f9f0c9b0;">
             <div class="col-md-6 overflow-hidden">
                 <img style="width: 100%; height:80vh; object-fit: cover;" src="{{ asset('assets/images/about-img-5.jpg') }}" alt="">
             </div>
@@ -61,7 +61,7 @@
             <div class="col-md-6 overflow-hidden">
                 <img style="width: 95%; height:50vh; object-fit: cover;" src="{{ asset('assets/images/img-6.jpg') }}" alt="">
             </div>
-        </div>
+        </div> -->
         <div class="row main-font pb-4 pt-5" style="background-color: #f9f0c9b0;">
             <div class="col-md-12">
                 <h1 class="text-center fw-bold mb-2" style="font-size: 8vh;">Why choose us</h1>

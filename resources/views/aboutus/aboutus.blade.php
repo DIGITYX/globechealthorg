@@ -295,6 +295,10 @@
 
         /* Media Query */
         @media (max-width: 600px) {
+            #aboutus .step-1 {
+                height: 80%;
+            }
+
             #aboutus .container-fluid .step-1 .main-heading {
                 font-size: 70px !important;
                 text-align: center !important;

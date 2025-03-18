@@ -169,13 +169,57 @@
                 </div>
             </div>
         </div>
-        <div>
+        <div class="py-3" style="background-color: #f9f0c9b0;">
             <div>
-                <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Services</h1>
+                <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Courses</h1>
             </div>
             <center>
-                <div style="height: 1vh; width: 30%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
+                <div style="height: 1vh; width: 33%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
             </center>
+            <div class="px-5 py-3 mt-5" style="background-color: #FCE789;">
+                <div class="row">
+                    <div class="col">
+                        <div class="card">
+                            <img src="..." class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card">
+                            <img src="..." class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card">
+                            <img src="..." class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card">
+                            <img src="..." class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
         </section>
         @section('extrajscdns')

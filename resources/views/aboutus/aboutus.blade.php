@@ -208,8 +208,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col px-3" class="card" style="border-radius: 25px;">
-                        <div class="card">
+                    <div class="col px-3">
+                        <div class="card" class="card" style="border-radius: 25px;">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>

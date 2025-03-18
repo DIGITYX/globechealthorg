@@ -126,7 +126,7 @@
             </center>
             <div class="px-5 py-3 mt-5" style="background-color: #FCE789;">
                 <div class="row our-courses">
-                    <div class="col">
+                    <div class="col px-4">
                         <div class="card rounded-4">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
@@ -146,7 +146,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col">
+                    <div class="col px-4">
                         <div class="card rounded-4">
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">

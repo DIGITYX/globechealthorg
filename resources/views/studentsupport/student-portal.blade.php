@@ -254,7 +254,25 @@
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <div class="row">
-                                                <div class="col-md-3 pe-1">
+                                                    <div class="col-md-6">
+                                                        <div class="input-group">
+                                                            <span class="input-group-text fze main-font" id="basic-addon99">Profile</span>
+                                                            <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Profile" aria-label="Choose Your Profile" id="applicant-profile" name="applicant-profile" aria-describedby="basic-addon99">
+                                                        </div>
+                                                        @error('applicant-profile')
+                                                        <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                        @enderror
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="input-group">
+                                                            <span class="input-group-text fze main-font" id="basic-addon">Aadhaar</span>
+                                                            <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Aadhaar" aria-label="Choose Your Aadhaar" id="applicant-aadhaar" name="applicant-aadhaar" aria-describedby="basic-addon">
+                                                        </div>
+                                                        @error('applicant-aadhaar')
+                                                        <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                        @enderror
+                                                    </div>
+                                                    <div class="col-md-3 pe-1">
                                                         <input type="text" class="form-control shadow-none fze main-font" placeholder="Village" aria-label="Village" id="online-applicant-village" name="online-applicant-village">
                                                         @error('online-applicant-village')
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>
@@ -278,34 +296,18 @@
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                         @enderror
                                                     </div>
-                                                    <div class="col-md-3">
+                                                    <div class="col-md-3 pe-1">
                                                         <input type="text" class="form-control shadow-none fze main-font" placeholder="Pin" aria-label="Pin" id="online-applicant-zip" name="online-applicant-zip">
                                                         @error('online-applicant-zip')
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                         @enderror
                                                     </div>
-                                                    <div class="col-md-6">
-                                                        <div class="input-group">
-                                                            <span class="input-group-text fze main-font" id="basic-addon99">Profile</span>
-                                                            <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Profile" aria-label="Choose Your Profile" id="applicant-profile" name="applicant-profile" aria-describedby="basic-addon99">
-                                                        </div>
-                                                        @error('applicant-profile')
-                                                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                                                        @enderror
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="input-group">
-                                                            <span class="input-group-text fze main-font" id="basic-addon">Aadhaar</span>
-                                                            <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Aadhaar" aria-label="Choose Your Aadhaar" id="applicant-aadhaar" name="applicant-aadhaar" aria-describedby="basic-addon">
-                                                        </div>
-                                                        @error('applicant-aadhaar')
-                                                        <p class="text-danger fst-italic fze">{{ $message }}</p>
-                                                        @enderror
+                                                    <div class="col-md-3">
+                                                        <button class="btn btn-outline-success fze shadow-none" type="submit">Save & Next</button>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <button class="btn btn-outline-success fze shadow-none" type="submit">Save & Next</button>
                                     </form>
                                 </div>
                             </div>

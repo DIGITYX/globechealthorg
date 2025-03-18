@@ -29,5 +29,14 @@ class OnlineApplication extends Model
         'online_applicant_village',
         'online_applicant_city',
         'online_applicant_zip',
+        'online_applicant_chcourse',
+        'online_applicant_csession',
+        'online_applicant_chmonths',
+        'online_applicant_dob',
+        'online_applicant_post',
+        'online_applicant_state',
+        'online_applicant_profile',
+        'online_applicant_aadhaar_document',
+        'online_applicant_applicstion_no'
     ];
 }

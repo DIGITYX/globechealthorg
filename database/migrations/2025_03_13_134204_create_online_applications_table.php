@@ -10,6 +10,7 @@ return new class extends Migration
     {
         Schema::create('online_applications', function (Blueprint $table) {
             $table->id();
+            $table->bigInteger('online_applicant_enrollment_no')->nullable();
             $table->text('online_applicant_name')->nullable();
             $table->text('online_applicant_father_name')->nullable();
             $table->text('online_applicant_mother_name')->nullable();
@@ -23,6 +24,19 @@ return new class extends Migration
             $table->text('online_applicant_bg')->nullable();
             $table->text('online_applicant_cd')->nullable();
             $table->text('online_applicant_nationality')->nullable();
+            $table->text('online_applicant_district')->nullable();
+            $table->text('online_applicant_village')->nullable();
+            $table->text('online_applicant_city')->nullable();
+            $table->integer('online_applicant_zip')->nullable();
+            $table->text('online_applicant_chcourse')->nullable();
+            $table->text('online_applicant_csession')->nullable();
+            $table->text('online_applicant_chmonths')->nullable();
+            $table->integer('online_applicant_dob')->nullable();
+            $table->text('online_applicant_post')->nullable();
+            $table->text('online_applicant_state')->nullable();
+            $table->string('online_applicant_profile')->nullable();
+            $table->string('online_applicant_aadhaar_document')->nullable();
+            $table->integer('online_applicant_applicstion_no')->nullable();
             $table->text('online_applicant_address')->nullable();
         });
     }

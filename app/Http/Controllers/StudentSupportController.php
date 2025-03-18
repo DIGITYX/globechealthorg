@@ -112,8 +112,22 @@ class StudentSupportController extends Controller
             'online_applicant_district' => $getData['online-applicant-district'],
             'online_applicant_village' => $getData['online-applicant-village'],
             'online_applicant_city' => $getData['online-applicant-city'],
-            'online_applicant_zip' => $getData['online-applicant-zip']
+            'online_applicant_zip' => $getData['online-applicant-zip'],
+            'online_applicant_chcourse' => $getData['applicant-CHcourse'],
+            'online_applicant_csession' => $getData['applicant-CSession'],
+            'online_applicant_chmonths' => $getData['applicant-CHMonths'],
+            'online_applicant_dob' => $getData['applicant-DOB'],
+            'online_applicant_post' => $getData['online-applicant-post'],
+            'online_applicant_state' => $getData['online-applicant-state'],
         ];
+
+        if ($request->hasFile('applicant-profile')) {
+            $matchData['online_applicant_profile'] = $request->file('applicant-profile')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('applicant-aadhaar')) {
+            $matchData['online_applicant_aadhaar_document'] = $request->file('applicant-aadhaar')->store('studentdetails', 'public');
+        }
 
         OnlineApplication::create($matchData);
         return redirect()->back()->with('success', 'Application submitted successfully.');

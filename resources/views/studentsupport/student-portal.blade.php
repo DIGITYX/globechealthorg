@@ -51,10 +51,19 @@
                                             <div class="col-md-12">
                                                 <div id="show-onlineapplicationfromresult"></div>
                                             </div>
-                                            <div class="col-md-12 mb-3">
+                                            <div class="col-md-6 mb-3">
                                                 <div class="form-floating">
                                                     <input type="text" class="form-control shadow-none main-font fze" id="applicant-name" placeholder="name" name="applicant-name" value="{{ old('applicant-name') }}">
                                                     <label for="applicant-name" class="main-font fze">Applicant's Name</label>
+                                                </div>
+                                                @error('applicant-name')
+                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                @enderror
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-floating">
+                                                    <input type="file" class="form-control shadow-none main-font fze" id="applicant-profile" placeholder="name" name="applicant-profile" value="{{ old('applicant-profile') }}">
+                                                    <label for="applicant-profile" class="main-font fze">Profile Image</label>
                                                 </div>
                                                 @error('applicant-name')
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
@@ -323,10 +332,11 @@
                 let ApplicantPhysicall = $('#online-application-form #applicant-physicall').val();
                 let ApplicantBG = $('#online-application-form #applicant-BG').val();
                 let ApplicantCD = $('#online-application-form #applicant-CD').val();
+                let ApplicantProfile = $('#online-application-form #applicant-profile').val();
                 let ApplicantNationality = $('#online-application-form #applicant-Nationality').val();
                 let Address = $('#online-application-form #applicant-address').val();
                 let formData = $(this).serialize();
-                if (ApplicantName === "" || FatherName === "" || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
+                if (ApplicantName === "" || FatherName === "" || ApplicantProfile == "" || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "") {
                     e.preventDefault();
                     $('#online-application-form #show-onlineapplicationfromresult').html(`
                         <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">

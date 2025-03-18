@@ -51,7 +51,7 @@
                                             <div class="col-md-12">
                                                 <div id="show-onlineapplicationfromresult"></div>
                                             </div>
-                                            <div class="col-md-6 mb-3">
+                                            <div class="col-md-6">
                                                 <div class="form-floating">
                                                     <input type="text" class="form-control shadow-none main-font fze" id="applicant-name" placeholder="name" name="applicant-name" value="{{ old('applicant-name') }}">
                                                     <label for="applicant-name" class="main-font fze">Applicant's Name</label>
@@ -60,7 +60,7 @@
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                 @enderror
                                             </div>
-                                            <div class="col-md-6 mb-3">
+                                            <div class="col-md-6">
                                                 <div class="input-group mb-3">
                                                     <span class="input-group-text fze main-font" id="basic-addon99">Profile</span>
                                                     <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Profile" aria-label="Choose Your Profile" id="applicant-profile" name="applicant-profile" aria-describedby="basic-addon99">
@@ -132,7 +132,7 @@
                                                 @enderror
                                             </div>
                                         </div>
-                                        <div class="row my-3">
+                                        <div class="row">
                                             <div class="col me-1">
                                                 <P class="text-capitalize main-font fze">Gender</P>
                                                 <div class="form-check form-check-inline">
@@ -169,7 +169,7 @@
                                                 @enderror
                                             </div>
                                         </div>
-                                        <div class="row my-3">
+                                        <div class="row">
                                             <div class="col me-1">
                                                 <select id="applicant-physicall" class="form-select py-3 shadow-none main-font fze" name="applicant-physicall" value="{{ old('applicant-physicall') }}">
                                                     <option class="fze main-font" value="">Are you Physically Challenged?</option>
@@ -197,8 +197,8 @@
                                                 @enderror
                                             </div>
                                         </div>
-                                        <div class="row my-3">
-                                            <div class="col-md-6 pe-1 mb-3">
+                                        <div class="row">
+                                            <div class="col-md-6 pe-1">
                                                 <select id="applicant-CD" class="form-select py-3 shadow-none main-font fze" name="applicant-CD" value="{{ old('applicant-CD') }}">
                                                     <option class="fze main-font" value="">Course Department</option>
                                                     <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CD') == 'example' ? 'selected' : '' }}>example</option>
@@ -208,7 +208,7 @@
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                 @enderror
                                             </div>
-                                            <div class="col-md-6 ps-1 mb-3">
+                                            <div class="col-md-6 ps-1">
                                                 <select id="applicant-CHcourse" class="form-select py-3 shadow-none main-font fze" name="applicant-CHcourse" value="{{ old('applicant-CHcourse') }}">
                                                     <option class="fze main-font" value="">Choose Course</option>
                                                     <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CHcourse') == 'example' ? 'selected' : '' }}>example</option>
@@ -218,7 +218,7 @@
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                 @enderror
                                             </div>
-                                            <div class="col-md-6 pe-1 mb-3">
+                                            <div class="col-md-6 pe-1">
                                                 <select id="applicant-CSession" class="form-select py-3 shadow-none main-font fze" name="applicant-CSession" value="{{ old('applicant-CSession') }}">
                                                     <option class="fze main-font" value="">Course Session</option>
                                                     <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CSession') == 'example' ? 'selected' : '' }}>example</option>
@@ -228,7 +228,7 @@
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                 @enderror
                                             </div>
-                                            <div class="col-md-6 ps-1 mb-3">
+                                            <div class="col-md-6 ps-1">
                                                 <select id="applicant-CHMonths" class="form-select py-3 shadow-none main-font fze" name="applicant-CHMonths" value="{{ old('applicant-CHMonths') }}">
                                                     <option class="fze main-font" value="">Choose Months</option>
                                                     <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CHMonths') == 'example' ? 'selected' : '' }}>example</option>
@@ -252,7 +252,7 @@
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-md-12 mb-3">
+                                            <div class="col-md-12">
                                                 <div class="row">
                                                     <div class="col pe-1">
                                                         <input type="text" class="form-control shadow-none fze main-font" placeholder="District" aria-label="District" id="online-applicant-district" name="online-applicant-district">

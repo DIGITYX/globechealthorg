@@ -97,7 +97,7 @@
        <div>
         <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Courses</h1>
         <center>
-            <div style="height: 1vh; width: 35%; background-color: #1B6F1A;"></div>
+            <div style="height: 1vh; width: 35%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
         </center>
        </div>
         </section>

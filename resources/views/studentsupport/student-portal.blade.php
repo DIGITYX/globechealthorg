@@ -303,7 +303,7 @@
                                                         @enderror
                                                     </div>
                                                     <div class="col-md-4 pe-1 mb-1">
-                                                        <select class="form-select shadow-none fze main-font">
+                                                        <select class="form-select shadow-none fze main-font" id="online-applicant-state" name="online-applicant-state">
                                                             <option value="" class="main-font fze text-capitalize">Choose State</option>
                                                             <option value="Andhra Pradesh" class="main-font fze">Andhra Pradesh</option>
                                                             <option value="Arunachal Pradesh" class="main-font fze">Arunachal Pradesh</option>
@@ -334,7 +334,7 @@
                                                             <option value="Uttarakhand" class="main-font fze">Uttarakhand</option>
                                                             <option value="West Bengal" class="main-font fze">West Bengal</option>
                                                         </select>
-                                                        @error('online-applicant-State')
+                                                        @error('online-applicant-state')
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                         @enderror
                                                     </div>
@@ -422,14 +422,24 @@
                 let ApplicantCaste = $('#online-application-form #applicant-caste').val();
                 let ApplicantGender = $('#online-application-form #applicant-Gender').val();
                 let ApplicantPhysicall = $('#online-application-form #applicant-physicall').val();
+                let ApplicantReligion = $('#online-application-form #applicant-religion').val();
                 let ApplicantBG = $('#online-application-form #applicant-BG').val();
                 let ApplicantCD = $('#online-application-form #applicant-CD').val();
                 let ApplicantProfile = $('#online-application-form #applicant-profile')[0].files[0];
                 let ApplicantNationality = $('#online-application-form #applicant-Nationality').val();
-                let Address = $('#online-application-form #applicant-address').val();
                 let ApplicantChCourse = $('#online-application-form #applicant-CHcourse').val();
+                let ApplicantSession = $('#online-application-form #applicant-CSession').val();
+                let ApplicantMonths = $('#online-application-form #applicant-CHMonths').val();
+                let ApplicantDOB = $('#online-application-form #applicant-DOB').val();
+                let ApplicantAAdhaar = $('#online-application-form #applicant-AAdhaar')[0].files[0];
+                let ApplicantVillage = $('#online-application-form #online-applicant-village').val();
+                let ApplicantPost = $('#online-application-form #online-applicant-post').val();
+                let ApplicantCity = $('#online-application-form #online-applicant-city').val();
+                let ApplicantDistrict = $('#online-application-form #online-applicant-district').val();
+                let ApplicantZip = $('#online-application-form #online-applicant-zip').val();
+                let ApplicantState = $('#online-application-form #online-applicant-state').val();
                 let formData = $(this).serialize();
-                if (ApplicantName === "" || FatherName === "" || !ApplicantProfile || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "" || ApplicantChCourse === "") {
+                if (ApplicantName === "" || FatherName === "" || !ApplicantProfile || MotherName === "" || MobileNumber === "" || EmailId === "" || AadhaarNo === "" || ApplicantCaste === "" || ApplicantGender === "" || ApplicantPhysicall === "" || ApplicantBG === "" || ApplicantCD === "" || ApplicantNationality === "" || Address === "" || ApplicantChCourse === "" || ApplicantSession === "" || ApplicantMonths === "" || ApplicantDOB === "" || !ApplicantAAdhaar || ApplicantVillage === "" || ApplicantPost === "" || ApplicantCity === "" || ApplicantDistrict === "") {
                     e.preventDefault();
                     $('#online-application-form #show-onlineapplicationfromresult').html(`
                         <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">

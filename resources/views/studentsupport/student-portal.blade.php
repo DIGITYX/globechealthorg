@@ -51,21 +51,12 @@
                                             <div class="col-md-12">
                                                 <div id="show-onlineapplicationfromresult"></div>
                                             </div>
-                                            <div class="col-md-6">
+                                            <div class="col-md-12">
                                                 <div class="form-floating">
                                                     <input type="text" class="form-control shadow-none main-font fze" id="applicant-name" placeholder="name" name="applicant-name" value="{{ old('applicant-name') }}">
                                                     <label for="applicant-name" class="main-font fze">Applicant's Name</label>
                                                 </div>
                                                 @error('applicant-name')
-                                                <p class="text-danger fst-italic fze">{{ $message }}</p>
-                                                @enderror
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="input-group">
-                                                    <span class="input-group-text fze main-font" id="basic-addon99">Profile</span>
-                                                    <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Profile" aria-label="Choose Your Profile" id="applicant-profile" name="applicant-profile" aria-describedby="basic-addon99">
-                                                </div>
-                                                @error('applicant-profile')
                                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                 @enderror
                                             </div>
@@ -284,6 +275,24 @@
                                                     <div class="col">
                                                         <input type="text" class="form-control shadow-none fze main-font" placeholder="Zip" aria-label="Zip" id="online-applicant-zip" name="online-applicant-zip">
                                                         @error('online-applicant-zip')
+                                                        <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                        @enderror
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="input-group">
+                                                            <span class="input-group-text fze main-font" id="basic-addon99">Profile</span>
+                                                            <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Profile" aria-label="Choose Your Profile" id="applicant-profile" name="applicant-profile" aria-describedby="basic-addon99">
+                                                        </div>
+                                                        @error('applicant-profile')
+                                                        <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                        @enderror
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="input-group">
+                                                            <span class="input-group-text fze main-font" id="basic-addon">Aadhaar</span>
+                                                            <input type="file" class="form-control shadow-none fze main-font" placeholder="Choose Your Aadhaar" aria-label="Choose Your Aadhaar" id="applicant-aadhaar" name="applicant-aadhaar" aria-describedby="basic-addon">
+                                                        </div>
+                                                        @error('applicant-aadhaar')
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                         @enderror
                                                     </div>

@@ -100,7 +100,7 @@
                 <div style="height: 1vh; width: 35%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
             </center>
             <hr class="mb-0" style="border: 1px solid black;">
-            <div class="row">
+            <div class="row our-courses">
                 <div class="col">
                     <div class="card">
                         <img src="..." class="card-img-top" alt="...">
@@ -151,7 +151,7 @@
         @section('extrajs')
         <script>
             $(document).ready(function() {
-                $('.responsive').slick({
+                $('.our-courses').slick({
                     dots: true,
                     infinite: false,
                     speed: 300,

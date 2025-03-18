@@ -179,7 +179,7 @@
             <div class="px-5 py-3 mt-5" style="background-color: #FCE789;">
                 <div class="row">
                     <div class="col">
-                        <div class="card" style="border-radius: 10px;>
+                        <div class="card" style="border-radius: 30px;>
                             <img src="..." class="card-img-top" alt="...">
                             <div class="card-body">
                                 <h5 class="card-title">Card title</h5>

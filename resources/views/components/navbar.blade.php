@@ -56,7 +56,7 @@
                             ['linkName' => 'our facilities', 'linkAddress' => 'vendor-manage-products'],
                             ['linkName' => 'quality policy', 'linkAddress' => 'vendor-manage-products'],
                             ['linkName' => 'social responsibility', 'linkAddress' => 'vendor-manage-products'],
-                            ['linkName' => 'career & opportunity', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'career & opportunities', 'linkAddress' => 'vendor-manage-products'],
                         ]" />
 
                     </li>

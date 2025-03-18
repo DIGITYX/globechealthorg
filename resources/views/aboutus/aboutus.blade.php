@@ -91,7 +91,7 @@
             <div class="col-md-4"></div>
             <div class="col-md-4"></div>
             <div class="col-md-8 py-3 rounded-start-pill" style="background-color: #FCE789;">
-                <h1 class="text-center fze-5 fw-bold">Recognized <i class="fa-solid fa-circle-chevron-down text-success ms-2"></i></h1>
+                <h1 class="text-center fze-5 fw-bold">Recognized<i class="fa-solid fa-circle-chevron-down text-success ms-2"></i</h1>
                 <div>
                 <p class="text-center fze-1">Enhencing employability and career prospects</p>
                 </div>

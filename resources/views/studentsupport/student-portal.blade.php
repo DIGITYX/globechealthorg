@@ -302,8 +302,14 @@
                                                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                                                         @enderror
                                                     </div>
-                                                    <div class="col-md-3">
-                                                        <button class="btn btn-outline-success fze shadow-none" type="submit">Save & Next</button>
+                                                    <div class="col-md-3 pe-1">
+                                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="Pin" aria-label="Pin" id="online-applicant-zip" name="online-applicant-zip">
+                                                        @error('online-applicant-zip')
+                                                        <p class="text-danger fst-italic fze">{{ $message }}</p>
+                                                        @enderror
+                                                    </div>
+                                                    <div class="col">
+                                                        <button class="btn btn-outline-success fze shadow-none w-100" type="submit">Apply</button>
                                                     </div>
                                                 </div>
                                             </div>

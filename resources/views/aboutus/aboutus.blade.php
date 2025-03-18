@@ -298,8 +298,8 @@
             #aboutus .container-fluid .step-1 .main-heading {
                 font-size: 70px !important;
             }
-            #aboutus .container-fluid .step-1 .main-heading {
-                font-size: 70px !important;
+            #aboutus .container-fluid .fze-4 {
+                font-size: 25px !important;
             }
         }
         

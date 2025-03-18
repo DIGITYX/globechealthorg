@@ -62,7 +62,7 @@
                 <img style="width: 95%; height:50vh; object-fit: cover;" src="{{ asset('assets/images/img-6.jpg') }}" alt="">
             </div>
         </div> -->
-        <div class="row main-font pb-4 pt-5" style="background-color: #f9f0c9b0;">
+        <!-- <div class="row main-font pb-4 pt-5" style="background-color: #f9f0c9b0;">
             <div class="col-md-12">
                 <h1 class="text-center fw-bold mb-2" style="font-size: 8vh;">Why choose us</h1>
                 <center>
@@ -114,7 +114,7 @@
                 </div>
             </div>
             <div class="col-md-4"></div>
-        </div>
+        </div> -->
         <div style="background-color: #f9f0c9b0;">
             <div>
                 <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Courses</h1>

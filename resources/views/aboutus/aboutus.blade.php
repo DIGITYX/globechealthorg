@@ -26,7 +26,7 @@
                     <img class="ab-style-3" src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">
                 </div>
             </div>
-            <div class="col-md-8" style="padding-left: 8vh;">
+            <div class="col-md-8 main-section" style="padding-left: 8vh;">
                 <h2 class="main-font fw-bold text-capitalize mb-2 fze-5">who we are</h2>
                 <h1 class="main-font fw-bold text-capitalize mb-4" style="font-size: 5vh;">Globe Allied Healthcare Skill Council</h1>
                 <p class="main-font fw-bold fze-2">Globe Allied Healthcare Skill Council(GAHSC) is a pioneering<br>
@@ -306,6 +306,9 @@
               border-radius: 0px;  
               width: 100%;
               margin-bottom: 10px;
+            }
+            #aboutus .main-section{
+                font-size: 45px;
             }
         }
         

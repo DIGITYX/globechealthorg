@@ -116,7 +116,7 @@
             </div>
             <div class="col-md-4"></div>
         </div>--}}
-        
+
         <div class="py-3" style="background-color: #f9f0c9b0;">
             <div>
                 <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Courses</h1>
@@ -125,7 +125,7 @@
                 <div style="height: 1vh; width: 33%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
             </center>
             <div class="px-5 py-3 mt-5" style="background-color: #FCE789;">
-                <div class="row our-courses">
+                <div class="row our-courses justify-content-between">
                     <div class="col">
                         <div class="card">
                             <img src="..." class="card-img-top" alt="...">

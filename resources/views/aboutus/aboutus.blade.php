@@ -94,13 +94,13 @@
             </div>
             <div class="col-md-4"></div>
         </div>
-       <div>
-        <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Courses</h1>
-        <center>
-            <div style="height: 1vh; width: 35%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
-        </center>
-        <hr class="border border-danger border-2 opacity-50">
-       </div>
+        <div>
+            <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Courses</h1>
+            <center>
+                <div style="height: 1vh; width: 35%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
+            </center>
+            <hr class="border border-danger border-1 opacity-50">
+        </div>
         </section>
         @section('extrajscdns')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>

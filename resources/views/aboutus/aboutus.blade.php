@@ -294,6 +294,12 @@
         }
 
         /* Media Query */
+        @media (max-width: 600px) {
+            #aboutus .container-fluid .step-1 .main-heading {
+                font-size: 70px !important;
+            }
+        }
+
         @media (min-width: 576px) {
             #aboutus .container-fluid .step-1 .main-heading {
                 font-size: 70px !important;

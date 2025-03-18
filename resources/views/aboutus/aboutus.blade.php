@@ -202,8 +202,8 @@
                         <div class="card" style="border-radius: 35px;">
                             <div class="d-flex justify-content-center align-items-center">
                                 <img style="width: 50%; height: 50%;" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top" alt="...">
-                                <div class="card-body">
-                                </div>
+                            </div>
+                            <div class="card-body">
                                 <h5 class="card-title">Workshopes & Seminers</h5>
                             </div>
                         </div>
@@ -212,8 +212,8 @@
                         <div class="card" style="border-radius: 35px;">
                             <div class="d-flex justify-content-center align-items-center">
                                 <img style="width: 50%; height: 50%;" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top" alt="...">
-                                <div class="card-body">
-                                </div>
+                            </div>
+                            <div class="card-body">
                                 <h5 class="card-title">Internships & Placement Assitence</h5>
                             </div>
                         </div>

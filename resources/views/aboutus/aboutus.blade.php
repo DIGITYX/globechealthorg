@@ -312,9 +312,10 @@
             }
             #aboutus .main-section{
                 padding-inline: 2vh !important;
+                margin-block: 2vh !important;
             }
             #aboutus .main-section-subheading{
-                font-size: 25px !important;
+                font-size: 30px !important;
             }
         }
         

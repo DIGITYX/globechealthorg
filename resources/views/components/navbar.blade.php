@@ -48,7 +48,7 @@
                         </a>
                         <x-Navmenu :menuitems="[
                             ['linkName' => 'who we are', 'linkAddress' => '/who-we-are'],
-                            ['linkName' => 'our vision & mission', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'our vision & mission', 'linkAddress' => '/our-vision-mission'],
                             ['linkName' => 'director message', 'linkAddress' => 'vendor-manage-products'],
                             ['linkName' => 'why choose us?', 'linkAddress' => 'vendor-manage-products'],
                             ['linkName' => 'accreditations & affiliations', 'linkAddress' => 'vendor-manage-products'],

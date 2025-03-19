@@ -16,12 +16,12 @@
                 </button>
             </center>
         </div>
-        
+
     </div>
-    <div class="row py-5 mt-5 px-5" style="color:rgb(190, 182, 15); background-color: #F9EFC8;">
+    <div class="row py-5 mt-5 px-5" style="background-color: #F9EFC84d;">
         <div class="col-md-12 text-center main-font fw-bold fze-4 mt-5 mb-3">Features</div>
         <div class="col ms-5">
-            <div class="card main-font border-0 me-2">
+            <div class="card main-font border-0 bg-transparent">
                 <img src="..." class="card-img-top" alt="...">
                 <div class="card-body">
                     <h2 class="text-center fze-1">Artificial Intelligent</h2>
@@ -45,7 +45,7 @@
             </div>
         </div>
         <div class="col me-5">
-            <div class="card main-font border-0 ms-5">
+            <div class="card main-font border-0 bg-transparent">
                 <img src="..." class="card-img-top" alt="...">
                 <div class="card-body">
                     <h2 class="fze-1 text-center">COMODO</h2>

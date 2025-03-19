@@ -18,10 +18,10 @@
         </div>
         
     </div>
-    <div class="row py-5 mt-5 px-5" style="color:rgb(190, 182, 15);border: 0;">
+    <div class="row py-5 mt-5 px-5" style="color:rgb(190, 182, 15);">
         <div class="col-md-12 text-center main-font fw-bold fze-4 mt-5 mb-3">Features</div>
         <div class="col ms-5">
-            <div class="card main-font">
+            <div class="card main-font border-0 shadow-sm">
                 <img src="..." class="card-img-top" alt="...">
                 <div class="card-body" style="background-color: #F9EFC8;">
                     <h2 class="text-center fze-1">Artificial Intelligent</h2>

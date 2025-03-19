@@ -9,7 +9,7 @@
     </div>
     @section('extracss')
     <style>
-        #our-vision-mission  .step-1 {
+        #our-vision-mision  .step-1 {
             background-image: url('https://www.shutterstock.com/image-photo/senior-older-female-executive-ceo-happy-2024994269');
         }
     </style>

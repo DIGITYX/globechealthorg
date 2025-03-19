@@ -7,7 +7,7 @@
             </div>
         </div>
     </div>
-    <div class="card position-absolute" style="width: 18rem; left: 90vh; top: 75vh;">
+    <div class="card position-absolute w-75" style="left: 90vh; top: 75vh;">
         <div class="card-body">
             <h1 class="text-center">What is serif?</h1>
             <p class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br> numquam cupiditate dolore possimus alias! Laudantium, magnam animi! Fugit eius quos voluptatibus natus unde?<br> Et temporibus obcaecati iusto veniam officia atque!</p>

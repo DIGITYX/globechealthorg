@@ -302,7 +302,7 @@
             #aboutus .container-fluid .step-1 .main-heading {
                 font-size: 70px !important;
                 text-align: center !important;
-                margin-top: 25vh;
+                margin-top: 15vh;
             }
 
             #aboutus .container-fluid .fze-4 {
@@ -317,13 +317,13 @@
             }
 
             #aboutus .ab-style-3 {
-                height: 25vh;
+                height: 35vh;
                 width: 100%;
                 border-radius: 0px;
             }
 
             #aboutus .ab-style-2 {
-                height: 25vh;
+                height: 35vh;
                 width: 100%;
                 border-radius: 0px;
             }

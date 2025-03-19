@@ -26,7 +26,7 @@
                     <img src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
                 </center>
                 <div class="card-body">
-                    <h2 class="text-center fze-1">Our Mission</h2>
+                    <h2 class="text-center fze-1 font-600">Our Mission</h2>
                     <p class="text-center fze">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                     <center>
                         <button class="btn shadow-none border-0 main-font fze">Read More</button>
@@ -40,7 +40,7 @@
                     <img src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
                 </center>
                 <div class="card-body">
-                    <h2 class="fze-1 text-center">Our Goals</h2>
+                    <h2 class="fze-1 text-center font-600">Our Goals</h2>
                     <p class="card-text fze text-center">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                     <center>
                         <button class="btn shadow-none border-0 main-font fze">Read More</button>
@@ -54,7 +54,7 @@
                     <img src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
                 </center>
                 <div class="card-body">
-                    <h2 class="fze-1 text-center">Our Vision</h2>
+                    <h2 class="fze-1 text-center font-600">Our Vision</h2>
                     <p class="fze text-center">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                     <center>
                         <button class="btn shadow-none border-0 main-font fze">Read More</button>

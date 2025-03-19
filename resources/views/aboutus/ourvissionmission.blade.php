@@ -45,7 +45,7 @@
             </div>
         </div>
         <div class="col me-5">
-            <div class="card main-font border-0 ms-2">
+            <div class="card main-font border-0 ms-5">
                 <img src="..." class="card-img-top" alt="...">
                 <div class="card-body">
                     <h2 class="fze-1 text-center">COMODO</h2>

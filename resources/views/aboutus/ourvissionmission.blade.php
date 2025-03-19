@@ -13,21 +13,42 @@
             <p class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br> numquam cupiditate dolore possimus alias! Laudantium, magnam animi! Fugit eius quos voluptatibus natus unde?<br> Et temporibus obcaecati iusto veniam officia atque!</p>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-12">ghhjf<div>
-        <div class="col-sm-4">fgh</div>
-        <div class="col-sm-4">fh</div>
-        <div class="col-sm-4">fdg</div>
-    </div>
-    @section('extracss')
-    <style>
-        #our-vision-mision .step-1 {
-            background-image: url('https://img.freepik.com/free-photo/portrait-business-people-worker-team-outside_1150-2596.jpg?t=st=1742374393~exp=1742377993~hmac=029d9c07c41f3f9f6d1bb8c1c3cd8463fa98d240343a2e8c0d84cc1238d9a5f3&w=900');
-            background-repeat: no-repeat;
-            background-size: cover;            
-        }       
-    </style>
-    @endsection
+    <div class="row mt-5">
+        <div class="col-md-12">Features<div>
+                <div class="col-sm-4">
+                    <div class="card" style="width: 18rem;">
+                        <img src="..." class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="card" style="width: 18rem;">
+                        <img src="..." class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="card" style="width: 18rem;">
+                        <img src="..." class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @section('extracss')
+            <style>
+                #our-vision-mision .step-1 {
+                    background-image: url('https://img.freepik.com/free-photo/portrait-business-people-worker-team-outside_1150-2596.jpg?t=st=1742374393~exp=1742377993~hmac=029d9c07c41f3f9f6d1bb8c1c3cd8463fa98d240343a2e8c0d84cc1238d9a5f3&w=900');
+                    background-repeat: no-repeat;
+                    background-size: cover;
+                }
+            </style>
+            @endsection
 
-    <x-Footer />
+            <x-Footer />
 </x-DefaultLayout>

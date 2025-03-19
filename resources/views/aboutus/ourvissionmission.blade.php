@@ -18,7 +18,7 @@
         </div>
 
     </div>
-    <div class="row px-5" style="background-color: #F9EFC84d; padding-block: 12vh;">
+    <div class="row px-5" style="background-color: #F9EFC84d; padding-top: 12vh; padding-bottom: 5vh;">
         <div class="col-md-12 text-center main-font fw-bold fze-4 mt-5 mb-3">Our Mission & Vision</div>
         <div class="col ms-5">
             <div class="card main-font border-0 bg-transparent">

@@ -18,10 +18,12 @@
         <div class="col ms-5">
             <div class="card main-font">
                 <img src="..." class="card-img-top" alt="...">
-                <div class="card-body"  style="background-color: #F9EFC8;">
-                    <h2>Artificial Intelligent</h2>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <button class="btn shadow-none border-0 text-secondary">Read More</button>
+                <div class="card-body" style="background-color: #F9EFC8;">
+                    <h2 class="text-center fze-1">Artificial Intelligent</h2>
+                    <p class="card-center fze">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                    <center>
+                        <button class="btn shadow-none border-0 text-secondary fze">Read More</button>
+                    </center>
                 </div>
             </div>
         </div>
@@ -31,7 +33,9 @@
                 <div class="card-body" style="background-color: #F9EFC8;">
                     <h2>Efectivity</h2>
                     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <button>Read More</button>
+                    <center>
+                        <button class="btn shadow-none border-0 text-secondary fze">Read More</button>
+                    </center>
                 </div>
             </div>
         </div>
@@ -41,7 +45,9 @@
                 <div class="card-body" style="background-color: #F9EFC8;">
                     <h2>COMODO</h2>
                     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <button>Read More</button>
+                    <center>
+                        <button class="btn shadow-none border-0 text-secondary fze">Read More</button>
+                    </center>
                 </div>
             </div>
         </div>

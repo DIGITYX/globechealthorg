@@ -9,7 +9,7 @@
     </div>
     <div class="card position-absolute w-75 main-font border-0 shadow-sm py-3" style="left: 30vh; top: 90vh;background-color: #F9EFC8;">
         <div class="card-body main-font">
-            <h1 class="text-center main-font fw-bold mb-2">Globe Allied Healthcare Skill Council</h1>
+            <h1 class="text-center main-font fw-bold mb-3">Globe Allied Healthcare Skill Council</h1>
             <p class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br> numquam cupiditate dolore possimus alias! Laudantium, magnam animi! Fugit eius quos voluptatibus natus unde?<br> Et temporibus obcaecati iusto veniam officia atque!</p>
             <center class="mt-2">
                 <button class="btn shadow-none border-0 fze" style="color: #E6B031;"><i class="fa-solid fa-angle-down"></i>

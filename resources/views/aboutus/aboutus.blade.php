@@ -19,7 +19,7 @@
                         <img class="ab-style-1" src="{{ asset('assets/images/about-img-2.jpg') }}" alt="img3">
                     </div>
                 </div>
-                <div>
+                <div class="pe-lg-0 pe-2">
                     <div class="d-flex justify-content-center align-items-center mb-2">
                         <img class="ab-style-1" src="{{ asset('assets/images/about-img-3.jpg') }}" alt="img4">
                     </div>
@@ -312,18 +312,18 @@
 
             #aboutus .ab-style-1 {
                 border-radius: 0px;
+                height: 25vh;
                 width: 100%;
-                margin-bottom: 10px;
             }
 
             #aboutus .ab-style-3 {
-                height: 35vh;
+                height: 25vh;
                 width: 100%;
                 border-radius: 0px;
             }
 
             #aboutus .ab-style-2 {
-                height: 35vh;
+                height: 25vh;
                 width: 100%;
                 border-radius: 0px;
             }

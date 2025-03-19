@@ -27,8 +27,8 @@
                 </div>
             </div>
             <div class="col-md-8 main-section" style="padding-left: 8vh;">
-                <h2 class="main-font fw-bold text-capitalize mb-2 fze-5">who we are</h2>
-                <h1 class="main-font fw-bold text-capitalize mb-4" style="font-size: 5vh;">Globe Allied Healthcare Skill Council</h1>
+                <h2 class="main-font fw-bold text-capitalize mb-2 fze-5  main-section-heading">who we are</h2>
+                <h1 class="main-font fw-bold text-capitalize mb-4 main-section-subheading" style="font-size: 5vh;">Globe Allied Healthcare Skill Council</h1>
                 <p class="main-font fw-bold fze-2">Globe Allied Healthcare Skill Council(GAHSC) is a pioneering<br>
                     organiation dedicated to the development of healthcare professionals<br>
                     through innovative training and skill development programs. Our mission<br>
@@ -117,12 +117,12 @@
             <div class="col-md-4"></div>
         </div>--}}
 
-        <div class="py-3" style="background-color: #f9f0c9b0;">
+        <div class="py-3 our-courses-section" style="background-color: #f9f0c9b0;">
             <div>
                 <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Courses</h1>
             </div>
             <center>
-                <div style="height: 1vh; width: 33%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
+                <div class="courses-bottom-line" style="height: 1vh; width: 33%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
             </center>
             <div class="px-5 py-3 mt-5" style="background-color: #FCE789;">
                 <div class="row our-courses">
@@ -169,17 +169,17 @@
                 </div>
             </div>
         </div>
-        <div class="py-3" style="background-color: #f9f0c9b0;">
+        <div class="py-3 our-services-section" style="background-color: #f9f0c9b0;">
             <div>
                 <h1 class="text-center fw-bold mb-2 main-font" style="font-size: 8vh;">Our Services</h1>
             </div>
             <center>
-                <div style="height: 1vh; width: 30%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
+                <div class="services-bottom-line" style="height: 1vh; width: 30%; background-color: #1B6F1A; padding-bottom: 5px;"></div>
             </center>
-            <div class="p-5 mt-5">
+            <div class="p-lg-5 pt-5 pb-3 px-3 mt-lg-5 mt-2">
                 <div class="row">
-                    <div class="col">
-                        <div class="card py-5 shadow" style="border-radius: 35px; background-color: #FFE88B;">
+                    <div class="col mb-lg-0 mb-2">
+                        <div class="card py-lg-5 py-3 shadow" style="border-radius: 35px; background-color: #FFE88B;">
                             <div class="d-flex justify-content-center align-items-center mb-3">
                                 <img style="width: 15vh; height: 15vh" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top  rounded-circle" alt="...">
                             </div>
@@ -188,8 +188,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col px-4">
-                        <div class="card py-5 shadow" style="border-radius: 35px; background-color: #FFE88B;">
+                    <div class="col px-lg-4 mb-lg-0 mb-2">
+                        <div class="card py-lg-5 py-3 shadow" style="border-radius: 35px; background-color: #FFE88B;">
                             <div class="d-flex justify-content-center align-items-center  mb-3">
                                 <img style="width: 15vh; height: 15vh" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top  rounded-circle" alt="...">
                             </div>
@@ -198,8 +198,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col">
-                        <div class="card py-5 shadow" style="border-radius: 35px; background-color: #FFE88B;">
+                    <div class="col mb-lg-0 mb-2">
+                        <div class="card py-lg-5 py-3 shadow" style="border-radius: 35px; background-color: #FFE88B;">
                             <div class="d-flex justify-content-center align-items-center mb-3">
                                 <img style="width: 15vh; height: 15vh" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top  rounded-circle" alt="...">
                             </div>
@@ -208,8 +208,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col px-4">
-                        <div class="card py-5 shadow" style="border-radius: 35px; background-color: #FFE88B;">
+                    <div class="col px-lg-4 mb-lg-0 mb-2">
+                        <div class="card py-lg-5 py-3 shadow" style="border-radius: 35px; background-color: #FFE88B;">
                             <div class="d-flex justify-content-center align-items-center mb-3">
                                 <img style="width: 15vh; height: 15vh" src="https://img.freepik.com/free-vector/user-circles-set_78370-4704.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" class="card-img-top rounded-circle" alt="...">
                             </div>
@@ -282,40 +282,90 @@
         }
 
         #aboutus .ab-style-2 {
-            height: 35vh;
+            height: 25vh;
             width: 35vh;
             border-radius: 90px 90px 0px 90px;
         }
 
         #aboutus .ab-style-3 {
-            height: 35vh;
+            height: 25vh;
             width: 35vh;
             border-radius: 0px 90px 90px 90px;
         }
 
         /* Media Query */
         @media (max-width: 600px) {
+            #aboutus .step-1 {
+                height: 88%;
+            }
+
             #aboutus .container-fluid .step-1 .main-heading {
                 font-size: 70px !important;
+                text-align: center !important;
+                margin-top: 15vh;
             }
+
             #aboutus .container-fluid .fze-4 {
-                font-size: 25px !important;
+                font-size: 2.8vh !important;
                 text-align: center;
             }
-            #aboutus .ab-style-1{
-              border-radius: 0px;  
-              width: 100%;
-              margin-bottom: 10px;
+
+            #aboutus .ab-style-1 {
+                border-radius: 0px;
+                width: 100%;
+                margin-bottom: 10px;
             }
-            #aboutus .main-section{
+
+            #aboutus .ab-style-3 {
+                height: 35vh;
+                width: 100%;
+                border-radius: 0px;
+            }
+
+            #aboutus .ab-style-2 {
+                height: 35vh;
+                width: 100%;
+                border-radius: 0px;
+            }
+
+            #aboutus .main-section-heading {
                 font-size: 45px;
+                text-align: center;
+
+            }
+
+            #aboutus .main-section {
+                padding-inline: 2vh !important;
+                margin-block: 2vh !important;
+
+            }
+
+            #aboutus .main-section-subheading {
+                font-size: 30px !important;
+                text-align: center;
+            }
+
+            #aboutus .main-section>p {
+                font-size: 1.8vh !important;
+                text-align: center;
+            }
+
+            #aboutus .our-courses-section h1 {
+                font-size: 4vh !important;
+            }
+
+            #aboutus .our-services-section h1 {
+                font-size: 4vh !important;
+            }
+
+            #aboutus .our-courses-section .courses-bottom-line {
+                width: 60% !important;
+            }
+
+            #aboutus .our-services-section .services-bottom-line {
+                width: 60% !important;
             }
         }
-        
-
-      
-
-     
     </style>
     @endsection
 

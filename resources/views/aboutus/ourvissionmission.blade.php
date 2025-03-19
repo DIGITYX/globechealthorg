@@ -2,7 +2,7 @@
     <x-Navbar/>
     <div id="our-vision-mision">
         <div class="container-fluid px-0" style="height: 100vh;">
-            <div class="step-1 h-100">
+            <div class="step-1 h-100 d-flex flex-column justify-content-center align-items-center">
                 <h1>Our Mission & Mission</h1>
             </div>
         </div>

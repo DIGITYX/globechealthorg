@@ -23,7 +23,7 @@
         <div class="col ms-5">
             <div class="card main-font border-0 shadow-sm">
                 <img src="..." class="card-img-top" alt="...">
-                <div class="card-body" style="background-color: #F9EFC8;">
+                <div class="card-body">
                     <h2 class="text-center fze-1">Artificial Intelligent</h2>
                     <p class="text-center fze">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                     <center>
@@ -47,7 +47,7 @@
         <div class="col me-5">
             <div class="card main-font border-0 shadow-sm">
                 <img src="..." class="card-img-top" alt="...">
-                <div class="card-body" style="background-color: #F9EFC8;">
+                <div class="card-body">
                     <h2 class="fze-1">COMODO</h2>
                     <p class="fze">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                     <center>

@@ -13,7 +13,7 @@
             <p class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br> numquam cupiditate dolore possimus alias! Laudantium, magnam animi! Fugit eius quos voluptatibus natus unde?<br> Et temporibus obcaecati iusto veniam officia atque!</p>
         </div>
     </div>
-    <div class="row">
+    <div class="row" style="margin-top: 20px;">
         <div class="col-md-12">Features</div>
         <div class="col-sm-4">
             <div class="card">

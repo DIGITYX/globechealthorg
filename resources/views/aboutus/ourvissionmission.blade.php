@@ -7,7 +7,7 @@
             </div>
         </div>
     </div>
-    <div class="card position-absolute w-75 main-font border-0 shadow-sm py-4" style="left: 30vh; top: 90vh;background-color: #F9EFC8;">
+    <div class="card position-absolute w-75 main-font border-0 shadow-sm py-3" style="left: 30vh; top: 90vh;background-color: #F9EFC8;">
         <div class="card-body main-font">
             <h1 class="text-center main-font fw-bold">Globe Allied Healthcare Skill Council</h1>
             <p class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br> numquam cupiditate dolore possimus alias! Laudantium, magnam animi! Fugit eius quos voluptatibus natus unde?<br> Et temporibus obcaecati iusto veniam officia atque!</p>
@@ -33,9 +33,9 @@
             </div>
         </div>
         <div class="col">
-            <div class="card main-font border-0 shadow-lg">
+            <div class="card main-font border-0 shadow-lg rounded" style="background-color: #F9EFC8;">
                 <img src="..." class="card-img-top" alt="...">
-                <div class="card-body" style="background-color: #F9EFC8;">
+                <div class="card-body">
                     <h2 class="fze-1 text-center">Efectivity</h2>
                     <p class="card-text fze text-center">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                     <center>

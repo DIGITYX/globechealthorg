@@ -36,7 +36,9 @@
         </div>
         <div class="col">
             <div class="card main-font border-0 shadow-lg rounded" style="background-color: #F9EFC8;">
-                <img src="..." class="card-img-top" alt="...">
+                <center>
+                    <img src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
+                </center>
                 <div class="card-body">
                     <h2 class="fze-1 text-center">Our Goals</h2>
                     <p class="card-text fze text-center">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
@@ -48,7 +50,9 @@
         </div>
         <div class="col me-5">
             <div class="card main-font border-0 bg-transparent">
-                <img src="..." class="card-img-top" alt="...">
+                <center>
+                    <img src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
+                </center>
                 <div class="card-body">
                     <h2 class="fze-1 text-center">Our Vision</h2>
                     <p class="fze text-center">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
@@ -67,10 +71,11 @@
             background-size: cover;
         }
 
-       .card-img-top{
+        .card-img-top {
             height: 15vh;
             width: 15vh;
             border-radius: 50%;
+            mix-blend-mode: multiply;
         }
     </style>
     @endsection

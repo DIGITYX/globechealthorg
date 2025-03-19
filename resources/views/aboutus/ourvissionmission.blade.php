@@ -2,7 +2,7 @@
     <x-Navbar />
     <div id="our-vision-mision">
         <div class="container-fluid" style="height: 100vh; padding-top: 15vh">
-            <div>
+            <div class="step-1">
 
             </div>
         </div>

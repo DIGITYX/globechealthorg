@@ -1,3 +1,3 @@
-<x-DefaultLayout title="Our Vission Mission">
+<x-DefaultLayout subheading="Our Vission Mission">
 
 </x-DefaultLayout>

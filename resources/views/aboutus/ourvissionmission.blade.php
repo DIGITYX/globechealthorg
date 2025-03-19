@@ -14,9 +14,10 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-sm-4"></div>
-        <div class="col-sm-4"></div>
-        <div class="col-sm-4"></div>
+        <div class="col-md-12">ghhjf<div>
+        <div class="col-sm-4">fgh</div>
+        <div class="col-sm-4">fh</div>
+        <div class="col-sm-4">fdg</div>
     </div>
     @section('extracss')
     <style>

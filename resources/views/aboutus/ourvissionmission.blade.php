@@ -66,7 +66,7 @@
     @section('extracss')
     <style>
         #our-vision-mision .step-1 {
-            background-image: url('https://img.freepik.com/free-photo/portrait-business-people-worker-team-outside_1150-2596.jpg?t=st=1742374393~exp=1742377993~hmac=029d9c07c41f3f9f6d1bb8c1c3cd8463fa98d240343a2e8c0d84cc1238d9a5f3&w=900');
+            background-image: url('https://img.freepik.com/free-photo/business-strategy-success-target-goals_1421-33.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid');
             background-repeat: no-repeat;
             background-size: cover;
         }

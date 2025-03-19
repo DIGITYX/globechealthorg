@@ -2,7 +2,7 @@
     <x-Navbar />
     <div id="our-vision-mision">
         <div class="container-fluid px-0" style="height: 100vh;">
-            <div class="step-1 h-100 d-flex flex-column justify-content-center align-items-center position-relative">
+            <div class="step-1 h-100 d-flex  justify-content-center align-items-center position-relative">
                 <h1 class="fw-bold" style="color: #FBD13A; font-size: 65px;">Our vision &<br> Mission</h1>
             </div>
         </div>

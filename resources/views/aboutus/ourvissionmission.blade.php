@@ -13,12 +13,12 @@
             <p class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br> numquam cupiditate dolore possimus alias! Laudantium, magnam animi! Fugit eius quos voluptatibus natus unde?<br> Et temporibus obcaecati iusto veniam officia atque!</p>
         </div>
     </div>
-    <div class="row" style="margin-top: 100px; color: #FBD13A;">
+    <div class="row" style="margin-top: 100px; color:rgb(190, 182, 15);">
         <div class="col-md-12 text-center">Features</div>
         <div class="col-sm-4">
             <div class="card">
                 <img src="..." class="card-img-top" alt="...">
-                <div class="card-body">
+                <div class="card-body" style="color: #FBD13A;">
                     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                 </div>
             </div>

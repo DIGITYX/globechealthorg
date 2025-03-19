@@ -32,7 +32,7 @@
             </div>
         </div>
         <div class="col-sm-4">
-            <div class="card" style="color: #F9EFC8">
+            <div class="card main-font">
                 <img src="..." class="card-img-top" alt="...">
                 <div class="card-body" style="background-color: #F9EFC8;">
                     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>

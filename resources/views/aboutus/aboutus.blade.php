@@ -282,13 +282,13 @@
         }
 
         #aboutus .ab-style-2 {
-            height: 35vh;
+            height: 25vh;
             width: 35vh;
             border-radius: 90px 90px 0px 90px;
         }
 
         #aboutus .ab-style-3 {
-            height: 35vh;
+            height: 25vh;
             width: 35vh;
             border-radius: 0px 90px 90px 90px;
         }
@@ -302,11 +302,11 @@
             #aboutus .container-fluid .step-1 .main-heading {
                 font-size: 70px !important;
                 text-align: center !important;
-                margin-top: 15vh;
+                margin-top: 25vh;
             }
 
             #aboutus .container-fluid .fze-4 {
-                font-size: 25px !important;
+                font-size: 2.8vh !important;
                 text-align: center;
             }
 
@@ -317,13 +317,13 @@
             }
 
             #aboutus .ab-style-3 {
-                height: 35vh;
+                height: 25vh;
                 width: 100%;
                 border-radius: 0px;
             }
 
             #aboutus .ab-style-2 {
-                height: 35vh;
+                height: 25vh;
                 width: 100%;
                 border-radius: 0px;
             }

@@ -131,7 +131,7 @@ class StudentSupportController extends Controller
         }
 
         OnlineApplication::create($matchData);
-        $application_no = OnlineApplication::select('online_applicant_applicstion_no')->get();
+        $application_no = OnlineApplication::select('online_applicant_applicstion_no')->latest()->first();
         return redirect()->back()->with([
             'success' => 'Application submitted successfully.',
             'application_no' => $application_no->online_applicant_applicstion_no

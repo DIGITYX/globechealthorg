@@ -1,18 +1,24 @@
 <x-DefaultLayout subheading="Our Vision Mission">
-    <x-Navbar/>
+    <x-Navbar />
     <div id="our-vision-mision">
         <div class="container-fluid px-0" style="height: 100vh;">
             <div class="step-1 h-100 d-flex flex-column justify-content-center align-items-center">
-                <h1 class="fw-bold"  style="color:rgb(245, 154, 189); font-size: 65px;">Our vision &<br> Mission</h1>
+                <h1 class="fw-bold" style="color:rgb(245, 134, 75); font-size: 65px;">Our vision &<br> Mission</h1>
             </div>
+        </div>
+    </div>
+    <div class="card" style="width: 18rem;">
+        <img src="..." class="card-img-top" alt="...">
+        <div class="card-body">
+            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
         </div>
     </div>
     @section('extracss')
     <style>
-        #our-vision-mision  .step-1 {
+        #our-vision-mision .step-1 {
             background-image: url('https://img.freepik.com/free-photo/portrait-business-people-worker-team-outside_1150-2596.jpg?t=st=1742374393~exp=1742377993~hmac=029d9c07c41f3f9f6d1bb8c1c3cd8463fa98d240343a2e8c0d84cc1238d9a5f3&w=900');
             background-repeat: no-repeat;
-            background-size: cover;           
+            background-size: cover;
         }
     </style>
     @endsection

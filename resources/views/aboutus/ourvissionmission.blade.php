@@ -3,7 +3,7 @@
     <div id="our-vision-mision">
         <div class="container-fluid px-0" style="height: 100vh;">
             <div class="step-1 h-100 d-flex flex-column justify-content-center align-items-center">
-                <h1 class="fw-bold fze-1"  style="color: #1B6F1B;">Our Mission & Mission</h1>
+                <h1 class="fw-bold"  style="color: #1B6F1B; font-size: 30px;">Our Mission & Mission</h1>
             </div>
         </div>
     </div>

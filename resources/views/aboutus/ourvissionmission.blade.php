@@ -31,8 +31,8 @@
             <div class="card main-font">
                 <img src="..." class="card-img-top" alt="...">
                 <div class="card-body" style="background-color: #F9EFC8;">
-                    <h2>Efectivity</h2>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                    <h2 class="fze-1">Efectivity</h2>
+                    <p class="card-text fze">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                     <center>
                         <button class="btn shadow-none border-0 text-secondary fze">Read More</button>
                     </center>
@@ -43,8 +43,8 @@
             <div class="card main-font">
                 <img src="..." class="card-img-top" alt="...">
                 <div class="card-body" style="background-color: #F9EFC8;">
-                    <h2>COMODO</h2>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                    <h2 class="fze-1">COMODO</h2>
+                    <p class="fze">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                     <center>
                         <button class="btn shadow-none border-0 text-secondary fze">Read More</button>
                     </center>

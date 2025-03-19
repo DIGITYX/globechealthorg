@@ -12,5 +12,8 @@ class AboutUsController extends Controller
         $headline = LandingContents::select('landing_headline')->get();
         return view("aboutus.aboutus", compact('headline'));
     }
+    public function OurVissionMission(){
+        return view("aboutus.ourvissionmission");
+    }
 
 }

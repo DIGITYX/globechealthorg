@@ -12,7 +12,7 @@
             <h1 class="text-center">What is serif?</h1>
             <p class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br> numquam cupiditate dolore possimus alias! Laudantium, magnam animi! Fugit eius quos voluptatibus natus unde?<br> Et temporibus obcaecati iusto veniam officia atque!</p>
             <center>
-                <button class="btn shadow-none border-0 text-secondary fze"><i class="fa-solid fa-angle-down"></i>
+                <button class="btn shadow-none border-0 fze" style="color: #E6B031;"><i class="fa-solid fa-angle-down"></i>
                 </button>
             </center>
         </div>

@@ -11,7 +11,7 @@
         <div class="card-body main-font">
             <h1 class="text-center main-font fw-bold mb-2">Globe Allied Healthcare Skill Council</h1>
             <p class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br> numquam cupiditate dolore possimus alias! Laudantium, magnam animi! Fugit eius quos voluptatibus natus unde?<br> Et temporibus obcaecati iusto veniam officia atque!</p>
-            <center>
+            <center class="mt-2">
                 <button class="btn shadow-none border-0 fze" style="color: #E6B031;"><i class="fa-solid fa-angle-down"></i>
                 </button>
             </center>
@@ -28,7 +28,7 @@
                 <div class="card-body">
                     <h2 class="text-center fze-1 font-600">Our Mission</h2>
                     <p class="text-center fze font-500 main-font">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <center>
+                    <center class="mt-2">
                         <button class="btn shadow-none border-0 main-font fze">Read More</button>
                     </center>
                 </div>
@@ -42,7 +42,7 @@
                 <div class="card-body">
                     <h2 class="fze-1 text-center font-600">Our Goals</h2>
                     <p class="card-text fze text-center font-500">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <center>
+                    <center class="mt-2">
                         <button class="btn shadow-none border-0 main-font fze">Read More</button>
                     </center>
                 </div>

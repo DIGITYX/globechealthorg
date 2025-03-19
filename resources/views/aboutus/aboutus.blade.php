@@ -21,9 +21,9 @@
                 </div>
                 <div class="pe-lg-0 pe-2">
                     <div class="d-flex justify-content-center align-items-center mb-2">
-                        <img class="ab-style-1 mb-2" src="{{ asset('assets/images/about-img-3.jpg') }}" alt="img4">
+                        <img class="ab-style-1" src="{{ asset('assets/images/about-img-3.jpg') }}" alt="img4">
                     </div>
-                    <img class="ab-style-3" src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">
+                    <img class="ab-style-3 mb-2" src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">
                 </div>
             </div>
             <div class="col-md-8 main-section" style="padding-left: 8vh;">

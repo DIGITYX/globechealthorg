@@ -1,7 +1,7 @@
 <x-DefaultLayout subheading="Our Vision Mission">
     <x-Navbar />
     <div id="our-vision-mision">
-        <div class="container-fluid" style="height: 100vh; padding-top: 15vh">
+        <div class="container-fluid" style="height: 100vh;">
             <div class="step-1">
                 <h1>Our Mission & Mission</h1>
             </div>

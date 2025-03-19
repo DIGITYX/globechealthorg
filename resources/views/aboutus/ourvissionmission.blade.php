@@ -16,6 +16,7 @@
                 </button>
             </center>
         </div>
+        
     </div>
     <div class="row py-5 mt-5 px-5" style="color:rgb(190, 182, 15);">
         <div class="col-md-12 text-center main-font fw-bold fze-4 mb-3">Features</div>

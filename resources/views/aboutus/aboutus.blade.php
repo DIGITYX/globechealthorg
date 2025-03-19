@@ -14,7 +14,7 @@
         <div class="row pt-5 align-items-center" style="background-color: #f9f0c9b0;">
             <div class="col-md-4 ps-2 d-lg-flex">
                 <div class="pe-2">
-                    <img class="ab-style-2" src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">
+                    <img class="ab-style-2 mb-2" src="{{ asset('assets/images/about-img-1.jpg') }}" alt="img2">
                     <div class="d-flex justify-content-center align-items-center mt-2">
                         <img class="ab-style-1" src="{{ asset('assets/images/about-img-2.jpg') }}" alt="img3">
                     </div>
@@ -23,7 +23,7 @@
                     <div class="d-flex justify-content-center align-items-center mb-2">
                         <img class="ab-style-1" src="{{ asset('assets/images/about-img-3.jpg') }}" alt="img4">
                     </div>
-                    <img class="ab-style-3 mb-2" src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">
+                    <img class="ab-style-3" src="{{ asset('assets/images/about-img-4.jpg') }}" alt="img1">
                 </div>
             </div>
             <div class="col-md-8 main-section" style="padding-left: 8vh;">

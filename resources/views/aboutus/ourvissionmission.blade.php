@@ -7,7 +7,7 @@
             </div>
         </div>
     </div>
-    <div class="card position-absolute w-75 main-font border-0 shadow-sm" style="left: 30vh; top: 90vh;">
+    <div class="card position-absolute w-75 main-font border-0 shadow-sm py-4" style="left: 30vh; top: 90vh;background-color: #F9EFC8;">
         <div class="card-body main-font">
             <h1 class="text-center main-font fw-bold">Globe Allied Healthcare Skill Council</h1>
             <p class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br> numquam cupiditate dolore possimus alias! Laudantium, magnam animi! Fugit eius quos voluptatibus natus unde?<br> Et temporibus obcaecati iusto veniam officia atque!</p>
@@ -18,7 +18,7 @@
         </div>
         
     </div>
-    <div class="row py-5 mt-5 px-5" style="color:rgb(190, 182, 15);">
+    <div class="row py-5 mt-5 px-5" style="color:rgb(190, 182, 15); background-color: #F9EFC8;">
         <div class="col-md-12 text-center main-font fw-bold fze-4 mt-5 mb-3">Features</div>
         <div class="col ms-5">
             <div class="card main-font border-0 me-2">

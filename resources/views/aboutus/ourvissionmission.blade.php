@@ -21,7 +21,7 @@
                 <div class="card-body"  style="background-color: #F9EFC8;">
                     <h2>Artificial Intelligent</h2>
                     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <button>Read More</button>
+                    <button class="btn shadow-none border-0 text-secondary">Read More</button>
                 </div>
             </div>
         </div>

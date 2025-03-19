@@ -27,7 +27,7 @@
                     <h2 class="text-center fze-1">Artificial Intelligent</h2>
                     <p class="text-center fze">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                     <center>
-                        <button class="btn shadow-none border-0 text-secondary fze">Read More</button>
+                        <button class="btn shadow-none border-0 main-font fze">Read More</button>
                     </center>
                 </div>
             </div>
@@ -39,7 +39,7 @@
                     <h2 class="fze-1 text-center">Efectivity</h2>
                     <p class="card-text fze text-center">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                     <center>
-                        <button class="btn shadow-none border-0 text-secondary fze">Read More</button>
+                        <button class="btn shadow-none border-0 main-font fze">Read More</button>
                     </center>
                 </div>
             </div>
@@ -51,7 +51,7 @@
                     <h2 class="fze-1 text-center">COMODO</h2>
                     <p class="fze text-center">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                     <center>
-                        <button class="btn shadow-none border-0 text-secondary fze">Read More</button>
+                        <button class="btn shadow-none border-0 main-font fze">Read More</button>
                     </center>
                 </div>
             </div>

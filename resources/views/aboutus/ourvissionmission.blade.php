@@ -66,6 +66,12 @@
             background-repeat: no-repeat;
             background-size: cover;
         }
+
+        #our-vision-mision .card-img-top{
+            height: 15vh;
+            width: 15vh;
+            border-radius: 50%;
+        }
     </style>
     @endsection
 

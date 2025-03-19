@@ -16,9 +16,9 @@
     <div class="row" style="margin-top: 100px; color:rgb(190, 182, 15);">
         <div class="col-md-12 text-center">Features</div>
         <div class="col-sm-4">
-            <div class="card">
+            <div class="card" style="color: #F9EFC8">
                 <img src="..." class="card-img-top" alt="...">
-                <div class="card-body" style="color: #FBD13A;">
+                <div class="card-body">
                     <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                 </div>
             </div>

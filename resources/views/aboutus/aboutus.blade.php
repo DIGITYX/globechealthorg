@@ -312,18 +312,18 @@
 
             #aboutus .ab-style-1 {
                 border-radius: 0px;
-                height: 25vh;
+                height: 25vh !important;
                 width: 100%;
             }
 
             #aboutus .ab-style-3 {
-                height: 25vh;
+                height: 25vh !important;
                 width: 100%;
                 border-radius: 0px;
             }
 
             #aboutus .ab-style-2 {
-                height: 25vh;
+                height: 25vh !important;
                 width: 100%;
                 border-radius: 0px;
             }

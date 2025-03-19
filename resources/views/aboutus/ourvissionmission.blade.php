@@ -33,7 +33,7 @@
             </div>
         </div>
         <div class="col">
-            <div class="card main-font">
+            <div class="card main-font border-0 shadow-sm">
                 <img src="..." class="card-img-top" alt="...">
                 <div class="card-body" style="background-color: #F9EFC8;">
                     <h2 class="fze-1">Efectivity</h2>
@@ -45,7 +45,7 @@
             </div>
         </div>
         <div class="col me-5">
-            <div class="card main-font">
+            <div class="card main-font border-0 shadow-sm">
                 <img src="..." class="card-img-top" alt="...">
                 <div class="card-body" style="background-color: #F9EFC8;">
                     <h2 class="fze-1">COMODO</h2>

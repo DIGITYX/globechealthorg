@@ -13,7 +13,7 @@
             <p class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br> numquam cupiditate dolore possimus alias! Laudantium, magnam animi! Fugit eius quos voluptatibus natus unde?<br> Et temporibus obcaecati iusto veniam officia atque!</p>
         </div>
     </div>
-    <div class="row" style="margin-top: 100px; color:rgb(190, 182, 15);">
+    <div class="row py-5" style="color:rgb(190, 182, 15);">
         <div class="col-md-12 text-center main-font fw-bold fze-5">Features</div>
         <div class="col-sm-4">
             <div class="card main-font">

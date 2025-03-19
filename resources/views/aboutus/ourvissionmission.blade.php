@@ -22,7 +22,7 @@
             position: relative;
         }
         #our-vision-mision .card-body{
-            
+            position: absolute;
         }
     </style>
     @endsection

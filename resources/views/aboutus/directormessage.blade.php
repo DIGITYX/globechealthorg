@@ -28,7 +28,7 @@
         }
 
         #directormessage .container-fluid {
-            background-image: url("https://img.freepik.com/free-vector/watercolor-infographic-human-brain_23-2147589858.jpg?ga=GA1.1.904007844.1742477301&semt=ais_hybrid");
+            background-image: url("https://img.freepik.com/free-vector/watercolor-infographic-human-brain_23-2147589858.jpg?ga=GA1.1.904007844.1742477301&semt=ais_hybridhttps://img.freepik.com/free-photo/success-improvement-development-achievement-accomplishment-concept_53876-165252.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid");
             background-size: cover;
             background-repeat: no-repeat;
         }

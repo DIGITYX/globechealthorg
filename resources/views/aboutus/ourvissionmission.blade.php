@@ -3,6 +3,7 @@
     <div id="our-vision-mision">
         <div class="container-fluid px-0" style="height: 100vh;">
             <div class="step-1 h-100 d-flex  justify-content-center align-items-center position-relative">
+                <div>
                 <h1 class="fw-bold main-font text-center text-uppercase" style="font-size: 13vh; text-shadow: 2px 2px #7a02028a;">Our vision &<br> Mission</h1>
                 <div>
                     <nav aria-label="breadcrumb">
@@ -12,6 +13,7 @@
                             <li class="breadcrumb-item active" aria-current="page">Data</li>
                         </ol>
                     </nav>
+                </div>
                 </div>
             </div>
         </div>

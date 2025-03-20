@@ -8,8 +8,8 @@
                     <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="#">Home</a></li>
-                            <li class="breadcrumb-item"><a href="#">Library</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Data</li>
+                            <li class="breadcrumb-item"><a href="#">About Us</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Mission & Vision</li>
                         </ol>
                     </nav>
                 </div>

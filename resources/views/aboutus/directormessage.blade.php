@@ -3,7 +3,7 @@
     <div id="directormessage">
         <div class="container-fluid h-100">
             <div>
-                <h1>ABOUT US</h1>
+                <h1>Director Message</h1>
             </div>
         </div>
     </div>

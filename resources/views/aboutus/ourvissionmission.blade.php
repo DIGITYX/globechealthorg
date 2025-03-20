@@ -91,8 +91,11 @@
         }
         /*Media Query*/
         @media (max-width: 600px) {
-            #aboutus .step-1 {
+            #aboutus .our-vision-mision {
                 height: 88%;
+            }
+            .step{
+                height: 100%;
             }
         }
 

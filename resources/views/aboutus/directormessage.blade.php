@@ -3,7 +3,7 @@
     <div id="directormessage">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div>
-                <h1 class="fw-bold main font">Director Message</h1>
+                <h1 class="fw-bold" style="color: #1a1a1a; font-size: 30px;">Director Message</h1>
             </div>
         </div>
     </div>

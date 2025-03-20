@@ -9,12 +9,11 @@
     </div>
     @section('extracss')
     <style>
-        #directormessage{
-
-            
+        #directormessage {
             height: 100vh;
         }
-        #directormessage .container-fluid{
+
+        #directormessage .container-fluid {
             background-image: url("https://img.freepik.com/free-photo/group-business-executives-smiling-camera_1170-1908.jpg?t=st=1742471988~exp=1742475588~hmac=357924928da5494bc6105325588ac121a98a6410357a627536e2abd2525bca6a&w=996");
             background-size: cover;
             background-repeat: no-repeat;

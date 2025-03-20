@@ -11,8 +11,7 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="col-md-4">
-                    <h1>Director Message</h1>
-                    <p></p>
+                    <p class="fze main-font p-2 shadow-sm text-uppercase">director's message</p>
                 </div>
                 <div class="col-md-4">
 

@@ -82,9 +82,16 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-          let missionvision = $('.mission-vision-text').text().trim();
-          let missionvision1 =  missionvision.split(/\s+/).length;
-          console.log(missionvision1);
+            let missionvision = $('.mission-vision-text').text().trim();
+            let missionvision1 = missionvision.split(/\s+/).length;
+            let wordCount = missionvision1.length;
+           
+            if (wordCount > 30) {
+                let truncatedText = missionvision1.slice(0, 30).join(" ") + " ...";
+                $('.mission-vision-text').text(truncatedText);
+            } else {
+                console.log(missionvision); 
+            }
         });
     </script>
     @endsection

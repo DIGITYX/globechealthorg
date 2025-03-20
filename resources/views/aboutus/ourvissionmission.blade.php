@@ -92,13 +92,9 @@
 
         /*Media Query*/
         @media (max-width: 600px) {
-            #our-vision-mision .col-md-12{
+            #our-vision-mision .step-1>h1 {
                 padding-top: 5px;
                 font-size: 7vh;
-            }
-
-            #our-vision-mision .step-1>h1 {
-                width: 70vh !important;
             }
         }
     </style>

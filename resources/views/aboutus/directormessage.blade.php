@@ -2,7 +2,7 @@
     <x-Navbar />
     <div id="directormessage">
         <div class="container-fluid h-100">
-            <div class="d-flex justify-content-center align-items-center h-100">
+            <div class="d-flex justify-content-center align-items-center">
                 <h1>Director Message</h1>
             </div>
         </div>

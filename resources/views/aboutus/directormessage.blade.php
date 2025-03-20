@@ -28,7 +28,7 @@
         }
 
         #directormessage .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/success-improvement-development-achievement-accomplishment-concept_53876-165252.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_keywords_boost");
+            background-image: url("https://img.freepik.com/free-photo/leader-authority-boss-coach-director-manager-concept_53876-133859.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042");
             background-size: cover;
             background-repeat: no-repeat;
         }

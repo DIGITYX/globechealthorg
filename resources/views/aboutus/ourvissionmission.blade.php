@@ -94,7 +94,7 @@
             #aboutus .our-vision-mision {
                 height: 88%;
             }
-            .step{
+            .step-1{
                 height: 100%;
             }
         }

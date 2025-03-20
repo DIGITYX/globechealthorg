@@ -31,7 +31,7 @@
     </div>
     <div class="row px-5 step-3" style="background-color: #F9EFC84d; padding-top: 15vh; padding-bottom: 8vh;">
         <div class="col-md-12 text-center main-font fw-bold fze-4 my-5">Our Mission & Vision</div>
-        <div class="col ms-lg-5">
+        <div class="col-md-4 ms-lg-5">
             <div class="card main-font border-0 bg-transparent">
                 <center>
                     <img src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
@@ -45,28 +45,28 @@
                 </div>
             </div>
         </div>
-        <div class="col">
+        <div class="col-md-4">
             <div class="card main-font border-0 shadow-lg rounded" style="background-color: #F9EFC8;">
                 <center>
                     <img src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
                 </center>
                 <div class="card-body">
                     <h2 class="fze-1 text-center font-600">Our Goals</h2>
-                    <p class="card-text fze text-center font-500">We strive to enhance global healthcare accessibility, promote preventive care, and support medical research. Our goal is to empower communities through education, innovation, and collaboration, ensuring quality healthcare for all. By fostering partnerships and leveraging technology, we aim to create a healthier, more sustainable future.</p>
+                    <p class="card-text fze text-center font-500 mission-vision-text">We strive to enhance global healthcare accessibility, promote preventive care, and support medical research. Our goal is to empower communities through education, innovation, and collaboration, ensuring quality healthcare for all. By fostering partnerships and leveraging technology, we aim to create a healthier, more sustainable future.</p>
                     <center class="mt-2">
                         <button class="btn shadow-none border-0 main-font fze">Read More</button>
                     </center>
                 </div>
             </div>
         </div>
-        <div class="col me-lg-5">
+        <div class="col-md-4 me-lg-5">
             <div class="card main-font border-0 bg-transparent">
                 <center>
                     <img src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
                 </center>
                 <div class="card-body">
                     <h2 class="fze-1 text-center font-600">Our Vision</h2>
-                    <p class="fze text-center font-500">To become a globally recognized healthcare skill development council that provides high-quality training, fosters innovation, and supports employment opportunities in the healthcare sector.</p>
+                    <p class="fze text-center font-500 mission-vision-text">To become a globally recognized healthcare skill development council that provides high-quality training, fosters innovation, and supports employment opportunities in the healthcare sector.</p>
                     <center>
                         <button class="btn shadow-none border-0 main-font fze">Read More</button>
                     </center>

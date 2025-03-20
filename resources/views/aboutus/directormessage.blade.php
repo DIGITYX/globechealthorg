@@ -10,9 +10,7 @@
     @section('extracss')
     <style>
         #directormessage {
-            height: 100vh;
-
-            
+            height: 100vh;            
         }
 
         #directormessage .container-fluid {

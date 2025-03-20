@@ -39,23 +39,50 @@
         <div class="container-fluid p-5 pt-3">
             <div class="row">
                 <div class="col-md-4">
-                    <div class="card border-0 bg-transparent shadow-sm rounded-pill">
-                        <div class="card-body">
-                            <p class="text-capitalize fze main-font">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi dignissimos, architecto nemo rem officiis placeat consectetur, quia temporibus eum eaque delectus provident consequatur autem totam cupiditate voluptatem reprehenderit illum molestiae.</p>
+                    <div class="card border-0 shadow-sm bg-transparent">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="..." class="img-fluid rounded-start" alt="...">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">Card title</h5>
+                                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                                    <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card border-0 bg-transparent shadow-sm rounded-pill">
-                        <div class="card-body">
-                            <p class="text-capitalize fze main-font">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi dignissimos, architecto nemo rem officiis placeat consectetur, quia temporibus eum eaque delectus provident consequatur autem totam cupiditate voluptatem reprehenderit illum molestiae.</p>
+                    <div class="card border-0 shadow-sm bg-transparent">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="..." class="img-fluid rounded-start" alt="...">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">Card title</h5>
+                                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                                    <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card border-0 bg-transparent shadow-sm rounded-pill">
-                        <div class="card-body">
-                            <p class="text-capitalize fze main-font">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi dignissimos, architecto nemo rem officiis placeat consectetur, quia temporibus eum eaque delectus provident consequatur autem totam cupiditate voluptatem reprehenderit illum molestiae.</p>
+                    <div class="card border-0 shadow-sm bg-transparent">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="..." class="img-fluid rounded-start" alt="...">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">Card title</h5>
+                                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                                    <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -10,7 +10,7 @@
     <div class="card position-absolute w-75 main-font border-0 shadow-sm py-3" style="left: 30vh; top: 90vh;background-color: #F9EFC8;">
         <div class="card-body main-font">
             <h1 class="text-center main-font fw-bold mb-2">Globe Allied Healthcare Skill Council</h1>
-            <p class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br> numquam cupiditate dolore possimus alias! Laudantium, magnam animi! Fugit eius quos voluptatibus natus unde?<br> Et temporibus obcaecati iusto veniam officia atque!</p>
+            <p class="text-center">Globe Allied Healthcare Skill Council (GAHSC) is a pioneering organization dedicated to enhancing healthcare skills and vocational training. Our mission is to bridge the gap between industry demand and skilled professionals by offering specialized courses in healthcare, paramedical sciences, and allied medical fields.</p>
             <center>
                 <button class="btn shadow-none border-0 fze" style="color: #E6B031;"><i class="fa-solid fa-angle-down"></i>
                 </button>
@@ -27,7 +27,7 @@
                 </center>
                 <div class="card-body">
                     <h2 class="text-center fze-1 font-600">Our Mission</h2>
-                    <p class="text-center fze font-500 main-font">Some quick example text to build on the card title and make up the bulk of the card's content. Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                    <p class="text-center fze font-500 main-font">We strive to develop a skilled workforce equipped with practical knowledge and hands-on experience in various healthcare domains. Our programs focus on producing competent professionals ready to contribute effectively to hospitals, clinics, and healthcare institutions.</p>
                     <center class="mt-2">
                         <button class="btn shadow-none border-0 main-font fze">Read More</button>
                     </center>
@@ -41,7 +41,7 @@
                 </center>
                 <div class="card-body">
                     <h2 class="fze-1 text-center font-600">Our Goals</h2>
-                    <p class="card-text fze text-center font-500">Some quick example text to build on the card title and make up the bulk of the card's content. Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                    <p class="card-text fze text-center font-500">We strive to enhance global healthcare accessibility, promote preventive care, and support medical research. Our goal is to empower communities through education, innovation, and collaboration, ensuring quality healthcare for all. By fostering partnerships and leveraging technology, we aim to create a healthier, more sustainable future.</p>
                     <center class="mt-2">
                         <button class="btn shadow-none border-0 main-font fze">Read More</button>
                     </center>
@@ -55,7 +55,7 @@
                 </center>
                 <div class="card-body">
                     <h2 class="fze-1 text-center font-600">Our Vision</h2>
-                    <p class="fze text-center font-500">Some quick example text to build on the card title and make up the bulk of the card's content. Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                    <p class="fze text-center font-500">To become a globally recognized healthcare skill development council that provides high-quality training, fosters innovation, and supports employment opportunities in the healthcare sector.</p>
                     <center>
                         <button class="btn shadow-none border-0 main-font fze">Read More</button>
                     </center>

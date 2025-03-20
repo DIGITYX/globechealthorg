@@ -1,7 +1,7 @@
 <x-DefaultLayout>
     <x-Navbar />
     <div class="directormessage">
-        <div class="container-fluid" style="height: 100vh;">
+        <div class="container-fluid h-100">
             <div>
                 <h1>ABOUT US</h1>
             </div>
@@ -13,6 +13,7 @@
             background-image: url("https://img.freepik.com/free-photo/group-business-executives-smiling-camera_1170-1908.jpg?t=st=1742471988~exp=1742475588~hmac=357924928da5494bc6105325588ac121a98a6410357a627536e2abd2525bca6a&w=996");
             background-size: cover;
             background-repeat: no-repeat;
+            height: 100vh;
         }
     </style>
     @endsection

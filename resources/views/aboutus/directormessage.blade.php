@@ -11,7 +11,9 @@
         <div class="container-fluid p-5">
             <div class="row">
                 <div class="col-md-4">
-                    <p class="fze main-font p-2 shadow rounded-pill text-uppercase font-500 float-start"><i class="bi bi-chat-right-dots-fill me-2"></i>director's message</p>
+                    <div>
+                        <p class="fze main-font p-2 shadow rounded-pill text-uppercase font-500 float-start"><i class="bi bi-chat-right-dots-fill me-2"></i>director's message</p>
+                    </div>
                     <h2 class="text-capitalize main-font fze-1 font-600 d-block">introduction to the best <br>institute in kolkata!</h2>
                 </div>
                 <div class="col-md-4">

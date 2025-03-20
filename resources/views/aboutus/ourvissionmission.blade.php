@@ -89,16 +89,18 @@
             border-radius: 50%;
             mix-blend-mode: multiply;
         }
+
         /*Media Query*/
         @media (max-width: 600px) {
             #aboutus .our-vision-mision {
-                height: 88%;
+                padding-top: 5px;
+                font-size: 7vh;
             }
-            .step-1{
+
+            .step-1 {
                 width: 70vh;
             }
         }
-
     </style>
     @endsection
     @section('extrajs')

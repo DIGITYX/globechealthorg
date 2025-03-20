@@ -103,8 +103,8 @@
             .w-75{
                 width: 100% !important;
             }
-            .col-md-12{
-                padding-top: 5px!important;
+            .px-5{
+                margin-top: 10rem!important;
             }
 
         }

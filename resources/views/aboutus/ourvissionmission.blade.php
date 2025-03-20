@@ -9,7 +9,7 @@
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a class="main-font" href="#">Home</a></li>
                             <li class="breadcrumb-item"><a class="main-font" href="#">About Us</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Mission & Vision</li>
+                            <li class="breadcrumb-item active main-font" aria-current="page">Mission & Vision</li>
                         </ol>
                     </nav>
                 </div>

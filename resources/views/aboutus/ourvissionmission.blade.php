@@ -31,7 +31,7 @@
     </div>
     <div class="row px-5 step-3" style="background-color: #F9EFC84d; padding-top: 15vh; padding-bottom: 8vh;">
         <div class="col-md-12 text-center main-font fw-bold fze-4 my-5">Our Mission & Vision</div>
-        <div class="col-md-4 ms-lg-5">
+        <div class="col-md-4 ps-lg-5">
             <div class="card main-font border-0 bg-transparent">
                 <center>
                     <img src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
@@ -59,7 +59,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4 me-lg-5">
+        <div class="col-md-4 pe-lg-5">
             <div class="card main-font border-0 bg-transparent">
                 <center>
                     <img src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">

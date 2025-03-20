@@ -5,6 +5,15 @@
             <div class="step-1 h-100 d-flex  justify-content-center align-items-center position-relative">
                 <h1 class="fw-bold main-font text-center text-uppercase" style="font-size: 13vh; text-shadow: 2px 2px #7a02028a;">Our vision &<br> Mission</h1>
             </div>
+            <div>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">Library</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Data</li>
+                    </ol>
+                </nav>
+            </div>
         </div>
     </div>
     <div class="card position-absolute w-75 main-font border-0 shadow-sm py-3" style="left: 30vh; top: 90vh;background-color: #F9EFC8;">
@@ -85,12 +94,12 @@
             let missionvision = $('.mission-vision-text').text().trim();
             let missionvision1 = missionvision.split(/\s+/);
             let wordCount = missionvision1.length;
-           
+
             if (wordCount > 30) {
                 let truncatedText = missionvision1.slice(0, 30).join(" ") + " ...";
                 $('.mission-vision-text').text(truncatedText);
             } else {
-                console.log(missionvision); 
+                console.log(missionvision);
             }
         });
     </script>

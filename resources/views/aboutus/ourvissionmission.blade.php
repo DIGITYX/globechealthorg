@@ -95,7 +95,6 @@
                 padding-top: 15vh !important;
                 font-size: 6vh !important;
             }
-
             .position-absolute {
                 position: relative !important;
                 top: 0 !important;
@@ -103,6 +102,9 @@
             }
             .w-75{
                 width: 100% !important;
+            }
+            .col-md-12{
+                padding-top: 5px!important;
             }
 
         }

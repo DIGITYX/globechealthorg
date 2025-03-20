@@ -29,7 +29,7 @@
         </div>
 
     </div>
-    <div class="row px-5" style="background-color: #F9EFC84d; padding-top: 15vh; padding-bottom: 8vh;">
+    <div class="row px-5 step-3" style="background-color: #F9EFC84d; padding-top: 15vh; padding-bottom: 8vh;">
         <div class="col-md-12 text-center main-font fw-bold fze-4 my-5">Our Mission & Vision</div>
         <div class="col ms-5">
             <div class="card main-font border-0 bg-transparent">
@@ -103,7 +103,7 @@
             .w-75{
                 width: 100% !important;
             }
-            .px-5{
+            .step-3 .px-5{
                 margin-top: 10rem!important;
             }
 

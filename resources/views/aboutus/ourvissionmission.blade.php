@@ -82,9 +82,8 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-            $(document).on('find', '.mission-vision-text', function() {
-                $('.mission-vision-text').css('color', 'red');
-            });
+          let missionvision = $('.mission-vision-text').text();
+          console.log(missionvision);
         });
     </script>
     @endsection

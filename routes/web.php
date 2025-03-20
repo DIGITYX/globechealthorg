@@ -74,6 +74,7 @@ Route::controller(AuthenticationController::class)->group(function () {
 Route::controller(AboutUsController::class)->group(function () {
    Route::get('who-we-are','WhoWeAre')->name('who-we-are');  
    Route::get('our-vision-mission','OurVissionMission');
+   Route::get('director-message','DirecterMessage');
 });
 
 Route::controller(StudentSupportController::class)->group(function () {

@@ -27,7 +27,7 @@
                 </center>
                 <div class="card-body">
                     <h2 class="text-center fze-1 font-600">Our Mission</h2>
-                    <p class="text-center fze font-500 main-font">We strive to develop a skilled workforce equipped with practical knowledge and hands-on experience in various healthcare domains. Our programs focus on producing competent professionals ready to contribute effectively to hospitals, clinics, and healthcare institutions.</p>
+                    <p class="text-center fze font-500 main-font mission-vision-text">We strive to develop a skilled workforce equipped with practical knowledge and hands-on experience in various healthcare domains. Our programs focus on producing competent professionals ready to contribute effectively to hospitals, clinics, and healthcare institutions.</p>
                     <center class="mt-2">
                         <button class="btn shadow-none border-0 main-font fze">Read More</button>
                     </center>
@@ -79,6 +79,16 @@
         }
     </style>
     @endsection
+    @section('extrajs')
+    <script>
+        $(document).ready(function() {
+            $(document).on('find', '.mission-vision-text', function() {
+                $(this).css('color', 'red');
+            });
+        });
+    </script>
+    @endsection
+
 
     <x-Footer />
 </x-DefaultLayout>

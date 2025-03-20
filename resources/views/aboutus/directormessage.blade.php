@@ -13,7 +13,7 @@
                 <div class="col-md-4">
                     <div class="float-start">
                         <p class="fze main-font p-2 shadow rounded-pill text-uppercase font-500"><i class="bi bi-chat-right-dots-fill me-2"></i>director's message</p>
-                    </div>
+                    </div><br>
                     <div class="d-block">
                         <h2 class="text-capitalize main-font fze-1 font-600">introduction to the best <br>institute in kolkata!</h2>
                     </div>

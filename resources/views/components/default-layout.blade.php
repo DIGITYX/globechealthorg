@@ -85,6 +85,10 @@
             font-weight: 500;
         }
 
+        .font-600{
+            font-weight: 600;
+        }
+
         .main-font {
             color: #7A0202;
         }

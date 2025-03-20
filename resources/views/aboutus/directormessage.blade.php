@@ -1,8 +1,8 @@
 <x-DefaultLayout>
     <x-Navbar />
     <div id="directormessage">
-        <div class="container-fluid h-100">
-            <div class="d-flex justify-content-center align-items-center">
+        <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
+            <div>
                 <h1>Director Message</h1>
             </div>
         </div>

@@ -16,7 +16,6 @@
             </div>
         </div>
     </div>
-    </div>
     <div class="card position-absolute w-75 main-font border-0 shadow-sm py-3" style="left: 30vh; top: 90vh;background-color: #F9EFC8;">
         <div class="card-body main-font">
             <h1 class="text-center main-font fw-bold mb-2">Globe Allied Healthcare Skill Council</h1>
@@ -93,9 +92,17 @@
         /*Media Query*/
         @media (max-width: 600px) {
             #our-vision-mision .step-1 .text-uppercase {
-                padding-top: 5px !important;
-                font-size: 7vh !important;
+                padding-top: 15vh !important;
+                font-size: 6vh !important;
             }
+
+            .position-absolute {
+                position: relative !important;
+            }
+            .w-75{
+                width: 100% !important;
+            }
+
         }
     </style>
     @endsection

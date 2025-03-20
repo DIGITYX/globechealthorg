@@ -97,8 +97,8 @@
                 font-size: 7vh;
             }
 
-            .step-1 {
-                width: 70vh;
+            #our-vision-mision .step-1>h1 {
+                width: 70vh !important;
             }
         }
     </style>

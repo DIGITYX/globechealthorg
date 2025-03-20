@@ -103,7 +103,7 @@
             .w-75{
                 width: 100% !important;
             }
-            .step-3 .px-5{
+            .step-3 .col-md-12{
                 margin-top: 10rem!important;
             }
 

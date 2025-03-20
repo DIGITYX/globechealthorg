@@ -92,7 +92,7 @@
 
         /*Media Query*/
         @media (max-width: 600px) {
-            #our-vision-mision .our-vision-mision {
+            #our-vision-mision .col-md-12{
                 padding-top: 5px;
                 font-size: 7vh;
             }

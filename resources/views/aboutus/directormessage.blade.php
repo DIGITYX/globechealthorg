@@ -28,7 +28,7 @@
         }
 
         #directormessage .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/awesome-fabulous-passion-friendship-group_53876-21346.jpg");
+            background-image: url("https://img.freepik.com/free-photo/improve-innovation-motivation-progress-reform-concept_53876-132146.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_keywords_boost");
             background-size: cover;
             background-repeat: no-repeat;
         }

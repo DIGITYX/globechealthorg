@@ -8,10 +8,10 @@
         </div>
     </div>
     <div id="directorinfo">
-        <div class="container-fluid">
+        <div class="container-fluid p-5">
             <div class="row">
                 <div class="col-md-4">
-                    <p class="fze main-font p-2 shadow-sm text-uppercase font-500"><i class="bi bi-chat-right-dots-fill me-2"></i>director's message</p>
+                    <p class="fze main-font p-2 shadow rounded-pill text-uppercase font-500"><i class="bi bi-chat-right-dots-fill me-2"></i>director's message</p>
                 </div>
                 <div class="col-md-4">
 

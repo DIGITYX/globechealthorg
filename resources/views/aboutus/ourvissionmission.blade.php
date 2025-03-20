@@ -7,9 +7,9 @@
                     <h1 class="fw-bold main-font text-center text-uppercase" style="font-size: 13vh; text-shadow: 2px 2px #7a02028a;">Our vision &<br> Mission</h1>
                     <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                         <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a class="main-font fze" href="#">Home</a></li>
-                            <li class="breadcrumb-item"><a class="main-font fze" href="#">About Us</a></li>
-                            <li class="breadcrumb-item active fze" aria-current="page">Mission & Vision</li>
+                            <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>
+                            <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">About Us</a></li>
+                            <li class="breadcrumb-item active fze fw-bold" aria-current="page">Mission & Vision</li>
                         </ol>
                     </nav>
                 </div>

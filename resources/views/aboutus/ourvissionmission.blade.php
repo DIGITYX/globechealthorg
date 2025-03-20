@@ -89,6 +89,13 @@
             border-radius: 50%;
             mix-blend-mode: multiply;
         }
+        /*Media Query*/
+        @media (max-width: 600px) {
+            #aboutus .step-1 {
+                height: 88%;
+            }
+        }
+
     </style>
     @endsection
     @section('extrajs')
@@ -107,7 +114,6 @@
         });
     </script>
     @endsection
-    /* Media Query */
 
 
     <x-Footer />

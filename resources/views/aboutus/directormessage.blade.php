@@ -11,7 +11,7 @@
         <div class="container-fluid p-5">
             <div class="row">
                 <div class="col-md-4">
-                    <div class="float-start">
+                    <div class="w-25">
                         <p class="fze main-font p-2 shadow rounded-pill text-uppercase font-500"><i class="bi bi-chat-right-dots-fill me-2"></i>director's message</p>
                     </div><br>
                     <div class="d-block">

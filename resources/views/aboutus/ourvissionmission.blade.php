@@ -95,7 +95,7 @@
                 height: 88%;
             }
             .step-1{
-                height: 100%;
+                width: 70vh;
             }
         }
 

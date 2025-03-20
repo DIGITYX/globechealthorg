@@ -5,7 +5,7 @@
             <div class="step-1 h-100 d-flex  justify-content-center align-items-center position-relative">
                 <div>
                     <h1 class="fw-bold main-font text-center text-uppercase" style="font-size: 13vh; text-shadow: 2px 2px #7a02028a;">Our vision &<br> Mission</h1>
-                    <nav aria-label="breadcrumb" class="text-center">
+                    <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="#">Home</a></li>
                             <li class="breadcrumb-item"><a href="#">Library</a></li>

@@ -28,7 +28,7 @@
         }
 
         #directormessage .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/improve-innovation-motivation-progress-reform-concept_53876-132146.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_keywords_boost");
+            background-image: url("https://img.freepik.com/premium-photo/close-up-cropped-hands-cutting-paper-with-impossible-text-table_1048944-1143542.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042");
             background-size: cover;
             background-repeat: no-repeat;
         }

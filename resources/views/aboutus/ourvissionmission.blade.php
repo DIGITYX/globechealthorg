@@ -98,6 +98,8 @@
 
             .position-absolute {
                 position: relative !important;
+                top: 0 !important;
+                left: 0 !important;
             }
             .w-75{
                 width: 100% !important;

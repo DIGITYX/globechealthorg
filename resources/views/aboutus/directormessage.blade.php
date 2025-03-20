@@ -25,7 +25,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4"></div>
+                <div class="col-md-4">
+                    <div class="card border-0 bg-transparent">
+                        <div class="card-body">
+                            <p class="text-capitalize fze main-font">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi dignissimos, architecto nemo rem officiis placeat consectetur, quia temporibus eum eaque delectus provident consequatur autem totam cupiditate voluptatem reprehenderit illum molestiae.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

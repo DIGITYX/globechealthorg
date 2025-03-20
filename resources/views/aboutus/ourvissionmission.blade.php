@@ -104,7 +104,7 @@
                 width: 100% !important;
             }
             .col-md-12{
-                margin-top: -10rem!important;
+                margin-top: -7rem!important;
             }
 
         }

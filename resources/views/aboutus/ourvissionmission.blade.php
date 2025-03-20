@@ -92,7 +92,7 @@
 
         /*Media Query*/
         @media (max-width: 600px) {
-            #our-vision-mision .step-1>h1 {
+            #our-vision-mision .step-1 .text-uppercase {
                 padding-top: 5px;
                 font-size: 7vh;
             }

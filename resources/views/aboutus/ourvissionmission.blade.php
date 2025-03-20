@@ -102,10 +102,8 @@
             }
             .w-75{
                 width: 100% !important;
-            }            
-        }
-        @media(max-width:600px){
-            .step-3 .col-md-12{
+            }
+            .col-md-12{
                 margin-top: 10rem!important;
             }
 

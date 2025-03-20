@@ -83,7 +83,7 @@
     <script>
         $(document).ready(function() {
             let missionvision = $('.mission-vision-text').text().trim();
-            let missionvision1 = missionvision.split(/\s+/).length;
+            let missionvision1 = missionvision.split(/\s+/);
             let wordCount = missionvision1.length;
            
             if (wordCount > 30) {

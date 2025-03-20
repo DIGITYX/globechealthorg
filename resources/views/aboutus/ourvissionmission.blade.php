@@ -82,7 +82,7 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-          let missionvision = $('.mission-vision-text').text();
+          let missionvision = $('.mission-vision-text').text().trim();
           console.log(missionvision);
         });
     </script>

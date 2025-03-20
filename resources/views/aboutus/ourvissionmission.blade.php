@@ -8,10 +8,7 @@
                     <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a class="main-font" href="#">Home</a></li>
-                            <li class="breadcrumb-item"><a class="main-font" href="#">Home</a></li>
-                            <li class="breadcrumb-item"><a class="main-font" href="#">Home</a></li>
-                            <li class="breadcrumb-item"><a class="main-font" href="#">Home</a></li>
-                            <li class="breadcrumb-item"><a href="#">About Us</a></li>
+                            <li class="breadcrumb-item"><a class="main-font" href="#">About Us</a></li>
                             <li class="breadcrumb-item active" aria-current="page">Mission & Vision</li>
                         </ol>
                     </nav>

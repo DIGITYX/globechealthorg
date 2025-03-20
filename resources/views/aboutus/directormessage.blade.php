@@ -1,5 +1,5 @@
 <x-DefaultLayout>
-<x-Navbar />
+    <x-Navbar />
 
-<x-Header />
+    <x-Footer />
 </x-DefaultLayout>

@@ -83,7 +83,7 @@
     <script>
         $(document).ready(function() {
           let missionvision = $('.mission-vision-text').text().trim();
-          let missionvision1 =  missionvision.split(/\s+/);
+          let missionvision1 =  missionvision.split(/\s+/).length;
           console.log(missionvision1);
         });
     </script>

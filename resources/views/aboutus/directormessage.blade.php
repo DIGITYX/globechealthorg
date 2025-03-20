@@ -12,7 +12,7 @@
             <div class="row">
                 <div class="col-md-4">
                     <div class="w-50">
-                        <p class="fze main-font p-2 shadow rounded-pill text-uppercase font-500"><i class="bi bi-chat-right-dots-fill me-2"></i>director's message</p>
+                        <p class="fze main-font text-center p-2 shadow rounded-pill text-uppercase font-500"><i class="bi bi-chat-right-dots-fill me-2"></i>director's message</p>
                     </div><br>
                     <div class="d-block">
                         <h2 class="text-capitalize main-font fze-1 font-600">introduction to the best institute in kolkata!</h2>

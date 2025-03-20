@@ -7,6 +7,11 @@
             </div>
         </div>
     </div>
+    <div id="directorinfo">
+        <div class="container-fluid ">
+
+        </div>
+    </div>
     @section('extracss')
     <style>
         #directormessage {

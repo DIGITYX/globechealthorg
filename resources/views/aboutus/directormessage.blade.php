@@ -200,8 +200,8 @@
             }
 
             #drectorinfo-image .video-overlay{
-                height: 30vh;
-                width: 100%;
+                height: 30vh !important;
+                width: 100% !important;
                 left: 0 !important;
                 top: 0 !important;
                 margin-top: 5vh !important;

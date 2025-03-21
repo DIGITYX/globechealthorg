@@ -162,7 +162,12 @@
         /* directorinfo-product End */
 
         /*Media Query*/
-        @media(max-width: 600px) {}
+        @media(max-width: 600px) {
+            #directormessage h1 {
+                font-size: 6vh;
+                text-align: center;
+            }
+        }
     </style>
     @endsection
 

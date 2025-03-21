@@ -49,7 +49,7 @@
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
-                                    <h5 class="card-title">Academia Meets Industry</h5>
+                                    <h5 class="card-title main-font fw-bold">Academia Meets Industry</h5>
                                     <p>GAHSC provides vocational training, bridging academia and industry to develop skilled healthcare professionals.</p>
                                 </div>
                             </div>

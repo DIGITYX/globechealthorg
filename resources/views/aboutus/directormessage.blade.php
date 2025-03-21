@@ -101,7 +101,7 @@
     {{--Director product Image Start--}}
     <div id="drectorinfo-image">
         <div class="container-fluid">
-            <div class="row p-lg-5 p-3">
+            <div class="row p-lg-5 p-3 mb-lg-4">
                 <div class="col-md-7 d-flex justify-content-end align-items-center ps-lg-5">
                     <img src="https://img.freepik.com/free-photo/two-businessman-looking-smiling-woman-giving-presentation-flip-chart_23-2147923352.jpg?t=st=1742548156~exp=1742551756~hmac=b9d0f142c817abcc1e8cbe5eb1b9feb5f6ebd4a14b71ff435e34be00bb9dcdbf&w=996" alt="" class="drectorinfo-img-1 rounded-5 shadow-sm">
                 </div>

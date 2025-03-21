@@ -17,7 +17,7 @@
                         <p class="fze main-font text-center p-2 shadow rounded-pill text-uppercase font-500"><i class="bi bi-chat-right-dots-fill me-2"></i>director's message</p>
                     </div><br>
                     <div class="d-block">
-                        <h2 class="text-capitalize main-font fze-1 font-600"><span style="color: #F8CC39;" class="fw-bold fze">introduction</span> to the best institute in kolkata!</h2>
+                        <h2 class="text-capitalize main-font fze-1 font-600"><span style="color: #F8CC39;" class="fw-bold fze-1">introduction</span> to the best institute in kolkata!</h2>
                     </div>
                 </div>
                 <div class="col-md-4">

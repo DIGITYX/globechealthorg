@@ -166,6 +166,7 @@
             #directormessage h1 {
                 font-size: 6vh !important;
                 text-align: center;
+                padding-top: 8vh;
             }
 
             #directorinfo .w-50 {

@@ -42,7 +42,7 @@
                     <div class="card border-0 shadow-sm bg-transparent rounded-pill">
                         <div class="row g-0">
                             <div class="col-md-4">
-                                <img src="https://img.freepik.com/free-photo/best-price-offer-promotion-commerce-marketing-concept_53876-125395.jpg?t=st=1742534131~exp=1742537731~hmac=fe6be39672af7d93ab4077351942c97539961d04a1a7c013dc1c30af77e06047&w=740" class="img-fluid rounded-start" alt="Best-price">
+                                <img src="https://img.freepik.com/free-photo/best-price-offer-promotion-commerce-marketing-concept_53876-125395.jpg?t=st=1742534131~exp=1742537731~hmac=fe6be39672af7d93ab4077351942c97539961d04a1a7c013dc1c30af77e06047&w=740" class="img-fluid rounded" alt="Best-price">
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">

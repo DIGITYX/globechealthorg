@@ -46,7 +46,7 @@
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
-                                    <h5 class="card-title">Bridging Academia & Industry</h5>
+                                    <h5 class="card-title">Academia Meets Industry</h5>
                                     <p>GAHSC provides vocational training, bridging academia and industry to develop skilled healthcare professionals.</p>
                                 </div>
                             </div>
@@ -77,7 +77,7 @@
                             <div class="col-md-8">
                                 <div class="card-body">
                                     <h5 class="card-title">Healthcare Revolution</h5>
-                                    <p class="card-text">Join us in transforming healthcare education and building a skilled workforce committed to quality medical services</p>
+                                    <p class="card-text">Join us in transforming healthcare education and building a skilled workforce committed to quality medical services.We invite students, healthcare aspirants, and professionals to join us in revolutionizing healthcare education. </p>
                                 </div>
                             </div>
                         </div>

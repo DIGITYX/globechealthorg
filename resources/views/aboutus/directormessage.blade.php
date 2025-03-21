@@ -149,10 +149,14 @@
         #drectorinfo-product .container-fluid .three-img {
             width: 13vh;
             height: 13vh;
-
         }
 
         /* directorinfo-product End */
+
+        /*Media Query*/
+       @media(max-width: 600px) {
+            
+        }
     </style>
     @endsection
 

@@ -124,12 +124,12 @@
             height: 45vh;
             width: 40vw;
             top: 15%;
-            left: -10%;
+            left: -20%;
             
         }
         #drectorinfo-image .drectorinfo-img-1{
             height: 65vh;
-            width: 40vw;     
+            width: 45vw;     
         }
         /* drectorinfo-image css Start */
     </style>

@@ -11,8 +11,8 @@
         <div class="container-fluid p-5">
             <div class="row">
                 <div class="col-md-4">
-                    <div class="float-start">
-                        <p class="fze main-font p-2 shadow rounded-pill text-uppercase font-500"><i class="bi bi-chat-right-dots-fill me-2"></i>director's message</p>
+                    <div class="w-50">
+                        <p class="fze main-font text-center p-2 shadow rounded-pill text-uppercase font-500"><i class="bi bi-chat-right-dots-fill me-2"></i>director's message</p>
                     </div><br>
                     <div class="d-block">
                         <h2 class="text-capitalize main-font fze-1 font-600">introduction to the best institute in kolkata!</h2>
@@ -38,8 +38,8 @@
     <div id="directorinfo-product">
         <div class="container-fluid p-5 pt-3">
             <div class="row">
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm bg-transparent">
+                <div class="col-md-4 px-2">
+                    <div class="card border-0 shadow-sm bg-transparent rounded-pill">
                         <div class="row g-0">
                             <div class="col-md-4">
                                 <img src="https://img.freepik.com/free-photo/best-price-offer-promotion-commerce-marketing-concept_53876-125395.jpg?t=st=1742534131~exp=1742537731~hmac=fe6be39672af7d93ab4077351942c97539961d04a1a7c013dc1c30af77e06047&w=740" class="img-fluid rounded-start" alt="Best-price">
@@ -54,8 +54,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm bg-transparent">
+                <div class="col-md-4 px-2">
+                    <div class="card border-0 shadow-sm bg-transparent rounded-pill">
                         <div class="row g-0">
                             <div class="col-md-4">
                                 <img src="..." class="img-fluid rounded-start" alt="...">
@@ -70,8 +70,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm bg-transparent">
+                <div class="col-md-4 px-2">
+                    <div class="card border-0 shadow-sm bg-transparent rounded-pill">
                         <div class="row g-0">
                             <div class="col-md-4">
                                 <img src="..." class="img-fluid rounded-start" alt="...">

@@ -117,7 +117,7 @@
         }
 
         #directormessage .container-fluid {
-            background-image: url("https://img.freepik.com/premium-photo/email-notification-message-showing-computer-screen-snugly_31965-434314.jpg?w=900");
+            background-image: url("https://img.freepik.com/free-photo/confident-businessman-using-digital-tablet-outside-office-building_107420-74334.jpg?t=st=1742549184~exp=1742552784~hmac=ed2e10142ebd24182fa6ee9e1cc10c1ffee6a8bbe109dca1a09612eb4581ed92&w=996");
             background-size: cover;
             background-repeat: no-repeat;
         }

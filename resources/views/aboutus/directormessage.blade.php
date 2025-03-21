@@ -129,7 +129,7 @@
         }
         #drectorinfo-image .drectorinfo-img-1{
             height: 65vh;
-            width: 45vw;     
+            width: 40vw;     
         }
         /* drectorinfo-image css Start */
     </style>

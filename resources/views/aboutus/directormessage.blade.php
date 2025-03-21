@@ -176,6 +176,9 @@
             #directorinfo-product .rounded-pill{
                 border-radius:0px !important;
             }
+           #drectorinfo-image .col-md-4{
+            margin-top: 10px !important;
+           }
         }
     </style>
     @endsection

@@ -164,7 +164,7 @@
         /*Media Query*/
         @media(max-width: 600px) {
             #directormessage h1 {
-                font-size: 6vh;
+                font-size: 6vh !important;
                 text-align: center;
             }
         }

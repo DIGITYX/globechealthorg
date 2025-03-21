@@ -46,7 +46,7 @@
     </div>
     {{--Director product Information Start--}}
     <div id="directorinfo-product">
-        <div class="container-fluid p-5 pt-3">
+        <div class="container-fluid p-lg-5 pt-lg-3 p-3">
             <div class="row">
                 <div class="col-md-4 px-2">
                     <div class="card mb-lg-0 mb-3 border-0 shadow-sm bg-transparent rounded-pill">

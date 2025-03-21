@@ -96,10 +96,10 @@
         <div class="container-fluid">
             <div class="row p-5">
                 <div class="col-md-6">
-                    <img src="https://img.freepik.com/free-photo/team-architects-business-meeting_329181-19215.jpg?t=st=1742537780~exp=1742541380~hmac=3905a4cbd92e46f6fba979f90cdde5dd488f6699ce6e2fe6fad5ad6676620ef6&w=996" alt="" class="drectorinfo-img">
+                    <img src="https://img.freepik.com/free-photo/team-architects-business-meeting_329181-19215.jpg?t=st=1742537780~exp=1742541380~hmac=3905a4cbd92e46f6fba979f90cdde5dd488f6699ce6e2fe6fad5ad6676620ef6&w=996" alt="" class="drectorinfo-img-1">
                 </div>
                 <div class="col-md-6 position-relative">
-                    <img src="https://img.freepik.com/free-photo/businesspeople-exchanging-ideas_1098-3622.jpg?t=st=1742537820~exp=1742541420~hmac=6da1521b42363c0b672aadefb07fa1772db7179865e2384221de90710a34d252&w=996" alt="" class="drectorinfo-img position-absolute">
+                    <img src="https://img.freepik.com/free-photo/businesspeople-exchanging-ideas_1098-3622.jpg?t=st=1742537820~exp=1742541420~hmac=6da1521b42363c0b672aadefb07fa1772db7179865e2384221de90710a34d252&w=996" alt="" class="drectorinfo-img-2 position-absolute">
                 </div>
             </div>
         </div>
@@ -119,6 +119,12 @@
             background-repeat: no-repeat;
         }
         /* Director Message CSS*/
+        /* drectorinfo-image css */
+        #drectorinfo-image .drectorinfo-img-2{
+            height: 45vh;
+
+        }
+        /* drectorinfo-image css */
     </style>
     @endsection
 

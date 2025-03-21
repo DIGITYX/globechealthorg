@@ -117,7 +117,7 @@
         }
 
         #directormessage .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/investigator-having-remote-conversation-with-police-officer_482257-74602.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_keywords_boost");
+            background-image: url("https://img.freepik.com/premium-photo/email-notification-message-showing-computer-screen-snugly_31965-434314.jpg?w=900");
             background-size: cover;
             background-repeat: no-repeat;
         }

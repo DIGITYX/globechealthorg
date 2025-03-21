@@ -90,7 +90,7 @@
     {{--Director product Image--}}
     <div id="drectorinfo-image">
         <div class="container-fluid">
-            <div class="row">
+            <div class="row p-5">
                 <div class="col-md-6 p-5 position-relative">
                     <img src="https://img.freepik.com/free-photo/team-architects-business-meeting_329181-19215.jpg?t=st=1742537780~exp=1742541380~hmac=3905a4cbd92e46f6fba979f90cdde5dd488f6699ce6e2fe6fad5ad6676620ef6&w=996" alt="">
                 </div>

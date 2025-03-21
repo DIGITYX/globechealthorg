@@ -56,8 +56,8 @@
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
-                                    <h5 class="card-title main-font fw-bold fze-1">Academia Meets Industry</h5>
-                                    <p class="main-font fze">GAHSC provides vocational training, bridging academia and industry to develop skilled healthcare professionals.</p>
+                                    <h5 class="card-title main-font fw-bold fze">Academia Meets Industry</h5>
+                                    <p class="main-font">GAHSC provides vocational training, bridging academia and industry to develop skilled healthcare professionals.</p>
                                 </div>
                             </div>
                         </div>
@@ -71,8 +71,8 @@
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
-                                    <h5 class="card-title main-font fw-bold fze-1">Job-Ready Empowerment</h5>
-                                    <p class="card-text main-font fze">GAHSC empowers students with hands-on training, expert mentorship, and real-world experience, ensuring they are job-ready from day one.</p>
+                                    <h5 class="card-title main-font fw-bold fze">Job-Ready Empowerment</h5>
+                                    <p class="card-text main-font">GAHSC empowers students with hands-on training, expert mentorship, and real-world experience, ensuring they are job-ready from day one.</p>
                                 </div>
                             </div>
                         </div>
@@ -86,8 +86,8 @@
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
-                                    <h5 class="card-title main-font fw-bold fze-1">Healthcare Revolution</h5>
-                                    <p class="card-text main-font fze">Join us in transforming healthcare education and building a skilled workforce committed to quality medical services.We invite students, healthcare aspirants. </p>
+                                    <h5 class="card-title main-font fw-bold fze">Healthcare Revolution</h5>
+                                    <p class="card-text main-font">Join us in transforming healthcare education and building a skilled workforce committed to quality medical services.We invite students, healthcare aspirants. </p>
                                 </div>
                             </div>
                         </div>

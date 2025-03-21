@@ -60,7 +60,7 @@
                     <div class="card border-0 shadow-sm bg-transparent rounded-pill">
                         <div class="row g-0">
                             <div class="col-md-4">
-                                <img src="https://img.freepik.com/free-photo/happy-successful-businessman_53876-89038.jpg?t=st=1742536301~exp=1742539901~hmac=f2e28c74964341f231f57e95cbfb3b65a8a05b09768799a6ada2bd5f0d4de97d&w=996" class="img-fluid rounded-circle three-img ps-3" alt="jobready">
+                                <img src="https://img.freepik.com/free-photo/happy-successful-businessman_53876-89038.jpg?t=st=1742536301~exp=1742539901~hmac=f2e28c74964341f231f57e95cbfb3b65a8a05b09768799a6ada2bd5f0d4de97d&w=996" class="img-fluid rounded-circle three-img" alt="jobready">
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
@@ -75,7 +75,7 @@
                     <div class="card border-0 shadow-sm bg-transparent rounded-pill">
                         <div class="row g-0">
                             <div class="col-md-4">
-                                <img src="https://img.freepik.com/free-photo/female-doctor-lab-coat-white-isolated-wearing-virtual-reality-glasses-touch-air_343596-6585.jpg?t=st=1742536382~exp=1742539982~hmac=e03e43d1bc9e7feb7c2acf7808df496a6765803eb34bc5f60645f98435628aca&w=996" class="img-fluid rounded-circle three-img ps-3" alt="health">
+                                <img src="https://img.freepik.com/free-photo/female-doctor-lab-coat-white-isolated-wearing-virtual-reality-glasses-touch-air_343596-6585.jpg?t=st=1742536382~exp=1742539982~hmac=e03e43d1bc9e7feb7c2acf7808df496a6765803eb34bc5f60645f98435628aca&w=996" class="img-fluid rounded-circle three-img" alt="health">
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">

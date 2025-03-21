@@ -95,7 +95,7 @@
     <div id="drectorinfo-image">
         <div class="container-fluid">
             <div class="row p-5 bg-dark">
-                <div class="col-md-6">
+                <div class="col-md-6 d-flex justify-content-end align-items-center">
                     <img src="https://img.freepik.com/free-photo/team-architects-business-meeting_329181-19215.jpg?t=st=1742537780~exp=1742541380~hmac=3905a4cbd92e46f6fba979f90cdde5dd488f6699ce6e2fe6fad5ad6676620ef6&w=996" alt="" class="drectorinfo-img-1 rounded-5">
                 </div>
                 <div class="col-md-6 position-relative">

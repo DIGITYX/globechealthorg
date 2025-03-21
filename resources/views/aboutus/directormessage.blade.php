@@ -118,16 +118,20 @@
             background-size: cover;
             background-repeat: no-repeat;
         }
-        /* Director Message CSS*/
-        /* drectorinfo-image css */
+        /* Director Message CSSm End*/
+        /* drectorinfo-image css Start*/
         #drectorinfo-image .drectorinfo-img-2{
             height: 45vh;
             width: 40vw;
-            top: 25%;
-            left: 10%;
+            top: 15%;
+            left: 5%;
             
         }
-        /* drectorinfo-image css */
+        #drectorinfo-image .drectorinfo-img-1{
+            height: 65vh;
+            width: 50vw;     
+        }
+        /* drectorinfo-image css Start */
     </style>
     @endsection
 

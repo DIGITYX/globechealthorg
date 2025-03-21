@@ -4,7 +4,7 @@
     <div id="directormessage">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div>
-                <h1 class="fw-bold main-font text-captalized" style="font-size: 30px; font-size: 13vh; text-shadow: 2px 2px #7a02028a;">Director Message</h1>
+                <h1 class="fw-bold main-font text-uppercase" style="font-size: 30px; font-size: 13vh; text-shadow: 2px 2px #7a02028a;">Director Message</h1>
             </div>
         </div>
     </div>

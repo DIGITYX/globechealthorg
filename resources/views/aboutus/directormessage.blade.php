@@ -170,6 +170,9 @@
           #directorinfo .w-50{
                 width: 100% !important;
             }
+            .d-block{
+                text-align: center;
+            }
 
         }
     </style>

@@ -190,7 +190,7 @@
                 width: 100%;
             }
 
-            #drectorinfo-image .position-absolute{
+            #drectorinfo-image .drectorinfo-img-2{
                 position: relative !important;
                 height: 30vh;
                 width: 100%;

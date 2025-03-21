@@ -100,7 +100,7 @@
                 </div>
                 <div class="col-md-5 position-relative rounded-5">
                     <img src="https://img.freepik.com/free-photo/successful-financier-showing-smartphone_1262-3117.jpg?t=st=1742548542~exp=1742552142~hmac=bf56cfe67035c24ff7ed4a24f3d896125d5fca9f4d5b6f48af6af8da066de30a&w=996" alt="" class="drectorinfo-img-2 position-absolute rounded-5 shadow-sm">
-                    <div class="video-overlay position-absolute rounded-5 d-flex justify-content-center align-items-center"><i class="fa-solid fa-circle-play fze-1"></i>
+                    <div class="video-overlay position-absolute rounded-5 d-flex justify-content-center align-items-center"><i class="fa-solid fa-circle-play fze-2"></i>
                     </div>
                 </div>
             </div>

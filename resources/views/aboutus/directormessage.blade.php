@@ -49,7 +49,7 @@
         <div class="container-fluid p-lg-5 pt-lg-3 p-3">
             <div class="row px-lg-5">
                 <div class="col-md-4 px-2">
-                    <div class="card mb-lg-0 mb-5 border-0 shadow-sm bg-transparent rounded-pill">
+                    <div class="card mb-lg-0 mb-5 border-0 shadow-sm bg-transparent rounded-pill py-2">
                         <div class="row g-0">
                             <div class="col-md-4 d-flex justify-content-center align-items-center">
                                 <img src="https://img.freepik.com/free-photo/casual-coworkers-long-hair-executives-explaining_1134-692.jpg?t=st=1742536166~exp=1742539766~hmac=f44035da19d5839b03890aa049bf0efc9fe4c46dfd2a8814d3a506d4eeb08e99&w=996" class="img-fluid rounded-circle three-img" alt="insdustry">
@@ -64,7 +64,7 @@
                     </div>
                 </div>
                 <div class="col-md-4 px-2">
-                    <div class="card mb-lg-0 mb-5 border-0 shadow-sm bg-transparent rounded-pill">
+                    <div class="card mb-lg-0 mb-5 border-0 shadow-sm bg-transparent rounded-pill py-2">
                         <div class="row g-0">
                             <div class="col-md-4 d-flex justify-content-center align-items-center">
                                 <img src="https://img.freepik.com/free-photo/happy-successful-businessman_53876-89038.jpg?t=st=1742536301~exp=1742539901~hmac=f2e28c74964341f231f57e95cbfb3b65a8a05b09768799a6ada2bd5f0d4de97d&w=996" class="img-fluid rounded-circle three-img" alt="jobready">
@@ -79,7 +79,7 @@
                     </div>
                 </div>
                 <div class="col-md-4 px-2">
-                    <div class="card mb-lg-0 mb-5 border-0 shadow-sm bg-transparent rounded-pill">
+                    <div class="card mb-lg-0 mb-5 border-0 shadow-sm bg-transparent rounded-pill py-2">
                         <div class="row g-0">
                             <div class="col-md-4 d-flex justify-content-center align-items-center">
                                 <img src="https://img.freepik.com/free-photo/female-doctor-lab-coat-white-isolated-wearing-virtual-reality-glasses-touch-air_343596-6585.jpg?t=st=1742536382~exp=1742539982~hmac=e03e43d1bc9e7feb7c2acf7808df496a6765803eb34bc5f60645f98435628aca&w=996" class="img-fluid rounded-circle three-img" alt="health">

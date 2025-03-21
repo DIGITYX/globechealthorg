@@ -101,8 +101,8 @@
     {{--Director product Image Start--}}
     <div id="drectorinfo-image">
         <div class="container-fluid">
-            <div class="row p-5">
-                <div class="col-md-7 d-flex justify-content-end align-items-center ps-5">
+            <div class="row p-lg-5 p-3">
+                <div class="col-md-7 d-flex justify-content-end align-items-center ps-lg-5">
                     <img src="https://img.freepik.com/free-photo/two-businessman-looking-smiling-woman-giving-presentation-flip-chart_23-2147923352.jpg?t=st=1742548156~exp=1742551756~hmac=b9d0f142c817abcc1e8cbe5eb1b9feb5f6ebd4a14b71ff435e34be00bb9dcdbf&w=996" alt="" class="drectorinfo-img-1 rounded-5 shadow-sm">
                 </div>
                 <div class="col-md-5 position-relative rounded-5">
@@ -167,18 +167,27 @@
                 font-size: 6vh !important;
                 text-align: center;
             }
-          #directorinfo .w-50{
+
+            #directorinfo .w-50 {
                 width: 100% !important;
             }
-            .d-block{
+
+            .d-block {
                 text-align: center;
             }
-            #directorinfo-product .rounded-pill{
-                border-radius:0px !important;
+
+            #directorinfo-product .rounded-pill {
+                border-radius: 0px !important;
             }
-           #drectorinfo-image .p-5{
-            margin-top: 10px !important;
-           }
+
+            #drectorinfo-image .p-5 {
+                margin-top: 10px !important;
+            }
+
+            #drectorinfo-image .drectorinfo-img-1 {
+                height: 30vh;
+                width: 100%;
+            }
         }
     </style>
     @endsection

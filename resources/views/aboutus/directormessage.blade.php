@@ -196,7 +196,7 @@
                 width: 100%;
                 top: 0 !important;
                 left: 0 !important;
-                margin-top: 5vh !important;
+                margin-block: 5vh !important;
             }
 
             #drectorinfo-image .video-overlay{

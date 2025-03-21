@@ -117,7 +117,7 @@
         }
 
         #directormessage .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/confident-businessman-using-digital-tablet-outside-office-building_107420-74334.jpg?t=st=1742549184~exp=1742552784~hmac=ed2e10142ebd24182fa6ee9e1cc10c1ffee6a8bbe109dca1a09612eb4581ed92&w=996");
+            background-image: url("https://img.freepik.com/free-photo/focused-mature-businessman-using-tablet-while-his-colleagues-discussing-project-workplace-glass-wall-copy-space-communication-concept_74855-14242.jpg?t=st=1742549259~exp=1742552859~hmac=d30e9bdb6e5bcaf2d1c8ed0faaf6ab56701b0bb0d9e356bacd4d36b944796eed&w=996");
             background-size: cover;
             background-repeat: no-repeat;
         }

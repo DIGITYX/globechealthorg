@@ -198,6 +198,14 @@
                 left: 0 !important;
                 margin-top: 5vh !important;
             }
+
+            #drectorinfo-image .video-overlay{
+                position: relative !important;
+                height: 30vh;
+                width: 100%;
+                left: 0 !important;
+                margin-top: 5vh !important;
+            }
         }
     </style>
     @endsection

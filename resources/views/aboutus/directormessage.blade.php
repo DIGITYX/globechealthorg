@@ -17,7 +17,7 @@
     </div>
     {{--Director Message End--}}
     <div id="directorinfo">
-        <div class="container-fluid p-lg-5 p-3">
+        <div class="container-fluid p-lg-5 px-3 py-5">
             <div class="row">
                 <div class="col-md-4">
                     <div class="w-50">
@@ -166,7 +166,7 @@
             #directormessage h1 {
                 font-size: 6vh !important;
                 text-align: center;
-                padding-top: 8vh;
+                padding-top: 25vh;
             }
 
             #directorinfo .w-50 {

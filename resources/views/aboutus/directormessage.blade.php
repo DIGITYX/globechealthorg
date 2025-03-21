@@ -117,7 +117,7 @@
         }
 
         #directormessage .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/leader-authority-boss-coach-director-manager-concept_53876-133859.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042");
+            background-image: url("https://img.freepik.com/premium-photo/portrait-young-man-standing-against-wall_1048944-27201589.jpg?w=900");
             background-size: cover;
             background-repeat: no-repeat;
         }

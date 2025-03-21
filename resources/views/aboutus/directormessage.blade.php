@@ -194,6 +194,8 @@
                 position: relative !important;
                 height: 30vh;
                 width: 100%;
+                top: 0 !important;
+                left: 0 !important
             }
         }
     </style>

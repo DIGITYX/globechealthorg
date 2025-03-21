@@ -122,7 +122,9 @@
         /* drectorinfo-image css */
         #drectorinfo-image .drectorinfo-img-2{
             height: 45vh;
-            width: 45vw;
+            width: 40vw;
+            top: 40%;
+            left: 10%;
         }
         /* drectorinfo-image css */
     </style>

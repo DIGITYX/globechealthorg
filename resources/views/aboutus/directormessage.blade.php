@@ -100,6 +100,7 @@
                 </div>
                 <div class="col-md-5 position-relative rounded-5 shadow-sm">
                     <img src="https://img.freepik.com/free-photo/businesspeople-exchanging-ideas_1098-3622.jpg?t=st=1742537820~exp=1742541420~hmac=6da1521b42363c0b672aadefb07fa1772db7179865e2384221de90710a34d252&w=996" alt="" class="drectorinfo-img-2 position-absolute rounded-5">
+                    <div class="video-overlay position-absolute w-100 h-100"></div>
                 </div>
             </div>
         </div>
@@ -130,6 +131,10 @@
         #drectorinfo-image .drectorinfo-img-1{
             height: 65vh;
             width: 45vw;     
+        }
+
+        #drectorinfo-image .col-md-5 .video-overlay{
+            background-color: #111111;
         }
         /* drectorinfo-image css Start */
     </style>

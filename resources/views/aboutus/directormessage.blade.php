@@ -176,7 +176,7 @@
             #directorinfo-product .rounded-pill{
                 border-radius:0px !important;
             }
-           #drectorinfo-image .col-md-4{
+           #drectorinfo-image .p-5{
             margin-top: 10px !important;
            }
         }

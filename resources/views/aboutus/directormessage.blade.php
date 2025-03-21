@@ -189,6 +189,12 @@
                 height: 30vh;
                 width: 100%;
             }
+
+            #drectorinfo-image .position-absolute{
+                position: relative !important;
+                height: 30vh;
+                width: 100%;
+            }
         }
     </style>
     @endsection

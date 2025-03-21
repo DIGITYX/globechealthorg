@@ -1,5 +1,6 @@
 <x-DefaultLayout>
     <x-Navbar />
+    {{--Director Message Start--}}
     <div id="directormessage">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div>
@@ -7,6 +8,7 @@
             </div>
         </div>
     </div>
+    {{--Director Message End--}}
     <div id="directorinfo">
         <div class="container-fluid p-5">
             <div class="row">
@@ -35,7 +37,7 @@
             </div>
         </div>
     </div>
-    {{--Director product Information--}}
+    {{--Director product Information Start--}}
     <div id="directorinfo-product">
         <div class="container-fluid p-5 pt-3">
             <div class="row">
@@ -87,7 +89,9 @@
             </div>
         </div>
     </div>
-    {{--Director product Image--}}
+    {{--Director product Information End--}}
+
+    {{--Director product Image Start--}}
     <div id="drectorinfo-image">
         <div class="container-fluid">
             <div class="row p-5">
@@ -100,6 +104,8 @@
             </div>
         </div>
     </div>
+    {{--Director product Image End--}}
+
     @section('extracss')
     <style>
         #directormessage {

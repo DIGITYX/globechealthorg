@@ -77,7 +77,7 @@
                             <div class="col-md-8">
                                 <div class="card-body">
                                     <h5 class="card-title">Healthcare Revolution</h5>
-                                    <p class="card-text">Join us in transforming healthcare education and building a skilled workforce committed to quality medical services.We invite students, healthcare aspirants, and revolutionizing healthcare education. </p>
+                                    <p class="card-text">Join us in transforming healthcare education and building a skilled workforce committed to quality medical services.We invite students, healthcare aspirants. </p>
                                 </div>
                             </div>
                         </div>

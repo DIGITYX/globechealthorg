@@ -99,7 +99,7 @@
                     <img src="https://img.freepik.com/free-photo/two-businessman-looking-smiling-woman-giving-presentation-flip-chart_23-2147923352.jpg?t=st=1742548156~exp=1742551756~hmac=b9d0f142c817abcc1e8cbe5eb1b9feb5f6ebd4a14b71ff435e34be00bb9dcdbf&w=996" alt="" class="drectorinfo-img-1 rounded-5 shadow-sm">
                 </div>
                 <div class="col-md-5 position-relative rounded-5">
-                    <img src="https://www.freepik.com/free-photo/successful-financier-showing-smartphone_1115814.htm#fromView=search&page=2&position=27&uuid=10e2c83c-01a5-471b-b078-ee1706cf5df4&query=director+message+industry+ghroup+image" alt="" class="drectorinfo-img-2 position-absolute rounded-5 shadow-sm">
+                    <img src="https://img.freepik.com/free-photo/successful-financier-showing-smartphone_1262-3117.jpg?t=st=1742548542~exp=1742552142~hmac=bf56cfe67035c24ff7ed4a24f3d896125d5fca9f4d5b6f48af6af8da066de30a&w=996" alt="" class="drectorinfo-img-2 position-absolute rounded-5 shadow-sm">
                     <div class="video-overlay position-absolute rounded-5 d-flex justify-content-center align-items-center">
                         video logo
                     </div>

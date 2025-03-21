@@ -96,10 +96,10 @@
         <div class="container-fluid">
             <div class="row p-5">
                 <div class="col-md-7 d-flex justify-content-end align-items-center ps-5">
-                    <img src="https://img.freepik.com/free-photo/team-architects-business-meeting_329181-19215.jpg?t=st=1742537780~exp=1742541380~hmac=3905a4cbd92e46f6fba979f90cdde5dd488f6699ce6e2fe6fad5ad6676620ef6&w=996" alt="" class="drectorinfo-img-1 rounded-5 shadow-sm">
+                    <img src="https://img.freepik.com/free-photo/two-businessman-looking-smiling-woman-giving-presentation-flip-chart_23-2147923352.jpg?t=st=1742548156~exp=1742551756~hmac=b9d0f142c817abcc1e8cbe5eb1b9feb5f6ebd4a14b71ff435e34be00bb9dcdbf&w=996" alt="" class="drectorinfo-img-1 rounded-5 shadow-sm">
                 </div>
                 <div class="col-md-5 position-relative rounded-5">
-                    <img src="https://img.freepik.com/free-photo/businesspeople-exchanging-ideas_1098-3622.jpg?t=st=1742537820~exp=1742541420~hmac=6da1521b42363c0b672aadefb07fa1772db7179865e2384221de90710a34d252&w=996" alt="" class="drectorinfo-img-2 position-absolute rounded-5 shadow-sm">
+                    <img src="https://www.freepik.com/free-photo/colleagues-working-office_23984663.htm#fromView=search&page=3&position=6&uuid=10e2c83c-01a5-471b-b078-ee1706cf5df4&query=director+message+industry+ghroup+image" alt="" class="drectorinfo-img-2 position-absolute rounded-5 shadow-sm">
                     <div class="video-overlay position-absolute rounded-5 d-flex justify-content-center align-items-center">
                         video logo
                     </div>
@@ -121,27 +121,30 @@
             background-size: cover;
             background-repeat: no-repeat;
         }
+
         /* Director Message CSSm End*/
         /* drectorinfo-image css Start*/
-        #drectorinfo-image .drectorinfo-img-2{
+        #drectorinfo-image .drectorinfo-img-2 {
             height: 45vh;
             width: 38vw;
             top: 15%;
             left: -20%;
-            
-        }
-        #drectorinfo-image .drectorinfo-img-1{
-            height: 65vh;
-            width: 45vw;     
+
         }
 
-        #drectorinfo-image .col-md-5 .video-overlay{
+        #drectorinfo-image .drectorinfo-img-1 {
+            height: 65vh;
+            width: 45vw;
+        }
+
+        #drectorinfo-image .col-md-5 .video-overlay {
             background-color: #1111116e;
             height: 45vh;
             width: 38vw;
             top: 15%;
             left: -20%;
         }
+
         /* drectorinfo-image css Start */
     </style>
     @endsection

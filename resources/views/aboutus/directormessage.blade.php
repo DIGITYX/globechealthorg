@@ -46,8 +46,7 @@
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
-                                    <h5 class="card-title">GAHSC equips healthcare aspirants with practical skills through vocational training, bridging academia and industry needs for excellence in patient care and medical advancements..</p>
-                                    <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                                    <h5 class="card-title">GAHSC provides vocational training, bridging academia and industry to develop skilled healthcare professionals.</p>
                                 </div>
                             </div>
                         </div>
@@ -62,8 +61,7 @@
                             <div class="col-md-8">
                                 <div class="card-body">
                                     <h5 class="card-title">Job-Ready Empowerment</h5>
-                                    <p class="card-text">Our mission is to empower students with hands-on training, modern infrastructure, and expert mentorship. With affiliations to top healthcare institutions and real-world exposure through internships and practical training, we prepare candidates to be job-ready from day one</p>
-                                    <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                                    <p class="card-text">GAHSC empowers students with hands-on training, expert mentorship, and real-world experience, ensuring they are job-ready from day one.</p>
                                 </div>
                             </div>
                         </div>
@@ -78,8 +76,7 @@
                             <div class="col-md-8">
                                 <div class="card-body">
                                     <h5 class="card-title">Healthcare Revolution</h5>
-                                    <p class="card-text">We invite students, healthcare aspirants, and professionals to join us in revolutionizing healthcare education. Together, we can create a skilled workforce dedicated to providing quality medical services to society.</p>
-                                    <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                                    <p class="card-text">Join us in transforming healthcare education and building a skilled workforce committed to quality medical services</p>
                                 </div>
                             </div>
                         </div>

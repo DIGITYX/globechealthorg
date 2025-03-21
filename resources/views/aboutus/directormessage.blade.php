@@ -44,7 +44,7 @@
                 <div class="col-md-4 px-2">
                     <div class="card border-0 shadow-sm bg-transparent rounded-pill">
                         <div class="row g-0">
-                            <div class="col-md-4">
+                            <div class="col-md-4 d-flex justify-content-center align-items-center">
                                 <img src="https://img.freepik.com/free-photo/casual-coworkers-long-hair-executives-explaining_1134-692.jpg?t=st=1742536166~exp=1742539766~hmac=f44035da19d5839b03890aa049bf0efc9fe4c46dfd2a8814d3a506d4eeb08e99&w=996" class="img-fluid rounded-circle three-img ps-4" alt="insdustry">
                             </div>
                             <div class="col-md-8">

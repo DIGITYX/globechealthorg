@@ -46,7 +46,7 @@
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
-                                    <h5 class="card-title">GAHSC equips healthcare aspirants with practical skills through vocational training, bridging academia and industry needs for excellence in patient care and medical advancements.</p>
+                                    <h5 class="card-title">GAHSC equips healthcare aspirants with practical skills through vocational training, bridging academia and industry needs for excellence in patient care and medical advancements..</p>
                                     <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
                                 </div>
                             </div>

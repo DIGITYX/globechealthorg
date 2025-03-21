@@ -46,7 +46,7 @@
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
-                                    <h5 class="card-title">The healthcare sector is evolving, requiring skilled professionals in patient care and medical advancements. GAHSC bridges academia and practical expertise through vocational training, offering courses from nursing assistance to advanced medical technology, ensuring learners excel in the industry.</p>
+                                    <h5 class="card-title">GAHSC equips healthcare aspirants with practical skills through vocational training, bridging academia and industry needs for excellence in patient care and medical advancements.</p>
                                     <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
                                 </div>
                             </div>

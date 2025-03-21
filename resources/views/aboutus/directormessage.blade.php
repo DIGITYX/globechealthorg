@@ -10,6 +10,7 @@
                         <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>
                         <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">About Us</a></li>
                         <li class="breadcrumb-item active fze fw-bold" aria-current="page">Mission & Vision</li>
+                        <li class="breadcrumb-item active fze fw-bold" aria-current="page">Director Message</li>
                     </ol>
                 </nav>
             </div>

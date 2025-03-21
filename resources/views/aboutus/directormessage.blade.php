@@ -18,7 +18,7 @@
     {{--Director Message End--}}
     <div id="directorinfo">
         <div class="container-fluid p-lg-5 px-3 py-5">
-            <div class="row">
+            <div class="row px-lg-5">
                 <div class="col-md-4">
                     <div class="w-50">
                         <p class="fze main-font text-center p-2 shadow rounded-pill text-uppercase font-500"><i class="bi bi-chat-right-dots-fill me-2"></i>director's message</p>

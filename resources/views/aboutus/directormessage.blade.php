@@ -146,7 +146,7 @@
 
         /* drectorinfo-image css Start */
         /* directorinfo-product css Start*/
-        #drectorinfo-product .three-img {
+        #drectorinfo-product .container-fluid .three-img {
             width: 13vh;
             height: 13vh;
 

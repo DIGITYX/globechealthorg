@@ -167,6 +167,10 @@
                 font-size: 6vh !important;
                 text-align: center;
             }
+            w-50{
+                width: 100% !important;
+            }
+
         }
     </style>
     @endsection

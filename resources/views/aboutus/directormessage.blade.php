@@ -134,7 +134,7 @@
         }
 
         #drectorinfo-image .col-md-5 .video-overlay{
-            background-color: #111111;
+            background-color: #1111116e;
             height: 45vh;
             width: 38vw;
             top: 15%;

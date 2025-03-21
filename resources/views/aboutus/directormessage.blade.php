@@ -173,7 +173,9 @@
             .d-block{
                 text-align: center;
             }
-
+            #directorinfo-product .rounded-pill{
+                border-radius:0px !important;
+            }
         }
     </style>
     @endsection

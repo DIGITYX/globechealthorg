@@ -46,7 +46,8 @@
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
-                                    <h5 class="card-title">GAHSC provides vocational training, bridging academia and industry to develop skilled healthcare professionals.</p>
+                                    <h5 class="card-title">Bridging Academia & Industry</h5>
+                                    <p>GAHSC provides vocational training, bridging academia and industry to develop skilled healthcare professionals.</p>
                                 </div>
                             </div>
                         </div>

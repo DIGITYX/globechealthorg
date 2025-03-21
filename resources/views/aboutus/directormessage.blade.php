@@ -95,7 +95,7 @@
     <div id="drectorinfo-image">
         <div class="container-fluid">
             <div class="row p-5">
-                <div class="col-md-7 d-flex justify-content-end align-items-center ps-5">
+                <div class="col-md-7 d-flex justify-content-end align-items-center">
                     <img src="https://img.freepik.com/free-photo/two-businessman-looking-smiling-woman-giving-presentation-flip-chart_23-2147923352.jpg?t=st=1742548156~exp=1742551756~hmac=b9d0f142c817abcc1e8cbe5eb1b9feb5f6ebd4a14b71ff435e34be00bb9dcdbf&w=996" alt="" class="drectorinfo-img-1 rounded-circle shadow-sm">
                 </div>
                 <div class="col-md-5 position-relative rounded-5">

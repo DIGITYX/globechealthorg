@@ -99,7 +99,7 @@
                     <img src="https://img.freepik.com/free-photo/woman-working-laptop-people-looking-photos_23-2148424350.jpg?t=st=1742547812~exp=1742551412~hmac=3bf893a09d6a78c71b709f69b3758b32b8a4f15b379b055be6fa376f13d3db55&w=996">
                 </div>
                 <div class="col-md-5 position-relative rounded-5">
-                    <img src="https://img.freepik.com/free-photo/woman-working-laptop-people-looking-photos_23-2148424350.jpg?t=st=1742547812~exp=1742551412~hmac=3bf893a09d6a78c71b709f69b3758b32b8a4f15b379b055be6fa376f13d3db55&w=996" alt="" class="drectorinfo-img-2 position-absolute rounded-5 shadow-sm">
+                    <img src="https://www.freepik.com/free-photo/colleagues-working-office_23984663.htm#fromView=search&page=3&position=6&uuid=10e2c83c-01a5-471b-b078-ee1706cf5df4&query=director+message+industry+ghroup+image" alt="" class="drectorinfo-img-2 position-absolute rounded-5 shadow-sm">
                     <div class="video-overlay position-absolute rounded-5 d-flex justify-content-center align-items-center">
                         video logo
                     </div>

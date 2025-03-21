@@ -46,8 +46,7 @@
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
-                                    <h5 class="card-title">Bridging Education & Expertise</h5>
-                                    <p class="card-text">The healthcare sector is rapidly evolving, demanding skilled individuals who can contribute effectively to patient care and medical advancements. At GAHSC, we bridge the gap between academic learning and practical expertise through our high-quality vocational training programs. Our diverse range of courses, from nursing assistance to advanced medical technology, ensures that learners gain the necessary competencies to excel in the healthcare industry..</p>
+                                    <h5 class="card-title">The healthcare sector is evolving, requiring skilled professionals in patient care and medical advancements. GAHSC bridges academia and practical expertise through vocational training, offering courses from nursing assistance to advanced medical technology, ensuring learners excel in the industry.</p>
                                     <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
                                 </div>
                             </div>

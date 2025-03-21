@@ -3,16 +3,15 @@
     {{--Director Message Start--}}
     <div id="directormessage">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
-            <div>
-                <h1 class="fw-bold main-font text-center text-uppercase" style="font-size: 13vh; text-shadow: 2px 2px #7a02028a;">Our vision &<br> Mission</h1>
-                <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>
-                        <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">About Us</a></li>
-                        <li class="breadcrumb-item active fze fw-bold" aria-current="page">Mission & Vision</li>
-                    </ol>
-                </nav>
-            </div>
+        <div><h1 class="fw-bold main-font text-center text-uppercase" style="font-size: 13vh; text-shadow: 2px 2px #7a02028a;">Our vision &<br> Mission</h1>
+                    <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>
+                            <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">About Us</a></li>
+                            <li class="breadcrumb-item active fze fw-bold" aria-current="page">Mission & Vision</li>
+                        </ol>
+                    </nav>
+                </div>
             <div>
                 <h1 class="fw-bold main-font text-uppercase" style="font-size: 30px; font-size: 13vh; text-shadow: 2px 2px #7a02028a;">Director Message</h1>
             </div>
@@ -164,7 +163,9 @@
         /* directorinfo-product End */
 
         /*Media Query*/
-        @media(max-width: 600px) {}
+       @media(max-width: 600px) {
+            
+        }
     </style>
     @endsection
 

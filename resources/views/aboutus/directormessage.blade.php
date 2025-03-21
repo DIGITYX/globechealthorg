@@ -72,7 +72,7 @@
                             <div class="col-md-8">
                                 <div class="card-body">
                                     <h5 class="card-title main-font fw-bold fze">Job-Ready Empowerment</h5>
-                                    <p class="card-text main-font">GAHSC empowers students with hands-on training, expert mentorship, and real-world experience, ensuring they are job-ready from day one.</p>
+                                    <p class="card-text main-font">GAHSC empowers students with hands-on training, expert mentorship, and real-world experience, ensuring they are job...</p>
                                 </div>
                             </div>
                         </div>
@@ -87,7 +87,7 @@
                             <div class="col-md-8">
                                 <div class="card-body">
                                     <h5 class="card-title main-font fw-bold fze">Healthcare Revolution</h5>
-                                    <p class="card-text main-font">Join us in transforming healthcare education and building a skilled workforce committed to quality medical services.We invite students, healthcare aspirants. </p>
+                                    <p class="card-text main-font">Join us in transforming healthcare education and building a skilled workforce committed to quality medical services.We invite students... </p>
                                 </div>
                             </div>
                         </div>

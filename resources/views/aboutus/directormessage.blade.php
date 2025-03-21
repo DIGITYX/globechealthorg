@@ -123,7 +123,7 @@
         #drectorinfo-image .drectorinfo-img-2{
             height: 45vh;
             width: 40vw;
-            top: 40%;
+            top: 25%;
             left: 10%;
         }
         /* drectorinfo-image css */

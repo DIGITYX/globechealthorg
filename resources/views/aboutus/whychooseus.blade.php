@@ -21,8 +21,8 @@
         <div class="container-fluid">
             <div class="row mx-5 my-5">
                 <div class="col-md-4">
-                    <h1 class="main-font fw-bold fze-1">Why Choose Us</h1>
-                    <p class="main-font fw-bold">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.
+                    <h1 class="main-font fw-bold fze-5">Why Choose Us</h1>
+                    <p class="main-font">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.
                     </p>
                     <button class="btn rounded web-btn-2">View More</button>
                     <button class="btn text-danger rounded">Contact With Us</button>

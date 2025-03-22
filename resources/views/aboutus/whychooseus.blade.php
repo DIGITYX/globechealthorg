@@ -91,7 +91,7 @@
 
         /* why-choose-us-info */
         #why-choose-us-info .img1 {
-            width: 55vh;
+            width: 65vh;
             height: 40vh;
 
         }
@@ -100,6 +100,10 @@
             width: 40vh;
             height: 30vh;
 
+        }
+        #why-choose-us-info .position-absolute{
+            top: 60%;
+            left: 30%;
         }
 
         /* why-choose-us-info */

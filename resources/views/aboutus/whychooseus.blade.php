@@ -21,11 +21,11 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="col-md-4">
-                    <h1>Why Choose Us</h1>
+                    <h1 class="main-font fw-bold">Why Choose Us</h1>
                     <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.
                     </p>
-                    <button>View More</button>
-                    <button>Contact With Us</button>
+                    <button class="btn text-secondary">View More</button>
+                    <button class="btn text-danger">Contact With Us</button>
                 </div>
                 <div class="col-md-4">
                     <img src="https://img.freepik.com/free-photo/workgroup-three-reporting-serious-young-team-leader_1262-16654.jpg?t=st=1742631736~exp=1742635336~hmac=517985345466817f27fa397faf580831f227f94e53da691693340d337a84a91c&w=996" alt="">

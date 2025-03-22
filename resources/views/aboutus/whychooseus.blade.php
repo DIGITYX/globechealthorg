@@ -29,14 +29,47 @@
                 </div>
                 <div class="col-md-4">
                     <img src="https://img.freepik.com/free-photo/workgroup-three-reporting-serious-young-team-leader_1262-16654.jpg?t=st=1742631736~exp=1742635336~hmac=517985345466817f27fa397faf580831f227f94e53da691693340d337a84a91c&w=996" alt="Why Choose Us" class="img1 rounded-2">
-                    
+
                     <img src="https://img.freepik.com/free-photo/boss-with-employees_1098-767.jpg?t=st=1742631769~exp=1742635369~hmac=e45e607a1707257d3cced3e92a08f8368e37fbde519fea72c7c61e81f0986879&w=740" alt="Why Choose Us" class="img2 rounded-2">
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+    {{--Why Choose Us Info End--}}
+    {{--Why Choose Us Info Content Start--}}
+    <section id="why-choose-us-info-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card" style="width: 18rem;">
+                        <img src="..." class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card" style="width: 18rem;">
+                        <img src="..." class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card" style="width: 18rem;">
+                        <img src="..." class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    {{--Why Choose Us Info End--}}
+    {{--Why Choose Us Info content End--}}
+
 
     @section('extracss')
     <style>

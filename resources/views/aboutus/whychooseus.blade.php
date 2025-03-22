@@ -25,7 +25,7 @@
                     <p class="main-font my-3 fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.
                     </p>
                     <div class="d-flex justify-content-start">
-                        <button class="btn web-btn-2 no-radius font-500">View More</button>
+                        <button class="btn web-btn-2 no-radius font-500 me-3">View More</button>
                         <div>
                             <a href=""><i class="fa-solid fa-phone"></i></a>
                         </div>

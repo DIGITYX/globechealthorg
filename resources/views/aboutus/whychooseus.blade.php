@@ -31,8 +31,8 @@
                                 <a href="" class="fze-1"><i class="fa-solid fa-phone"></i></a>
                             </div>
                             <div>
-                                <p>Contact With Us</p>
-                                <a>+91 9432 719 713</a>
+                                <p class="main-font">Contact With Us</p>
+                                <a class="main-font">+91 9432 719 713</a>
                             </div>
                         </div>
                     </div>
@@ -61,14 +61,7 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="col-md-4">
-                    <img src="..." class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h1>Experience & Expertise</h1>
-                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card" style="width: 18rem;">
+                    <div class="card">
                         <img src="..." class="card-img-top" alt="...">
                         <div class="card-body">
                             <h1>Experience & Expertise</h1>
@@ -77,7 +70,16 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card" style="width: 18rem;">
+                    <div class="card">
+                        <img src="..." class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h1>Experience & Expertise</h1>
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
                         <img src="..." class="card-img-top" alt="...">
                         <div class="card-body">
                             <h1>Experience & Expertise</h1>

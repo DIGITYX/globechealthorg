@@ -4,7 +4,7 @@
     <main id="why-choose-us">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div>
-                <h1 style="text-shadow: 1px solid red;" class="main-font">Why Choose Us</h1>
+                <h1 style="text-shadow: 2px 2px #7a02028a;" class="main-font">Why Choose Us</h1>
             </div>
         </div>
     </main>

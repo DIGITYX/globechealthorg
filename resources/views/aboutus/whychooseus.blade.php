@@ -13,7 +13,7 @@
 
     @section('extracss')
     <style>
-        #why-choose-us {
+        #why-choose-us .container-fluid {
             background-image: url('https://img.freepik.com/free-photo/young-woman-wearing-standing-with-folded-arms-looking-with-serious-expression-isolated_231208-204.jpg?t=st=1742624316~exp=1742627916~hmac=bdc0e204abda94398e8045b1ebb04054207f9ff2cea2d858c6d6a6d899f0a36c&w=996');
             background-size: cover;
             height: 100vh;

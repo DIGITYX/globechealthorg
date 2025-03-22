@@ -26,7 +26,7 @@
                     </p>
                     <button class="btn web-btn-2 no-radius font-500">View More</button>
 
-                    <div class="d-flex justify-content-center align-items-center mt-4">
+                    <div class="d-flex justify-content-center align-items-center">
                         <div>
                             <a href=""><i class="fa-solid fa-phone"></i></a>
                         </div>

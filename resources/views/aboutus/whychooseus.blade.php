@@ -28,7 +28,7 @@
                         <button class="btn web-btn-2 no-radius font-500 me-3 fze">View More<i class="bi bi-box-arrow-in-up-right ms-2"></i></button>
                         <div class="d-flex align-items-center">
                             <div class="me-2">
-                                <a href="" class="fze-2 main-font fw-bold"><i class="fa-solid fa-phone"></i></a>
+                                <a href="tel:+919432719713" class="fze-2 main-font fw-bold"><i class="fa-solid fa-phone"></i></a>
                             </div>
                             <div>
                                 <p class="second-font fze font-500">Contact With Us</p>

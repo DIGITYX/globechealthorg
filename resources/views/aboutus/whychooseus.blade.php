@@ -24,8 +24,8 @@
                     <h1 class="main-font fw-bold fze-5 text-capitalize">Why Choose Us</h1>
                     <p class="main-font my-3 fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.
                     </p>
-                    <button class="btn web-btn-2 no-radius">View More</button>
-                    <button class="btn text-danger rounded">Contact With Us</button>
+                    <button class="btn web-btn-2 no-radius font-500">View More</button>
+                    <button class="btn text-danger rounded fze">Contact With Us</button>
                 </div>
                 <div class="col-md-4 position-relative">
                     <img src="https://img.freepik.com/free-photo/workgroup-three-reporting-serious-young-team-leader_1262-16654.jpg?t=st=1742631736~exp=1742635336~hmac=517985345466817f27fa397faf580831f227f94e53da691693340d337a84a91c&w=996" alt="Why Choose Us" class="img1 rounded-2">

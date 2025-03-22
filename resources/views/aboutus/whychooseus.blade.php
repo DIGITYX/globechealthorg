@@ -36,8 +36,8 @@
                     </div>
                     <div class="card position-absolute z-2">
                         <div class="card-body">
-                            <h1>+20</h1>
-                            <p>Years of Experience</p>
+                            <h1 class="text-center second-font fze-3">+20</h1>
+                            <p class="text-center main-font fze">Years of Experience</p>
                         </div>
                     </div>
                 </div>

@@ -97,6 +97,7 @@
     <style>
         #why-choose-us {
             height: 100vh;
+            padding-top: 10vh;
         }
 
         #why-choose-us .container-fluid {

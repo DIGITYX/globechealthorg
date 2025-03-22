@@ -2,7 +2,7 @@
     <x-Navbar />
     {{--Why Choose Us  Start--}}
     <main id="why-choose-us">
-        <div class="container-fluid">
+        <div class="container-fluid h-100">
             <div>
                 <h1>Why Choose Us</h1>
             </div>

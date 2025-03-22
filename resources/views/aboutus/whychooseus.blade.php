@@ -106,7 +106,7 @@
             object-fit: cover;
         }
 
-        #why-choose-us-info .position-absolute {
+        #why-choose-us-info .z-1{
             top: 60%;
             left: 45%;
         }

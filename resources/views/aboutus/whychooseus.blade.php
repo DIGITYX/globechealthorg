@@ -9,8 +9,6 @@
         </div>
     </main>
     {{--Why Choose Us  Start--}}
-
-
     @section('extracss')
     <style>
         #why-choose-us{

@@ -36,7 +36,6 @@
     </section>
     {{--Why Choose Us Info End--}}
 
-
     @section('extracss')
     <style>
         #why-choose-us {
@@ -53,6 +52,11 @@
         #why-choose-us-info .img1{
             width: 50vh;
             height: 40vh;
+
+        }
+        #why-choose-us-info .img2{
+            width: 40vh;
+            height: 30vh;
 
         }
 

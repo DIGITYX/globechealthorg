@@ -34,7 +34,7 @@
                     <div class="position-absolute z-1">
                         <img src="https://img.freepik.com/free-photo/boss-with-employees_1098-767.jpg?t=st=1742631769~exp=1742635369~hmac=e45e607a1707257d3cced3e92a08f8368e37fbde519fea72c7c61e81f0986879&w=740" alt="Why Choose Us" class="img2 rounded-2">
                     </div>
-                    <div class="card">
+                    <div class="card position-absolute z-2">
                         <div class="card-body">
                             This is some text within a card body.
                         </div>

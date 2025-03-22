@@ -19,7 +19,7 @@
     {{--Why Choose Us Info Start--}}
     <section id="why-choose-us-info">
         <div class="container-fluid">
-            <div class="row mt-5">
+            <div class="row mx-5 my-5">
                 <div class="col-md-4">
                     <h1 class="main-font fw-bold fze-1">Why Choose Us</h1>
                     <p class="main-font fw-bold">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.
@@ -27,7 +27,7 @@
                     <button class="btn rounded web-btn-2">View More</button>
                     <button class="btn text-danger rounded">Contact With Us</button>
                 </div>
-                <div class="col-md-4 py-5">
+                <div class="col-md-4">
                     <img src="https://img.freepik.com/free-photo/workgroup-three-reporting-serious-young-team-leader_1262-16654.jpg?t=st=1742631736~exp=1742635336~hmac=517985345466817f27fa397faf580831f227f94e53da691693340d337a84a91c&w=996" alt="Why Choose Us" class="img1 rounded-2">
                     
                     <img src="https://img.freepik.com/free-photo/boss-with-employees_1098-767.jpg?t=st=1742631769~exp=1742635369~hmac=e45e607a1707257d3cced3e92a08f8368e37fbde519fea72c7c61e81f0986879&w=740" alt="Why Choose Us" class="img2 rounded-2">

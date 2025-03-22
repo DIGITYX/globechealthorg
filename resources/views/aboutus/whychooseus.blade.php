@@ -31,7 +31,7 @@
             </div>
         </div>
     </section>
-    {{--Why Choose Us Info End-}}
+    {{--Why Choose Us Info End--}}
 
 
     @section('extracss')

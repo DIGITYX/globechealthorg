@@ -25,7 +25,7 @@
                     <p class="main-font my-3 fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.
                     </p>
                     <button class="btn web-btn-2 no-radius font-500">View More</button>
-                    <button class="btn text-danger rounded fze">Contact With Us</button>
+                    <a href="tel:+919432719713" target="_blank" class="btn main-font fze"><i class="fa-solid fa-phone"></i>Contact With Us<br>+91 9432 719 713</a>
                 </div>
                 <div class="col-md-8 position-relative ps-5">
                     <div>

@@ -21,13 +21,17 @@
         <div class="container-fluid">
             <div class="row">
                 <div>
-                    <h1></h1>
+                    <h1>Why Choose Us</h1>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.
+                    </p>
+                    <button>View More</button>
+                    <button>Contact With Us</button>
                 </div>
                 <div></div>
             </div>
         </div>
     </section>
-    {{--Why Choose Us Info Start--}}
+    {{--Why Choose Us Info End-}}
 
 
     @section('extracss')

@@ -15,7 +15,21 @@
             </div>
         </div>
     </main>
-    {{--Why Choose Us  Start--}}
+    {{--Why Choose Us End--}}
+    {{--Why Choose Us Info Start--}}
+    <section id="why-choose-us-info">
+        <div class="container-fluid">
+            <div class="row">
+                <div>
+                    <h1></h1>
+                </div>
+                <div></div>
+            </div>
+        </div>
+    </section>
+    {{--Why Choose Us Info Start--}}
+
+
     @section('extracss')
     <style>
         #why-choose-us {

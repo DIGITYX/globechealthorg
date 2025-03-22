@@ -14,7 +14,7 @@
     @section('extracss')
     <style>
         #why-choose-us {
-            background-image: url('https://img.freepik.com/free-photo/people-working-elegant-cozy-office-space_23-2149548667.jpg?t=st=1742624171~exp=1742627771~hmac=a8ff647d500531c126e9175b38a8e78a263ca8306d311d22e8c84186eb37c790&w=740');
+            background-image: url('https://img.freepik.com/free-photo/young-woman-wearing-standing-with-folded-arms-looking-with-serious-expression-isolated_231208-204.jpg?t=st=1742624316~exp=1742627916~hmac=bdc0e204abda94398e8045b1ebb04054207f9ff2cea2d858c6d6a6d899f0a36c&w=996');
             background-size: cover;
             height: 100vh;
         }

@@ -31,8 +31,8 @@
                             <a href=""><i class="fa-solid fa-phone"></i></a>
                         </div>
                         <div>
-                            <p>Contact With Us
-                            +91 9432 719 713</p>
+                            <p>Contact With Us</p>
+                            <p>+91 9432 719 713</p>
                         </div>
                     </div>
                 </div>

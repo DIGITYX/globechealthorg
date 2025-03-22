@@ -27,11 +27,11 @@
                     <div class="d-flex justify-content-start">
                         <button class="btn web-btn-2 no-radius font-500 me-3 fze">View More<i class="bi bi-box-arrow-in-up-right ms-2"></i></button>
                         <div class="d-flex align-items-center">
-                            <div>
-                                <a href="" class="fze-1"><i class="fa-solid fa-phone"></i></a>
+                            <div class="me-2">
+                                <a href="" class="fze-1 main-font"><i class="fa-solid fa-phone"></i></a>
                             </div>
                             <div>
-                                <p class="main-font">Contact With Us</p>
+                                <p class="second-font">Contact With Us</p>
                                 <a class="main-font">+91 9432 719 713</a>
                             </div>
                         </div>

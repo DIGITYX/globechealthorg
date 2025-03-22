@@ -130,6 +130,13 @@
         }
 
         /* why-choose-us-info */
+
+        /* why-choose-us-info-content start */
+        #why-choose-us-info-content .card-img-top{
+            height: 20vh;
+            width: 20vh;
+        }
+        /* why-choose-us-info-content end */
     </style>
     @endsection
     <x-Footer />

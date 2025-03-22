@@ -87,7 +87,7 @@
 
         /* why-choose-us-info */
         #why-choose-us-info .img1 {
-            width: 50vh;
+            width: 55vh;
             height: 40vh;
 
         }

@@ -20,7 +20,7 @@
     <section id="why-choose-us-info">
         <div class="container-fluid">
             <div class="row">
-                <div class="col-md-4">
+                <div class="col-md-4 mt-5">
                     <h1 class="main-font fw-bold fze-1">Why Choose Us</h1>
                     <p class="main-font fw-bold">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.
                     </p>

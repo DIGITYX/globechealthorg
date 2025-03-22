@@ -111,6 +111,10 @@
             top: 60%;
             left: 45%;
         }
+        #why-choose-us-info .z-2{
+            top: 85%;
+            left: 33%;
+        }
 
         /* why-choose-us-info */
     </style>

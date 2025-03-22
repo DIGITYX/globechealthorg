@@ -16,6 +16,7 @@
         </div>
     </div>
     {{--Director Message End--}}
+
     <div id="directorinfo">
         <div class="container-fluid p-lg-5 px-3 py-5">
             <div class="row px-lg-5">

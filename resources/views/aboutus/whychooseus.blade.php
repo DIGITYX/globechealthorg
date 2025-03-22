@@ -79,7 +79,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card">
+                    <div class="card border-0">
                         <img src="..." class="card-img-top" alt="...">
                         <div class="card-body">
                             <h3 class="main-font">Experience & Expertise</h3>

@@ -27,7 +27,7 @@
                     <button class="btn web-btn-2 no-radius font-500">View More</button>
                     <a href="tel:+919432719713" target="_blank" class="btn main-font fze"><i class="fa-solid fa-phone"></i>Contact With Us<br>+91 9432 719 713</a>
                 </div>
-                <div class="col-md-8 position-relative ps-5">
+                <div class="col-md-8 position-relative ps-5 d-flex justify-content-end align-items-center">
                     <div>
                         <img src="https://img.freepik.com/free-photo/workgroup-three-reporting-serious-young-team-leader_1262-16654.jpg?t=st=1742631736~exp=1742635336~hmac=517985345466817f27fa397faf580831f227f94e53da691693340d337a84a91c&w=996" alt="Why Choose Us" class="img1 rounded-2">
                     </div>

@@ -31,8 +31,8 @@
                                 <a href="" class="fze-1 main-font"><i class="fa-solid fa-phone"></i></a>
                             </div>
                             <div>
-                                <p class="second-font">Contact With Us</p>
-                                <a class="main-font">+91 9432 719 713</a>
+                                <p class="second-font fze font-500">Contact With Us</p>
+                                <a class="main-font fze">+91 9432 719 713</a>
                             </div>
                         </div>
                     </div>

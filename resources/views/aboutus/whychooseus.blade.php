@@ -20,14 +20,17 @@
     <section id="why-choose-us-info">
         <div class="container-fluid">
             <div class="row">
-                <div>
+                <div class="d-flex justify-content-center align-items-center">
                     <h1>Why Choose Us</h1>
                     <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.
                     </p>
                     <button>View More</button>
                     <button>Contact With Us</button>
                 </div>
-                <div></div>
+                <div>
+                    <img src="https://img.freepik.com/free-photo/workgroup-three-reporting-serious-young-team-leader_1262-16654.jpg?t=st=1742631736~exp=1742635336~hmac=517985345466817f27fa397faf580831f227f94e53da691693340d337a84a91c&w=996" alt="">
+                    <img src="https://img.freepik.com/free-photo/boss-with-employees_1098-767.jpg?t=st=1742631769~exp=1742635369~hmac=e45e607a1707257d3cced3e92a08f8368e37fbde519fea72c7c61e81f0986879&w=740" alt="">
+                </div>
             </div>
         </div>
     </section>

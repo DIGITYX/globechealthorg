@@ -5,15 +5,23 @@
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div>
                 <h1 style="text-shadow: 2px 2px #7a02028a; font-size: 13vh;" class="main-font fw-bold text-uppercase">Why Choose Us</h1>
+                <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">About Us</a></li>
+                        <li class="breadcrumb-item active fze fw-bold" aria-current="page">Director Message</li>
+                    </ol>
+                </nav>
             </div>
         </div>
     </main>
     {{--Why Choose Us  Start--}}
     @section('extracss')
     <style>
-        #why-choose-us{
+        #why-choose-us {
             height: 100vh;
         }
+
         #why-choose-us .container-fluid {
             background-image: url('https://img.freepik.com/free-photo/young-handsome-business-man-choosing-car-car-showroom_1303-17902.jpg?t=st=1742625402~exp=1742629002~hmac=f94d4c00ed675cd1fbebc818dabc2b2e2f4fe88109d0bbd46f5bac48a480b37d&w=996');
             background-size: cover;

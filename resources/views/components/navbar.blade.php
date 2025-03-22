@@ -50,7 +50,7 @@
                             ['linkName' => 'who we are', 'linkAddress' => '/who-we-are'],
                             ['linkName' => 'our vision & mission', 'linkAddress' => '/our-vision-mission'],
                             ['linkName' => 'director message', 'linkAddress' => '/director-message'],
-                            ['linkName' => 'why choose us?', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'why choose us?', 'linkAddress' => '/why-choose-us'],
                             ['linkName' => 'accreditations & affiliations', 'linkAddress' => 'vendor-manage-products'],
                             ['linkName' => 'student success stories', 'linkAddress' => 'vendor-manage-products'],
                             ['linkName' => 'our facilities', 'linkAddress' => 'vendor-manage-products'],
@@ -64,31 +64,31 @@
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             academics
                         </a>
-                        
+
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Student Support
                         </a>
-                        
+
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             institute zone
                         </a>
-                        
+
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             placement
                         </a>
-                        
+
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             media
                         </a>
-                        
+
                     </li>
                     <li class="nav-item">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button">

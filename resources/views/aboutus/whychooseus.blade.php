@@ -109,11 +109,11 @@
 
         #why-choose-us-info .z-1{
             top: 60%;
-            left: 45%;
+            left: 65%;
         }
         #why-choose-us-info .z-2{
             top: 85%;
-            left: 33%;
+            left: 55%;
         }
 
         /* why-choose-us-info */

@@ -99,11 +99,11 @@
         #why-choose-us-info .img2 {
             width: 40vh;
             height: 30vh;
-
+            object-fit: cover;
         }
         #why-choose-us-info .position-absolute{
             top: 60%;
-            left: 40%;
+            left: 45%;
         }
 
         /* why-choose-us-info */

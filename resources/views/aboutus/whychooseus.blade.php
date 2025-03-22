@@ -103,7 +103,7 @@
         }
         #why-choose-us-info .position-absolute{
             top: 60%;
-            left: 30%;
+            left: 40%;
         }
 
         /* why-choose-us-info */

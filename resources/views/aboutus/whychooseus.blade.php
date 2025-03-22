@@ -25,8 +25,8 @@
                     <p class="main-font my-3 fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.
                     </p>
                     <button class="btn web-btn-2 no-radius font-500">View More</button>
-                    
-                    <div>
+
+                    <div class="d-flex justify-content-center align-items-center mt-4">
                         <div>
                             <a href=""><i class="fa-solid fa-phone"></i></a>
                         </div>
@@ -116,11 +116,12 @@
             object-fit: cover;
         }
 
-        #why-choose-us-info .z-1{
+        #why-choose-us-info .z-1 {
             top: 60%;
             left: 65%;
         }
-        #why-choose-us-info .z-2{
+
+        #why-choose-us-info .z-2 {
             top: 85%;
             left: 55%;
         }

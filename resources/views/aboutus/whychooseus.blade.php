@@ -1,6 +1,6 @@
 <x-DefaultLayout subheading="Why Choose Us">
     <x-Navbar />
-    {{--Why Choose Us  Start--}}
+    {{--Why Choose Us Start--}}
     <main id="why-choose-us">
         <div class="container-fluid h-100">
             <div>
@@ -17,7 +17,7 @@
             height: 100vh;
         }
         #why-choose-us .container-fluid {
-            background-image: url('https://img.freepik.com/free-photo/young-woman-wearing-standing-with-folded-arms-looking-with-serious-expression-isolated_231208-204.jpg?t=st=1742624316~exp=1742627916~hmac=bdc0e204abda94398e8045b1ebb04054207f9ff2cea2d858c6d6a6d899f0a36c&w=996');
+            background-image: url('https://img.freepik.com/free-photo/young-handsome-business-man-choosing-car-car-showroom_1303-17902.jpg?t=st=1742625402~exp=1742629002~hmac=f94d4c00ed675cd1fbebc818dabc2b2e2f4fe88109d0bbd46f5bac48a480b37d&w=996');
             background-size: cover;
 
         }

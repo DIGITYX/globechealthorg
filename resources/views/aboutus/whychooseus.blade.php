@@ -36,7 +36,8 @@
                     </div>
                     <div class="card position-absolute z-2">
                         <div class="card-body">
-                            This is some text within a card body.
+                            <h1>+20</h1>
+                            <p>Years of Experience</p>
                         </div>
                     </div>
                 </div>

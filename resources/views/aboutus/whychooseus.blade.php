@@ -4,7 +4,7 @@
     <main id="why-choose-us">
         <div class="container-fluid h-100">
             <div>
-                <h1>Why Choose Us</h1>
+                <h1 class="de-flex justify-content-center align-items-center">Why Choose Us</h1>
             </div>
         </div>
     </main>

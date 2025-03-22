@@ -17,6 +17,7 @@
         #why-choose-us .container-fluid {
             background-image: url('https://img.freepik.com/free-photo/young-handsome-business-man-choosing-car-car-showroom_1303-17902.jpg?t=st=1742625402~exp=1742629002~hmac=f94d4c00ed675cd1fbebc818dabc2b2e2f4fe88109d0bbd46f5bac48a480b37d&w=996');
             background-size: cover;
+            background-repeat: no-repeat;
 
         }
     </style>

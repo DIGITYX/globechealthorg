@@ -59,13 +59,13 @@
     {{--Why Choose Us Info Content Start--}}
     <section id="why-choose-us-info-content">
         <div class="container-fluid">
-            <div class="row">
+            <div class="row p-5">
                 <div class="col-md-4">
                     <div class="card">
                         <img src="..." class="card-img-top" alt="...">
                         <div class="card-body">
-                            <h1>Experience & Expertise</h1>
-                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                            <h1 class="main-font">Experience & Expertise</h1>
+                            <p class="main-font">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                         </div>
                     </div>
                 </div>
@@ -73,8 +73,8 @@
                     <div class="card">
                         <img src="..." class="card-img-top" alt="...">
                         <div class="card-body">
-                            <h1>Experience & Expertise</h1>
-                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                            <h1 class="main-font">Experience & Expertise</h1>
+                            <p class="main-font">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                         </div>
                     </div>
                 </div>
@@ -82,8 +82,8 @@
                     <div class="card">
                         <img src="..." class="card-img-top" alt="...">
                         <div class="card-body">
-                            <h1>Experience & Expertise</h1>
-                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                            <h1 class="main-font">Experience & Expertise</h1>
+                            <p class="main-font">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                         </div>
                     </div>
                 </div>

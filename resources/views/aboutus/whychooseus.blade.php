@@ -31,7 +31,7 @@
                                 <a href="" class="fze-1"><i class="fa-solid fa-phone"></i></a>
                             </div>
                             <div>
-                                <a>Contact With Us</a>
+                                <p>Contact With Us</p>
                                 <a>+91 9432 719 713</a>
                             </div>
                         </div>
@@ -66,7 +66,6 @@
                         <h1>Experience & Expertise</h1>
                         <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
                     </div>
-
                 </div>
                 <div class="col-md-4">
                     <div class="card" style="width: 18rem;">

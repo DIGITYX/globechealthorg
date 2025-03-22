@@ -18,5 +18,8 @@ class AboutUsController extends Controller
     public function DirecterMessage(){
         return view("aboutus.directormessage");
     }
+    public function WhyChooseUs(){
+        return view("aboutus.whychooseus");
+    }
 
 }

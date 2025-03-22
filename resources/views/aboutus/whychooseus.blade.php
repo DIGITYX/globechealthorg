@@ -28,11 +28,11 @@
                         <button class="btn web-btn-2 no-radius font-500 me-3">View More</button>
                         <div class="d-flex align-items-center">
                             <div>
-                                <a href=""><i class="fa-solid fa-phone"></i></a>
+                                <a href="" class="fze-1"><i class="fa-solid fa-phone"></i></a>
                             </div>
                             <div>
-                                <p>Contact With Us</p>
-                                <p>+91 9432 719 713</p>
+                                <a>Contact With Us</a>
+                                <a>+91 9432 719 713</a>
                             </div>
                         </div>
                     </div>

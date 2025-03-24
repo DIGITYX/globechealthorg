@@ -100,7 +100,7 @@
                 </div>
                 <div class="col-md-6 mb-4">
                     <h2 class="main-font fw-bold fze-6 mb-4">Globe Allied Healthcare Skill Development-<br> <span style="color: #FBD13A;" class="fze-6">Why Choose Us</span></h2>
-                    <p class="main-font mb-3 fze">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque eos sequi molestias dolorum soluta error sit voluptatibus, magnam adipisci a tenetur nam corrupti debitis ipsum laudantium mollitia possimus atque tempora!
+                    <p class="main-font mb-3 fze">Our industry-aligned courses, led by experienced healthcare professionals, combine practical training, career guidance, and affordable education. With hands-on learning, clinical internships, and diverse healthcare programs, we prepare students for successful careers in the medical field.
                     </p>
                     <div class="row mb-4">
                         <div class="col-md-6 main-font">

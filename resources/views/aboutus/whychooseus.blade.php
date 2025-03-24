@@ -190,9 +190,9 @@
                 width: 30vh;
                 height: 25vh
             }
-            /* #why-choose-us-info .z-1{
-                 
-            } */
+            #why-choose-us-info .z-1{
+                position: relative !important; 
+            }
 
             /* Media Query End*/
     </style>

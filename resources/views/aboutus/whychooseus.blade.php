@@ -103,14 +103,14 @@
                     <p class="main-font mb-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque eos sequi molestias dolorum soluta error sit voluptatibus, magnam adipisci a tenetur nam corrupti debitis ipsum laudantium mollitia possimus atque tempora!
                     </p>
                     <div class="row mb-4">
-                        <div class="col-md-6">
+                        <div class="col-md-6 main-font">
                             <p>our Insdustry</p>
                             <p>our Insdustry</p>
                             <p>our Insdustry</p>
                             <p>our Insdustry</p>
-                            <button>Get More</button>
+                            <button class="web-btn-2 btn-shadow-none mb-4">Get More</button>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-6 main-font">
                             <p>our Insdustry</p>
                             <p>our Insdustry</p>
                             <p>our Insdustry</p>

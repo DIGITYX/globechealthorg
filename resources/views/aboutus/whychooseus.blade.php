@@ -104,7 +104,10 @@
                     </p>
                 </div>
                 <div>
-                    <p></p>
+                    <p>our Insdustry</p>
+                    <p>our Insdustry</p>
+                    <p>our Insdustry</p>
+                    <p>our Insdustry</p>
                 </div>
             </div>
         </div>

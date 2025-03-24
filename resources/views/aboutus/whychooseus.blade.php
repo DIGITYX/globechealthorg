@@ -59,7 +59,7 @@
     {{--Why Choose Us Info Content Start--}}
     <section id="why-choose-us-info-content">
         <div class="container-fluid">
-            <div class="row p-5 m-5">
+            <div class="row p-lg-5 m-lg-5">
                 <div class="col-md-4 px-2">
                     <div class="card border-0 shadow p-4">
                         <img src="https://img.freepik.com/free-photo/serious-business-team-gathering-office-hall_1262-1085.jpg?t=st=1742647792~exp=1742651392~hmac=e2e66e1958f503ea89b05de5e28eef4145054595b86aab198c70d43cf961b1da&w=996" class="card-img-top rounded-circle" alt="...">

@@ -91,6 +91,21 @@
         </div>
     </section>
     {{--Why Choose Us Info content End--}}
+    {{--Why Choose Us Product Start--}}
+    <section id="why-choose-us-product">
+        <div class="container-fluid">
+            <div class="row">
+                <div>
+                    <img src="" alt="">
+                </div>
+                <div>
+                    <h1>Why choose us- Explicit</h1> 
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque eos sequi molestias dolorum soluta error sit voluptatibus, magnam adipisci a tenetur nam corrupti debitis ipsum laudantium mollitia possimus atque tempora!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    {{--Why Choose Us product End--}}
 
 
     @section('extracss')

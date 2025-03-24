@@ -178,7 +178,7 @@
         /* Why Choose Us Product End Css */
         /* Media Query start*/
         @media(max-width: 600px) {
-            #why-choose-us-product h2{
+            #why-choose-us-product .col-md-6 h2{
                 font-size: 4vh;
             }
         }

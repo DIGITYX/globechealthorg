@@ -114,10 +114,9 @@
                             <p>our Insdustry</p>
                             <p>our Insdustry</p>
                             <p>our Insdustry</p>
+                            <button>Get More</button>
                         </div>
-                        <button>Get More</button>
                     </div>
-
                 </div>
             </div>
     </section>

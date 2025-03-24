@@ -102,22 +102,23 @@
                     <h1>Why choose us- Explicit</h1>
                     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque eos sequi molestias dolorum soluta error sit voluptatibus, magnam adipisci a tenetur nam corrupti debitis ipsum laudantium mollitia possimus atque tempora!
                     </p>
-                    <div>
-                        <p>our Insdustry</p>
-                        <p>our Insdustry</p>
-                        <p>our Insdustry</p>
-                        <p>our Insdustry</p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p>our Insdustry</p>
+                            <p>our Insdustry</p>
+                            <p>our Insdustry</p>
+                            <p>our Insdustry</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p>our Insdustry</p>
+                            <p>our Insdustry</p>
+                            <p>our Insdustry</p>
+                            <p>our Insdustry</p>
+                        </div>
                     </div>
-                    <div>
-                        <p>our Insdustry</p>
-                        <p>our Insdustry</p>
-                        <p>our Insdustry</p>
-                        <p>our Insdustry</p>
-                    </div>
-                </div>
 
+                </div>
             </div>
-        </div>
     </section>
     {{--Why Choose Us product End--}}
 

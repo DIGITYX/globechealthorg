@@ -190,13 +190,20 @@
                 width: 100% !important;
                 height: 70%;
             }
-            #why-choose-us-info .z-1{
-                position: relative !important; 
+
+            #why-choose-us-info .z-1 {
+                position: relative !important;
                 top: 0 !important;
                 left: 0 !important;
             }
+
+            #why-choose-us-info .z-2 {
+                top: 0%;
+                left: 0%;
+            }
         }
-            /* Media Query End*/
+
+        /* Media Query End*/
     </style>
     @endsection
     <x-Footer />

@@ -179,7 +179,7 @@
         /* Media Query start*/
         @media(max-width: 600px) {
             #why-choose-us h1{
-                font-size: 4vh;
+                font-size: 4vh !important;
             }
             .product-img{
                 height: 30vh;

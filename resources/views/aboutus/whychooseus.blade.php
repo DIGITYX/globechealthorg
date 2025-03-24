@@ -138,7 +138,7 @@
 
         /* why-choose-us-info */
         #why-choose-us-info .img1 {
-            width: 75vh;
+            width: 65vh;
             height: 40vh;
 
         }
@@ -171,7 +171,7 @@
         /* Why Choose Us Product Start Css */
         #why-choose-us-product .product-img {
             height: 45vh;
-            width: 60vh;
+            width: 75vh;
         }
 
         /* Why Choose Us Product End Css */

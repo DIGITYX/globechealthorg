@@ -60,7 +60,7 @@
     <section id="why-choose-us-info-content">
         <div class="container-fluid">
             <div class="row p-lg-5 m-lg-5">
-                <div class="col-md-4 px-2">
+                <div class="col-md-4 px-2 mb-lg-0 mb-3">
                     <div class="card border-0 shadow p-4">
                         <img src="https://img.freepik.com/free-photo/serious-business-team-gathering-office-hall_1262-1085.jpg?t=st=1742647792~exp=1742651392~hmac=e2e66e1958f503ea89b05de5e28eef4145054595b86aab198c70d43cf961b1da&w=996" class="card-img-top rounded-circle" alt="...">
                         <div class="card-body">
@@ -69,7 +69,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4 px-2">
+                <div class="col-md-4 px-2 mb-lg-0 mb-3">
                     <div class="card border-0 shadow p-4">
                         <img src="https://img.freepik.com/free-photo/portrait-smiling-male-female-businesspeople_23-2147826615.jpg?t=st=1742647831~exp=1742651431~hmac=5e3f3802b618ecfa52969e71fd3b26de495a9ef692b9db7665a8e506e9f032f3&w=996" class="card-img-top rounded-circle" alt="...">
                         <div class="card-body">
@@ -79,7 +79,7 @@
                     </div>
                 </div>
                 <div class="col-md-4 px-2">
-                    <div class="card border-0 shadow p-4">
+                    <div class="card border-0 shadow p-4 mb-lg-0 mb-3">
                         <img src="https://img.freepik.com/free-photo/portrait-young-business-people-looking-big-blank-placard-standing-against-grey-wall_23-2148087478.jpg?t=st=1742648035~exp=1742651635~hmac=1f92d4520663c3794b864c43bc7d4c704eeece0e08f8040bbb2013c544a50428&w=996" class="card-img-top rounded-circle" alt="...">
                         <div class="card-body">
                             <h3 class="main-font">Experience & Expertise</h3>

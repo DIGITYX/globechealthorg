@@ -99,16 +99,23 @@
                     <img src="https://img.freepik.com/free-photo/people-with-laptops-office_23-2147656717.jpg?t=st=1742793974~exp=1742797574~hmac=e5ea0e9f72ececb23cac3035b33fe7c6d6e78769af749e043d4df0575681a8fc&w=996" alt="">
                 </div>
                 <div class="col-md-6">
-                    <h1>Why choose us- Explicit</h1> 
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque eos sequi molestias dolorum soluta error sit voluptatibus, magnam adipisci a tenetur nam corrupti debitis ipsum laudantium mollitia possimus atque tempora!                        
+                    <h1>Why choose us- Explicit</h1>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque eos sequi molestias dolorum soluta error sit voluptatibus, magnam adipisci a tenetur nam corrupti debitis ipsum laudantium mollitia possimus atque tempora!
                     </p>
+                    <div>
+                        <p>our Insdustry</p>
+                        <p>our Insdustry</p>
+                        <p>our Insdustry</p>
+                        <p>our Insdustry</p>
+                    </div>
+                    <div>
+                        <p>our Insdustry</p>
+                        <p>our Insdustry</p>
+                        <p>our Insdustry</p>
+                        <p>our Insdustry</p>
+                    </div>
                 </div>
-                <div>
-                    <p>our Insdustry</p>
-                    <p>our Insdustry</p>
-                    <p>our Insdustry</p>
-                    <p>our Insdustry</p>
-                </div>
+
             </div>
         </div>
     </section>
@@ -154,10 +161,11 @@
         /* why-choose-us-info */
 
         /* why-choose-us-info-content start */
-        #why-choose-us-info-content .card-img-top{
+        #why-choose-us-info-content .card-img-top {
             height: 20vh;
             width: 20vh;
         }
+
         /* why-choose-us-info-content end */
     </style>
     @endsection

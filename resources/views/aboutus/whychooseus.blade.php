@@ -19,7 +19,7 @@
     {{--Why Choose Us Info Start--}}
     <section id="why-choose-us-info">
         <div class="container-fluid pb-5 pt-3">
-            <div class="row p-lg-5 p-3 align-items-center">
+            <div class="row p-5 align-items-center">
                 <div class="col-md-4">
                     <h1 class="main-font fw-bold fze-5 text-capitalize">Why Choose Us</h1>
                     <p class="main-font my-3 fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.
@@ -190,6 +190,9 @@
                 width: 30vh;
                 height: 25vh
             }
+            /* #why-choose-us-info .z-1{
+                 
+            } */
 
             /* Media Query End*/
     </style>

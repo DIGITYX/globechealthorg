@@ -18,21 +18,21 @@
     {{--Why Choose Us End--}}
     {{--Why Choose Us Info Start--}}
     <section id="why-choose-us-info">
-        <div class="container-fluid">
+        <div class="container-fluid pb-5 pt-3">
             <div class="row p-5 align-items-center">
                 <div class="col-md-4">
                     <h1 class="main-font fw-bold fze-5 text-capitalize">Why Choose Us</h1>
                     <p class="main-font my-3 fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.
                     </p>
                     <div class="d-flex justify-content-start">
-                        <button class="btn web-btn-2 no-radius font-500 me-3">View More</button>
+                        <button class="btn web-btn-2 no-radius font-500 me-5 fze">View More<i class="bi bi-box-arrow-in-up-right ms-2"></i></button>
                         <div class="d-flex align-items-center">
-                            <div>
-                                <a href="" class="fze-1"><i class="fa-solid fa-phone"></i></a>
+                            <div class="me-2">
+                                <a href="tel:+919432719713" class="fze-3 main-font fw-bold"><i class="fa-solid fa-phone"></i></a>
                             </div>
                             <div>
-                                <p class="main-font">Contact With Us</p>
-                                <a class="main-font">+91 9432 719 713</a>
+                                <p class="second-font fze font-500">Contact With Us</p>
+                                <a class="main-font fze">+91 9432 719 713</a>
                             </div>
                         </div>
                     </div>
@@ -60,8 +60,8 @@
     <section id="why-choose-us-info-content">
         <div class="container-fluid">
             <div class="row p-5 m-5">
-                <div class="col-md-4">
-                    <div class="card border-0">
+                <div class="col-md-4 px-2">
+                    <div class="card border-0 shadow p-4">
                         <img src="https://img.freepik.com/free-photo/serious-business-team-gathering-office-hall_1262-1085.jpg?t=st=1742647792~exp=1742651392~hmac=e2e66e1958f503ea89b05de5e28eef4145054595b86aab198c70d43cf961b1da&w=996" class="card-img-top rounded-circle" alt="...">
                         <div class="card-body">
                             <h3 class="main-font">Experience & Expertise</h3>
@@ -69,8 +69,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="card border-0">
+                <div class="col-md-4 px-2">
+                    <div class="card border-0 shadow p-4">
                         <img src="https://img.freepik.com/free-photo/portrait-smiling-male-female-businesspeople_23-2147826615.jpg?t=st=1742647831~exp=1742651431~hmac=5e3f3802b618ecfa52969e71fd3b26de495a9ef692b9db7665a8e506e9f032f3&w=996" class="card-img-top rounded-circle" alt="...">
                         <div class="card-body">
                             <h3 class="main-font">Experience & Expertise</h3>
@@ -78,8 +78,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="card border-0">
+                <div class="col-md-4 px-2">
+                    <div class="card border-0 shadow p-4">
                         <img src="https://img.freepik.com/free-photo/portrait-young-business-people-looking-big-blank-placard-standing-against-grey-wall_23-2148087478.jpg?t=st=1742648035~exp=1742651635~hmac=1f92d4520663c3794b864c43bc7d4c704eeece0e08f8040bbb2013c544a50428&w=996" class="card-img-top rounded-circle" alt="...">
                         <div class="card-body">
                             <h3 class="main-font">Experience & Expertise</h3>
@@ -112,6 +112,7 @@
     <style>
         #why-choose-us {
             height: 100vh;
+            padding-top: 10vh;
         }
 
         #why-choose-us .container-fluid {
@@ -144,6 +145,13 @@
         }
 
         /* why-choose-us-info */
+
+        /* why-choose-us-info-content start */
+        #why-choose-us-info-content .card-img-top{
+            height: 20vh;
+            width: 20vh;
+        }
+        /* why-choose-us-info-content end */
     </style>
     @endsection
     <x-Footer />

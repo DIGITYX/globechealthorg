@@ -104,17 +104,17 @@
                     </p>
                     <div class="row mb-4">
                         <div class="col-md-6 main-font">
-                            <p class="fze text-capitalize">our Insdustry</p>
-                            <p class="fze text-capitalize">our Insdustry</p>
-                            <p class="fze text-capitalize">our Insdustry</p>
-                            <p class="fze text-capitalize">our Insdustry</p>
+                            <p class="fze text-capitalize">Industry-Oriented Courses</p>
+                            <p class="fze text-capitalize">Experienced Faculty</p>
+                            <p class="fze text-capitalize">Practical Training</p>
+                            <p class="fze text-capitalize">Placement Assistance</p>
                             <button class="web-btn-2 btn-shadow-none mt-3 fze p-2">View More</button>
                         </div>
                         <div class="col-md-6 main-font mb-4">
-                            <p class="fze text-capitalize">our Insdustry</p>
-                            <p class="fze text-capitalize">our Insdustry</p>
-                            <p class="fze text-capitalize">our Insdustry</p>
-                            <p class="fze text-capitalize">our Insdustry</p>
+                            <p class="fze text-capitalize">Affordable Fees</p>
+                            <p class="fze text-capitalize">Courses Offered</p>
+                            <p class="fze text-capitalize">Certifications & Accreditation</p>
+                            <p class="fze text-capitalize">Flexible Learning Options</p>
                         </div>
                     </div>
                 </div>

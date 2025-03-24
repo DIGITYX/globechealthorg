@@ -104,17 +104,17 @@
                     </p>
                     <div class="row mb-4">
                         <div class="col-md-6 main-font">
-                            <p class="fze text-capitalize"><i class="fa-solid fa-circle"></i>Industry-Oriented Courses</p>
-                            <p class="fze text-capitalize"><i class="fa-solid fa-circle"></i>Experienced Faculty</p>
-                            <p class="fze text-capitalize"><i class="fa-solid fa-circle"></i>Practical Training</p>
-                            <p class="fze text-capitalize"><i class="fa-solid fa-circle"></i>Placement Assistance</p>
+                            <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Industry-Oriented Courses</p>
+                            <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Experienced Faculty</p>
+                            <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Practical Training</p>
+                            <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Placement Assistance</p>
                             <button class="web-btn-2 btn-shadow-none mt-3 fze p-2">View More</button>
                         </div>
                         <div class="col-md-6 main-font mb-4">
-                            <p class="fze text-capitalize"><i class="fa-solid fa-circle"></i>Affordable Fees</p>
-                            <p class="fze text-capitalize"><i class="fa-solid fa-circle"></i>Courses Offered</p>
-                            <p class="fze text-capitalize"><i class="fa-solid fa-circle"></i>Certifications & Accreditation</p>
-                            <p class="fze text-capitalize"><i class="fa-solid fa-circle"></i>Flexible Learning Options</p>
+                            <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Affordable Fees</p>
+                            <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Courses Offered</p>
+                            <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Certifications & Accreditation</p>
+                            <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Flexible Learning Options</p>
                         </div>
                     </div>
                 </div>

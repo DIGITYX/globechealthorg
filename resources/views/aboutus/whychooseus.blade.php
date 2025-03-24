@@ -98,7 +98,7 @@
                 <div class="col-md-6 pe-5">
                     <img src="https://img.freepik.com/free-photo/people-with-laptops-office_23-2147656717.jpg?t=st=1742793974~exp=1742797574~hmac=e5ea0e9f72ececb23cac3035b33fe7c6d6e78769af749e043d4df0575681a8fc&w=996" alt="" class="float-end rounded-4 product-img">
                 </div>
-                <div class="col-md-6 mb-4">
+                <div class="col-md-6">
                     <h2 class="main-font fw-bold fze-6 mb-4">Globe Allied Healthcare Skill Development<br> <span style="color: #FBD13A;" class="fze-6">Why Choose Us</span></h2>
                     <p class="main-font mb-3 fze">Our industry-aligned courses, led by experienced healthcare professionals, combine practical training, career guidance, and affordable education. With hands-on learning, clinical internships, and diverse healthcare programs, we prepare students for successful careers in the medical field.
                     </p>

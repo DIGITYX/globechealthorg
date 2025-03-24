@@ -100,7 +100,7 @@
                 </div>
                 <div class="col-md-6 mb-4">
                     <h1 class="main-font fw-bold text-center">Why choose us- Explicit</h1>
-                    <p class="main-font">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque eos sequi molestias dolorum soluta error sit voluptatibus, magnam adipisci a tenetur nam corrupti debitis ipsum laudantium mollitia possimus atque tempora!
+                    <p class="main-font mb-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque eos sequi molestias dolorum soluta error sit voluptatibus, magnam adipisci a tenetur nam corrupti debitis ipsum laudantium mollitia possimus atque tempora!
                     </p>
                     <div class="row mb-4">
                         <div class="col-md-6">

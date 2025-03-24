@@ -198,6 +198,7 @@
             }
 
             #why-choose-us-info .z-2 {
+                position: relative !important;
                 top: 0%;
                 left: 0%;
             }
@@ -205,6 +206,6 @@
 
         /* Media Query End*/
     </style>
-    @endsection
+    @endsections
     <x-Footer />
 </x-DefaultLayout>

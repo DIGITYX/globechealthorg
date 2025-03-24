@@ -182,8 +182,7 @@
                 font-size: 4vh;
             }
         }
-
-        /* Media Query End*/
+  /* Media Query End*/
     </style>
     @endsection
     <x-Footer />

@@ -94,9 +94,9 @@
     {{--Why Choose Us Product Start--}}
     <section id="why-choose-us-product">
         <div class="container-fluid">
-            <div class="row">
+            <div class="row p-5">
                 <div class="col-md-6">
-                    <img src="https://img.freepik.com/free-photo/people-with-laptops-office_23-2147656717.jpg?t=st=1742793974~exp=1742797574~hmac=e5ea0e9f72ececb23cac3035b33fe7c6d6e78769af749e043d4df0575681a8fc&w=996" alt="">
+                    <img src="https://img.freepik.com/free-photo/people-with-laptops-office_23-2147656717.jpg?t=st=1742793974~exp=1742797574~hmac=e5ea0e9f72ececb23cac3035b33fe7c6d6e78769af749e043d4df0575681a8fc&w=996" alt="" class="img-fluid ">
                 </div>
                 <div class="col-md-6">
                     <h1>Why choose us- Explicit</h1>

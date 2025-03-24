@@ -108,13 +108,13 @@
                             <p>our Insdustry</p>
                             <p>our Insdustry</p>
                             <p>our Insdustry</p>
+                            <button>Get More</button>
                         </div>
                         <div class="col-md-6">
                             <p>our Insdustry</p>
                             <p>our Insdustry</p>
                             <p>our Insdustry</p>
                             <p>our Insdustry</p>
-                            <button>Get More</button>
                         </div>
                     </div>
                 </div>

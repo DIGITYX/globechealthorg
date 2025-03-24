@@ -24,7 +24,7 @@
                     <h1 class="main-font fw-bold fze-5 text-capitalize">Why Choose Us</h1>
                     <p class="main-font my-3 fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur voluptas totam nesciunt sapiente, doloribus culpa nulla adipisci porro ducimus iure dolorum, perferendis debitis! Tenetur excepturi iste ex quaerat illo fugiat.
                     </p>
-                    <div class="d-flex justify-content-start">
+                    <div class="d-flex justify-content-start mb-lg-0 mb-3">
                         <button class="btn web-btn-2 no-radius font-500 me-lg-5 me-3 fze">View More<i class="bi bi-box-arrow-in-up-right ms-2"></i></button>
                         <div class="d-flex align-items-center">
                             <div class="me-2">

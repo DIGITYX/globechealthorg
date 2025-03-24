@@ -183,7 +183,7 @@
             }
             .product-img{
                 height: 30vh;
-                width: 50vh;
+                width: 70vh;
             }
         
         }

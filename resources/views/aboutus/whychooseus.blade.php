@@ -188,7 +188,7 @@
 
             #why-choose-us-info .img1 {
                 width: 100%;
-                height: 60%;
+                height: 70%;
             }
             #why-choose-us-info .z-1{
                 position: absolute !important; 

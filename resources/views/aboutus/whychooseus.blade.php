@@ -191,9 +191,9 @@
                 height: 25vh
             }
             #why-choose-us-info .z-1{
-                position: relative !important; 
+                position: absolute !important; 
             }
-
+        }
             /* Media Query End*/
     </style>
     @endsection

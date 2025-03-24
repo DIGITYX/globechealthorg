@@ -176,6 +176,14 @@
         }
 
         /* Why Choose Us Product End Css */
+        /* Media Query start*/
+        @media(max-width: 600px) {
+            #why-choose-us-product img{
+                width: 100%;
+            }
+        }
+
+        /* Media Query End*/
     </style>
     @endsection
     <x-Footer />

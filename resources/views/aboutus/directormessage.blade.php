@@ -164,6 +164,7 @@
 
         /*Media Query*/
         @media(max-width: 600px) {
+
             #directormessage h1 {
                 font-size: 6vh !important;
                 text-align: center;
@@ -191,7 +192,7 @@
                 width: 100%;
             }
 
-            #drectorinfo-image .drectorinfo-img-2{
+            #drectorinfo-image .drectorinfo-img-2 {
                 position: relative !important;
                 height: 30vh;
                 width: 100%;
@@ -200,7 +201,7 @@
                 margin-block: 5vh !important;
             }
 
-            #drectorinfo-image .video-overlay{
+            #drectorinfo-image .video-overlay {
                 height: 30vh !important;
                 width: 100% !important;
                 left: 0 !important;

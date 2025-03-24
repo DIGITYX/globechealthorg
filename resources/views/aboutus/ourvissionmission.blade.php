@@ -124,8 +124,6 @@
             if (wordCount > 30) {
                 let truncatedText = missionvision1.slice(0, 30).join(" ") + " ...";
                 $('.mission-vision-text').text(truncatedText);
-            } else {
-                console.log(missionvision);
             }
         });
     </script>

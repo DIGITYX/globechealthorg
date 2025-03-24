@@ -178,17 +178,16 @@
         /* Why Choose Us Product End Css */
         /* Media Query start*/
         @media(max-width: 600px) {
-            #why-choose-us h1{
+            #why-choose-us h1 {
                 font-size: 4vh !important;
             }
-            .product-img{
-                height: 30vh;
-                width: 70vh;
+            #why-choose-us-info h1{
+                font-size: 4vh !important;
             }
-        
+
         }
-        
-  /* Media Query End*/
+
+        /* Media Query End*/
     </style>
     @endsection
     <x-Footer />

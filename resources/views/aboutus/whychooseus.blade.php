@@ -95,8 +95,8 @@
     <section id="why-choose-us-product">
         <div class="container-fluid">
             <div class="row p-5">
-                <div class="col-md-6">
-                    <img src="https://img.freepik.com/free-photo/people-with-laptops-office_23-2147656717.jpg?t=st=1742793974~exp=1742797574~hmac=e5ea0e9f72ececb23cac3035b33fe7c6d6e78769af749e043d4df0575681a8fc&w=996" alt="" class="img-fluid rounded-4 product-img text-center">
+                <div class="col-md-6 text-center">
+                    <img src="https://img.freepik.com/free-photo/people-with-laptops-office_23-2147656717.jpg?t=st=1742793974~exp=1742797574~hmac=e5ea0e9f72ececb23cac3035b33fe7c6d6e78769af749e043d4df0575681a8fc&w=996" alt="" class="img-fluid rounded-4 product-img">
                 </div>
                 <div class="col-md-6 mb-4">
                     <h2 class="main-font fw-bold fze-6 mb-4">Globe Allied Healthcare Skill Development-<br> <span style="color: #FBD13A;" class="fze-6">Why Choose Us</span></h2>
@@ -169,12 +169,12 @@
 
         /* why-choose-us-info-content end */
         /* Why Choose Us Product Start Css */
-        #why-choose-us-product .img-fluid {
+        #why-choose-us-product .product-img {
             height: 45vh;
             width: 60vh;
         }
 
-        /* Why Choose Us Product Start Css */
+        /* Why Choose Us Product End Css */
     </style>
     @endsection
     <x-Footer />

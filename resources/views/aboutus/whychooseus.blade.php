@@ -99,8 +99,8 @@
                     <img src="https://img.freepik.com/free-photo/people-with-laptops-office_23-2147656717.jpg?t=st=1742793974~exp=1742797574~hmac=e5ea0e9f72ececb23cac3035b33fe7c6d6e78769af749e043d4df0575681a8fc&w=996" alt="" class="img-fluid rounded-4 product-img">
                 </div>
                 <div class="col-md-6 mb-4">
-                    <h2 class="main-font fw-bold fze-3 mb-4">Globe Allied Healthcare Skill Development-<br> <span style="color: #FBD13A;">Why Choose Us</span></h2>
-                    <p class="main-font mb-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque eos sequi molestias dolorum soluta error sit voluptatibus, magnam adipisci a tenetur nam corrupti debitis ipsum laudantium mollitia possimus atque tempora!
+                    <h2 class="main-font fw-bold fze-6 mb-4">Globe Allied Healthcare Skill Development-<br> <span style="color: #FBD13A;">Why Choose Us</span></h2>
+                    <p class="main-font mb-3 fw-bold">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque eos sequi molestias dolorum soluta error sit voluptatibus, magnam adipisci a tenetur nam corrupti debitis ipsum laudantium mollitia possimus atque tempora!
                     </p>
                     <div class="row mb-4">
                         <div class="col-md-6 main-font">

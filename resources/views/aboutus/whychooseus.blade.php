@@ -181,7 +181,13 @@
             #why-choose-us-product .col-md-6 h2{
                 font-size: 4vh;
             }
+            .product-img{
+                height: 30vh;
+                width: 50vh;
+            }
+        
         }
+        .
   /* Media Query End*/
     </style>
     @endsection

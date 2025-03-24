@@ -187,11 +187,13 @@
             }
 
             #why-choose-us-info .img1 {
-                width: 100%;
+                width: 100% !important;
                 height: 70%;
             }
             #why-choose-us-info .z-1{
-                position: absolute !important; 
+                position: relative !important; 
+                top: 0 !important;
+                left: 0 !important;
             }
         }
             /* Media Query End*/

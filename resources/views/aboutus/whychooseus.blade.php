@@ -115,6 +115,7 @@
                             <p>our Insdustry</p>
                             <p>our Insdustry</p>
                         </div>
+                        <button>Get More</button>
                     </div>
 
                 </div>

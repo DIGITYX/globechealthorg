@@ -26,8 +26,8 @@
                     <img src="https://img.freepik.com/free-photo/people-writing-new-project_23-2147656739.jpg?t=st=1742896784~exp=1742900384~hmac=f5808f9caad2ecbdf1f43055cbea5f068868fa7d69bc06f18a1edd30c675522a&w=996" alt="accre-img" class="row-img rounded-3">
                 </div>
                 <div class="col-md-6">
-                    <h1 class="main-font fw-bold text-center fze-1">Accreditations and Affiliations</h1>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi sunt tempora ipsa in laudantium adipisci numquam dolores, quas illum, maxime quia voluptatum fugiat iusto quam ipsam beatae aperiam sed totam!</p>
+                    <h1 class="main-font fw-bold fze-3">Accreditations and Affiliations</h1>
+                    <p class="main-font" style="font-family: serif;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi sunt tempora ipsa in laudantium adipisci numquam dolores, quas illum, maxime quia voluptatum fugiat iusto quam ipsam beatae aperiam sed totam!</p>
                 </div>
             </div>
         </div>

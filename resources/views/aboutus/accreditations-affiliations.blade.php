@@ -9,12 +9,26 @@
         </div>
     </main>
     {{--Accreditations and Affiliations End--}}
+    {{--Accreditations and Affiliations Info Start--}}
+    <section id="Accreditations and Affiliations Info Start">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="div-col-md-6">
+
+                </div>
+            </div>
+        </div>
+    </section>
+    {{--Accreditations and Affiliations Info End--}}
+
+
     @section('extracss')
     <style>
         /*Accreditations and Affiliations Start Css*/
-        #accreditations-affiliations{
+        #accreditations-affiliations {
             height: 100vh;
         }
+
         #accreditations-affiliations .container-fluid {
             background-image: url("https://img.freepik.com/free-photo/group-businesspeople-working-graph-office_23-2147838537.jpg?t=st=1742895466~exp=1742899066~hmac=76776bd416fa29e5b57ccacc8ad2bf5bf22161cb9241f1636d5c1fb286523637&w=740");
             background-size: cover;

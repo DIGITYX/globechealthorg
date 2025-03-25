@@ -70,7 +70,6 @@
                 <button class="btn rounded-pill">Button</button>
                 <button class="btn rounded-pill">Button</button>
                 <button class="btn rounded-pill">Button</button>
-
             </div>
         </div>
     </div>

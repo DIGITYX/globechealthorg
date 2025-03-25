@@ -4,7 +4,7 @@
     <main id="accreditations-affiliations">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div>
-                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  #7a02028a; font-size: 13vh;">Accreditations and Affiliations</h1>
+                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  #7a02028a; font-size: 8vh;">Accreditations and Affiliations</h1>
             </div>
         </div>
     </main>
@@ -16,7 +16,7 @@
             height: 100vh;
         }
         #accreditations-affiliations .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/portrait-smiling-male-female-businesspeople_23-2147826615.jpg?t=st=1742892104~exp=1742895704~hmac=46b242d5f6fe96a92a93322ac76a7dc71974b20be53d51ac9174ea5a0f711f9a&w=996");
+            background-image: url("https://img.freepik.com/free-photo/group-businesspeople-working-graph-office_23-2147838537.jpg?t=st=1742895466~exp=1742899066~hmac=76776bd416fa29e5b57ccacc8ad2bf5bf22161cb9241f1636d5c1fb286523637&w=740");
             background-size: cover;
             background-repeat: no-repeat;
         }

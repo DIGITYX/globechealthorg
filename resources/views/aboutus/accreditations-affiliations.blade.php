@@ -12,7 +12,7 @@
     @section('extracss')
     <style>
         /*Accreditations and Affiliations Start Css*/
-        #accreditations-affiliations{
+        #accreditations-affiliation{
             height: 100vh;
         }
         #accreditations-affiliationsn .container-fluid {

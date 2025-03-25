@@ -62,8 +62,15 @@
                 <button class="btn">Button</button>
                 <h1>Our Affiliations</h1>
             </div>
-            <div>
+            <div class="d-flex justify-content-center align-items-center">
                 <button class="btn rounded-pill">Button</button>
+                <button class="btn rounded-pill">Button</button>
+                <button class="btn rounded-pill">Button</button>
+                <button class="btn rounded-pill">Button</button>
+                <button class="btn rounded-pill">Button</button>
+                <button class="btn rounded-pill">Button</button>
+                <button class="btn rounded-pill">Button</button>
+
             </div>
         </div>
     </div>

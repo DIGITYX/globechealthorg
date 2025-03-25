@@ -202,6 +202,9 @@
                 top: 0%;
                 left: 0%;
             }
+            #why-choose-us-product h2{
+                font-size: 3vh;
+            }
         }
 
         /* Media Query End*/

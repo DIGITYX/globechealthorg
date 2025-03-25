@@ -204,6 +204,7 @@
             }
             #why-choose-us-product h2{
                 font-size: 3vh;
+                text-align: center;
             }
             #why-choose-us-product .product-img{
                 width: 100% !important;

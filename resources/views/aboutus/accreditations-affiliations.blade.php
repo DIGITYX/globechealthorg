@@ -1,4 +1,4 @@
-<x-DefaultLayout subheading="Accreditations and Affiliations" />
+<x-DefaultLayout subheading="Accreditations and Affiliations" >
 <x-Navbar />
 
 <x-Footer />

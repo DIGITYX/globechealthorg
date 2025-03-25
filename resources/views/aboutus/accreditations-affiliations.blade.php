@@ -55,6 +55,19 @@
         </div>
     </section>
     {{--Accreditations and Affiliations Info End--}}
+    {{--Accreditations and Affiliations Product Start--}}
+    <div id="accreditations-affiliations-product">
+        <div class="container-fluid">
+            <div>
+                <button></button>
+                <h1>Our Affiliations</h1>
+            </div>
+            <div>
+                <button class="btn rounded-pil"></button>
+            </div>
+        </div>
+    </div>
+    {{--Accreditations and Affiliations Product End--}}
 
 
     @section('extracss')

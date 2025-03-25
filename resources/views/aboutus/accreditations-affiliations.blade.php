@@ -4,7 +4,7 @@
     <main id="accreditations-affiliations">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div>
-                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  #7a02028a; font-size: 8vh;">Accreditations and Affiliations</h1>
+                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  #7a02028a; font-size: 8vh;">Accreditations and<br>Affiliations</h1>
                 <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>

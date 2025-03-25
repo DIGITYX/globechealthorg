@@ -32,16 +32,16 @@
                     <p class="main-font my-3" style="font-family: serif;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi sunt tempora ipsa in laudantium adipisci numquam dolores, quas illum, maxime quia voluptatum fugiat iusto quam ipsam beatae aperiam sed totam!</p>
                     <div class="row">
                         <div class="col-md-4">
-                            <h1>98%</h1>
-                            <p>Successful story</p>
+                            <h1 class="main-font text-center">98%</h1>
+                            <p class="main-font">Successful story</p>
                         </div>
                         <div class="col-md-4">
-                            <h1>1M+</h1>
-                            <p>Successful story</p>
+                            <h1 class="main-font text-center">1M+</h1>
+                            <p class="main-font">Successful story</p>
                         </div>
                         <div class="col-md-4">
-                            <h1>$50M</h1>
-                            <p>Successful story</p>
+                            <h1 class="main-font text-center">$50M</h1>
+                            <p class="main-font">Successful story</p>
                         </div>
                         <div class="col-md-4 my-3">
                             <a class="btn web-btn-3 rounded-pill fze justify-content-between w-75 text-capitalize d-flex align-items-center" href="javascript:void(0)">

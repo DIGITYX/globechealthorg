@@ -207,6 +207,7 @@
             }
             #why-choose-us-product .product-img{
                 width: 100%;
+                height: 30vh !important;
         }
     }
 

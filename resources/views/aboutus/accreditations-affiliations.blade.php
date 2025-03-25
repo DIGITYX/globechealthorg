@@ -64,13 +64,15 @@
             </div>
             <div class="d-flex justify-content-center align-items-center">
                 <div class="card">
-                <button class="btn rounded-pill">Button</button>
-                <button class="btn rounded-pill">Button</button>
-                <button class="btn rounded-pill">Button</button>
-                <button class="btn rounded-pill">Button</button>
-                <button class="btn rounded-pill">Button</button>
-                <button class="btn rounded-pill">Button</button>
-                <button class="btn rounded-pill">Button</button>
+                    <div class="card-body d-flex justify-content-center align-items-center">
+                        <button class="btn rounded-pill">Button</button>
+                        <button class="btn rounded-pill">Button</button>
+                        <button class="btn rounded-pill">Button</button>
+                        <button class="btn rounded-pill">Button</button>
+                        <button class="btn rounded-pill">Button</button>
+                        <button class="btn rounded-pill">Button</button>
+                        <button class="btn rounded-pill">Button</button>
+                    </div>
                 </div>
             </div>
         </div>

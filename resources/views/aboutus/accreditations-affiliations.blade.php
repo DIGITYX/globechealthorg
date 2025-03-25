@@ -77,7 +77,7 @@
             </div>
             <div class="container">
                 <div class="row d-flex justify-content-center align-items-center">
-                    <div class="col-md-6 m-3">
+                    <div class="col-md-6">
                         <h1 class="main-font fw-bold fze-5">Our Affiliations</h1>
                         <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. <br> Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad <br> est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!
                     </div>

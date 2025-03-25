@@ -63,7 +63,7 @@
                 <h1>Our Affiliations</h1>
             </div>
             <div>
-                <button class="btn rounded-pil"></button>
+            <button class="btn rounded-pill">Button</button>
             </div>
         </div>
     </div>

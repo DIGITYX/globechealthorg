@@ -3,7 +3,7 @@
     {{--Accreditations and Affiliations Start--}}
     <main id="accreditations-affiliations">
         <div class="container-fluid h-100">
-            <div>
+            <div class="d-flex justify-content-center align-items-center">
                 <h1>Accreditations and Affiliations</h1>
             </div>
         </div>

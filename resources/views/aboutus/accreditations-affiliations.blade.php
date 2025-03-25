@@ -59,8 +59,8 @@
     <div id="accreditations-affiliations-product">
         <div class="container-fluid" style="background-color: #F9EFC8;">
             <div class="text-center main-font">
-            <button class="btn rounded-pill fze shadow-sm my-2">Button</button>
-            <h1>Our Affiliations</h1>
+                <button class="btn rounded-pill fze shadow-sm my-2">Button</button>
+                <h1>Our Affiliations</h1>
             </div>
             <div class="d-flex justify-content-center align-items-center py-3">
                 <div class="card rounded-pill shadow-sm border-0 fze">
@@ -74,6 +74,13 @@
                         <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
                     </div>
                 </div>
+            </div>
+            <div>
+                <h1>Our Affiliations</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!
+            </div>
+            <div>
+                <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="">
             </div>
         </div>
     </div>

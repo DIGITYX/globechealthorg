@@ -21,5 +21,8 @@ class AboutUsController extends Controller
     public function WhyChooseUs(){
         return view("aboutus.whychooseus");
     }
+    public function AccreditationsAffiliations(){
+        return view("aboutus.accreditations-affiliations");
+    }
 
 }

@@ -51,7 +51,7 @@
                             ['linkName' => 'our vision & mission', 'linkAddress' => '/our-vision-mission'],
                             ['linkName' => 'director message', 'linkAddress' => '/director-message'],
                             ['linkName' => 'why choose us?', 'linkAddress' => '/why-choose-us'],
-                            ['linkName' => 'accreditations & affiliations', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'accreditations & affiliations', 'linkAddress' => '/accreditations-affiliations'],
                             ['linkName' => 'student success stories', 'linkAddress' => 'vendor-manage-products'],
                             ['linkName' => 'our facilities', 'linkAddress' => 'vendor-manage-products'],
                             ['linkName' => 'quality policy', 'linkAddress' => 'vendor-manage-products'],

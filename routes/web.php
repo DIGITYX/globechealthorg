@@ -71,11 +71,12 @@ Route::controller(AuthenticationController::class)->group(function () {
     Route::post('member-verify', 'MemberCheck')->name('member-login-form');
 });
 
-Route::controller(AboutUsController::class)->group(function () {
+Route::controller(AboutUsController::class)->group(function () {    
    Route::get('who-we-are','WhoWeAre')->name('who-we-are');  
    Route::get('our-vision-mission','OurVissionMission');
    Route::get('director-message','DirecterMessage');
    Route::get('why-choose-us','WhyChooseUs');
+   Route::get('accreditations-affiliations','AccreditationsAffiliations');
 });
 
 Route::controller(StudentSupportController::class)->group(function () {

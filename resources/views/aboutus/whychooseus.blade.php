@@ -206,6 +206,6 @@
 
         /* Media Query End*/
     </style>
-    @endsections
+    @endsection
     <x-Footer />
 </x-DefaultLayout>

@@ -108,14 +108,16 @@
                             <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Industry-Oriented Courses</p>
                             <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Experienced Faculty</p>
                             <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Practical Training</p>
-                            <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Placement Assistance</p>
-                            <button class="web-btn-3 shadow-sm font-500 mt-lg-4  mt-2 fze py-2 px-4 mb-lg-0 mb-2 rounded-pill">View More</button>
+                            <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Placement Assistance</p>                            
                         </div>
                         <div class="col-md-6 main-font mb-4">
                             <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Affordable Fees</p>
                             <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Courses Offered</p>
                             <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Certifications & Accreditation</p>
                             <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Flexible Learning Options</p>
+                        </div>
+                        <div class="col-md-12">
+                        <button class="web-btn-3 shadow-sm font-500 mt-lg-4  mt-2 fze py-2 px-4 mb-lg-0 mb-2 rounded-pill">View More</button>
                         </div>
                     </div>
                 </div>

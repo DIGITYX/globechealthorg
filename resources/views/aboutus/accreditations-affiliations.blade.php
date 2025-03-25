@@ -43,7 +43,7 @@
                             <h1>$50M</h1>
                             <p>Successful story</p>
                         </div>
-                        <button class="btn btn-primary rounded" type="button">Button</button>
+                        <a class="btn btn-primary rounded" href="javascript:void(0)">view More</a>
                     </div>
                 </div>
             </div>

@@ -75,12 +75,14 @@
                     </div>
                 </div>
             </div>
-            <div>
-                <h1>Our Affiliations</h1>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!
-            </div>
-            <div>
-                <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="">
+            <div class="row">
+                <div class="col-md-6">
+                    <h1>Our Affiliations</h1>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!
+                </div>
+                <div class="col-md-6">
+                    <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="">
+                </div>
             </div>
         </div>
     </div>

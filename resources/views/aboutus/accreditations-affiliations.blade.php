@@ -17,7 +17,7 @@
     </main>
     {{--Accreditations and Affiliations End--}}
     {{--Accreditations and Affiliations Info Start--}}
-    <section id="Accreditations and Affiliations Info Start">
+    <section id="accreditations-affiliations-info">
         <div class="container-fluid">
             <div class="row">
                 <div class="col-md-6">
@@ -47,6 +47,14 @@
         }
 
         /*Accreditations and Affiliations Start End*/
+
+        /*Accreditations and Affiliations Info Start css*/
+        #accreditations-affiliations-info .row-img {
+            width: 70vh;
+            height: 45vh;
+        }
+
+        /*Accreditations and Affiliations Info End css*/
     </style>
     @endsection
 

@@ -81,38 +81,45 @@
                     <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!
                 </div>
                 <div class="col-md-6">
-                    <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="">
+                    <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="" class="product-img"
+                        </div>
                 </div>
             </div>
         </div>
-    </div>
-    {{--Accreditations and Affiliations Product End--}}
+        {{--Accreditations and Affiliations Product End--}}
 
 
-    @section('extracss')
-    <style>
-        /*Accreditations and Affiliations Start Css*/
-        #accreditations-affiliations {
-            height: 100vh;
-        }
+        @section('extracss')
+        <style>
+            /*Accreditations and Affiliations Start Css*/
+            #accreditations-affiliations {
+                height: 100vh;
+            }
 
-        #accreditations-affiliations .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/group-businesspeople-working-graph-office_23-2147838537.jpg?t=st=1742895466~exp=1742899066~hmac=76776bd416fa29e5b57ccacc8ad2bf5bf22161cb9241f1636d5c1fb286523637&w=740");
-            background-size: cover;
-            background-repeat: no-repeat;
-        }
+            #accreditations-affiliations .container-fluid {
+                background-image: url("https://img.freepik.com/free-photo/group-businesspeople-working-graph-office_23-2147838537.jpg?t=st=1742895466~exp=1742899066~hmac=76776bd416fa29e5b57ccacc8ad2bf5bf22161cb9241f1636d5c1fb286523637&w=740");
+                background-size: cover;
+                background-repeat: no-repeat;
+            }
 
-        /*Accreditations and Affiliations Start End*/
+            /*Accreditations and Affiliations Start End*/
 
-        /*Accreditations and Affiliations Info Start css*/
-        #accreditations-affiliations-info .row-img {
-            width: 70vh;
-            height: 45vh;
-        }
+            /*Accreditations and Affiliations Info Start css*/
+            #accreditations-affiliations-info .row-img {
+                width: 70vh;
+                height: 45vh;
+            }
 
-        /*Accreditations and Affiliations Info End css*/
-    </style>
-    @endsection
+            /*Accreditations and Affiliations Info End css*/
+            /* Accreditations and Affiliations Product */
+            #accreditations-affiliations-product .product-img {
+                width: 60vh;
+                height: 40vh;
+            }
 
-    <x-Footer />
+            /* accreditations-affiliations-product */
+        </style>
+        @endsection
+
+        <x-Footer />
 </x-DefaultLayout>

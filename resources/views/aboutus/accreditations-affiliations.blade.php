@@ -65,13 +65,13 @@
             <div class="d-flex justify-content-center align-items-center py-3">
                 <div class="card rounded-pill shadow-sm border-0 fze">
                     <div class="card-body d-flex justify-content-center align-items-center" >
-                        <button class="btn rounded-pill fze">Button</button>
-                        <button class="btn rounded-pill fze">Button</button>
-                        <button class="btn rounded-pill fze">Button</button>
-                        <button class="btn rounded-pill fze">Button</button>
-                        <button class="btn rounded-pill fze">Button</button>
-                        <button class="btn rounded-pill fze">Button</button>
-                        <button class="btn rounded-pill fze">Button</button>
+                        <button class="btn rounded-pill fze shadow-sm">Button</button>
+                        <button class="btn rounded-pill fze shadow-sm">Button</button>
+                        <button class="btn rounded-pill fze shadow-sm">Button</button>
+                        <button class="btn rounded-pill fze shadow-sm">Button</button>
+                        <button class="btn rounded-pill fze shadow-sm">Button</button>
+                        <button class="btn rounded-pill fze shadow-sm">Button</button>
+                        <button class="btn rounded-pill fze shadow-sm">Button</button>
                     </div>
                 </div>
             </div>

@@ -43,7 +43,12 @@
                             <h1>$50M</h1>
                             <p>Successful story</p>
                         </div>
-                        <a class="btn btn-primary rounded-pill" href="javascript:void(0)">view More</a>
+                        <div class="col-md-4">
+                            <a class="btn web-btn-3 rounded-pill text-capitalize d-flex align-items-center" href="javascript:void(0)">
+                                view more
+                                <i class="fa-solid fa-arrow-right-long p-0"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>

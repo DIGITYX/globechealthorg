@@ -12,10 +12,10 @@
     @section('extracss')
     <style>
         /*Accreditations and Affiliations Start Css*/
-        #accreditations-affiliation{
+        #accreditations-affiliations{
             height: 100vh;
         }
-        #accreditations-affiliationsn .container-fluid {
+        #accreditations-affiliationsns .container-fluid {
             background-image: url("https://img.freepik.com/free-photo/portrait-smiling-male-female-businesspeople_23-2147826615.jpg?t=st=1742892104~exp=1742895704~hmac=46b242d5f6fe96a92a93322ac76a7dc71974b20be53d51ac9174ea5a0f711f9a&w=996");
             background-size: cover;
             background-repeat: no-repeat;

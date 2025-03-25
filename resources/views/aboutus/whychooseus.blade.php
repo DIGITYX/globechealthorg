@@ -205,7 +205,10 @@
             #why-choose-us-product h2{
                 font-size: 3vh;
             }
+            #why-choose-us-product .product-img{
+                width: 100%;
         }
+    }
 
         /* Media Query End*/
     </style>

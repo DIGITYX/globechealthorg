@@ -66,12 +66,12 @@
                 <div class="card rounded-pill shadow-sm border-0 fze">
                     <div class="card-body d-flex justify-content-center align-items-center">
                         <button class="btn rounded-pill fze shadow-sm me-2">Button</button>
-                        <button class="btn rounded-pill fze shadow-sm ms-2">Button</button>
-                        <button class="btn rounded-pill fze shadow-sm me-2">Button</button>
-                        <button class="btn rounded-pill fze shadow-sm ms-2">Button</button>
-                        <button class="btn rounded-pill fze shadow-sm me-2">Button</button>
-                        <button class="btn rounded-pill fze shadow-sm ms-2">Button</button>
-                        <button class="btn rounded-pill fze shadow-sm me-2">Button</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
                     </div>
                 </div>
             </div>

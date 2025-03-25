@@ -2,8 +2,8 @@
     <x-Navbar />
     {{--Accreditations and Affiliations Start--}}
     <main id="accreditations-affiliations">
-        <div class="container-fluid h-100">
-            <div class="d-flex justify-content-center align-items-center">
+        <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
+            <div>
                 <h1>Accreditations and Affiliations</h1>
             </div>
         </div>

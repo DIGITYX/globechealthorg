@@ -117,7 +117,7 @@
                             <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Flexible Learning Options</p>
                         </div>
                         <div class="col-md-12">
-                        <button class="web-btn-3 shadow-sm font-500 mt-lg-0  mt-2 fze py-2 px-4 mb-lg-0 mb-2 rounded-pill">View More</button>
+                        <button class="web-btn-3 shadow-sm font-500 mt-lg-0  mt-1 fze py-2 px-4 mb-lg-0 mb-2 rounded-pill">View More</button>
                         </div>
                     </div>
                 </div>

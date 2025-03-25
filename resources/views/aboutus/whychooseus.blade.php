@@ -103,7 +103,7 @@
                     <p class="text-center fze-3 fw-bold" style="color: #FBD13A;">Why Choose Us</p>
                     <p class="main-font mb-3 px-lg-0 px-3 fze">Our industry-aligned courses, led by experienced healthcare professionals, combine practical training, career guidance, and affordable education. With hands-on learning, clinical internships, and diverse healthcare programs, we prepare students for successful careers in the medical field.
                     </p>
-                    <div class="row mb-4">
+                    <div class="row mb-4 ps-lg-0 ps-3">
                         <div class="col-md-6 main-font">
                             <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Industry-Oriented Courses</p>
                             <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Experienced Faculty</p>

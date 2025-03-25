@@ -59,8 +59,8 @@
     <div id="accreditations-affiliations-product">
         <div class="container-fluid" style="background-color: #F9EFC8;">
             <div class="text-center main-font">
-                <button class="rounded-pill shadow-sm border-0 my-3">Button</button>
-                <h1>Our Affiliations</h1>
+            <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
+            <h1>Our Affiliations</h1>
             </div>
             <div class="d-flex justify-content-center align-items-center py-3">
                 <div class="card rounded-pill shadow-sm border-0 fze">

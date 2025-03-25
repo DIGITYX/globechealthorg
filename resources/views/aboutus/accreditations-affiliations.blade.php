@@ -19,7 +19,7 @@
     {{--Accreditations and Affiliations Info Start--}}
     <section id="accreditations-affiliations-info">
         <div class="container-fluid">
-            <div class="row mt-4">
+            <div class="row m-4">
                 <div class="col-md-6">
                     <img src="https://img.freepik.com/free-photo/people-writing-new-project_23-2147656739.jpg?t=st=1742896784~exp=1742900384~hmac=f5808f9caad2ecbdf1f43055cbea5f068868fa7d69bc06f18a1edd30c675522a&w=996" alt="accre-img" class="row-img">
                 </div>

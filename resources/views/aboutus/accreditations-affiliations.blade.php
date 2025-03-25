@@ -59,11 +59,10 @@
     <div id="accreditations-affiliations-product">
         <div class="container-fluid">
             <div>
-                <button></button>
                 <h1>Our Affiliations</h1>
             </div>
             <div>
-            <button class="btn rounded-pill">Button</button>
+                <button class="btn rounded-pill">Button</button>
             </div>
         </div>
     </div>

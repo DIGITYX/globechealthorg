@@ -109,7 +109,7 @@
                             <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Experienced Faculty</p>
                             <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Practical Training</p>
                             <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Placement Assistance</p>
-                            <button class="web-btn-3 shadow-sm font-500 mt-lg-4  mt-3 fze py-2 px-4 rounded-pill">View More</button>
+                            <button class="web-btn-3 shadow-sm font-500 mt-lg-4  mt-2 fze py-2 px-4 mb-lg-0 mb-2 rounded-pill">View More</button>
                         </div>
                         <div class="col-md-6 main-font mb-4">
                             <p class="fze text-capitalize"><i class="fa-solid fa-circle me-2"></i>Affordable Fees</p>

@@ -99,7 +99,7 @@
             }
 
             #accreditations-affiliations .container-fluid {
-                background-image: url("https://img.freepik.com/free-photo/group-businesspeople-working-graph-office_23-2147838537.jpg?t=st=1742895466~exp=1742899066~hmac=76776bd416fa29e5b57ccacc8ad2bf5bf22161cb9241f1636d5c1fb286523637&w=740");
+                background-image: url("https://cdn.pixabay.com/photo/2015/01/09/11/08/startup-594090_1280.jpg");
                 background-size: cover;
                 background-repeat: no-repeat;
             }

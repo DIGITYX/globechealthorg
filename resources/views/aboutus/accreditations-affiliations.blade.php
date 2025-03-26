@@ -97,14 +97,8 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             let buttons = document.querySelectorAll('#accreditations-affiliations-product .card-body button');
-
-            
-                let cardbodyhtml = buttons[3].innerText;
-                console.log(cardbodyhtml);
-           
-                console.log("Less than 4 buttons found.");
-          
-
+            let cardbodyhtml = buttons[3].innerText;
+            console.log(cardbodyhtml);
         })
     </script>
     @endsection

@@ -125,7 +125,7 @@
             @media (max-width: 576px) {
                 #accreditations-affiliations h1 {
                     font-size: 3vh !important;
-                    padding-top: 10vh;
+                    padding-top: 10vh !important;
                 }
 
                 #accreditations-affiliations .container-fluid {

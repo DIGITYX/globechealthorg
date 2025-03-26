@@ -77,7 +77,7 @@
             </div>
             <div class="container pb-5 px-3 py-2">
                 <div class="row shadow-sm mt-2" style="background-color: #Fff;">
-                    <div class="col-md-6">
+                    <div class="col-md-6 pt-4 ps-4">
                         <div>
                             <h1 class="main-font fw-bold fze-5">Our Affiliations</h1>
                             <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad  est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!</p>

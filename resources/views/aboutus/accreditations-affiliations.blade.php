@@ -136,6 +136,9 @@
                 #accreditations-affiliations-info .row-img {
                     width: 100%;
                 }
+                #accreditations-affiliations-info  .row .col-md-4 p{
+                    text-align: center;
+                }
             }
         </style>
         @endsection

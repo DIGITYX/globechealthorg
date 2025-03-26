@@ -97,8 +97,8 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             let buttons = document.querySelectorAll('#accreditations-affiliations-product .card-body button');
-            let cardbodyhtml = buttons[3].innerText;
-            console.log(cardbodyhtml);
+            let cardbodyhtml = buttons[3].style.backgroundColor = '#7a0202';
+            // console.log(cardbodyhtml);
         })
     </script>
     @endsection

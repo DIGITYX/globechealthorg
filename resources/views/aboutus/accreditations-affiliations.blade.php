@@ -123,8 +123,14 @@
             /* accreditations-affiliations-product End css*/
             /* Media Query */
             @media (max-width: 576px) {
-                #accreditations-affiliations h1{
+                #accreditations-affiliations h1 {
                     font-size: 3vh !important;
+                }
+
+                #accreditations-affiliations .container-fluid {
+                    background-image: url("https://cdn.pixabay.com/photo/2015/01/09/11/08/startup-594090_1280.jpg");
+                    background-size: cover;
+                    background-repeat: no-repeat;
                 }
             }
         </style>

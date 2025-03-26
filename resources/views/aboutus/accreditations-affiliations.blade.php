@@ -44,9 +44,9 @@
                             <p class="main-font text-center">Successful story</p>
                         </div>
                         <div class="col-md-4 my-3">
-                            <a class="btn web-btn-3 rounded-pill fze justify-content-between  text-capitalize d-flex align-items-center" href="javascript:void(0)">
+                            <a class="btn web-btn-3 rounded-pill fze text-capitalize d-flex align-items-center" href="javascript:void(0)">
                                 view more
-                                <i class="fa-solid fa-arrow-right-long p-0"></i>
+                                <i class="fa-solid fa-arrow-right-long"></i>
                             </a>
                         </div>
                     </div>

@@ -76,7 +76,7 @@
                 </div>
             </div>
             <div class="container pb-5 px-3 py-2">
-                <div class="row align-items-center shadow-sm mt-2" style="background-color: #Fff;">
+                <div class="row shadow-sm mt-2" style="background-color: #Fff;">
                     <div class="col-md-6 px-3 py-2">
                         <div>
                             <h1 class="main-font fw-bold fze-5">Our Affiliations</h1>

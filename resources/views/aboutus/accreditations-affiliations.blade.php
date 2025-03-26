@@ -59,7 +59,7 @@
     <div id="accreditations-affiliations-product">
         <div class="container-fluid" style="background-color: #F9EFC8;">
             <div class="text-center main-font">
-                <button class="btn rounded-pill fze shadow-sm my-2">Button</button>
+                <button class="btn rounded-pill fze shadow-sm my-2 pt-3">Button</button>
                 <h1>Our Affiliations</h1>
             </div>
             <div class="d-flex justify-content-center align-items-center py-3">
@@ -76,7 +76,7 @@
                 </div>
             </div>
             <div class="container">
-                <div class="row d-flex justify-content-center align-items-center py-3">
+                <div class="row d-flex justify-content-center align-items-center py-4">
                     <div class="col-md-6" style="background-color:rgb(249, 239, 200);">
                         <h1 class="main-font fw-bold fze-5">Our Affiliations</h1>
                         <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. <br> Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad <br> est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!

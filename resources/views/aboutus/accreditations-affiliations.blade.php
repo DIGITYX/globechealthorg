@@ -79,7 +79,7 @@
                 <div class="row d-flex justify-content-center align-items-center py-4">
                     <div class="col-md-6 text-shadow" style="background-color:rgb(240, 240, 240);">
                         <h1 class="main-font fw-bold fze-5">Our Affiliations</h1>
-                        <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. <br> Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad <br> est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!
+                        <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. <br> Commodi eos natus, beatae amet ex sit <br> culpa minus dolores sapiente animi ad <br> est ea consequatur sint, quisquam veritatis <br> dolorem? Minima, enim!
                     </div>
                     <div class="col-md-6">
                         <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="" class="product-img">                

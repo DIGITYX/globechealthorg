@@ -99,8 +99,10 @@
         // console.log(cardbodyhtml);
 
         $(document).ready(function(){
-            let cardbodyhtml = $('#accreditations-affiliations-product .card-body').html();
-            console.log(cardbodyhtml);
+            let cardbodyhtml = $('#accreditations-affiliations-product .card-body').eq(3).css({
+                'background-color': 'red',
+                'color': 'white'
+            });
         });
     </script>
     @endsection

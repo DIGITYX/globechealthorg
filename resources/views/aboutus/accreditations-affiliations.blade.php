@@ -95,8 +95,13 @@
 
     @section('extrajs')
     <script>
-        let cardbodyhtml = document.querySelectorAll('#accreditations-affiliations-product .card-body').innerHTML;
-        console.log(cardbodyhtml);
+        // let cardbodyhtml = document.querySelectorAll('#accreditations-affiliations-product .card-body').innerHTML;
+        // console.log(cardbodyhtml);
+
+        $(document).ready(function(){
+            let cardbodyhtml = $('#accreditations-affiliations-product .card-body').html();
+            console.log(cardbodyhtml);
+        });
     </script>
     @endsection
 

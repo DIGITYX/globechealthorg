@@ -147,7 +147,7 @@
                 }
 
                 #accreditations-affiliations-product .product-img {
-                    height: 35vh;
+                    height: 33vh;
                 }
             }
         </style>

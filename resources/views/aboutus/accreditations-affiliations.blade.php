@@ -78,11 +78,13 @@
             <div class="container pb-5">
                 <div class="row align-items-center shadow-sm mt-2" style="background-color: #Fff;">
                     <div class="col-md-6 d-flex justify-content-center align-items-center">
-                        <h1 class="main-font fw-bold fze-5">Our Affiliations</h1>
-                        <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. <br> Commodi eos natus, beatae amet ex sit <br> culpa minus dolores sapiente animi ad <br> est ea consequatur sint, quisquam veritatis <br> dolorem? Minima, enim!
+                        <div>
+                            <h1 class="main-font fw-bold fze-5">Our Affiliations</h1>
+                            <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. <br> Commodi eos natus, beatae amet ex sit <br> culpa minus dolores sapiente animi ad <br> est ea consequatur sint, quisquam veritatis <br> dolorem? Minima, enim!</p>
+                        </div>
                     </div>
                     <div class="col-md-6">
-                        <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="" class="product-img">                
+                        <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="" class="product-img">
                     </div>
                 </div>
             </div>
@@ -95,6 +97,7 @@
             #accreditations-affiliations {
                 height: 100vh;
             }
+
             #accreditations-affiliations .container-fluid {
                 background-image: url("https://img.freepik.com/free-photo/group-businesspeople-working-graph-office_23-2147838537.jpg?t=st=1742895466~exp=1742899066~hmac=76776bd416fa29e5b57ccacc8ad2bf5bf22161cb9241f1636d5c1fb286523637&w=740");
                 background-size: cover;

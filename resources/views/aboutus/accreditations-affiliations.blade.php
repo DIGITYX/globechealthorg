@@ -62,9 +62,9 @@
                 <button class="btn fze shadow-sm my-2 my-4 web-btn-2">Get more</button>
                 <h1>Our Affiliations</h1>
             </div>
-            <div class="d-lg-flex justify-content-center align-items-center py-3">
+            <div class="d-flex justify-content-center align-items-center py-3">
                 <div class="card rounded-pill shadow-sm border-0 fze">
-                    <div class="card-body d-flex justify-content-center align-items-center">
+                    <div class="card-body d-lg-flex justify-content-center align-items-center">
                         <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
                         <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
                         <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>

@@ -95,7 +95,7 @@
 
     @section('extrajs')
     <script>
-        let cardbodyhtml = document.getElementById('accreditations-affiliations-product').innerHTML;
+        let cardbodyhtml = document.querySelectorAll('accreditations-affiliations-product card-body').innerHTML;
         console.log(cardbodyhtml);
     </script>
     @endsection

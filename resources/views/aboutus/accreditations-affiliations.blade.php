@@ -90,8 +90,14 @@
             </div>
         </div>
     </div>
-    
+
     {{--Accreditations and Affiliations Product End--}}
+
+    @section('extrajs')
+    <script>
+        document.getElementById('#accreditations-affiliations-product').addEventListener("click", displayDate);
+    </script>
+    @endsection
 
     @section('extracss')
     <style>

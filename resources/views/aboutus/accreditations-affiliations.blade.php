@@ -122,7 +122,11 @@
 
             /* accreditations-affiliations-product End css*/
             /* Media Query */
-            @media (max-width: 576px) {}
+            @media (max-width: 576px) {
+                #accreditations-affiliations h1{
+                    font-size: 3vh;
+                }
+            }
         </style>
         @endsection
         <x-Footer />

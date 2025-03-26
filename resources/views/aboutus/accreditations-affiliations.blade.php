@@ -89,13 +89,45 @@
                 </div>
             </div>
         </div>
-        {{--Accreditations and Affiliations Product End--}}
+    </div>
+    </div>
+    {{--Accreditations and Affiliations Product End--}}
 
-        @section('extracss')
-        <style>
-            /*Accreditations and Affiliations Start Css*/
-            #accreditations-affiliations {
-                height: 100vh;
+    @section('extracss')
+    <style>
+        /*Accreditations and Affiliations Start Css*/
+        #accreditations-affiliations {
+            height: 100vh;
+        }
+
+        #accreditations-affiliations .container-fluid {
+            background-image: url("https://cdn.pixabay.com/photo/2015/01/09/11/08/startup-594090_1280.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        /*Accreditations and Affiliations Start End*/
+
+        /*Accreditations and Affiliations Info Start css*/
+        #accreditations-affiliations-info .row-img {
+            width: 100%;
+            height: 45vh;
+        }
+
+        /*Accreditations and Affiliations Info End css*/
+
+        /* Accreditations and Affiliations Product start css*/
+        #accreditations-affiliations-product .product-img {
+            width: 100%;
+            height: 40vh;
+        }
+
+        /* accreditations-affiliations-product End css*/
+        /* Media Query */
+        @media (max-width: 576px) {
+            #accreditations-affiliations h1 {
+                font-size: 3vh !important;
+                padding-top: 30vh !important;
             }
 
             #accreditations-affiliations .container-fluid {
@@ -104,57 +136,28 @@
                 background-repeat: no-repeat;
             }
 
-            /*Accreditations and Affiliations Start End*/
-
-            /*Accreditations and Affiliations Info Start css*/
             #accreditations-affiliations-info .row-img {
                 width: 100%;
-                height: 45vh;
+                height: 35vh !important;
             }
 
-            /*Accreditations and Affiliations Info End css*/
+            #accreditations-affiliations-info .row .col-md-4 p {
+                text-align: center;
+            }
 
-            /* Accreditations and Affiliations Product start css*/
+            #accreditations-affiliations-product .fze-4 {
+                font-size: 3vh;
+            }
+
             #accreditations-affiliations-product .product-img {
-                width: 100%;
-                height: 40vh;
+                height: 33vh;
             }
 
-            /* accreditations-affiliations-product End css*/
-            /* Media Query */
-            @media (max-width: 576px) {
-                #accreditations-affiliations h1 {
-                    font-size: 3vh !important;
-                    padding-top: 30vh !important;
-                }
-
-                #accreditations-affiliations .container-fluid {
-                    background-image: url("https://cdn.pixabay.com/photo/2015/01/09/11/08/startup-594090_1280.jpg");
-                    background-size: cover;
-                    background-repeat: no-repeat;
-                }
-
-                #accreditations-affiliations-info .row-img {
-                    width: 100%;
-                    height: 35vh !important;
-                }
-
-                #accreditations-affiliations-info .row .col-md-4 p {
-                    text-align: center;
-                }
-
-                #accreditations-affiliations-product .fze-4 {
-                    font-size: 3vh;
-                }
-
-                #accreditations-affiliations-product .product-img {
-                    height: 33vh;
-                }
-                #accreditations-affiliations-product .border-0{
-                    overflow-x: scroll;
-                }
+            #accreditations-affiliations-product .border-0 {
+                overflow-x: scroll;
             }
-        </style>
-        @endsection
-        <x-Footer />
+        }
+    </style>
+    @endsection
+    <x-Footer />
 </x-DefaultLayout>

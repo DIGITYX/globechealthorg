@@ -4,7 +4,7 @@
     <main id="accreditations-affiliations">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div>
-                <h1 class="main-font fw-bold text-uppercase ps-lg-0 ps-4" style="text-shadow: 2px 2px  #7a02028a; font-size: 9vh;">Accreditations and<br>
+                <h1 class="main-font fw-bold text-uppercase ms-lg-0 ms-4" style="text-shadow: 2px 2px  #7a02028a; font-size: 9vh;">Accreditations and<br>
                     <center>
                         Affiliations
                     </center>

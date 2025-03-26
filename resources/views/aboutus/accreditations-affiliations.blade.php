@@ -132,6 +132,10 @@
                     background-size: cover;
                     background-repeat: no-repeat;
                 }
+
+                #accreditations-affiliations-info .row-img {
+                    width: 100%;
+                }
             }
         </style>
         @endsection

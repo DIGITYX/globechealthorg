@@ -2,9 +2,9 @@
     <x-Navbar />
     {{--Accreditations and Affiliations Start--}}
     <main id="accreditations-affiliations">
-        <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
+        <div class="container-fluid h-100 d-flex justify-content-center align-items-center  ms-lg-0 ms-4">
             <div>
-                <h1 class="main-font fw-bold text-uppercase ms-lg-0 ms-4" style="text-shadow: 2px 2px  #7a02028a; font-size: 9vh;">Accreditations and<br>
+                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  #7a02028a; font-size: 9vh;">Accreditations and<br>
                     <center>
                         Affiliations
                     </center>

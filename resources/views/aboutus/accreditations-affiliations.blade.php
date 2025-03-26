@@ -75,9 +75,9 @@
                     </div>
                 </div>
             </div>
-            <div class="container" style="background-color:rgb(240, 240, 240);>
+            <div class="container">
                 <div class="row d-flex justify-content-center align-items-center py-4">
-                    <div class="col-md-6 text-shadow">
+                    <div class="col-md-6 text-shadow" style="background-color:rgb(240, 240, 240);">
                         <h1 class="main-font fw-bold fze-5">Our Affiliations</h1>
                         <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. <br> Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad <br> est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!
                     </div>

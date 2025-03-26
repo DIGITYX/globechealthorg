@@ -96,8 +96,9 @@
     @section('extrajs')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            let cardbodyhtml = document.querySelector('#accreditations-affiliations-product .card-body button[3]').innerText;
-            console.log(cardbodyhtml);
+            let cardbodyhtml = document.querySelector('#accreditations-affiliations-product .card-body button').innerText;
+            let cardbodyhtml23 = buttons[3].innerText;
+            console.log(cardbodyhtml23);
         })
     </script>
     @endsection

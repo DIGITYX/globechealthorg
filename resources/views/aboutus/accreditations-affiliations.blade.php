@@ -64,7 +64,7 @@
             </div>
             <div class="d-flex justify-content-center align-items-center py-3">
                 <div class="card rounded-lg-pill shadow-sm border-0 fze">
-                    <div class="card-body d-lg-flex justify-content-center align-items-center">
+                    <div class="card-body d-flex justify-content-center align-items-center">
                         <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
                         <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
                         <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
@@ -108,7 +108,7 @@
 
             /*Accreditations and Affiliations Info Start css*/
             #accreditations-affiliations-info .row-img {
-                width: 70vh;
+                width: 100%;
                 height: 45vh;
             }
 
@@ -149,6 +149,9 @@
 
                 #accreditations-affiliations-product .product-img {
                     height: 33vh;
+                }
+                #accreditations-affiliations-product .border-0{
+                    overflow-x: scroll;
                 }
             }
         </style>

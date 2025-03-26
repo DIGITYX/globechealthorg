@@ -124,7 +124,7 @@
             /* Media Query */
             @media (max-width: 576px) {
                 #accreditations-affiliations h1{
-                    font-size: 3vh;
+                    font-size: 3vh !important;
                 }
             }
         </style>

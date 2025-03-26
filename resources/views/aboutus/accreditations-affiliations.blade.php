@@ -90,7 +90,7 @@
             </div>
         </div>
     </div>
-    </div>
+    
     {{--Accreditations and Affiliations Product End--}}
 
     @section('extracss')

@@ -75,7 +75,7 @@
                     </div>
                 </div>
             </div>
-            <div class="container pb-5 px-5">
+            <div class="container pb-5 px-3 py-2">
                 <div class="row align-items-center shadow-sm mt-2" style="background-color: #Fff;">
                     <div class="col-md-6 d-flex justify-content-center align-items-center">
                         <div>

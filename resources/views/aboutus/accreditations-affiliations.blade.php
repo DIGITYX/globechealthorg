@@ -99,7 +99,7 @@
         // console.log(cardbodyhtml);
 
         $(document).ready(function(){
-            let cardbodyhtml = $('#accreditations-affiliations-product .card-body').eq(3).css({
+            let cardbodyhtml = $('#accreditations-affiliations-product .card-body').find('button').eq(3).css({
                 'background-color': 'red',
                 'color': 'white'
             });

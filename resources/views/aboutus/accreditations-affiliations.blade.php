@@ -58,7 +58,7 @@
     {{--Accreditations and Affiliations Product Start--}}
     <div id="accreditations-affiliations-product">
         <div class="container-fluid">
-            <div class="text-center main-font">
+            <div class="text-center main-font" style="background-color: #F9EFC8;">
                 <button class="btn fze shadow-sm my-2 my-4" style="background-color: #F9EFC8;">Get more</button>
                 <h1>Our Affiliations</h1>
             </div>

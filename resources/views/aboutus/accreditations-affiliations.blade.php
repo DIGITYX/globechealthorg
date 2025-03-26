@@ -80,7 +80,7 @@
                     <div class="col-md-6 pt-5 px-3">
                         <div>
                             <h1 class="main-font fw-bold fze-4">Our Affiliations</h1>
-                            <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad  est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!</p>
+                            <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!</p>
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -114,15 +114,16 @@
 
             /*Accreditations and Affiliations Info End css*/
 
-            /* Accreditations and Affiliations Product */
+            /* Accreditations and Affiliations Product start css*/
             #accreditations-affiliations-product .product-img {
                 width: 100%;
                 height: 40vh;
             }
 
-            /* accreditations-affiliations-product */
+            /* accreditations-affiliations-product End css*/
+            /* Media Query */
+            @media (max-width: 576px) {}
         </style>
         @endsection
-
         <x-Footer />
 </x-DefaultLayout>

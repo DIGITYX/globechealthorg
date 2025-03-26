@@ -95,7 +95,10 @@
 
     @section('extrajs')
     <script>
-        document.getElementById('#accreditations-affiliations-product').addEventListener("click", displayDate);
+        document.addEventListener(DOMContentLoaded, function() {
+            let cardbodyhtml = document.querySelectorAll('#accreditations-affiliations-product .card-body').innerHTML
+            console.log(cardbodyhtml);
+        });
     </script>
     @endsection
 

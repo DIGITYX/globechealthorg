@@ -95,15 +95,10 @@
 
     @section('extrajs')
     <script>
-        // let cardbodyhtml = document.querySelectorAll('#accreditations-affiliations-product .card-body').innerHTML;
-        // console.log(cardbodyhtml);
-
-        $(document).ready(function(){
-            let cardbodyhtml = $('#accreditations-affiliations-product .card-body').find('button').eq(4).css({
-                'background-color': 'red',
-                'color': 'white'
-            });
-        });
+        document.addEventListener('DOMContentLoaded', function() {
+            let cardbodyhtml = document.querySelectorAll('#accreditations-affiliations-product .card-body').innerHTML;
+            console.log(cardbodyhtml);
+        })
     </script>
     @endsection
 

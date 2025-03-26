@@ -76,7 +76,7 @@
                 </div>
             </div>
             <div class="container">
-                <div class="row d-flex justify-content-center align-items-center py-4" style="background-color: #Fff;">
+                <div class="row d-flex justify-content-center align-items-center" style="background-color: #Fff;">
                     <div class="col-md-6 shadow-sm">
                         <h1 class="main-font fw-bold fze-5">Our Affiliations</h1>
                         <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. <br> Commodi eos natus, beatae amet ex sit <br> culpa minus dolores sapiente animi ad <br> est ea consequatur sint, quisquam veritatis <br> dolorem? Minima, enim!
@@ -113,7 +113,7 @@
 
             /* Accreditations and Affiliations Product */
             #accreditations-affiliations-product .product-img {
-                width: 60vh;
+                width: 100%;
                 height: 40vh;
             }
 

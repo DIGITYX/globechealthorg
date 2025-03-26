@@ -97,7 +97,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             let cardbodyhtml = document.querySelector('#accreditations-affiliations-product .card-body button').innerText;
-            let cardbodyhtml23 = cardbodyhtml[3].innerText;
+            let cardbodyhtml23 = cardbodyhtml[4].innerText;
             console.log(cardbodyhtml23);
         })
     </script>

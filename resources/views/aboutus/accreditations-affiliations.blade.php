@@ -186,7 +186,7 @@
                 });
             });
 
-            let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');
+            let OurAff = document.querySelector('#accreditations-affiliations-product .container-fluid .row');
             let colMd = OurAff.querySelectorAll('.col-md-6');
             colMd[0].style.display = "none";
             colMd[1].style.display = "none";

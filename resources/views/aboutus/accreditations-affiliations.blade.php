@@ -79,7 +79,7 @@
                 <div class="row shadow-sm mt-2" style="background-color: #Fff;">
                     <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
                         <div>
-                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">Our Affiliations</h1>
+                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">Our Affiliations 1st</h1>
                             <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!</p>
                         </div>
                     </div>
@@ -109,8 +109,8 @@
             buttons[3].classList.add('web-btn-3');
             let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');
             let colMd = OurAff.querySelectorAll('.col-md-6');
-            colMd[0].style.display = "none";
-            colMd[1].style.display = "none";
+            // colMd[0].style.display = "none";
+            // colMd[1].style.display = "none";
         })
     </script>
     @endsection

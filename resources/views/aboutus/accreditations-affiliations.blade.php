@@ -119,9 +119,8 @@
             });
             buttons.forEach(button => {
                 button.addEventListener('click', function() {
-                    button[0].addEventListener('click',function(){
-                        console.log("shruti");
-                    });
+
+                    console.log("shruti");
                 });
             });
             let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');

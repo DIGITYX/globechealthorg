@@ -157,16 +157,12 @@
             #accreditations-affiliations-info .col-md-6 h1 {
                 font-size: 3vh;
             }
-
-
             #accreditations-affiliations-product .fze-4 {
                 font-size: 3vh;
             }
-
             #accreditations-affiliations-product .product-img {
                 height: 33vh;
             }
-
             #accreditations-affiliations-product .border-0 {
                 overflow-x: scroll;
             }

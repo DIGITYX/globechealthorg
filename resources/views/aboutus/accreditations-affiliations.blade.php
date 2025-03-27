@@ -154,9 +154,13 @@
             #accreditations-affiliations-info .row .col-md-4 p {
                 text-align: center;
             }
+            #accreditations-affiliations-info .col-md-6 h1 {
+                font-size: 3vh;
+            }
+
 
             #accreditations-affiliations-product .fze-4 {
-                font-size: 2vh;
+                font-size: 3vh;
             }
 
             #accreditations-affiliations-product .product-img {

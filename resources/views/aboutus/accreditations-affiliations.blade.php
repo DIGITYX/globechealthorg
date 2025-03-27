@@ -120,7 +120,10 @@
             buttons.forEach(button => {
                 button.addEventListener('click', function() {
 
-                    console.log("shruti");
+                    let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');
+                    let colMd = OurAff.querySelectorAll('.col-md-6');
+                    colMd[0].style.display = "block";
+                    colMd[1].style.display = "block";
                 });
             });
             let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');

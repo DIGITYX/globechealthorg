@@ -107,8 +107,10 @@
         document.addEventListener('DOMContentLoaded', function() {
             let buttons = document.querySelectorAll('#accreditations-affiliations-product .card-body button');
             buttons[3].classList.add('web-btn-3');
-            buttons.addEventListener('click', function() {
-                this.classList.add('web-btn-2');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.classList.add('web-btn-2');
+                });
             });
 
             let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');

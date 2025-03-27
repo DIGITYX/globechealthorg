@@ -121,8 +121,8 @@
             let colMd = OurAff.querySelectorAll('.col-md-6');
 
             if (index === 0 || index === 1) {
-                colMd[0].style.display = "block";
-                colMd[1].style.display = "block";
+                colMd[0].style.display = "none";
+                colMd[1].style.display = "none";
             } else {
                 colMd[0].style.display = "none";
                 colMd[1].style.display = "none";

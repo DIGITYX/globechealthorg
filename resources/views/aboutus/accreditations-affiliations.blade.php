@@ -44,7 +44,7 @@
                             <p class="main-font text-center fze">Certification & Accreditation Bodies</p>
                         </div>
                         <div class="col-md-3 my-3">
-                            <a class="btn web-btn-3 rounded-pill fze py-3 text-capitalize d-flex align-items-center justify-content-between" href="javascript:void(0)">
+                            <a class="btn web-btn-3 rounded-pill fze py-2 text-capitalize d-flex align-items-center justify-content-between" href="javascript:void(0)">
                                 view more
                                 <i class="fa-solid fa-arrow-right-long bg-warning p-2 rounded-circle text-light"></i>
                             </a>

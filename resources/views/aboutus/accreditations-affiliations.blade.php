@@ -110,7 +110,7 @@
             let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');
             let OurButton = OurAff ? OurAff.querySelectorAll('.col-md-6') : [];
             if (OurButton.length > 4) {
-                OurButton[4].style.display = "none";
+                OurButton[0].style.display = "none";
             }
 
         })

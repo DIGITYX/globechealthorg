@@ -23,11 +23,11 @@
     {{--Accreditations and Affiliations Info Start--}}
     <section id="accreditations-affiliations-info">
         <div class="container-fluid d-flex justify-content-center align-items-center py-4">
-            <div class="row p-5 align-items-center" style="width: 85%;">
+            <div class="row p-lg-5 align-items-center" style="width: 85%;">
                 <div class="col-md-6">
                     <img src="https://img.freepik.com/free-photo/people-writing-new-project_23-2147656739.jpg?t=st=1742896784~exp=1742900384~hmac=f5808f9caad2ecbdf1f43055cbea5f068868fa7d69bc06f18a1edd30c675522a&w=996" alt="accre-img" class="row-img rounded-3">
                 </div>
-                <div class="col-md-6 pt-lg-0 pt-3 ps-5">
+                <div class="col-md-6 pt-lg-0 pt-3 ps-lg-5">
                     <h1 class="main-font fw-bold fze-4">Accreditations and Affiliations</h1>
                     <p class="main-font my-3 fze">Globe Allied Healthcare Skill Council (GAHSC) is a recognized and esteemed institution dedicated to providing high-quality healthcare skill education and training. Our council is affiliated with reputed organizations and holds accreditations from various recognized bodies to ensure that our programs meet industry standards and regulatory requirements.</p>
                     <div class="row pe-lg-0 pe-5">

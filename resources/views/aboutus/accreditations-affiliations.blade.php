@@ -122,25 +122,27 @@
                     let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');
                     let colMd = OurAff.querySelectorAll('.col-md-6');
 
-                    if (index === 0) {
-                        colMd[0].style.display = "block";
-                        colMd[1].style.display = "block";
+                    // Hide all columns first
+                    colMd.forEach(column => {
+                        column.style.display = "none";
+                    });
+
+                    // Calculate the starting index for columns
+                    let startIndex = index * 2;
+                    let endIndex = startIndex + 1;
+
+                    // Show the corresponding two columns
+                    if (startIndex < colMd.length && endIndex < colMd.length) {
+                        colMd[startIndex].style.display = "block";
+                        colMd[endIndex].style.display = "block";
+
+                        // Hide all other columns
                         let siblings = [...OurAff.children].filter(child =>
-                            child !== colMd[0] && child !== colMd[1]
+                            child !== colMd[startIndex] && child !== colMd[endIndex]
                         );
 
                         siblings.forEach(sibling => sibling.style.display = "none");
                     }
-                    if (index === 1) {
-                        colMd[2].style.display = "block";
-                        colMd[3].style.display = "block";
-                        let siblings = [...OurAff.children].filter(child =>
-                            child !== colMd[2] && child !== colMd[3]
-                        );
-
-                        siblings.forEach(sibling => sibling.style.display = "none");
-                    }
-
                 });
             });
 

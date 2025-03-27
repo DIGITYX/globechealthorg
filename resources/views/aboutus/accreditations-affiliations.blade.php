@@ -80,7 +80,7 @@
                     <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
                         <div>
                             <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">Our Affiliations 1st</h1>
-                            <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!</p>
+                            <p class="main-font fze">At Globe Allied Healthcare Skill Council (GAHSC), we take immense pride in shaping the careers of aspiring healthcare professionals. Our students, after completing their skill-based healthcare programs, have gone on to secure promising careers in hospitals, diagnostic centers, and medical institutions across India and abroad.</p>
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -88,8 +88,10 @@
                     </div>
                     <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
                         <div>
-                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">Our Affiliations 2nd</h1>
-                            <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!</p>
+                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅ National & International Recognition
+                            </h1>
+                            <p class="main-font fze">
+                                GAHSC is recognized by various national and international skill development councils, ensuring global acceptance of our certifications.</p>
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -97,8 +99,8 @@
                     </div>
                     <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
                         <div>
-                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">Our Affiliations 3rd</h1>
-                            <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!</p>
+                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅ Industry-Aligned Curriculum</h1>
+                            <p class="main-font fze">Our programs are structured in compliance with healthcare industry norms and regulations, offering students career-ready skills in medical and allied health fields.</p>
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -106,8 +108,8 @@
                     </div>
                     <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
                         <div>
-                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">Our Affiliations 4th</h1>
-                            <p class="main-font fze">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi eos natus, beatae amet ex sit culpa minus dolores sapiente animi ad est ea consequatur sint, quisquam veritatis dolorem? Minima, enim!</p>
+                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅ Certification & Accreditation Bodies</h1>
+                            <p class="main-font fze">ffiliated with Government & Private Skill Development Organizations Recognized under vocational and skill-based education initiatives Accredited by healthcare training and certification councils</p>
                         </div>
                     </div>
                     <div class="col-md-6">

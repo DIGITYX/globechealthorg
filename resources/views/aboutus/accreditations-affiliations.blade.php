@@ -29,7 +29,7 @@
                 </div>
                 <div class="col-md-6 pt-lg-0 pt-3 ps-5">
                     <h1 class="main-font fw-bold fze-4">Accreditations and Affiliations</h1>
-                    <p class="main-font my-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi sunt tempora ipsa in laudantium adipisci numquam dolores, quas illum, maxime quia voluptatum fugiat iusto quam ipsam beatae aperiam sed totam!</p>
+                    <p class="main-font my-3">Globe Allied Healthcare Skill Council (GAHSC) is a recognized and esteemed institution dedicated to providing high-quality healthcare skill education and training. Our council is affiliated with reputed organizations and holds accreditations from various recognized bodies to ensure that our programs meet industry standards and regulatory requirements.</p>
                     <div class="row pe-lg-0 pe-5">
                         <div class="col-md-4">
                             <h1 class="main-font text-center">98%</h1>

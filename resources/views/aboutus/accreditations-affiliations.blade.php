@@ -107,7 +107,7 @@
         document.addEventListener('DOMContentLoaded', function() {
             let buttons = document.querySelectorAll('#accreditations-affiliations-product .card-body button');
             buttons[3].classList.add('web-btn-3');
-            let OurAff = document.querySelectorAll('#accreditations-affiliations-product .contaier .row');
+            let OurAff = document.querySelectorAll('#accreditations-affiliations-product .container .row');
             let OurButton = OurAff.querySelectorAll('.col-md-6');
             OurButton[4].style.display = "none";
         })

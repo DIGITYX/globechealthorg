@@ -59,19 +59,19 @@
     <div id="accreditations-affiliations-product">
         <div class="container-fluid" style="background-color: #F9EFC8;">
             <div class="text-center main-font">
-                <button class="btn fze shadow-sm my-2 my-4 web-btn-2">Get more</button>
+                <button class="btn fze shadow-sm my-2 my-4 web-btn-2 bw-bold">Get more</button>
                 <h1>Our Affiliations</h1>
             </div>
             <div class="d-flex justify-content-center align-items-center py-3">
                 <div class="card rounded-pill shadow-sm border-0 fze">
                     <div class="card-body d-flex justify-content-center align-items-center">
-                        <button class="btn rounded-pill fze shadow-sm mx-2 test">Educational</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2">Hospitals</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2">Skill</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2">Healthcare</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2">Strong</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2"> Practical</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2">Industry</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold test">Educational</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold">Hospitals</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold">Skill</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold">Healthcare</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold">Strong</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold"> Practical</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold">Industry</button>
                     </div>
                 </div>
             </div>

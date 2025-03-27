@@ -147,8 +147,8 @@
             }
 
             #accreditations-affiliations-info .row-img {
-                width: 95%;
-                height: 45vh !important;
+                width: 100%;
+                height: 30vh !important;
             }
 
             #accreditations-affiliations-info .row .col-md-4 p {
@@ -156,7 +156,7 @@
             }
 
             #accreditations-affiliations-product .fze-4 {
-                font-size: 3vh;
+                font-size: 2vh;
             }
 
             #accreditations-affiliations-product .product-img {

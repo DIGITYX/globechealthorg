@@ -75,7 +75,7 @@
                     </div>
                 </div>
             </div>
-            <div class="container pb-5 px-3 py-2 w-75">
+            <div class="container-fluid w-75">
                 <div class="row shadow-sm mt-2" style="background-color: #Fff;">
                     <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
                         <div>

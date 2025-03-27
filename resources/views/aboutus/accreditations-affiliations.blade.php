@@ -128,10 +128,10 @@
                 });
             });
 
-            // let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');
-            // let colMd = OurAff.querySelectorAll('.col-md-6');
-            // colMd[0].style.display = "none";
-            // colMd[1].style.display = "none";
+            let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');
+            let colMd = OurAff.querySelectorAll('.col-md-6');
+            colMd[0].style.display = "none";
+            colMd[1].style.display = "none";
 
         })
     </script>

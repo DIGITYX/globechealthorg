@@ -105,35 +105,23 @@
     @section('extrajs')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            document.addEventListener('DOMContentLoaded', function () {
-    let buttons = document.querySelectorAll('#accreditations-affiliations-product .card-body button');
-    let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');
-    let colMd = OurAff.querySelectorAll('.col-md-6');
-
-    // Hide colMd[0] and colMd[1] by default
-    colMd[0].style.display = "none";
-    colMd[1].style.display = "none";
-
-    buttons.forEach((button, index) => {
-        button.addEventListener('click', function () {
-            // Remove 'web-btn-3' from all buttons except the clicked one
-            buttons.forEach(otherButton => {
-                otherButton.classList.remove('web-btn-3');
+            let buttons = document.querySelectorAll('#accreditations-affiliations-product .card-body button');
+            buttons[3].classList.add('web-btn-3');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    buttons.forEach(otherButton => {
+                        if (otherButton !== this) {
+                            otherButton.classList.remove('web-btn-3');
+                        }
+                    });
+                    this.classList.add('web-btn-3');
+                });
             });
-            this.classList.add('web-btn-3'); // Add class to the clicked button
-
-            // Show colMd[0] and colMd[1] only if first or second button is clicked
-            if (index === 0 || index === 1) {
-                colMd[0].style.display = "block";
-                colMd[1].style.display = "block";
-            } else {
-                colMd[0].style.display = "none";
-                colMd[1].style.display = "none";
-            }
-        });
-    });
-});
-
+            let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');
+            let colMd = OurAff.querySelectorAll('.col-md-6');
+            colMd[0].style.display = "none";
+            colMd[1].style.display = "none";
+        })
     </script>
     @endsection
 

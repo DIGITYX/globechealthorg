@@ -75,7 +75,7 @@
                     </div>
                 </div>
             </div>
-            <div class="container-fluid">
+            <div class="container-fluid d-flex justify-content-center align-items-center">
                 <div class="row shadow-sm mt-2 w-75" style="background-color: #Fff;">
                     <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
                         <div>

@@ -108,7 +108,7 @@
             let buttons = document.querySelectorAll('#accreditations-affiliations-product .card-body button');
             buttons[3].classList.add('web-btn-3');
             let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');
-            let colMd = document.querySelectorAll('.col-md-6');
+            let colMd = OurAff.querySelectorAll('.col-md-6');
             colMd[0].style.display = "none";
         })
     </script>

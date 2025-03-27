@@ -63,7 +63,7 @@
                 <h1 class="fze-4 text-capitalize fw-bold main-font">Our Affiliations</h1>
             </div>
             <div class="d-flex justify-content-center align-items-center py-3">
-                <div class="card rounded-pill shadow-sm border-0 fze">
+                <div class="card rounded-pill shadow-sm border-0 fze bg-danger-subtle">
                     <div class="card-body d-flex justify-content-center align-items-center">
                         <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold test">Educational</button>
                         <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold">Hospitals</button>

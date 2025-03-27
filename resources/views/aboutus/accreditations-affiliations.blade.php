@@ -66,12 +66,12 @@
                 <div class="card rounded-pill shadow-sm border border-danger fze bg-danger-subtle">
                     <div class="card-body d-flex justify-content-center align-items-center">
                         <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger">Educational</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font">Hospitals</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font">Skill</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font">Healthcare</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font">Strong</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font"> Practical</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font">Industry</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger">Hospitals</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger">Skill</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger">Healthcare</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger">Strong</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger"> Practical</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger">Industry</button>
                     </div>
                 </div>
             </div>

@@ -63,15 +63,15 @@
                 <h1 class="fze-4 text-capitalize fw-bold main-font">Our Affiliations</h1>
             </div>
             <div class="d-flex justify-content-center align-items-center py-4 mt-3 mb-5">
-                <div class="card rounded-pill shadow-sm border border-danger fze bg-danger-subtle">
+                <div class="card rounded-pill shadow-sm border border-danger fze bg-danger-subtle border-opacity-25">
                     <div class="card-body d-flex justify-content-center align-items-center">
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger border-opacity-25">Educational</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger border-opacity-25">Hospitals</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger border-opacity-25">Skill</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger border-opacity-25">Healthcare</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger border-opacity-25">Strong</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger border-opacity-25"> Practical</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger border-opacity-25">Industry</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger border-opacity-10">Educational</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger border-opacity-10">Hospitals</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger border-opacity-10">Skill</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger border-opacity-10">Healthcare</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger border-opacity-10">Strong</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger border-opacity-10"> Practical</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger border-opacity-10">Industry</button>
                     </div>
                 </div>
             </div>

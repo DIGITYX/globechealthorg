@@ -33,15 +33,15 @@
                     <div class="row pe-lg-0 pe-5">
                         <div class="col-md-4">
                             <h1 class="main-font text-center">98%</h1>
-                            <p class="main-font text-center">Successful story</p>
+                            <p class="main-font text-center">National & Global Recognition</p>
                         </div>
                         <div class="col-md-4">
                             <h1 class="main-font text-center">1M+</h1>
-                            <p class="main-font text-center">Successful story</p>
+                            <p class="main-font text-center">Industry-Aligned Curriculum</p>
                         </div>
                         <div class="col-md-4">
                             <h1 class="main-font text-center">$50M</h1>
-                            <p class="main-font text-center">Successful story</p>
+                            <p class="main-font text-center">Certification & Accreditation Bodies</p>
                         </div>
                         <div class="col-md-4 my-3">
                             <a class="btn web-btn-3 rounded-pill fze text-capitalize d-flex align-items-center text-btn" href="javascript:void(0)">

@@ -229,6 +229,10 @@
             height: 45vh;
         }
 
+        #accreditations-affiliations-info {
+            background-color:  #f9efc887;
+        }
+
         /*Accreditations and Affiliations Info End css*/
 
         /* Accreditations and Affiliations Product start css*/

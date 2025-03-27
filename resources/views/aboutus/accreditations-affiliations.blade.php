@@ -44,7 +44,7 @@
                             <p class="main-font text-center">Certification & Accreditation Bodies</p>
                         </div>
                         <div class="col-md-4 my-3">
-                            <a class="btn web-btn-3 rounded-pill fze text-capitalize d-flex align-items-center text-btn text-center" href="javascript:void(0)">
+                            <a class="btn web-btn-3 rounded-pill fze text-capitalize d-flex align-items-center text-btn" href="javascript:void(0)">
                                 view more
                                 <i class="fa-solid fa-arrow-right-long"></i>
                             </a>
@@ -59,7 +59,7 @@
     <div id="accreditations-affiliations-product">
         <div class="container-fluid" style="background-color: #F9EFC8;">
             <div class="text-center main-font">
-                <button class="btn fze shadow-sm my-2 my-4 web-btn-2 bw-bold">Get more</button>
+                <button class="btn fze shadow-sm my-2 my-4 web-btn-2">Get more</button>
                 <h1>Our Affiliations</h1>
             </div>
             <div class="d-flex justify-content-center align-items-center py-3">

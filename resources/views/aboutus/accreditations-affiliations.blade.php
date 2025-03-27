@@ -69,7 +69,7 @@
                         <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
                         <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
                         <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2">999</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
                         <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
                         <button class="btn rounded-pill fze shadow-sm mx-2">Button</button>
                     </div>
@@ -97,7 +97,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             let buttons = document.querySelectorAll('#accreditations-affiliations-product .card-body button');
-            let cardbodyhtml = buttons[3].style.backgroundColor = '#7a0202';
+            let cardbodyhtml = buttons[3].style.backgroundColor.color = '#7a0202';
             // console.log(cardbodyhtml);
         })
     </script>

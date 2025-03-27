@@ -118,7 +118,7 @@
                 });
             });
             buttons.forEach(button => {
-                button.addEventListener('click', function() {
+                button[0].addEventListener('click', function() {
                     let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');
                     let colMd = OurAff.querySelectorAll('.col-md-6');
                     colMd[0].style.display = "block";

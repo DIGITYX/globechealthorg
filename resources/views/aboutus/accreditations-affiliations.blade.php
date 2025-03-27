@@ -71,7 +71,7 @@
                         <button class="btn rounded-pill fze shadow-sm mx-2">Healthcare</button>
                         <button class="btn rounded-pill fze shadow-sm mx-2">Strong</button>
                         <button class="btn rounded-pill fze shadow-sm mx-2"> Practical</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2">7Industry-Relevant Training</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2">Industry</button>
                     </div>
                 </div>
             </div>

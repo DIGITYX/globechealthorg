@@ -30,7 +30,7 @@
                 <div class="col-md-6 pt-lg-0 pt-3 ps-5">
                     <h1 class="main-font fw-bold fze-4">Accreditations and Affiliations</h1>
                     <p class="main-font my-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi sunt tempora ipsa in laudantium adipisci numquam dolores, quas illum, maxime quia voluptatum fugiat iusto quam ipsam beatae aperiam sed totam!</p>
-                    <div class="row">
+                    <div class="row pe-lg-0 pe-5">
                         <div class="col-md-4">
                             <h1 class="main-font text-center">98%</h1>
                             <p class="main-font text-center">Successful story</p>
@@ -44,7 +44,7 @@
                             <p class="main-font text-center">Successful story</p>
                         </div>
                         <div class="col-md-4 my-3">
-                            <a class="btn web-btn-3 rounded-pill fze text-capitalize d-flex align-items-center" href="javascript:void(0)">
+                            <a class="btn web-btn-3 rounded-pill fze text-capitalize d-flex align-items-center text-btn" href="javascript:void(0)">
                                 view more
                                 <i class="fa-solid fa-arrow-right-long"></i>
                             </a>
@@ -156,6 +156,9 @@
             }
             #accreditations-affiliations-info .col-md-6 h1 {
                 font-size: 3vh;
+            }
+            #accreditations-affiliations-info .col-md-4 .text-btn {
+                text-align: center;
             }
             #accreditations-affiliations-product .fze-4 {
                 font-size: 3vh;

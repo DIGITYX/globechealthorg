@@ -117,7 +117,7 @@
                     </div>
                     <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
                         <div>
-                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">Educational Institutions & Universities</h1>
+                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅ Educational Institutions & Universities</h1>
                             <p class="main-font fze">We collaborate with reputed universities and educational institutions to offer certified programs in allied healthcare fields.
                             </p>
                         </div>
@@ -127,8 +127,17 @@
                     </div>
                     <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
                         <div>
-                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">Hospitals & Healthcare Centers</h1>
+                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅ Hospitals & Healthcare Centers</h1>
                             <p class="main-font fze">Our affiliations with leading hospitals and healthcare centers provide students with hands-on practical exposure and internships.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <img src="https://img.freepik.com/free-photo/businesspeople-standing-outside-office-building_107420-74307.jpg?t=st=1742908089~exp=1742911689~hmac=cb49bd10286f26bd2ace580babf52334f1c746d67565b5c9021fc58880c6d4da&w=996" alt="" class="product-img">
+                    </div>
+                    <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
+                        <div>
+                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅ Development & Training Partners</h1>
+                            <p class="main-font fze">GAHSC is associated with multiple skill development partners, ensuring the best training resources and methodologies.</p>
                         </div>
                     </div>
                     <div class="col-md-6">

@@ -43,7 +43,7 @@
                             <h1 class="main-font text-center fze-4">$50M</h1>
                             <p class="main-font text-center fze">Certification & Accreditation Bodies</p>
                         </div>
-                        <div class="col-md-4 my-3">
+                        <div class="col-md-2 my-3">
                             <a class="btn web-btn-3 rounded-pill fze text-capitalize d-flex align-items-center justify-content-between" href="javascript:void(0)">
                                 view more
                                 <i class="fa-solid fa-arrow-right-long"></i>

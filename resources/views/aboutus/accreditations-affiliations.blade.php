@@ -76,7 +76,7 @@
                 </div>
             </div>
             <div class="container-fluid d-flex justify-content-center align-items-center">
-                <div class="row shadow-sm mb-4 w-75 rounded-2" style="background-color: #Fff;">
+                <div class="row shadow-sm mb-4 w-lg-75 rounded-2" style="background-color: #Fff;">
                     <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
                         <div>
                             <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅National & International Healthcare Bodies</h1>

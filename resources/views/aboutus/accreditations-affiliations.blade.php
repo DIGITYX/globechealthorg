@@ -97,8 +97,8 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             let buttons = document.querySelectorAll('#accreditations-affiliations-product .card-body button');
-            // let cardbodyhtml = buttons[3].classList.add('web-btn-3');
-            // console.log(cardbodyhtml);
+            buttons[3].classList.add('web-btn-3');
+        
         })
     </script>
     @endsection

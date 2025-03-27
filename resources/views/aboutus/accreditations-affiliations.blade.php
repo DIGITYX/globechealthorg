@@ -117,6 +117,13 @@
                     this.classList.add('web-btn-3');
                 });
             });
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    button[0].addEventListener('click',function(){
+                        console.log("shruti");
+                    });
+                });
+            });
             let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');
             let colMd = OurAff.querySelectorAll('.col-md-6');
             colMd[0].style.display = "none";

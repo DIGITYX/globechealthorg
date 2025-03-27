@@ -107,12 +107,11 @@
         document.addEventListener('DOMContentLoaded', function() {
             let buttons = document.querySelectorAll('#accreditations-affiliations-product .card-body button');
             buttons[3].classList.add('web-btn-3');
-
             buttons.forEach(button => {
                 button.addEventListener('click', function() {
-                    buttons.forEach(otherButton => {
-                        if (otherButton !== this) {
-                            otherButton.classList.remove('web-btn-3');
+                    buttons.forEach(button => {
+                        if (button !== this) {
+                            button.classList.remove('web-btn-3');
                         }
                     });
                     this.classList.add('web-btn-3');

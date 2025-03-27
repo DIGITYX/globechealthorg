@@ -119,13 +119,18 @@
             });
             buttons.forEach(button => {
                 button.addEventListener('click', function() {
-
                     let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');
                     let colMd = OurAff.querySelectorAll('.col-md-6');
+
                     colMd[0].style.display = "block";
                     colMd[1].style.display = "block";
+
+                    let siblings = [...OurAff.children].filter(child => child !== colMd[0] && child !== colMd[1]);
+
+                    siblings.forEach(sibling => sibling.style.display = "none");
                 });
             });
+
             let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');
             let colMd = OurAff.querySelectorAll('.col-md-6');
             colMd[0].style.display = "none";

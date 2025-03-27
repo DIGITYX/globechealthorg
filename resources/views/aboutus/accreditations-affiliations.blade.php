@@ -131,6 +131,16 @@
 
                         siblings.forEach(sibling => sibling.style.display = "none");
                     }
+                    if (index === 1) {
+                        colMd[2].style.display = "block";
+                        colMd[3].style.display = "block";
+                        let siblings = [...OurAff.children].filter(child =>
+                            child !== colMd[2] && child !== colMd[3]
+                        );
+
+                        siblings.forEach(sibling => sibling.style.display = "none");
+                    }
+
                 });
             });
 

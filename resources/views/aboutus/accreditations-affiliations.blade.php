@@ -65,13 +65,13 @@
             <div class="d-flex justify-content-center align-items-center py-3">
                 <div class="card rounded-pill shadow-sm border-0 fze">
                     <div class="card-body d-flex justify-content-center align-items-center">
-                        <button class="btn rounded-pill fze shadow-sm mx-2 test">1</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2">2</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2">3</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2">4</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2">5</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2">6</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2">7</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 test">Educational Institutions </button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2">Hospitals & Healthcare Centers</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2">Skill Development Partners</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2">Healthcare Organizations</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2">Strong Placement Support</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2"> Practical & Hands-on Experience</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2">7Industry-Relevant Training</button>
                     </div>
                 </div>
             </div>

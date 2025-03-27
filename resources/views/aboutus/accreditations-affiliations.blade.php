@@ -29,19 +29,19 @@
                 </div>
                 <div class="col-md-6 pt-lg-0 pt-3 ps-5">
                     <h1 class="main-font fw-bold fze-4">Accreditations and Affiliations</h1>
-                    <p class="main-font my-3">Globe Allied Healthcare Skill Council (GAHSC) is a recognized and esteemed institution dedicated to providing high-quality healthcare skill education and training. Our council is affiliated with reputed organizations and holds accreditations from various recognized bodies to ensure that our programs meet industry standards and regulatory requirements.</p>
+                    <p class="main-font my-3 fze">Globe Allied Healthcare Skill Council (GAHSC) is a recognized and esteemed institution dedicated to providing high-quality healthcare skill education and training. Our council is affiliated with reputed organizations and holds accreditations from various recognized bodies to ensure that our programs meet industry standards and regulatory requirements.</p>
                     <div class="row pe-lg-0 pe-5">
                         <div class="col-md-4">
-                            <h1 class="main-font text-center">98%</h1>
-                            <p class="main-font text-center">National & Global Recognition</p>
+                            <h1 class="main-font text-center fze-4">98%</h1>
+                            <p class="main-font text-center fze">National & Global Recognition</p>
                         </div>
                         <div class="col-md-4">
-                            <h1 class="main-font text-center">1M+</h1>
-                            <p class="main-font text-center">Industry-Aligned Curriculum</p>
+                            <h1 class="main-font text-center fze-4">1M+</h1>
+                            <p class="main-font text-center fze">Industry-Aligned Curriculum</p>
                         </div>
                         <div class="col-md-4">
-                            <h1 class="main-font text-center">$50M</h1>
-                            <p class="main-font text-center">Certification & Accreditation Bodies</p>
+                            <h1 class="main-font text-center fze-4">$50M</h1>
+                            <p class="main-font text-center fze">Certification & Accreditation Bodies</p>
                         </div>
                         <div class="col-md-4 my-3">
                             <a class="btn web-btn-3 rounded-pill fze text-capitalize d-flex align-items-center text-btn" href="javascript:void(0)">

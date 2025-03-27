@@ -109,7 +109,8 @@
             buttons[3].classList.add('web-btn-3');
             buttons.forEach(button => {
                 button.addEventListener('click', function() {
-                    this.classList.add('web-btn-2');
+                    this.classList.add('web-btn-3');
+                    this.classList.remove('web-btn-3');
                 });
             });
 

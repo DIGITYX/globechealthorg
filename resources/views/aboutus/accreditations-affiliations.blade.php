@@ -162,8 +162,8 @@
             colMd[3].style.display = "none";
             colMd[4].style.display = "none";
             colMd[5].style.display = "none";
-            colMd[6].style.display = "none";
-            colMd[7].style.display = "none";
+            colMd[0].style.display = "none";
+            colMd[1].style.display = "none";
             colMd[8].style.display = "none";
             colMd[9].style.display = "none";
             colMd[10].style.display = "none";

@@ -79,8 +79,8 @@
                 <div class="row shadow-sm mt-2" style="background-color: #Fff;">
                     <div class="col-md-6 pt-lg-5 pt-4 pb-lg-0 pb-3 px-3">
                         <div>
-                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">Our Affiliations 1st</h1>
-                            <p class="main-font fze">At Globe Allied Healthcare Skill Council (GAHSC), we take immense pride in shaping the careers of aspiring healthcare professionals. Our students, after completing their skill-based healthcare programs, have gone on to secure promising careers in hospitals, diagnostic centers, and medical institutions across India and abroad.</p>
+                            <h1 class="main-font fw-bold fze-4 pb-lg-0 pb-3">✅National & International Healthcare Bodies</h1>
+                            <p class="main-font fze">Our partnerships extend to renowned healthcare organizations, enabling international recognition of our courses and certifications.</p>
                         </div>
                     </div>
                     <div class="col-md-6">

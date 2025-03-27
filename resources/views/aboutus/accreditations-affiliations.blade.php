@@ -65,13 +65,13 @@
             <div class="d-flex justify-content-center align-items-center py-3 mt-3 mb-5">
                 <div class="card rounded-pill shadow-sm border-0 fze bg-danger-subtle">
                     <div class="card-body d-flex justify-content-center align-items-center">
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold test">Educational</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold">Hospitals</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold">Skill</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold">Healthcare</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold">Strong</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold"> Practical</button>
-                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold">Industry</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font">Educational</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font">Hospitals</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font">Skill</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font">Healthcare</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font">Strong</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font"> Practical</button>
+                        <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font">Industry</button>
                     </div>
                 </div>
             </div>
@@ -230,7 +230,7 @@
         }
 
         #accreditations-affiliations-info {
-            background-color:  #f9efc887;
+            background-color: #f9efc887;
         }
 
         /*Accreditations and Affiliations Info End css*/

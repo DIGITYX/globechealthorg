@@ -59,8 +59,8 @@
     <div id="accreditations-affiliations-product">
         <div class="container-fluid py-4" style="background-color: #F9EFC8;">
             <div class="text-center main-font">
-                <button class="btn fze shadow-sm my-2 my-4 web-btn-2 fw-bold">Get more</button>
-                <h1>Our Affiliations</h1>
+                <button class="btn fze shadow-sm my-2 my-4 px-4 py-2 text-capitalize web-btn-2 fw-bold">Get more</button>
+                <h1 class="fze-4 text-capitalize fw-bold main-font">Our Affiliations</h1>
             </div>
             <div class="d-flex justify-content-center align-items-center py-3">
                 <div class="card rounded-pill shadow-sm border-0 fze">

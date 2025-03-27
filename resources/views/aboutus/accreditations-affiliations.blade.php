@@ -167,7 +167,7 @@
             });
             buttons.forEach((button, index) => {
                 button.addEventListener('click', function() {
-                    let OurAff = document.querySelector('#accreditations-affiliations-product .container .row');
+                    let OurAff = document.querySelector('#accreditations-affiliations-product .container-fluid .row');
                     let colMd = OurAff.querySelectorAll('.col-md-6');
                     colMd.forEach(column => {
                         column.style.display = "none";

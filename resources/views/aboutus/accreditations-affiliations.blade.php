@@ -62,7 +62,7 @@
                 <button class="btn fze shadow-sm my-2 my-4 px-4 py-2 text-capitalize web-btn-2 fw-bold">Get more</button>
                 <h1 class="fze-4 text-capitalize fw-bold main-font">Our Affiliations</h1>
             </div>
-            <div class="d-flex justify-content-center align-items-center py-4 mt-3 mb-5">
+            <div class="d-flex justify-content-center align-items-center py-4 mt-3 mb-lg-5 mb-3">
                 <div class="card rounded-pill shadow-sm border border-danger fze bg-danger-subtle border-opacity-25 overflow-x-auto">
                     <div class="card-body d-flex justify-content-center align-items-center">
                         <button class="btn rounded-pill fze shadow-sm mx-2 fw-bold main-font border border-danger border-opacity-10">Educational</button>

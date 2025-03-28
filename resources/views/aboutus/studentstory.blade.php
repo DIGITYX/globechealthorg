@@ -3,7 +3,7 @@
     {{--Student Success Story main section Start--}}
     <main id="student-success-story">
         <div class="container-fluid h-100">
-            <div>
+            <div class="d-flex justify-content-center align-items-center h-100">
                 <h1>Student Success Story</h1>
             </div>
         </div>

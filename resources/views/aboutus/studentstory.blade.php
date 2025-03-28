@@ -37,13 +37,13 @@
         <div class="container-fluid">
             <div class="row px-5">
                 <div class="col-md-8">
-                    <h3 class="main-font fze-1 fw-bold text-uppercase pb-3">
+                    <h3 class="main-font fze-1 fw-bold text-uppercase">
                         GAHSC provides world-class healthcare training with hands-on experience for career success.
                     </h3>
                 </div>
                 <div class="col-md-4"></div>
             </div>
-            <div class="row px-5">
+            <div class="row px-5 py-2">
                 <div class="col-md-6">
                     <p class="main-font fze">
                         Globe Allied Healthcare Skill Council is dedicated to delivering world-class education an hands-on practical training to aspiring healthcare professionals. </p>

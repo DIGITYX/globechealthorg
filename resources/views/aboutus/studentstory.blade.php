@@ -36,6 +36,9 @@
                 <div class="col-md-3">
                     <img src="https://img.freepik.com/free-photo/financial-expert-explaining-interns-how-plan-corporate-budget_1262-14921.jpg?t=st=1743146873~exp=1743150473~hmac=faf052a71c261462ab5870027e20e8a90e640e7c0d1653c6cb885ee299931414&w=996" alt="" class="img-three w-100">
                 </div>
+                <div class="col-md-3">
+                    <img src="https://img.freepik.com/free-photo/financial-expert-explaining-interns-how-plan-corporate-budget_1262-14921.jpg?t=st=1743146873~exp=1743150473~hmac=faf052a71c261462ab5870027e20e8a90e640e7c0d1653c6cb885ee299931414&w=996" alt="" class="img-three w-100">
+                </div>
             </div>
         </div>
     </section>

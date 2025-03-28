@@ -29,6 +29,8 @@
             position: absolute;
             height: 100%;
             width: 100%;
+            left: 0;
+            background-color:rgb(170, 166, 166);
         }
 
         /* Student Success Story main section Start */

@@ -37,9 +37,9 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="col-md-8">
-                    <h1>
+                    <h3>
                         GAHSC provides world-class healthcare training with hands-on experience for career success.
-                    </h1>
+                    </h3>
                 </div>
                 <div class="col-md-4"></div>
             </div>

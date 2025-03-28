@@ -124,7 +124,7 @@
         }
 
         #student-success-story-info {
-            height: 40vh;
+            height: 25vh;
         }
 
         #student-success-story-info .three-container {

@@ -45,11 +45,11 @@
             </div>
             <div class="row">
                 <div class="col-md-6">
-                    <p class="main-font fze-1">
+                    <p class="main-font fze">
                         Globe Allied Healthcare Skill Council is dedicated to delivering world-class education an hands-on practical training to aspiring healthcare professionals. </p>
                 </div>
                 <div class="col-md-6">
-                    <p class="main-font fze-1">
+                    <p class="main-font fze">
                         We also provide 100% placement support, ensuring our students achieve successful careers. Join us today and become part of our ever-growing family of accomplished alumni!
                     </p>
                 </div>

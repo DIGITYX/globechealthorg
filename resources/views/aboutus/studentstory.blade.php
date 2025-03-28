@@ -25,7 +25,7 @@
                     <img src="https://img.freepik.com/free-photo/cheerful-students-celebrating_23-2147656139.jpg?t=st=1743146827~exp=1743150427~hmac=fa429a871fd9367fe03443da7b499224bfffce4951b115a28bc12fa2073ec4c2&w=996" alt="" class="img-fluid">
                 </div>
                 <div class="col-md-3">
-                    <img src="https://img.freepik.com/free-photo/financial-expert-explaining-interns-how-plan-corporate-budget_1262-14921.jpg?t=st=1743146873~exp=1743150473~hmac=faf052a71c261462ab5870027e20e8a90e640e7c0d1653c6cb885ee299931414&w=996" alt="" class="img-fluid">
+                    <img src="https://img.freepik.com/free-photo/financial-expert-explaining-interns-how-plan-corporate-budget_1262-14921.jpg?t=st=1743146873~exp=1743150473~hmac=faf052a71c261462ab5870027e20e8a90e640e7c0d1653c6cb885ee299931414&w=996" alt="" class="img-three">
                 </div>
             </div>
         </div>
@@ -57,8 +57,9 @@
 
         /* Student Success Story main section End */
         /* Student Success Story Info section Start */
-        #student-success-story-info .img-fluid{
+        #student-success-story-info .img-three{
             width: 100%;
+            height: 35vh;
         }
         /* Student Success Story Info section End */
     </style>

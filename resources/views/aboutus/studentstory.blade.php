@@ -60,6 +60,7 @@
         #student-success-story-info .img-three{
             width: 100%;
             height: 35vh;
+            border-radius: 10px;
         }
         /* Student Success Story Info section End */
     </style>

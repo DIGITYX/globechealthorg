@@ -13,7 +13,7 @@
 
     {{--Student Success Story Info section Start--}}
     <section id="student-success-story-info" class="position-relative">
-        <div class="container-fluid position-absolute three-container">
+        <div class="container position-absolute three-container">
             <div class="row">
                 <div class="col-md-3">
                     <img src="https://img.freepik.com/free-photo/group-six-indian-businessman-suits-posed-outdoor-winter-day-europe-looking-laptop_627829-13345.jpg?t=st=1743146702~exp=1743150302~hmac=3b1428aa9053b7c17bea3ff53effae7f3b8cfd96a7f25f6228ff29d7745eed58&w=996" alt="" class="img-three">

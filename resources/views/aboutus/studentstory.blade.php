@@ -47,7 +47,7 @@
     {{--Student Success Story product section Start--}}
     <section id="student-success-story-product">
         <div class="container-fluid d-flex justify-content-center align-items-center">
-            <div class="row w-75">
+            <div class="row" style="width: 85%;">
                 <div class="col-md-8">
                     <h3 class="main-font fze-3 fw-bold text-uppercase">
                         GAHSC provides world-class healthcare training with hands-on experience for career success.

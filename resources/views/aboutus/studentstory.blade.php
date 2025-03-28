@@ -63,6 +63,10 @@
             border-radius: 10px;
         }
 
+        #student-success-story-info {
+            height: 40vh;
+        }
+
         /* Student Success Story Info section End */
     </style>
     @endsection

@@ -30,6 +30,6 @@ class AboutUsController extends Controller
     }
     public function StudentSuccessStory()
     {
-        return view("aboutus.studentsuccessstory");
+        return view("aboutus.studentstory");
     }
 }

@@ -78,6 +78,14 @@
                     <h1 class="main-font fw-bold text-uppercase">State-of-the-Art Infrastructure</h1>
                     <p class="main-font">Equipped with smart boards, projectors, and ergonomic seating for an enhanced learning experience.Well-equipped labs for medical, diagnostic, and allied healthcare training, including:
                     </p>
+                    <div class="row">
+                        <div class="col-md-4 border">
+                            
+                        </div>
+                        <div class="col-md-8">
+                            <p>At Globe Allied Healthcare Skill Council (GAHSC), we are committed to social responsibility by fostering healthcare education, improving community well-being, and enhancing skill development for a healthier society.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

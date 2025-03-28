@@ -46,7 +46,7 @@
 
     {{--Student Success Story product section Start--}}
     <section id="student-success-story-product">
-        <div class="container">
+        <div class="container-fluid">
             <div class="row">
                 <div class="col-md-8">
                     <h3 class="main-font fze-3 fw-bold text-uppercase">

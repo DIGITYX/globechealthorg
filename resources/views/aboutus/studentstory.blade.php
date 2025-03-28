@@ -58,8 +58,8 @@
         /* Student Success Story main section End */
         /* Student Success Story Info section Start */
         #student-success-story-info .img-three {
-            width: 100%;
-            height: 35vh;
+            width: 80%;
+            height: 30vh;
             border-radius: 10px;
         }
 

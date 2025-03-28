@@ -126,7 +126,7 @@
         /* Student Success Story Info section End */
 
         #student-success-story-content .row-img {
-            width: 50vh;
+            width: 60vh;
             height: 30vh;
         }
     </style>

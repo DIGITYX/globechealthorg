@@ -43,7 +43,7 @@
                 </div>
                 <div class="col-md-4"></div>
             </div>
-            <div class="row px-5 py-2">
+            <div class="row px-5 py-4">
                 <div class="col-md-6">
                     <p class="main-font fze">
                         Globe Allied Healthcare Skill Council is dedicated to delivering world-class education an hands-on practical training to aspiring healthcare professionals. </p>

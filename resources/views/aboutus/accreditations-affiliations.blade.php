@@ -200,10 +200,6 @@
             colMd[11].style.display = "none";
             colMd[12].style.display = "none";
             colMd[13].style.display = "none";
-
-
-
-
         })
     </script>
     @endsection

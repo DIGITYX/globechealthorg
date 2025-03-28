@@ -2,9 +2,22 @@
     <x-Navbar />
     {{--Student Success Story main section Start--}}
     <main id="student-success-story">
-
+        <div class="container-fluid h-100">
+            <div>
+                <h1>Student Success Story</h1>
+            </div>
+        </div>
     </main>
     {{--Student Success Story main section End--}}
 
     <x-Footer />
+    @section('extracss')
+    <style>
+        #student-success-story .container-fluid {
+            background-image: url('https://img.freepik.com/free-photo/start-up-designers_1098-14229.jpg?t=st=1743142578~exp=1743146178~hmac=ea5f086810a745738bd609e7b0c35acebbff1ca64ce061320dfbb305332844c8&w=996');
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+    @endsection
 </x-DefaultLayout>

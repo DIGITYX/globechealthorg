@@ -127,7 +127,7 @@
 
         #student-success-story-content .row-img {
             width: 60vh;
-            height: 30vh;
+            height: 40vh;
         }
     </style>
     @endsection

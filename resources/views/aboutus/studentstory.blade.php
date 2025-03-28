@@ -115,6 +115,11 @@
         }
 
         /* Student Success Story Info section End */
+
+        #student-success-story-content .row-img {
+            width: 100%;
+            height: 40vh;
+        }
     </style>
     @endsection
 </x-DefaultLayout>

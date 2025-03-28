@@ -30,7 +30,7 @@
             height: 100%;
             width: 100%;
             left: 0;
-            background-color:rgb(170, 166, 166);
+            background-color:rgba(249, 243, 243, 0.97);
         }
 
         /* Student Success Story main section Start */

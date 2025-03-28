@@ -46,8 +46,8 @@
 
     {{--Student Success Story product section Start--}}
     <section id="student-success-story-product">
-        <div class="container-fluid">
-            <div class="row">
+        <div class="container-fluid d-flex justify-content-center align-items-center">
+            <div class="row w-75">
                 <div class="col-md-8">
                     <h3 class="main-font fze-3 fw-bold text-uppercase">
                         GAHSC provides world-class healthcare training with hands-on experience for career success.
@@ -55,7 +55,7 @@
                 </div>
                 <div class="col-md-4"></div>
             </div>
-            <div class="row px-5 py-4">
+            <div class="row w-75 py-4">
                 <div class="col-md-6 pe-5">
                     <p class="main-font fze">
                         Globe Allied Healthcare Skill Council is dedicated to delivering world-class education an hands-on practical training to aspiring healthcare professionals. </p>

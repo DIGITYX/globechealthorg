@@ -32,6 +32,27 @@
     </section>
     {{--Student Success Story Info section End--}}
 
+    {{--Student Success Story product section Start--}}
+    <section id="student-success-story-product">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-8">
+                    Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare, providing hands-on experience and a supportive learning environment for career success.
+                </div>
+                <div class="col-md-4"></div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    Globe Allied Healthcare Skill Council is dedicated to delivering world-class education and hands-on practical training to aspiring healthcare professionals.
+                </div>
+                <div class="col-md-6">
+                    We also provide 100% placement support, ensuring our students achieve successful careers. Join us today and become part of our ever-growing family of accomplished alumni!
+                </div>
+            </div>
+        </div>
+    </section>
+    {{--Student Success Story product section End--}}
+
 
     <x-Footer />
     @section('extracss')
@@ -57,7 +78,7 @@
 
         /* Student Success Story main section End */
         /* Student Success Story Info section Start */
-        #student-success-story-info .img-three {          
+        #student-success-story-info .img-three {
             height: 30vh;
             border-radius: 10px;
         }

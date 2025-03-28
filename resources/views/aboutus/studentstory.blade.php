@@ -38,7 +38,7 @@
             <div class="row">
                 <div class="col-md-8">
                     <h1>
-                        Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare, providing hands-on experience and a supportive learning environment for career success.
+                        GAHSC provides world-class healthcare training with hands-on experience for career success.
                     </h1>
                 </div>
                 <div class="col-md-4"></div>

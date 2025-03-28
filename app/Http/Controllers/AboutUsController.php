@@ -12,17 +12,24 @@ class AboutUsController extends Controller
         $headline = LandingContents::select('landing_headline')->get();
         return view("aboutus.aboutus", compact('headline'));
     }
-    public function OurVissionMission(){
+    public function OurVissionMission()
+    {
         return view("aboutus.ourvissionmission");
     }
-    public function DirecterMessage(){
+    public function DirecterMessage()
+    {
         return view("aboutus.directormessage");
     }
-    public function WhyChooseUs(){
+    public function WhyChooseUs()
+    {
         return view("aboutus.whychooseus");
     }
-    public function AccreditationsAffiliations(){
+    public function AccreditationsAffiliations()
+    {
         return view("aboutus.accreditations-affiliations");
     }
-
+    public function StudentSuccessStory()
+    {
+        return view("aboutus.studentsuccessstory");
+    }
 }

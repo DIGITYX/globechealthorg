@@ -80,7 +80,7 @@
                     </p>
                     <div class="row">
                         <div class="col-md-12 border-start border-4 mt-4">
-                            <p class="main-font ms-2 fze">"At Globe Allied Healthcare Skill Council (GAHSC), we are committed to social responsibility by fostering healthcare education, improving community well-being, and enhancing skill development for a healthier society."</p>
+                            <p class="main-font ms-2 fw-bold" style="font-size: 1vh;">"At Globe Allied Healthcare Skill Council (GAHSC), we are committed to social responsibility by fostering healthcare education, improving community well-being, and enhancing skill development for a healthier society."</p>
                         </div>
                     </div>
                 </div>

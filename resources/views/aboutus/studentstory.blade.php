@@ -71,12 +71,12 @@
     <section id="student-success-story-content">
         <div class="container-fluid">
             <div class="row px-5 align-items-center">
-                <div class="col-md-6 d-flex justify-content-end align-items-center pe-3 py-3">
+                <div class="col-md-6 d-flex justify-content-end align-items-center pe-5 py-3">
                     <img src="https://img.freepik.com/free-photo/group-six-south-asian-indian-mans-traditional-casual-business-wear-standing-making-selfie-mobile-phone-together_627829-1794.jpg?t=st=1743157773~exp=1743161373~hmac=af2cb56000cb958b0333ccc069847cb57c4d6d4257877d6936ef15f30dafb923&w=996" alt="" class="row-img rounded-3 shadow-sm ">
                 </div>
                 <div class="col-md-6">
                     <h1 class="main-font fw-bold text-uppercase">State-of-the-Art Infrastructure</h1>
-                    <p class="main-font">Equipped with smart boards, projectors, and ergonomic seating for an enhanced learning experience.Well-equipped labs for medical, diagnostic, and allied healthcare training, including:
+                    <p class="main-font py-2">Equipped with smart boards, projectors, and ergonomic seating for an enhanced learning experience.Well-equipped labs for medical, diagnostic, and allied healthcare training, including:
                     </p>
                     <div class="row">
                         <div class="col border-start pe-5">                            

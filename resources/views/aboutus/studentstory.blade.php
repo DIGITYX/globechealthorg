@@ -13,11 +13,18 @@
     <x-Footer />
     @section('extracss')
     <style>
+        /* Student Success Story main section Start */
+        #student-success-story {
+            height: 100vh;
+        }
+
         #student-success-story .container-fluid {
             background-image: url('https://img.freepik.com/free-photo/start-up-designers_1098-14229.jpg?t=st=1743142578~exp=1743146178~hmac=ea5f086810a745738bd609e7b0c35acebbff1ca64ce061320dfbb305332844c8&w=996');
             background-repeat: no-repeat;
             background-size: cover;
         }
+
+        /* Student Success Story main section Start */
     </style>
     @endsection
 </x-DefaultLayout>

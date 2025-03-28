@@ -25,7 +25,7 @@
             background-size: cover;
         }
 
-        #student-success- .container-fluid .overlay {
+        #student-success-story .container-fluid .overlay {
             position: absolute;
             height: 100%;
             width: 100%;

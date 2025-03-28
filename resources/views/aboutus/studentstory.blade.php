@@ -5,14 +5,16 @@
         <div class="container-fluid h-100 position-relative d-flex justify-content-center align-items-center">
             <div class="overlay opacity-25"></div>
             <div class="d-flex justify-content-center align-items-center h-100">
-                <h1 style="text-shadow:2px 2px #7a02028a; font-size: 8vh;" class="main-font fw-bold text-uppercase">Student Success Story</h1>
-                <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>
-                        <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">About Us</a></li>
-                        <li class="breadcrumb-item active fze fw-bold" aria-current="page">Why Choose Us</li>
-                    </ol>
-                </nav>
+                <div>
+                    <h1 style="text-shadow:2px 2px #7a02028a; font-size: 8vh;" class="main-font fw-bold text-uppercase text-center">Student Success Story</h1>
+                    <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>
+                            <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">About Us</a></li>
+                            <li class="breadcrumb-item active fze fw-bold" aria-current="page">Why Choose Us</li>
+                        </ol>
+                    </nav>
+                </div>
             </div>
         </div>
     </main>

@@ -19,10 +19,10 @@
                     <img src="https://img.freepik.com/free-photo/group-six-indian-businessman-suits-posed-outdoor-winter-day-europe-looking-laptop_627829-13345.jpg?t=st=1743146702~exp=1743150302~hmac=3b1428aa9053b7c17bea3ff53effae7f3b8cfd96a7f25f6228ff29d7745eed58&w=996" alt="" class="img-fluid">
                 </div>
                 <div class="col-md-3">
-                    <img src="https://img.freepik.com/free-photo/focused-students-browsing-tablet-computer-talking_1262-14928.jpg?t=st=1743146501~exp=1743150101~hmac=8b9f67f197dee30f0072769da2b08bc559f0950b9a9a9b3cea18600367df038d&w=996" alt="" class="img-fluid">
+                    <img src="https://img.freepik.com/free-photo/focused-students-browsing-tablet-computer-talking_1262-14928.jpg?t=st=1743146501~exp=1743150101~hmac=8b9f67f197dee30f0072769da2b08bc559f0950b9a9a9b3cea18600367df038d&w=996" alt="" class="img-three">
                 </div>
                 <div class="col-md-3">
-                    <img src="https://img.freepik.com/free-photo/cheerful-students-celebrating_23-2147656139.jpg?t=st=1743146827~exp=1743150427~hmac=fa429a871fd9367fe03443da7b499224bfffce4951b115a28bc12fa2073ec4c2&w=996" alt="" class="img-fluid">
+                    <img src="https://img.freepik.com/free-photo/cheerful-students-celebrating_23-2147656139.jpg?t=st=1743146827~exp=1743150427~hmac=fa429a871fd9367fe03443da7b499224bfffce4951b115a28bc12fa2073ec4c2&w=996" alt="" class="img-three">
                 </div>
                 <div class="col-md-3">
                     <img src="https://img.freepik.com/free-photo/financial-expert-explaining-interns-how-plan-corporate-budget_1262-14921.jpg?t=st=1743146873~exp=1743150473~hmac=faf052a71c261462ab5870027e20e8a90e640e7c0d1653c6cb885ee299931414&w=996" alt="" class="img-three">

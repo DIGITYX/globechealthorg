@@ -61,7 +61,7 @@
     {{--Student Success Story content section Start--}}
     <section id="student-success-story-content">
         <div class="container-fluid">
-            <div class="row">
+            <div class="row px-5">
                 <div class="col-md-6">
                     <img src="https://img.freepik.com/free-photo/group-six-south-asian-indian-mans-traditional-casual-business-wear-standing-making-selfie-mobile-phone-together_627829-1794.jpg?t=st=1743157773~exp=1743161373~hmac=af2cb56000cb958b0333ccc069847cb57c4d6d4257877d6936ef15f30dafb923&w=996" alt="" class="row-img">
                 </div>
@@ -117,8 +117,8 @@
         /* Student Success Story Info section End */
 
         #student-success-story-content .row-img {
-            width: 100%;
-            height: 40vh;
+            width: 50vh;
+            height: 30vh;
         }
     </style>
     @endsection

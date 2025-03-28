@@ -2,7 +2,7 @@
     <x-Navbar />
     {{--Student Success Story main section Start--}}
     <main id="student-success-story">
-        <div class="container-fluid h-100 position-relative">
+        <div class="container-fluid h-100 position-relative d-flex justify-content-center align-items-center">
             <div class="overlay opacity-25"></div>
             <div class="d-flex justify-content-center align-items-center h-100">
                 <h1 style="text-shadow:2px 2px #7a02028a; font-size: 8vh;" class="main-font fw-bold text-uppercase">Student Success Story</h1>

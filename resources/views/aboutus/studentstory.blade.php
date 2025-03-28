@@ -67,7 +67,7 @@
         }
 
         #student-success-story-info .three-container {
-            top: -50%;
+            top: -40%;
         }
 
         /* Student Success Story Info section End */

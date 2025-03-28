@@ -4,7 +4,7 @@
     <main id="student-success-story">
         <div class="container-fluid h-100">
             <div class="d-flex justify-content-center align-items-center h-100">
-                <h1>Student Success Story</h1>
+                <h1 style="text-shadow:2px 2px #7a02028a;" class="main-font fw-bold text-uppercase">Student Success Story</h1>
             </div>
         </div>
     </main>

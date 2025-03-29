@@ -108,7 +108,7 @@
         }
 
         #student-success-story .container-fluid {
-            background-image: url('https://img.freepik.com/free-photo/abstract-luxury-gold-yellow-gradient-studio-wall-well-use-as-background-layout-banner-product-presentation_1258-56101.jpg?t=st=1743167028~exp=1743170628~hmac=cae29bcb52b96893785e2ef59efc04f5eaa1dbd3e413cb5e30115bc4656188ab&w=1060');
+            background-image: url('https://img.freepik.com/premium-photo/achievement-business-goal-success-concept_31965-12989.jpg?w=1060');
             background-repeat: no-repeat;
             background-size: cover;
         }

@@ -108,7 +108,7 @@
         }
 
         #student-success-story .container-fluid {
-            background-image: url('https://img.freepik.com/premium-photo/achievement-business-goal-success-concept_31965-12989.jpg?w=1060');
+            background-image: url('https://img.freepik.com/premium-photo/business-success-gesture-people-concept-silhouette-happy-businessman-raising-fist-celebrating-victory-office-window-background_380164-130665.jpg?w=996');
             background-repeat: no-repeat;
             background-size: cover;
         }

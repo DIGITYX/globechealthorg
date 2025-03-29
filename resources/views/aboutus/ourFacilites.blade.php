@@ -3,7 +3,7 @@
     {{--Our Facilities Section Start--}}
     <main id="our-facilites">
         <div class="container-fluid h-100">
-            <div>
+            <div class="d-fex justify-content-center align-items-center h-100">
                 <h1>Our Facilities</h1>
             </div>
         </div>

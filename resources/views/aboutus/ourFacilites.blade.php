@@ -21,7 +21,7 @@
         }
 
         #our-facilites .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/digital-icon-symbol-global-network-technology-concept_53876-13729.jpg?t=st=1743244431~exp=1743248031~hmac=4f999fe1dc1aa207dd2a1ba389f6ffca9692e5f966da6ed7af93dc664849f468&w=996");
+            background-image: url("https://img.freepik.com/free-photo/creative-illustrator-working-devices_23-2149863287.jpg?t=st=1743245015~exp=1743248615~hmac=21798082558e1ef3fadc2e6a280057f57b1e2e4fa2d4000ab50b9f96927001b0&w=996");
             background-size: cover;
             background-repeat: no-repeat;
         }

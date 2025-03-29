@@ -146,7 +146,7 @@
         /* Media Query for Student Success Story Start */
         @media (max-width: 576px) {
             #student-success-story .container-fluid h1{ 
-                font-size: 1.5vh !important;
+                font-size: 4vh !important;
             }
         }
         /* Media Query for Student Success Story Start */

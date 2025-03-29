@@ -178,7 +178,7 @@
                 font-size: 2.4vh;
             }
             #student-success-story-content .w-75{
-                padding-bottom: 10vh !important;
+                padding-bottom: 5vh !important;
             }
 
         }

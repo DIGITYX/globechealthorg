@@ -71,7 +71,7 @@
     {{--Student Success Story content section Start--}}
     <section id="student-success-story-content">
         <div class="container-fluid d-flex justify-content-center align-items-center">
-            <div class="row w-75 align-items-center">
+            <div class="row w-75 align-items-center pb-5">
                 <div class="col-md-6 d-flex justify-content-end align-items-center pe-5 py-3 position-relative">
                     <img src="https://img.freepik.com/free-photo/group-six-south-asian-indian-mans-traditional-casual-business-wear-standing-making-selfie-mobile-phone-together_627829-1794.jpg?t=st=1743157773~exp=1743161373~hmac=af2cb56000cb958b0333ccc069847cb57c4d6d4257877d6936ef15f30dafb923&w=996" alt="" class="row-img rounded-3 shadow-sm ">
                     <div class="card position-absolute rounded-2 shadow-sm" style="top: 70%; left: 10%; width: 70%;">

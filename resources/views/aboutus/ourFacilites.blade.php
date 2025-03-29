@@ -42,7 +42,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div>
+                        <div class="mt-5">
                             <div class="card border-0">
                                 <div class="card-body">
                                     <img src="https://img.freepik.com/premium-photo/decision-concepts-with-businessman-holding-notrpaper-b-table_254791-1567.jpg?w=900" alt="" class="four-img">

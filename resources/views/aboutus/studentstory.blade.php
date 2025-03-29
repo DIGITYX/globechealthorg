@@ -170,8 +170,12 @@
                 width: 100% !important;
             }
 
-           #student-success-story-content .fze-3 {
+            #student-success-story-content .fze-3 {
                 font-size: 2.5vh !important;
+            }
+
+            #student-success-story-content .fze-1 {
+                font-size: 2.4vh;
             }
 
         }

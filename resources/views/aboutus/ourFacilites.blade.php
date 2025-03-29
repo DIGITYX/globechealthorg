@@ -72,7 +72,7 @@
         /* Our Facilities Info Start */
         #our-facilites-info .four-img {
             width: 30vh;
-            height: 40vh;
+            height: 25vh;
         }
 
         /* Our Facilities Info Start */

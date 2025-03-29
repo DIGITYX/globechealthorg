@@ -145,12 +145,17 @@
 
         /* Media Query for Student Success Story Start */
         @media (max-width: 576px) {
-            #student-success-story .container-fluid h1{ 
+            #student-success-story .container-fluid h1 {
                 font-size: 4vh !important;
-                padding-top: 15vh;
+                padding-top: 25vh;
             }
-            
+
+            #student-success-story-info {
+                height: 25vh;
+            }
+
         }
+
         /* Media Query for Student Success Story Start */
     </style>
     @endsection

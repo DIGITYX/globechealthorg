@@ -5,6 +5,13 @@
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center h-100">
             <div>
                 <h1 style="text-shadow:2px 2px  #7a02028a; font-size: 10vh;" class="fw-bold text-uppercase text-center main-font">Our Facilities</h1>
+                <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">About Us</a></li>
+                        <li class="breadcrumb-item active fze fw-bold" aria-current="page">Why Choose Us</li>
+                    </ol>
+                </nav>
             </div>
         </div>
     </main>

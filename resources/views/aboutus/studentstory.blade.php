@@ -76,8 +76,8 @@
                     <img src="https://img.freepik.com/free-photo/group-six-south-asian-indian-mans-traditional-casual-business-wear-standing-making-selfie-mobile-phone-together_627829-1794.jpg?t=st=1743157773~exp=1743161373~hmac=af2cb56000cb958b0333ccc069847cb57c4d6d4257877d6936ef15f30dafb923&w=996" alt="" class="row-img rounded-3 shadow-sm ">
                     <div class="card position-absolute rounded-2 shadow-sm" style="top: 20%; left: 25%;">
                         <div class="card-body">
-                            <h1>Student Success Story</h1>
-                            <p>Globe Allied Healthcare Skill Council offers world-class education, hands-on training, and guaranteed placement support for aspiring healthcare professionals.</p>
+                            <h6 class="main-font fze-1">Student Success Story</h6>
+                            <p class="main-font fze">Globe Allied Healthcare Skill Council offers world-class education, hands-on training, and guaranteed placement support for aspiring healthcare professionals.</p>
                         </div>
                     </div>
                 </div>

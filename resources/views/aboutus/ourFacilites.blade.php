@@ -40,8 +40,7 @@
                                 <img src="https://img.freepik.com/free-photo/preteen-boy-uses-laptop-make-online-classes_158595-7541.jpg?t=st=1743247530~exp=1743251130~hmac=24d121cfe9b469eb9dfffbb56e33baf48b1c45d79a0b82b7ce618e42006b2fbc&w=996" alt="" class="four-img">
                             </div>
                         </div>
-                    </div>
-                    <div class="d-flex">
+                         <div>
                         <div class="card border-0">
                             <div class="card-body">
                                 <img src="https://img.freepik.com/premium-photo/decision-concepts-with-businessman-holding-notrpaper-b-table_254791-1567.jpg?w=900" alt="" class="four-img">
@@ -53,6 +52,8 @@
                             </div>
                         </div>
                     </div>
+                    </div>
+                   
                 </div>
             </div>
         </div>

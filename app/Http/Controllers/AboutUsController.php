@@ -32,4 +32,8 @@ class AboutUsController extends Controller
     {
         return view("aboutus.studentstory");
     }
+    public function OurFacilites()
+    {
+        return view("aboutus.ourFacilites");
+    }
 }

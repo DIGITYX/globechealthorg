@@ -78,6 +78,7 @@ Route::controller(AboutUsController::class)->group(function () {
     Route::get('why-choose-us', 'WhyChooseUs');
     Route::get('accreditations-affiliations', 'AccreditationsAffiliations');
     Route::get('students-success-story', 'StudentSuccessStory');
+    Route::get('our-facilites', 'OurFacilites');
 });
 
 Route::controller(StudentSupportController::class)->group(function () {

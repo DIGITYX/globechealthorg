@@ -53,7 +53,7 @@
                             ['linkName' => 'why choose us?', 'linkAddress' => '/why-choose-us'],
                             ['linkName' => 'accreditations & affiliations', 'linkAddress' => '/accreditations-affiliations'],
                             ['linkName' => 'student success stories', 'linkAddress' => '/students-success-story'],
-                            ['linkName' => 'our facilities', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'our facilities', 'linkAddress' => '/our-facilites'],
                             ['linkName' => 'quality policy', 'linkAddress' => 'vendor-manage-products'],
                             ['linkName' => 'social responsibility', 'linkAddress' => 'vendor-manage-products'],
                             ['linkName' => 'career & opportunities', 'linkAddress' => 'vendor-manage-products'],

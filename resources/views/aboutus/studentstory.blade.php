@@ -158,6 +158,11 @@
                 font-size: 2.5vh;
             }
 
+            #student-success-story-content .row-img {
+                width: 100%;
+                height: 25vh;
+            }
+
         }
 
         /* Media Query for Student Success Story Start */

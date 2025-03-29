@@ -25,7 +25,7 @@
                     <h1 class="main-font fw-bold text-uppercase text-center fze-3 pb-3">Our Facilities</h1>
                     <p class="main-font text-uppercase text-center fze">We offer modern classrooms, a well-stocked library, advanced laboratories, secure hostel accommodation, a hygienic cafeteria, sports and recreation facilities, campus-wide Wi-Fi, and 24/7 security to ensure a safe and enriching learning environment.</p>
                     <div>
-                        <button style="transform: rotate(105%);">view more</button>
+                        <button style="transform: rotate(-45deg);">view more</button>
                     </div>
                 </div>
                 <div class="col-md-6 mb-3">

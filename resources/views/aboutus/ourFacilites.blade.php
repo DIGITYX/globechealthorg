@@ -16,6 +16,14 @@
         </div>
     </main>
     {{--Our Facilities Section End--}}
+    <section id="our-facilites-info">
+        <div class="container-fluid">
+            <div class="row">
+                <col-md-5></col-md-5>
+                <col-md-7></col-md-5>
+            </div>
+        </div>
+    </section>
 
     {{--Our Facilities Section Start CSS--}}
     <style>

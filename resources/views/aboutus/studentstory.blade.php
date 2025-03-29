@@ -154,6 +154,10 @@
                 height: 25vh;
             }
 
+            #student-success-story-product .fze-3 {
+                font-size: 2.5vh;
+            }
+
         }
 
         /* Media Query for Student Success Story Start */

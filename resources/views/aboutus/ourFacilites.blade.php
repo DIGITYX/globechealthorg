@@ -29,7 +29,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <div class="d-flex">
+                    <div class="d-flex mb-5">
                         <div class="card border-0">
                             <div class="card-body">
                                 <img src="https://img.freepik.com/free-photo/closeup-computer-laptop-screen-showing-ideas-wooden-table_53876-16088.jpg?t=st=1743247504~exp=1743251104~hmac=60bc22cf97ef950e40dbaf795f6883405d63c6842229ea62cbed8fbb9a805acb&w=996" alt="" class="four-img">

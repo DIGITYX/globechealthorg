@@ -26,22 +26,22 @@
                 <div class="col-md-6">
                     <div class="card">
                         <div class="card-body">
-                            <img src="https://img.freepik.com/free-photo/closeup-computer-laptop-screen-showing-ideas-wooden-table_53876-16088.jpg?t=st=1743247504~exp=1743251104~hmac=60bc22cf97ef950e40dbaf795f6883405d63c6842229ea62cbed8fbb9a805acb&w=996" alt="">
+                            <img src="https://img.freepik.com/free-photo/closeup-computer-laptop-screen-showing-ideas-wooden-table_53876-16088.jpg?t=st=1743247504~exp=1743251104~hmac=60bc22cf97ef950e40dbaf795f6883405d63c6842229ea62cbed8fbb9a805acb&w=996" alt="" class="four-img">
                         </div>
                     </div>
                     <div class="card">
                         <div class="card-body">
-                            <img src="https://img.freepik.com/free-photo/preteen-boy-uses-laptop-make-online-classes_158595-7541.jpg?t=st=1743247530~exp=1743251130~hmac=24d121cfe9b469eb9dfffbb56e33baf48b1c45d79a0b82b7ce618e42006b2fbc&w=996" alt="">
+                            <img src="https://img.freepik.com/free-photo/preteen-boy-uses-laptop-make-online-classes_158595-7541.jpg?t=st=1743247530~exp=1743251130~hmac=24d121cfe9b469eb9dfffbb56e33baf48b1c45d79a0b82b7ce618e42006b2fbc&w=996" alt="" class="four-img">
                         </div>
                     </div>
                     <div class="card">
                         <div class="card-body">
-                            <img src="https://img.freepik.com/premium-photo/decision-concepts-with-businessman-holding-notrpaper-b-table_254791-1567.jpg?w=900" alt="">
+                            <img src="https://img.freepik.com/premium-photo/decision-concepts-with-businessman-holding-notrpaper-b-table_254791-1567.jpg?w=900" alt="" class="four-img">
                         </div>
                     </div>
                     <div class="card">
                         <div class="card-body">
-                            <img src="https://img.freepik.com/free-photo/shoukder-view-unrecognizable-person-examining-analysis-chart-tablet-pc_1098-18930.jpg?t=st=1743247612~exp=1743251212~hmac=16156ad61e6086e44dba1b6ca5585c220acb1cbf03ff48fb4cb3f542bcae0836&w=996" alt="">
+                            <img src="https://img.freepik.com/free-photo/shoukder-view-unrecognizable-person-examining-analysis-chart-tablet-pc_1098-18930.jpg?t=st=1743247612~exp=1743251212~hmac=16156ad61e6086e44dba1b6ca5585c220acb1cbf03ff48fb4cb3f542bcae0836&w=996" alt="" class="four-img">
                         </div>
                     </div>
                 </div>

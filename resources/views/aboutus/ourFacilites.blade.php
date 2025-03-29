@@ -4,7 +4,7 @@
     <main id="our-facilites">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center h-100">
             <div>
-                <h1>Our Facilities</h1>
+                <h1 style="text-shadow:2px 2px  #7a02028a; font-size: 10vh;" class="fw-bold text-uppercase text-center main-font">Our Facilities</h1>
             </div>
         </div>
     </main>

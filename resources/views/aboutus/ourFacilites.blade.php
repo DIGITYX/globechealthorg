@@ -3,14 +3,10 @@
     {{--Our Facilities Section Start--}}
     <main id="our-facilites">
         <div class="container-fluid h-100">
-            <div class="row">
-                <div class="col-md-4">
-                    <div>
-                        <h1>Our Facilites</h1>
-                    </div>
-                    <div class="col-md-8"></div>
-                </div>
+            <div>
+                <h1>Our Facilities</h1>
             </div>
+        </div>
     </main>
     {{--Our Facilities Section End--}}
 

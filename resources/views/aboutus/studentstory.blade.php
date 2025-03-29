@@ -97,8 +97,6 @@
     </section>
     {{--Student Success Story content section End--}}
 
-
-
     <x-Footer />
     @section('extracss')
     <style>

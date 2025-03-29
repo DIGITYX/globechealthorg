@@ -162,12 +162,16 @@
                 width: 100%;
                 height: 25vh;
             }
-            #student-success-story-content .card{
+
+            #student-success-story-content .card {
                 position: relative !important;
                 left: 0% !important;
                 top: 0% !important;
                 width: 100% !important;
+            }
 
+           #student-success-story-content .fze-3 {
+                font-size: 3.5vh !important;
             }
 
         }

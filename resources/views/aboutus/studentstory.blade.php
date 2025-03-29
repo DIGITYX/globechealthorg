@@ -177,6 +177,9 @@
             #student-success-story-content .fze-1 {
                 font-size: 2.4vh;
             }
+            #student-success-story-content .w-75{
+                padding-bottom: 10vh !important;
+            }
 
         }
 

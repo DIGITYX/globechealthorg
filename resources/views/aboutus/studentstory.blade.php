@@ -147,7 +147,7 @@
         @media (max-width: 576px) {
             #student-success-story .container-fluid h1{ 
                 font-size: 4vh !important;
-                padding-top: 10vh;
+                padding-top: 15vh;
             }
             
         }

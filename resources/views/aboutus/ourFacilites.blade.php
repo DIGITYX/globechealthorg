@@ -16,6 +16,8 @@
         </div>
     </main>
     {{--Our Facilities Section End--}}
+
+    {{--Our Facilities Info Start--}}
     <section id="our-facilites-info">
         <div class="container-fluid">
             <div class="row">
@@ -48,6 +50,8 @@
             </div>
         </div>
     </section>
+    {{--Our Facilities Info End--}}
+
 
     {{--Our Facilities Section Start CSS--}}
     <style>
@@ -60,6 +64,13 @@
             background-size: cover;
             background-repeat: no-repeat;
         }
+
+        /* Our Facilities Info Start */
+        #our-facilites-info .four-img {
+            width: 100%;
+        }
+
+        /* Our Facilities Info Start */
     </style>
     {{--Our Facilities Section End CSS--}}
 

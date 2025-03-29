@@ -2,7 +2,7 @@
     <x-Navbar />
     {{--Our Facilities Section Start--}}
     <main id="our-facilites">
-        <div class="container-fluid h-100 d-fex justify-content-center align-items-center h-100">
+        <div class="container-fluid h-100 d-flex justify-content-center align-items-center h-100">
             <div>
                 <h1>Our Facilities</h1>
             </div>

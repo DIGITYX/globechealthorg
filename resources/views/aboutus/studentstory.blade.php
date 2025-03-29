@@ -6,7 +6,7 @@
             <div class="overlay opacity-50"></div>
             <div class="d-flex justify-content-center align-items-center h-100">
                 <div>
-                    <h1 style="text-shadow:2px 2px #F8F9FA; font-size: 8vh; color: #F9EFC8" class="fw-bold text-uppercase text-center">Student Success Story</h1>
+                    <h1 style="text-shadow:2px 2px #F8F9FA; font-size: 8vh; color: #FBD13A" class="fw-bold text-uppercase text-center">Student Success Story</h1>
                     <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>

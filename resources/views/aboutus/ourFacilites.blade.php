@@ -26,7 +26,7 @@
                     <p>We offer modern classrooms, a well-stocked library, advanced laboratories, secure hostel accommodation, a hygienic cafeteria, sports and recreation facilities, campus-wide Wi-Fi, and 24/7 security to ensure a safe and enriching learning environment.</p>
                 </div>
                 <div class="col-md-6">
-                    <div class="card">
+                    <div class="card d-flex justify-content-center align-items-center">
                         <div class="card-body">
                             <img src="https://img.freepik.com/free-photo/closeup-computer-laptop-screen-showing-ideas-wooden-table_53876-16088.jpg?t=st=1743247504~exp=1743251104~hmac=60bc22cf97ef950e40dbaf795f6883405d63c6842229ea62cbed8fbb9a805acb&w=996" alt="" class="four-img">
                         </div>
@@ -68,6 +68,7 @@
         /* Our Facilities Info Start */
         #our-facilites-info .four-img {
             width: 100%;
+            height: 40vh;
         }
 
         /* Our Facilities Info Start */

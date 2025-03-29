@@ -171,7 +171,7 @@
             }
 
            #student-success-story-content .fze-3 {
-                font-size: 2vh !important;
+                font-size: 2.5vh !important;
             }
 
         }

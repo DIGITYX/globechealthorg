@@ -23,7 +23,7 @@
             <div class="row">
                 <div class="col-md-6">
                     <h1 class="main-font fw-bold text-uppercase text-center">Our Facilities</h1>
-                    <p class="main-font fw-bold text-uppercase text-center">We offer modern classrooms, a well-stocked library, advanced laboratories, secure hostel accommodation, a hygienic cafeteria, sports and recreation facilities, campus-wide Wi-Fi, and 24/7 security to ensure a safe and enriching learning environment.</p>
+                    <p class="main-font text-uppercase text-center">We offer modern classrooms, a well-stocked library, advanced laboratories, secure hostel accommodation, a hygienic cafeteria, sports and recreation facilities, campus-wide Wi-Fi, and 24/7 security to ensure a safe and enriching learning environment.</p>
                 </div>
                 <div class="col-md-6">
                     <div class="d-flex">

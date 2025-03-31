@@ -79,8 +79,8 @@
                 </div>
             </div>
             <div class="row" style="padding-bottom:15vh;">
-                <div class="col-md-6">
-                    <h1 class="fw-bold text-capitalize text-center fze-4 mt-2 me-0 text-uppercase" style="color: #fff; text-shadow:2px 2px #7a020273;">
+                <div class="col-md-6 position-relative">
+                    <h1 class="fw-bold text-capitalize text-center fze-4 mt-2 me-0 text-uppercase position-absolute" style="color: #fff; text-shadow:2px 2px #7a020273;">
                         Our Commitment to Social Responsibility
                     </h1>
                 </div>

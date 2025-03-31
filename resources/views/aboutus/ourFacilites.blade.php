@@ -123,6 +123,7 @@
         #our-facilites-product .product-img {
             width: 94vh;
             height: 40vh;
+            object-fit: cover;
         }
 
         /*Our Facilities product Start */

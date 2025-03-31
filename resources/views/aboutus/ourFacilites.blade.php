@@ -108,8 +108,8 @@
                 <div class="col-md-4">
                     <div class="card border-0">
                         <div class="card-body">
-                            <h2 class="main-font fze text-capitalize">Library & Research Facilities</h2>
-                            <p class="main-font fze  text-capitalize py-4">1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies. <br><br>
+                            <h2 class="main-font fze fw-bold text-capitalize pb-3">Library & Research Facilities</h2>
+                            <p class="main-font fze  text-capitalize py-3">1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies. <br><br>
                                 2.E-Library & Online Learning Portals – Access to digital content, e-books, research papers, and video lectures.</p>
                         </div>
                     </div>
@@ -117,8 +117,8 @@
                 <div class="col-md-4">
                     <div class="card border-0">
                         <div class="card-body">
-                            <h2 class="main-font fze text-capitalize">Research & Development Center</h2>
-                            <p class="main-font fze text-capitalize">1.Expert Faculty & Mentors: Qualified doctors, healthcare professionals, and industry experts.
+                            <h2 class="main-font fze fw-bold text-capitalize">Research & Development Center</h2>
+                            <p class="main-font fze text-capitalize py-3">1.Expert Faculty & Mentors: Qualified doctors, healthcare professionals, and industry experts.
                                 2.Personalized Guidance: Mentorship and career support.
                                 Modern Hostel: Separate facilities for boys & girls with 24/7 security.
                             </p>

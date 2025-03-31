@@ -106,7 +106,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card">
+                    <div class="card border-0">
                         <div class="card-body">
                             <h5>Library & Research Facilities</h5>
                             <p>1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies. <br><br>
@@ -114,10 +114,18 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4 border-0">
                     <div class="card">
                         <div class="card-body">
-                            This is some text within a card body.
+                            <h5>Research & Development Center</h5>
+                            <p>1.Expert Faculty & Mentors: Qualified doctors, healthcare professionals, and industry experts.
+
+                                Workshops & Seminars: Regular guest lectures by top healthcare specialists.
+
+                                2.Personalized Guidance: Mentorship and career support.
+
+                                Modern Hostel: Separate facilities for boys & girls with 24/7 security.
+                            </p>
                         </div>
                     </div>
                 </div>

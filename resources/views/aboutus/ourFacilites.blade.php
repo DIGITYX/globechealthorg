@@ -75,8 +75,8 @@
                     <p class="main-font fw-bold text-capitalize">
                         lobe Allied Healthcare Skill Council (GAHSC) is committed to excellence in healthcare training, equipping students with practical skills.
                     </p>
-                </div>
-                <button class="btn fze shadow-sm  text-capitalize web-btn-2 fw-bold">Learn More</button>
+                    <button class="btn fze shadow-sm  text-capitalize web-btn-2 fw-bold">Learn More</button>
+                </div>                
             </div>
             <div class="row">
                 <div class="col-md-6">

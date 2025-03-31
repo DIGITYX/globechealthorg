@@ -80,7 +80,7 @@
             </div>
             <div class="row" style="padding-bottom:15vh;">
                 <div class="col-md-6">
-                    <h1 class="main-font fw-bold text-capitalize">
+                    <h1 class="main-font fw-bold text-capitalize text-center">
                         Our Facilities
                     </h1>
                 </div>

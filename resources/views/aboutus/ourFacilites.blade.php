@@ -85,7 +85,7 @@
                 <div class="col-md-6">
                     <img src="https://img.freepik.com/free-photo/students-working-study-group_23-2149281141.jpg?t=st=1743399914~exp=1743403514~hmac=6b10503c52243ebf838d051666828eeaea38b35cedd812a71007ea3e3ecfa034&w=996" alt="">
                 </div>
-                <button>Learn More</button>
+                <button class="btn web-btn-3">Learn More</button>
             </div>
         </div>
     </section>

@@ -72,7 +72,7 @@
                     <h3 class="main-font fw-bold text-capitalize">Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare.</h3>
                     <button class="btn fze shadow-sm rounded-pill text-capitalize web-btn-2 fw-bold mt-3">Learn More</button>
                 </div>
-                <div class="col-md-6 position-relative">
+                <div class="col-md-6">
                     <p class="main-font fw-bold text-capitalize">
                         Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare, supportive learning environment for aspiring professionals.
                     </p>
@@ -84,11 +84,11 @@
                         Our Facilities
                     </h1>
                 </div>
-                <div class="col-md-6 position-absolute">
-                    <img src="https://img.freepik.com/free-photo/students-working-study-group_23-2149281141.jpg?t=st=1743399914~exp=1743403514~hmac=6b10503c52243ebf838d051666828eeaea38b35cedd812a71007ea3e3ecfa034&w=996" alt="" class="product-img">
+                <div class="col-md-6 position-relative">
+                    <img src="https://img.freepik.com/free-photo/students-working-study-group_23-2149281141.jpg?t=st=1743399914~exp=1743403514~hmac=6b10503c52243ebf838d051666828eeaea38b35cedd812a71007ea3e3ecfa034&w=996" alt="" class="product-img position-absolute">
                 </div>
             </div>
-        </div>s
+        </div>
     </section>
     {{--Our Facilities product End--}}
 

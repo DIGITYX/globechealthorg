@@ -95,9 +95,9 @@
     {{--Our Facilities content Start--}}
     <section>
         <div class="container-fluid">
-            <div class="row border-0">
+            <div class="row">
                 <div class="col-md-4">
-                    <div class="card">
+                    <div class="card border-0">
                         <div class="card-body">
                             <h1>Career Prospects in Healthcare</h1>
                             <p>We strive to provide high-quality healthcare education and training to individuals from diverse backgrounds, including underprivileged and rural communities.</p>

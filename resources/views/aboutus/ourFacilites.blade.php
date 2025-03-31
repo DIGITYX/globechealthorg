@@ -121,8 +121,8 @@
 
         /* Our Facilities product Start*/
         #our-facilites-product .product-img {
-            width: 100%;
-            height: 40vh;
+            width: 80%;
+            height: 30vh;
         }
 
         /*Our Facilities product Start */

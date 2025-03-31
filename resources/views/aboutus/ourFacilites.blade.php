@@ -99,7 +99,9 @@
                 <div class="col-md-4">
                     <div class="card">
                         <div class="card-body">
-                            This is some text within a card body.
+                            <h1>Career Prospects in Healthcare</h1>
+                            <p>We strive to provide high-quality healthcare education and training to individuals from diverse backgrounds, including underprivileged and rural communities.</p>
+                            <button class="web-btn-3">View More</button>
                         </div>
                     </div>
                 </div>

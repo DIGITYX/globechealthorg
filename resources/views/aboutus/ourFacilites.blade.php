@@ -80,7 +80,7 @@
             </div>
             <div class="row" style="padding-bottom:15vh;">
                 <div class="col-md-6">
-                    <h1 class="fw-bold text-capitalize text-center fze-4 mt-2 me-0 text-uppercase" style="color: #fff; text-shadow: #7A0202;">
+                    <h1 class="fw-bold text-capitalize text-center fze-4 mt-2 me-0 text-uppercase" style="color: #fff; text-shadow:2px 2px #7A0202;">
                         Our Commitment to Social Responsibility
                     </h1>
                 </div>

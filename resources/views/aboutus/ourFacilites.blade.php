@@ -114,8 +114,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4 border-0">
-                    <div class="card">
+                <div class="col-md-4">
+                    <div class="card border-0">
                         <div class="card-body">
                             <h5>Research & Development Center</h5>
                             <p>1.Expert Faculty & Mentors: Qualified doctors, healthcare professionals, and industry experts.

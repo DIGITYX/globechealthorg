@@ -70,12 +70,12 @@
             <div class="row">
                 <div class="col-md-6">
                     <h6 class="main-font fw-bold text-capitalize">Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare, supportive learning environment for aspiring professionals.</h6>
+                    <button class="btn fze shadow-sm  text-capitalize web-btn-2 fw-bold">Learn More</button>
                 </div>
                 <div class="col-md-6">
                     <p class="main-font fw-bold text-capitalize">
                         lobe Allied Healthcare Skill Council (GAHSC) is committed to excellence in healthcare training, equipping students with practical skills.
-                    </p>
-                    <button class="btn fze shadow-sm  text-capitalize web-btn-2 fw-bold">Learn More</button>
+                    </p>                    
                 </div>                
             </div>
             <div class="row">

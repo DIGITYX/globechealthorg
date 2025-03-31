@@ -108,7 +108,9 @@
                 <div class="col-md-4">
                     <div class="card">
                         <div class="card-body">
-                            This is some text within a card body.
+                            <h5>Library & Research Facilities</h5>
+                            <p>1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies.
+                                2.E-Library & Online Learning Portals – Access to digital content, e-books, research papers, and video lectures.</p>
                         </div>
                     </div>
                 </div>

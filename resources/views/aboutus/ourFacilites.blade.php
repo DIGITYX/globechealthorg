@@ -100,7 +100,7 @@
                     <div class="card border-0">
                         <div class="card-body">
                             <h2 class="main-font fze fw-bold text-capitalize">Career Prospects in Healthcare</h2>
-                            <p class="main-font fze text-capitalize">We strive to provide high-quality healthcare education and training to individuals from diverse backgrounds, including underprivileged and rural communities.</p>
+                            <p class="main-font fze text-capitalize py-3">We strive to provide high-quality healthcare education and training to individuals from diverse backgrounds, including underprivileged and rural communities.</p>
                             <button class="web-btn-3 rounded-pill fw-bold;">View More</button>
                         </div>
                     </div>
@@ -109,7 +109,7 @@
                     <div class="card border-0">
                         <div class="card-body">
                             <h2 class="main-font fze text-capitalize">Library & Research Facilities</h2>
-                            <p class="main-font fze  text-capitalize">1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies. <br><br>
+                            <p class="main-font fze  text-capitalize py-4">1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies. <br><br>
                                 2.E-Library & Online Learning Portals – Access to digital content, e-books, research papers, and video lectures.</p>
                         </div>
                     </div>

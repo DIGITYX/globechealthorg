@@ -21,7 +21,7 @@
     <section id="our-facilites-info">
         <div class="container-fluid">
             <div class="row mt-5 mx-5">
-                <div class="col-md-6 px-5 d-lg-flex justify-content-center align-items-center">
+                <div class="col-md-6 px-5 d-flex justify-content-center align-items-center">
                     <div style="height: 60%;">
                         <h1 class="main-font fw-bold text-uppercase text-center fze-3 pb-3">Our Facilities</h1>
                         <p class="main-font text-uppercase text-center fze">We offer modern classrooms, a well-stocked library, advanced laboratories, secure hostel accommodation, a hygienic cafeteria, sports and recreation facilities, campus-wide Wi-Fi, and 24/7 security to ensure a safe and enriching learning environment.</p>
@@ -32,7 +32,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 mb-3 mb-5">
-                    <div class="d-flex">
+                    <div class="d-lg-flex">
                         <div class="mb-5">
                             <div class="card border-0">
                                 <div class="card-body">

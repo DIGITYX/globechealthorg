@@ -117,7 +117,7 @@
                 <div class="col-md-4">
                     <div class="card border-0">
                         <div class="card-body">
-                            <h2 class="main-font fze fw-bold text-capitalize">Research & Development Center</h2>
+                            <h2 class="main-font fze fw-bold text-capitalize pb-3">Research & Development Center</h2>
                             <p class="main-font fze text-capitalize py-3">1.Expert Faculty & Mentors: Qualified doctors, healthcare professionals, and industry experts.
                                 2.Personalized Guidance: Mentorship and career support.
                                 Modern Hostel: Separate facilities for boys & girls with 24/7 security.

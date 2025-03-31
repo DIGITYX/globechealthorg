@@ -100,7 +100,7 @@
                     <div class="card border-0">
                         <div class="card-body">
                             <h1 class="main-font fze fw-bold text-capitalize">Career Prospects in Healthcare</h1>
-                            <p class="main-font fze fw-bold text-capitalize">We strive to provide high-quality healthcare education and training to individuals from diverse backgrounds, including underprivileged and rural communities.</p>
+                            <p class="main-font fze text-capitalize">We strive to provide high-quality healthcare education and training to individuals from diverse backgrounds, including underprivileged and rural communities.</p>
                             <button class="web-btn-3 rounded-pill fw-bold;">View More</button>
                         </div>
                     </div>

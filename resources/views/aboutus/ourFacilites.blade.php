@@ -99,8 +99,8 @@
                 <div class="col-md-4">
                     <div class="card border-0">
                         <div class="card-body">
-                            <h1>Career Prospects in Healthcare</h1>
-                            <p>We strive to provide high-quality healthcare education and training to individuals from diverse backgrounds, including underprivileged and rural communities.</p>
+                            <h1 class="main-font fze fw-bold text-capitalize">Career Prospects in Healthcare</h1>
+                            <p class="main-font fze fw-bold text-capitalize">We strive to provide high-quality healthcare education and training to individuals from diverse backgrounds, including underprivileged and rural communities.</p>
                             <button class="web-btn-3 rounded-pill fw-bold;">View More</button>
                         </div>
                     </div>
@@ -108,8 +108,8 @@
                 <div class="col-md-4">
                     <div class="card border-0">
                         <div class="card-body">
-                            <h5>Library & Research Facilities</h5>
-                            <p>1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies. <br><br>
+                            <h5 class="main-font fze text-capitalize">Library & Research Facilities</h5>
+                            <p class="main-font fze  text-capitalize">1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies. <br><br>
                                 2.E-Library & Online Learning Portals – Access to digital content, e-books, research papers, and video lectures.</p>
                         </div>
                     </div>
@@ -117,8 +117,8 @@
                 <div class="col-md-4">
                     <div class="card border-0">
                         <div class="card-body">
-                            <h5>Research & Development Center</h5>
-                            <p>1.Expert Faculty & Mentors: Qualified doctors, healthcare professionals, and industry experts.
+                            <h5 class="main-font fze text-capitalize">Research & Development Center</h5>
+                            <p class="main-font fze text-capitalize">1.Expert Faculty & Mentors: Qualified doctors, healthcare professionals, and industry experts.
 
                                 Workshops & Seminars: Regular guest lectures by top healthcare specialists.
 

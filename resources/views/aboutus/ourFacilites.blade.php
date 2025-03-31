@@ -105,7 +105,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4 pe-4">
                     <div class="card border-0 shadow-sm" style="background-color:rgba(255, 253, 245, 0.9);">
                         <div class="card-body">
                             <h2 class=" main-font fze fw-bold text-capitalize pb-3">Library & Research Facilities</h2>
@@ -114,7 +114,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4 pe-4">
                     <div class="card border-0 shadow-sm" style="background-color:rgba(250, 248, 238, 0.9);">
                         <div class="card-body">
                             <h2 class=" main-font fze fw-bold text-capitalize pb-3">Research & Development Center</h2>

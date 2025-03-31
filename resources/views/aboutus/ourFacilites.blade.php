@@ -147,7 +147,7 @@
 
         /* Our Facilities Info Start */
         #our-facilites-info .four-img {
-            width: 30vh;
+            width: 50vh;
             height: 35vh;
         }
 

@@ -80,8 +80,8 @@
             </div>
             <div class="row" style="padding-bottom:15vh;">
                 <div class="col-md-6">
-                    <h1 class="main-font fw-bold text-capitalize text-center fze-4 mt-2 me-0">
-                    Our Commitment to Social Responsibility
+                    <h1 class="main-font fw-bold text-capitalize text-center fze-4 mt-2 me-0 text-uppercase">
+                        Our Commitment to Social Responsibility
                     </h1>
                 </div>
                 <div class="col-md-6 position-relative">

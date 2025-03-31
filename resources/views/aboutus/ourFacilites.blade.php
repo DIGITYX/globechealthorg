@@ -64,6 +64,20 @@
     </section>
     {{--Our Facilities Info End--}}
 
+    {{--Our Facilities product Start--}}
+    <section id="our-facilites-product">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <h1>Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare, providing hands-on experience, practical exposure, and a supportive learning environment for aspiring professionals.</h1>
+                </div>
+                <div class="col-md-6">lobe Allied Healthcare Skill Council (GAHSC) is committed to excellence in healthcare training, equipping students with practical skills.</div>
+            </div>
+        </div>
+    </section>
+    {{--Our Facilities product End--}}
+
+
 
     {{--Our Facilities Section Start CSS--}}
     <style>

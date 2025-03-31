@@ -96,8 +96,8 @@
     <section>
         <div class="container-fluid">
             <div class="row p-5 rounded-3">
-                <div class="col-md-4 px-5">
-                    <div class="card border-0 shadow-sm" style="background-color:rgb(246, 244, 238);">
+                <div class="col-md-4 px-3">
+                    <div class="card border-0 shadow-sm px-3" style="background-color:rgb(246, 244, 238);">
                         <div class="card-body">
                             <h2 class="main-font fze-3 fw-bold text-capitalize">Career Prospects in Healthcare</h2>
                             <p class="main-font fze text-capitalize py-3">We strive to provide high-quality healthcare education and training to individuals from diverse backgrounds, including underprivileged and rural communities.</p>
@@ -105,7 +105,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4  px-5">
+                <div class="col-md-4  px-3">
                     <div class="card border-0 shadow-sm" style="background-color:rgba(255, 253, 245, 0.9);">
                         <div class="card-body">
                             <h2 class=" main-font fze-3 fw-bold text-capitalize pb-3">Library & Research Facilities</h2>
@@ -114,7 +114,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4  px-5">
+                <div class="col-md-4  px-3">
                     <div class="card border-0 shadow-sm" style="background-color:rgba(250, 248, 238, 0.9);">
                         <div class="card-body">
                             <h2 class=" main-font fze-3 fw-bold text-capitalize pb-3">Research & Development Center</h2>

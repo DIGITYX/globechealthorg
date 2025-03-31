@@ -119,11 +119,7 @@
                         <div class="card-body">
                             <h2 class="main-font fze text-capitalize">Research & Development Center</h2>
                             <p class="main-font fze text-capitalize">1.Expert Faculty & Mentors: Qualified doctors, healthcare professionals, and industry experts.
-
-                                Workshops & Seminars: Regular guest lectures by top healthcare specialists.
-
                                 2.Personalized Guidance: Mentorship and career support.
-
                                 Modern Hostel: Separate facilities for boys & girls with 24/7 security.
                             </p>
                         </div>

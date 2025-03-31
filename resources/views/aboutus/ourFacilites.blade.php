@@ -78,7 +78,7 @@
                     </p>
                 </div>
             </div>
-            <div class="row pb-5" style="padding-bottom:15vh;">
+            <div class="row pb-5" style="padding-bottom:25vh;">
                 <div class="col-md-6">
                     <h1 class="main-font fw-bold text-capitalize">
                         Our Facilities

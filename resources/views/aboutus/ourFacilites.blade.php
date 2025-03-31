@@ -67,9 +67,9 @@
     {{--Our Facilities product Start--}}
     <section id="our-facilites-product">
         <div class="container-fluid">
-            <div class="row">
+            <div class="row" style="background-color: #FBD13A;">
                 <div class="col-md-6">
-                    <h6 class="main-font fw-bold text-capitalize">Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare, supportive learning environment for aspiring professionals.</h6>
+                    <h3 class="main-font fw-bold text-capitalize">Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare.</h3>
                     <button class="btn fze shadow-sm rounded-pill text-capitalize web-btn-2 fw-bold">Learn More</button>
                 </div>
                 <div class="col-md-6">

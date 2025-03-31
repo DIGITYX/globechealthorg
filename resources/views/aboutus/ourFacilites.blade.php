@@ -69,18 +69,18 @@
         <div class="container-fluid px-0">
             <div class="row px-5 py-5" style="background-color: #F9EFC8;">
                 <div class="col-md-6">
-                    <h3 class="main-font fw-bold text-capitalize">Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare.</h3>
+                    <h3 class="main-font fw-bold text-capitalize fze">Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare.</h3>
                     <button class="btn fze shadow-sm rounded-pill text-capitalize web-btn-2 fw-bold mt-3">Learn More</button>
                 </div>
                 <div class="col-md-6">
-                    <p class="main-font fw-bold text-capitalize">
+                    <p class="main-font fw-bold text-capitalize fze">
                         Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare, supportive learning environment for aspiring professionals.
                     </p>
                 </div>
             </div>
             <div class="row" style="padding-bottom:15vh;">
                 <div class="col-md-6">
-                    <h1 class="main-font fw-bold text-capitalize text-center">
+                    <h1 class="main-font fw-bold text-capitalize text-center fze">
                         Our Facilities
                     </h1>
                 </div>

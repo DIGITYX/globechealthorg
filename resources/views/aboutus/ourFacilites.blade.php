@@ -70,7 +70,7 @@
             <div class="row px-5 py-5" style="background-color: #F9EFC8;">
                 <div class="col-md-6 my-5 pe-4">
                     <h3 class="main-font fw-bold text-capitalize fze-3">Globe Allied Healthcare Skill Council (GAHSC) offers world-class training and skill development in healthcare.</h3>
-                    <button class="btn fze shadow-sm rounded-pill text-capitalize web-btn-2 fw-bold mt-3"><u>Learn More</u><i class="fa-solid fa-arrow-up"></i></button>
+                    <button class="btn fze shadow-sm rounded-pill text-capitalize web-btn-2 fw-bold mt-3"><u>Learn More</u><i class="bi bi-arrow-up-right"></i></button>
                 </div>
                 <div class="col-md-6 my-5">
                     <p class="main-font fw-bold text-capitalize fze">

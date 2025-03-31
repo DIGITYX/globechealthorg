@@ -106,20 +106,20 @@
                     </div>
                 </div>
                 <div class="col-md-4 px-3">
-                    <div class="card border-0 shadow-sm px-3" style="background-color: #7A0202; color: #fff;">
+                    <div class="card border-0 shadow-sm px-3" style="background-color: #7A0202;">
                         <div class="card-body">
-                            <h2 class=" main-font fze-3 fw-bold text-capitalize pb-3">Library & Research Facilities</h2>
-                            <p class="main-font fze  text-capitalize py-3">1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies.</p>
-                            <p class="main-font fze text-capitalize py-3">2.E-Library & Online Learning Portals – Access to digital content, e-books, research papers, and video lectures.</p>
+                            <h2 class="text-light fze-3 fw-bold text-capitalize pb-3">Library & Research Facilities</h2>
+                            <p class="text-light fze  text-capitalize py-3">1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies.</p>
+                            <p class="text-light fze text-capitalize py-3">2.E-Library & Online Learning Portals – Access to digital content, e-books, research papers, and video lectures.</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4  px-3">
                     <div class="card border-0 shadow-sm px-3" style="background-color:rgb(246, 244, 238);">
                         <div class="card-body">
-                            <h2 class=" main-font fze-3 fw-bold text-capitalize pb-3">Research & Development Center</h2>
-                            <p class="main-font fze text-capitalize py-3">1.Expert Faculty & Mentors: Qualified doctors, healthcare professionals, and industry experts.</p>
-                            <p class="main-font fze text-capitalize py-3"> 2.Personalized Guidance: Mentorship and career support.
+                            <h2 class=" text-light fze-3 fw-bold text-capitalize pb-3">Research & Development Center</h2>
+                            <p class="text-light fze text-capitalize py-3">1.Expert Faculty & Mentors: Qualified doctors, healthcare professionals, and industry experts.</p>
+                            <p class="text-light fze text-capitalize py-3"> 2.Personalized Guidance: Mentorship and career support.
                                 Modern Hostel: Separate facilities for boys & girls with 24/7 security.
                             </p>
                         </div>

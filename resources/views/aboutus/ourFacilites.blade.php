@@ -167,7 +167,7 @@
         /* Media Query for Our Facilities Start*/
         @media (max-width: 576px) {
             #our-facilites h1{
-                font-size: 7vh;
+                font-size: 7vh !important;
             } 
         }
 

@@ -79,7 +79,7 @@
                 </div>
             </div>
             <div class="row" style="padding-bottom:15vh;">
-                <div class="col-md-6">
+                <div class="col-md-6 pe-5">
                     <h1 class="main-font fw-bold text-capitalize text-center fze-4 mt-2">
                     Our Commitment to Social Responsibility
                     </h1>

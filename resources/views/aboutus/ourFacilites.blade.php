@@ -106,7 +106,7 @@
                     </div>
                 </div>
                 <div class="col-md-4 px-3">
-                    <div class="card border-0 shadow-sm px-3" style="background-color: #7A0202;">
+                    <div class="card border-0 shadow-sm px-3" style="background-color: #7A0202; color: #fff;">
                         <div class="card-body">
                             <h2 class=" main-font fze-3 fw-bold text-capitalize pb-3">Library & Research Facilities</h2>
                             <p class="main-font fze  text-capitalize py-3">1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies.</p>

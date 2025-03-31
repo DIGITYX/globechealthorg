@@ -96,7 +96,7 @@
     <section>
         <div class="container-fluid">
             <div class="row p-5">
-                <div class="col-md-4">
+                <div class="col-md-4 pe-4">
                     <div class="card border-0 shadow-sm" style="background-color:rgb(246, 244, 238);">
                         <div class="card-body">
                             <h2 class="main-font fze fw-bold text-capitalize">Career Prospects in Healthcare</h2>
@@ -115,7 +115,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card border-0 shadow-sm" style="background-color:rgba(249, 239, 200, 0.9);">
+                    <div class="card border-0 shadow-sm" style="background-color:rgba(250, 248, 238, 0.9);">
                         <div class="card-body">
                             <h2 class=" main-font fze fw-bold text-capitalize pb-3">Research & Development Center</h2>
                             <p class="main-font fze text-capitalize py-3">1.Expert Faculty & Mentors: Qualified doctors, healthcare professionals, and industry experts.</p>

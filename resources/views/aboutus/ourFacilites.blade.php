@@ -96,7 +96,7 @@
     <section>
         <div class="container-fluid">
             <div class="row p-5">
-                <div class="col-md-4">
+                <div class="col-md-4 pe-4">
                     <div class="card border-0 shadow-sm" style="background-color:rgb(246, 244, 238);">
                         <div class="card-body">
                             <h2 class="main-font fze fw-bold text-capitalize">Career Prospects in Healthcare</h2>

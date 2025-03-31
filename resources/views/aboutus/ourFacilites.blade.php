@@ -109,7 +109,7 @@
                     <div class="card">
                         <div class="card-body">
                             <h5>Library & Research Facilities</h5>
-                            <p>1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies.
+                            <p>1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies. <br>
                                 2.E-Library & Online Learning Portals – Access to digital content, e-books, research papers, and video lectures.</p>
                         </div>
                     </div>

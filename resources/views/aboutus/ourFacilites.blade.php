@@ -97,8 +97,8 @@
         <div class="container-fluid">
             <div class="row p-5">
                 <div class="col-md-4">
-                    <div class="card border-0">
-                        <div class="card-body" style="background-color:rgba(249, 239, 200, 0.9);">
+                    <div class="card border-0" style="background-color:rgba(249, 239, 200, 0.9);">
+                        <div class="card-body">
                             <h2 class="main-font fze fw-bold text-capitalize">Career Prospects in Healthcare</h2>
                             <p class="main-font fze text-capitalize py-3">We strive to provide high-quality healthcare education and training to individuals from diverse backgrounds, including underprivileged and rural communities.</p>
                             <button class="web-btn-3 rounded-pill fw-bold;">View More</button>
@@ -107,7 +107,7 @@
                 </div>
                 <div class="col-md-4">
                     <div class="card border-0">
-                        <div class="card-body" style="background-color:rgba(249, 239, 200, 0.9);">
+                        <div class="card-body" style="background-color:rgba(255, 253, 245, 0.9);">
                             <h2 class=" main-font fze fw-bold text-capitalize pb-3">Library & Research Facilities</h2>
                             <p class="main-font fze  text-capitalize py-3">1.Medical Library – Extensive collection of books, journals, and digital resources for healthcare and medical studies.</p>
                             <p class="main-font fze text-capitalize py-3">2.E-Library & Online Learning Portals – Access to digital content, e-books, research papers, and video lectures.</p>

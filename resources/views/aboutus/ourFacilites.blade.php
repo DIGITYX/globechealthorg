@@ -117,9 +117,9 @@
                 <div class="col-md-4  px-3">
                     <div class="card border-0 shadow-sm px-3" style="background-color:rgb(246, 244, 238);">
                         <div class="card-body">
-                            <h2 class=" text-light fze-3 fw-bold text-capitalize pb-3">Research & Development Center</h2>
-                            <p class="text-light fze text-capitalize py-3">1.Expert Faculty & Mentors: Qualified doctors, healthcare professionals, and industry experts.</p>
-                            <p class="text-light fze text-capitalize py-3"> 2.Personalized Guidance: Mentorship and career support.
+                            <h2 class=" main-font fze-3 fw-bold text-capitalize pb-3">Research & Development Center</h2>
+                            <p class="main-font fze text-capitalize py-3">1.Expert Faculty & Mentors: Qualified doctors, healthcare professionals, and industry experts.</p>
+                            <p class="main-font fze text-capitalize py-3"> 2.Personalized Guidance: Mentorship and career support.
                                 Modern Hostel: Separate facilities for boys & girls with 24/7 security.
                             </p>
                         </div>

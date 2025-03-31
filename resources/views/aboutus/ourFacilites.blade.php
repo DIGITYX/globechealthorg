@@ -88,7 +88,7 @@
                     <img src="https://img.freepik.com/free-photo/students-working-study-group_23-2149281141.jpg?t=st=1743399914~exp=1743403514~hmac=6b10503c52243ebf838d051666828eeaea38b35cedd812a71007ea3e3ecfa034&w=996" alt="" class="product-img">
                 </div>
             </div>
-        </div>
+        </div>s
     </section>
     {{--Our Facilities product End--}}
 

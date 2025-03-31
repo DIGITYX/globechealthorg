@@ -22,10 +22,10 @@
         <div class="container-fluid">
             <div class="row mt-5 mx-5">
                 <div class="col-md-6 px-5 d-flex justify-content-center align-items-center">
-                    <div style="height: 60%;">
+                    <div>
                         <h1 class="main-font fw-bold text-uppercase text-center fze-3 pb-3">Our Facilities</h1>
                         <p class="main-font text-uppercase text-center fze">We offer modern classrooms, a well-stocked library, advanced laboratories, secure hostel accommodation, a hygienic cafeteria, sports and recreation facilities, campus-wide Wi-Fi, and 24/7 security to ensure a safe and enriching learning environment.</p>
-                        <div class="d-flex justify-content-center align-items-center">
+                        <div class="d-flex justify-content-center align-items-center"  style="height: 60%;">
                             <img src="{{ asset('assets/images/arrow.png') }}" alt="arrow" class="arrow-img">
                             <button class="btn rounded-pill web-btn-3 fze fw-bold text-capitalize" style="transform: rotate(-25deg);">view more</button>
                         </div>
@@ -157,7 +157,8 @@
             height: 40vh;
             object-fit: cover;
         }
-        #our-facilites-info .arrow-img{
+
+        #our-facilites-info .arrow-img {
             width: 20vh;
             height: 15vh;
         }

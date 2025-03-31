@@ -26,6 +26,7 @@
                         <h1 class="main-font fw-bold text-uppercase text-center fze-3 pb-3">Our Facilities</h1>
                         <p class="main-font text-uppercase text-center fze">We offer modern classrooms, a well-stocked library, advanced laboratories, secure hostel accommodation, a hygienic cafeteria, sports and recreation facilities, campus-wide Wi-Fi, and 24/7 security to ensure a safe and enriching learning environment.</p>
                         <div class="d-flex justify-content-center align-items-center" style="height: 60%;">
+                            <img src="https://cdn.iconscout.com/icon/premium/png-256-thumb/curved-down-right-arrow-1752105-1492654.png?f=webp&w=256" alt="">
                             <button class="btn rounded-pill web-btn-3 fze fw-bold" style="transform: rotate(-45deg);">view more</button>
                         </div>
                     </div>
@@ -129,9 +130,6 @@
         </div>
     </section>
     {{--Our Facilities content --}}
-
-
-
 
     {{--Our Facilities Section Start CSS--}}
     <style>

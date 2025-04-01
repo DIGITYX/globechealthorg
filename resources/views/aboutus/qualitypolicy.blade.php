@@ -47,8 +47,8 @@
             background-repeat: no-repeat;
         }
         #quality-policy .single-img{
-            width: 100%;
-            height: 50vh;
+            width: 80%;
+            height: 30vh;
         }
     </style>
     {{--Our Facilities QualityPolicy  CSS END--}}

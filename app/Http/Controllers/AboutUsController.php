@@ -36,4 +36,8 @@ class AboutUsController extends Controller
     {
         return view("aboutus.ourFacilites");
     }
+    public function QualityPolicy()
+    {
+        return view("aboutus.qualitypolicy");
+    }
 }

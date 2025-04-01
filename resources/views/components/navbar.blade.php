@@ -54,7 +54,7 @@
                             ['linkName' => 'accreditations & affiliations', 'linkAddress' => '/accreditations-affiliations'],
                             ['linkName' => 'student success stories', 'linkAddress' => '/students-success-story'],
                             ['linkName' => 'our facilities', 'linkAddress' => '/our-facilites'],
-                            ['linkName' => 'quality policy', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'quality policy', 'linkAddress' => '/quality-policy'],
                             ['linkName' => 'social responsibility', 'linkAddress' => 'vendor-manage-products'],
                             ['linkName' => 'career & opportunities', 'linkAddress' => 'vendor-manage-products'],
                         ]" />

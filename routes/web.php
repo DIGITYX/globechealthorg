@@ -79,6 +79,7 @@ Route::controller(AboutUsController::class)->group(function () {
     Route::get('accreditations-affiliations', 'AccreditationsAffiliations');
     Route::get('students-success-story', 'StudentSuccessStory');
     Route::get('our-facilites', 'OurFacilites');
+    Route::get('quality-policy', 'QualityPolicy');
 });
 
 Route::controller(StudentSupportController::class)->group(function () {

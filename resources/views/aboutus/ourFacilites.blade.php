@@ -166,12 +166,17 @@
         /*Our Facilities product Start */
         /* Media Query for Our Facilities Start*/
         @media (max-width: 576px) {
-            #our-facilites h1{
+            #our-facilites h1 {
                 font-size: 7vh !important;
-            } 
-            #our-facilites-info .row .col-md-6{
+            }
+
+            #our-facilites-info .row .col-md-6 {
                 height: 0% !important;
-            }          
+            }
+
+            #our-facilites-info .four-img {
+                width: 100% !important;               
+            }
 
         }
 

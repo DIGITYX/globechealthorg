@@ -22,11 +22,11 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="col-md-6">
-                    <img src="https://img.freepik.com/free-photo/person-holding-frame-with-open-nature-landscape-concept_23-2150063220.jpg?t=st=1743500191~exp=1743503791~hmac=415d690dedc67f1a5a9a9fa985f912b366c3d5a8deb8d64506dd0ce6a777eb94&w=740" alt="">
+                    <img src="https://img.freepik.com/free-photo/person-holding-frame-with-open-nature-landscape-concept_23-2150063220.jpg?t=st=1743500191~exp=1743503791~hmac=415d690dedc67f1a5a9a9fa985f912b366c3d5a8deb8d64506dd0ce6a777eb94&w=740" alt="" class="single-img">
                 </div>
                 <div class="col-md-6">
-                    <h1>Quality Policy of Globe Allied Healthcare Skill Council</h1>
-                    <p>At Globe Allied Healthcare Skill Council (GAHSC), we are committed to providing high-quality skill development programs in the healthcare sector to enhance employability and professional growth. Our quality policy is centered around excellence, continuous improvement, and industry-relevant training to ensure that our students meet the highest standards of healthcare practice.</p>
+                    <h1 class="main-font fw-bold text-uppercase text-center fze-3 pb-3">Quality Policy of Globe Allied Healthcare Skill Council</h1>
+                    <p class="main-font text-center fze-3 pb-3">At Globe Allied Healthcare Skill Council (GAHSC), we are committed to providing high-quality skill development programs in the healthcare sector to enhance employability and professional growth. Our quality policy is centered around excellence, continuous improvement, and industry-relevant training to ensure that our students meet the highest standards of healthcare practice.</p>
                     <button class="btn rounded-pill web-btn-3 fze fw-bold text-capitalize">view more</button>
                 </div>
             </div>
@@ -45,6 +45,10 @@
             background-image: url("https://img.freepik.com/premium-photo/person-holding-small-glass-sphere-with-mountains-background_910054-75353.jpg?w=1380");
             background-size: cover;
             background-repeat: no-repeat;
+        }
+        #quality-policy .single-img{
+            width: 100%;
+            height: 50vh;
         }
     </style>
     {{--Our Facilities QualityPolicy  CSS END--}}

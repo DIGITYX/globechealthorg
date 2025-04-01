@@ -87,7 +87,7 @@
         }
 
         #quality-policy .container-fluid {
-            background-image: url("https://img.freepik.com/premium-photo/quality-assurance-iso-din-service-guarantee-standard-retail-concept_161452-13917.jpg?w=1060");
+            background-image: url("https://img.freepik.com/free-photo/front-view-business-man-looking-charts_23-2148763828.jpg?t=st=1743505273~exp=1743508873~hmac=9455fbae601ec67c37abe9a59fa474dbd870115f6422f584460129f37d9c30f5&w=996");
             background-size: cover;
             background-repeat: no-repeat;
         }
@@ -100,6 +100,7 @@
         #quality-policy-product .three-img {
             width: 15vh;
             height: 15vh;
+            object-fit: fill;
         }
     </style>
     {{--Our Facilities QualityPolicy  CSS END--}}

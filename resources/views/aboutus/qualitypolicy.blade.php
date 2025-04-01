@@ -21,10 +21,10 @@
     <section id="quality-policy-info">
         <div class="container-fluid">
             <div class="row m-5">
-                <div class="col-md-6 ps-5">
+                <div class="col-md-6 ps-3">
                     <img src="https://img.freepik.com/free-photo/person-holding-frame-with-open-nature-landscape-concept_23-2150063220.jpg?t=st=1743500191~exp=1743503791~hmac=415d690dedc67f1a5a9a9fa985f912b366c3d5a8deb8d64506dd0ce6a777eb94&w=740" alt="" class="single-img">
                 </div>
-                <div class="col-md-6 pe-5">
+                <div class="col-md-6">
                     <h1 class="main-font fw-bold text-uppercase fze-4 pb-3">Quality Policy of Globe Allied Healthcare Skill Council</h1>
                     <p class="main-font  fze pb-3">At Globe Allied Healthcare Skill Council (GAHSC), we are committed to providing high-quality skill development programs in the healthcare sector to enhance employability and professional growth. Our quality policy is centered around excellence, continuous improvement, and industry-relevant training to ensure that our students meet the highest standards of healthcare practice.</p>
                     <button class="btn rounded-pill web-btn-3 fze fw-bold text-capitalize">view more</button>
@@ -48,7 +48,7 @@
         }
         #quality-policy-info .single-img{
             width: 100%;
-            height: 50vh;
+            height: 30vh;
         }
     </style>
     {{--Our Facilities QualityPolicy  CSS END--}}

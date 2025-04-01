@@ -41,6 +41,7 @@
                 <div class="col-md-4">
                     <div class="card border-0">
                         <div class="card-body">
+                            <img src="https://img.freepik.com/free-photo/standard-quality-control-collage-concept_23-2149595838.jpg?t=st=1743505098~exp=1743508698~hmac=708b4abe435b6397ffb4937f8e9f1fd0a417fec28ab5570a171755b839cb1989&w=996" alt="">
                             <h1 class="main-font fw-bold fze-1 pb-3">Industry & Regulatory Compliance</h1>
                             <p class="main-font fze pb-3">Align our courses with national and international healthcare standards.Follow guidelines set by healthcare regulatory authorities and skill development councils.Ensure that certifications offered are recognized and valued by employers.</p>
                         </div>
@@ -49,6 +50,7 @@
                 <div class="col-md-4">
                     <div class="card border-0">
                         <div class="card-body">
+                            <img src="https://img.freepik.com/free-photo/standard-quality-control-collage-concept_23-2149595828.jpg?t=st=1743505118~exp=1743508718~hmac=e11f761fec0ee1f7b57317ba32f632a90a96b97959b88f9ca14b8273d8a0b0e1&w=996" alt="">
                             <h1 class="main-font fw-bold text-uppercase fze-1 pb-3">Experienced Faculty & Trainers</h1>
                             <p class="main-font fze pb-3">Engage highly qualified healthcare professionals as trainers.
                                 Provide ongoing faculty development programs to keep up with emerging healthcare trends.Maintain a faculty-student ratio that allows personalized attention and mentorship.
@@ -59,9 +61,10 @@
                 <div class="col-md-4">
                     <div class="card border-0">
                         <div class="card-body">
-                           <h1 class="main-font fw-bold text-uppercase fze-1 pb-3">Infrastructure & Learning Environment</h1>
-                           <p class="main-font fze pb-3">Develop state-of-the-art training facilities, laboratories, and simulated healthcare environments.Provide hands-on training with real-world equipment and scenarios.Ensure a safe, ethical, and inclusive learning atmosphere for all students.Continuous Improvement & Feedback System.                            
-                           </p>
+                            <img src="https://img.freepik.com/free-photo/standard-quality-control-collage-concept_23-2149595828.jpg?t=st=1743505118~exp=1743508718~hmac=e11f761fec0ee1f7b57317ba32f632a90a96b97959b88f9ca14b8273d8a0b0e1&w=996" alt="">
+                            <h1 class="main-font fw-bold text-uppercase fze-1 pb-3">Infrastructure & Learning Environment</h1>
+                            <p class="main-font fze pb-3">Develop state-of-the-art training facilities, laboratories, and simulated healthcare environments.Provide hands-on training with real-world equipment and scenarios.Ensure a safe, ethical, and inclusive learning atmosphere for all students.Continuous Improvement & Feedback System.
+                            </p>
                         </div>
                     </div>
                 </div>

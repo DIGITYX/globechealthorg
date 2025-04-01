@@ -24,7 +24,7 @@
         }
 
         #quality-policy .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/collage-customer-experience-concept_23-2149367126.jpg?t=st=1743498604~exp=1743502204~hmac=abfb11b96a780f8857e3e772b752a3436b0d917e02ae5518b6b4e7b069a5cb1e&w=996");
+            background-image: url("https://img.freepik.com/free-photo/man-noting-clipboard-juice-factory_107420-96064.jpg?t=st=1743498822~exp=1743502422~hmac=83faa2afe8b73178eb9eae7a8a55efca589495e4709bff8b17921759bc35fdbc&w=996");
             background-size: cover;
             background-repeat: no-repeat;
         }

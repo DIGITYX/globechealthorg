@@ -89,11 +89,14 @@
         #quality-policy-info .single-img {
             width: 100%;
             height: 35vh;
+            object-fit: cover;
         }
-
         #quality-policy-product .three-img {
             width: 15vh;
             height: 15vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
     </style>
     {{--Our Facilities QualityPolicy  CSS END--}}

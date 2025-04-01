@@ -38,7 +38,7 @@
     <section id="quality-policy-product" style="background-color:#7a02028a;">
         <div class="container-fluid">
             <div class="row p-3 align-items-center">
-                <div class="col-md-4">
+                <div class="col-md-4 pe-3">
                     <div class="card border-0" style="background-color: #fff;">
                         <div class="card-body">
                             <div class="d-flex justify-content-center align-items-center">
@@ -49,7 +49,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4 pe-3">
                     <div class="card border-0" style="background-color: #fff;">
                         <div class="card-body">
                             <div class="d-flex justify-content-center align-items-center">

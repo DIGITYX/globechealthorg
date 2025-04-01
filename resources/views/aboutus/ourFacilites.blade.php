@@ -169,6 +169,7 @@
         @media (max-width: 576px) {
             #our-facilites h1 {
                 font-size: 7vh !important;
+                padding-top: 30vh !important;
             }
 
             #our-facilites-info .row .col-md-6 {

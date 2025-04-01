@@ -1,6 +1,6 @@
 <x-DefaultLayout subheading="Our Facilities">
     <x-Navbar />
-    {{--Our Facilities QualityPolicy Start--}}
+    {{--Our QualityPolicy Start--}}
     <main id="quality-policy">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center h-100">
             <div>
@@ -15,9 +15,9 @@
             </div>
         </div>
     </main>
-    {{--Our Facilities QualityPolicy End--}}
+    {{--Our QualityPolicy End--}}
 
-    {{--Our Facilities QualityPolicy Start--}}
+    {{--Our QualityPolicy Info Start--}}
     <section id="quality-policy-info">
         <div class="container-fluid">
             <div class="row m-5">
@@ -32,7 +32,43 @@
             </div>
         </div>
     </section>
-    {{--Our Facilities QualityPolicy Start--}}
+    {{--Our QualityPolicy Info End--}}
+
+    {{--Our QualityPolicy product Start--}}
+    <section id="quality-policy-product">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h1>Industry & Regulatory Compliance</h1>
+                            <p>Align our courses with national and international healthcare standards.Follow guidelines set by healthcare regulatory authorities and skill development councils.Ensure that certifications offered are recognized and valued by employers.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h1>Experienced Faculty & Trainers</h1>
+                            <p>Engage highly qualified healthcare professionals as trainers.
+                                Provide ongoing faculty development programs to keep up with emerging healthcare trends.Maintain a faculty-student ratio that allows personalized attention and mentorship.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                           <h1>Infrastructure & Learning Environment</h1>
+                           <p>Develop state-of-the-art training facilities, laboratories, and simulated healthcare environments.Provide hands-on training with real-world equipment and scenarios.Ensure a safe, ethical, and inclusive learning atmosphere for all students.Continuous Improvement & Feedback System.                            
+                           </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {{--Our QualityPolicy product End--}}
 
 
     {{--Our Facilities QualityPolicy  CSS Start--}}
@@ -46,7 +82,8 @@
             background-size: cover;
             background-repeat: no-repeat;
         }
-        #quality-policy-info .single-img{
+
+        #quality-policy-info .single-img {
             width: 100%;
             height: 35vh;
         }

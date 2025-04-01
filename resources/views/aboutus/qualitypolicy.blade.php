@@ -50,7 +50,7 @@
                 <div class="col-md-4">
                     <div class="card border-0">
                         <div class="card-body">
-                            <img src="https://img.freepik.com/free-photo/standard-quality-control-collage-concept_23-2149595828.jpg?t=st=1743505118~exp=1743508718~hmac=e11f761fec0ee1f7b57317ba32f632a90a96b97959b88f9ca14b8273d8a0b0e1&w=996" alt="">
+                            <img src="https://img.freepik.com/free-photo/front-view-business-man-looking-charts_23-2148763828.jpg?t=st=1743505273~exp=1743508873~hmac=9455fbae601ec67c37abe9a59fa474dbd870115f6422f584460129f37d9c30f5&w=996" alt="">
                             <h1 class="main-font fw-bold text-uppercase fze-1 pb-3">Experienced Faculty & Trainers</h1>
                             <p class="main-font fze pb-3">Engage highly qualified healthcare professionals as trainers.
                                 Provide ongoing faculty development programs to keep up with emerging healthcare trends.Maintain a faculty-student ratio that allows personalized attention and mentorship.
@@ -61,7 +61,7 @@
                 <div class="col-md-4">
                     <div class="card border-0">
                         <div class="card-body">
-                            <img src="https://img.freepik.com/free-photo/standard-quality-control-collage-concept_23-2149595828.jpg?t=st=1743505118~exp=1743508718~hmac=e11f761fec0ee1f7b57317ba32f632a90a96b97959b88f9ca14b8273d8a0b0e1&w=996" alt="">
+                            <img src="https://img.freepik.com/free-photo/standard-quality-control-collage_23-2149631009.jpg?t=st=1743505299~exp=1743508899~hmac=4e72ae65a2167ce30e6035c55ae731807650bf3aebba28d23b5d976b0ff4d900&w=900" alt="">
                             <h1 class="main-font fw-bold text-uppercase fze-1 pb-3">Infrastructure & Learning Environment</h1>
                             <p class="main-font fze pb-3">Develop state-of-the-art training facilities, laboratories, and simulated healthcare environments.Provide hands-on training with real-world equipment and scenarios.Ensure a safe, ethical, and inclusive learning atmosphere for all students.Continuous Improvement & Feedback System.
                             </p>

@@ -22,7 +22,6 @@
         #quality-policy {
             height: 100vh;
         }
-
         #quality-policy .container-fluid {
             background-image: url("https://img.freepik.com/premium-photo/person-is-typing-laptop-with-check-mark-screen_257067-3859.jpg?w=1060");
             background-size: cover;

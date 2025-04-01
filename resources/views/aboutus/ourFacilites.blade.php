@@ -182,10 +182,13 @@
                 width: 100% !important;
                 height: 30vh !important;
             }
-            #our-facilites-product  .fze-4 {
+
+            #our-facilites-product .fze-4 {
                 font-size: 3vh;
             }
-
+            #our-facilites-produc .fze-3 {
+                font-size: 0 !important;
+            }
         }
 
         /* Media Query for Our Facilities End*/

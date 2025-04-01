@@ -69,7 +69,7 @@
                                 <img src="https://img.freepik.com/free-photo/standard-quality-control-collage_23-2149631009.jpg?t=st=1743505299~exp=1743508899~hmac=4e72ae65a2167ce30e6035c55ae731807650bf3aebba28d23b5d976b0ff4d900&w=900" alt="" class="three-img rounded-circle">
                             </div>
                             <h1 class="main-font fw-bold text-uppercase fze-1 pb-3 text-center">Infrastructure & Learning Environment</h1>
-                            <p class="main-font fze pb-3">Develop state-of-the-art training facilities, laboratories, and simulated healthcare environments.Provide hands-on training with real-world equipment and scenarios.Ensure a safe, ethical, and inclusive learning atmosphere for all students.Continuous Improvement & Feedback System.
+                            <p class="main-font fze pb-3">Develop state-of-the-art training facilities, laboratories, and simulated healthcare environments.Provide hands-on training with real-world equipment and scenarios.
                             </p>
                         </div>
                     </div>
@@ -100,6 +100,7 @@
             width: 15vh;
             height: 15vh;
             object-fit: fill;
+            margin-bottom: 2vh;
         }
     </style>
     {{--Our Facilities QualityPolicy  CSS END--}}

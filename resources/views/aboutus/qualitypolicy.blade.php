@@ -37,19 +37,19 @@
     {{--Our QualityPolicy product Start--}}
     <section id="quality-policy-product">
         <div class="container-fluid">
-            <div class="row">
+            <div class="row m-5">
                 <div class="col-md-4">
                     <div class="card border-0">
                         <div class="card-body">
-                            <h1>Industry & Regulatory Compliance</h1>
-                            <p>Align our courses with national and international healthcare standards.Follow guidelines set by healthcare regulatory authorities and skill development councils.Ensure that certifications offered are recognized and valued by employers.</p>
+                            <h1 class="main-font fw-bold text-uppercase fze-4 pb-3">Industry & Regulatory Compliance</h1>
+                            <p class="main-font fw-bold text-uppercase fze-4 pb-3">Align our courses with national and international healthcare standards.Follow guidelines set by healthcare regulatory authorities and skill development councils.Ensure that certifications offered are recognized and valued by employers.</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="card border-0">
                         <div class="card-body">
-                            <h1>Experienced Faculty & Trainers</h1>
+                            <h1 class="main-font fw-bold text-uppercase fze-4 pb-3">Experienced Faculty & Trainers</h1>
                             <p>Engage highly qualified healthcare professionals as trainers.
                                 Provide ongoing faculty development programs to keep up with emerging healthcare trends.Maintain a faculty-student ratio that allows personalized attention and mentorship.
                             </p>
@@ -59,8 +59,8 @@
                 <div class="col-md-4">
                     <div class="card border-0">
                         <div class="card-body">
-                           <h1>Infrastructure & Learning Environment</h1>
-                           <p>Develop state-of-the-art training facilities, laboratories, and simulated healthcare environments.Provide hands-on training with real-world equipment and scenarios.Ensure a safe, ethical, and inclusive learning atmosphere for all students.Continuous Improvement & Feedback System.                            
+                           <h1 class="main-font fw-bold text-uppercase fze-4 pb-3">Infrastructure & Learning Environment</h1>
+                           <p class="main-font fw-bold text-uppercase fze-4 pb-3">Develop state-of-the-art training facilities, laboratories, and simulated healthcare environments.Provide hands-on training with real-world equipment and scenarios.Ensure a safe, ethical, and inclusive learning atmosphere for all students.Continuous Improvement & Feedback System.                            
                            </p>
                         </div>
                     </div>

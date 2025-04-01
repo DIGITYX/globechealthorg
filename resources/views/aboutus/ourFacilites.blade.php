@@ -139,7 +139,7 @@
         }
 
         #our-facilites .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/creative-illustrator-working-devices_23-2149863287.jpg?t=st=1743245015~exp=1743248615~hmac=21798082558e1ef3fadc2e6a280057f57b1e2e4fa2d4000ab50b9f96927001b0&w=996");
+            background-image: url("https://img.freepik.com/free-photo/standard-quality-control-collage-concept_23-2149595845.jpg?t=st=1743506889~exp=1743510489~hmac=dda43f2cc8afa724b1c0ebae5da7fb0040b520ed06a627c379ceda1ff8d120b0&w=996");
             background-size: cover;
             background-repeat: no-repeat;
         }

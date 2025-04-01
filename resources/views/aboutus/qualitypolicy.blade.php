@@ -22,7 +22,7 @@
         <div class="container-fluid">
             <div class="row m-5">
                 <div class="col-md-6">
-                    <img src="https://img.freepik.com/free-photo/person-holding-frame-with-open-nature-landscape-concept_23-2150063220.jpg?t=st=1743500191~exp=1743503791~hmac=415d690dedc67f1a5a9a9fa985f912b366c3d5a8deb8d64506dd0ce6a777eb94&w=740" alt="" class="single-img px-3">
+                    <img src="https://img.freepik.com/free-photo/standard-quality-control-collage_23-2149631009.jpg?t=st=1743505299~exp=1743508899~hmac=4e72ae65a2167ce30e6035c55ae731807650bf3aebba28d23b5d976b0ff4d900&w=900" alt="" class="single-img px-3">
                 </div>
                 <div class="col-md-6 px-3">
                     <h1 class="main-font fw-bold text-uppercase fze-4 pb-3">Quality Policy of Globe Allied Healthcare Skill Council</h1>

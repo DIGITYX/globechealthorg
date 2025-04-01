@@ -42,7 +42,7 @@
         }
 
         #quality-policy .container-fluid {
-            background-image: url("https://img.freepik.com/premium-photo/cropped-hand-holding-loop-against-snowcapped-mountain_1048944-8637721.jpg?w=996");
+            background-image: url("https://img.freepik.com/premium-photo/quality-assurance-iso-din-service-guarantee-standard-retail-concept_161452-13917.jpg?w=1060");
             background-size: cover;
             background-repeat: no-repeat;
         }

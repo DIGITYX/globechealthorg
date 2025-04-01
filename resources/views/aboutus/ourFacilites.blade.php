@@ -31,7 +31,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 mb-3 mb-5">
+                <div class="col-md-6  mb-5">
                     <div class="d-lg-flex">
                         <div class="mb-lg-5 mb-3">
                             <div class="card border-0">

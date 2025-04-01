@@ -177,7 +177,6 @@
             #our-facilites-info .four-img {
                 width: 100% !important;
             }
-
             #our-facilites-product .product-img {
                 width: 100% !important;
                 height: 30vh !important;

@@ -23,7 +23,7 @@
             height: 100vh;
         }
         #quality-policy .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/collage-customer-experience-concept_23-2149367141.jpg?t=st=1743499082~exp=1743502682~hmac=78b92d167f834e1248e0ed1f847a5b1233b188c1c0125bf096e98ec74a30e0ca&w=996");
+            background-image: url("https://img.freepik.com/free-photo/standard-quality-control-collage_23-2149631014.jpg?t=st=1743499222~exp=1743502822~hmac=a05a1df7f974215008dc9521d292721778bf62f9dccf018c630ca602dea1719e&w=900");
             background-size: cover;
             background-repeat: no-repeat;
         }

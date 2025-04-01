@@ -37,7 +37,7 @@
     {{--Our QualityPolicy product Start--}}
     <section id="quality-policy-product" style="background-color:#7a02028a;">
         <div class="container-fluid">
-            <div class="row">
+            <div class="row p-3">
                 <div class="col-md-4">
                     <div class="card border-0" style="background-color: #fff;">
                         <div class="card-body">
@@ -50,7 +50,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card border-0 style="background-color: #fff;">
+                    <div class="card border-0" style="background-color: #fff;">
                         <div class="card-body">
                             <div class="d-flex justify-content-center align-items-center">
                                 <img src="https://img.freepik.com/free-photo/front-view-business-man-looking-charts_23-2148763828.jpg?t=st=1743505273~exp=1743508873~hmac=9455fbae601ec67c37abe9a59fa474dbd870115f6422f584460129f37d9c30f5&w=996" alt="" class="three-img rounded-circle">

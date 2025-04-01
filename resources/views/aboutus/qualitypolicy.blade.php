@@ -18,7 +18,7 @@
     {{--Our Facilities QualityPolicy End--}}
 
     {{--Our Facilities QualityPolicy Start--}}
-    <section>
+    <section id="quality-policy-info">
         <div class="container-fluid">
             <div class="row m-5">
                 <div class="col-md-6">
@@ -46,7 +46,7 @@
             background-size: cover;
             background-repeat: no-repeat;
         }
-        #quality-policy .single-img{
+        #quality-policy-info .single-img{
             width: 80%;
             height: 30vh;
         }

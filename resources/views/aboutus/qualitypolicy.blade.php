@@ -24,7 +24,7 @@
         }
 
         #quality-policy .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/creative-illustrator-working-devices_23-2149863287.jpg?t=st=1743245015~exp=1743248615~hmac=21798082558e1ef3fadc2e6a280057f57b1e2e4fa2d4000ab50b9f96927001b0&w=996");
+            background-image: url("https://img.freepik.com/premium-photo/person-is-typing-laptop-with-check-mark-screen_257067-3859.jpg?w=1060");
             background-size: cover;
             background-repeat: no-repeat;
         }

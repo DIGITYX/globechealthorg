@@ -169,6 +169,10 @@
             #our-facilites h1{
                 font-size: 7vh !important;
             } 
+            #our-facilites-info .row .col-md-6{
+                height: 0% !important;
+            }
+
         }
 
         /* Media Query for Our Facilities End*/

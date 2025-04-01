@@ -87,7 +87,7 @@
         }
 
         #quality-policy .container-fluid {
-            background-image: url("https://img.freepik.com/premium-photo/person-holding-small-glass-sphere-with-mountains-background_910054-75353.jpg?w=1380");
+            background-image: url("https://img.freepik.com/premium-photo/quality-assurance-iso-din-service-guarantee-standard-retail-concept_161452-13917.jpg?w=1060");
             background-size: cover;
             background-repeat: no-repeat;
         }

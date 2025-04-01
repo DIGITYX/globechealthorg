@@ -95,7 +95,6 @@
         #quality-policy-info .single-img {
             width: 100%;
             height: 35vh;
-            object-fit: cover;
         }
 
         #quality-policy-product .three-img {

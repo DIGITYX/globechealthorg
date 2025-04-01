@@ -92,8 +92,8 @@
         }
 
         #quality-policy-product .three-img {
-            width: 100%;
-            height: 35vh;
+            width: 15vh;
+            height: 15vh;
         }
     </style>
     {{--Our Facilities QualityPolicy  CSS END--}}

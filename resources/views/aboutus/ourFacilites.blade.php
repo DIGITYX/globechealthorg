@@ -187,7 +187,7 @@
                 font-size: 3vh;
             }
             #our-facilites-product .fze-3 {
-                font-size: 0 !important;
+                font-size: 2vh !important;
             }
         }
 

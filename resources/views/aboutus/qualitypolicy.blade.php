@@ -20,7 +20,7 @@
     {{--Our QualityPolicy Info Start--}}
     <section id="quality-policy-info">
         <div class="container-fluid">
-            <div class="row m-5">
+            <div class="row m-5 align-items-center">
                 <div class="col-md-6">
                     <img src="https://img.freepik.com/free-photo/standard-quality-control-collage_23-2149631009.jpg?t=st=1743505299~exp=1743508899~hmac=4e72ae65a2167ce30e6035c55ae731807650bf3aebba28d23b5d976b0ff4d900&w=900" alt="" class="single-img px-3">
                 </div>

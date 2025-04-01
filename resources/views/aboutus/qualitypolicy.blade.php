@@ -50,7 +50,7 @@
                 <div class="col-md-4">
                     <div class="card border-0">
                         <div class="card-body">
-                            <img src="https://img.freepik.com/free-photo/front-view-business-man-looking-charts_23-2148763828.jpg?t=st=1743505273~exp=1743508873~hmac=9455fbae601ec67c37abe9a59fa474dbd870115f6422f584460129f37d9c30f5&w=996" alt="" class="three-img rounded-circle">
+                            <img src="https://img.freepik.com/free-photo/front-view-business-man-looking-charts_23-2148763828.jpg?t=st=1743505273~exp=1743508873~hmac=9455fbae601ec67c37abe9a59fa474dbd870115f6422f584460129f37d9c30f5&w=996" alt="" class="three-img rounded-circle text-center">
                             <h1 class="main-font fw-bold text-uppercase fze-1 pb-3">Experienced Faculty & Trainers</h1>
                             <p class="main-font fze pb-3">Engage highly qualified healthcare professionals as trainers.
                                 Provide ongoing faculty development programs to keep up with emerging healthcare trends.Maintain a faculty-student ratio that allows personalized attention and mentorship.
@@ -94,9 +94,6 @@
         #quality-policy-product .three-img {
             width: 15vh;
             height: 15vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
         }
     </style>
     {{--Our Facilities QualityPolicy  CSS END--}}

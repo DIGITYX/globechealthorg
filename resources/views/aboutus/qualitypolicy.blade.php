@@ -42,7 +42,7 @@
         }
 
         #quality-policy .container-fluid {
-            background-image: url("https://img.freepik.com/premium-photo/portrait-man-holding-gesturing-thumbs-up-outdoors_1048944-25620600.jpg?w=996");
+            background-image: url("https://img.freepik.com/premium-photo/person-holding-small-glass-sphere-with-mountains-background_910054-75353.jpg?w=1380");
             background-size: cover;
             background-repeat: no-repeat;
         }

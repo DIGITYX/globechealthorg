@@ -21,7 +21,7 @@
     <section id="quality-policy-info">
         <div class="container-fluid">
             <div class="row m-5">
-                <div class="col-md-6 ms-5">
+                <div class="col-md-6 ps-5">
                     <img src="https://img.freepik.com/free-photo/person-holding-frame-with-open-nature-landscape-concept_23-2150063220.jpg?t=st=1743500191~exp=1743503791~hmac=415d690dedc67f1a5a9a9fa985f912b366c3d5a8deb8d64506dd0ce6a777eb94&w=740" alt="" class="single-img">
                 </div>
                 <div class="col-md-6">

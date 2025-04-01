@@ -20,7 +20,7 @@
     {{--Our Facilities Info Start--}}
     <section id="our-facilites-info">
         <div class="container-fluid">
-            <div class="row mt-5 mx-5">
+            <div class="row mt-5 mx-lg-5">
                 <div class="col-md-6 px-5 d-flex justify-content-center align-items-center">
                     <div style="height: 60%;">
                         <h1 class="main-font fw-bold text-uppercase text-center fze-3 pb-3">Our Facilities</h1>

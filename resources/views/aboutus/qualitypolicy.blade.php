@@ -42,7 +42,7 @@
         }
 
         #quality-policy .container-fluid {
-            background-image: url("https://img.freepik.com/premium-photo/quality-assurance-iso-din-service-guarantee-standard-retail-concept_161452-13917.jpg?w=1060");
+            background-image: url("https://img.freepik.com/premium-photo/portrait-man-holding-gesturing-thumbs-up-outdoors_1048944-25620600.jpg?w=996");
             background-size: cover;
             background-repeat: no-repeat;
         }

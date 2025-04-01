@@ -24,7 +24,7 @@
         }
 
         #quality-policy .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/man-noting-clipboard-juice-factory_107420-96064.jpg?t=st=1743498822~exp=1743502422~hmac=83faa2afe8b73178eb9eae7a8a55efca589495e4709bff8b17921759bc35fdbc&w=996");
+            background-image: url("https://img.freepik.com/free-photo/creative-illustrator-working-devices_23-2149863287.jpg?t=st=1743245015~exp=1743248615~hmac=21798082558e1ef3fadc2e6a280057f57b1e2e4fa2d4000ab50b9f96927001b0&w=996");
             background-size: cover;
             background-repeat: no-repeat;
         }

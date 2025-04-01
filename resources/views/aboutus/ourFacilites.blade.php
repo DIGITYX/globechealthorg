@@ -177,9 +177,13 @@
             #our-facilites-info .four-img {
                 width: 100% !important;
             }
+
             #our-facilites-product .product-img {
                 width: 100% !important;
                 height: 30vh !important;
+            }
+            #our-facilites-product h1 .fze-4 {
+                font-size: 3vh;
             }
 
         }

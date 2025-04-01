@@ -182,7 +182,7 @@
                 width: 100% !important;
                 height: 30vh !important;
             }
-            #our-facilites-product h1 .fze-4 {
+            #our-facilites-product  .fze-4 {
                 font-size: 3vh;
             }
 

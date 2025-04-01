@@ -50,7 +50,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card border-0">
+                    <div class="card border-0 style="background-color: #fff;">
                         <div class="card-body">
                             <div class="d-flex justify-content-center align-items-center">
                                 <img src="https://img.freepik.com/free-photo/front-view-business-man-looking-charts_23-2148763828.jpg?t=st=1743505273~exp=1743508873~hmac=9455fbae601ec67c37abe9a59fa474dbd870115f6422f584460129f37d9c30f5&w=996" alt="" class="three-img rounded-circle">
@@ -63,7 +63,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card border-0">
+                    <div class="card border-0" style="background-color: #fff;">
                         <div class="card-body">
                             <div class="d-flex justify-content-center align-items-center">
                                 <img src="https://img.freepik.com/free-photo/standard-quality-control-collage_23-2149631009.jpg?t=st=1743505299~exp=1743508899~hmac=4e72ae65a2167ce30e6035c55ae731807650bf3aebba28d23b5d976b0ff4d900&w=900" alt="" class="three-img rounded-circle">

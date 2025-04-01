@@ -44,7 +44,7 @@
                             <div class="d-flex justify-content-center align-items-center">
                                 <img src="https://img.freepik.com/free-photo/standard-quality-control-collage-concept_23-2149595838.jpg?t=st=1743505098~exp=1743508698~hmac=708b4abe435b6397ffb4937f8e9f1fd0a417fec28ab5570a171755b839cb1989&w=996" alt="" class="three-img rounded-circle">
                             </div>
-                            <h1 class="main-font fw-bold fze-1 pb-3">Industry & Regulatory Compliance</h1>
+                            <h1 class="main-font fw-bold text-center fze-1 pb-3">Industry & Regulatory Compliance</h1>
                             <p class="main-font fze pb-3">Align our courses with national and international healthcare standards.Follow guidelines set by healthcare regulatory authorities and skill development councils.Ensure that certifications offered are recognized and valued by employers.</p>
                         </div>
                     </div>
@@ -55,7 +55,7 @@
                             <div class="d-flex justify-content-center align-items-center">
                                 <img src="https://img.freepik.com/free-photo/front-view-business-man-looking-charts_23-2148763828.jpg?t=st=1743505273~exp=1743508873~hmac=9455fbae601ec67c37abe9a59fa474dbd870115f6422f584460129f37d9c30f5&w=996" alt="" class="three-img rounded-circle">
                             </div>
-                            <h1 class="main-font fw-bold text-uppercase fze-1 pb-3">Experienced Faculty & Trainers</h1>
+                            <h1 class="main-font fw-bold text-uppercase fze-1 pb-3 text-center">Experienced Faculty & Trainers</h1>
                             <p class="main-font fze pb-3">Engage highly qualified healthcare professionals as trainers.
                                 Provide ongoing faculty development programs to keep up with emerging healthcare trends.Maintain a faculty-student ratio that allows personalized attention and mentorship.
                             </p>
@@ -68,7 +68,7 @@
                             <div class="d-flex justify-content-center align-items-center">
                                 <img src="https://img.freepik.com/free-photo/standard-quality-control-collage_23-2149631009.jpg?t=st=1743505299~exp=1743508899~hmac=4e72ae65a2167ce30e6035c55ae731807650bf3aebba28d23b5d976b0ff4d900&w=900" alt="" class="three-img rounded-circle">
                             </div>
-                            <h1 class="main-font fw-bold text-uppercase fze-1 pb-3">Infrastructure & Learning Environment</h1>
+                            <h1 class="main-font fw-bold text-uppercase fze-1 pb-3 text-center">Infrastructure & Learning Environment</h1>
                             <p class="main-font fze pb-3">Develop state-of-the-art training facilities, laboratories, and simulated healthcare environments.Provide hands-on training with real-world equipment and scenarios.Ensure a safe, ethical, and inclusive learning atmosphere for all students.Continuous Improvement & Feedback System.
                             </p>
                         </div>

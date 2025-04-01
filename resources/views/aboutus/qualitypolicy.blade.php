@@ -39,7 +39,7 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="col-md-4">
-                    <div class="card">
+                    <div class="card border-0">
                         <div class="card-body">
                             <h1>Industry & Regulatory Compliance</h1>
                             <p>Align our courses with national and international healthcare standards.Follow guidelines set by healthcare regulatory authorities and skill development councils.Ensure that certifications offered are recognized and valued by employers.</p>
@@ -47,7 +47,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card">
+                    <div class="card border-0">
                         <div class="card-body">
                             <h1>Experienced Faculty & Trainers</h1>
                             <p>Engage highly qualified healthcare professionals as trainers.
@@ -57,7 +57,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card">
+                    <div class="card border-0">
                         <div class="card-body">
                            <h1>Infrastructure & Learning Environment</h1>
                            <p>Develop state-of-the-art training facilities, laboratories, and simulated healthcare environments.Provide hands-on training with real-world equipment and scenarios.Ensure a safe, ethical, and inclusive learning atmosphere for all students.Continuous Improvement & Feedback System.                            

@@ -35,11 +35,11 @@
     {{--Our QualityPolicy Info End--}}
 
     {{--Our QualityPolicy product Start--}}
-    <section id="quality-policy-product">
+    <section id="quality-policy-product" style="background-color:#7a02028a;">
         <div class="container-fluid">
             <div class="row m-5">
                 <div class="col-md-4">
-                    <div class="card border-0">
+                    <div class="card border-0" style="background-color: #fff;">
                         <div class="card-body">
                             <div class="d-flex justify-content-center align-items-center">
                                 <img src="https://img.freepik.com/free-photo/standard-quality-control-collage-concept_23-2149595838.jpg?t=st=1743505098~exp=1743508698~hmac=708b4abe435b6397ffb4937f8e9f1fd0a417fec28ab5570a171755b839cb1989&w=996" alt="" class="three-img rounded-circle">
@@ -96,7 +96,6 @@
             width: 100%;
             height: 40vh;
         }
-
         #quality-policy-product .three-img {
             width: 15vh;
             height: 15vh;

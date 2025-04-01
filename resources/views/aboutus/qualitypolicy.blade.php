@@ -35,7 +35,7 @@
     {{--Our QualityPolicy Info End--}}
 
     {{--Our QualityPolicy product Start--}}
-    <section id="quality-policy-product" style="background-color:#7a02028a;">
+    <section id="quality-policy-product" style="background-color: #7A0202;">
         <div class="container-fluid">
             <div class="row p-3 align-items-center">
                 <div class="col-md-4 pe-3">

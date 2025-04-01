@@ -22,7 +22,7 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="col-md-6">
-                    <img src="" alt="">
+                    <img src="https://img.freepik.com/free-photo/person-holding-frame-with-open-nature-landscape-concept_23-2150063220.jpg?t=st=1743500191~exp=1743503791~hmac=415d690dedc67f1a5a9a9fa985f912b366c3d5a8deb8d64506dd0ce6a777eb94&w=740" alt="">
                 </div>
                 <div class="col-md-6">
                     <h1>Quality Policy of Globe Allied Healthcare Skill Council</h1>
@@ -42,7 +42,7 @@
         }
 
         #quality-policy .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/standard-quality-control-collage_23-2149631014.jpg?t=st=1743499222~exp=1743502822~hmac=a05a1df7f974215008dc9521d292721778bf62f9dccf018c630ca602dea1719e&w=900");
+            background-image: url("https://img.freepik.com/premium-photo/cropped-hand-holding-loop-against-snowcapped-mountain_1048944-8637721.jpg?w=996");
             background-size: cover;
             background-repeat: no-repeat;
         }

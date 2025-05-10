@@ -64,8 +64,8 @@
                     <div class="card border-0 rounded-4 bg-transparent">
                         <div class="card-body p-4">
                             <p class="main-font fw-bold fze mb-3">hjjhjjkkklk<br>
-                                Effective Date: [Insert Date]</p>
-                            <h2 class="main-font fw-bold fze-3 mb-3">Build a Meaningful Career in Holistic Healthcare & Wellness</h2>                            
+                                </p>
+                            <h2 class="main-font fw-bold fze-3 mb-3">gghjkjjkah2>                            
                         </div>
                     </div>
                 </div>
@@ -84,7 +84,7 @@
                         <div class="card-body p-4">
                             <p class="main-font fw-bold fze mb-3">hjjhjjkkklk<br>
                                 Effective Date: [Insert Date]</p>
-                            <h2 class="main-font fw-bold fze-3 mb-3">Build a Meaningful Career in Holistic Healthcare & Wellness</h2>                           
+                            <h2 class="main-font fw-bold fze-3 mb-3">Build a Meaningful </h2>                           
                         </div>
                     </div>
                 </div>

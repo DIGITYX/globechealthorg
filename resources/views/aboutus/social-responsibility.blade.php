@@ -22,7 +22,7 @@
         #social-responsibility {
             height: 100vh;
         }
-         #accreditations-affiliations .container-fluid {
+         #social-responsibility .container-fluid {
             background-image: url("https://cdn.pixabay.com/photo/2015/01/09/11/08/startup-594090_1280.jpg");
             background-size: cover;
             background-repeat: no-repeat;

@@ -19,8 +19,8 @@
     {{--Social-responsibility Info Start--}}
     <section id="social-info">
         <div class="container-fluid">
-            <div class="row">
-                <div class="col-md-6">
+            <div class="row p-5">
+                <div class="col-md-6 ps-3">
                     <img src="https://img.freepik.com/free-photo/watercolor-background-with-hands-protecting-world-illustration_53876-103065.jpg?t=st=1746881054~exp=1746884654~hmac=8b7c6021528962e52f8581b49e9a9b925fd1b7cefd71a996bf1de7d10d59954a&w=740" alt="img" class="img-1">
                 </div>
                 <div class="col-md-6">

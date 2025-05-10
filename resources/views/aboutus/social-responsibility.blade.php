@@ -4,10 +4,7 @@
     <main id="social-responsibility">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div style="padding-top: 10vh;">
-                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  #7a02028a; font-size: 9vh;">Accreditations and<br>
-                    <center>
-                        Affiliations
-                    </center>
+                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  #7a02028a; font-size: 9vh;">Social Responsibility                    
                 </h1>
                 <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                     <ol class="breadcrumb">
@@ -24,6 +21,11 @@
         /*Accreditations and Affiliations Start Css*/
         #social-responsibility {
             height: 100vh;
+        }
+         #accreditations-affiliations .container-fluid {
+            background-image: url("https://cdn.pixabay.com/photo/2015/01/09/11/08/startup-594090_1280.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
         }
     </style>
     @endsection

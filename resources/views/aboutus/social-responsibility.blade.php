@@ -25,11 +25,10 @@
                 </div>
                 <div class="col-md-6">
                     <p class="fw-bold main-font fze">hgfdhgj</p>
-                    <h2 class="fw-bold main-font fze">Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias praesentium ab eius aliquid temporibus similique?</h2>
-                    <p class="fw-bold main-font fze">Lorem ipsum dolor sit amet consectetur</p>
+                    <h2 class="main-font fze" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias praesentium ab eius aliquid temporibus similique?</h2>
                     <div class="d-flex">
                         <button type="button" class="btn btn-danger rounded-pill">Danger</button>
-                        <p>call us:4456548975</p>
+                        <p class="main-font">call us:4456548975</p>
                     </div>
                 </div>
             </div>

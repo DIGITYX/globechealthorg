@@ -147,7 +147,6 @@
             </div>
         </div>
     </div>
-
     {{--Accreditations and Affiliations Product End--}}
 
     @section('extrajs')

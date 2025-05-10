@@ -40,4 +40,8 @@ class AboutUsController extends Controller
     {
         return view("aboutus.qualitypolicy");
     }
+     public function SocialResponsibility()
+    {
+        return view("aboutus.SocialResponsibility");
+    }
 }

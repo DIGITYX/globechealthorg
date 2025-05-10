@@ -25,6 +25,7 @@
          #social-responsibility .container-fluid {
             background-image: url("https://img.freepik.com/free-vector/silhouettes-modern-background_1048-3022.jpg?t=st=1746879508~exp=1746883108~hmac=dbd2faf0aa2fb6a9e4d3772f1881a69e0f76774decfdedf35a9d48ef8c40aadf&w=740");
             background-size: cover;
+            background-position: top;
             background-repeat: no-repeat;
         }
     </style>

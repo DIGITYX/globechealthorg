@@ -10,7 +10,7 @@
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">Home</a></li>
                         <li class="breadcrumb-item"><a class="main-font fze fw-bold" href="#">About Us</a></li>
-                        <li class="breadcrumb-item active fze fw-bold" aria-current="page">Why Choose Us</li>
+                        <li class="breadcrumb-item active fze fw-bold main-font" aria-current="page">Social Responsibility</li>
                     </ol>
                 </nav>
             </div>

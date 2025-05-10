@@ -80,6 +80,7 @@ Route::controller(AboutUsController::class)->group(function () {
     Route::get('students-success-story', 'StudentSuccessStory');
     Route::get('our-facilites', 'OurFacilites');
     Route::get('quality-policy', 'QualityPolicy');
+    Route::get('social-responsibility', 'SocialResponsibility');
 });
 
 Route::controller(StudentSupportController::class)->group(function () {

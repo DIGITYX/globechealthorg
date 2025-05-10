@@ -55,7 +55,7 @@
                             ['linkName' => 'student success stories', 'linkAddress' => '/students-success-story'],
                             ['linkName' => 'our facilities', 'linkAddress' => '/our-facilites'],
                             ['linkName' => 'quality policy', 'linkAddress' => '/quality-policy'],
-                            ['linkName' => 'social responsibility', 'linkAddress' => 'vendor-manage-products'],
+                            ['linkName' => 'social responsibility', 'linkAddress' => '/social-responsibility'],
                             ['linkName' => 'career & opportunities', 'linkAddress' => 'vendor-manage-products'],
                         ]" />
 

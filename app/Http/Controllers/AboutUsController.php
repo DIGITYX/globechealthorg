@@ -42,6 +42,6 @@ class AboutUsController extends Controller
     }
      public function SocialResponsibility()
     {
-        return view("aboutus.SocialResponsibility");
+        return view("aboutus.social-responsibility.blade");
     }
 }

@@ -30,15 +30,15 @@
                 <div class="col-md-6 ps-lg-5 px-lg-0 px-3">
                     <div class="card border-0 rounded-4 bg-transparent">
                         <div class="card-body p-4">
-                            <p class="main-font fw-bold fze mb-3">Disclaimer <br>
+                            <p class="main-font fw-bold fze mb-3">hjjhjjkkklk<br>
                                 Effective Date: [Insert Date]</p>
                             <h2 class="main-font fw-bold fze-3 mb-3">Build a Meaningful Career in Holistic Healthcare & Wellness</h2>
-                            <p class="main-font fze mb-3" style="font-weight: 500;">Welcome to the official website of Globe Holistic and Alternative Medicinal Council (GHAMC). By accessing or using this site (https://globemedicinalcouncil.org), you acknowledge and agree to the terms outlined in this Disclaimer.</p>
+                            <p class="main-font fze mb-3" style="font-weight: 500;">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Totam repellat officia cumque voluptas quaerat quisquam accusamus temporibus, fugiat dolor alias!</p>
                             <ul class="main-font" style="font-weight: 600;">
-                                <li class="mb-1">Educational & Informational Purpose Only</li>
-                                <li class="mb-1"> No Medical Liability.</li>
-                                <li class="mb-1">Accuracy of Information</li>
-                                <li class="mb-1">External Links</li>
+                                <li class="mb-1">ipsum dolor sit, amet consectetur</li>
+                                <li class="mb-1">ipsum dolor sit, amet consectetur.</li>
+                                <li class="mb-1">ipsum dolor sit,</li>
+                                <li class="mb-1">ipsum dolor sit,</li>
                             </ul>
                         </div>
                     </div>

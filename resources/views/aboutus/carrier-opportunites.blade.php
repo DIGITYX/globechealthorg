@@ -29,6 +29,22 @@
                             </p>
                         </div>
                     </div>
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body">
+                            <p class="p-2 main-font fw-bold">Lorem ipsum</p>
+                            <h2 class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet.</h2>
+                            <p class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet accusamus, rem eligendi esse nulla animi?
+                            </p>
+                        </div>
+                    </div>
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body">
+                            <p class="p-2 main-font fw-bold">Lorem ipsum</p>
+                            <h2 class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet.</h2>
+                            <p class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet accusamus, rem eligendi esse nulla animi?
+                            </p>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="col-md-6">

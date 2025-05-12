@@ -300,8 +300,8 @@
     @section ('extrajs')
     <script>
         $('.slick-card').slick({
-            dots: true,
-            infinite: false,
+            dots: false,
+            infinite: true,
             speed: 300,
             slidesToShow: 3,
             slidesToScroll: 3,

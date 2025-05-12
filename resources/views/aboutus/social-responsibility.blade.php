@@ -183,15 +183,15 @@
                     <div class="card border-0 shadow-sm bg-transparent">
                         <div class="card-body p-0">
                             <i class="fa-solid fa-quote-right"></i>
-                           <p class="main-font fze p-4" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam soluta aut id voluptatum culpa repudiandae nobis totam ipsam. Numquam, nobis! Architecto distinctio fuga ratione at id earum animi numquam eum!</p>
+                            <p class="main-font fze p-4" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam soluta aut id voluptatum culpa repudiandae nobis totam ipsam. Numquam, nobis! Architecto distinctio fuga ratione at id earum animi numquam eum!</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 p-3">
                     <div class="card border-0 shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <i class="fa-solid fa-quote-right"></i>
-                           <p class="main-font fze p-4" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam soluta aut id voluptatum culpa repudiandae nobis totam ipsam. Numquam, nobis! Architecto distinctio fuga ratione at id earum animi numquam eum!</p>
+                            <div class="rounded-circle"><i class="fa-solid fa-quote-right"></i></div>
+                            <p class="main-font fze p-4" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam soluta aut id voluptatum culpa repudiandae nobis totam ipsam. Numquam, nobis! Architecto distinctio fuga ratione at id earum animi numquam eum!</p>
                         </div>
                     </div>
                 </div>

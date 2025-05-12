@@ -190,7 +190,9 @@
                 <div class="col-md-4 p-3">
                     <div class="card border-0 shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <div class="rounded-circle p-2 d-flex justify-content-center align-items-center" style="background-color: #7a0202; width: 50px; height: 50px;"><i class="fa-solid fa-quote-right text-light"></i></div>
+                            <div class="d-flex justify-content-center align-items-center">
+                                <div class="rounded-circle p-2 d-flex justify-content-center align-items-center" style="background-color: #7a0202; width: 50px; height: 50px;"><i class="fa-solid fa-quote-right text-light"></i></div>
+                            </div>
                             <p class="main-font fze p-4" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam soluta aut id voluptatum culpa repudiandae nobis totam ipsam. Numquam, nobis! Architecto distinctio fuga ratione at id earum animi numquam eum!</p>
                         </div>
                     </div>

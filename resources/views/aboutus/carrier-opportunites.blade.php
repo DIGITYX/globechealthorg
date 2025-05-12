@@ -1,7 +1,7 @@
-<x-DefaultLayout subheading="Accreditations and Affiliations">
+<x-DefaultLayout subheading="Career Opportunites">
     <x-Navbar />
     {{--Career Opportunites Start--}}
-    <main id="social-responsibility">
+    <main id="career-opportunites">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div style="padding-top: 10vh;">
                 <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  #7a02028a; font-size: 9vh;">Career Opportunites
@@ -84,11 +84,10 @@
     @section('extracss')
     <style>
         /*Accreditations and Affiliations Start Css*/
-        #social-responsibility {
+        #career-opportunites {
             height: 100vh;
         }
-
-        #social-responsibility .container-fluid {
+        #career-opportunites .container-fluid {
             background-image: url("https://img.freepik.com/free-photo/rear-view-businessman-talking-phone-top-building_53876-94582.jpg?t=st=1747045610~exp=1747049210~hmac=b472de17c1d15c2b4574fb5b315c78ac170ad3c747235731dfe4d621357b2764&w=996");
             background-size: cover;
             background-position: top;
@@ -123,6 +122,14 @@
             width: 100%;
             height: 60vh;
             object-fit: cover;
+        }
+
+        @media(max-width: 600px) {
+            #social-responsibility h1 {
+                font-size: 3vh !important;
+                text-align: center;
+                padding-top: 18vh;
+            }
         }
     </style>
     @endsection

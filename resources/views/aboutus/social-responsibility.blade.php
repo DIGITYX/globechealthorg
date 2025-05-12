@@ -1,4 +1,4 @@
-<x-DefaultLayout subheading="Accreditations and Affiliations">
+<x-DefaultLayout subheading="Social Responsibility">
     <x-Navbar />
     {{--Social-responsibility Start--}}
     <main id="social-responsibility">

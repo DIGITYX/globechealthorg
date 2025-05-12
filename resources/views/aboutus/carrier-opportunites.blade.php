@@ -24,7 +24,7 @@
         }
 
         #social-responsibility .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/man-holding-sphere-palm-hand-with-leaf_23-2147826302.jpg?t=st=1747029991~exp=1747033591~hmac=ddb696ff136560b519939499dbaafe5184986fac1283140dba82454588ec4b02&w=996");
+            background-image: url("https://img.freepik.com/free-photo/rear-view-businessman-talking-phone-top-building_53876-94582.jpg?t=st=1747045610~exp=1747049210~hmac=b472de17c1d15c2b4574fb5b315c78ac170ad3c747235731dfe4d621357b2764&w=996");
             background-size: cover;
             background-position: top;
             background-repeat: no-repeat;

@@ -68,7 +68,7 @@
             </div>
             <h2 class="main-font fw-bold text-center py-3">Lorem ipsum dolor sit amet consectetur</h2>
             <p class="main-font text-center" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ad quasi neque nostrum necessitatibus veniam quo, <br> nesciunt recusandae dolores iure expedita culpa, vel maxime maiores voluptas minus nulla fugit temporibus nemo!</p>
-            <center><button type="button" class="btn btn-danger">Danger</button></center>
+            <center class="pt-2"><button type="button" class="btn btn-danger">Danger</button></center>
         </div>
     </section>
 

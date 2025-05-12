@@ -19,7 +19,7 @@
     {{--Career Opportunites info Start--}}
     <section id="career-info">
         <div class="container-fluid">
-            <div class="row p-5">
+            <div class="row p-lg-5">
                 <div class="col-md-6 p-5">
                     <div class="card border border-1 border-top-0 border-start-0 border-end-0 mb-2" style="border-color: #7a0202 !important;">
                         <div class="card-body">

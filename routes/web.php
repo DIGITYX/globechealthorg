@@ -81,7 +81,7 @@ Route::controller(AboutUsController::class)->group(function () {
     Route::get('our-facilites', 'OurFacilites');
     Route::get('quality-policy', 'QualityPolicy');
     Route::get('social-responsibility', 'SocialResponsibility');
-    Route::get('carrier-opportunites', 'Carrieropportunites');
+    Route::get('carrier-opportunites', 'CarrierOpportunites');
 });
 
 Route::controller(StudentSupportController::class)->group(function () {

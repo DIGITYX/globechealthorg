@@ -44,4 +44,8 @@ class AboutUsController extends Controller
     {
         return view("aboutus.social-responsibility");
     }
+     public function CarrierOpportunites()
+    {
+        return view("aboutus.carrier-opportunites");
+    }
 }

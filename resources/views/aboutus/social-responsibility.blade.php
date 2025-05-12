@@ -61,7 +61,7 @@
                     </div>
                 </div>
                 <div class="col-md-3 ps-lg-5 px-lg-0 px-3">
-                    <div class="card border-0 rounded-4 bg-transparent">
+                    <div class="card border-0 rounded-4 bg-transparent shadow-sm">
                         <div class="card-body p-4">
                             <div class="d-flex">
                                 <p>lorem</p>
@@ -81,7 +81,7 @@
                     </div>
                 </div>
                 <div class="col-md-3 ps-lg-5 px-lg-0 px-3">
-                    <div class="card border-0 rounded-4 bg-transparent">
+                    <div class="card border-0 rounded-4 bg-transparent shadow-sm">
                         <div class="card-body p-4">
                             <div class="d-flex">
                                 <p>lorem</p>

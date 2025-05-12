@@ -140,7 +140,7 @@
         </div>
     </section>
     {{--Social-responsibility Card Start--}}
-    <section id="social-Card">
+    <section id="social-Card slick-card">
         <div class="container-fluid">
             <div class="row p-5">
                 <div class="col-md-4 p-3">
@@ -269,7 +269,7 @@
     @endsection
     @section ('extrajs')
     <script>
-        $('.responsive').slick({
+        $('.slick-card').slick({
             dots: true,
             infinite: false,
             speed: 300,

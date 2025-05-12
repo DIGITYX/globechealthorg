@@ -16,6 +16,23 @@
             </div>
         </div>
     </main>
+    {{--Career Opportunites info Start--}}
+    <section id="career-info">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card-body p-0">
+                        <p class="p-2">Lorem ipsum</p>
+                        <h2 class="main-font py-2">Lorem ipsum dolor sit amet.</h2>
+                        <p class="main-font py-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet accusamus, rem eligendi esse nulla animi?
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6"></div>
+        </div>
+        </div>
+    </section>
     @section('extracss')
     <style>
         /*Accreditations and Affiliations Start Css*/
@@ -28,8 +45,8 @@
             background-size: cover;
             background-position: top;
             background-repeat: no-repeat;
-        }       
+        }
     </style>
-     @endsection
+    @endsection
     <x-Footer />
 </x-DefaultLayout>

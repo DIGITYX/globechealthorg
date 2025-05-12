@@ -146,7 +146,7 @@
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/top-view-people-caring-mother-nature_23-2151262704.jpg?t=st=1747028415~exp=1747032015~hmac=befc91e7a530c80707f197e41993038dc6c813bf9c31b62bacabf10436ee807b&w=1380" alt="img-2" class="img-4">
+                            <img src="https://img.freepik.com/free-photo/volunteers-team-doing-community-service-activities-plant-trees_482257-91121.jpg?t=st=1747041193~exp=1747044793~hmac=aeb5483f8f605ceef0b63693220005fe47501a7d5dddcfc49a31d411f6d5ded0&w=996" alt="img-2" class="img-4">
                         </div>
                     </div>
                 </div>

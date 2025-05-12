@@ -57,7 +57,7 @@
         </div>
     </section>
     {{--Career Opportunites last part --}}
-    <section id="career-lastpart" style="background: linear-gradient(90deg,rgba(227, 244, 250, 1) 0%, rgba(215, 219, 217, 1) 50%, rgba(235, 233, 218, 1) 100%);">
+    <section id="career-lastpart" style="background: linear-gradient(321deg,rgba(223, 232, 232, 0.84) 0%, rgba(187, 227, 250, 1) 47%, rgba(225, 230, 230, 1) 72%, rgba(250, 236, 215, 1) 100%);">
         <div class="container-fluid p-5">
             <div class="position-relative d-flex justify-content-center align-items-center">
                 <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-2 rounded-circle z-3" style="width: 5vh; height: 5vh; margin-left: 5px;">

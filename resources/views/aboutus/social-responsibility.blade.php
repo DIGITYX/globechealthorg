@@ -146,6 +146,7 @@
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
+                            <i class="fa-solid fa-quote-right"></i>
                             <img src="https://img.freepik.com/free-photo/top-view-people-caring-mother-nature_23-2151262704.jpg?t=st=1747028415~exp=1747032015~hmac=befc91e7a530c80707f197e41993038dc6c813bf9c31b62bacabf10436ee807b&w=1380" alt="img-2" class="img-2">
                         </div>
                     </div>
@@ -153,6 +154,7 @@
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
+                            <i class="fa-solid fa-quote-right"></i>
                             <img src="https://img.freepik.com/free-photo/hands-with-planet-earth-earth_1232-1075.jpg?t=st=1747029593~exp=1747033193~hmac=5559ba4fefd56cb43bbf2fbafc9de9b682d65489e99849b33bb290a528d2ed29&w=740" alt="img-2" class="img-2">
                         </div>
                     </div>
@@ -160,6 +162,7 @@
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
+                            <i class="fa-solid fa-quote-right"></i>
                             <img src="https://img.freepik.com/free-photo/kids-holding-their-hands-clover_23-2148210500.jpg?t=st=1747029934~exp=1747033534~hmac=6a4468ab8e1000684aabb88f853191846c6686009ba008ec03c2d3fb67c96169&w=996" alt="img-2" class="img-2">
                         </div>
                     </div>

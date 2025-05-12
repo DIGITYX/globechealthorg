@@ -176,7 +176,7 @@
         }
 
         #social-responsibility .container-fluid {
-            background-image: url("https://img.freepik.com/free-vector/worldwide-connection-green-background-illustration-vector_53876-61753.jpg?t=st=1746879624~exp=1746883224~hmac=eae68cc3a1b52fdb7c4506728528bfb0bfcb1a34b57e29681bdd1c868066cad5&w=740");
+            background-image: url("https://img.freepik.com/free-photo/man-holding-sphere-palm-hand-with-leaf_23-2147826302.jpg?t=st=1747029991~exp=1747033591~hmac=ddb696ff136560b519939499dbaafe5184986fac1283140dba82454588ec4b02&w=996");
             background-size: cover;
             background-position: top;
             background-repeat: no-repeat;

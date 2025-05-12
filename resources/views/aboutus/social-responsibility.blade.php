@@ -236,9 +236,9 @@
 
         @media(max-width: 600px) {
             #social-responsibility h1 {
-                font-size: 6vh !important;
+                font-size:3vh !important;
                 text-align: center;
-                padding-top: 25vh;
+                padding-top: 18vh;
             }
         }
     </style>

@@ -93,7 +93,8 @@
             </div>
         </div>
     </section>
-    <section class="social-content">
+    {{--Social-responsibility details Start--}}
+    <section class="social-details">
         <div class="container-fluid">
             <div class="row p-5">
                 <div class="col-md-4 p-3">
@@ -138,6 +139,35 @@
             </div>
         </div>
     </section>
+    {{--Social-responsibility Card Start--}}
+    <section class="social-details">
+        <div class="container-fluid">
+            <div class="row p-5">
+                <div class="col-md-4 p-3">
+                    <div class="card border-0 shadow-sm bg-transparent">
+                        <div class="card-body p-0">
+                            <img src="https://img.freepik.com/free-photo/top-view-people-caring-mother-nature_23-2151262704.jpg?t=st=1747028415~exp=1747032015~hmac=befc91e7a530c80707f197e41993038dc6c813bf9c31b62bacabf10436ee807b&w=1380" alt="img-2" class="img-2">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 p-3">
+                    <div class="card border-0 shadow-sm bg-transparent">
+                        <div class="card-body p-0">
+                            <img src="https://img.freepik.com/free-photo/top-view-people-caring-mother-nature_23-2151262704.jpg?t=st=1747028415~exp=1747032015~hmac=befc91e7a530c80707f197e41993038dc6c813bf9c31b62bacabf10436ee807b&w=1380" alt="img-2" class="img-2">                            
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 p-3">
+                    <div class="card border-0 shadow-sm bg-transparent">
+                        <div class="card-body p-0">
+                            <img src="https://img.freepik.com/free-photo/top-view-people-caring-mother-nature_23-2151262704.jpg?t=st=1747028415~exp=1747032015~hmac=befc91e7a530c80707f197e41993038dc6c813bf9c31b62bacabf10436ee807b&w=1380" alt="img-2" class="img-2">                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     @section('extracss')
     <style>
         /*Accreditations and Affiliations Start Css*/

@@ -72,7 +72,7 @@
 
         .img-1 {
             width: 100%;
-            height: 40vh;
+            height: 60vh;
             object-fit: cover;
         }
     </style>

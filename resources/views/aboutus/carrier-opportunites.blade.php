@@ -20,7 +20,7 @@
     <section id="career-info">
         <div class="container-fluid">
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-6 p-5">
                     <div class="card shadow-sm border-0">
                         <div class="card-body">
                             <p class="p-2 main-font fw-bold">Lorem ipsum</p>
@@ -31,7 +31,13 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-6"></div>
+            <div class="col-md-6 p-5">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <img src="https://img.freepik.com/free-photo/male-graphic-designer-holding-spiral-notepad-with-text_1170-1104.jpg?t=st=1747047555~exp=1747051155~hmac=9347d5711e21fe01c7ea438a1ded82ba4f4b96648a7b73cbffd2f812dc8b927c&w=996" alt="img" class="img-1">
+                    </div>
+                </div>
+            </div>
         </div>
         </div>
     </section>
@@ -47,6 +53,12 @@
             background-size: cover;
             background-position: top;
             background-repeat: no-repeat;
+        }
+
+        .img-1 {
+            width: 100%;
+            height: 40vh;
+            object-fit: cover;
         }
     </style>
     @endsection

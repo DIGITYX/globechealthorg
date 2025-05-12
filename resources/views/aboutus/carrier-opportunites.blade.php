@@ -29,7 +29,7 @@
                             </p>
                         </div>
                     </div>
-                    <div class="card shadow-sm border-bottom mb-2">
+                    <div class="card shadow-sm  mb-2 border border-1 border-top-0 border-start-0 border-end-0">
                         <div class="card-body">
                             <p class="p-2 main-font fw-bold">Lorem ipsum</p>
                             <h2 class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet.</h2>
@@ -37,7 +37,7 @@
                             </p>
                         </div>
                     </div>
-                    <div class="card shadow-sm border-bottom">
+                    <div class="card shadow-sm border border-1 border-top-0 border-start-0 border-end-0">
                         <div class="card-body">
                             <p class="p-2 main-font fw-bold">Lorem ipsum</p>
                             <h2 class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet.</h2>

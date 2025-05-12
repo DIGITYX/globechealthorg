@@ -69,7 +69,7 @@
                 </div>
                 <div class="ps-5">
                     <i class="fa-solid fa-star ps-3"></i>
-                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star" style="background-color: orangered;"></i>
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-solid fa-star"></i>

@@ -59,7 +59,7 @@
     {{--Career Opportunites last part --}}
     <section id="career-lastpart">
         <div class="container-fluid">
-            <div class="position-relative d-flex">
+            <div class="position-relative d-flex justify-content-center align-items-center">
                 <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-2 rounded-circle" style="width: 5vh; height: 5vh;">
                 <img src="https://img.freepik.com/free-photo/shocked-young-brunette-caucasian-girl-optical-glasses-stands-isolated-olive-green-background-with-copy-space_141793-67053.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-3 rounded-circle" style="width: 5vh; height: 5vh;">
                 <img src="https://img.freepik.com/free-photo/woman_53876-71214.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-4 rounded-circle" style="width: 5vh; height: 5vh;">

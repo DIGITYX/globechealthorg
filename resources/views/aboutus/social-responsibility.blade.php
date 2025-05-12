@@ -233,6 +233,14 @@
         .breadcrumb-item::before {
             color: #7a0202;
         }
+         @media(max-width: 600px) {
+
+            #social-responsibility h1 {
+                font-size: 6vh !important;
+                text-align: center;
+                padding-top: 25vh;
+            }
+        }
     </style>
     @endsection
     <x-Footer />

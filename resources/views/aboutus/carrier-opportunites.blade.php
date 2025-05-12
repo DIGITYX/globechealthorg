@@ -21,11 +21,13 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="col-md-6">
-                    <div class="card-body p-0">
-                        <p class="p-2">Lorem ipsum</p>
-                        <h2 class="main-font py-2">Lorem ipsum dolor sit amet.</h2>
-                        <p class="main-font py-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet accusamus, rem eligendi esse nulla animi?
-                        </p>
+                    <div class="card">
+                        <div class="card-body">
+                            <p class="p-2 main-font">Lorem ipsum</p>
+                            <h2 class="main-font py-2">Lorem ipsum dolor sit amet.</h2>
+                            <p class="main-font py-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet accusamus, rem eligendi esse nulla animi?
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>

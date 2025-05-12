@@ -70,9 +70,9 @@
                 <div class="ps-5">
                     <i class="fa-solid fa-star ps-3"></i>
                     <i class="fa-solid fa-star" style="color: orangered;"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star" style="color: orangered;"></i>
+                    <i class="fa-solid fa-star" style="color: orangered;"></i>
+                    <i class="fa-solid fa-star" style="color: orangered;"></i>
                 </div>
             </div>
             <h2 class="main-font fw-bold text-center py-3">Lorem ipsum dolor sit amet consectetur</h2>

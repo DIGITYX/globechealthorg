@@ -4,7 +4,7 @@
     <main id="social-responsibility">
         <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
             <div style="padding-top: 10vh;">
-                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  #7a02028a; font-size: 9vh;">Social Responsibility                    
+                <h1 class="main-font fw-bold text-uppercase" style="text-shadow: 2px 2px  #7a02028a; font-size: 9vh;">Social Responsibility
                 </h1>
                 <nav aria-label="breadcrumb" class="d-flex justify-content-center align-items-center">
                     <ol class="breadcrumb">
@@ -16,7 +16,7 @@
             </div>
         </div>
     </main>
-    {{--Social-responsibility Info Start--}}   
+    {{--Social-responsibility Info Start--}}
     <section id="social-info">
         <div class="container">
             <div class="row py-lg-5">
@@ -46,26 +46,26 @@
             </div>
         </div>
     </section>
-    {{--Social-responsibility content Start--}}   
+    {{--Social-responsibility content Start--}}
     <section id="social-content">
         <div class="container">
             <div class="row py-lg-5">
                 <div class="col-md-3 ps-lg-5 px-3 px-lg-0 pt-4">
                     <div class="card border-0 shadow-sm rounded-5">
                         <div class="card-body p-0">
-                           <div class="d-flex">
-                            <p>hjdfjh</p>
-                            <p>hfslijoj</p>
-                           </div>
+                            <div class="d-flex">
+                                <p>hjdfjh</p>
+                                <p>hfslijoj</p>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-3 ps-lg-5 px-lg-0 px-3">
                     <div class="card border-0 rounded-4 bg-transparent">
                         <div class="card-body p-4">
-                            <p class="main-font fw-bold fze mb-3">hjjhjjkkklk<br>
-                                </p>
-                            <h2 class="main-font fw-bold fze-3 mb-3">gghjkjjkah2>                            
+                            <p class="main-font fw-bold fze mb-3">hjjhjjkkklk
+                            </p>
+                            <h2 class="main-font fw-bold fze-3 mb-3">gghjkjjka
                         </div>
                     </div>
                 </div>
@@ -73,18 +73,18 @@
                     <div class="card border-0 shadow-sm rounded-5">
                         <div class="card-body p-0">
                             <div class="d-flex">
-                            <p>hjdfjh</p>
-                            <p>hfslijoj</p>
-                           </div>
+                                <p>hjdfjh</p>
+                                <p>hfslijoj</p>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-3 ps-lg-5 px-lg-0 px-3">
                     <div class="card border-0 rounded-4 bg-transparent">
                         <div class="card-body p-4">
-                            <p class="main-font fw-bold fze mb-3">hjjhjjkkklk<br>
-                                Effective Date: [Insert Date]</p>
-                            <h2 class="main-font fw-bold fze-3 mb-3">fdfgg</h2>                           
+                            <p class="main-font fw-bold fze mb-3">hjjhjjk<br>
+                            </p>
+                            <h2 class="main-font fw-bold fze-3 mb-3">fdfgg</h2>
                         </div>
                     </div>
                 </div>
@@ -97,13 +97,15 @@
         #social-responsibility {
             height: 100vh;
         }
-         #social-responsibility .container-fluid {
+
+        #social-responsibility .container-fluid {
             background-image: url("https://img.freepik.com/free-vector/worldwide-connection-green-background-illustration-vector_53876-61753.jpg?t=st=1746879624~exp=1746883224~hmac=eae68cc3a1b52fdb7c4506728528bfb0bfcb1a34b57e29681bdd1c868066cad5&w=740");
             background-size: cover;
             background-position: top;
             background-repeat: no-repeat;
         }
-        .img-1{
+
+        .img-1 {
             width: 100%;
             height: 40vh;
             background-size: cover;

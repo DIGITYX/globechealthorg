@@ -174,7 +174,7 @@
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/front-view-little-girl-with-plant_23-2150903335.jpg?t=st=1747032504~exp=1747036104~hmac=650c86fc5a356be691e9d7fc8ac1ecf857d8663780d1a5f46a856becdb7395f3&w=1380" alt="img-2" class="img-5">
+                            <img src="https://img.freepik.com/free-photo/view-man-handling-money-funds-wealth-prosperity_23-2151660785.jpg?t=st=1747040903~exp=1747044503~hmac=377e6b2377b4e86db1ab143b2f46063930d17360626cea214abbbcfc2a680ae2&w=1380" alt="img-2" class="img-5">
                         </div>
                     </div>
                 </div>

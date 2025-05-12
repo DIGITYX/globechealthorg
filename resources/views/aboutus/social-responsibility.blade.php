@@ -21,7 +21,7 @@
         <div class="container">
             <div class="row py-lg-5">
                 <div class="col-md-6 ps-lg-5 px-3 px-lg-0 pt-4">
-                    <div class="card border-0 shadow-sm rounded-5 mt-2">
+                    <div class="card border-0 shadow-sm rounded-5 mt-4">
                         <div class="card-body p-0">
                             <img src="https://img.freepik.com/free-photo/watercolor-background-with-hands-protecting-world-illustration_53876-103065.jpg?t=st=1746881054~exp=1746884654~hmac=8b7c6021528962e52f8581b49e9a9b925fd1b7cefd71a996bf1de7d10d59954a&w=740" class="img-1">
                         </div>

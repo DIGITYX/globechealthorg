@@ -60,11 +60,11 @@
     <section id="career-lastpart">
         <div class="container-fluid">
             <div class="position-relative d-flex">
-                <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-2">
-                <img src="https://www.freepik.com/free-photo/cheerful-indian-businessman-smiling-closeup-portrait-jobs-career-campaign_17830490.htm#fromView=search&page=1&position=2&uuid=c8409960-245a-4a01-85d2-13ff9183a681&query=user+image+indian" alt="img" class="img-3">
-                <img src="https://img.freepik.com/free-photo/woman_53876-71214.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-4">
-                <img src="https://img.freepik.com/free-photo/close-up-shot-friendly-looking-elegant-young-african-american-female-with-straight-dark-straight-hair-having-happy-joyful-look-posing_344912-1016.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-5">
-                <img src="https://img.freepik.com/free-photo/modern-architect-front-building_23-2147702104.jpg?t=st=1747049518~exp=1747053118~hmac=d9d8a6c4db93b7753a588cc3fb35e14df24b34ab867aca57e680b88f8b1d0120&w=996" alt="img" class="img-6">
+                <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-2 rounded-circle">
+                <img src="https://www.freepik.com/free-photo/cheerful-indian-businessman-smiling-closeup-portrait-jobs-career-campaign_17830490.htm#fromView=search&page=1&position=2&uuid=c8409960-245a-4a01-85d2-13ff9183a681&query=user+image+indian" alt="img" class="img-3 rounded-circle">
+                <img src="https://img.freepik.com/free-photo/woman_53876-71214.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-4 rounded-circle">
+                <img src="https://img.freepik.com/free-photo/close-up-shot-friendly-looking-elegant-young-african-american-female-with-straight-dark-straight-hair-having-happy-joyful-look-posing_344912-1016.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-5 rounded-circle">
+                <img src="https://img.freepik.com/free-photo/modern-architect-front-building_23-2147702104.jpg?t=st=1747049518~exp=1747053118~hmac=d9d8a6c4db93b7753a588cc3fb35e14df24b34ab867aca57e680b88f8b1d0120&w=996" alt="img" class="img-6 rounded-circle">
             </div>
         </div>
     </section>

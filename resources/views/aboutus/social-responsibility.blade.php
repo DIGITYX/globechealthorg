@@ -229,6 +229,26 @@
             height: 40vh;
            object-fit: cover;
         }
+         .img-3 {
+            width: 100%;
+            height: 40vh;
+           object-fit: cover;
+        }
+         .img-4 {
+            width: 100%;
+            height: 40vh;
+           object-fit: cover;
+        }
+         .img-5 {
+            width: 100%;
+            height: 40vh;
+           object-fit: cover;
+        }
+         .img-6 {
+            width: 100%;
+            height: 40vh;
+           object-fit: cover;
+        }
 
         .breadcrumb-item::before {
             color: #7a0202;

@@ -93,6 +93,27 @@
             </div>
         </div>
     </section>
+    <section class="social-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm bg-transparent">
+                        <div class="card-body">
+                            <img src="" alt="">
+                            <p>Lorem ipsum dolor sit amet.</p>
+                            <div class="shadow-sm" style="background-color:rgba(245, 242, 242, 0.54);">
+                                <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar w-75"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4"></div>
+                <div class="col-md-4"></div>
+            </div>
+        </div>
+    </section>
     @section('extracss')
     <style>
         /*Accreditations and Affiliations Start Css*/

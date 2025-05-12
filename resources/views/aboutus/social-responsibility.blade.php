@@ -101,7 +101,7 @@
                     <div class="card border-0 shadow-sm bg-transparent">
                         <div class="card-body p-0">
                             <img src="https://img.freepik.com/free-photo/photorealistic-portrait-non-traditional-family-structure_23-2151295370.jpg?t=st=1747032792~exp=1747036392~hmac=352cba613464ee7123afdbed9bd08a91e6694aa9bbf70e6f48008392d903e402&w=996" alt="img-2" class="img-2">
-                            <p class="py-2">Lorem ipsum dolor sit amet.</p>
+                            <p class="p-2">Lorem ipsum dolor sit amet.</p>
                             <div class="shadow-sm" style="background-color:rgba(245, 242, 242, 0.54);">
                                 <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
                                     <div class="progress-bar w-75"></div>
@@ -114,7 +114,7 @@
                     <div class="card border-0 shadow-sm bg-transparent">
                         <div class="card-body p-0">
                             <img src="https://img.freepik.com/free-photo/portrait-male-friends-sharing-affectionate-moment-friendship_23-2151310371.jpg?t=st=1747032621~exp=1747036221~hmac=6db7b1352ae8e158e07c1c295a1247ce906b986c2778e4b88ed0aa08e12f3c1c&w=900" alt="img-2" class="img-3">
-                            <p class="py-2">Lorem ipsum dolor sit amet.</p>
+                            <p class="p-2">Lorem ipsum dolor sit amet.</p>
                             <div class="shadow-sm" style="background-color:rgba(245, 242, 242, 0.54);">
                                 <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
                                     <div class="progress-bar w-50"></div>
@@ -127,7 +127,7 @@
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
                             <img src="https://img.freepik.com/premium-photo/group-kids-creating-upcycled-fashion-designs_198067-121102.jpg?w=996" alt="img-2" class="img-2">
-                            <p class="py-2">Lorem ipsum dolor sit amet.</p>
+                            <p class="p-2">Lorem ipsum dolor sit amet.</p>
                             <div class="shadow-sm" style="background-color:rgba(245, 242, 242, 0.54);">
                                 <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
                                     <div class="progress-bar w-75"></div>

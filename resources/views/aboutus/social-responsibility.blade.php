@@ -230,7 +230,7 @@
             background-size: cover;
         }
 
-        . breadcrumb-item::before {
+        .breadcrumb-item::before {
             color: #7a0202;
         }
     </style>

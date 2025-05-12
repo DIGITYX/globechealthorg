@@ -21,7 +21,7 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="col-md-6 p-5">
-                    <div class="card shadow-sm border-0">
+                    <div class="card shadow-sm border-bottom">
                         <div class="card-body">
                             <p class="p-2 main-font fw-bold">Lorem ipsum</p>
                             <h2 class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet.</h2>
@@ -29,7 +29,7 @@
                             </p>
                         </div>
                     </div>
-                    <div class="card shadow-sm border-0">
+                    <div class="card shadow-sm border-bottom">
                         <div class="card-body">
                             <p class="p-2 main-font fw-bold">Lorem ipsum</p>
                             <h2 class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet.</h2>
@@ -37,7 +37,7 @@
                             </p>
                         </div>
                     </div>
-                    <div class="card shadow-sm border-0">
+                    <div class="card shadow-sm border-bottom">
                         <div class="card-body">
                             <p class="p-2 main-font fw-bold">Lorem ipsum</p>
                             <h2 class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet.</h2>

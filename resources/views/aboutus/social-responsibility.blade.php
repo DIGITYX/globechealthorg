@@ -54,8 +54,8 @@
                     <div class="card border-0 shadow-sm rounded-5">
                         <div class="card-body p-0">
                             <div class="d-flex">
-                                <p>hjdfjh</p>
-                                <p>hfslijoj</p>
+                                <p>lorem</p>
+                                <p>lorem ipsum</p>
                             </div>
                         </div>
                     </div>
@@ -63,9 +63,9 @@
                 <div class="col-md-3 ps-lg-5 px-lg-0 px-3">
                     <div class="card border-0 rounded-4 bg-transparent">
                         <div class="card-body p-4">
-                            <p class="main-font fw-bold fze mb-3">hjjhjjkkklk
+                            <p class="main-font fw-bold fze mb-3">lorem
                             </p>
-                            <h2 class="main-font fw-bold fze-3 mb-3">gghjkjjka
+                            <h2 class="main-font fw-bold fze-3 mb-3">lorem ipsum
                         </div>
                     </div>
                 </div>
@@ -73,8 +73,8 @@
                     <div class="card border-0 shadow-sm rounded-5">
                         <div class="card-body p-0">
                             <div class="d-flex">
-                                <p>hjdfjh</p>
-                                <p>hfslijoj</p>
+                                <p>lorem ipsum</p>
+                                <p>lorem ipsum</p>
                             </div>
                         </div>
                     </div>

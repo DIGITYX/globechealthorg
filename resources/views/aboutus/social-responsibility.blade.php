@@ -229,6 +229,10 @@
             height: 40vh;
             background-size: cover;
         }
+
+        . breadcrumb-item::before {
+            color: #7a0202;
+        }
     </style>
     @endsection
     <x-Footer />

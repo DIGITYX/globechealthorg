@@ -61,10 +61,10 @@
         <div class="container-fluid">
             <div class="position-relative d-flex justify-content-center align-items-center">
                 <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-2 rounded-circle" style="width: 5vh; height: 5vh;">
-                <img src="https://img.freepik.com/free-photo/shocked-young-brunette-caucasian-girl-optical-glasses-stands-isolated-olive-green-background-with-copy-space_141793-67053.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-3 rounded-circle" style="width: 5vh; height: 5vh;">
-                <img src="https://img.freepik.com/free-photo/woman_53876-71214.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-4 rounded-circle" style="width: 5vh; height: 5vh;">
-                <img src="https://img.freepik.com/free-photo/close-up-shot-friendly-looking-elegant-young-african-american-female-with-straight-dark-straight-hair-having-happy-joyful-look-posing_344912-1016.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-5 rounded-circle" style="width: 5vh; height: 5vh;">
-                <img src="https://img.freepik.com/free-photo/modern-architect-front-building_23-2147702104.jpg?t=st=1747049518~exp=1747053118~hmac=d9d8a6c4db93b7753a588cc3fb35e14df24b34ab867aca57e680b88f8b1d0120&w=996" alt="img" class="img-6 rounded-circle" style="width: 5vh; height: 5vh;">
+                <img src="https://img.freepik.com/free-photo/shocked-young-brunette-caucasian-girl-optical-glasses-stands-isolated-olive-green-background-with-copy-space_141793-67053.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-3 rounded-circle position-relative" style="width: 5vh; height: 5vh;">
+                <img src="https://img.freepik.com/free-photo/woman_53876-71214.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-4 rounded-circle position-relative" style="width: 5vh; height: 5vh;">
+                <img src="https://img.freepik.com/free-photo/close-up-shot-friendly-looking-elegant-young-african-american-female-with-straight-dark-straight-hair-having-happy-joyful-look-posing_344912-1016.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-5 rounded-circle position-relative" style="width: 5vh; height: 5vh;">
+                <img src="https://img.freepik.com/free-photo/modern-architect-front-building_23-2147702104.jpg?t=st=1747049518~exp=1747053118~hmac=d9d8a6c4db93b7753a588cc3fb35e14df24b34ab867aca57e680b88f8b1d0120&w=996" alt="img" class="img-6 rounded-circle position-relative" style="width: 5vh; height: 5vh;">
             </div>
         </div>
     </section>

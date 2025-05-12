@@ -125,7 +125,7 @@
         }
 
         @media(max-width: 600px) {
-            #social-responsibility h1 {
+            #career-opportunites h1 {
                 font-size: 3vh !important;
                 text-align: center;
                 padding-top: 18vh;

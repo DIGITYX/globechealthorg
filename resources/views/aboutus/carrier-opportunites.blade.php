@@ -65,7 +65,6 @@
                 <img src="https://img.freepik.com/free-photo/woman_53876-71214.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-4">
                 <img src="https://img.freepik.com/free-photo/close-up-shot-friendly-looking-elegant-young-african-american-female-with-straight-dark-straight-hair-having-happy-joyful-look-posing_344912-1016.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-5">
                 <img src="https://img.freepik.com/free-photo/modern-architect-front-building_23-2147702104.jpg?t=st=1747049518~exp=1747053118~hmac=d9d8a6c4db93b7753a588cc3fb35e14df24b34ab867aca57e680b88f8b1d0120&w=996" alt="img" class="img-6">
-
             </div>
         </div>
     </section>
@@ -89,21 +88,25 @@
             height: 60vh;
             object-fit: cover;
         }
+
         .img-2 {
             width: 100%;
             height: 60vh;
             object-fit: cover;
         }
+
         .img-3 {
             width: 100%;
             height: 60vh;
             object-fit: cover;
         }
+
         .img-4 {
             width: 100%;
             height: 60vh;
             object-fit: cover;
         }
+
         .img-5 {
             width: 100%;
             height: 60vh;

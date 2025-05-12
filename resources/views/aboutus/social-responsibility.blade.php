@@ -233,7 +233,8 @@
         .breadcrumb-item::before {
             color: #7a0202;
         }
-         @media(max-width: 600px) {
+
+        @media(max-width: 600px) {
 
             #social-responsibility h1 {
                 font-size: 6vh !important;

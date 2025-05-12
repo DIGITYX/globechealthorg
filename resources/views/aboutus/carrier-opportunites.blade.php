@@ -67,7 +67,7 @@
                 <img src="https://img.freepik.com/free-photo/modern-architect-front-building_23-2147702104.jpg?t=st=1747049518~exp=1747053118~hmac=d9d8a6c4db93b7753a588cc3fb35e14df24b34ab867aca57e680b88f8b1d0120&w=996" alt="img" class="img-6 rounded-circle position-absolute z-2" style="width: 5vh; height: 5vh; left: 48%;">
             </div>
             <h2 class="main-font fw-bold text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit, dolorem.</h2>
-            <p class="main-font text-center" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita corrupti at doloremque nesciunt reiciendis quibusdam nostrum fuga excepturi ut porro?</p>
+            <p class="main-font text-center" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ad quasi neque nostrum necessitatibus veniam quo, nesciunt recusandae dolores iure expedita culpa, vel maxime maiores voluptas minus nulla fugit temporibus nemo!</p>
         </div>
     </section>
 

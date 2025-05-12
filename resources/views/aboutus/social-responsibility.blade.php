@@ -52,7 +52,7 @@
             <div class="row py-lg-5">
                 <div class="col-md-3 ps-lg-5 px-3 px-lg-0 pt-4">
                     <div class="card border-0 shadow-sm rounded-4 bg-transparent">
-                        <div class="card-body p-0">
+                        <div class="card-body p-4">
                             <div class="d-flex">
                                 <p>lorem</p>
                                 <p>lorem ipsum</p>
@@ -72,7 +72,7 @@
                 </div>
                 <div class="col-md-3 ps-lg-5 px-3 px-lg-0 pt-4">
                     <div class="card border-0 shadow-sm rounded-4 bg-transparent">
-                        <div class="card-body p-0">
+                        <div class="card-body p-4">
                             <div class="d-flex">
                                 <p>lorem ipsum</p>
                                 <p>lorem ipsum</p>

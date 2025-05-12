@@ -46,7 +46,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-6 p-5">
                     <div class="card shadow-sm border-0">
                         <div class="card-body p-0">
                             <img src="https://img.freepik.com/free-photo/male-graphic-designer-holding-spiral-notepad-with-text_1170-1104.jpg?t=st=1747047555~exp=1747051155~hmac=9347d5711e21fe01c7ea438a1ded82ba4f4b96648a7b73cbffd2f812dc8b927c&w=996" alt="img" class="img-1">

@@ -66,7 +66,7 @@
                 <img src="https://img.freepik.com/free-photo/close-up-shot-friendly-looking-elegant-young-african-american-female-with-straight-dark-straight-hair-having-happy-joyful-look-posing_344912-1016.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-5 rounded-circle position-absolute z-1" style="width: 5vh; height: 5vh; left: 47%;">
                 <img src="https://img.freepik.com/free-photo/modern-architect-front-building_23-2147702104.jpg?t=st=1747049518~exp=1747053118~hmac=d9d8a6c4db93b7753a588cc3fb35e14df24b34ab867aca57e680b88f8b1d0120&w=996" alt="img" class="img-6 rounded-circle position-absolute z-2" style="width: 5vh; height: 5vh; left: 48%;">
             </div>
-            <h2 class="main-font fw-bold text-center">Lorem ipsum dolor sit amet consectetur</h2>
+            <h2 class="main-font fw-bold text-center py-2">Lorem ipsum dolor sit amet consectetur</h2>
             <p class="main-font text-center" style="font-weight: 500;">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ad quasi  neque nostrum necessitatibus veniam quo, <br> nesciunt recusandae dolores iure expedita culpa, vel maxime maiores voluptas minus nulla fugit temporibus nemo!</p>
         </div>
     </section>

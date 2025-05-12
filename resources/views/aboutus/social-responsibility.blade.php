@@ -113,7 +113,7 @@
                 <div class="col-md-4 p-3">
                     <div class="card border-0 shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/portrait-male-friends-sharing-affectionate-moment-friendship_23-2151310371.jpg?t=st=1747032621~exp=1747036221~hmac=6db7b1352ae8e158e07c1c295a1247ce906b986c2778e4b88ed0aa08e12f3c1c&w=900" alt="img-2" class="img-3">
+                            <img src="https://img.freepik.com/free-photo/women-are-stand-holding-seedlings-are-dry-land-warming-world_1150-16297.jpg?t=st=1747041357~exp=1747044957~hmac=4daa37935889b16e0097855c60f9fbca12bbf2283556291712b4398d2367cf6f&w=996" alt="img-2" class="img-3">
                             <p class="p-2">Lorem ipsum dolor sit amet.</p>
                             <div class="shadow-sm" style="background-color:rgba(245, 242, 242, 0.54);">
                                 <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">

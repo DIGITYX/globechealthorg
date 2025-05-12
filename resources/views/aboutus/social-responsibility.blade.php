@@ -95,7 +95,7 @@
     </section>
     <section class="social-content">
         <div class="container-fluid">
-            <div class="row">
+            <div class="row p-5">
                 <div class="col-md-4">
                     <div class="card border-0 shadow-sm bg-transparent">
                         <div class="card-body p-0">

@@ -19,7 +19,7 @@
     {{--Career Opportunites info Start--}}
     <section id="career-info">
         <div class="container-fluid">
-            <div class="row">
+            <div class="row p-5">
                 <div class="col-md-6 p-5">
                     <div class="card shadow-sm border-bottom">
                         <div class="card-body">

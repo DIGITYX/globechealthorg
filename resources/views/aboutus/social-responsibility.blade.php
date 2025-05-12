@@ -100,7 +100,7 @@
                 <div class="col-md-4 p-3">
                     <div class="card border-0 shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/top-view-people-caring-mother-nature_23-2151262704.jpg?t=st=1747028415~exp=1747032015~hmac=befc91e7a530c80707f197e41993038dc6c813bf9c31b62bacabf10436ee807b&w=1380" alt="img-2" class="img-2">
+                            <img src="https://img.freepik.com/free-photo/photorealistic-portrait-non-traditional-family-structure_23-2151295370.jpg?t=st=1747032792~exp=1747036392~hmac=352cba613464ee7123afdbed9bd08a91e6694aa9bbf70e6f48008392d903e402&w=996" alt="img-2" class="img-2">
                             <p class="py-2">Lorem ipsum dolor sit amet.</p>
                             <div class="shadow-sm" style="background-color:rgba(245, 242, 242, 0.54);">
                                 <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
@@ -126,7 +126,7 @@
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/top-view-people-caring-mother-nature_23-2151262704.jpg?t=st=1747028415~exp=1747032015~hmac=befc91e7a530c80707f197e41993038dc6c813bf9c31b62bacabf10436ee807b&w=1380" alt="img-2" class="img-2">
+                            <img src="https://img.freepik.com/premium-photo/group-kids-creating-upcycled-fashion-designs_198067-121102.jpg?w=996" alt="img-2" class="img-2">
                             <p class="py-2">Lorem ipsum dolor sit amet.</p>
                             <div class="shadow-sm" style="background-color:rgba(245, 242, 242, 0.54);">
                                 <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">

@@ -49,13 +49,22 @@
                 <div class="col-md-6 p-5">
                     <div class="card shadow-sm border-0">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/male-graphic-designer-holding-spiral-notepad-with-text_1170-1104.jpg?t=st=1747047555~exp=1747051155~hmac=9347d5711e21fe01c7ea438a1ded82ba4f4b96648a7b73cbffd2f812dc8b927c&w=996" alt="img" class="img-1">
+                            <img src="https://img.freepik.com/free-photo/group-six-indian-businessman-suits-posed-outdoor-winter-day-europe-looking-laptop_627829-13345.jpg?t=st=1747049360~exp=1747052960~hmac=cea335e1126ac51b62e93fa1144f69f3a9e8b42e856537dd739bfc168ec8ac78&w=996" alt="img" class="img-1">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+    {{--Career Opportunites last part --}}
+    <section id="career-lastpart">
+        <div class="container-fluid">
+            <div class="position-relative d-flex">
+                <img src="" alt="">
+            </div>
+        </div>
+    </section>
+
     @section('extracss')
     <style>
         /*Accreditations and Affiliations Start Css*/

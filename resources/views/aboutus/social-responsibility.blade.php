@@ -227,27 +227,31 @@
         .img-2 {
             width: 100%;
             height: 40vh;
-           object-fit: cover;
+            object-fit: cover;
         }
-         .img-3 {
+
+        .img-3 {
             width: 100%;
             height: 40vh;
-           object-fit: cover;
+            object-fit: cover;
         }
-         .img-4 {
+
+        .img-4 {
             width: 100%;
             height: 40vh;
-           object-fit: cover;
+            object-fit: cover;
         }
-         .img-5 {
+
+        .img-5 {
             width: 100%;
             height: 40vh;
-           object-fit: cover;
+            object-fit: cover;
         }
-         .img-6 {
+
+        .img-6 {
             width: 100%;
             height: 40vh;
-           object-fit: cover;
+            object-fit: cover;
         }
 
         .breadcrumb-item::before {
@@ -256,12 +260,50 @@
 
         @media(max-width: 600px) {
             #social-responsibility h1 {
-                font-size:3vh !important;
+                font-size: 3vh !important;
                 text-align: center;
                 padding-top: 18vh;
             }
         }
     </style>
+    @endsection
+    @section ('extrajs')
+    <script>
+        $('.responsive').slick({
+            dots: true,
+            infinite: false,
+            speed: 300,
+            slidesToShow: 3,
+            slidesToScroll: 3,
+            autoplay: true,
+            autoplaySpeed: 2000,
+            responsive: [{
+                    breakpoint: 1024,
+                    settings: {
+                        slidesToShow: 3,
+                        slidesToScroll: 3,
+                        infinite: true,
+                        dots: true
+                    }
+                },
+                {
+                    breakpoint: 600,
+                    settings: {
+                        slidesToShow: 2,
+                        slidesToScroll: 2
+                    }
+                },
+                {
+                    breakpoint: 480,
+                    settings: {
+                        slidesToShow: 1,
+                        slidesToScroll: 1
+                    }
+                }
+
+            ]
+        });
+    </script>
     @endsection
     <x-Footer />
 </x-DefaultLayout>

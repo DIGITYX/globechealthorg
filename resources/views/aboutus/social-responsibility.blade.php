@@ -153,7 +153,7 @@
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/hands-with-planet-earth-earth_1232-1075.jpg?t=st=1747029593~exp=1747033193~hmac=5559ba4fefd56cb43bbf2fbafc9de9b682d65489e99849b33bb290a528d2ed29&w=740" alt="img-2" class="img-2">
+                            <img src="https://img.freepik.com/free-photo/front-view-little-girl-with-plant_23-2150903335.jpg?t=st=1747032504~exp=1747036104~hmac=650c86fc5a356be691e9d7fc8ac1ecf857d8663780d1a5f46a856becdb7395f3&w=1380" alt="img-2" class="img-2">
                         </div>
                     </div>
                 </div>
@@ -167,8 +167,8 @@
             </div>
         </div>
     </section>
-    {{--Social-responsibility Card Start--}}
-    <section class="social-Card">
+    {{--Social-responsibility last-part Start--}}
+    <section class="last-part">
         <div class="container-fluid">
             <div class="row p-5">
                 <div class="col-md-4 p-3">

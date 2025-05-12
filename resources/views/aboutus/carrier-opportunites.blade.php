@@ -28,8 +28,8 @@
             background-size: cover;
             background-position: top;
             background-repeat: no-repeat;
-        }
-        @endsection
+        }       
     </style>
+     @endsection
     <x-Footer />
 </x-DefaultLayout>

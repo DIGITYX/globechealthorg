@@ -113,7 +113,7 @@
                 <div class="col-md-4 p-3">
                     <div class="card border-0 shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/portrait-male-friends-sharing-affectionate-moment-friendship_23-2151310371.jpg?t=st=1747032621~exp=1747036221~hmac=6db7b1352ae8e158e07c1c295a1247ce906b986c2778e4b88ed0aa08e12f3c1c&w=900" alt="img-2" class="img-2">
+                            <img src="https://img.freepik.com/free-photo/portrait-male-friends-sharing-affectionate-moment-friendship_23-2151310371.jpg?t=st=1747032621~exp=1747036221~hmac=6db7b1352ae8e158e07c1c295a1247ce906b986c2778e4b88ed0aa08e12f3c1c&w=900" alt="img-2" class="img-3">
                             <p class="py-2">Lorem ipsum dolor sit amet.</p>
                             <div class="shadow-sm" style="background-color:rgba(245, 242, 242, 0.54);">
                                 <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
@@ -146,21 +146,21 @@
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/top-view-people-caring-mother-nature_23-2151262704.jpg?t=st=1747028415~exp=1747032015~hmac=befc91e7a530c80707f197e41993038dc6c813bf9c31b62bacabf10436ee807b&w=1380" alt="img-2" class="img-2">
+                            <img src="https://img.freepik.com/free-photo/top-view-people-caring-mother-nature_23-2151262704.jpg?t=st=1747028415~exp=1747032015~hmac=befc91e7a530c80707f197e41993038dc6c813bf9c31b62bacabf10436ee807b&w=1380" alt="img-2" class="img-4">
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/front-view-little-girl-with-plant_23-2150903335.jpg?t=st=1747032504~exp=1747036104~hmac=650c86fc5a356be691e9d7fc8ac1ecf857d8663780d1a5f46a856becdb7395f3&w=1380" alt="img-2" class="img-2">
+                            <img src="https://img.freepik.com/free-photo/front-view-little-girl-with-plant_23-2150903335.jpg?t=st=1747032504~exp=1747036104~hmac=650c86fc5a356be691e9d7fc8ac1ecf857d8663780d1a5f46a856becdb7395f3&w=1380" alt="img-2" class="img-5">
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/kids-holding-their-hands-clover_23-2148210500.jpg?t=st=1747029934~exp=1747033534~hmac=6a4468ab8e1000684aabb88f853191846c6686009ba008ec03c2d3fb67c96169&w=996" alt="img-2" class="img-2">
+                            <img src="https://img.freepik.com/free-photo/kids-holding-their-hands-clover_23-2148210500.jpg?t=st=1747029934~exp=1747033534~hmac=6a4468ab8e1000684aabb88f853191846c6686009ba008ec03c2d3fb67c96169&w=996" alt="img-2" class="img-6">
                         </div>
                     </div>
                 </div>
@@ -221,13 +221,13 @@
         .img-1 {
             width: 100%;
             height: 40vh;
-            background-size: cover;
+            object-fit: cover;
         }
 
         .img-2 {
             width: 100%;
             height: 40vh;
-            background-size: cover;
+           object-fit: cover;
         }
 
         .breadcrumb-item::before {

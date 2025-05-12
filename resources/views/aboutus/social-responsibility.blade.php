@@ -140,9 +140,9 @@
         </div>
     </section>
     {{--Social-responsibility Card Start--}}
-    <section id="social-Card slick-card">
+    <section id="social-Card">
         <div class="container-fluid">
-            <div class="row p-5">
+            <div class="row p-5 slick-card">
                 <div class="col-md-4 p-3">
                     <div class="card border shadow-sm bg-transparent">
                         <div class="card-body p-0">

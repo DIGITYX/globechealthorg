@@ -235,7 +235,6 @@
         }
 
         @media(max-width: 600px) {
-
             #social-responsibility h1 {
                 font-size: 6vh !important;
                 text-align: center;

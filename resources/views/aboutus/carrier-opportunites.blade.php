@@ -133,6 +133,9 @@
              .img-2{
                 margin-left: 35px !important;
              }
+             .img-2{
+                left: 24.5% !important;
+             }
         }
     </style>
     @endsection

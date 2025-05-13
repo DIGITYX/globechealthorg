@@ -100,6 +100,13 @@
             background-repeat: no-repeat;
         }
 
+        #career-info .img-1{
+            height: 60vh;
+            width: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+
         #career-lastpart .group-images img{
             height: 5vh;
             width: 5vh;

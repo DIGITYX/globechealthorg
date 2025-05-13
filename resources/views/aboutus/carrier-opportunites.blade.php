@@ -114,7 +114,7 @@
             object-position: top;
         }
 
-        #career-lastpart .group-images img:nth-child{
+        #career-lastpart .group-images img:nth-child(1){
             height: 10vh;
         }
 

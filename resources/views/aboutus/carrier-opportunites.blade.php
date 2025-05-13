@@ -117,18 +117,25 @@
 
         #career-lastpart .group-images img:nth-child(2) {
             position: absolute;
+            left: 48%;
+            z-index: 2;
         }
 
         #career-lastpart .group-images img:nth-child(3) {
             position: absolute;
+            left: 44.2%;
         }
 
         #career-lastpart .group-images img:nth-child(4) {
             position: absolute;
+            left: 46.5%;
+            z-index: 1;
         }
 
         #career-lastpart .group-images img:nth-child(5) {
             position: absolute;
+            left: 45.5%;
+            z-index: 0;
         }
 
 

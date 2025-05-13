@@ -133,8 +133,14 @@
              .img-2{
                 margin-left: 35px !important;
              }
-             .img-2{
+             .img-3{
                 left: 24.5% !important;
+             }
+             .img-4{
+                left: 25% !important;
+             }
+             .img-5{
+                left: 26% !important;
              }
         }
     </style>

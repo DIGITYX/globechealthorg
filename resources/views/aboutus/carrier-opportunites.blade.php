@@ -124,6 +124,11 @@
             height: 60vh;
             object-fit: cover;
         }
+        .img-6 {
+            width: 100%;
+            height: 60vh;
+            object-fit: cover;
+        }
 
         @media(max-width: 600px) {
             #career-opportunites h1 {

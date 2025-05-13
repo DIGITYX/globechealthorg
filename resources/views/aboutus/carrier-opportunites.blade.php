@@ -100,22 +100,34 @@
             background-repeat: no-repeat;
         }
 
-        #career-info .img-1{
+        #career-info .img-1 {
             height: 65vh;
             width: 100%;
             object-fit: cover;
             object-position: top;
         }
 
-        #career-lastpart .group-images img{
+        #career-lastpart .group-images img {
             height: 5vh;
             width: 5vh;
             object-fit: cover;
             object-position: top;
         }
 
-        #career-lastpart .group-images img:nth-child(1){
-            height: 10vh;
+        #career-lastpart .group-images img:nth-child(2) {
+            position: absolute;
+        }
+
+        #career-lastpart .group-images img:nth-child(3) {
+            position: absolute;
+        }
+
+        #career-lastpart .group-images img:nth-child(4) {
+            position: absolute;
+        }
+
+        #career-lastpart .group-images img:nth-child(5) {
+            position: absolute;
         }
 
 

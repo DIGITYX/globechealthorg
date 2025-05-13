@@ -116,18 +116,22 @@
 
         #career-lastpart .group-images img:nth-child(2) {
             position: absolute;
+            border-radius: 50%;
         }
 
         #career-lastpart .group-images img:nth-child(3) {
             position: absolute;
+            border-radius: 50%;
         }
 
         #career-lastpart .group-images img:nth-child(4) {
             position: absolute;
+            border-radius: 50%;
         }
 
         #career-lastpart .group-images img:nth-child(5) {
             position: absolute;
+            border-radius: 50%;
         }
 
 

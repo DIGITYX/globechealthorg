@@ -60,7 +60,7 @@
     <section id="career-lastpart" style="background: linear-gradient(321deg,rgba(223, 232, 232, 0.84) 0%, rgba(187, 227, 250, 1) 47%, rgba(225, 230, 230, 1) 72%, rgba(250, 236, 215, 1) 100%);">
         <div class="container-fluid p-5">
             <div class="position-relative d-flex justify-content-center align-items-center group-images">
-                <div class="pe-5">                   
+                <div class="pe-5">
                     <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="image-1">
                     <img src="https://img.freepik.com/free-photo/shocked-young-brunette-caucasian-girl-optical-glasses-stands-isolated-olive-green-background-with-copy-space_141793-67053.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="image-1">
                     <img src="https://img.freepik.com/free-photo/woman_53876-71214.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="image-1">
@@ -166,6 +166,27 @@
             .z-2 {
                 z-index: 1 !important;
             }
+
+            #career-lastpart .group-images img:nth-child(4) {
+                left: 11.5% !important;
+                z-index: 1 !important;
+            }
+
+            #career-lastpart .group-images img:nth-child(5) {
+                left: 19.5% !important;
+                z-index: 1 !important;
+            }
+
+            #career-lastpart .group-images img:nth-child(3) {
+                left: 29.2% !important;
+                z-index: 2;
+            }
+
+            #career-lastpart .group-images img:nth-child(2) {
+                left: 39% !important;
+                z-index: 3 !important;
+            }
+
         }
     </style>
     @endsection

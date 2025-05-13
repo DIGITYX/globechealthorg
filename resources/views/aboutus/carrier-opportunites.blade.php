@@ -130,6 +130,9 @@
                 text-align: center;
                 padding-top: 18vh;
             }
+             .img-2{
+                margin-left: 35px !important;
+             }
         }
     </style>
     @endsection

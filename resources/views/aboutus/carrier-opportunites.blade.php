@@ -49,7 +49,7 @@
                 <div class="col-md-6 p-5">
                     <div class="card shadow-sm border-0">
                         <div class="card-body p-0">
-                            <img src="https://img.freepik.com/free-photo/group-six-indian-businessman-suits-posed-outdoor-winter-day-europe-looking-laptop_627829-13345.jpg?t=st=1747049360~exp=1747052960~hmac=cea335e1126ac51b62e93fa1144f69f3a9e8b42e856537dd739bfc168ec8ac78&w=996" alt="img" class="img-1">
+                            <img src="https://img.freepik.com/free-photo/group-six-indian-businessman-suits-posed-outdoor-winter-day-europe-looking-laptop_627829-13345.jpg?t=st=1747049360~exp=1747052960~hmac=cea335e1126ac51b62e93fa1144f69f3a9e8b42e856537dd739bfc168ec8ac78&w=996" alt="img" class="img-1 rounded-2 shadow-sm">
                         </div>
                     </div>
                 </div>
@@ -101,7 +101,7 @@
         }
 
         #career-info .img-1{
-            height: 60vh;
+            height: 65vh;
             width: 100%;
             object-fit: cover;
             object-position: top;

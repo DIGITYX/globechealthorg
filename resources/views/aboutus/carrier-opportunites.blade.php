@@ -140,7 +140,10 @@
                 left: 25% !important;
              }
              .img-5{
-                left: 26% !important;
+                left: 33% !important;
+             }
+             .img-6{
+                left: 40% !important;
              }
         }
     </style>

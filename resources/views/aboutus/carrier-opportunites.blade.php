@@ -114,6 +114,10 @@
             object-position: top;
         }
 
+        #career-lastpart .group-images img:nth-child(0){
+            height: 10vh;
+        }
+
 
 
         @media(max-width: 600px) {

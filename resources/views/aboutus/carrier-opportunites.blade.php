@@ -59,7 +59,7 @@
     {{--Career Opportunites last part --}}
     <section id="career-lastpart" style="background: linear-gradient(321deg,rgba(223, 232, 232, 0.84) 0%, rgba(187, 227, 250, 1) 47%, rgba(225, 230, 230, 1) 72%, rgba(250, 236, 215, 1) 100%);">
         <div class="container-fluid p-5">
-            <div class="position-relative d-flex justify-content-center align-items-center">
+            <div class="position-relative d-flex justify-content-center align-items-center group-images">
                 <div class="pe-5">
                     <!-- <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-2 rounded-circle z-4" style="width: 5vh; height: 5vh; margin-left: 35px;">
                     <img src="https://img.freepik.com/free-photo/shocked-young-brunette-caucasian-girl-optical-glasses-stands-isolated-olive-green-background-with-copy-space_141793-67053.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-3 rounded-circle position-absolute z-0" style="width: 5vh; height: 5vh; left: 45.5%;">
@@ -100,41 +100,14 @@
             background-repeat: no-repeat;
         }
 
-        .img-1 {
-            width: 100%;
-            height: 60vh;
+        #career-lastpart .group-images img{
+            height: 5vh;
+            width: 5vh;
             object-fit: cover;
+            object-position: top;
         }
 
-        .img-2 {
-            width: 100%;
-            height: 60vh;
-            object-fit: cover;
-        }
 
-        .img-3 {
-            width: 100%;
-            height: 60vh;
-            object-fit: cover;
-        }
-
-        .img-4 {
-            width: 100%;
-            height: 60vh;
-            object-fit: cover;
-        }
-
-        .img-5 {
-            width: 100%;
-            height: 60vh;
-            object-fit: cover;
-        }
-
-        .img-6 {
-            width: 100%;
-            height: 60vh;
-            object-fit: cover;
-        }
 
         @media(max-width: 600px) {
             #career-opportunites h1 {

@@ -29,7 +29,7 @@
                             </p>
                         </div>
                     </div>
-                    <div class="card mb-2 border border-1 border-top-0 border-start-0 border-end-0"  style="border-color: #7a0202 !important;">
+                    <div class="card mb-2 border border-1 border-top-0 border-start-0 border-end-0" style="border-color: #7a0202 !important;">
                         <div class="card-body">
                             <p class="p-2 main-font fw-bold">Lorem ipsum</p>
                             <h2 class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet.</h2>
@@ -37,7 +37,7 @@
                             </p>
                         </div>
                     </div>
-                    <div class="card border border-1 border-top-0 border-start-0 border-end-0"  style="border-color: #7a0202 !important;">
+                    <div class="card border border-1 border-top-0 border-start-0 border-end-0" style="border-color: #7a0202 !important;">
                         <div class="card-body">
                             <p class="p-2 main-font fw-bold">Lorem ipsum</p>
                             <h2 class="main-font py-2" style="font-weight: 500;">Lorem ipsum dolor sit amet.</h2>
@@ -87,6 +87,7 @@
         #career-opportunites {
             height: 100vh;
         }
+
         #career-opportunites .container-fluid {
             background-image: url("https://img.freepik.com/free-photo/rear-view-businessman-talking-phone-top-building_53876-94582.jpg?t=st=1747045610~exp=1747049210~hmac=b472de17c1d15c2b4574fb5b315c78ac170ad3c747235731dfe4d621357b2764&w=996");
             background-size: cover;
@@ -130,21 +131,31 @@
                 text-align: center;
                 padding-top: 18vh;
             }
-             .img-2{
+
+            .img-2 {
                 margin-left: 35px !important;
-             }
-             .img-3{
+            }
+
+            .img-3 {
                 left: 24.5% !important;
-             }
-             .img-4{
-                left: 25% !important;
-             }
-             .img-5{
+            }
+
+            .img-4 {
+                left: 48% !important;
+                z-index: 2 !important;
+            }
+
+            .img-5 {
                 left: 33% !important;
-             }
-             .img-6{
+            }
+
+            .img-6 {
                 left: 40% !important;
-             }
+            }
+
+            .z-2 {
+                z-index: 1 !important;
+            }
         }
     </style>
     @endsection

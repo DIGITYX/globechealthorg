@@ -61,7 +61,7 @@
         <div class="container-fluid p-5">
             <div class="position-relative d-flex justify-content-center align-items-center">
                 <div class="pe-5">
-                    <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-2 rounded-circle z-3" style="width: 5vh; height: 5vh; margin-left: 5px;">
+                    <img src="https://img.freepik.com/free-photo/closeup-young-hispanic-man-casuals-studio_662251-600.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-2 rounded-circle z-3" style="width: 5vh; height: 5vh; margin-left: 35px;">
                     <img src="https://img.freepik.com/free-photo/shocked-young-brunette-caucasian-girl-optical-glasses-stands-isolated-olive-green-background-with-copy-space_141793-67053.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-3 rounded-circle position-absolute z-0" style="width: 5vh; height: 5vh; left: 45.5%;">
                     <img src="https://img.freepik.com/free-photo/woman_53876-71214.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-4 rounded-circle position-absolute" style="width: 5vh; height: 5vh; left: 44%; z-index: -1;">
                     <img src="https://img.freepik.com/free-photo/close-up-shot-friendly-looking-elegant-young-african-american-female-with-straight-dark-straight-hair-having-happy-joyful-look-posing_344912-1016.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid&w=740" alt="img" class="img-5 rounded-circle position-absolute z-1" style="width: 5vh; height: 5vh; left: 47%;">

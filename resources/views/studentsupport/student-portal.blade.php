@@ -419,13 +419,11 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-            const selectors = ['.personal-details', '.academic-details']; // Add more if you have more steps
+            const selectors = ['.personal-details', '.academic-details'];
             let currentStep = 0;
 
-            // Initially show the first section
             SwitchTab(currentStep, selectors[currentStep]);
 
-            // Show alert
             function ShowAlert(message) {
                 $('#show-onlineapplicationfromresult').html(`
                     <div class="alert alert-warning alert-dismissible fade show" role="alert">
@@ -438,7 +436,6 @@
                 }, 3000);
             }
 
-            // Tab switch logic
             function SwitchTab(tabNo, contentSelector) {
                 $('.stepper .step').removeClass('active');
                 $('.stepper .step').eq(tabNo).addClass('active');
@@ -446,17 +443,7 @@
                 $('#online-application-form').find(contentSelector).show().siblings().hide();
                 currentStep = tabNo; // Update current step
             }
-
-            // Click on step directly
-            $('.stepper .step').each(function(index) {
-                $(this).on('click', function() {
-                    SwitchTab(index, selectors[index]);
-                });
-            });
-
-            // Next button click
             $('.next-btn').on('click', function() {
-                // Example validation for the first step
                 if (currentStep === 0) {
                     const name = $('#applicant-name').val();
                     if (!name) {
@@ -464,8 +451,6 @@
                         return;
                     }
                 }
-
-                // Proceed to next step if exists
                 if (currentStep < selectors.length - 1) {
                     SwitchTab(currentStep + 1, selectors[currentStep + 1]);
                 }

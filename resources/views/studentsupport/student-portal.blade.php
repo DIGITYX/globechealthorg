@@ -349,7 +349,7 @@
                                             </div>
                                         </div>
                                         <div class="academic-details">
-
+                                            <p>from academic details</p>
                                         </div>
                                     </form>
                                 </div>
@@ -420,6 +420,7 @@
     <script>
         $(document).ready(function() {
             $('#online-application-form .personal-details').siblings().hide();
+
             function ShowAlert(message) {
                 $(document).find('#show-onlineapplicationfromresult').html(`
                     <div class="alert alert-warning alert-dismissible fade show" role="alert">

@@ -348,9 +348,6 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="academic-details">
-
-                                        </div>
                                     </form>
                                 </div>
                             </div>

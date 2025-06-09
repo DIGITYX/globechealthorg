@@ -426,7 +426,7 @@
 
             function ShowAlert(message) {
                 $('#show-onlineapplicationfromresult').html(`
-                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <div class="alert alert-warning fze alert-dismissible fade show" role="alert">
                         <strong>${message}</strong>
                         <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>  

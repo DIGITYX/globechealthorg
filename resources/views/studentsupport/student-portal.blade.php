@@ -419,42 +419,33 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-            // Initially show personal-details and hide siblings
             $('#online-application-form .personal-details').show().siblings().hide();
 
-            // Show alert message
             function ShowAlert(message) {
                 $('#show-onlineapplicationfromresult').html(`
-            <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                <strong>${message}</strong>
-                <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>  
-        `);
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                        <strong>${message}</strong>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>  
+                `);
 
                 setTimeout(() => {
                     $('#show-onlineapplicationfromresult .btn-close').click();
                 }, 3000);
             }
 
-            // Function to switch tab immediately
             function SwitchTab(tabNo, contentSelector) {
-                // Optional: highlight active step
                 $('.stepper .step').removeClass('active');
                 $('.stepper .step').eq(tabNo).addClass('active');
-
-                // Show the relevant content section
                 $('#online-application-form').find(contentSelector).show().siblings().hide();
             }
 
-            // Optional: allow manual step navigation by clicking step
             $('.stepper .step').each(function(index) {
                 $(this).on('click', function() {
-                    const selectors = ['.personal-details', '.academic-details']; // Add more if needed
+                    const selectors = ['.personal-details', '.academic-details'];
                     SwitchTab(index, selectors[index]);
                 });
             });
-
-            // Form check and auto tab switch
             let name = $('#applicant-name').val();
             if (name === '') {
                 ShowAlert('Please fill all documents.');

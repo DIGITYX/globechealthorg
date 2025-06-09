@@ -35,7 +35,7 @@ class StudentSupportController extends Controller
             'applicant-mother-name' => 'required|min:2',
             'applicant-mobile-number' => 'required|numeric|digits:10',
             'applicant-email-id' => 'required|email',
-            'applicant-Aadhaar' => 'required|numeric|digits:16',
+            'applicant-Aadhaar' => 'required|numeric|digits:12',
             'applicant-caste' => 'required',
             'inlineRadioOptions' => 'required',
             'applicant-religion' => 'required',

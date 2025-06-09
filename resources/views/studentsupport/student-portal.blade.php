@@ -420,9 +420,15 @@
     <script>
         $(document).ready(function() {
             $('#online-application-form .personal-details').siblings().hide();
-            $('.stepper .step').eq(1).on('click', function(){
-                $('#online-application-form .academic-details').show().siblings().hide();
-            });
+
+            function SwitchTab(tabNo, contant) {
+                $('.stepper .step').eq(tabNo).on('click', function() {
+                    $('#online-application-form').find(contant).show().siblings().hide();
+                });
+            }
+
+            SwitchTab(0, '.personal-details');
+            SwitchTab(1, '.academic-details');
         });
     </script>
     @endsection

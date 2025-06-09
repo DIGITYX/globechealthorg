@@ -453,7 +453,13 @@
                     const aadhaar = $('#applicant-Aadhaar').val();
                     const category = $('#applicant-caste').val();
                     const gender = $('#applicant-Gender').val();
-                    if (!name || !fathername || !mothername || !mobile || !email || !aadhaar || !category || !gender) {
+                    const religion = $('#applicant-religion').val();
+                    const physics = $('#applicant-physicall').val();
+                    const bloodgrp = $('#applicant-BG').val();
+                    const department = $('#applicant-CD').val();
+                    const course = $('#applicant-CHcourse').val();
+                    const session = $('#applicant-CSession').val();
+                    if (!name || !fathername || !mothername || !mobile || !email || !aadhaar || !category || !gender || !religion || !physics || !bloodgrp || !department || !course || !session) {
                         ShowAlert('Please fill all documents.');
                         return;
                     }

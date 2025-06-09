@@ -39,9 +39,9 @@
                         <div class="col-md-9 h-100">
                             <div class="card h-100 border-0">
                                 <div class="card-body">
+                                    <div id="show-onlineapplicationfromresult"></div>
                                     <form id="online-application-form" action="{{ route('online-application-data') }}" method="POST" enctype="multipart/form-data">
                                         @csrf
-                                        <div id="show-onlineapplicationfromresult"></div>
                                         <div class="personal-details">
                                             <div class="row">
                                                 <div class="col-md-12 mb-1">
@@ -425,7 +425,7 @@
             SwitchTab(currentStep, selectors[currentStep]);
 
             function ShowAlert(message) {
-                $('#online-application-form #show-onlineapplicationfromresult').html(`
+                $('#show-onlineapplicationfromresult').html(`
                     <div class="alert alert-warning alert-dismissible fade show" role="alert">
                         <strong>${message}</strong>
                         <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -441,7 +441,7 @@
                 $('.stepper .step').eq(tabNo).addClass('active');
 
                 $('#online-application-form').find(contentSelector).show().siblings().hide();
-                currentStep = tabNo; // Update current step
+                currentStep = tabNo;
             }
             $('.next-btn').on('click', function() {
                 if (currentStep === 0) {

@@ -348,6 +348,9 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        <div class="academic-details">
+
+                                        </div>
                                     </form>
                                 </div>
                             </div>
@@ -417,6 +420,9 @@
     <script>
         $(document).ready(function() {
             $('#online-application-form .personal-details').siblings().hide();
+            $('.stepper .step').eq(1).on('click', function(){
+                $('#online-application-form .academic-details').show().siblings().hide();
+            });
         });
     </script>
     @endsection

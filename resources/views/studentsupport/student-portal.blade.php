@@ -421,6 +421,19 @@
         $(document).ready(function() {
             $('#online-application-form .personal-details').siblings().hide();
 
+            function ShowAlert(message) {
+                $(document).find('#show-onlineapplicationfromresult').html(`
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                        <strong>${message}</strong>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>  
+                `);
+
+                setTimeout(() => {
+                    $('#show-onlineapplicationfromresult .btn-close').click();
+                }, 3000);
+            }
+
             function SwitchTab(tabNo, contant) {
                 $('.stepper .step').eq(tabNo).on('click', function() {
                     $('#online-application-form').find(contant).show().siblings().hide();
@@ -428,7 +441,12 @@
             }
 
             SwitchTab(0, '.personal-details');
-            SwitchTab(1, '.academic-details');
+            let name = $('#applicant-name').val();
+            if (name == '') {
+                ShowAlert('Please fill all documents.');
+            } else {
+                SwitchTab(1, '.academic-details');
+            }
         });
     </script>
     @endsection

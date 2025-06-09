@@ -349,7 +349,7 @@
                                             </div>
                                         </div>
                                         <div class="academic-details">
-                                            <p>from academic details</p>
+
                                         </div>
                                     </form>
                                 </div>
@@ -446,7 +446,14 @@
             $('.next-btn').on('click', function() {
                 if (currentStep === 0) {
                     const name = $('#applicant-name').val();
-                    if (!name) {
+                    const fathername = $('#applicant-father-name').val();
+                    const mothername = $('#applicant-mother-name').val();
+                    const mobile = $('#applicant-mobile-number').val();
+                    const email = $('#applicant-email-id').val();
+                    const aadhaar = $('#applicant-Aadhaar').val();
+                    const category = $('#applicant-caste').val();
+                    const gender = $('#applicant-Gender').val();
+                    if (!name || !fathername || !mothername || !mobile || !email || !aadhaar || !category || !gender) {
                         ShowAlert('Please fill all documents.');
                         return;
                     }

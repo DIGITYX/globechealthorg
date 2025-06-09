@@ -205,8 +205,18 @@
                                                 <div class="col-md-6 pe-1 mb-1">
                                                     <select id="applicant-CSession" class="form-select py-3 shadow-none main-font fze" name="applicant-CSession" value="{{ old('applicant-CSession') }}">
                                                         <option class="fze main-font" value="">Course Session</option>
-                                                        <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CSession') == 'example' ? 'selected' : '' }}>example</option>
-                                                        <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CSession') == 'example' ? 'selected' : '' }}>example</option>
+                                                        @php
+                                                        $currentYear = \Carbon\Carbon::now()->year;
+                                                        $years = [];
+
+                                                        for ($year = 2020; $year <= $currentYear; $year++) {
+                                                            $years[]=$year;
+                                                            }
+                                                            @endphp
+
+                                                            @foreach($years as $year)
+                                                            <option value="{{ $year }}" class="main-font fze text-capitalize">{{ $year }}</option>
+                                                            @endforeach
                                                     </select>
                                                     @error('applicant-CSession')
                                                     <p class="text-danger fst-italic fze">{{ $message }}</p>
@@ -337,6 +347,9 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                        </div>
+                                        <div class="academic-details">
+
                                         </div>
                                     </form>
                                 </div>

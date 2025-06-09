@@ -420,7 +420,6 @@
     <script>
         $(document).ready(function() {
             $('#online-application-form .personal-details').siblings().hide();
-
             function ShowAlert(message) {
                 $(document).find('#show-onlineapplicationfromresult').html(`
                     <div class="alert alert-warning alert-dismissible fade show" role="alert">
@@ -442,8 +441,9 @@
 
             SwitchTab(0, '.personal-details');
             let name = $('#applicant-name').val();
-            if (name == '') {
+            if (name === '') {
                 ShowAlert('Please fill all documents.');
+                SwitchTab(0, '.personal-details');
             } else {
                 SwitchTab(1, '.academic-details');
             }

@@ -342,7 +342,7 @@
                                                             @enderror
                                                         </div>
                                                         <div class="col">
-                                                            <button class="btn btn-outline-success fze shadow-none w-100" type="submit">Apply</button>
+                                                            <button class="btn btn-outline-success fze shadow-none w-100 next-btn" type="button">Apply</button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -419,8 +419,13 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-            $('#online-application-form .personal-details').show().siblings().hide();
+            const selectors = ['.personal-details', '.academic-details']; // Add more if you have more steps
+            let currentStep = 0;
 
+            // Initially show the first section
+            SwitchTab(currentStep, selectors[currentStep]);
+
+            // Show alert
             function ShowAlert(message) {
                 $('#show-onlineapplicationfromresult').html(`
                     <div class="alert alert-warning alert-dismissible fade show" role="alert">
@@ -428,31 +433,43 @@
                         <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>  
                 `);
-
                 setTimeout(() => {
                     $('#show-onlineapplicationfromresult .btn-close').click();
                 }, 3000);
             }
 
+            // Tab switch logic
             function SwitchTab(tabNo, contentSelector) {
                 $('.stepper .step').removeClass('active');
                 $('.stepper .step').eq(tabNo).addClass('active');
+
                 $('#online-application-form').find(contentSelector).show().siblings().hide();
+                currentStep = tabNo; // Update current step
             }
 
+            // Click on step directly
             $('.stepper .step').each(function(index) {
                 $(this).on('click', function() {
-                    const selectors = ['.personal-details', '.academic-details'];
                     SwitchTab(index, selectors[index]);
                 });
             });
-            let name = $('#applicant-name').val();
-            if (name === '') {
-                ShowAlert('Please fill all documents.');
-                SwitchTab(0, '.personal-details');
-            } else {
-                SwitchTab(1, '.academic-details');
-            }
+
+            // Next button click
+            $('.next-btn').on('click', function() {
+                // Example validation for the first step
+                if (currentStep === 0) {
+                    const name = $('#applicant-name').val();
+                    if (!name) {
+                        ShowAlert('Please fill all documents.');
+                        return;
+                    }
+                }
+
+                // Proceed to next step if exists
+                if (currentStep < selectors.length - 1) {
+                    SwitchTab(currentStep + 1, selectors[currentStep + 1]);
+                }
+            });
         });
     </script>
     @endsection

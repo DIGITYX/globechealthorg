@@ -462,15 +462,13 @@
                     const months = $('#applicant-CHMonths').val();
                     const nationality = $('#applicant-Nationality').val();
                     const dob = $('#applicant-DOB').val();
-                    const profile = $('#applicant-profile')[0].files[0];
-                    const aadhaarDocument = $('#applicant-aadhaar')[0].files[0];
                     const village = $('#online-applicant-village').val();
                     const post = $('#online-applicant-post').val();
                     const city = $('#online-applicant-city').val();
                     const district = $('#online-applicant-district').val();
                     const zip = $('#online-applicant-zip').val();
                     const state = $('#online-applicant-state').val();
-                    if (!name || !fathername || !mothername || !mobile || !email || !aadhaar || !category || !gender || !religion || !physics || !bloodgrp || !department || !course || !session || !months || !nationality || !dob || !profile || !aadhaarDocument || !village || !post || !city || !district || !zip || !state) {
+                    if (!name || !fathername || !mothername || !mobile || !email || !aadhaar || !category || !gender || !religion || !physics || !bloodgrp || !department || !course || !session || !months || !nationality || !dob || !village || !post || !city || !district || !zip || !state) {
                         ShowAlert('Please fill all documents.');
                         return;
                     }

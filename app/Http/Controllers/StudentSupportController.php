@@ -182,7 +182,7 @@ class StudentSupportController extends Controller
 
         if ($result) {
             session()->forget('applicationo');
-            return back()->with('success', 'Academic details saved successfully');
+            return back()->with('success', 'Academic details saved successfully, Now you can check your application status');
         } else {
             return back()->with('error', 'Failed to save academic details');
         }

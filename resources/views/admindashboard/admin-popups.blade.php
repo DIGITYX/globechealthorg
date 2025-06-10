@@ -36,4 +36,24 @@
 <x-Adminmodals modalId="update-youtube-modal" firstInputlabel="Youtube image tags" secondInputlabel="Videos image" thirdInputlabel="videos url" accept=".png,.jpg,.jpeg" />
 <x-Adminmodals modalId="update-placement-modal" firstInputlabel="Partner name" secondInputlabel="partner image" accept=".png,.jpg,.jpeg" />
 <x-Adminmodals modalId="update-member-modal" firstInputlabel="Member name" secondInputlabel="Member image" accept=".png,.jpg,.jpeg" />
-<x-Adminmodals modalId="update-blog-modal" firstInputlabel="blog title" secondInputlabel="blog image"  thirdInputlabel="blog content" accept=".png,.jpg,.jpeg" />
+<x-Adminmodals modalId="update-blog-modal" firstInputlabel="blog title" secondInputlabel="blog image" thirdInputlabel="blog content" accept=".png,.jpg,.jpeg" />
+<div class="modal fade" id="reject-online-studentmodal" tabindex="-1" aria-labelledby="rejectmodalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5 text-capitalize main-font" id="rejectmodalLabel">Reject reson</h1>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-floating">
+          <div id="student-online-id"></div>
+          <textarea class="form-control shadow-none fze main-font" placeholder="Leave a comment here" id="reject-online-studentreason" name="reject-online-studentreason"></textarea>
+          <label for="reject-reason">Write down the reason here</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success fze text-capitalize px-4 py-2 save-online-reject-reason">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>

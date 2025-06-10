@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AdmissionAcademicDetails;
 use App\Models\BlogsContent;
 use App\Models\CampusContents;
 use App\Models\CourseContent;
 use App\Models\LandingContents;
 use App\Models\MemberContent;
 use App\Models\NoticeContent;
+use App\Models\OnlineApplication;
 use App\Models\PlacementpartnerContent;
 use App\Models\studentacademicdetails;
 use App\Models\StudentAcademicPgDetails;
@@ -28,7 +30,10 @@ class AdminController extends Controller
 
     public function index()
     {
-        return view('admindashboard.dashboard');
+        $onlinestudentpersonaldetails = OnlineApplication::all();
+        $onlinestudentsacademicdetails = AdmissionAcademicDetails::all();
+        $onlineApplication = $onlinestudentpersonaldetails->merge($onlinestudentsacademicdetails);
+        return view('admindashboard.dashboard', compact('onlineApplication'));
     }
 
     public function UpdateLandingContent(Request $request)

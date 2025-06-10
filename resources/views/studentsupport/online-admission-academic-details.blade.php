@@ -52,11 +52,11 @@
                     const lq = $(this).val();
 
                     if (lq === '10th Plus or Equivalent') {
-                        $('.for-tenth').show();
+                        $('.for-tenth').show() && $('.for-twelveth, .for-diploma').hide();
                     } else if (lq === '12th Plus or Equivalent') {
-                        $('.for-twelveth').show();
+                        $('.for-twelveth').show() && $('.for-tenth, .for-diploma').hide();
                     } else if (lq === 'Diploma in a Relevant Field') {
-                        $('.for-diploma').show();
+                        $('.for-diploma').show() && $('.for-tenth, .for-twelveth').hide();
                     }
                 });
             });

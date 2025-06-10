@@ -45,31 +45,87 @@
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <p class="text-capitalize main-font fze mb-2">Father name: {{ $data->online_applicant_father_name }}</p>
-                    <p class="text-capitalize main-font fze mb-2">Mother name: {{ $data->online_applicant_mother_name }}</p>
-                    <p class="text-capitalize main-font fze mb-2">aadhaar no: {{ $data->online_applicant_aadhaar }}</p>
-                    <p class="text-capitalize main-font fze mb-2">caste: {{ $data->online_applicant_caste }}</p>
-                    <p class="text-capitalize main-font fze mb-2">gender: {{ $data->online_applicant_gender }}</p>
-                    <p class="text-capitalize main-font fze mb-2">religion: {{ $data->online_applicant_religion }}</p>
-                    <p class="text-capitalize main-font fze mb-2">physical challenged?: {{ $data->online_applicant_physical_status }}</p>
-                    <p class="text-capitalize main-font fze mb-2">blood group: {{ $data->online_applicant_bg }}</p>
-                    <p class="text-capitalize main-font fze mb-2">department: {{ $data->online_applicant_cd }}</p>
-                    <p class="text-capitalize main-font fze mb-2">course name: {{ $data->online_applicant_chcourse }}</p>
-                    <p class="text-capitalize main-font fze mb-2">session: {{ $data->online_applicant_csession }}</p>
-                    <p class="text-capitalize main-font fze mb-2">month: {{ $data->online_applicant_chmonths }}</p>
-                    <p class="text-capitalize main-font fze mb-2">nationality: {{ $data->online_applicant_nationality }}</p>
-                    <p class="text-capitalize main-font fze mb-2">DOB: {{ $data->online_applicant_dob }}</p>
-                    <p class="text-capitalize main-font fze mb-2">village: {{ $data->online_applicant_village }}</p>
-                    <p class="text-capitalize main-font fze mb-2">post: {{ $data->online_applicant_post }}</p>
-                    <p class="text-capitalize main-font fze mb-2">city: {{ $data->online_applicant_city }}</p>
-                    <p class="text-capitalize main-font fze mb-2">district: {{ $data->online_applicant_district }}</p>
-                    <p class="text-capitalize main-font fze mb-2">pincode: {{ $data->online_applicant_zip }}</p>
-                    <p class="text-capitalize main-font fze mb-2">state: {{ $data->online_applicant_state }}</p>
                     <table class="table table-bordered table-hover table-striped table-responsive">
                         <tbody>
                             <tr>
                                 <td class="text-capitalize main-font fze">Father name</td>
                                 <td class="text-capitalize main-font fze">{{ $data->online_applicant_father_name }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">Mother name</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_mother_name }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">aadhaar no</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_aadhaar }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">caste</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_caste }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">gender</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_gender }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">religion</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_religion }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">physical challenged?</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_physical_status }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">blood group</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_bg }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">department</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_cd }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">course name</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_chcourse }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">session</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_csession }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">month</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_chmonths }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">nationality</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_nationality }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">DOB</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_dob }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">village</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_village }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">post</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_post }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">city</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_city }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">district</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_district }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">pincode</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_zip }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">state</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_state }}</td>
                             </tr>
                         </tbody>
                     </table>

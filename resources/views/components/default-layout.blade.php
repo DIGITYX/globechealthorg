@@ -90,7 +90,7 @@
         }
 
         .main-font {
-            color: #7A0202;
+            color: #7A0202 !important;
         }
 
         .second-font {

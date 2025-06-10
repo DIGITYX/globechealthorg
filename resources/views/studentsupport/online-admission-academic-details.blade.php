@@ -13,7 +13,7 @@
     @endif
     <form action="{{ route('upload-academic-details') }}" method="POST">
         @csrf
-        <input type="hidden" name="application_no" value="{{ session('applicationo') }}">
+        <input type="hidden" name="application_no" id="application_no" value="{{ session('applicationo') }}">
         <div class="mb-3">
             <select class="text-capitalize form-select shadow-none fze main-font" id="last-qualification" name="last-qualification">
                 <option class="text-capitalize main-font fze">Choose Your Last Qualification</option>
@@ -53,7 +53,17 @@
     @section('page-js')
     <script>
         $(document).ready(function() {
-
+            const appNo = $('#application_no').val();
+            if (appNo == '') {
+                $(document).find('#show-onlineapplicationfromresult').html(`
+                
+                <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                    <strong>Please submit the personal details first!</strong>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                
+                `);
+            }
         });
     </script>
     @endsection

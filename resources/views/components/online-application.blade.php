@@ -3,13 +3,13 @@
         @forelse($onlineApplication as $data)
         <div class="col-md-12 p-2">
             <div class="card border-0 shadow-sm">
-                <div class="card-body d-flex">
+                <div class="card-body d-flex justify-content-between align-items-center">
                     <h5 class="card-title fze font-500 text-capitalize main-font">{{ $data->online_applicant_name }}</h5>
-                    <div class="mb-2">
+                    <div class="d-flex">
                         <a href="tel:{{ $data->online_applicant_mobile_no }}" class="text-capitalize main-font d-block mb-1"><i class="fa-solid fa-phone me-2"></i>{{ $data->online_applicant_mobile_no }}</a>
                         <a href="mailto:{{ $data->online_applicant_email_id }}" class="main-font d-block"><i class="fa-solid fa-envelope-open-text me-2"></i>{{ $data->online_applicant_email_id }}</a>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center float-end">
+                    <div class="d-flex justify-content-between align-items-center">
                         <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal-{{ $data->online_applicant_applicstion_no }}" class="btn btn-outline-info shadow-none no-radius w-100 fze me-2"><i class="fa-solid fa-eye"></i></a>
                         <a href="javascript:void(0)" class="btn web-btn-2 shadow-none border-0 no-radius w-100 fze me-2"><i class="fa-solid fa-check"></i></a>
                         <a href="javascript:void(0)" class="btn btn-outline-danger shadow-none no-radius w-100 fze"><i class="fa-solid fa-trash"></i></a>

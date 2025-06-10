@@ -137,4 +137,9 @@ class StudentSupportController extends Controller
             'application_no' => $application_no->online_applicant_applicstion_no
         ]);
     }
+
+    public function OnlineapplyAcademicdetails()
+    {
+        return view('studentsupport.online-admission-academic-details');
+    }
 }

@@ -1,4 +1,5 @@
-<x-DefaultLayout subheading="Online Admission">
+@props(['pgheading' => '']);
+<x-DefaultLayout @if($pgheading)subheading="{{ $pgheading }}"@endif>
     <main id="online-admission-portal">
         <section class="portal-form h-100 p-5">
             <div class="card border-0 shadow-sm h-100">
@@ -12,14 +13,14 @@
                                         <h4 class="text-uppercase fze-1 mt-3 fw-bold main-font">online admission</h4>
                                     </center>
                                     <div class="stepper mt-3">
-                                        <div class="step rounded-2">
+                                        <a href="{{ route('online-application') }}" class="step rounded-2">
                                             <div class="circle">1</div>
                                             <span class="main-font text-capitalize">Personal Details</span>
-                                        </div>
-                                        <div class="step rounded-2">
+                                        </a>
+                                        <a href="{{ route('online-application-academic-details') }}" class="step rounded-2">
                                             <div class="circle">2</div>
                                             <span class="main-font text-capitalize">Aceademic Details</span>
-                                        </div>
+                                        </a>
                                         <div class="step rounded-2">
                                             <div class="circle">3</div>
                                             <span class="main-font text-capitalize">upload Documents</span>

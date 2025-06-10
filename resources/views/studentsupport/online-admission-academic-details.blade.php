@@ -1,7 +1,7 @@
 <x-online-admission pgheading="Online Admission - Academic Details">
     <form>
         <div class="mb-3">
-            <select class="form-select shadow-none fze main-font">
+            <select class="form-select shadow-none fze main-font" id="last-qualification" name="last-qualification">
                 <option class="text-capitalize main-font fze">Choose Your Last Qualification</option>
                 <option value="10th Plus or Equivalent" class="text-capitalize main-font fze">10th plus or equivalent</option>
                 <option value="12th Plus or Equivalent" class="text-capitalize main-font fze">12th Plus or Equivalent</option>
@@ -42,8 +42,12 @@
     </form>
     @section('page-js')
     <script>
-        $(document).ready(function(){
+        $(document).ready(function() {
             $('.for-diploma, .for-twelveth, .for-tenth').hide();
+            let lq = $('#last-qualification').val();
+            if (lq == '10th Plus or Equivalent') {
+                $('.for-tenth').show() && $('.for-diploma, .for-twelveth').hide();
+            }
         });
     </script>
     @endsection

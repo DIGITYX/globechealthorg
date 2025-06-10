@@ -21,10 +21,10 @@
                                             <div class="circle">2</div>
                                             <span class="main-font text-capitalize">Aceademic Details</span>
                                         </a>
-                                        <div class="step rounded-2">
+                                        <a href="{{ route('online-application-status-check') }}" class="step rounded-2">
                                             <div class="circle">3</div>
                                             <span class="main-font text-capitalize">upload Documents</span>
-                                        </div>
+                                        </a>
                                         <div class="step rounded-2">
                                             <div class="circle">4</div>
                                             <span class="main-font text-capitalize">Payment Details</span>

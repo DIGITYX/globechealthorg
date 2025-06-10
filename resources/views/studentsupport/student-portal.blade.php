@@ -452,7 +452,6 @@
                     const email = $('#applicant-email-id').val();
                     const aadhaar = $('#applicant-Aadhaar').val();
                     const category = $('#applicant-caste').val();
-                    const gender = $('#applicant-Gender').val();
                     const religion = $('#applicant-religion').val();
                     const physics = $('#applicant-physicall').val();
                     const bloodgrp = $('#applicant-BG').val();
@@ -468,7 +467,7 @@
                     const district = $('#online-applicant-district').val();
                     const zip = $('#online-applicant-zip').val();
                     const state = $('#online-applicant-state').val();
-                    if (!name || !fathername || !mothername || !mobile || !email || !aadhaar || !category || !gender || !religion || !physics || !bloodgrp || !department || !course || !session || !months || !nationality || !dob || !village || !post || !city || !district || !zip || !state) {
+                    if (!name || !fathername || !mothername || !mobile || !email || !aadhaar || !category || !religion || !physics || !bloodgrp || !department || !course || !session || !months || !nationality || !dob || !village || !post || !city || !district || !zip || !state) {
                         ShowAlert('Please fill all documents.');
                         return;
                     }

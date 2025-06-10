@@ -107,10 +107,6 @@
     </style>
     @endsection
     @section('extrajs')
-    <script>
-        $(document).ready(function() {
-
-        });
-    </script>
+    @yield('page-js')
     @endsection
 </x-DefaultLayout>

@@ -150,7 +150,6 @@ class StudentSupportController extends Controller
 
     public function onlineApplicationAcademicdetails(Request $request)
     {
-        // Validate the request data
         $request->validate([
             'last-qualification' => 'required',
             'class-tenth-document' => 'required|mimes:pdf|max:30',
@@ -167,13 +166,11 @@ class StudentSupportController extends Controller
             'diploma-document.max' => 'File size should not be greater than 30KB for diploma document',
         ]);
 
-        // Prepare data for saving in the database
         $matchData = [
             'application_no' => $request->input('application_no'),
             'last_qualification' => $request->input('last-qualification'),
         ];
 
-        // Store the uploaded files if they exist
         if ($request->hasFile('class-tenth-document')) {
             $matchData['class_tenth'] = $request->file('class-tenth-document')->store('studentdetails', 'public');
         }
@@ -184,16 +181,12 @@ class StudentSupportController extends Controller
             $matchData['diploma'] = $request->file('diploma-document')->store('studentdetails', 'public');
         }
 
-        // Create a new entry in the AdmissionAcademicDetails table
         $result = AdmissionAcademicDetails::create($matchData);
 
-        // Check if the result was successful
         if ($result) {
-            // Forget the session variable 'applicationo' after successful save
             session()->forget('applicationo');
             return back()->with('success', 'Academic details saved successfully');
         } else {
-            // Return with an error message if the save operation failed
             return back()->with('error', 'Failed to save academic details');
         }
     }

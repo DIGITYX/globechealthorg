@@ -1,5 +1,6 @@
 <x-online-admission pgheading="Online Admission - Academic Details">
-    <form>
+    <form action="{{ route('upload-academic-details') }}" method="POST">
+        @csrf
         <div class="mb-3">
             <select class="text-capitalize form-select shadow-none fze main-font" id="last-qualification" name="last-qualification">
                 <option class="text-capitalize main-font fze">Choose Your Last Qualification</option>

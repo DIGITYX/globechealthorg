@@ -91,6 +91,7 @@ Route::controller(StudentSupportController::class)->group(function () {
     Route::get('online-admission', 'Onlineapply')->name('online-application');
     Route::get('online-admission/academic-details', 'OnlineapplyAcademicdetails')->name('online-application-academic-details');
     Route::post('online-application', 'onlineApplication')->name('online-application-data');
+    Route::post('online-application/academic-details', 'onlineApplicationAcademicdetails')->name('upload-academic-details');
 });
 
 Route::fallback(function () {

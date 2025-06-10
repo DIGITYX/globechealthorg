@@ -955,7 +955,7 @@
                                         </div>
                                     </div>
                                     <x-view-id-card />
-                                    <x-online-application :online-application ="$onlineApplication" />
+                                    <x-online-application :online-application ="$onlineApplications" />
                                 </div>
                             </div>
                         </div>

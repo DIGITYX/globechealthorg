@@ -44,6 +44,6 @@ class OnlineApplication extends Model
 
     public function academicDetails()
     {
-        return $this->hasOne(AdmissionAcademicDetails::class, 'online_applicant_applicstion_no', 'application_no');
+        return $this->hasOne(AdmissionAcademicDetails::class, 'application_no', 'online_applicant_applicstion_no');
     }
 }

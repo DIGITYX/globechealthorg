@@ -419,63 +419,7 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
-            const selectors = ['.personal-details', '.academic-details'];
-            let currentStep = 0;
-
-            SwitchTab(currentStep, selectors[currentStep]);
-
-            function ShowAlert(message) {
-                $('#show-onlineapplicationfromresult').html(`
-                    <div class="alert alert-warning fze alert-dismissible fade show" role="alert">
-                        <strong>${message}</strong>
-                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>  
-                `);
-                setTimeout(() => {
-                    $('#show-onlineapplicationfromresult .btn-close').click();
-                }, 3000);
-            }
-
-            function SwitchTab(tabNo, contentSelector) {
-                $('.stepper .step').removeClass('active');
-                $('.stepper .step').eq(tabNo).addClass('active');
-
-                $('#online-application-form').find(contentSelector).show().siblings().hide();
-                currentStep = tabNo;
-            }
-            $('.next-btn').on('click', function() {
-                if (currentStep === 0) {
-                    const name = $('#applicant-name').val();
-                    const fathername = $('#applicant-father-name').val();
-                    const mothername = $('#applicant-mother-name').val();
-                    const mobile = $('#applicant-mobile-number').val();
-                    const email = $('#applicant-email-id').val();
-                    const aadhaar = $('#applicant-Aadhaar').val();
-                    const category = $('#applicant-caste').val();
-                    const religion = $('#applicant-religion').val();
-                    const physics = $('#applicant-physicall').val();
-                    const bloodgrp = $('#applicant-BG').val();
-                    const department = $('#applicant-CD').val();
-                    const course = $('#applicant-CHcourse').val();
-                    const session = $('#applicant-CSession').val();
-                    const months = $('#applicant-CHMonths').val();
-                    const nationality = $('#applicant-Nationality').val();
-                    const dob = $('#applicant-DOB').val();
-                    const village = $('#online-applicant-village').val();
-                    const post = $('#online-applicant-post').val();
-                    const city = $('#online-applicant-city').val();
-                    const district = $('#online-applicant-district').val();
-                    const zip = $('#online-applicant-zip').val();
-                    const state = $('#online-applicant-state').val();
-                    if (!name || !fathername || !mothername || !mobile || !email || !aadhaar || !category || !religion || !physics || !bloodgrp || !department || !course || !session || !months || !nationality || !dob || !village || !post || !city || !district || !zip || !state) {
-                        ShowAlert('Please fill all documents.');
-                        return;
-                    }
-                }
-                if (currentStep < selectors.length - 1) {
-                    SwitchTab(currentStep + 1, selectors[currentStep + 1]);
-                }
-            });
+            
         });
     </script>
     @endsection

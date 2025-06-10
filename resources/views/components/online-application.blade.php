@@ -49,6 +49,14 @@
                     <table class="table table-bordered table-hover table-striped table-responsive">
                         <tbody>
                             <tr>
+                                <td class="text-capitalize main-font fze">Father name</td>
+                                <td class="text-capitalize main-font fze">
+                                    @if($data->status == 'approved')
+                                    {{ $data->online_applicant_enrollment_no }}
+                                    @endif
+                                </td>
+                            </tr>
+                            <tr>
                                 <td class="text-capitalize main-font fze">Father name: {{ $data->online_applicant_father_name }}</td>
                                 <td class="text-capitalize main-font fze">Mother name: {{ $data->online_applicant_mother_name }}</td>
                             </tr>

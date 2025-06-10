@@ -15,7 +15,7 @@
                     <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
                     <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
                 </div>
-                <div class="col-md-6 psd-1 mb-2">
+                <div class="col-md-6 ps-1 mb-2">
                     <label for="class-twelveth-document" class="form-label text-capitalize main-font fze">12th document</label>
                     <input type="file" class="form-control main-font fze shadow-none" id="class-twelveth-document" name="class-twelveth-document">
                 </div>
@@ -24,18 +24,18 @@
                     <input type="file" class="form-control main-font fze shadow-none" id="diploma-document" name="diploma-document">
                 </div>
             </div>
-            <div class="row for-twelveth">
-                <div class="col-md-6 pe-1 mb-2">
+            <div class="row for-twelveth gap-2">
+                <div class="col">
                     <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
                     <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
                 </div>
-                <div class="col-md-6 psd-1 mb-2">
+                <div class="col">
                     <label for="class-twelveth-document" class="form-label text-capitalize main-font fze">12th document</label>
                     <input type="file" class="form-control main-font fze shadow-none" id="class-twelveth-document" name="class-twelveth-document">
                 </div>
             </div>
             <div class="row for-tenth">
-                <div class="col-md-6 pe-1 mb-2">
+                <div class="col">
                     <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
                     <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
                 </div>

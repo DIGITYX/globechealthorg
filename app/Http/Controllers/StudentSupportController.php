@@ -163,6 +163,10 @@ class StudentSupportController extends Controller
             'diploma-document.max' => 'File size should not be greater than 30KB for diploma document',
         ]);
 
+        if (!$request->input('application_no')) {
+            return back()->with('error', 'Please sumit the personal details first!');
+        }
+
         $matchData = [
             'application_no' => $request->input('application_no'),
             'last_qualification' => $request->input('last-qualification'),

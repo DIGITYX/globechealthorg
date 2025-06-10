@@ -8,7 +8,7 @@
                 <option value="Diploma in a Relevant Field" class="text-capitalize main-font fze">Diploma in a Relevant Field</option>
             </select>
         </div>
-        <div class="row mb-5 for-diploma">
+        <div class="row for-diploma">
             <div class="col-md-6 pe-1 mb-2">
                 <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
                 <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
@@ -22,7 +22,7 @@
                 <input type="file" class="form-control main-font fze shadow-none" id="diploma-document" name="diploma-document">
             </div>
         </div>
-        <div class="row mb-5 for-twelveth">
+        <div class="row for-twelveth">
             <div class="col-md-6 pe-1 mb-2">
                 <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
                 <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
@@ -32,13 +32,13 @@
                 <input type="file" class="form-control main-font fze shadow-none" id="class-twelveth-document" name="class-twelveth-document">
             </div>
         </div>
-        <div class="row mb-5 for-tenth">
+        <div class="row for-tenth">
             <div class="col-md-6 pe-1 mb-2">
                 <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
                 <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
             </div>
         </div>
-        <button type="submit" class="btn btn-outline-success w-100 fze">Submit</button>
+        <button type="submit" class="btn btn-outline-success w-100 fze mt-5">Submit</button>
     </form>
     @section('page-js')
     <script>
@@ -50,7 +50,7 @@
                 if (lq === '10th Plus or Equivalent') {
                     $('.for-tenth').show() && $('.for-twelveth, .for-diploma').hide();
                 } else if (lq === '12th Plus or Equivalent') {
-                    $('.for-tenth, .for-twelveth').show();
+                    $('.for-tenth, .for-twelveth').show() && $('.for-diploma').hide();
                 } else if (lq === 'Diploma in a Relevant Field') {
                     $('.for-tenth, .for-twelveth, .for-diploma').show();
                 }

@@ -49,10 +49,12 @@
                     <table class="table table-bordered table-hover table-striped table-responsive">
                         <tbody>
                             <tr>
-                                <td class="text-capitalize main-font fze">Father name</td>
+                                <td class="text-capitalize main-font fze">enrollment no</td>
                                 <td class="text-capitalize main-font fze">
                                     @if($data->status == 'approved')
                                     {{ $data->online_applicant_enrollment_no }}
+                                    @else
+                                    Not Approved Yet.
                                     @endif
                                 </td>
                             </tr>

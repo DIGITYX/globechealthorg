@@ -30,9 +30,7 @@ class AdminController extends Controller
 
     public function index()
     {
-        $onlinestudentpersonaldetails = OnlineApplication::all();
-        $onlinestudentsacademicdetails = AdmissionAcademicDetails::all();
-        $onlineApplication = $onlinestudentpersonaldetails->merge($onlinestudentsacademicdetails);
+        $onlineApplications = OnlineApplication::with('academicDetails')->get();
         return view('admindashboard.dashboard', compact('onlineApplication'));
     }
 

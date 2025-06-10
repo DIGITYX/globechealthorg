@@ -41,4 +41,9 @@ class OnlineApplication extends Model
         'status',
         'rejected_reason',
     ];
+
+    public function academicDetails()
+    {
+        return $this->hasOne(AdmissionAcademicDetails::class, 'online_applicant_applicstion_no', 'application_no');
+    }
 }

@@ -50,8 +50,6 @@
                             <tr>
                                 <td class="text-capitalize main-font fze">Father name</td>
                                 <td class="text-capitalize main-font fze">{{ $data->online_applicant_father_name }}</td>
-                            </tr>
-                            <tr>
                                 <td class="text-capitalize main-font fze">Mother name</td>
                                 <td class="text-capitalize main-font fze">{{ $data->online_applicant_mother_name }}</td>
                             </tr>

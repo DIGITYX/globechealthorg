@@ -1,9 +1,9 @@
 <x-online-admission pgheading="Online Admission - Academic Details">
     <form>
         <div class="mb-3">
-            <select class="form-select shadow-none fze main-font" id="last-qualification" name="last-qualification">
+            <select class="text-capitalize form-select shadow-none fze main-font" id="last-qualification" name="last-qualification">
                 <option class="text-capitalize main-font fze">Choose Your Last Qualification</option>
-                <option value="10th Plus or Equivalent" class="text-capitalize main-font fze">10th plus or equivalent</option>
+                <option value="10th Plus or Equivalent" class="text-capitalize main-font fze">10th Plus or Equivalent</option>
                 <option value="12th Plus or Equivalent" class="text-capitalize main-font fze">12th Plus or Equivalent</option>
                 <option value="Diploma in a Relevant Field" class="text-capitalize main-font fze">Diploma in a Relevant Field</option>
             </select>
@@ -45,17 +45,23 @@
     @section('page-js')
     <script>
         $(document).ready(function() {
-            const lq = $('#last-qualification').val();
-            $('.for-diploma, .for-twelveth, .for-tenth').hide();
-            $('#last-qualification').on('change', function() {
-                if (lq === '10th Plus or Equivalent') {
-                    $('.for-tenth').show();
-                } else if (lq === '12th Plus or Equivalent') {
-                    $('.for-tenth, .for-twelveth').show();
-                } else if (lq === 'Diploma in a Relevant Field') {
-                    $('.for-tenth, .for-twelveth, .for-diploma').show();
-                }
+            $(document).ready(function() {
+                $('.for-diploma, .for-twelveth, .for-tenth').hide();
+
+                $('#last-qualification').on('change', function() {
+                    const lq = $(this).val();
+                    $('.for-diploma, .for-twelveth, .for-tenth').hide();
+
+                    if (lq === '10th Plus or Equivalent') {
+                        $('.for-tenth').show();
+                    } else if (lq === '12th Plus or Equivalent') {
+                        $('.for-tenth, .for-twelveth').show();
+                    } else if (lq === 'Diploma in a Relevant Field') {
+                        $('.for-tenth, .for-twelveth, .for-diploma').show();
+                    }
+                });
             });
+
         });
     </script>
     @endsection

@@ -150,6 +150,7 @@ class StudentSupportController extends Controller
 
     public function onlineApplicationAcademicdetails(Request $request)
     {
+        // Validate the request data
         $request->validate([
             'last-qualification' => 'required',
             'class-tenth-document' => 'required|mimes:pdf|max:30',
@@ -158,18 +159,21 @@ class StudentSupportController extends Controller
         ], [
             'last-qualification.required' => 'Please select your last qualification',
             'class-tenth-document.max' => 'File size should not be greater than 30KB',
-            'class-tenth-document.mimes' => 'Only pdf file is allowed',
+            'class-tenth-document.mimes' => 'Only PDF file is allowed for 10th document',
             'class-tenth-document.required' => 'Please upload class 10th document',
-            'class-twelveth-document.mimes' => 'Please upload only pdf file',
-            'class-twelveth-document.max' => 'File size should not be greater than 30KB',
-            'diploma-document.mimes' => 'Please upload only pdf file',
-            'diploma-document.max' => 'File size should not be greater than 30KB',
+            'class-twelveth-document.mimes' => 'Only PDF file is allowed for 12th document',
+            'class-twelveth-document.max' => 'File size should not be greater than 30KB for 12th document',
+            'diploma-document.mimes' => 'Only PDF file is allowed for diploma document',
+            'diploma-document.max' => 'File size should not be greater than 30KB for diploma document',
         ]);
 
+        // Prepare data for saving in the database
         $matchData = [
-            'application_no' => $request['application_no'],
-            'last_qualification' => $request['last-qualification'],
+            'application_no' => $request->input('application_no'),
+            'last_qualification' => $request->input('last-qualification'),
         ];
+
+        // Store the uploaded files if they exist
         if ($request->hasFile('class-tenth-document')) {
             $matchData['class_tenth'] = $request->file('class-tenth-document')->store('studentdetails', 'public');
         }
@@ -180,11 +184,16 @@ class StudentSupportController extends Controller
             $matchData['diploma'] = $request->file('diploma-document')->store('studentdetails', 'public');
         }
 
+        // Create a new entry in the AdmissionAcademicDetails table
         $result = AdmissionAcademicDetails::create($matchData);
+
+        // Check if the result was successful
         if ($result) {
+            // Forget the session variable 'applicationo' after successful save
             session()->forget('applicationo');
             return back()->with('success', 'Academic details saved successfully');
         } else {
+            // Return with an error message if the save operation failed
             return back()->with('error', 'Failed to save academic details');
         }
     }

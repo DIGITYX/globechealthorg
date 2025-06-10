@@ -41,7 +41,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title fze-1 main-font text-capitalize" id="modal-{{ $data->online_applicant_applicstion_no }}Label">View details of {{ $data->online_applicant_name }}</h1>
+                    <h1 class="modal-title fze fw-semibold main-font text-capitalize" id="modal-{{ $data->online_applicant_applicstion_no }}Label">View details of {{ $data->online_applicant_name }}</h1>
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -51,7 +51,20 @@
                     <p class="text-capitalize main-font fze mb-2">caste: {{ $data->online_applicant_caste }}</p>
                     <p class="text-capitalize main-font fze mb-2">gender: {{ $data->online_applicant_gender }}</p>
                     <p class="text-capitalize main-font fze mb-2">religion: {{ $data->online_applicant_religion }}</p>
-                    <p class="text-capitalize main-font fze mb-2">physical status: {{ $data->online_applicant_physical_status }}</p>
+                    <p class="text-capitalize main-font fze mb-2">physical challenged?: {{ $data->online_applicant_physical_status }}</p>
+                    <p class="text-capitalize main-font fze mb-2">blood group: {{ $data->online_applicant_bg }}</p>
+                    <p class="text-capitalize main-font fze mb-2">department: {{ $data->online_applicant_cd }}</p>
+                    <p class="text-capitalize main-font fze mb-2">course name: {{ $data->online_applicant_chcourse }}</p>
+                    <p class="text-capitalize main-font fze mb-2">session: {{ $data->online_applicant_csession }}</p>
+                    <p class="text-capitalize main-font fze mb-2">month: {{ $data->online_applicant_chmonths }}</p>
+                    <p class="text-capitalize main-font fze mb-2">nationality: {{ $data->online_applicant_nationality }}</p>
+                    <p class="text-capitalize main-font fze mb-2">DOB: {{ $data->online_applicant_dob }}</p>
+                    <p class="text-capitalize main-font fze mb-2">village: {{ $data->online_applicant_village }}</p>
+                    <p class="text-capitalize main-font fze mb-2">post: {{ $data->online_applicant_post }}</p>
+                    <p class="text-capitalize main-font fze mb-2">city: {{ $data->online_applicant_city }}</p>
+                    <p class="text-capitalize main-font fze mb-2">district: {{ $data->online_applicant_district }}</p>
+                    <p class="text-capitalize main-font fze mb-2">pincode: {{ $data->online_applicant_zip }}</p>
+                    <p class="text-capitalize main-font fze mb-2">state: {{ $data->online_applicant_state }}</p>
                 </div>
             </div>
         </div>

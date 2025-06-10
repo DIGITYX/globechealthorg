@@ -1,4 +1,4 @@
-@props(['pgheading' => '']);
+@props(['pgheading' => ''])
 <x-DefaultLayout :subheading="$pgheading ?: null">
     <main id="online-admission-portal">
         <section class="portal-form h-100 p-5">

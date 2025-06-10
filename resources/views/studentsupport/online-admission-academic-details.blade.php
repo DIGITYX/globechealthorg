@@ -8,7 +8,7 @@
                 <option value="Diploma in a Relevant Field" class="text-capitalize main-font fze">Diploma in a Relevant Field</option>
             </select>
         </div>
-        <div class="row gap-3">
+        <div class="row gap-3 mb-5">
             <div class="col">
                 <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
                 <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">

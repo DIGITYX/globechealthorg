@@ -28,53 +28,56 @@
         <div class="field-upload">
             <div class="row for-diploma">
                 <div class="col-md-6 pe-1 mb-2">
-                    <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment (max: 30Kb)</label>
-                    <input type="file" accept=".pdf" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
-                    @error('class-tenth-document')
+                    <label for="class-tenth-document-1" class="form-label text-capitalize main-font fze">10th document (max: 30KB)</label>
+                    <input type="file" accept=".pdf" class="form-control main-font fze shadow-none" id="class-tenth-document-1" name="class-tenth-document[]">
+                    @error('class-tenth-document.*')
                     <span class="text-danger">{{ $message }}</span>
                     @enderror
                 </div>
                 <div class="col-md-6 ps-1 mb-2">
-                    <label for="class-twelveth-document" class="form-label text-capitalize main-font fze">12th document (max: 30Kb)</label>
-                    <input type="file" accept=".pdf" class="form-control main-font fze shadow-none" id="class-twelveth-document" name="class-twelveth-document">
-                    @error('class-twelveth-document')
+                    <label for="class-twelveth-document" class="form-label text-capitalize main-font fze">12th document (max: 30KB)</label>
+                    <input type="file" accept=".pdf" class="form-control main-font fze shadow-none" id="class-twelveth-document" name="class-twelveth-document[]">
+                    @error('class-twelveth-document.*')
                     <span class="text-danger">{{ $message }}</span>
                     @enderror
                 </div>
                 <div class="col">
-                    <label for="diploma-document" class="form-label text-capitalize main-font fze">diploma document (max: 30Kb)</label>
-                    <input type="file" accept=".pdf" class="form-control main-font fze shadow-none" id="diploma-document" name="diploma-document">
-                    @error('diploma-document')
+                    <label for="diploma-document" class="form-label text-capitalize main-font fze">Diploma document (max: 30KB)</label>
+                    <input type="file" accept=".pdf" class="form-control main-font fze shadow-none" id="diploma-document" name="diploma-document[]">
+                    @error('diploma-document.*')
                     <span class="text-danger">{{ $message }}</span>
                     @enderror
                 </div>
             </div>
+
             <div class="row for-twelveth gap-2">
                 <div class="col">
-                    <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment (max: 30Kb)</label>
-                    <input type="file" accept=".pdf" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
-                    @error('class-tenth-document')
+                    <label for="class-tenth-document-2" class="form-label text-capitalize main-font fze">10th document (max: 30KB)</label>
+                    <input type="file" accept=".pdf" class="form-control main-font fze shadow-none" id="class-tenth-document-2" name="class-tenth-document[]">
+                    @error('class-tenth-document.*')
                     <span class="text-danger">{{ $message }}</span>
                     @enderror
                 </div>
                 <div class="col">
-                    <label for="class-twelveth-document" class="form-label text-capitalize main-font fze">12th document (max: 30Kb)</label>
-                    <input type="file" accept=".pdf" class="form-control main-font fze shadow-none" id="class-twelveth-document" name="class-twelveth-document">
-                    @error('class-twelveth-document')
+                    <label for="class-twelveth-document" class="form-label text-capitalize main-font fze">12th document (max: 30KB)</label>
+                    <input type="file" accept=".pdf" class="form-control main-font fze shadow-none" id="class-twelveth-document" name="class-twelveth-document[]">
+                    @error('class-twelveth-document.*')
                     <span class="text-danger">{{ $message }}</span>
                     @enderror
                 </div>
             </div>
+
             <div class="row for-tenth">
                 <div class="col">
-                    <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment (max: 30Kb)</label>
-                    <input type="file" accept=".pdf" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
-                    @error('class-tenth-document')
+                    <label for="class-tenth-document-3" class="form-label text-capitalize main-font fze">10th document (max: 30KB)</label>
+                    <input type="file" accept=".pdf" class="form-control main-font fze shadow-none" id="class-tenth-document-3" name="class-tenth-document[]">
+                    @error('class-tenth-document.*')
                     <span class="text-danger">{{ $message }}</span>
                     @enderror
                 </div>
             </div>
         </div>
+
         <button type="submit" class="btn btn-outline-success w-100 fze mt-3">Submit</button>
     </form>
     @section('page-js')

@@ -9,6 +9,6 @@
             </select>
         </div>
 
-        <button type="submit" class="btn btn-success fze">Submit</button>
+        <button type="submit" class="btn btn-outline-success w-100 fze">Submit</button>
     </form>
 </x-online-admission>

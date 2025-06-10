@@ -1,4 +1,16 @@
 <x-online-admission pgheading="Online Admission - Academic Details">
+    @if(session('success'))
+    <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+        <strong>{{ session('success') }}</strong>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    @endif
+    @if(session('error'))
+    <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+        <strong>{{ session('error') }}</strong>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    @endif
     <form action="{{ route('upload-academic-details') }}" method="POST">
         @csrf
         <input type="hidden" name="application_no" value="{{ session('applicationo') }}">

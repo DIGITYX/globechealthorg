@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AdmissionAcademicDetails;
 use App\Models\OnlineApplication;
 use App\Models\StudentPersonalDetails;
 use Illuminate\Http\Request;
@@ -165,6 +166,25 @@ class StudentSupportController extends Controller
             'diploma-document.max' => 'File size should not be greater than 30KB',
         ]);
 
-        $matchData = [];
+        $matchData = [
+            'application_no' => $request['application_no'],
+            'last_qualification' => $request['last-qualification'],
+        ];
+        if ($request->hasFile('class-tenth-document')) {
+            $matchData['class_tenth'] = $request->file('class-tenth-document')->store('studentdetails', 'public');
+        }
+        if ($request->hasFile('class-twelveth-document')) {
+            $matchData['class_twelveth'] = $request->file('class-twelveth-document')->store('studentdetails', 'public');
+        }
+        if ($request->hasFile('diploma-document')) {
+            $matchData['diploma'] = $request->file('diploma-document')->store('studentdetails', 'public');
+        }
+
+        $result = AdmissionAcademicDetails::create($matchData);
+        if ($result) {
+            return back()->with('success', 'Academic details saved successfully');
+        } else {
+            return back()->with('error', 'Failed to save academic details');
+        }
     }
 }

@@ -6,7 +6,7 @@
         </div>
         <div class="mb-3">
             <label for="student-dob" class="form-labell text-capitalize main-font fze">dob</label>
-            <input type="password" class="form-control main-font fze shadow-none" id="student-dob">
+            <input type="date" class="form-control main-font fze shadow-none" id="student-dob">
         </div>
         <button type="submit" class="btn btn-outline-success fze w-100">Submit</button>
     </form>

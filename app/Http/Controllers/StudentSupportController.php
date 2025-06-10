@@ -152,17 +152,14 @@ class StudentSupportController extends Controller
     {
         $request->validate([
             'last-qualification' => 'required',
-            'class-tenth-document' => 'required|mimes:pdf|max:30',
-            'class-twelveth-document' => 'nullable|mimes:pdf|max:30',
-            'diploma-document' => 'nullable|mimes:pdf|max:30',
+            'class-tenth-document' => 'required|max:30',
+            'class-twelveth-document' => 'nullable|max:30',
+            'diploma-document' => 'nullable|max:30',
         ], [
             'last-qualification.required' => 'Please select your last qualification',
             'class-tenth-document.max' => 'File size should not be greater than 30KB',
-            'class-tenth-document.mimes' => 'Only PDF file is allowed for 10th document',
             'class-tenth-document.required' => 'Please upload class 10th document',
-            'class-twelveth-document.mimes' => 'Only PDF file is allowed for 12th document',
             'class-twelveth-document.max' => 'File size should not be greater than 30KB for 12th document',
-            'diploma-document.mimes' => 'Only PDF file is allowed for diploma document',
             'diploma-document.max' => 'File size should not be greater than 30KB for diploma document',
         ]);
 

@@ -12,7 +12,6 @@ class AdmissionAcademicDetails extends Model
     public $timestamps = false;
     protected $fillable = [
         'application_no',
-        'last_qualification',
         'class_tenth',
         'class_twelveth',
         'diploma',

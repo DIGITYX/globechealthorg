@@ -45,10 +45,9 @@
     @section('page-js')
     <script>
         $(document).ready(function() {
-            function updateFormFields() {
-                const lq = $('#last-qualification').val();
-                $('.for-diploma, .for-twelveth, .for-tenth').hide();
-
+            const lq = $('#last-qualification').val();
+            $('.for-diploma, .for-twelveth, .for-tenth').hide();
+            $('#last-qualification').on('change', function() {
                 if (lq === '10th Plus or Equivalent') {
                     $('.for-tenth').show();
                 } else if (lq === '12th Plus or Equivalent') {
@@ -56,10 +55,7 @@
                 } else if (lq === 'Diploma in a Relevant Field') {
                     $('.for-tenth, .for-twelveth, .for-diploma').show();
                 }
-            }
-            updateFormFields();
-
-            $('#last-qualification').on('change', updateFormFields);
+            });
         });
     </script>
     @endsection

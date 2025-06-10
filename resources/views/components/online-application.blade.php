@@ -14,7 +14,7 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal-{{ $data->online_applicant_applicstion_no }}" class="btn btn-outline-info shadow-none no-radius w-100 fze me-2"><i class="fa-solid fa-eye"></i></a>
                         <a href="javascript:void(0)" data-id="{{ $data->id }}" class="btn web-btn-2 shadow-none border-0 no-radius w-100 fze me-2 approved-btn"><i class="fa-solid fa-check"></i></a>
-                        <a href="javascript:void(0)" data-id="{{ $data->id }}" class="btn btn-outline-warning shadow-none border-0 no-radius w-100 fze me-2 reject-btn"><i class="fa-solid fa-xmark"></i></a>
+                        <a href="javascript:void(0)" data-id="{{ $data->id }}" class="btn btn-outline-warning shadow-none no-radius w-100 fze me-2 reject-btn"><i class="fa-solid fa-xmark"></i></a>
                         <a href="javascript:void(0)" class="btn btn-outline-danger shadow-none no-radius w-100 fze"><i class="fa-solid fa-trash"></i></a>
                     </div>
                 </div>

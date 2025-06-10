@@ -2949,7 +2949,7 @@
                         if (response.status == 200) {
                             $(document).find('.result-of-online-application').html(`
                             
-                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
                                 <strong>${response.message}</strong>
                                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>

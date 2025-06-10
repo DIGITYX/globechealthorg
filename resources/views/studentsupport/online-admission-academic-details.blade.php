@@ -8,34 +8,36 @@
                 <option value="Diploma in a Relevant Field" class="text-capitalize main-font fze">Diploma in a Relevant Field</option>
             </select>
         </div>
-        <div class="row for-diploma">
-            <div class="col-md-6 pe-1 mb-2">
-                <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
-                <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
+        <div class="field-upload">
+            <div class="row for-diploma">
+                <div class="col-md-6 pe-1 mb-2">
+                    <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
+                    <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
+                </div>
+                <div class="col-md-6 psd-1 mb-2">
+                    <label for="class-twelveth-document" class="form-label text-capitalize main-font fze">12th document</label>
+                    <input type="file" class="form-control main-font fze shadow-none" id="class-twelveth-document" name="class-twelveth-document">
+                </div>
+                <div class="col">
+                    <label for="diploma-document" class="form-label text-capitalize main-font fze">diploma document</label>
+                    <input type="file" class="form-control main-font fze shadow-none" id="diploma-document" name="diploma-document">
+                </div>
             </div>
-            <div class="col-md-6 psd-1 mb-2">
-                <label for="class-twelveth-document" class="form-label text-capitalize main-font fze">12th document</label>
-                <input type="file" class="form-control main-font fze shadow-none" id="class-twelveth-document" name="class-twelveth-document">
+            <div class="row for-twelveth">
+                <div class="col-md-6 pe-1 mb-2">
+                    <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
+                    <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
+                </div>
+                <div class="col-md-6 psd-1 mb-2">
+                    <label for="class-twelveth-document" class="form-label text-capitalize main-font fze">12th document</label>
+                    <input type="file" class="form-control main-font fze shadow-none" id="class-twelveth-document" name="class-twelveth-document">
+                </div>
             </div>
-            <div class="col">
-                <label for="diploma-document" class="form-label text-capitalize main-font fze">diploma document</label>
-                <input type="file" class="form-control main-font fze shadow-none" id="diploma-document" name="diploma-document">
-            </div>
-        </div>
-        <div class="row for-twelveth">
-            <div class="col-md-6 pe-1 mb-2">
-                <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
-                <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
-            </div>
-            <div class="col-md-6 psd-1 mb-2">
-                <label for="class-twelveth-document" class="form-label text-capitalize main-font fze">12th document</label>
-                <input type="file" class="form-control main-font fze shadow-none" id="class-twelveth-document" name="class-twelveth-document">
-            </div>
-        </div>
-        <div class="row for-tenth">
-            <div class="col-md-6 pe-1 mb-2">
-                <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
-                <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
+            <div class="row for-tenth">
+                <div class="col-md-6 pe-1 mb-2">
+                    <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
+                    <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
+                </div>
             </div>
         </div>
         <button type="submit" class="btn btn-outline-success w-100 fze mt-5">Submit</button>
@@ -48,11 +50,11 @@
                 $('.for-diploma, .for-twelveth, .for-tenth').hide();
 
                 if (lq === '10th Plus or Equivalent') {
-                    $('.for-tenth').show();
+                    $('.for-tenth').show().siblings('row').hide();
                 } else if (lq === '12th Plus or Equivalent') {
-                    $('.for-tenth, .for-twelveth').show();
+                    $('.for-tenth, .for-twelveth').show().siblings('row').hide();
                 } else if (lq === 'Diploma in a Relevant Field') {
-                    $('.for-tenth, .for-twelveth, .for-diploma').show();
+                    $('.for-tenth, .for-twelveth, .for-diploma').show().siblings('row').hide();
                 }
             }
             updateFormFields();

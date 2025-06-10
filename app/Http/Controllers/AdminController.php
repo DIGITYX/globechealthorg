@@ -31,7 +31,7 @@ class AdminController extends Controller
     public function index()
     {
         $onlineApplications = OnlineApplication::with('academicDetails')->get();
-        return view('admindashboard.dashboard', compact('onlineApplication'));
+        return view('admindashboard.dashboard', compact('onlineApplications'));
     }
 
     public function UpdateLandingContent(Request $request)

@@ -8,6 +8,6 @@
             <label for="student-dob" class="form-labell text-capitalize main-font fze">dob</label>
             <input type="date" class="form-control main-font fze shadow-none" id="student-dob">
         </div>
-        <button type="submit" class="btn btn-outline-success fze w-100">Submit</button>
+        <button type="submit" class="btn btn-outline-success fze w-100 mt-3">Submit</button>
     </form>
 </x-online-admission>

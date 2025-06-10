@@ -142,4 +142,9 @@ class StudentSupportController extends Controller
     {
         return view('studentsupport.online-admission-academic-details');
     }
+
+    public function Onlineapplicationstatuscheck()
+    {
+        return view('studentsupport.status-check');
+    }
 }

@@ -1,4 +1,4 @@
-<x-online-admission pgheading="Online Admission">
+<x-online-admission pgheading="Online Admission - Personal Details">
     <form id="online-application-form" action="{{ route('online-application-data') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <div class="personal-details">

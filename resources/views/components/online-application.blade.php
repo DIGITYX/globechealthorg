@@ -65,6 +65,14 @@
                     <p class="text-capitalize main-font fze mb-2">district: {{ $data->online_applicant_district }}</p>
                     <p class="text-capitalize main-font fze mb-2">pincode: {{ $data->online_applicant_zip }}</p>
                     <p class="text-capitalize main-font fze mb-2">state: {{ $data->online_applicant_state }}</p>
+                    <table class="table table-bordered table-hover table-striped table-responsive">
+                        <tbody>
+                            <tr>
+                                <td class="text-capitalize main-font fze">Father name</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_father_name }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>

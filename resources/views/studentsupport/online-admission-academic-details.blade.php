@@ -50,11 +50,11 @@
                 $('.for-diploma, .for-twelveth, .for-tenth').hide();
 
                 if (lq === '10th Plus or Equivalent') {
-                    $('.for-tenth').show().siblings('row').hide();
+                    $('.for-tenth').show().siblings('.row').hide();
                 } else if (lq === '12th Plus or Equivalent') {
-                    $('.for-tenth, .for-twelveth').show().siblings('row').hide();
+                    $('.for-tenth, .for-twelveth').show().siblings('.row').hide();
                 } else if (lq === 'Diploma in a Relevant Field') {
-                    $('.for-tenth, .for-twelveth, .for-diploma').show().siblings('row').hide();
+                    $('.for-tenth, .for-twelveth, .for-diploma').show().siblings('.row').hide();
                 }
             }
             updateFormFields();

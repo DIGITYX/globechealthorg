@@ -131,8 +131,8 @@ class StudentSupportController extends Controller
         }
 
         session()->forget('applicationo');
-        OnlineApplication::create($matchData);
-        $application_no = OnlineApplication::select('online_applicant_applicstion_no')->latest()->first();
+        $onlineApplication = OnlineApplication::create($matchData);
+        $application_no = $onlineApplication->online_applicant_applicstion_no;
         session()->put('applicationo', $application_no);
         return redirect()->route('online-application-academic-details');
     }

@@ -462,8 +462,8 @@
                     const months = $('#applicant-CHMonths').val();
                     const nationality = $('#applicant-Nationality').val();
                     const dob = $('#applicant-DOB').val();
-                    const profile = $('#applicant-profile').prop('files')[0];
-                    const aadhaarDocument = $('#applicant-aadhaar').prop('files')[0];
+                    const profile = $('#applicant-profile').files[0];
+                    const aadhaarDocument = $('#applicant-aadhaar').files[0];
                     const village = $('#online-applicant-village').val();
                     const post = $('#online-applicant-post').val();
                     const city = $('#online-applicant-city').val();

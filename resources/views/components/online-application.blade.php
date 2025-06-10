@@ -4,8 +4,8 @@
         <div class="col-md-12 p-2">
             <div class="card border-0 shadow-sm">
                 <div class="card-body d-flex justify-content-between align-items-center">
-                    <h5 class="card-title fze font-500 text-capitalize main-font">{{ $data->online_applicant_name }}</h5>
                     <div class="d-flex">
+                        <h5 class="card-title fze font-500 text-capitalize main-font">{{ $data->online_applicant_name }}</h5>
                         <a href="tel:{{ $data->online_applicant_mobile_no }}" class="text-capitalize main-font d-block mb-1 me-2"><i class="fa-solid fa-phone me-2"></i>{{ $data->online_applicant_mobile_no }}</a>
                         <a href="mailto:{{ $data->online_applicant_email_id }}" class="main-font d-block"><i class="fa-solid fa-envelope-open-text me-2"></i>{{ $data->online_applicant_email_id }}</a>
                     </div>

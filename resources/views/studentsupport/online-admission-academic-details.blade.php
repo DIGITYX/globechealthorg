@@ -14,6 +14,17 @@
     <form action="{{ route('upload-academic-details') }}" method="POST">
         @csrf
         <input type="hidden" name="application_no" value="{{ session('applicationo') }}">
+        <div class="mb-3">
+            <select class="text-capitalize form-select shadow-none fze main-font" id="last-qualification" name="last-qualification">
+                <option class="text-capitalize main-font fze">Choose Your Last Qualification</option>
+                <option value="10th Plus or Equivalent" class="text-capitalize main-font fze">10th Plus or Equivalent</option>
+                <option value="12th Plus or Equivalent" class="text-capitalize main-font fze">12th Plus or Equivalent</option>
+                <option value="Diploma in a Relevant Field" class="text-capitalize main-font fze">Diploma in a Relevant Field</option>
+            </select>
+            @error('last-qualification')
+            <span class="text-danger">{{ $message }}</span>
+            @enderror
+        </div>
         <div class="row for-diploma">
             <div class="col-md-6 pe-1 mb-2">
                 <label for="class-tenth-document-1" class="form-label text-capitalize main-font fze">10th document (max: 30KB)</label>

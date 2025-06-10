@@ -50,12 +50,11 @@
 
                 $('#last-qualification').on('change', function() {
                     const lq = $(this).val();
-                    $('.for-diploma, .for-twelveth, .for-tenth').hide();
 
                     if (lq === '10th Plus or Equivalent') {
-                        $('.for-tenth').show();
+                        $('.for-tenth').show() && $('.for-twelveth, .for-diploma').hide();
                     } else if (lq === '12th Plus or Equivalent') {
-                        $('.for-tenth, .for-twelveth').show();
+                        $('.for-tenth, .for-twelveth').show() && $('.for-diploma').hide();
                     } else if (lq === 'Diploma in a Relevant Field') {
                         $('.for-tenth, .for-twelveth, .for-diploma').show();
                     }

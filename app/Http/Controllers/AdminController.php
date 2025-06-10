@@ -1047,7 +1047,7 @@ class AdminController extends Controller
     public function RejectonlineAdmission(Request $request)
     {
         $request->validate([
-            'id' => 'required|integer',
+            'student-online-id' => 'required|integer',
             'reject-online-studentreason' => 'required|string',
         ], [
             'id.required' => 'Please select student id.',
@@ -1056,7 +1056,7 @@ class AdminController extends Controller
             'reject-online-studentreason.string' => 'Reason for rejecting student online admission should be string.',
         ]);
 
-        $status = OnlineApplication::find($request['id']);
+        $status = OnlineApplication::find($request['student-online-id']);
         $status->status = 'reject';
         $status->rejected_reason = $request['reject-online-studentreason'];
         $status->save();

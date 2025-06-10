@@ -182,6 +182,7 @@ class StudentSupportController extends Controller
 
         $result = AdmissionAcademicDetails::create($matchData);
         if ($result) {
+            session()->forget('applicationo');
             return back()->with('success', 'Academic details saved successfully');
         } else {
             return back()->with('error', 'Failed to save academic details');

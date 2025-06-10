@@ -28,7 +28,7 @@
         </div>
         <div class="mb-3">
             <label for="student-dob" class="form-labell text-capitalize main-font fze">dob</label>
-            <input type="date" class="form-control main-font fze shadow-none" id="student-dob">
+            <input type="date" class="form-control main-font fze shadow-none" id="student-dob" name="student-dob">
             @error('student-dob')
             <span class="text-danger">{{ $message }}</span>
             @enderror

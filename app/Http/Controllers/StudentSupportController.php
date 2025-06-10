@@ -151,10 +151,12 @@ class StudentSupportController extends Controller
     public function onlineApplicationAcademicdetails(Request $request)
     {
         $request->validate([
+            'last-qualification' => 'required',
             'class-tenth-document' => 'required|mimes:pdf|max:30',
             'class-twelveth-document' => 'nullable|mimes:pdf|max:30',
             'diploma-document' => 'nullable|mimes:pdf|max:30',
         ], [
+            'last-qualification.required' => 'Please select your last qualification',
             'class-tenth-document.max' => 'File size should not be greater than 30KB',
             'class-tenth-document.mimes' => 'Only PDF file is allowed for 10th document',
             'class-tenth-document.required' => 'Please upload class 10th document',

@@ -48,26 +48,16 @@
                     <table class="table table-bordered table-hover table-striped table-responsive">
                         <tbody>
                             <tr>
-                                <td class="text-capitalize main-font fze">Father name</td>
-                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_father_name }}</td>
-                                <td class="text-capitalize main-font fze">Mother name</td>
-                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_mother_name }}</td>
+                                <td class="text-capitalize main-font fze">Father name: {{ $data->online_applicant_father_name }}</td>
+                                <td class="text-capitalize main-font fze">Mother name: {{ $data->online_applicant_mother_name }}</td>
                             </tr>
                             <tr>
-                                <td class="text-capitalize main-font fze">aadhaar no</td>
-                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_aadhaar }}</td>
+                                <td class="text-capitalize main-font fze">aadhaar no: {{ $data->online_applicant_aadhaar }}</td>
+                                <td class="text-capitalize main-font fze">caste: {{ $data->online_applicant_caste }}</td>
                             </tr>
                             <tr>
-                                <td class="text-capitalize main-font fze">caste</td>
-                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_caste }}</td>
-                            </tr>
-                            <tr>
-                                <td class="text-capitalize main-font fze">gender</td>
-                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_gender }}</td>
-                            </tr>
-                            <tr>
-                                <td class="text-capitalize main-font fze">religion</td>
-                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_religion }}</td>
+                                <td class="text-capitalize main-font fze">gender: {{ $data->online_applicant_gender }}</td>
+                                <td class="text-capitalize main-font fze">religion: {{ $data->online_applicant_religion }}</td>
                             </tr>
                             <tr>
                                 <td class="text-capitalize main-font fze">physical challenged?</td>

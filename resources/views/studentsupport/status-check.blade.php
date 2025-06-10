@@ -1,4 +1,22 @@
 <x-online-admission pgheading="Online Admission - Status Check">
+    @if(session('rejected'))
+    <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+        <strong>{{ session('rejected') }} & Due to: {{ session('dueto') }}.</strong>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    @endif
+    @if(session('approved'))
+    <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+        <strong>{{ session('approved') }}</strong>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    @endif
+    @if(session('pending'))
+    <div class="alert alert-warning fze alert-dismissible fade show" role="alert">
+        <strong>{{ session('pending') }}</strong>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    @endif
     <form method="POST" action="{{ route('status-check-admission') }}">
         @csrf
         <div class="mb-3">

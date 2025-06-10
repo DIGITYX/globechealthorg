@@ -200,5 +200,15 @@ class StudentSupportController extends Controller
             'student-dob.required' => 'Please enter your date of birth',
             'student-dob.date' => 'Invalid date of birth',
         ]);
+
+        $statusdata = OnlineApplication::where('online_applicant_applicstion_no', $request['student-application-no'])->where('online_applicant_dob', $request['student-dob'])->first();
+        $status = $statusdata->status;
+        if ($status == 'rejected') {
+            return back()->with('rejected', 'Application rejected')->with('dueto', $statusdata->rejected_reason);
+        } elseif ($status == 'approved') {
+            return back()->with('approved', 'Congratulations! Your application is approved');
+        } else {
+            return back()->with('pending', 'Your application is pending');
+        }
     }
 }

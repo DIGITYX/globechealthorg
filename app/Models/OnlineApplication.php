@@ -37,6 +37,9 @@ class OnlineApplication extends Model
         'online_applicant_state',
         'online_applicant_profile',
         'online_applicant_aadhaar_document',
-        'online_applicant_applicstion_no'
+        'online_applicant_applicstion_no',
+        'status',
+        'rejected_reason',
+        'enrollment_no'
     ];
 }

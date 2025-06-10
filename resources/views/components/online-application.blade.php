@@ -38,18 +38,20 @@
     </div>
     @forelse($onlineApplication as $data)
     <div class="modal fade" id="modal-{{ $data->online_applicant_applicstion_no }}" tabindex="-1" aria-labelledby="modal-{{ $data->online_applicant_applicstion_no }}Label" aria-hidden="true">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="modal-{{ $data->online_applicant_applicstion_no }}Label">Modal title</h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <h1 class="modal-title fze-1 main-font text-capitalize" id="modal-{{ $data->online_applicant_applicstion_no }}Label">View details of {{ $data->online_applicant_name }}</h1>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    ...
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary">Save changes</button>
+                    <p class="text-capitalize main-font fze mb-2">Father name: {{ $data->online_applicant_father_name }}</p>
+                    <p class="text-capitalize main-font fze mb-2">Mother name: {{ $data->online_applicant_mother_name }}</p>
+                    <p class="text-capitalize main-font fze mb-2">aadhaar no: {{ $data->online_applicant_aadhaar }}</p>
+                    <p class="text-capitalize main-font fze mb-2">caste: {{ $data->online_applicant_caste }}</p>
+                    <p class="text-capitalize main-font fze mb-2">gender: {{ $data->online_applicant_gender }}</p>
+                    <p class="text-capitalize main-font fze mb-2">religion: {{ $data->online_applicant_religion }}</p>
+                    <p class="text-capitalize main-font fze mb-2">physical status: {{ $data->online_applicant_physical_status }}</p>
                 </div>
             </div>
         </div>

@@ -130,12 +130,11 @@ class StudentSupportController extends Controller
             $matchData['online_applicant_aadhaar_document'] = $request->file('applicant-aadhaar')->store('studentdetails', 'public');
         }
 
+        session()->forget('applicationo');
         OnlineApplication::create($matchData);
         $application_no = OnlineApplication::select('online_applicant_applicstion_no')->latest()->first();
-        return redirect()->back()->with([
-            'success' => 'Application submitted successfully.',
-            'application_no' => $application_no->online_applicant_applicstion_no
-        ]);
+        session()->put('applicationo', $application_no);
+        return redirect()->route('online-application-academic-details');
     }
 
     public function OnlineapplyAcademicdetails()
@@ -146,5 +145,26 @@ class StudentSupportController extends Controller
     public function Onlineapplicationstatuscheck()
     {
         return view('studentsupport.status-check');
+    }
+
+    public function onlineApplicationAcademicdetails(Request $request)
+    {
+        $request->validate([
+            'last-qualification' => 'required',
+            'class-tenth-document' => 'required|mimes:pdf|max:30',
+            'class-twelveth-document' => 'nullable|mimes:pdf|max:30',
+            'diploma-document' => 'nullable|mimes:pdf|max:30',
+        ], [
+            'last-qualification.required' => 'Please select your last qualification',
+            'class-tenth-document.max' => 'File size should not be greater than 30KB',
+            'class-tenth-document.mimes' => 'Only pdf file is allowed',
+            'class-tenth-document.required' => 'Please upload class 10th document',
+            'class-twelveth-document.mimes' => 'Please upload only pdf file',
+            'class-twelveth-document.max' => 'File size should not be greater than 30KB',
+            'diploma-document.mimes' => 'Please upload only pdf file',
+            'diploma-document.max' => 'File size should not be greater than 30KB',
+        ]);
+
+        $matchData = [];
     }
 }

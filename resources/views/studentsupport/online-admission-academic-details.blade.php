@@ -12,32 +12,32 @@
         <div class="field-upload">
             <div class="row for-diploma">
                 <div class="col-md-6 pe-1 mb-2">
-                    <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
-                    <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
+                    <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment (max: 30Kb)</label>
+                    <input type="file" accept="pdf" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
                 </div>
                 <div class="col-md-6 ps-1 mb-2">
-                    <label for="class-twelveth-document" class="form-label text-capitalize main-font fze">12th document</label>
-                    <input type="file" class="form-control main-font fze shadow-none" id="class-twelveth-document" name="class-twelveth-document">
+                    <label for="class-twelveth-document" class="form-label text-capitalize main-font fze">12th document (max: 30Kb)</label>
+                    <input type="file" accept="pdf" class="form-control main-font fze shadow-none" id="class-twelveth-document" name="class-twelveth-document">
                 </div>
                 <div class="col">
-                    <label for="diploma-document" class="form-label text-capitalize main-font fze">diploma document</label>
-                    <input type="file" class="form-control main-font fze shadow-none" id="diploma-document" name="diploma-document">
+                    <label for="diploma-document" class="form-label text-capitalize main-font fze">diploma document (max: 30Kb)</label>
+                    <input type="file" accept="pdf" class="form-control main-font fze shadow-none" id="diploma-document" name="diploma-document">
                 </div>
             </div>
             <div class="row for-twelveth gap-2">
                 <div class="col">
-                    <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
-                    <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
+                    <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment (max: 30Kb)</label>
+                    <input type="file" accept="pdf" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
                 </div>
                 <div class="col">
-                    <label for="class-twelveth-document" class="form-label text-capitalize main-font fze">12th document</label>
-                    <input type="file" class="form-control main-font fze shadow-none" id="class-twelveth-document" name="class-twelveth-document">
+                    <label for="class-twelveth-document" class="form-label text-capitalize main-font fze">12th document (max: 30Kb)</label>
+                    <input type="file" accept="pdf" class="form-control main-font fze shadow-none" id="class-twelveth-document" name="class-twelveth-document">
                 </div>
             </div>
             <div class="row for-tenth">
                 <div class="col">
-                    <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment</label>
-                    <input type="file" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
+                    <label for="class-tenth-document" class="form-label text-capitalize main-font fze">10th documment (max: 30Kb)</label>
+                    <input type="file" accept="pdf" class="form-control main-font fze shadow-none" id="class-tenth-document" name="class-tenth-document">
                 </div>
             </div>
         </div>

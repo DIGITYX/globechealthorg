@@ -152,18 +152,21 @@ class StudentSupportController extends Controller
     {
         $request->validate([
             'last-qualification' => 'required',
-            'class-tenth-document' => 'required|mimes:pdf|max:30',
-            'class-twelveth-document' => 'nullable|mimes:pdf|max:30',
-            'diploma-document' => 'nullable|mimes:pdf|max:30',
+            'class-tenth-document' => 'required|array',
+            'class-tenth-document.*' => 'mimes:pdf|max:30',
+            'class-twelveth-document' => 'nullable|array',
+            'class-twelveth-document.*' => 'mimes:pdf|max:30',
+            'diploma-document' => 'nullable|array',
+            'diploma-document.*' => 'mimes:pdf|max:30',
         ], [
             'last-qualification.required' => 'Please select your last qualification',
-            'class-tenth-document.max' => 'File size should not be greater than 30KB',
-            'class-tenth-document.mimes' => 'Only PDF file is allowed for 10th document',
+            'class-tenth-document.*.max' => 'File size should not be greater than 30KB',
+            'class-tenth-document.*.mimes' => 'Only PDF file is allowed for 10th document',
             'class-tenth-document.required' => 'Please upload class 10th document',
-            'class-twelveth-document.mimes' => 'Only PDF file is allowed for 12th document',
-            'class-twelveth-document.max' => 'File size should not be greater than 30KB for 12th document',
-            'diploma-document.mimes' => 'Only PDF file is allowed for diploma document',
-            'diploma-document.max' => 'File size should not be greater than 30KB for diploma document',
+            'class-twelveth-document.*.mimes' => 'Only PDF file is allowed for 12th document',
+            'class-twelveth-document.*.max' => 'File size should not be greater than 30KB for 12th document',
+            'diploma-document.*.mimes' => 'Only PDF file is allowed for diploma document',
+            'diploma-document.*.max' => 'File size should not be greater than 30KB for diploma document',
         ]);
 
         $matchData = [
@@ -172,13 +175,27 @@ class StudentSupportController extends Controller
         ];
 
         if ($request->hasFile('class-tenth-document')) {
-            $matchData['class_tenth'] = $request->file('class-tenth-document')->store('studentdetails', 'public');
+            $tenthDocuments = [];
+            foreach ($request->file('class-tenth-document') as $file) {
+                $tenthDocuments[] = $file->store('studentdetails', 'public');
+            }
+            $matchData['class_tenth'] = json_encode($tenthDocuments);
         }
+
         if ($request->hasFile('class-twelveth-document')) {
-            $matchData['class_twelveth'] = $request->file('class-twelveth-document')->store('studentdetails', 'public');
+            $twelvethDocuments = [];
+            foreach ($request->file('class-twelveth-document') as $file) {
+                $twelvethDocuments[] = $file->store('studentdetails', 'public');
+            }
+            $matchData['class_twelveth'] = json_encode($twelvethDocuments);
         }
+
         if ($request->hasFile('diploma-document')) {
-            $matchData['diploma'] = $request->file('diploma-document')->store('studentdetails', 'public');
+            $diplomaDocuments = [];
+            foreach ($request->file('diploma-document') as $file) {
+                $diplomaDocuments[] = $file->store('studentdetails', 'public');
+            }
+            $matchData['diploma'] = json_encode($diplomaDocuments);
         }
 
         $result = AdmissionAcademicDetails::create($matchData);

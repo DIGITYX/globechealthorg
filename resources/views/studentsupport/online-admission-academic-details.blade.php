@@ -77,7 +77,6 @@
                 </div>
             </div>
         </div>
-
         <button type="submit" class="btn btn-outline-success w-100 fze mt-3">Submit</button>
     </form>
     @section('page-js')

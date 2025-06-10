@@ -5,8 +5,8 @@
         <div class="col-md-12 p-2">
             <div class="card border-0 shadow-sm">
                 <div class="card-body d-flex justify-content-between align-items-center">
-                    <div class="d-flex">
-                        <img src="{{ url('storage/app/public'). '/' . $data->online_applicant_profile }}" alt="{{ $data->online_applicant_name }}" style="height: 10vh; width: 10vh;">
+                    <div class="d-flex align-items-center">
+                        <img src="{{ url('storage/app/public'). '/' . $data->online_applicant_profile }}" alt="{{ $data->online_applicant_name }}" style="height: 10vh; width: 10vh;" class="me-3">
                         <h5 class="card-title fze font-500 text-capitalize main-font me-5">{{ $data->online_applicant_name }}</h5>
                         <a href="tel:{{ $data->online_applicant_mobile_no }}" class="text-capitalize main-font d-block mb-1 me-2"><i class="fa-solid fa-phone me-2"></i>{{ $data->online_applicant_mobile_no }}</a>
                         <a href="mailto:{{ $data->online_applicant_email_id }}" class="main-font d-block"><i class="fa-solid fa-envelope-open-text me-2"></i>{{ $data->online_applicant_email_id }}</a>

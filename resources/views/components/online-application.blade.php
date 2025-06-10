@@ -1,5 +1,6 @@
 <div class="online-application-from-website-view h-100">
     <div class="row">
+        <div class="result-of-online-application"></div>
         @forelse($onlineApplication as $data)
         <div class="col-md-12 p-2">
             <div class="card border-0 shadow-sm">
@@ -11,7 +12,7 @@
                     </div>
                     <div class="d-flex justify-content-between align-items-center">
                         <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal-{{ $data->online_applicant_applicstion_no }}" class="btn btn-outline-info shadow-none no-radius w-100 fze me-2"><i class="fa-solid fa-eye"></i></a>
-                        <a href="javascript:void(0)" class="btn web-btn-2 shadow-none border-0 no-radius w-100 fze me-2"><i class="fa-solid fa-check"></i></a>
+                        <a href="javascript:void(0)" data-id="{{ $data->id }}" class="btn web-btn-2 shadow-none border-0 no-radius w-100 fze me-2 approved-btn"><i class="fa-solid fa-check"></i></a>
                         <a href="javascript:void(0)" class="btn btn-outline-danger shadow-none no-radius w-100 fze"><i class="fa-solid fa-trash"></i></a>
                     </div>
                 </div>

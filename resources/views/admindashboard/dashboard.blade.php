@@ -2936,6 +2936,30 @@
                     }
                 });
             });
+
+            $(this).on('click', '.approved-btn', function() {
+                let id = $(this).data('id');
+                $.post({
+                    url: "{{ route('approved-online-admission') }}",
+                    data: {
+                        id: id,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        if (response.status == 200) {
+                            $(document).find('.result-of-online-application').html(`
+                            
+                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                <strong>${response.message}</strong>
+                                <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+
+                            `);
+                        }
+                    }
+
+                });
+            });
         });
     </script>
     @endsection

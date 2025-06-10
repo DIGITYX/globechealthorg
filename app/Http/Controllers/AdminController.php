@@ -1025,4 +1025,23 @@ class AdminController extends Controller
             'Pragma' => 'no-cache'
         ])->with('adminLogout', 'Admin logout successfully!');
     }
+
+    public function ApproveonlineAdmission(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+        ], [
+            'id.required' => 'Please select student id.',
+            'id.integer' => 'Student id should be integer.',
+        ]);
+
+        $status = OnlineApplication::find($request['id']);
+        $status->status = 'approved';
+        $status->save();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Student online admission approved successfully!'
+        ]);
+    }
 }

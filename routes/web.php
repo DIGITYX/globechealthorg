@@ -54,6 +54,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('add-applicant-online-payment-details', 'AddapplicantonlinePaymentDetails')->name('add-applicant-online-payment-details');
         Route::post('add-applicant-offline-payment-details', 'AddapplicantofflinePaymentDetails')->name('add-applicant-offline-payment-details');
         Route::get('fetch-id-card', 'FetchIdCard')->name('fetch-id-card');
+        Route::post('approved-online-admission', 'ApproveonlineAdmission')->name('approved-online-admission');
     });
 });
 

@@ -45,22 +45,19 @@
     @section('page-js')
     <script>
         $(document).ready(function() {
-            $(document).ready(function() {
-                $('.for-diploma, .for-twelveth, .for-tenth').hide();
+            $('.for-diploma, .for-twelveth, .for-tenth').hide();
 
-                $('#last-qualification').on('change', function() {
-                    const lq = $(this).val();
+            $('#last-qualification').on('change', function() {
+                const lq = $(this).val();
 
-                    if (lq === '10th Plus or Equivalent') {
-                        $('.for-tenth').show() && $('.for-twelveth, .for-diploma').hide();
-                    } else if (lq === '12th Plus or Equivalent') {
-                        $('.for-twelveth').show() && $('.for-tenth, .for-diploma').hide();
-                    } else if (lq === 'Diploma in a Relevant Field') {
-                        $('.for-diploma').show() && $('.for-tenth, .for-twelveth').hide();
-                    }
-                });
+                if (lq === '10th Plus or Equivalent') {
+                    $('.for-tenth').show() && $('.for-twelveth, .for-diploma').hide();
+                } else if (lq === '12th Plus or Equivalent') {
+                    $('.for-twelveth').show() && $('.for-tenth, .for-diploma').hide();
+                } else if (lq === 'Diploma in a Relevant Field') {
+                    $('.for-diploma').show() && $('.for-tenth, .for-twelveth').hide();
+                }
             });
-
         });
     </script>
     @endsection

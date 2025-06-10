@@ -43,11 +43,21 @@
     @section('page-js')
     <script>
         $(document).ready(function() {
-            $('.for-diploma, .for-twelveth, .for-tenth').hide();
-            let lq = $('#last-qualification').val();
-            if (lq == '10th Plus or Equivalent') {
-                $('.for-tenth').show() && $('.for-diploma, .for-twelveth').hide();
+            function updateFormFields() {
+                const lq = $('#last-qualification').val();
+                $('.for-diploma, .for-twelveth, .for-tenth').hide();
+
+                if (lq === '10th Plus or Equivalent') {
+                    $('.for-tenth').show();
+                } else if (lq === '12th Plus or Equivalent') {
+                    $('.for-tenth, .for-twelveth').show();
+                } else if (lq === 'Diploma in a Relevant Field') {
+                    $('.for-tenth, .for-twelveth, .for-diploma').show();
+                }
             }
+            updateFormFields();
+
+            $('#last-qualification').on('change', updateFormFields);
         });
     </script>
     @endsection

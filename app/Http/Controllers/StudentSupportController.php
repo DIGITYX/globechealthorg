@@ -179,10 +179,10 @@ class StudentSupportController extends Controller
         }
 
         $result = AdmissionAcademicDetails::create($matchData);
-
+        $applicationno = $result->online_applicant_applicstion_no;
         if ($result) {
-            return back()->with('success', 'Academic details saved successfully, Now you can check your application status');
             session()->forget('applicationo');
+            return back()->with('success', 'Academic details saved successfully, Now you can check your application status')->with('new-applicationno', $applicationno);
         } else {
             return back()->with('error', 'Failed to save academic details');
         }

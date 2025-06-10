@@ -91,6 +91,7 @@ Route::controller(StudentSupportController::class)->group(function () {
     Route::get('online-admission', 'Onlineapply')->name('online-application');
     Route::get('online-admission/academic-details', 'OnlineapplyAcademicdetails')->name('online-application-academic-details');
     Route::get('online-admission/status-check', 'Onlineapplicationstatuscheck')->name('online-application-status-check');
+    Route::post('online-admission/admission-status-check', 'AdmissionStatusCheck')->name('status-check-admission');
     Route::post('online-application', 'onlineApplication')->name('online-application-data');
     Route::post('online-application/academic-details-upload', 'onlineApplicationAcademicdetails')->name('upload-academic-details');
 });

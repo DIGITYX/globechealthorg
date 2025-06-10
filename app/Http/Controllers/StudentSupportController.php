@@ -181,10 +181,24 @@ class StudentSupportController extends Controller
         $result = AdmissionAcademicDetails::create($matchData);
 
         if ($result) {
-            session()->forget('applicationo');
             return back()->with('success', 'Academic details saved successfully, Now you can check your application status');
+            session()->forget('applicationo');
         } else {
             return back()->with('error', 'Failed to save academic details');
         }
+    }
+
+    public function AdmissionStatusCheck(Request $request)
+    {
+        $request->validate([
+            'student-application-no' => 'required|digits:10|integer',
+            'student-dob' => 'required|date',
+        ], [
+            'student-application-no.required' => 'Please enter your application number',
+            'student-application-no.digits' => 'Application number should be 10 digits',
+            'student-application-no.integer' => 'Application number should be integer',
+            'student-dob.required' => 'Please enter your date of birth',
+            'student-dob.date' => 'Invalid date of birth',
+        ]);
     }
 }

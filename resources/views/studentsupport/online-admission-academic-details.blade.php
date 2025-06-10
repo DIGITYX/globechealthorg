@@ -1,7 +1,7 @@
 <x-online-admission pgheading="Online Admission - Academic Details">
     @if(session('success'))
     <div class="alert alert-success fze alert-dismissible fade show" role="alert">
-        <strong>{{ session('success') }}</strong>
+        <strong>{{ session('success') }} & Application number is: {{ session('applicationo') }}, Keep it for future reference.</strong>
         <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
     @endif
@@ -53,7 +53,7 @@
     @section('page-js')
     <script>
         $(document).ready(function() {
-            
+
         });
     </script>
     @endsection

@@ -40,7 +40,7 @@
                 </div>
             </div>
         </div>
-        <button type="submit" class="btn btn-outline-success w-100 fze mt-5">Submit</button>
+        <button type="submit" class="btn btn-outline-success w-100 fze mt-3">Submit</button>
     </form>
     @section('page-js')
     <script>
@@ -50,11 +50,11 @@
                 $('.for-diploma, .for-twelveth, .for-tenth').hide();
 
                 if (lq === '10th Plus or Equivalent') {
-                    $('.for-tenth').show().siblings('.row').hide();
+                    $('.for-tenth').show();
                 } else if (lq === '12th Plus or Equivalent') {
-                    $('.for-tenth, .for-twelveth').show().siblings('.row').hide();
+                    $('.for-tenth, .for-twelveth').show();
                 } else if (lq === 'Diploma in a Relevant Field') {
-                    $('.for-tenth, .for-twelveth, .for-diploma').show().siblings('.row').hide();
+                    $('.for-tenth, .for-twelveth, .for-diploma').show();
                 }
             }
             updateFormFields();

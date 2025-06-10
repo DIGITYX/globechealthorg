@@ -1,7 +1,7 @@
 <div class="online-application-from-website-view h-100">
     <div class="row">
         @forelse($onlineApplication as $data)
-        <div class="col-sm-3 p-2">
+        <div class="col-md-12 p-2">
             <div class="card border-0 shadow-sm">
                 <div class="card-body">
                     <h5 class="card-title fze font-500 text-capitalize main-font">{{ $data->online_applicant_name }}</h5>

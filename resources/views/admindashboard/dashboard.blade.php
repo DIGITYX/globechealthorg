@@ -3087,7 +3087,7 @@
                     }
                 });
             });
-            $('input').on('input', function() {
+            $('input').on('input change', function() {
                 let admissionFees = parseFloat($('#academic-admission-fees').val()) || 0;
                 let semesterFees = parseFloat($('#academic-semoryearly-fees').val()) || 0;
                 let registrationFees = parseFloat($('#academic-registration-fees').val()) || 0;

@@ -1179,8 +1179,8 @@ class AdminController extends Controller
         $department = CreateDepartment::updateOrCreate(
             ['id' => $validated['id']],
             [
-                'department_name' => $validated['department-name'],
-                'department_description' => $validated['department-description']
+                'academic_department_name' => $validated['department-name'],
+                'academic_department_content' => $validated['department-description']
             ]
         );
         if ($department) {

@@ -3285,7 +3285,7 @@
                             $('#choose-syllabus-course').html('<option value="">Choose Course</option>'); // reset
                             $.each(response.course, function(index, value) {
                                 $('#choose-syllabus-course').append(`
-                                    <option value="${value.course}" class="text-capitalize main-font fze">${value.course}</option>
+                                    <option value="${value.academic_course_name}" class="text-capitalize main-font fze">${value.academic_course_name}</option>
                                 `);
                             });
                         }

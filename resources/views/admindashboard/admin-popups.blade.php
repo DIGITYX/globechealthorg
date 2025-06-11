@@ -68,12 +68,12 @@
       <div class="modal-body">
         <form>
           <div class="mb-3">
-            <label for="department-name" class="form-label text-capitalize main-font">Email address</label>
+            <label for="department-name" class="form-label text-capitalize main-font">Department name</label>
             <input type="text" class="form-control shadow-none fze main-font" id="department-name" name="department-name">
           </div>
           <div class="mb-3">
-            <label for="department-description" class="form-label text-capitalize main-font">Password</label>
-            <input type="password" class="form-control shadow-none fze main-font" id="department-description" name="department-description">
+            <label for="department-description" class="form-label text-capitalize main-font">department description</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="department-description" name="department-description">
           </div>
           <button type="submit" class="btn btn-success shadow-none border-0 px-4 py-2">Submit</button>
         </form>

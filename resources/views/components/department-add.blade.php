@@ -12,4 +12,33 @@
         </div>
         <button type="submit" class="btn btn-success px-4 py-2 shadow-none border-0">Submit</button>
     </form>
+    <table class="table table-hover table-striped table-bordered table-responsive">
+        <thead>
+            <tr>
+                <th scope="col" class="text-capitalize main-font fze">sl. no.</th>
+                <th scope="col" class="text-capitalize main-font fze text-center">department name</th>
+                <th scope="col" class="text-capitalize main-font fze text-center">description</th>
+                <th scope="col" class="text-capitalize main-font fze text-center">action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse($departmentView as $department)
+            <tr>
+                <th scope="row" class="text-capitalize main-font fze">{{ $loop->iteration }}</th>
+                <td class="text-capitalize main-font fze text-center">{{ $department->academic_department_name }}</td>
+                <td class="text-capitalize main-font fze">{{ $department->academic_department_content }}</td>
+                <td class="d-flex justify-content-center align-items-center">
+
+                </td>
+            </tr>
+            @empty
+            <tr>
+                <th scope="row" class="text-capitalize main-font fze">1</th>
+                <td class="text-capitalize main-font fze text-center">null</td>
+                <td class="text-capitalize main-font fze text-center">null</td>
+                <td class="text-capitalize main-font fze text-center">null</td>
+            </tr>
+            @endforelse
+        </tbody>
+    </table>
 </div>

@@ -957,7 +957,7 @@
                                     <x-view-id-card />
                                     <x-online-application :online-application="$onlineApplications" />
                                     <x-courses-add :department-view="$allDepartments" />
-                                    <x-department-add />
+                                    <x-department-add :department-view="$allDepartments" />
                                 </div>
                             </div>
                         </div>

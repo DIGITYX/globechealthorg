@@ -1,5 +1,6 @@
 <div class="course-add-view h-100">
     <form class="p-3 shadow-sm bg-light" id="add-course-admin">
+        @csrf
         <div class="result-course-add"></div>
         <select class="form-select shadow-none text-capitalize main-font fze" id="choose-course" name="choose-course">
             <option value="" class="text-capitalize main-font fze">Choose Course Department</option>

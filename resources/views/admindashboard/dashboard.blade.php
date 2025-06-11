@@ -2543,6 +2543,9 @@
             $('#students-navsubmenu').on('click', '.list-group-item', function() {
                 $('#students-navsubmenu').hide();
             });
+            $('#academics-navsubmenu').on('click', '.list-group-item', function() {
+                $('#academics-navsubmenu').hide();
+            });
 
             $('.online-application-view-data .list-group').find('.list-group-item').on('click', function() {
                 $(this).siblings().removeClass('student-application-list').addClass('bg-transparent');

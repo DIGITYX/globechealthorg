@@ -39,7 +39,7 @@
                     <option value="3" class="text-capitalize main-font fze">Three</option>
                 </select>
             </div>
-            <div class="col-md-6 mb-2">
+            <div class="col-md-12 mb-2">
                 <select class="form-select shadow-none text-capitalize main-font fze" id="choose-sem-or-year-count" name="choose-sem-or-year-count">
                     <option value="" class="text-capitalize main-font fze">Semester/Year Count</option>
                     <option value="1" class="text-capitalize main-font fze">One</option>
@@ -47,7 +47,7 @@
                     <option value="3" class="text-capitalize main-font fze">Three</option>
                 </select>
             </div>
-            <div class="col-md-6 mb-2">
+            <div class="col-md-12 mb-2">
                 <label for="academic-admission-fees" class="form-label text-capitalize main-font fze">admission fees</label>
                 <input type="text" class="form-control main-font fze shadow-none" id="academic-admission-fees" name="academic-admission-fees">
             </div>
@@ -59,11 +59,11 @@
                 <label for="academic-semoryearly-fees" class="form-label text-capitalize main-font fze">semester/yearly fees</label>
                 <input type="text" class="form-control main-font fze shadow-none" id="academic-semoryearly-fees" name="academic-semoryearly-fees">
             </div>
-            <div class="col-md-6 mb-2">
+            <div class="col-md-12 mb-2">
                 <label for="academic-total-fees" class="form-label text-capitalize main-font fze">total fees</label>
                 <input type="text" class="form-control main-font fze shadow-none" id="academic-total-fees" name="academic-total-fees">
             </div>
         </div>
-        <button type="submit" class="btn btn-success fze main-font w-100">Submit</button>
+        <button type="submit" class="btn btn-success fze px-4 py-2 mt-3">Submit</button>
     </form>
 </div>

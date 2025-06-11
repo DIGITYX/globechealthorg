@@ -3155,8 +3155,8 @@
                 let departmentName = $(this).closest('tr td').eq(0).text();
                 let departmentDes = $(this).closest('tr td').eq(1).text();
 
-                $(document).find('#edit-department #department-name').val(departmentName);
-                $(document).find('#edit-department #department-description').val(departmentDes);
+                $(document).find('#edit-department-form #department-name').val(departmentName);
+                $(document).find('#edit-department-form #department-description').val(departmentDes);
             });
 
         });

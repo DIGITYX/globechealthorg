@@ -66,7 +66,7 @@
         <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <form>
+        <form id="edit-department-form">
           <div class="mb-3">
             <label for="department-name" class="form-label text-capitalize main-font">Department name</label>
             <input type="text" class="form-control shadow-none fze main-font" id="department-name" name="department-name">

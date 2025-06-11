@@ -3282,15 +3282,15 @@
                     },
                     success: function(response) {
                         if (response.status == 200) {
+                            $('#choose-syllabus-course').html('<option value="">Choose Course</option>');
                             $.each(response.course, function(index, value) {
-                                $(document).find('#choose-syllabus-course').append(`
-                                
-                                <option value="${value.course}" class="text-capitalize main-font fze">${value.course}</option>
-
+                                $('#choose-syllabus-course').append(`
+                                    <option value="${value.course}" class="text-capitalize main-font fze">${value.course}</option>
                                 `);
                             });
                         }
                     }
+
                 });
             });
         });

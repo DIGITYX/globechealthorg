@@ -1221,10 +1221,10 @@ class AdminController extends Controller
     public function CourseFetch(Request $request)
     {
         $request->validate([
-            'val' => 'required',
+            'department' => 'required',
         ]);
-        $result = CreateCourse::where('choose_course', $request['val'])->get();
-        if ($result) {
+        $result = CreateCourse::where('choose_course', $request['department'])->get();
+        if ($result->isNotEmpty()) {
             return response()->json([
                 'status' => 200,
                 'course' => $result,
@@ -1232,7 +1232,8 @@ class AdminController extends Controller
         } else {
             return response()->json([
                 'status' => 200,
-                'course' => 'No Course Found!',
+                'course' => [],
+                'message' => 'No Course Found!'
             ]);
         }
     }

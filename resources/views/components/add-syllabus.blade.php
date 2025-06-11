@@ -26,6 +26,6 @@
                 <input type="text" class="form-control main-font fze shadow-none" id="choose-course-yearorsemester" name="choose-course-yearorsemester">
             </div>
         </div>
-        <button type="submit" class="btn btn-success px-4 py-2 fze">Submit</button>
+        <button type="submit" class="btn btn-success px-4 py-2 fze mt-4">Submit</button>
     </form>
 </div>

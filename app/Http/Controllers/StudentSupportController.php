@@ -13,6 +13,9 @@ class StudentSupportController extends Controller
     public function StudentIdCard($id)
     {
         $StudentDetails = StudentPersonalDetails::find($id);
+        if(!$StudentDetails){
+            $StudentDetails = OnlineApplication::find($id);
+        }
         return view('studentsupport.idCard', compact('StudentDetails'));
     }
     public function StudentMarksheet()

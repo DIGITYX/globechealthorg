@@ -23,7 +23,7 @@
                 <td class="text-capitalize main-font fze text-center">
                     <a href="tel:{{ $data->online_applicant_mobile_no }}" class="text-capitalize main-font"><i class="fa-solid fa-phone me-2"></i>{{ $data->online_applicant_mobile_no }}</a>
                 </td>
-                <td class="text-capitalize main-font fze text-center">
+                <td class="main-font fze text-center">
                     <a href="mailto:{{ $data->online_applicant_email_id }}" class="main-font d-block"><i class="fa-solid fa-envelope-open-text me-2"></i>{{ $data->online_applicant_email_id }}</a>
                 </td>
                 <td>

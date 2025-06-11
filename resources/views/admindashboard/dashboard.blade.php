@@ -2965,7 +2965,7 @@
                     },
                     success: function(response) {
                         if (response.status == 200) {
-                            $(document).find('.result-of-online-application').html(`
+                            $(document).find('.result-online-application-from-website-view').html(`
                             
                             <div class="alert alert-success fze alert-dismissible fade show" role="alert">
                                 <strong>${response.message}</strong>

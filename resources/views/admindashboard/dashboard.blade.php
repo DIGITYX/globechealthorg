@@ -2990,8 +2990,8 @@
                     error: function(xhr, status, error) {
                         $(document).find('.show-result-online-application').html(`
 
-                            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
-                                <strong>${xhr.responseText.errors}</strong>
+                            <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                <strong>${xhr.responseText.error}</strong>
                                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
 

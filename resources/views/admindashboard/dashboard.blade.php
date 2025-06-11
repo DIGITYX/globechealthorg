@@ -3209,6 +3209,57 @@
                     }
                 });
             });
+
+            $(this).on('click', '.delete-department', function() {
+                let id = $(this).data('id');
+                $.ajax({
+                    url: "{{ route('delete-department') }}",
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        id: id
+                    },
+                    success: function(response) {
+                        if (response.status == 200) {
+                            $('.department-add-view .department-result-view').html(`
+                            
+                            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+                                <strong>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+                            form.trigger('reset');
+                        }
+                    },
+                    error: function(xhr) {
+                        try {
+                            const response = JSON.parse(xhr.responseText);
+                            let errorMessage = '';
+
+                            if (response.errors) {
+                                errorMessage = Object.values(response.errors).flat().join('<br>');
+                            } else {
+                                errorMessage = response.message || 'Something went wrong.';
+                            }
+
+                            $('.department-add-view .department-result-view').html(`
+                                <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                    <strong>${errorMessage}</strong>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                        } catch (e) {
+                            $('.department-add-view .department-result-view').html(`
+                                <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                    <strong>Unexpected error occurred. Please try again later.</strong>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                        }
+                    }
+                });
+            });
         });
     </script>
     @endsection

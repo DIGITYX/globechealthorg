@@ -60,6 +60,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('add-course', 'AddCourse')->name('add-course-admin');
         Route::post('add-department', 'AddDepartment')->name('add-course-department');
         Route::post('update-department', 'updateDepartment')->name('update-department');
+        Route::post('delete-department', 'DeleteDepartment')->name('delete-department');
     });
 });
 

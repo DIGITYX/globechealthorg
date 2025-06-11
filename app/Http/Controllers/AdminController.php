@@ -1195,4 +1195,26 @@ class AdminController extends Controller
             ]);
         }
     }
+
+    public function DeleteDepartment(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+        ], [
+            'id.required' => 'Please enter department id.',
+        ]);
+
+        $department = CreateDepartment::where('id', $request['id'])->delete();
+        if ($department) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Department deleted successfully.',
+            ]);
+        } else {
+            return response()->json([
+                'status' => 500,
+                'message' => 'Somthing went wrong.',
+            ]);
+        }
+    }
 }

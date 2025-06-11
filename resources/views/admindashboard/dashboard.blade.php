@@ -2962,7 +2962,7 @@
             });
             $(this).on('click', '.reject-btn', function() {
                 let id = $(this).data('id');
-                $('#reject-online-studentmodal .student-online-id').val(id);
+                console.log(id)
             });
 
             $('#reject-online-studentmodal .save-online-reject-reason').on('click', function() {

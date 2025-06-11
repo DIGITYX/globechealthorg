@@ -98,7 +98,7 @@ class StudentSupportController extends Controller
         ]);
 
         $matchData = [
-            'online_applicant_enrollment_no' => rand(1000000000, 9999999999),
+            'online_applicant_enrollment_no' => 'G' . rand(100000000, 999999999),
             'online_applicant_applicstion_no' => rand(1000000000, 9999999999),
             'online_applicant_name' => $getData['applicant-name'],
             'online_applicant_father_name' => $getData['applicant-father-name'],

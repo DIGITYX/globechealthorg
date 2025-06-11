@@ -12,7 +12,7 @@
         </div>
         <button type="submit" class="btn btn-success px-4 py-2 shadow-none border-0">Submit</button>
     </form>
-    <table class="table table-hover table-striped table-bordered table-responsive">
+    <table class="table table-hover table-striped table-bordered table-responsive department-view-table">
         <thead>
             <tr>
                 <th scope="col" class="text-capitalize main-font fze">sl. no.</th>

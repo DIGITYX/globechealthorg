@@ -3002,6 +3002,7 @@
             });
 
             $(this).find('.online-application-student-table').DataTable();
+            $(this).find('.department-view-table').DataTable();
 
             $('#reject-online-studentmodal .save-online-reject-reason').on('click', function() {
                 const val = $('#reject-online-studentmodal #reject-online-studentreason').val();

@@ -48,8 +48,8 @@
         </tbody>
     </table>
     @forelse($onlineApplication as $data)
-    <div class="modal fade" id="modal-{{ $data->online_applicant_applicstion_no }}" tabindex="-1" aria-labelledby="modal-{{ $data->online_applicant_applicstion_no }}Label" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-xl rounded-0">
+    <div class="modal fade rounded-0" id="modal-{{ $data->online_applicant_applicstion_no }}" tabindex="-1" aria-labelledby="modal-{{ $data->online_applicant_applicstion_no }}Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
             <div class="modal-content">
                 <div class="modal-header">
                     <h1 class="modal-title fze fw-semibold main-font text-capitalize" id="modal-{{ $data->online_applicant_applicstion_no }}Label">View details of {{ $data->online_applicant_name }}</h1>
@@ -135,6 +135,14 @@
                             <tr>
                                 <td class="text-capitalize main-font fze">state</td>
                                 <td class="text-capitalize main-font fze">{{ $data->online_applicant_state }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">last qualification</td>
+                                <td class="text-capitalize main-font fze d-flex align-items-center">
+                                    <a href="" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0">Diploma or Equivalent</a>
+                                    <a href="" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0">class 12th</a>
+                                    <a href="" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0">class 10th</a>
+                                </td>
                             </tr>
                         </tbody>
                     </table>

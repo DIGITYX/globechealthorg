@@ -19,7 +19,8 @@
                     <img src="{{ url('storage/app/public'). '/' . $data->online_applicant_profile }}" alt="{{ $data->online_applicant_name }}" style="height: 10vh; width: 10vh;">
                 </td>
                 <td class="text-capitalize main-font fze text-center">
-                    {{ $data->online_applicant_name }}
+                    {{ $data->online_applicant_name }}<br>
+                    {{ $data->online_applicant_applicstion_no }}
                 </td>
                 <td class="text-capitalize main-font fze text-center">
                     <a href="tel:{{ $data->online_applicant_mobile_no }}" class="text-capitalize main-font"><i class="fa-solid fa-phone me-2"></i>{{ $data->online_applicant_mobile_no }}</a>
@@ -33,6 +34,11 @@
                         <a href="javascript:void(0)" data-id="{{ $data->id }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Approve Student" class="btn web-btn-2 shadow-none border-0 no-radius w-100 fze me-2 approved-btn"><i class="fa-solid fa-check"></i></a>
                         <a href="javascript:void(0)" data-id="{{ $data->id }}" data-bs-toggle="modal" data-bs-target="#reject-online-studentmodal" class="btn btn-outline-warning shadow-none no-radius w-100 fze me-2 reject-btn"><i class="fa-solid fa-xmark" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Reject Student"></i></a>
                         <a href="javascript:void(0)" data-id="{{ $data->id }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Delete Student" class="btn btn-outline-danger shadow-none no-radius w-100 fze delete-btn"><i class="fa-solid fa-trash"></i></a>
+                        @if($data->status == 'approved')
+                        {{ $data->online_applicant_enrollment_no }}
+                        @else
+                        Not Approved Yet.
+                        @endif
                     </div>
                 </td>
             </tr>

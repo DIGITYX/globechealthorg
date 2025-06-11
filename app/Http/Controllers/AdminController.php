@@ -1163,4 +1163,36 @@ class AdminController extends Controller
             ]);
         }
     }
+
+    public function updateDepartment(Request $request)
+    {
+        $validated = $request->validate([
+            'id' => 'required|integer',
+            'department-name' => 'required|string',
+            'department-description' => 'required|string',
+        ], [
+            'id.required' => 'Please enter department id.',
+            'department-name.required' => 'Please enter department name.',
+            'department-description.required' => 'Please enter department description.',
+        ]);
+
+        $department = CreateDepartment::updateOrCreate(
+            ['id' => $validated['id']],
+            [
+                'department_name' => $validated['department-name'],
+                'department_description' => $validated['department-description']
+            ]
+        );
+        if ($department) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Department saved successfully.',
+            ]);
+        } else {
+            return response()->json([
+                'status' => 500,
+                'message' => 'Somthing went wrong.',
+            ]);
+        }
+    }
 }

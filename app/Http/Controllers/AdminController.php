@@ -7,6 +7,7 @@ use App\Models\BlogsContent;
 use App\Models\CampusContents;
 use App\Models\CourseContent;
 use App\Models\CreateCourse;
+use App\Models\CreateDepartment;
 use App\Models\LandingContents;
 use App\Models\MemberContent;
 use App\Models\NoticeContent;
@@ -1130,10 +1131,35 @@ class AdminController extends Controller
         ];
 
         $result = CreateCourse::create($matchData);
-        if($result){
+        if ($result) {
             return response()->json([
                 'status' => 200,
                 'message' => 'Course added successfully',
+            ]);
+        }
+    }
+
+    public function AddDepartment(Request $request)
+    {
+        $request->validate([
+            'academic-department-name' => 'required',
+            'academic-department-content' => 'required',
+        ], [
+            'academic-department-name.required' => 'Please enter department name.',
+            'academic-department-content.required' => 'Please enter department content.',
+        ]);
+
+        $matchData = [
+            'academic_department_name' => $request['academic-department-name'],
+            'academic_department_content' => $request['academic-department-content'],
+        ];
+
+        $result = CreateDepartment::create($matchData);
+
+        if ($result) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Department added successfully',
             ]);
         }
     }

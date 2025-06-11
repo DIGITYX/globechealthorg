@@ -1,4 +1,5 @@
 <div class="department-add-view h-100">
+    <div class="department-result-view"></div>
     <form id="add-department-admin" class="p-3 shadow-sm bg-light">
         @csrf
         <div class="mb-3">

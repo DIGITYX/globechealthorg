@@ -15,7 +15,7 @@
     <table class="table table-hover table-striped table-bordered table-responsive department-view-table">
         <thead>
             <tr>
-                <th scope="col" class="text-capitalize main-font fze">sl. no.</th>
+                <th scope="col" class="text-capitalize main-font fze text-start">sl. no.</th>
                 <th scope="col" class="text-capitalize main-font fze text-center">department name</th>
                 <th scope="col" class="text-capitalize main-font fze text-center">description</th>
                 <th scope="col" class="text-capitalize main-font fze text-center">action</th>
@@ -24,7 +24,7 @@
         <tbody>
             @forelse($departmentView as $department)
             <tr>
-                <th scope="row" class="text-capitalize main-font fze">{{ $loop->iteration }}</th>
+                <th scope="row" class="text-capitalize main-font fze text-start">{{ $loop->iteration }}</th>
                 <td class="text-capitalize main-font fze text-center">{{ $department->academic_department_name }}</td>
                 <td class="text-capitalize main-font fze">{{ $department->academic_department_content }}</td>
                 <td class="d-flex justify-content-center align-items-center">

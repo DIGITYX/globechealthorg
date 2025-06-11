@@ -1044,6 +1044,7 @@ class AdminController extends Controller
             'message' => 'Student online admission approved successfully!'
         ]);
     }
+    
     public function RejectonlineAdmission(Request $request)
     {
         $validated = $request->validate([
@@ -1064,6 +1065,24 @@ class AdminController extends Controller
         return response()->json([
             'status' => 200,
             'message' => 'Student online admission rejected successfully!'
+        ]);
+    }
+
+    public function DeleteonlineAdmission(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+        ], [
+            'id.required' => 'Please select student id.',
+            'id.integer' => 'Student id should be integer.',
+        ]);
+
+        $status = OnlineApplication::find($request['id']);
+        $status->delete();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Student online admission deleted successfully!'
         ]);
     }
 }

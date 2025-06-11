@@ -56,6 +56,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('fetch-id-card', 'FetchIdCard')->name('fetch-id-card');
         Route::post('approved-online-admission', 'ApproveonlineAdmission')->name('approved-online-admission');
         Route::post('reject-online-admission', 'RejectonlineAdmission')->name('reject-online-admission');
+        Route::post('delete-online-admission', 'DeleteonlineAdmission')->name('delete-online-admission');
     });
 });
 

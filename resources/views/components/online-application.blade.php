@@ -3,27 +3,27 @@
         <thead>
             <tr>
                 <th scope="col" class="fze font-500 text-capitalize main-font">sl. no.</th>
-                <th scope="col" class="fze font-500 text-capitalize main-font">profile</th>
-                <th scope="col" class="fze font-500 text-capitalize main-font">name</th>
-                <th scope="col" class="fze font-500 text-capitalize main-font">mobile no.</th>
-                <th scope="col" class="fze font-500 text-capitalize main-font">email</th>
-                <th scope="col" class="fze font-500 text-capitalize main-font">action</th>
+                <th scope="col" class="fze font-500 text-capitalize main-font text-center">profile</th>
+                <th scope="col" class="fze font-500 text-capitalize main-font text-center">name</th>
+                <th scope="col" class="fze font-500 text-capitalize main-font text-center">mobile no.</th>
+                <th scope="col" class="fze font-500 text-capitalize main-font text-center">email</th>
+                <th scope="col" class="fze font-500 text-capitalize main-font text-center">action</th>
             </tr>
         </thead>
         <tbody>
             @forelse($onlineApplication as $data)
             <tr>
-                <th scope="row">{{ $loop->iteration }}</th>
-                <td>
+                <th scope="row" class="main-font fze text-center">{{ $loop->iteration }}</th>
+                <td class="d-flex justify-content-center align-items-center">
                     <img src="{{ url('storage/app/public'). '/' . $data->online_applicant_profile }}" alt="{{ $data->online_applicant_name }}" style="height: 10vh; width: 10vh;">
                 </td>
-                <td>
+                <td class="text-capitalize main-font fze text-center">
                     {{ $data->online_applicant_name }}
                 </td>
-                <td>
+                <td class="text-capitalize main-font fze text-center">
                     <a href="tel:{{ $data->online_applicant_mobile_no }}" class="text-capitalize main-font"><i class="fa-solid fa-phone me-2"></i>{{ $data->online_applicant_mobile_no }}</a>
                 </td>
-                <td>
+                <td class="text-capitalize main-font fze text-center">
                     <a href="mailto:{{ $data->online_applicant_email_id }}" class="main-font d-block"><i class="fa-solid fa-envelope-open-text me-2"></i>{{ $data->online_applicant_email_id }}</a>
                 </td>
                 <td>

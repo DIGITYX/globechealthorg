@@ -138,10 +138,13 @@
                             </tr>
                             <tr>
                                 <td class="text-capitalize main-font fze">last qualification</td>
-                                <td class="text-capitalize main-font fze d-flex align-items-center">
-                                    <a href="{{ url('storage/app/public'). '/' . $data->diploma }}" target="_blank" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0 me-2">Diploma or Equivalent</a>
-                                    <a href="{{ url('storage/app/public'). '/' . $data->class_twelveth }}" target="_blank" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0 me-2">class 12th</a>
-                                    <a href="{{ url('storage/app/public'). '/' . $data->class_tenth }}" target="_blank" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0">class 10th</a>
+                                <td class="text-capitalize main-font fze">
+                                    {{ $data->last_qualification }}
+                                    <div class="d-flex align-items-center">
+                                        <a href="{{ url('storage/app/public'). '/' . $data->diploma }}" target="_blank" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0 me-2">Diploma or Equivalent</a>
+                                        <a href="{{ url('storage/app/public'). '/' . $data->class_twelveth }}" target="_blank" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0 me-2">class 12th</a>
+                                        <a href="{{ url('storage/app/public'). '/' . $data->class_tenth }}" target="_blank" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0">class 10th</a>
+                                    </div>
                                 </td>
                             </tr>
                         </tbody>

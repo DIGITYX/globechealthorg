@@ -11,7 +11,7 @@
             <input type="text" class="form-control main-font fze shadow-none" id="academic-course-name" name="academic-course-name">
         </div>
         <div class="row">
-            <div class="col-md-6 mb-2">
+            <div class="col-md-12 mb-2">
                 <label for="academic-course-short-name" class="form-label text-capitalize main-font fze">course short name</label>
                 <input type="text" class="form-control main-font fze shadow-none" id="academic-course-short-name" name="academic-course-short-name">
             </div>
@@ -39,7 +39,7 @@
                     <option value="3" class="text-capitalize main-font fze">Three</option>
                 </select>
             </div>
-            <div class="col-md-12 mb-2">
+            <div class="col-md-6 mb-2">
                 <select class="form-select shadow-none text-capitalize main-font fze" id="choose-sem-or-year-count" name="choose-sem-or-year-count">
                     <option value="" class="text-capitalize main-font fze">Semester/Year Count</option>
                     <option value="1" class="text-capitalize main-font fze">One</option>

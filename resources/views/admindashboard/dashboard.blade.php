@@ -957,6 +957,7 @@
                                     <x-view-id-card />
                                     <x-online-application :online-application="$onlineApplications" />
                                     <x-courses-add />
+                                    <x-department-add />
                                 </div>
                             </div>
                         </div>
@@ -1152,6 +1153,10 @@
                 {
                     nav: '.nav-academics-add-course',
                     view: '.course-add-view'
+                },
+                {
+                    nav: '.nav-academics-add-department',
+                    view: '.department-add-view'
                 }
             ];
             navItems.forEach(item => {

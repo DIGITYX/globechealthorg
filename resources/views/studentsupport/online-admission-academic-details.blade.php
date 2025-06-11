@@ -11,7 +11,7 @@
         <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
     @endif
-    <form action="{{ route('upload-academic-details') }}" method="POST">
+    <form action="{{ route('upload-academic-details') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <input type="hidden" name="application_no" id="application_no" value="{{ session('applicationo') }}">
         <div class="mb-3">

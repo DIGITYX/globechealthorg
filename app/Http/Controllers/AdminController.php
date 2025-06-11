@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AdmissionAcademicDetails;
 use App\Models\BlogsContent;
 use App\Models\CampusContents;
 use App\Models\CourseContent;
@@ -33,7 +32,8 @@ class AdminController extends Controller
     public function index()
     {
         $onlineApplications = OnlineApplication::with('academicDetails')->get();
-        return view('admindashboard.dashboard', compact('onlineApplications'));
+        $allDepartments = CreateDepartment::all();
+        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments'));
     }
 
     public function UpdateLandingContent(Request $request)

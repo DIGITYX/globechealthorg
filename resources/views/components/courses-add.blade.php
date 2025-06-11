@@ -4,9 +4,11 @@
         <div class="result-course-add"></div>
         <select class="form-select shadow-none text-capitalize main-font fze" id="choose-course" name="choose-course">
             <option value="" class="text-capitalize main-font fze">Choose Course Department</option>
-            <option value="1" class="text-capitalize main-font fze">One</option>
-            <option value="2" class="text-capitalize main-font fze">Two</option>
-            <option value="3" class="text-capitalize main-font fze">Three</option>
+            @forelse($departmentView as $department)
+            <option value="{{ $department->academic_department_name }}" class="text-capitalize main-font fze">{{ $department->academic_department_name }}</option>
+            @empty
+            <option value="" class="text-capitalize main-font fze">no department found</option>
+            @endforelse
         </select>
         <div class="my-2">
             <label for="academic-course-name" class="form-label text-capitalize main-font fze">course name</label>

@@ -2966,33 +2966,33 @@
             });
 
             $('#reject-online-studentmodal .save-online-reject-reason').on('click', function() {
-                const val = $(document).find('#reject-online-studentmodal .reject-online-studentreason').val();
-                const id = $(document).find('#reject-online-studentmodal #student-online-id').val();
-                $.post({
+                const val = $('#reject-online-studentmodal .reject-online-studentreason').val();
+                const id = $('#reject-online-studentmodal #student-online-id').val();
+
+                $.ajax({
                     url: "{{ route('reject-online-admission') }}",
+                    method: "POST",
                     data: {
                         id: id,
                         val: val,
                         _token: '{{ csrf_token() }}'
                     },
                     success: function(response) {
-                        if (response.status == 200) {
-                            $(document).find('.show-result-online-application').html(`
-
-                            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
-                                <strong>${response.message}</strong>
-                                <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-
+                        if (response.status === 200) {
+                            $('.show-result-online-application').html(`
+                                <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+                                    <strong>${response.message}</strong>
+                                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
                             `);
                         }
                     },
-                    error: function(xhr, status, error) {
+                    error: function(xhr) {
                         try {
                             let response = JSON.parse(xhr.responseText);
                             $('.show-result-online-application').html(`
                                 <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
-                                    <strong>${response.error}</strong>
+                                    <strong>${response.message ?? response.error}</strong>
                                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
                             `);
@@ -3004,11 +3004,10 @@
                                 </div>
                             `);
                         }
-
                     }
-
                 });
-            })
+            });
+
         });
     </script>
     @endsection

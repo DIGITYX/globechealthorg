@@ -12,34 +12,38 @@
         </div>
         <button type="submit" class="btn btn-success px-4 py-2 shadow-none border-0">Submit</button>
     </form>
-    <table class="table table-hover table-striped table-bordered table-responsive department-view-table">
-        <thead>
-            <tr>
-                <th scope="col" class="text-capitalize main-font fze text-start">sl. no.</th>
-                <th scope="col" class="text-capitalize main-font fze text-center">department name</th>
-                <th scope="col" class="text-capitalize main-font fze text-center">description</th>
-                <th scope="col" class="text-capitalize main-font fze text-center">action</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse($departmentView as $department)
-            <tr>
-                <th scope="row" class="text-capitalize main-font fze text-start">{{ $loop->iteration }}</th>
-                <td class="text-capitalize main-font fze text-center">{{ $department->academic_department_name }}</td>
-                <td class="text-capitalize main-font fze">{{ $department->academic_department_content }}</td>
-                <td class="d-flex justify-content-center align-items-center">
-                    <button type="button" class="btn btn-info shadow-none border-0 me-2"><i class="fa-solid fa-pen-to-square"></i></button>
-                    <button type="button" class="btn btn-danger shadow-none border-0"><i class="fa-solid fa-trash"></i></button>
-                </td>
-            </tr>
-            @empty
-            <tr>
-                <th scope="row" class="text-capitalize main-font fze">1</th>
-                <td class="text-capitalize main-font fze text-center">null</td>
-                <td class="text-capitalize main-font fze text-center">null</td>
-                <td class="text-capitalize main-font fze text-center">null</td>
-            </tr>
-            @endforelse
-        </tbody>
-    </table>
+    <div class="card border-0 bg-light shadow-sm mt-2">
+        <div class="card-body">
+            <table class="table table-hover table-striped table-bordered table-responsive department-view-table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="text-capitalize main-font fze text-start">sl. no.</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">department name</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">description</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($departmentView as $department)
+                    <tr>
+                        <th scope="row" class="text-capitalize main-font fze text-start">{{ $loop->iteration }}</th>
+                        <td class="text-capitalize main-font fze text-center">{{ $department->academic_department_name }}</td>
+                        <td class="text-capitalize main-font fze">{{ $department->academic_department_content }}</td>
+                        <td class="d-flex justify-content-center align-items-center">
+                            <button type="button" class="btn btn-info shadow-none border-0 me-2" data-bs-toggle="modal" data-bs-target="#exampleModal"><i class="fa-solid fa-pen-to-square"></i></button>
+                            <button type="button" class="btn btn-danger shadow-none border-0"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <th scope="row" class="text-capitalize main-font fze">1</th>
+                        <td class="text-capitalize main-font fze text-center">null</td>
+                        <td class="text-capitalize main-font fze text-center">null</td>
+                        <td class="text-capitalize main-font fze text-center">null</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>

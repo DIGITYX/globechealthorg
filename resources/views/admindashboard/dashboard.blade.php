@@ -1149,7 +1149,7 @@
                     nav: '.nav-online-application-from-website',
                     view: '.online-application-from-website-view'
                 },
-{
+                {
                     nav: '.nav-academics-add-course',
                     view: '.course-add-view'
                 }

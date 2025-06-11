@@ -1223,7 +1223,9 @@ class AdminController extends Controller
         $request->validate([
             'department' => 'required',
         ]);
-        $result = CreateCourse::where('choose_course', $request['department'])->get();
+
+        $result = CreateCourse::where('choose_course', $request->department)->get();
+
         if ($result->isNotEmpty()) {
             return response()->json([
                 'status' => 200,

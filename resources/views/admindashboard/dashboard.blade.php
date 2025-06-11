@@ -3287,8 +3287,26 @@
                                 $('#choose-syllabus-course').append(`
                                     <option value="${value.academic_course_name}" class="text-capitalize main-font fze">${value.academic_course_name}</option>
                                 `);
-                                $('#choose-course-duration').val(value.choose_duration);
-                                $('#choose-course-yearorsemester').val(value.choose_sem_or_year);
+                            });
+                        }
+                    }
+                });
+            });
+
+            $(this).on('change', '#choose-syllabus-course', function() {
+                let val = $(this).val();
+                $.ajax({
+                    url: "{{ route('duration-fetch') }}",
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        department: val
+                    },
+                    success: function(response) {
+                        if (response.status == 200) {
+                            $.each(response.course, function(index, value) {
+                                $(document).find('#choose-course-duration').val(value.choose_duration);
+                                $(document).find('#choose-course-yearorsemester').val(value.choose_sem_or_year);
                             });
                         }
                     }

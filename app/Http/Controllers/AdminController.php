@@ -1239,4 +1239,25 @@ class AdminController extends Controller
             ]);
         }
     }
+    public function DurationFetch(Request $request)
+    {
+        $request->validate([
+            'department' => 'required',
+        ]);
+
+        $result = CreateCourse::where('academic_course_name', $request->department)->get();
+
+        if ($result->isNotEmpty()) {
+            return response()->json([
+                'status' => 200,
+                'course' => $result,
+            ]);
+        } else {
+            return response()->json([
+                'status' => 200,
+                'course' => [],
+                'message' => 'No Course Found!'
+            ]);
+        }
+    }
 }

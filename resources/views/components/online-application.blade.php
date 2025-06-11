@@ -20,7 +20,7 @@
                 </td>
                 <td class="text-capitalize main-font fze text-center">
                     {{ $data->online_applicant_name }}<br>
-                    <span data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Application Number">{{ $data->online_applicant_applicstion_no }}</span>
+                    <span data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Application Number">{{ $data->online_applicant_applicstion_no }}</span>
                 </td>
                 <td class="text-capitalize main-font fze text-center">
                     <a href="tel:{{ $data->online_applicant_mobile_no }}" class="text-capitalize main-font"><i class="fa-solid fa-phone me-2"></i>{{ $data->online_applicant_mobile_no }}</a>

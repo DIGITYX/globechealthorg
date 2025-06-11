@@ -2966,7 +2966,8 @@
             });
 
             $('#reject-online-studentmodal .save-online-reject-reason').on('click', function() {
-                const val = $('#reject-online-studentmodal .reject-online-studentreason').val();
+                const val = $(document).find('#reject-online-studentmodal .reject-online-studentreason').val();
+                const id = $(document).find('#reject-online-studentmodal #student-online-id').val();
                 $.post({
                     url: "{{ route('reject-online-admission') }}",
                     data: {

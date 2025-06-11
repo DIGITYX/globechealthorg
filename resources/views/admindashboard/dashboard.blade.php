@@ -3282,11 +3282,13 @@
                     },
                     success: function(response) {
                         if (response.status == 200) {
-                            $('#choose-syllabus-course').html('<option value="">Choose Course</option>'); // reset
+                            $('#choose-syllabus-course').html('<option value="">Choose Course</option>');
                             $.each(response.course, function(index, value) {
                                 $('#choose-syllabus-course').append(`
                                     <option value="${value.academic_course_name}" class="text-capitalize main-font fze">${value.academic_course_name}</option>
                                 `);
+                                $('#choose-course-duration').val(value.choose_duration);
+                                $('#choose-course-yearorsemester').val(value.choose_sem_or_year);
                             });
                         }
                     }

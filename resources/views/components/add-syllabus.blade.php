@@ -16,6 +16,16 @@
                 <option value="">Choose Course</option>
             </select>
         </div>
-        <button type="submit" class="btn btn-primary">Submit</button>
+        <div class="row">
+            <div class="col-md-6">
+                <label for="choose-course-duration" class="form-label text-capitalize main-font fze">course duration</label>
+                <input type="number" class="form-control main-font fze shadow-none" id="choose-course-duration" name="choose-course-duration">
+            </div>
+            <div class="col-md-6">
+                <label for="choose-course-yearorsemester" class="form-label text-capitalize main-font fze">course year/semester</label>
+                <input type="text" class="form-control main-font fze shadow-none" id="choose-course-yearorsemester" name="choose-course-yearorsemester">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-success px-4 py-2 fze">Submit</button>
     </form>
 </div>

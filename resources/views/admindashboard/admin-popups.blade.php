@@ -45,8 +45,9 @@
         <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
+        <div class="show-result-online-application"></div>
+        <input type="hidden" id="student-online-id" name="student-online-id">
         <div class="form-floating">
-          <input type="hidden" id="student-online-id" name="student-online-id">
           <textarea class="form-control shadow-none fze main-font" style="height: 100px;" placeholder="Leave a comment here" id="reject-online-studentreason" name="reject-online-studentreason"></textarea>
           <label for="reject-reason">Write down the reason here</label>
         </div>

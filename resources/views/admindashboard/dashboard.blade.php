@@ -2977,7 +2977,7 @@
                     },
                     success: function(response) {
                         if (response.status == 200) {
-                            $(document).find('.result-of-online-application').html(`
+                            $(document).find('.show-result-online-application').html(`
 
                             <div class="alert alert-success fze alert-dismissible fade show" role="alert">
                                 <strong>${response.message}</strong>
@@ -2986,6 +2986,16 @@
 
                             `);
                         }
+                    },
+                    error: function(xhr, status, error) {
+                        $(document).find('.show-result-online-application').html(`
+
+                            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+                                <strong>${xhr.responseText}</strong>
+                                <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+
+                        `);
                     }
 
                 });

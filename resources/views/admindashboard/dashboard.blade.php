@@ -3102,7 +3102,7 @@
                 $('#academic-total-fees').val(totalFees);
             });
 
-            $(this).on('submit', '#add-department-admin', function(e){
+            $(this).on('submit', '#add-department-admin', function(e) {
                 e.preventDefault();
                 let form = $(this);
                 $.ajax({
@@ -3149,6 +3149,13 @@
                         }
                     }
                 });
+            });
+
+            $(this).on('click', '.edit-department', function() {
+                let departmentName = $(this).closest('tr td').eq(0).text();
+                let departmentDes = $(this).closest('tr td').eq(1).text();
+
+                $(document).find('#edit-department')
             });
 
         });

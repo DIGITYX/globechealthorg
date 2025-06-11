@@ -58,3 +58,4 @@
     </div>
   </div>
 </div>
+<x-Adminmodals modalId="edit-department" firstInputlabel="department name" secondInputlabel="description" />

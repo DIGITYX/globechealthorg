@@ -961,6 +961,7 @@
                                     <x-online-application :online-application="$onlineApplications" />
                                     <x-courses-add :department-view="$allDepartments" />
                                     <x-department-add :department-view="$allDepartments" />
+                                    <x-add-syllabus />
                                 </div>
                             </div>
                         </div>
@@ -1162,6 +1163,10 @@
                 {
                     nav: '.nav-academics-add-department',
                     view: '.department-add-view'
+                },
+                {
+                    nav: '.nav-academics-add-syllabus',
+                    view: '.add-syllabus-view'
                 }
             ];
             navItems.forEach(item => {

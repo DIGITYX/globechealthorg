@@ -21,6 +21,7 @@
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-add-department">add department</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-add-course">add course</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-add-syllabus">add syllabus</li>
         </ul>
     </div>
 

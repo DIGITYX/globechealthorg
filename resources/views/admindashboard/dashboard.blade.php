@@ -3270,6 +3270,29 @@
                     }
                 });
             });
+
+            $(this).on('change', '#choose-syllabus-department', function() {
+                let val = $(this).val();
+                $.ajax({
+                    url: "{{ route('course-fetch') }}",
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        department: val
+                    },
+                    success: function(response) {
+                        if (response.status == 200) {
+                            $.each(response.course, function(index, value) {
+                                $(document).find('#choose-syllabus-course').append(`
+                                
+                                <option value="${value.course}" class="text-capitalize main-font fze">${value.course}</option>
+
+                                `);
+                            });
+                        }
+                    }
+                });
+            });
         });
     </script>
     @endsection

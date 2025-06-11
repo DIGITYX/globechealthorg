@@ -1217,4 +1217,23 @@ class AdminController extends Controller
             ]);
         }
     }
+
+    public function CourseFetch(Request $request)
+    {
+        $request->validate([
+            'val' => 'required',
+        ]);
+        $result = CreateCourse::where('choose_course', $request['val'])->get();
+        if ($result) {
+            return response()->json([
+                'status' => 200,
+                'course' => $result,
+            ]);
+        } else {
+            return response()->json([
+                'status' => 200,
+                'course' => 'No Course Found!',
+            ]);
+        }
+    }
 }

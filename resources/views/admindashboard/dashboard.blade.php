@@ -2967,7 +2967,9 @@
 
             $('#reject-online-studentmodal .save-online-reject-reason').on('click', function() {
                 const val = $('#reject-online-studentmodal .reject-online-studentreason').val();
+                console.log(val)
                 const id = $('#reject-online-studentmodal #student-online-id').val();
+                console.log(id)
 
                 $.ajax({
                     url: "{{ route('reject-online-admission') }}",

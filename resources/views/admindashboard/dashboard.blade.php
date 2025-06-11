@@ -3087,6 +3087,14 @@
                     }
                 });
             });
+            $('input').on('input', function() {
+                let admissionFees = parseFloat($('#academic-admission-fees').val()) || 0;
+                let semesterFees = parseFloat($('#academic-semoryearly-fees').val()) || 0;
+                let registrationFees = parseFloat($('#academic-registration-fees').val()) || 0;
+                let SemorYearCount = parseFloat($('#choose-sem-or-year-count').val()) || 0;
+                let totalFees = (admissionFees + (semesterFees * SemorYearCount) + registrationFees);
+                $('#academic-total-fees').val(totalFees);
+            });
 
         });
     </script>

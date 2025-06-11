@@ -1,4 +1,5 @@
 <div class="online-application-from-website-view h-100">
+    <div class="result-online-application-from-website-view"></div>
     <table class="table table-bordered table-hover table-striped table-responsive online-application-student-table">
         <thead>
             <tr>

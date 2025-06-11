@@ -47,7 +47,7 @@
       <div class="modal-body">
         <div class="form-floating">
           <input type="hidden" id="student-online-id" name="student-online-id">
-          <textarea class="form-control shadow-none fze main-font" placeholder="Leave a comment here" id="reject-online-studentreason" name="reject-online-studentreason"></textarea>
+          <textarea class="form-control shadow-none fze main-font" style="height: 100px;" placeholder="Leave a comment here" id="reject-online-studentreason" name="reject-online-studentreason"></textarea>
           <label for="reject-reason">Write down the reason here</label>
         </div>
       </div>

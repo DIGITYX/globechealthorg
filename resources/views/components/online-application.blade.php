@@ -1,13 +1,13 @@
 <div class="online-application-from-website-view h-100">
-    <table class="table table-bordered table-hover table-striped table-responsive">
+    <table class="table table-bordered table-hover table-striped table-responsive online-application-student-table">
         <thead>
             <tr>
-                <th scope="col" class="fze font-500 text-capitalize main-font">sl. no.</th>
-                <th scope="col" class="fze font-500 text-capitalize main-font text-center">profile</th>
-                <th scope="col" class="fze font-500 text-capitalize main-font text-center">name</th>
-                <th scope="col" class="fze font-500 text-capitalize main-font text-center">mobile no.</th>
-                <th scope="col" class="fze font-500 text-capitalize main-font text-center">email</th>
-                <th scope="col" class="fze font-500 text-capitalize main-font text-center">action</th>
+                <th scope="col" class="fze text-capitalize main-font">sl. no.</th>
+                <th scope="col" class="fze text-capitalize main-font text-center">profile</th>
+                <th scope="col" class="fze text-capitalize main-font text-center">name</th>
+                <th scope="col" class="fze text-capitalize main-font text-center">mobile no.</th>
+                <th scope="col" class="fze text-capitalize main-font text-center">email</th>
+                <th scope="col" class="fze text-capitalize main-font text-center">action</th>
             </tr>
         </thead>
         <tbody>

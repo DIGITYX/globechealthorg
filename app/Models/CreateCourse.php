@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class CreateCourse extends Model
 {
     use HasFactory;
+    public $table = 'create_courses';
+    public $timestamps = false;
     protected $fillable = [
         'choose_course',
         'academic_course_name',

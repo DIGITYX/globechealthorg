@@ -1041,6 +1041,8 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
+            const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+            const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
             let logoutMessage = "{{ session('adminLoginSuccess') }}";
             if (logoutMessage) {
                 let toastElement = new bootstrap.Toast(document.getElementById('login-toast'));

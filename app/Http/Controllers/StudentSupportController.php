@@ -27,7 +27,7 @@ class StudentSupportController extends Controller
     public function Onlineapply()
     {
         $allDepartments = CreateDepartment::all();
-        return view('studentsupport.student-portal');
+        return view('studentsupport.student-portal', compact('allDepartments'));
     }
 
     public function onlineApplication(Request $request)

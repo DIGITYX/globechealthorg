@@ -3103,6 +3103,7 @@
 
             $(this).on('submit', '#add-department-admin', function(e){
                 e.preventDefault();
+                let form = $(this);
                 $.ajax({
                     url: "{{ route('add-course-department') }}",
                     type: 'POST',
@@ -3117,6 +3118,7 @@
                             </div>
                             
                             `);
+                            form.trigger('reset');
                         }
                     },
                     error: function(xhr) {

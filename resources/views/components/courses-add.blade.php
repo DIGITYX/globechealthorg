@@ -6,7 +6,7 @@
             <option value="2" class="text-capitalize main-font fze">Two</option>
             <option value="3" class="text-capitalize main-font fze">Three</option>
         </select>
-        <div class="mb-2">
+        <div class="my-2">
             <label for="academic-course-name" class="form-label text-capitalize main-font fze">course name</label>
             <input type="text" class="form-control main-font fze shadow-none" id="academic-course-name" name="academic-course-name">
         </div>

@@ -58,7 +58,8 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('reject-online-admission', 'RejectonlineAdmission')->name('reject-online-admission');
         Route::post('delete-online-admission', 'DeleteonlineAdmission')->name('delete-online-admission');
         Route::post('add-course', 'AddCourse')->name('add-course-admin');
-         Route::post('add-department', 'AddDepartment')->name('add-course-department');
+        Route::post('add-department', 'AddDepartment')->name('add-course-department');
+        Route::post('update-department', 'updateDepartment')->name('update-department');
     });
 });
 

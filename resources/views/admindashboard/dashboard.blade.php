@@ -3154,11 +3154,61 @@
             $(this).on('click', '.edit-department', function() {
                 let departmentName = $(this).closest('tr').find('td').eq(0).text();
                 let departmentDes = $(this).closest('tr').find('td').eq(1).text();
+                let id = $(this).data('id');
 
                 $(document).find('#edit-department-form #department-name').val(departmentName);
                 $(document).find('#edit-department-form #department-description').val(departmentDes);
+                $(document).find('#edit-department-form #id').val(id);
             });
 
+            $(this).on('submit', '#edit-department-form', function(e) {
+                e.preventDefault();
+                let form = $(this);
+                $.ajax({
+                    url: "{{ route('update-department') }}",
+                    method: 'POST',
+                    data: $(this).serialize(),
+                    success: function(response) {
+                        if (response.status == 200) {
+                            $('#edit-department-form .view-result-edit-department').html(`
+                            
+                            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+                                <strong>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+                            form.trigger('reset');
+                        }
+                    },
+                    error: function(xhr) {
+                        try {
+                            const response = JSON.parse(xhr.responseText);
+                            let errorMessage = '';
+
+                            if (response.errors) {
+                                errorMessage = Object.values(response.errors).flat().join('<br>');
+                            } else {
+                                errorMessage = response.message || 'Something went wrong.';
+                            }
+
+                            $('#edit-department-form .view-result-edit-department').html(`
+                                <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                    <strong>${errorMessage}</strong>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                        } catch (e) {
+                            $('#edit-department-form .view-result-edit-department').html(`
+                                <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                    <strong>Unexpected error occurred. Please try again later.</strong>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                        }
+                    }
+                });
+            });
         });
     </script>
     @endsection

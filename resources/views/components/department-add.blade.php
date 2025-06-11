@@ -30,7 +30,7 @@
                         <td class="text-capitalize main-font fze text-center">{{ $department->academic_department_name }}</td>
                         <td class="text-capitalize main-font fze">{{ $department->academic_department_content }}</td>
                         <td class="d-flex justify-content-center align-items-center">
-                            <button type="button" class="btn btn-info shadow-none border-0 me-2 edit-department" data-bs-toggle="modal" data-bs-target="#edit-department"><i class="fa-solid fa-pen-to-square"></i></button>
+                            <button type="button" data-id="{{ $department->id }}" class="btn btn-info shadow-none border-0 me-2 edit-department" data-bs-toggle="modal" data-bs-target="#edit-department"><i class="fa-solid fa-pen-to-square"></i></button>
                             <button type="button" class="btn btn-danger shadow-none border-0"><i class="fa-solid fa-trash"></i></button>
                         </td>
                     </tr>

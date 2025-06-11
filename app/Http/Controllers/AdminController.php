@@ -6,6 +6,7 @@ use App\Models\AdmissionAcademicDetails;
 use App\Models\BlogsContent;
 use App\Models\CampusContents;
 use App\Models\CourseContent;
+use App\Models\CreateCourse;
 use App\Models\LandingContents;
 use App\Models\MemberContent;
 use App\Models\NoticeContent;
@@ -1044,7 +1045,7 @@ class AdminController extends Controller
             'message' => 'Student online admission approved successfully!'
         ]);
     }
-    
+
     public function RejectonlineAdmission(Request $request)
     {
         $validated = $request->validate([
@@ -1084,5 +1085,56 @@ class AdminController extends Controller
             'status' => 200,
             'message' => 'Student online admission deleted successfully!'
         ]);
+    }
+
+    public function AddCourse(Request $request)
+    {
+        $request->validate([
+            'choose-course' => 'required',
+            'academic-course-name' => 'required',
+            'academic-course-short-name' => 'required',
+            'choose-eligibility' => 'required',
+            'choose-duration' => 'required',
+            'choose-sem-or-year' => 'required',
+            'choose-sem-or-year-count' => 'required',
+            'academic-admission-fees' => 'required',
+            'academic-registration-fees' => 'required',
+            'academic-semoryearly-fees' => 'required',
+            'academic-total-fees' => 'required',
+        ], [
+            'choose-course.required' => 'Please select course.',
+            'academic-course-name.required' => 'Please enter course name.',
+            'academic-course-short-name.required' => 'Please enter course short name.',
+            'choose-eligibility.required' => 'Please select eligibility.',
+            'choose-duration.required' => 'Please select duration.',
+            'choose-sem-or-year.required' => 'Please select semester/year.',
+            'choose-sem-or-year-count.required' => 'Please select semester/year count.',
+            'academic-admission-fees.required' => 'Please enter admission fees.',
+            'academic-registration-fees.required' => 'Please enter registration fees.',
+            'academic-semoryearly-fees.required' => 'Please enter semester/year fees.',
+            'academic-total-fees.required' => 'Please enter total fees.',
+        ]);
+
+        $matchData = [
+            'choose_course' => $request['choose-course'],
+            'academic_course_name' => $request['academic-course-name'],
+            'academic_course_short_name' => $request['academic-course-short-name'],
+            'choose_eligibility' => $request['choose-eligibility'],
+            'choose_duration' => $request['choose-duration'],
+            'choose_sem_or_year' => $request['choose-sem-or-year'],
+            'choose_sem_or_year_count' => $request['choose-sem-or-year-count'],
+            'academic_admission_fees' => $request['academic-admission-fees'],
+            'academic_registration_fees' => $request['academic-registration-fees'],
+            'academic_semoryearly_fees' => $request['academic-semoryearly-fees'],
+            'academic_total_fees' => $request['academic-total-fees'],
+        ];
+
+        $result = CreateCourse::create($matchData);
+        if($result){
+            return response()->json([
+                'status' => 200,
+                'message' => 'Course added successfully',
+            ]);
+        }
     }
 }

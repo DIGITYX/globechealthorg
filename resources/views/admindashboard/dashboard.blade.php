@@ -3041,6 +3041,53 @@
                 });
             });
 
+            $(this).on('submit', '#add-course-admin', function(e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "{{ route('add-course-admin') }}",
+                    method: "POST",
+                    data: $(this).serialize(),
+                    success: function(response) {
+                        if (response.status == 200) {
+                            $('.course-add-view .result-course-add').html(`
+                            
+                            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+                                <strong>${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            
+                            `);
+                        }
+                    },
+                    error: function(xhr) {
+                        try {
+                            const response = JSON.parse(xhr.responseText);
+                            let errorMessage = '';
+
+                            if (response.errors) {
+                                errorMessage = Object.values(response.errors).flat().join('<br>');
+                            } else {
+                                errorMessage = response.message || 'Something went wrong.';
+                            }
+
+                            $('.course-add-view .result-course-add').html(`
+                                <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                    <strong>${errorMessage}</strong>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                        } catch (e) {
+                            $('.course-add-view .result-course-add').html(`
+                                <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                    <strong>Unexpected error occurred. Please try again later.</strong>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                        }
+                    }
+                });
+            });
+
         });
     </script>
     @endsection

@@ -1,44 +1,50 @@
 <div class="online-application-from-website-view h-100">
-    <div class="row">
-        <div class="result-of-online-application"></div>
-        @forelse($onlineApplication as $data)
-        <div class="col-md-12 p-2">
-            <div class="card border-0 shadow-sm">
-                <div class="card-body d-flex justify-content-between align-items-center">
-                    <div class="d-flex align-items-center">
-                        <img src="{{ url('storage/app/public'). '/' . $data->online_applicant_profile }}" alt="{{ $data->online_applicant_name }}" style="height: 10vh; width: 10vh;" class="me-3">
-                        <h5 class="card-title fze font-500 text-capitalize main-font me-5">{{ $data->online_applicant_name }}</h5>
-                        <a href="tel:{{ $data->online_applicant_mobile_no }}" class="text-capitalize main-font d-block mb-1 me-2"><i class="fa-solid fa-phone me-2"></i>{{ $data->online_applicant_mobile_no }}</a>
-                        <a href="mailto:{{ $data->online_applicant_email_id }}" class="main-font d-block"><i class="fa-solid fa-envelope-open-text me-2"></i>{{ $data->online_applicant_email_id }}</a>
-                    </div>
+    <table class="table table-bordered table-hover table-striped table-responsive">
+        <thead>
+            <tr>
+                <th scope="col" class="fze font-500 text-capitalize main-font">sl. no.</th>
+                <th scope="col" class="fze font-500 text-capitalize main-font">profile</th>
+                <th scope="col" class="fze font-500 text-capitalize main-font">name</th>
+                <th scope="col" class="fze font-500 text-capitalize main-font">mobile no.</th>
+                <th scope="col" class="fze font-500 text-capitalize main-font">email</th>
+                <th scope="col" class="fze font-500 text-capitalize main-font">action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse($onlineApplication as $data)
+            <tr>
+                <th scope="row">{{ $loop->iteration }}</th>
+                <td>
+                    <img src="{{ url('storage/app/public'). '/' . $data->online_applicant_profile }}" alt="{{ $data->online_applicant_name }}" style="height: 10vh; width: 10vh;">
+                </td>
+                <td>
+                    {{ $data->online_applicant_name }}
+                </td>
+                <td>
+                    <a href="tel:{{ $data->online_applicant_mobile_no }}" class="text-capitalize main-font"><i class="fa-solid fa-phone me-2"></i>{{ $data->online_applicant_mobile_no }}</a>
+                </td>
+                <td>
+                    <a href="mailto:{{ $data->online_applicant_email_id }}" class="main-font d-block"><i class="fa-solid fa-envelope-open-text me-2"></i>{{ $data->online_applicant_email_id }}</a>
+                </td>
+                <td>
                     <div class="d-flex justify-content-between align-items-center">
                         <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal-{{ $data->online_applicant_applicstion_no }}" class="btn btn-outline-info shadow-none no-radius w-100 fze me-2"><i class="fa-solid fa-eye"></i></a>
                         <a href="javascript:void(0)" data-id="{{ $data->id }}" class="btn web-btn-2 shadow-none border-0 no-radius w-100 fze me-2 approved-btn"><i class="fa-solid fa-check"></i></a>
                         <a href="javascript:void(0)" data-id="{{ $data->id }}" data-bs-toggle="modal" data-bs-target="#reject-online-studentmodal" class="btn btn-outline-warning shadow-none no-radius w-100 fze me-2 reject-btn"><i class="fa-solid fa-xmark"></i></a>
                         <a href="javascript:void(0)" data-id="{{ $data->id }}" class="btn btn-outline-danger shadow-none no-radius w-100 fze delete-btn"><i class="fa-solid fa-trash"></i></a>
                     </div>
-                </div>
-            </div>
-        </div>
-        @empty
-        <div class="col-sm-3 p-2">
-            <div class="card border-0 shadow-sm">
-                <div class="card-body">
-                    <h5 class="card-title fze font-500 text-capitalize main-font">student name</h5>
-                    <div class="mb-2">
-                        <a href="tel:+91 9163715179" class="text-capitalize main-font d-block mb-1"><i class="fa-solid fa-phone me-2"></i>+91 9163715179</a>
-                        <a href="mailto:example@gmail.com" class="main-font d-block"><i class="fa-solid fa-envelope-open-text me-2"></i>exampl@gmail.com</a>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <a href="javascript:void(0)" class="btn btn-outline-info shadow-none no-radius w-100 fze me-2"><i class="fa-solid fa-eye"></i></a>
-                        <a href="javascript:void(0)" class="btn web-btn-2 shadow-none border-0 no-radius w-100 fze me-2"><i class="fa-solid fa-check"></i></a>
-                        <a href="javascript:void(0)" class="btn btn-outline-danger shadow-none no-radius w-100 fze"><i class="fa-solid fa-trash"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        @endforelse
-    </div>
+                </td>
+            </tr>
+            @empty
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            @endforelse
+        </tbody>
+    </table>
     @forelse($onlineApplication as $data)
     <div class="modal fade" id="modal-{{ $data->online_applicant_applicstion_no }}" tabindex="-1" aria-labelledby="modal-{{ $data->online_applicant_applicstion_no }}Label" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-xl">

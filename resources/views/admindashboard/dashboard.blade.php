@@ -641,8 +641,11 @@
                                                                         <div class="col-md-6 ps-1">
                                                                             <select id="applicant-course-department" name="applicant-course-department" class="form-select shadow-none main-font fze">
                                                                                 <option value="" class="main-font fze text-capitalize">Choose Department</option>
-                                                                                <option value="example" class="main-font fze text-capitalize">example</option>
-                                                                                <option value="example" class="main-font fze text-capitalize">example</option>
+                                                                                @forelse($allDepartments as $department)
+                                                                                <option value="{{ $department->academic_department_name }}" class="text-capitalize main-font fze">{{ $department->academic_department_name }}</option>
+                                                                                @empty
+                                                                                <option value="" class="text-capitalize main-font fze">no department found</option>
+                                                                                @endforelse
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">

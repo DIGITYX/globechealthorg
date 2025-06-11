@@ -1,1 +1,1 @@
-<div class="course-add h-100"></div>
+<div class="course-add-view h-100"></div>

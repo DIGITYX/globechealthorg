@@ -3314,7 +3314,7 @@
                                     <div class="card border-0 shadow-sm">
                                         <div class="card-body">
                                             <div class="row">
-                                                <div class="row">
+                                                <div class="row mb-2">
                                                     <div class="col">
                                                         <select class="form-select shadow-none text-capitalize main-font fze" id="choose-syllabus-count-year" name="choose-syllabus-count-year">
                                                         </select>

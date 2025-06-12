@@ -3342,8 +3342,11 @@
                                 const type = value.choose_sem_or_year;
                                 const duration = parseInt(value.choose_duration);
                                 const semCount = parseInt(value.choose_sem_or_year_count);
+                                if (type !== 'Semester' && type !== 'Year') {
+                                    return;
+                                }
 
-                                const formCount = type === 'Semester' ? semCount : (type === 'Year' ? duration : 1);
+                                   const formCount = type === 'Semester' ? semCount : duration;
 
                                 for (let formIndex = 1; formIndex <= formCount; formIndex++) {
                                     const buttonsHTML = (formCount === 1) ? `

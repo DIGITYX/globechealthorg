@@ -3328,6 +3328,7 @@
                                 if (i % 10 === 3 && i % 100 !== 13) return 'rd';
                                 return 'th';
                             }
+
                             function addSubjectForm(value) {
                                 const type = value.choose_sem_or_year;
                                 const duration = parseInt(value.choose_duration);
@@ -3415,6 +3416,10 @@
 
                     }
                 });
+            });
+
+            $(this).on('submit', '#add-syllabus-admin', function(e) {
+                e.preventDefault();
             });
 
 

@@ -3313,7 +3313,7 @@
                 });
             });
 
-            $(document).on('input', '#choose-course-yearorsemester', function() {
+            $('#choose-course-yearorsemester').on('input', function() {
                 let val = $(this).val();
                 console.log(val);
                 if (val === "Semester") {
@@ -3326,6 +3326,7 @@
                     `);
                 }
             });
+
 
         });
     </script>

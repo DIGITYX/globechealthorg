@@ -3348,6 +3348,12 @@
                                                     <label for="choose-course-topics" class="form-label text-capitalize main-font fze">topic</label>
                                                     <textarea class="form-control main-font fze shadow-none" id="choose-course-topics" name="choose-course-topics" style="height: 150px;"></textarea>
                                                 </div>
+                                                <div class="col-md-6 pe-1">
+                                                    <button class="btn btn-success shadow-none border-0 w-100">add subject</button>
+                                                </div>
+                                                <div class="col-md-6 ps-1">
+                                                    <button class="btn btn-danger shadow-none border-0 w-100">remove subject</button>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -3355,9 +3361,9 @@
 
                                 $('#add-syllabus-admin .choose-syllabus-details').append(commonFormHTML);
 
-                                let duration = parseInt(value.choose_duration); 
-                                let semOrYearCount = parseInt(value.choose_sem_or_year_count); 
-                                let type = value.choose_sem_or_year; 
+                                let duration = parseInt(value.choose_duration);
+                                let semOrYearCount = parseInt(value.choose_sem_or_year_count);
+                                let type = value.choose_sem_or_year;
 
                                 if (!isNaN(duration)) {
                                     let yearOptions = '<option value="">Choose Year</option>';

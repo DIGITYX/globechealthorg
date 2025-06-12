@@ -1312,6 +1312,29 @@ class AdminController extends Controller
         return redirect()->back()->with('message', 'Syllabus added successfully.');
     }
 
+    private function generateStrongPassword($length = 8)
+    {
+        $upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $lower = 'abcdefghijklmnopqrstuvwxyz';
+        $numbers = '0123456789';
+        $special = '@$!%*#?&';
+
+        $password = [
+            $upper[random_int(0, strlen($upper) - 1)],
+            $lower[random_int(0, strlen($lower) - 1)],
+            $numbers[random_int(0, strlen($numbers) - 1)],
+            $special[random_int(0, strlen($special) - 1)],
+        ];
+
+        $all = $upper . $lower . $numbers . $special;
+        for ($i = 4; $i < $length; $i++) {
+            $password[] = $all[random_int(0, strlen($all) - 1)];
+        }
+        shuffle($password);
+
+        return implode('', $password);
+    }
+
     public function Addinstitute(Request $request)
     {
         $request->validate([
@@ -1335,6 +1358,7 @@ class AdminController extends Controller
             'institute_email' => $request['institute-email'],
             'institute_date' => $request['institute-date'],
             'institute_end_date' => $request['institute-end-date'],
+            'password' => $this->generateStrongPassword(8)
         ];
 
         $result = AddInstitute::create($matchData);

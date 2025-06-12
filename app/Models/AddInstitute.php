@@ -15,5 +15,6 @@ class AddInstitute extends Model
         'institute_email',
         'institute_date',
         'institute_end_date',
+        'password'
     ];
 }

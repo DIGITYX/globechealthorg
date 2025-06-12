@@ -3406,6 +3406,8 @@
                                         let label = `${i}${getOrdinalSuffix(i)} Semester`;
                                         $semesterSelect.append(`<option value="${label}">${label}</option>`);
                                     }
+                                }else if(type === 'Default') {
+                                    
                                 }
 
                                 $('#add-syllabus-admin .choose-syllabus-details').append($form);

@@ -3413,12 +3413,18 @@
                                     const $semesterSelect = $form.find('.choose-semester');
 
                                     // ✅ Populate Year options safely
-                                    if (type === 'Year') {
+                                    if (type === 'Year' && !isNaN(duration) && duration > 0) {
                                         for (let i = 1; i <= duration; i++) {
                                             const label = `${i}${getOrdinalSuffix(i)} Year`;
                                             $yearSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
                                         }
+                                    } else {
+                                        console.warn("Invalid duration or type is not 'Year':", {
+                                            type,
+                                            duration
+                                        });
                                     }
+
 
                                     // ✅ Populate Semester options
                                     if (type === 'Semester' && !isNaN(semCount) && semCount > 0) {

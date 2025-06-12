@@ -1308,6 +1308,6 @@ class AdminController extends Controller
         }
 
 
-        return redirect()->back()->with('success', 'Syllabus added successfully.');
+        return redirect()->back()->with('message', 'Syllabus added successfully.');
     }
 }

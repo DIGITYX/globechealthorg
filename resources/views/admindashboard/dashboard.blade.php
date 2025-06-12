@@ -3486,11 +3486,11 @@
                     data: $(this).serialize(),
                     success: function(response) {
                         $('.result-institute-add').html(`
-            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
-                <strong>${response.message || 'Institute added successfully!'}</strong>
-                <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        `);
+                            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+                                <strong>${response.message || 'Institute added successfully!'}</strong>
+                                <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        `);
                         form.trigger('reset');
                     },
                     error: function(xhr) {

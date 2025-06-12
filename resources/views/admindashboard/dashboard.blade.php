@@ -3412,7 +3412,7 @@
                                     const $semesterSelect = $form.find('.choose-semester');
 
                                     // Populate Year options if not in months
-                                    if (type === 'Year' && duration && !isDurationInMonths) {
+                                    if (type === 'Year' && duration) {
                                         for (let i = 1; i <= duration; i++) {
                                             const label = `${i}${getOrdinalSuffix(i)} Year`;
                                             $yearSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);

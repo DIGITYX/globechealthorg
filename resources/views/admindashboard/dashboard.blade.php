@@ -3334,114 +3334,115 @@
                             });
 
                             function addSubjectForm(value) {
-    const type = value.choose_sem_or_year;
-    const durationStr = value.choose_duration;
+                                const type = value.choose_sem_or_year;
+                                const durationStr = value.choose_duration;
 
-    // ✅ Safely parse number from duration string like "3 Years"
-    const isDurationInMonths = typeof durationStr === 'string' && durationStr.toLowerCase().includes('month');
-    const duration = isDurationInMonths ? null : parseInt(durationStr.match(/\d+/)?.[0] || "0", 10);
+                                // ✅ Safely parse number from duration string like "3 Years"
+                                const isDurationInMonths = typeof durationStr === 'string' && durationStr.toLowerCase().includes('months');
+                                const duration = isDurationInMonths ? null : parseInt(durationStr.match(/\d+/)?.[0] || "0", 10);
 
-    const semCount = parseInt(value.choose_sem_or_year_count || "0", 10);
-    const formCount = type === 'Semester' ? semCount : (type === 'Year' ? duration : 1);
+                                const semCount = parseInt(value.choose_sem_or_year_count || "0", 10);
+                                const formCount = type === 'Semester' ? semCount : (type === 'Year' ? duration : 1);
 
-    for (let formIndex = 1; formIndex <= formCount; formIndex++) {
-        const buttonsHTML = (formCount === 1) ? `
-            <div class="col-md-6 pe-1">
-                <button type="button" class="btn btn-success shadow-none border-0 fze text-capitalize w-100 add-subject-btn">Add Subject</button>
-            </div>
-            <div class="col-md-6 ps-1">
-                <button type="button" class="btn btn-danger shadow-none border-0 fze text-capitalize w-100 remove-subject-btn">Remove Subject</button>
-            </div>
-        ` : '';
+                                for (let formIndex = 1; formIndex <= formCount; formIndex++) {
+                                    const buttonsHTML = (formCount === 1) ? `
+                                    <div class="col-md-6 pe-1">
+                                        <button type="button" class="btn btn-success shadow-none border-0 fze text-capitalize w-100 add-subject-btn">Add Subject</button>
+                                    </div>
+                                    <div class="col-md-6 ps-1">
+                                        <button type="button" class="btn btn-danger shadow-none border-0 fze text-capitalize w-100 remove-subject-btn">Remove Subject</button>
+                                    </div>
+                                ` : '';
 
-        const formHTML = `
-            <div class="card border-0 shadow-sm mb-3 subject-form">
-                <div class="card-body">
-                    <div class="row">
-                        <div class="row mb-2">
-                            <div class="col pe-2">
-                                <select class="form-select shadow-none text-capitalize main-font fze choose-year" name="syllbus-choose-year[]">
-                                    <option value="">Choose Year</option>
-                                </select>
-                            </div>
-                            <div class="col">
-                                <select class="form-select shadow-none text-capitalize main-font fze choose-semester" name="syllabus-choose-semester[]">
-                                    <option value="">Choose Semester</option>
-                                </select>
-                            </div>                                                 
-                        </div>
-                        <div class="col-md-12 mb-2">
-                            <label class="form-label text-capitalize main-font fze">Subject Name</label>
-                            <input type="text" class="form-control main-font fze shadow-none" name="syllabus-subject-name[]" placeholder="Enter Subject Name">
-                        </div>
-                        <div class="col-md-6 mb-2 pe-1">
-                            <label class="form-label text-capitalize main-font fze">Theory Max Marks</label>
-                            <input type="text" class="form-control main-font fze shadow-none" name="syllabus-theory-max-marks[]" placeholder="Enter Theory Max Marks">
-                        </div>
-                        <div class="col-md-6 mb-2 ps-1">
-                            <label class="form-label text-capitalize main-font fze">Theory Max Hours</label>
-                            <input type="text" class="form-control main-font fze shadow-none" name="syllabus-theory-max-hours[]" placeholder="Enter Theory Max Hours">
-                        </div>
-                        <div class="col-md-6 mb-2 pe-1">
-                            <label class="form-label text-capitalize main-font fze">Practical Max Marks</label>
-                            <input type="text" class="form-control main-font fze shadow-none" name="syllabus-practical-max-marks[]" placeholder="Enter Practical Max Marks">
-                        </div>
-                        <div class="col-md-6 mb-2 ps-1">
-                            <label class="form-label text-capitalize main-font fze">Practical Max Hours</label>
-                            <input type="text" class="form-control main-font fze shadow-none" name="syllabus-practical-max-hours[]" placeholder="Enter Practical Max Hours">
-                        </div>
-                        <div class="col-md-12 mb-2">
-                            <label class="form-label text-capitalize main-font fze">Topic</label>
-                            <textarea class="form-control main-font fze shadow-none" style="height: 150px;" name="syllabus-topic[]" placeholder="Enter Syllabus Topic"></textarea>
-                        </div>
-                        ${buttonsHTML}
-                    </div>
-                </div>
-            </div>
-        `;
+                                    const formHTML = `
+                                            <div class="card border-0 shadow-sm mb-3 subject-form">
+                                                <div class="card-body">
+                                                    <div class="row">
+                                                        <div class="row mb-2">
+                                                            <div class="col pe-2">
+                                                                <select class="form-select shadow-none text-capitalize main-font fze choose-year" name="syllbus-choose-year[]">
+                                                                    <option value="">Choose Year</option>
+                                                                </select>
+                                                            </div>
+                                                            <div class="col">
+                                                                <select class="form-select shadow-none text-capitalize main-font fze choose-semester" name="syllabus-choose-semester[]">
+                                                                    <option value="">Choose Semester</option>
+                                                                </select>
+                                                            </div>                                                 
+                                                        </div>
+                                                        <div class="col-md-12 mb-2">
+                                                            <label class="form-label text-capitalize main-font fze">Subject Name</label>
+                                                            <input type="text" class="form-control main-font fze shadow-none" name="syllabus-subject-name[]" placeholder="Enter Subject Name">
+                                                        </div>
+                                                        <div class="col-md-6 mb-2 pe-1">
+                                                            <label class="form-label text-capitalize main-font fze">Theory Max Marks</label>
+                                                            <input type="text" class="form-control main-font fze shadow-none" name="syllabus-theory-max-marks[]" placeholder="Enter Theory Max Marks">
+                                                        </div>
+                                                        <div class="col-md-6 mb-2 ps-1">
+                                                            <label class="form-label text-capitalize main-font fze">Theory Max Hours</label>
+                                                            <input type="text" class="form-control main-font fze shadow-none" name="syllabus-theory-max-hours[]" placeholder="Enter Theory Max Hours">
+                                                        </div>
+                                                        <div class="col-md-6 mb-2 pe-1">
+                                                            <label class="form-label text-capitalize main-font fze">Practical Max Marks</label>
+                                                            <input type="text" class="form-control main-font fze shadow-none" name="syllabus-practical-max-marks[]" placeholder="Enter Practical Max Marks">
+                                                        </div>
+                                                        <div class="col-md-6 mb-2 ps-1">
+                                                            <label class="form-label text-capitalize main-font fze">Practical Max Hours</label>
+                                                            <input type="text" class="form-control main-font fze shadow-none" name="syllabus-practical-max-hours[]" placeholder="Enter Practical Max Hours">
+                                                        </div>
+                                                        <div class="col-md-12 mb-2">
+                                                            <label class="form-label text-capitalize main-font fze">Topic</label>
+                                                            <textarea class="form-control main-font fze shadow-none" style="height: 150px;" name="syllabus-topic[]" placeholder="Enter Syllabus Topic"></textarea>
+                                                        </div>
+                                                        ${buttonsHTML}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        `;
 
-        const $form = $(formHTML);
-        const $yearSelect = $form.find('.choose-year');
-        const $semesterSelect = $form.find('.choose-semester');
+                                    const $form = $(formHTML);
+                                    const $yearSelect = $form.find('.choose-year');
+                                    const $semesterSelect = $form.find('.choose-semester');
 
-        // ✅ Populate Year options safely
-        if (type === 'Year' && !isNaN(duration) && duration > 0) {
-            for (let i = 1; i <= duration; i++) {
-                const label = `${i}${getOrdinalSuffix(i)} Year`;
-                $yearSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
-            }
-        }
+                                    // ✅ Populate Year options safely
+                                    if (type === 'Year' && !isNaN(duration) && duration > 0) {
+                                        for (let i = 1; i <= duration; i++) {
+                                            const label = `${i}${getOrdinalSuffix(i)} Year`;
+                                            $yearSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
+                                        }
+                                    }
 
-        // ✅ Populate Semester options
-        if (type === 'Semester' && !isNaN(semCount) && semCount > 0) {
-            for (let i = 1; i <= semCount; i++) {
-                const label = `${i}${getOrdinalSuffix(i)} Semester`;
-                $semesterSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
-            }
-        }
+                                    // ✅ Populate Semester options
+                                    if (type === 'Semester' && !isNaN(semCount) && semCount > 0) {
+                                        for (let i = 1; i <= semCount; i++) {
+                                            const label = `${i}${getOrdinalSuffix(i)} Semester`;
+                                            $semesterSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
+                                        }
+                                    }
 
-        // ✅ Hide irrelevant dropdowns
-        if (isDurationInMonths) {
-            $yearSelect.closest('.col').hide(); // hide year
-        } else if (type === 'Year') {
-            $semesterSelect.closest('.col').hide(); // hide semester
-        } else if (type !== 'Semester') {
-            $semesterSelect.closest('.col').hide();
-            $yearSelect.closest('.col').hide();
-        }
+                                    // ✅ Hide irrelevant dropdowns
+                                    if (isDurationInMonths) {
+                                        $yearSelect.closest('.col').hide(); // hide year
+                                    } else if (type === 'Year') {
+                                        $semesterSelect.closest('.col').hide(); // hide semester
+                                    } else if (type !== 'Semester') {
+                                        $semesterSelect.closest('.col').hide();
+                                        $yearSelect.closest('.col').hide();
+                                    }
 
-        $('#add-syllabus-admin .choose-syllabus-details').append($form);
-    }
-}
+                                    $('#add-syllabus-admin .choose-syllabus-details').append($form);
+                                }
+                            }
 
-// Utility: Get ordinal suffix like "1st", "2nd", etc.
-function getOrdinalSuffix(i) {
-    const j = i % 10, k = i % 100;
-    if (j === 1 && k !== 11) return "st";
-    if (j === 2 && k !== 12) return "nd";
-    if (j === 3 && k !== 13) return "rd";
-    return "th";
-}
+                            // Utility: Get ordinal suffix like "1st", "2nd", etc.
+                            function getOrdinalSuffix(i) {
+                                const j = i % 10,
+                                    k = i % 100;
+                                if (j === 1 && k !== 11) return "st";
+                                if (j === 2 && k !== 12) return "nd";
+                                if (j === 3 && k !== 13) return "rd";
+                                return "th";
+                            }
 
 
 

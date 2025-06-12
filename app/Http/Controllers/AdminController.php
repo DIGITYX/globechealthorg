@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AddInstitute;
 use App\Models\BlogsContent;
 use App\Models\CampusContents;
 use App\Models\CourseContent;
@@ -1311,13 +1312,14 @@ class AdminController extends Controller
         return redirect()->back()->with('message', 'Syllabus added successfully.');
     }
 
-    public function Addinstitute(Request $request){
+    public function Addinstitute(Request $request)
+    {
         $request->validate([
             'institute-name' => 'required|string',
             'institute-email' => 'required|email',
             'institute-date' => 'required|date',
             'institute-end-date' => 'required|date|after:institute-date',
-        ],[
+        ], [
             'institute-name.required' => 'Please enter institute name',
             'institute-email.required' => 'Please enter institute email',
             'institute-email.email' => 'Please enter valid email',
@@ -1327,5 +1329,25 @@ class AdminController extends Controller
             'institute-end-date.date' => 'Please enter valid date',
             'institute-end-date.after' => 'Please enter valid date',
         ]);
+
+        $matchData = [
+            'institute_name' => $request['institute-name'],
+            'institute_email' => $request['institute-email'],
+            'institute_date' => $request['institute-date'],
+            'institute_end_date' => $request['institute-end-date'],
+        ];
+
+        $result = AddInstitute::create($matchData);
+        if ($result) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Institute added successfully',
+            ]);
+        } else {
+            return response()->json([
+                'status' => 500,
+                'message' => 'Something Went Wrong!',
+            ]);
+        }
     }
 }

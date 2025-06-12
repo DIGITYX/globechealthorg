@@ -3366,40 +3366,40 @@
                                             <div class="card-body">
                                                 <div class="row">
                                                     <div class="row mb-2">
-                                                        <div class="col">
-                                                            <select class="form-select shadow-none text-capitalize main-font fze choose-year">
+                                                        <div class="col pe-2">
+                                                            <select class="form-select shadow-none text-capitalize main-font fze choose-year" name="syllbus-choose-year[]">
                                                                 <option value="">Choose Year</option>
                                                             </select>
                                                         </div>
-                                                        <div class="col ps-2">
-                                                            <select class="form-select shadow-none text-capitalize main-font fze choose-semester">
+                                                        <div class="col">
+                                                            <select class="form-select shadow-none text-capitalize main-font fze choose-semester" name="syllabus-choose-semester[]">
                                                                 <option value="">Choose Semester</option>
                                                             </select>
                                                         </div>                                                 
                                                     </div>
                                                     <div class="col-md-12 mb-2">
                                                         <label class="form-label text-capitalize main-font fze">Subject Name</label>
-                                                        <input type="text" class="form-control main-font fze shadow-none">
+                                                        <input type="text" class="form-control main-font fze shadow-none" name="syllabus-subject-name[]" placeholder="Enter Subject Name">
                                                     </div>
                                                     <div class="col-md-6 mb-2 pe-1">
                                                         <label class="form-label text-capitalize main-font fze">Theory Max Marks</label>
-                                                        <input type="text" class="form-control main-font fze shadow-none">
+                                                        <input type="text" class="form-control main-font fze shadow-none" name="syllabus-theory-max-marks[]" placeholder="Enter Theory Max Marks">
                                                     </div>
                                                     <div class="col-md-6 mb-2 ps-1">
                                                         <label class="form-label text-capitalize main-font fze">Theory Max Hours</label>
-                                                        <input type="text" class="form-control main-font fze shadow-none">
+                                                        <input type="text" class="form-control main-font fze shadow-none" name="syllabus-theory-max-hours[]" placeholder="Enter Theory Max Hours">
                                                     </div>
                                                     <div class="col-md-6 mb-2 pe-1">
                                                         <label class="form-label text-capitalize main-font fze">Practical Max Marks</label>
-                                                        <input type="text" class="form-control main-font fze shadow-none">
+                                                        <input type="text" class="form-control main-font fze shadow-none" name="syllabus-practical-max-marks[]" placeholder="Enter Practical Max Marks">
                                                     </div>
                                                     <div class="col-md-6 mb-2 ps-1">
                                                         <label class="form-label text-capitalize main-font fze">Practical Max Hours</label>
-                                                        <input type="text" class="form-control main-font fze shadow-none">
+                                                        <input type="text" class="form-control main-font fze shadow-none" name="syllabus-practical-max-hours[]" placeholder="Enter Practical Max Hours">
                                                     </div>
                                                     <div class="col-md-12 mb-2">
                                                         <label class="form-label text-capitalize main-font fze">Topic</label>
-                                                        <textarea class="form-control main-font fze shadow-none" style="height: 150px;"></textarea>
+                                                        <textarea class="form-control main-font fze shadow-none" style="height: 150px;" name="syllabus-topic[]" placeholder="Enter Syllabus Topic"></textarea>
                                                     </div>
                                                     ${buttonsHTML}
                                                 </div>

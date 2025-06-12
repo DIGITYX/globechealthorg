@@ -3349,6 +3349,20 @@
                                                 </select>
                                             </div>
                                         </div>`;
+                                }else{
+                                    yearSemesterHTML = `
+                                        <div class="row mb-2">
+                                            <div class="col">
+                                                <select class="form-select shadow-none text-capitalize main-font fze choose-year">
+                                                    <option value="">Choose Year</option>
+                                                </select>
+                                            </div>
+                                            <div class="col ps-2">
+                                                <select class="form-select shadow-none text-capitalize main-font fze choose-semester">
+                                                    <option value="">Choose Semester</option>
+                                                </select>
+                                            </div>
+                                        </div>`;
                                 }
 
                                 let formHTML = `
@@ -3400,7 +3414,7 @@
                                         let label = `${i}${getOrdinalSuffix(i)} Year`;
                                         $yearSelect.append(`<option value="${label}">${label}</option>`);
                                     }
-                                    $semesterSelect.closest('.col').hide(); // Hide semester if year
+                                    $semesterSelect.closest('.col').hide();
                                 } else if (type === 'Semester' && !isNaN(semCount)) {
                                     for (let i = 1; i <= semCount; i++) {
                                         let label = `${i}${getOrdinalSuffix(i)} Semester`;

@@ -3315,6 +3315,7 @@
 
             $(this).on('input', '#choose-course-yearorsemester', function() {
                 let val = $(this).val();
+                console.log(val);
                 if (val == "Semester") {
                     $('#add-syllabus-admin .choose-syllabus-details').append(`
                 

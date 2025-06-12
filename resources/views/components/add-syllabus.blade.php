@@ -33,7 +33,7 @@
                         <option value="">Choose Year</option>
                         <option value="1st Year">1st Year</option>
                     </select>
-                    <div class="row">
+                    <div class="row mt-3">
                         <div class="col-md-12 mb-2">
                             <label for="choose-course-subject-name" class="form-label text-capitalize main-font fze">subject name</label>
                             <input type="text" class="form-control main-font fze shadow-none" id="choose-course-subject-name" name="choose-course-subject-name">

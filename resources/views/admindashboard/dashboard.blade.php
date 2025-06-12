@@ -3344,7 +3344,7 @@
 
                             function addSubjectForm(value) {
                                 const type = value.choose_sem_or_year;
-                                const durationStr = value.choose_duration; // e.g. "18 months" or "4"
+                                const durationStr = value.choose_duration;
                                 const duration = parseInt(durationStr);
                                 const semCount = parseInt(value.choose_sem_or_year_count);
                                 const isDurationInMonths = typeof durationStr === 'string' && durationStr.toLowerCase().includes('month');
@@ -3352,6 +3352,14 @@
                                 const formCount = type === 'Semester' ? semCount : (type === 'Year' ? duration : 1);
 
                                 for (let formIndex = 1; formIndex <= formCount; formIndex++) {
+                                    const buttonsHTML = (formCount === 1) ? `
+                                        <div class="col-md-6 pe-1">
+                                            <button type="button" class="btn btn-success shadow-none border-0 fze text-capitalize w-100 add-subject-btn">Add Subject</button>
+                                        </div>
+                                        <div class="col-md-6 ps-1">
+                                            <button type="button" class="btn btn-danger shadow-none border-0 fze text-capitalize w-100 remove-subject-btn">Remove Subject</button>
+                                        </div>
+                                    ` : '';
 
                                     let formHTML = `
                                         <div class="card border-0 shadow-sm mb-3 subject-form">
@@ -3393,6 +3401,7 @@
                                                         <label class="form-label text-capitalize main-font fze">Topic</label>
                                                         <textarea class="form-control main-font fze shadow-none" style="height: 150px;"></textarea>
                                                     </div>
+                                                    ${buttonsHTML}
                                                 </div>
                                             </div>
                                         </div>
@@ -3401,14 +3410,12 @@
                                     const $form = $(formHTML);
                                     const $yearSelect = $form.find('.choose-year');
                                     const $semesterSelect = $form.find('.choose-semester');
-
                                     if (type === 'Year' && !isNaN(duration) && !isDurationInMonths) {
                                         for (let i = 1; i <= duration; i++) {
                                             const label = `${i}${getOrdinalSuffix(i)} Year`;
                                             $yearSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
                                         }
                                     }
-
                                     if (type === 'Semester' && !isNaN(semCount)) {
                                         for (let i = 1; i <= semCount; i++) {
                                             const label = `${i}${getOrdinalSuffix(i)} Semester`;

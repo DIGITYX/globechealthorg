@@ -3312,11 +3312,17 @@
                                     $('#add-syllabus-admin .choose-syllabus-details').append(`
                                         <div class="card border-0 shadow-sm">
                                             <div class="card-body">
-                                                <select class="form-select shadow-none text-capitalize main-font fze">
-                                                    <option value="">Choose Semester</option>
-                                                    <option value="1st Semester">1st Semester</option>
-                                                </select>
-                                                <div class="row mt-3">
+                                                <div class="row">
+                                                    <div class="col-md-6 pe-1">
+                                                        <select class="form-select shadow-none text-capitalize main-font fze" id="choose-syllabus-count-year" name="choose-syllabus-count-year">
+                                                            
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-6 pe-1">
+                                                        <select class="form-select shadow-none text-capitalize main-font fze" id="choose-syllabus-count-semester" name="choose-syllabus-count-semester">
+                                                            
+                                                        </select>
+                                                    </div>
                                                     <div class="col-md-12 mb-2">
                                                         <label for="choose-course-subject-name" class="form-label text-capitalize main-font fze">subject name</label>
                                                         <input type="text" class="form-control main-font fze shadow-none" id="choose-course-subject-name" name="choose-course-subject-name">
@@ -3345,6 +3351,39 @@
                                             </div>
                                         </div>
                                     `);
+                                    let duration = value.choose_duration;
+                                    let semester = value.choose_sem_or_year_count;
+                                    let semestercount = parseInt(semester);
+                                    let yearCount = parseInt(duration);
+
+                                    if (!isNaN(yearCount)) {
+                                        let options = '<option value="">Choose Year</option>';
+
+                                        for (let i = 1; i <= yearCount; i++) {
+                                            let label = `${i}${getOrdinalSuffix(i)} Year`;
+                                            options += `<option value="${label}">${label}</option>`;
+                                        }
+
+                                        $('#choose-syllabus-count-year').append(options);
+                                    }
+
+                                    if (!isNaN(semestercount)) {
+                                        let options = '<option value="">Choose Semester</option>';
+
+                                        for (let i = 1; i <= semestercount; i++) {
+                                            let label = `${i}${getOrdinalSuffix(i)} Semester`;
+                                            options += `<option value="${label}">${label}</option>`;
+                                        }
+
+                                        $('#choose-syllabus-count-semester').append(options);
+                                    }
+
+                                    function getOrdinalSuffix(i) {
+                                        if (i % 10 === 1 && i % 100 !== 11) return 'st';
+                                        if (i % 10 === 2 && i % 100 !== 12) return 'nd';
+                                        if (i % 10 === 3 && i % 100 !== 13) return 'rd';
+                                        return 'th';
+                                    }
                                 } else if (value.choose_sem_or_year === 'Year') {
                                     $('#add-syllabus-admin .choose-syllabus-details').append(`
                                         <div class="card border-0 shadow-sm">
@@ -3421,8 +3460,6 @@
                                         if (i % 10 === 3 && i % 100 !== 13) return 'rd';
                                         return 'th';
                                     }
-
-
                                 } else {
                                     $('#add-syllabus-admin .choose-syllabus-details').append(`
                                         <div class="card border-0 shadow-sm">

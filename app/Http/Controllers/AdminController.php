@@ -1239,6 +1239,7 @@ class AdminController extends Controller
             ]);
         }
     }
+
     public function DurationFetch(Request $request)
     {
         $request->validate([
@@ -1259,5 +1260,11 @@ class AdminController extends Controller
                 'message' => 'No Course Found!'
             ]);
         }
+    }
+
+    public function AddSyllabus(Request $request){
+        $request->validate([
+            
+        ]);
     }
 }

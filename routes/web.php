@@ -63,6 +63,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('delete-department', 'DeleteDepartment')->name('delete-department');
         Route::post('course-fetch', 'CourseFetch')->name('course-fetch');
         Route::post('duration-fetch', 'DurationFetch')->name('duration-fetch');
+        Route::post('add-syllabus', 'AddSyllabus')->name('add-syllabus');
     });
 });
 

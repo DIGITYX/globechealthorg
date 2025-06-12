@@ -3442,6 +3442,20 @@
 
             $(this).on('submit', '#add-syllabus-admin', function(e) {
                 e.preventDefault();
+                $.ajax({
+                    url: "{{ route('add-syllabus') }}",
+                    method: 'POST',
+                    data: $(this).serialize(),
+                    success: function(response) {
+                        $(document).find('.show-result-of-syllabus').html(`
+                        <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+                            <strong>${response.message}</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        `);
+                    }
+
+                });
             });
 
 

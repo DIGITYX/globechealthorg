@@ -1,6 +1,7 @@
 <div class="add-syllabus-view h-100">
     <form id="add-syllabus-admin">
         @csrf
+        <div class="show-result-of-syllabus"></div>
         <div class="mb-3">
             <select class="form-select shadow-none text-capitalize main-font fze" id="choose-syllabus-department" name="choose-syllabus-department">
                 <option value="">Choose Department</option>

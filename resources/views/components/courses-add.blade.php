@@ -45,7 +45,6 @@
                     <option value="" class="text-capitalize main-font fze">Choose Semester or Year</option>
                     <option value="Semester" class="web-font-2 font-500 fze">Semester</option>
                     <option value="Year" class="web-font-2 font-500 fze">Year</option>
-                    <option value="Default" class="web-font-2 font-500 fze">Default</option>
                 </select>
             </div>
             <div class="col-md-6 mb-2 ps-1">

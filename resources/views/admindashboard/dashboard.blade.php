@@ -3345,9 +3345,9 @@
                             function addSubjectForm(value) {
                                 const type = value.choose_sem_or_year;
                                 const durationStr = value.choose_duration;
-                                const duration = parseInt(durationStr);
-                                const semCount = parseInt(value.choose_sem_or_year_count);
                                 const isDurationInMonths = typeof durationStr === 'string' && durationStr.toLowerCase().includes('month');
+                                const duration = isDurationInMonths ? null : parseInt(durationStr);
+                                const semCount = parseInt(value.choose_sem_or_year_count);
 
                                 const formCount = type === 'Semester' ? semCount : (type === 'Year' ? duration : 1);
 
@@ -3410,12 +3410,16 @@
                                     const $form = $(formHTML);
                                     const $yearSelect = $form.find('.choose-year');
                                     const $semesterSelect = $form.find('.choose-semester');
-                                    if (type === 'Year' && !isNaN(duration) && !isDurationInMonths) {
+
+                                    // Populate Year options if not in months
+                                    if (type === 'Year' && duration && !isDurationInMonths) {
                                         for (let i = 1; i <= duration; i++) {
                                             const label = `${i}${getOrdinalSuffix(i)} Year`;
                                             $yearSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
                                         }
                                     }
+
+                                    // Populate Semester options
                                     if (type === 'Semester' && !isNaN(semCount)) {
                                         for (let i = 1; i <= semCount; i++) {
                                             const label = `${i}${getOrdinalSuffix(i)} Semester`;
@@ -3423,8 +3427,9 @@
                                         }
                                     }
 
+                                    // Hide dropdowns conditionally
                                     if (isDurationInMonths) {
-                                        $yearSelect.closest('.col').hide();
+                                        $yearSelect.closest('.col').hide(); // Hide year if duration is in months
                                     } else if (type === 'Year') {
                                         $semesterSelect.closest('.col').hide();
                                     } else if (type !== 'Semester') {
@@ -3435,6 +3440,17 @@
                                     $('#add-syllabus-admin .choose-syllabus-details').append($form);
                                 }
                             }
+
+                            // Utility: Get ordinal suffix like "1st", "2nd", etc.
+                            function getOrdinalSuffix(i) {
+                                const j = i % 10,
+                                    k = i % 100;
+                                if (j == 1 && k != 11) return "st";
+                                if (j == 2 && k != 12) return "nd";
+                                if (j == 3 && k != 13) return "rd";
+                                return "th";
+                            }
+
                         }
                     }
                 });

@@ -16,6 +16,7 @@ use App\Models\studentacademicdetails;
 use App\Models\StudentAcademicPgDetails;
 use App\Models\StudentOnlinePayment;
 use App\Models\StudentPersonalDetails;
+use App\Models\Syllabus;
 use App\Models\YoutubeContent;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -1262,9 +1263,51 @@ class AdminController extends Controller
         }
     }
 
-    public function AddSyllabus(Request $request){
-        $request->validate([
-            
+    public function AddSyllabus(Request $request)
+    {
+        $validated = $request->validate([
+            'choose-syllabus-department' => 'required|string',
+            'choose-syllabus-course' => 'required|string',
+            'syllbus-choose-year' => 'array',
+            'syllbus-choose-year.*' => 'nullable|string',
+            'syllabus-choose-semester' => 'array',
+            'syllabus-choose-semester.*' => 'nullable|string',
+            'syllabus-subject-name' => 'required|array',
+            'syllabus-subject-name.*' => 'required|string',
+            'syllabus-theory-max-marks' => 'required|array',
+            'syllabus-theory-max-marks.*' => 'required|numeric',
+            'syllabus-theory-max-hours' => 'required|array',
+            'syllabus-theory-max-hours.*' => 'required|numeric',
+            'syllabus-practical-max-marks' => 'required|array',
+            'syllabus-practical-max-marks.*' => 'required|numeric',
+            'syllabus-practical-max-hours' => 'required|array',
+            'syllabus-practical-max-hours.*' => 'required|numeric',
+            'syllabus-topic' => 'required|array',
+            'syllabus-topic.*' => 'nullable|string',
         ]);
+
+        $count = count($validated['syllabus-subject-name']);
+
+        for ($i = 0; $i < $count; $i++) {
+            Syllabus::updateOrCreate(
+                [
+                    'department' => $validated['choose-syllabus-department'],
+                    'course' => $validated['choose-syllabus-course'],
+                    'year' => $validated['syllbus-choose-year'][$i] ?? null,
+                    'semester' => $validated['syllabus-choose-semester'][$i] ?? null,
+                ],
+                [
+                    'subject_name' => $validated['syllabus-subject-name'][$i],
+                    'theory_max_marks' => $validated['syllabus-theory-max-marks'][$i],
+                    'theory_max_hours' => $validated['syllabus-theory-max-hours'][$i],
+                    'practical_max_marks' => $validated['syllabus-practical-max-marks'][$i],
+                    'practical_max_hours' => $validated['syllabus-practical-max-hours'][$i],
+                    'topic' => $validated['syllabus-topic'][$i],
+                ]
+            );
+        }
+
+
+        return redirect()->back()->with('success', 'Syllabus added successfully.');
     }
 }

@@ -3349,9 +3349,8 @@
                                     $('#add-syllabus-admin .choose-syllabus-details').append(`
                                         <div class="card border-0 shadow-sm">
                                             <div class="card-body">
-                                                <select class="form-select shadow-none text-capitalize main-font fze">
-                                                    <option value="">Choose Year</option>
-                                                    <option value="1st Year">1st Year</option>
+                                                <select class="form-select shadow-none text-capitalize main-font fze" id="choose-syllabus-count-year" name="choose-syllabus-count-year">
+                                                    
                                                 </select>
                                                 <div class="row mt-3">
                                                     <div class="col-md-12 mb-2">
@@ -3382,6 +3381,15 @@
                                             </div>
                                         </div>
                                     `);
+                                    if (value.choose_duration === "4 Years") {
+                                        $('#choose-syllabus-count-year').append(`
+                                            <option value="">Choose Semester</option>
+                                            <option value="1st Year">1st Year</option>
+                                            <option value="2nd Year">2nd Year</option>
+                                            <option value="3rd Year">3rd Year</option>
+                                            <option value="4th Year">4th Year</option>
+                                        `);
+                                    }
                                 } else {
                                     $('#add-syllabus-admin .choose-syllabus-details').append(`
                                         <div class="card border-0 shadow-sm">

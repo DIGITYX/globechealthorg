@@ -3313,21 +3313,20 @@
                 });
             });
 
-            $(this).on('input', '#choose-course-yearorsemester', function() {
+            $(document).on('input', '#choose-course-yearorsemester', function() {
                 let val = $(this).val();
                 console.log(val);
-                if (val == "Semester") {
+                if (val === "Semester") {
                     $('#add-syllabus-admin .choose-syllabus-details').append(`
-                
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body">
-                        <p>semester</p>
-                        </div>                
-                    </div>
-
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <p>semester</p>
+                            </div>                
+                        </div>
                     `);
                 }
             });
+
         });
     </script>
     @endsection

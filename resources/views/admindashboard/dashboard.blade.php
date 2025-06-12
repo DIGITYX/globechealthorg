@@ -3479,6 +3479,7 @@
 
             $(this).on('submit', '#add-institute', function(e){
                 e.preventDefault();
+                let form = $(this);
                 $.ajax({
                     url: "{{ route('add-institute') }}",
                     method: 'POST',
@@ -3490,6 +3491,7 @@
                             <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                         `);
+                        form.trigger('reset');
                     }
 
                 });

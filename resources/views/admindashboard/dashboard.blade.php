@@ -3349,6 +3349,8 @@
                                                 </select>
                                             </div>
                                         </div>`;
+                                }else{
+                                    yearSemesterHTML = ``;
                                 }
 
                                 let formHTML = `

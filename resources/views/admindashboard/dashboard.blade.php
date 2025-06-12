@@ -3344,8 +3344,6 @@
                             function addSubjectForm(value) {
                                 const type = value.choose_sem_or_year;
                                 const durationStr = value.choose_duration;
-
-                                // ✅ Safely parse number from duration string like "3 Years"
                                 const isDurationInMonths = typeof durationStr === 'string' && durationStr.toLowerCase().includes('months');
                                 const duration = isDurationInMonths ? null : parseInt(durationStr.match(/\d+/)?.[0] || "0", 10);
 
@@ -3412,21 +3410,13 @@
                                     const $yearSelect = $form.find('.choose-year');
                                     const $semesterSelect = $form.find('.choose-semester');
 
-                                    // ✅ Populate Year options safely
                                     if (type === 'Year' && !isNaN(duration) && duration > 0) {
                                         for (let i = 1; i <= duration; i++) {
                                             const label = `${i}${getOrdinalSuffix(i)} Year`;
                                             $yearSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
                                         }
-                                    } else {
-                                        console.warn("Invalid duration or type is not 'Year':", {
-                                            type,
-                                            duration
-                                        });
                                     }
 
-
-                                    // ✅ Populate Semester options
                                     if (type === 'Semester' && !isNaN(semCount) && semCount > 0) {
                                         for (let i = 1; i <= semCount; i++) {
                                             const label = `${i}${getOrdinalSuffix(i)} Semester`;
@@ -3438,11 +3428,10 @@
                                         }
                                     }
 
-                                    // ✅ Hide irrelevant dropdowns
                                     if (isDurationInMonths) {
-                                        $yearSelect.closest('.col').hide(); // hide year
+                                        $yearSelect.closest('.col').hide();
                                     } else if (type === 'Year') {
-                                        $semesterSelect.closest('.col').hide(); // hide semester
+                                        $semesterSelect.closest('.col').hide();
                                     } else if (type !== 'Semester') {
                                         $semesterSelect.closest('.col').hide();
                                         $yearSelect.closest('.col').hide();
@@ -3452,7 +3441,6 @@
                                 }
                             }
 
-                            // Utility: Get ordinal suffix like "1st", "2nd", etc.
                             function getOrdinalSuffix(i) {
                                 const j = i % 10,
                                     k = i % 100;
@@ -3461,9 +3449,6 @@
                                 if (j === 3 && k !== 13) return "rd";
                                 return "th";
                             }
-
-
-
                         }
                     }
                 });

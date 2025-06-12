@@ -3350,7 +3350,7 @@
                                 const duration = isDurationInMonths ? null : parseInt(durationStr.match(/\d+/)?.[0] || "0", 10);
 
                                 const semCount = parseInt(value.choose_sem_or_year_count || "0", 10);
-                                const formCount = type === 'Semester' ? semCount : type === 'Year';
+                                const formCount = type === 'Semester' ? semCount : (type === 'Year' ? duration : 1);
 
                                 for (let formIndex = 1; formIndex <= formCount; formIndex++) {
                                     const buttonsHTML = (formCount === 1) ? `

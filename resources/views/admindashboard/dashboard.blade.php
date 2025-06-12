@@ -3432,6 +3432,10 @@
                                             const label = `${i}${getOrdinalSuffix(i)} Semester`;
                                             $semesterSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
                                         }
+                                        for (let i = 1; i <= duration; i++) {
+                                            const label = `${i}${getOrdinalSuffix(i)} Year`;
+                                            $yearSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
+                                        }
                                     }
 
                                     // ✅ Hide irrelevant dropdowns

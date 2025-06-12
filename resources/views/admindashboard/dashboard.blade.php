@@ -3342,7 +3342,7 @@
                                 const type = value.choose_sem_or_year;
                                 const duration = parseInt(value.choose_duration);
                                 const semCount = parseInt(value.choose_sem_or_year_count);
-                                if (type !== 'Semester' && type !== 'Year') {
+                                if (type == 'Semester' && type == 'Year') {
                                     return;
                                 }
 

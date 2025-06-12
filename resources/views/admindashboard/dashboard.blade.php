@@ -3323,10 +3323,12 @@
                             });
 
                             function getOrdinalSuffix(i) {
-                                if (i % 10 === 1 && i % 100 !== 11) return 'st';
-                                if (i % 10 === 2 && i % 100 !== 12) return 'nd';
-                                if (i % 10 === 3 && i % 100 !== 13) return 'rd';
-                                return 'th';
+                                const j = i % 10,
+                                    k = i % 100;
+                                if (j == 1 && k != 11) return "st";
+                                if (j == 2 && k != 12) return "nd";
+                                if (j == 3 && k != 13) return "rd";
+                                return "th";
                             }
 
                             function addSubjectForm(value) {
@@ -3337,7 +3339,7 @@
                                 const formCount = type === 'Semester' ? semCount : (type === 'Year' ? duration : 1);
 
                                 for (let formIndex = 1; formIndex <= formCount; formIndex++) {
-                                    // Conditionally build buttons HTML
+                                    // Show buttons only if formCount == 1
                                     const buttonsHTML = (formCount === 1) ? `
             <div class="col-md-6 pe-1">
                 <button type="button" class="btn btn-success shadow-none border-0 fze text-capitalize w-100 add-subject-btn">Add Subject</button>
@@ -3424,6 +3426,30 @@
                                     $('#add-syllabus-admin .choose-syllabus-details').append($form);
                                 }
                             }
+
+                            // Event delegation for Add Subject button
+                            $('#add-syllabus-admin').on('click', '.add-subject-btn', function() {
+                                const $currentForm = $(this).closest('.subject-form');
+                                const $clone = $currentForm.clone(true, true); // clone with events and data
+
+                                // Clear input fields and textarea on clone (optional)
+                                $clone.find('input').val('');
+                                $clone.find('textarea').val('');
+
+                                // Append clone after current form
+                                $currentForm.after($clone);
+                            });
+
+                            // Event delegation for Remove Subject button
+                            $('#add-syllabus-admin').on('click', '.remove-subject-btn', function() {
+                                const $currentForm = $(this).closest('.subject-form');
+                                if ($('.subject-form').length > 1) {
+                                    $currentForm.remove();
+                                } else {
+                                    alert('At least one subject form should remain.');
+                                }
+                            });
+
 
                         }
                     }

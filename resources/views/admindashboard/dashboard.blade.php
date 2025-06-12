@@ -3334,7 +3334,11 @@
                                 const duration = parseInt(value.choose_duration);
                                 const semCount = parseInt(value.choose_sem_or_year_count);
 
-                                let formHTML = `
+                                // Determine how many forms to generate
+                                const formCount = type === 'Semester' ? semCount : 1;
+
+                                for (let formIndex = 1; formIndex <= formCount; formIndex++) {
+                                    let formHTML = `
                                         <div class="card border-0 shadow-sm mb-3 subject-form">
                                             <div class="card-body">
                                                 <div class="row">
@@ -3385,33 +3389,37 @@
                                         </div>
                                     `;
 
-                                const $form = $(formHTML);
-                                const $yearSelect = $form.find('.choose-year');
-                                const $semesterSelect = $form.find('.choose-semester');
+                                    const $form = $(formHTML);
+                                    const $yearSelect = $form.find('.choose-year');
+                                    const $semesterSelect = $form.find('.choose-semester');
 
-                                if (!isNaN(duration)) {
-                                    for (let i = 1; i <= duration; i++) {
-                                        let label = `${i}${getOrdinalSuffix(i)} Year`;
-                                        $yearSelect.append(`<option value="${label}">${label}</option>`);
+                                    // Populate years
+                                    if (!isNaN(duration)) {
+                                        for (let i = 1; i <= duration; i++) {
+                                            let label = `${i}${getOrdinalSuffix(i)} Year`;
+                                            $yearSelect.append(`<option value="${label}">${label}</option>`);
+                                        }
                                     }
-                                }
 
-                                if (type === 'Semester' && !isNaN(semCount)) {
-                                    for (let i = 1; i <= semCount; i++) {
-                                        let label = `${i}${getOrdinalSuffix(i)} Semester`;
-                                        $semesterSelect.append(`<option value="${label}">${label}</option>`);
+                                    // Populate semesters
+                                    if (type === 'Semester' && !isNaN(semCount)) {
+                                        for (let i = 1; i <= semCount; i++) {
+                                            let label = `${i}${getOrdinalSuffix(i)} Semester`;
+                                            $semesterSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
+                                        }
                                     }
-                                }
 
-                                if (type === 'Year') {
-                                    $semesterSelect.closest('.col').hide();
-                                } else if (type !== 'Semester') {
-                                    $semesterSelect.closest('.col').hide();
-                                    $yearSelect.closest('.col').hide();
-                                }
+                                    if (type === 'Year') {
+                                        $semesterSelect.closest('.col').hide();
+                                    } else if (type !== 'Semester') {
+                                        $semesterSelect.closest('.col').hide();
+                                        $yearSelect.closest('.col').hide();
+                                    }
 
-                                $('#add-syllabus-admin .choose-syllabus-details').append($form);
+                                    $('#add-syllabus-admin .choose-syllabus-details').append($form);
+                                }
                             }
+
                         }
                     }
                 });

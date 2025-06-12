@@ -3308,16 +3308,23 @@
                                 $(document).find('#choose-course-duration').val(value.choose_duration);
                                 $(document).find('#choose-course-yearorsemester').val(value.choose_sem_or_year);
 
-                                if(value.choose_duration == 'Semester'){
-                                    console.log('yes')
+                                if (value.choose_sem_or_year === 'Semester') {
+                                    $('#add-syllabus-admin .choose-syllabus-details').append(`
+                                        <div class="card border-0 shadow-sm">
+                                            <div class="card-body">
+                                                <p>semester</p>
+                                            </div>                
+                                        </div>
+                                    `);
                                 }
+
                             });
                         }
                     }
                 });
             });
 
-            
+
         });
     </script>
     @endsection

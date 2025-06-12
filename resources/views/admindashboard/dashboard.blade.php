@@ -3315,11 +3315,11 @@
                                         <div class="card-body">
                                             <div class="row">
                                                 <div class="row">
-                                                    <div class="col pe-1">
+                                                    <div class="col">
                                                         <select class="form-select shadow-none text-capitalize main-font fze" id="choose-syllabus-count-year" name="choose-syllabus-count-year">
                                                         </select>
                                                     </div>
-                                                    <div class="col pe-1">
+                                                    <div class="col ps-2">
                                                         <select class="form-select shadow-none text-capitalize main-font fze" id="choose-syllabus-count-semester" name="choose-syllabus-count-semester">
                                                         </select>
                                                     </div>                                                

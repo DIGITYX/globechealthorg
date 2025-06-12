@@ -2566,6 +2566,9 @@
             $('#academics-navsubmenu').on('click', '.list-group-item', function() {
                 $('#academics-navsubmenu').hide();
             });
+            $('#institutes-navsubmenu').on('click', '.list-group-item', function() {
+                $('#institutes-navsubmenu').hide();
+            });
 
             $('.online-application-view-data .list-group').find('.list-group-item').on('click', function() {
                 $(this).siblings().removeClass('student-application-list').addClass('bg-transparent');

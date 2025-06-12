@@ -37,6 +37,8 @@
                     <option value="2 Years" class="text-capitalize fze web-font-2">2 Years</option>
                     <option value="3 Years" class="text-capitalize fze web-font-2">3 Years</option>
                     <option value="4 Years" class="text-capitalize fze web-font-2">4 Years</option>
+                    <option value="5 Years" class="text-capitalize fze web-font-2">5 Years</option>
+                    <option value="6 Years" class="text-capitalize fze web-font-2">6 Years</option>
                 </select>
             </div>
             <div class="col-md-6 mb-2 pe-1">

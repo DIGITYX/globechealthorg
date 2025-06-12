@@ -962,6 +962,7 @@
                                     <x-courses-add :department-view="$allDepartments" />
                                     <x-department-add :department-view="$allDepartments" />
                                     <x-add-syllabus :department-view="$allDepartments" />
+                                    <x-institute-add />
                                 </div>
                             </div>
                         </div>
@@ -1167,6 +1168,10 @@
                 {
                     nav: '.nav-academics-add-syllabus',
                     view: '.add-syllabus-view'
+                },
+                {
+                    nav: '.nav-institute-add',
+                    view: '.nav-institute-add-view'
                 }
             ];
             navItems.forEach(item => {

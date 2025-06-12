@@ -3330,7 +3330,7 @@
                             }
 
                             function addSubjectForm(value) {
-                                const type = value.choose_sem_or_year?.trim();
+                                const type = (value.choose_sem_or_year || '').trim();
                                 const duration = parseInt(value.choose_duration);
                                 const semCount = parseInt(value.choose_sem_or_year_count);
 

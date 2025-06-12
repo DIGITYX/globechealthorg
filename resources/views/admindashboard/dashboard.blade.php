@@ -3349,10 +3349,10 @@
                                                     <textarea class="form-control main-font fze shadow-none" id="choose-course-topics" name="choose-course-topics" style="height: 150px;"></textarea>
                                                 </div>
                                                 <div class="col-md-6 pe-1">
-                                                    <button class="btn btn-success shadow-none border-0 w-100">add subject</button>
+                                                    <button class="btn btn-success shadow-none border-0 fze text-capitalize w-100">add subject</button>
                                                 </div>
                                                 <div class="col-md-6 ps-1">
-                                                    <button class="btn btn-danger shadow-none border-0 w-100">remove subject</button>
+                                                    <button class="btn btn-danger shadow-none border-0 fze text-capitalize w-100">remove subject</button>
                                                 </div>
                                             </div>
                                         </div>

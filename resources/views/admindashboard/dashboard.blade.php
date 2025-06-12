@@ -3330,14 +3330,14 @@
                             }
 
                             function addSubjectForm(value) {
-                                const type = (value.choose_sem_or_year || '').trim();
+                                const type = (value.choose_sem_or_year);
                                 const duration = parseInt(value.choose_duration);
                                 const semCount = parseInt(value.choose_sem_or_year_count);
 
                                 let yearSemesterHTML = '';
                                 let hasYearSemester = false;
 
-                                if (type === 'Year' || type === 'Semester') {
+                                if (type == 'Year' || type == 'Semester') {
                                     hasYearSemester = true;
                                     yearSemesterHTML = `
                                     <div class="row mb-2 year-semester-row">

@@ -3349,20 +3349,6 @@
                                                 </select>
                                             </div>
                                         </div>`;
-                                }else{
-                                    yearSemesterHTML = `
-                                        <div class="row mb-2">
-                                            <div class="col">
-                                                <select class="form-select shadow-none text-capitalize main-font fze choose-year">
-                                                    <option value="">Choose Year</option>
-                                                </select>
-                                            </div>
-                                            <div class="col ps-2">
-                                                <select class="form-select shadow-none text-capitalize main-font fze choose-semester">
-                                                    <option value="">Choose Semester</option>
-                                                </select>
-                                            </div>
-                                        </div>`;
                                 }
 
                                 let formHTML = `

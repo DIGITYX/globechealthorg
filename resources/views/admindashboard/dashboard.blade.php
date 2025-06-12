@@ -3477,7 +3477,7 @@
                 });
             });
 
-            $(this).on('submit', '#add-institute', function(e){
+            $(this).on('submit', '#add-institute', function(e) {
                 e.preventDefault();
                 let form = $(this);
                 $.ajax({
@@ -3485,16 +3485,38 @@
                     method: 'POST',
                     data: $(this).serialize(),
                     success: function(response) {
-                        $(document).find('.result-institute-add').html(`
-                        <div class="alert alert-success fze alert-dismissible fade show" role="alert">
-                            <strong>${response.message}</strong>
-                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                        `);
+                        $('.result-institute-add').html(`
+            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+                <strong>${response.message || 'Institute added successfully!'}</strong>
+                <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        `);
                         form.trigger('reset');
-                    }
+                    },
+                    error: function(xhr) {
+                        let message = 'Something went wrong. Please try again.';
+                        if (xhr.status === 422) {
+                            const errors = xhr.responseJSON.errors;
+                            message = '<ul>';
+                            for (const key in errors) {
+                                if (errors.hasOwnProperty(key)) {
+                                    message += `<li>${errors[key][0]}</li>`;
+                                }
+                            }
+                            message += '</ul>';
+                        } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                            message = xhr.responseJSON.message;
+                        }
 
+                        $('.result-institute-add').html(`
+                            <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                ${message}
+                                <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        `);
+                    }
                 });
+
             });
 
 

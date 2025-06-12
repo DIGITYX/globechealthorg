@@ -3330,11 +3330,10 @@
                             }
 
                             function addSubjectForm(value) {
-                                const type = value.choose_sem_or_year?.trim(); // may be "Year", "Semester", or empty/default
+                                const type = value.choose_sem_or_year?.trim();
                                 const duration = parseInt(value.choose_duration);
                                 const semCount = parseInt(value.choose_sem_or_year_count);
 
-                                // Conditionally include year/semester selects
                                 let yearSemesterHTML = '';
                                 if (type === 'Year' || type === 'Semester') {
                                     yearSemesterHTML = `

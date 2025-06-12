@@ -3405,7 +3405,7 @@
                                     const $semesterSelect = $form.find('.choose-semester');
 
                                     // ✅ Corrected: Populate Year options
-                                    if (type === 'Year' && duration && !isNaN(duration)) {
+                                    if (type === 'Year' && !isNaN(duration)) {
                                         for (let i = 1; i <= duration; i++) {
                                             const label = `${i}${getOrdinalSuffix(i)} Year`;
                                             $yearSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);

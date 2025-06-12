@@ -3314,13 +3314,15 @@
                                     <div class="card border-0 shadow-sm">
                                         <div class="card-body">
                                             <div class="row">
-                                                <div class="col-md-6 pe-1">
-                                                    <select class="form-select shadow-none text-capitalize main-font fze" id="choose-syllabus-count-year" name="choose-syllabus-count-year">
-                                                    </select>
-                                                </div>
-                                                <div class="col-md-6 pe-1">
-                                                    <select class="form-select shadow-none text-capitalize main-font fze" id="choose-syllabus-count-semester" name="choose-syllabus-count-semester">
-                                                    </select>
+                                                <div class="row">
+                                                    <div class="col pe-1">
+                                                        <select class="form-select shadow-none text-capitalize main-font fze" id="choose-syllabus-count-year" name="choose-syllabus-count-year">
+                                                        </select>
+                                                    </div>
+                                                    <div class="col pe-1">
+                                                        <select class="form-select shadow-none text-capitalize main-font fze" id="choose-syllabus-count-semester" name="choose-syllabus-count-semester">
+                                                        </select>
+                                                    </div>                                                
                                                 </div>
                                                 <div class="col-md-12 mb-2">
                                                     <label for="choose-course-subject-name" class="form-label text-capitalize main-font fze">subject name</label>

@@ -3382,14 +3382,22 @@
                                         </div>
                                     `);
                                     if (value.choose_duration === "4 Years") {
-                                        $('#choose-syllabus-count-year').append(`
-                                            <option value="">Choose Semester</option>
-                                            <option value="1st Year">1st Year</option>
-                                            <option value="2nd Year">2nd Year</option>
-                                            <option value="3rd Year">3rd Year</option>
-                                            <option value="4th Year">4th Year</option>
-                                        `);
+                                        let options = '<option value="">Choose Year</option>';
+
+                                        for (let i = 1; i <= 4; i++) {
+                                            options += `<option value="${i}${getOrdinalSuffix(i)} Year">${i}${getOrdinalSuffix(i)} Year</option>`;
+                                        }
+
+                                        $('#choose-syllabus-count-year').append(options);
                                     }
+
+                                    function getOrdinalSuffix(i) {
+                                        if (i === 1) return 'st';
+                                        if (i === 2) return 'nd';
+                                        if (i === 3) return 'rd';
+                                        return 'th';
+                                    }
+
                                 } else {
                                     $('#add-syllabus-admin .choose-syllabus-details').append(`
                                         <div class="card border-0 shadow-sm">

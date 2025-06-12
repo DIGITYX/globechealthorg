@@ -3304,149 +3304,148 @@
                     },
                     success: function(response) {
                         if (response.status == 200) {
-                            $('#add-syllabus-admin .choose-syllabus-details').empty();
-                            $.each(response.course, function(index, value) {
-                                $('#choose-course-duration').val(value.choose_duration);
-                                $('#choose-course-yearorsemester').val(value.choose_sem_or_year);
-                                addSubjectForm(value);
-                            });
+    $.each(response.course, function(index, value) {
+        $(document).find('#choose-course-duration').val(value.choose_duration);
+        $(document).find('#choose-course-yearorsemester').val(value.choose_sem_or_year);
 
-                            $('#add-syllabus-admin').off('click', '.add-subject-btn').on('click', '.add-subject-btn', function() {
-                                const $currentForm = $(this).closest('.subject-form');
-                                const $clone = $currentForm.clone(true, true);
+        $('#add-syllabus-admin .choose-syllabus-details').empty();
 
-                                $clone.find('input').val('');
-                                $clone.find('textarea').val('');
-                                $currentForm.after($clone);
-                            });
+        addSubjectForm(value);
+    });
 
-                            $('#add-syllabus-admin').off('click', '.remove-subject-btn').on('click', '.remove-subject-btn', function() {
-                                const $currentForm = $(this).closest('.subject-form');
-                                if ($('.subject-form').length > 1) {
-                                    $currentForm.remove();
-                                } else {
-                                    alert('At least one subject form should remain.');
-                                }
-                            });
+    $(document).on('click', '.add-subject-btn', function() {
+        const courseValue = response.course[0];
+        const $currentForm = $(this).closest('.subject-form');
+        const $clone = $currentForm.clone(true, true); // clone with events and data
 
-                            function getOrdinalSuffix(i) {
-                                const j = i % 10,
-                                    k = i % 100;
-                                if (j == 1 && k != 11) return "st";
-                                if (j == 2 && k != 12) return "nd";
-                                if (j == 3 && k != 13) return "rd";
-                                return "th";
-                            }
+        // Clear inputs and textareas in clone
+        $clone.find('input').val('');
+        $clone.find('textarea').val('');
 
-                            function addSubjectForm(value) {
-    const type = value.choose_sem_or_year;
-    const durationStr = value.choose_duration;  // keep as string to check for 'month'
-    const duration = parseInt(durationStr);
-    const semCount = parseInt(value.choose_sem_or_year_count);
+        $currentForm.after($clone);
+    });
 
-    // Check if duration string contains "month" (case insensitive)
-    const isDurationInMonths = typeof durationStr === 'string' && durationStr.toLowerCase().includes('month');
+    $(document).on('click', '.remove-subject-btn', function() {
+        const $currentForm = $(this).closest('.subject-form');
+        if ($('.subject-form').length > 1) {
+            $currentForm.remove();
+        } else {
+            alert('At least one subject form should remain.');
+        }
+    });
 
-    const formCount = (type === 'Semester') ? semCount : (type === 'Year' ? duration : 1);
+    function getOrdinalSuffix(i) {
+        const j = i % 10,
+              k = i % 100;
+        if (j == 1 && k != 11) return "st";
+        if (j == 2 && k != 12) return "nd";
+        if (j == 3 && k != 13) return "rd";
+        return "th";
+    }
 
-    for (let formIndex = 1; formIndex <= formCount; formIndex++) {
-        const buttonsHTML = (formCount === 1) ? `
-            <div class="col-md-6 pe-1">
-                <button type="button" class="btn btn-success shadow-none border-0 fze text-capitalize w-100 add-subject-btn">Add Subject</button>
-            </div>
-            <div class="col-md-6 ps-1">
-                <button type="button" class="btn btn-danger shadow-none border-0 fze text-capitalize w-100 remove-subject-btn">Remove Subject</button>
-            </div>
-        ` : '';
+    function addSubjectForm(value) {
+        const type = value.choose_sem_or_year;
+        const durationStr = value.choose_duration; // e.g. "18 months" or "4"
+        const duration = parseInt(durationStr);
+        const semCount = parseInt(value.choose_sem_or_year_count);
+        const isDurationInMonths = typeof durationStr === 'string' && durationStr.toLowerCase().includes('month');
 
-        let formHTML = `
-            <div class="card border-0 shadow-sm mb-3 subject-form">
-                <div class="card-body">
-                    <div class="row">
-                        <div class="row mb-2">
-                            <div class="col year-col">
-                                <select class="form-select shadow-none text-capitalize main-font fze choose-year">
-                                    <option value="">Choose Year</option>
-                                </select>
+        // Determine how many forms to add
+        const formCount = type === 'Semester' ? semCount : (type === 'Year' ? duration : 1);
+
+        for (let formIndex = 1; formIndex <= formCount; formIndex++) {
+            // Show buttons only if formCount === 1
+            const buttonsHTML = (formCount === 1) ? `
+                <div class="col-md-6 pe-1">
+                    <button type="button" class="btn btn-success shadow-none border-0 fze text-capitalize w-100 add-subject-btn">Add Subject</button>
+                </div>
+                <div class="col-md-6 ps-1">
+                    <button type="button" class="btn btn-danger shadow-none border-0 fze text-capitalize w-100 remove-subject-btn">Remove Subject</button>
+                </div>
+            ` : '';
+
+            let formHTML = `
+                <div class="card border-0 shadow-sm mb-3 subject-form">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="row mb-2">
+                                <div class="col">
+                                    <select class="form-select shadow-none text-capitalize main-font fze choose-year">
+                                        <option value="">Choose Year</option>
+                                    </select>
+                                </div>
+                                <div class="col ps-2">
+                                    <select class="form-select shadow-none text-capitalize main-font fze choose-semester">
+                                        <option value="">Choose Semester</option>
+                                    </select>
+                                </div>                                                 
                             </div>
-                            <div class="col ps-2 semester-col">
-                                <select class="form-select shadow-none text-capitalize main-font fze choose-semester">
-                                    <option value="">Choose Semester</option>
-                                </select>
-                            </div>                                                
+                            <div class="col-md-12 mb-2">
+                                <label class="form-label text-capitalize main-font fze">Subject Name</label>
+                                <input type="text" class="form-control main-font fze shadow-none">
+                            </div>
+                            <div class="col-md-6 mb-2 pe-1">
+                                <label class="form-label text-capitalize main-font fze">Theory Max Marks</label>
+                                <input type="text" class="form-control main-font fze shadow-none">
+                            </div>
+                            <div class="col-md-6 mb-2 ps-1">
+                                <label class="form-label text-capitalize main-font fze">Theory Max Hours</label>
+                                <input type="text" class="form-control main-font fze shadow-none">
+                            </div>
+                            <div class="col-md-6 mb-2 pe-1">
+                                <label class="form-label text-capitalize main-font fze">Practical Max Marks</label>
+                                <input type="text" class="form-control main-font fze shadow-none">
+                            </div>
+                            <div class="col-md-6 mb-2 ps-1">
+                                <label class="form-label text-capitalize main-font fze">Practical Max Hours</label>
+                                <input type="text" class="form-control main-font fze shadow-none">
+                            </div>
+                            <div class="col-md-12 mb-2">
+                                <label class="form-label text-capitalize main-font fze">Topic</label>
+                                <textarea class="form-control main-font fze shadow-none" style="height: 150px;"></textarea>
+                            </div>
+                            ${buttonsHTML}
                         </div>
-                        <div class="col-md-12 mb-2">
-                            <label class="form-label text-capitalize main-font fze">Subject Name</label>
-                            <input type="text" class="form-control main-font fze shadow-none">
-                        </div>
-                        <div class="col-md-6 mb-2 pe-1">
-                            <label class="form-label text-capitalize main-font fze">Theory Max Marks</label>
-                            <input type="text" class="form-control main-font fze shadow-none">
-                        </div>
-                        <div class="col-md-6 mb-2 ps-1">
-                            <label class="form-label text-capitalize main-font fze">Theory Max Hours</label>
-                            <input type="text" class="form-control main-font fze shadow-none">
-                        </div>
-                        <div class="col-md-6 mb-2 pe-1">
-                            <label class="form-label text-capitalize main-font fze">Practical Max Marks</label>
-                            <input type="text" class="form-control main-font fze shadow-none">
-                        </div>
-                        <div class="col-md-6 mb-2 ps-1">
-                            <label class="form-label text-capitalize main-font fze">Practical Max Hours</label>
-                            <input type="text" class="form-control main-font fze shadow-none">
-                        </div>
-                        <div class="col-md-12 mb-2">
-                            <label class="form-label text-capitalize main-font fze">Topic</label>
-                            <textarea class="form-control main-font fze shadow-none" style="height: 150px;"></textarea>
-                        </div>
-                        ${buttonsHTML}
                     </div>
                 </div>
-            </div>
-        `;
+            `;
 
-        const $form = $(formHTML);
-        const $yearSelect = $form.find('.choose-year');
-        const $semesterSelect = $form.find('.choose-semester');
-        const $yearCol = $form.find('.year-col');
+            const $form = $(formHTML);
+            const $yearSelect = $form.find('.choose-year');
+            const $semesterSelect = $form.find('.choose-semester');
 
-        if (isDurationInMonths) {
-            // Hide the year dropdown completely if duration is in months
-            $yearCol.hide();
-        } else {
-            // Populate year if type is 'Year' and duration is valid
-            if (type === 'Year' && !isNaN(duration)) {
+            // Populate years only if type is Year, duration is numeric, and duration string does NOT contain "month"
+            if (type === 'Year' && !isNaN(duration) && !isDurationInMonths) {
                 for (let i = 1; i <= duration; i++) {
                     const label = `${i}${getOrdinalSuffix(i)} Year`;
                     $yearSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
                 }
             }
-        }
 
-        // Populate semester if type is 'Semester' and semCount valid
-        if (type === 'Semester' && !isNaN(semCount)) {
-            for (let i = 1; i <= semCount; i++) {
-                const label = `${i}${getOrdinalSuffix(i)} Semester`;
-                $semesterSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
+            // Populate semesters if type is Semester and semCount is numeric
+            if (type === 'Semester' && !isNaN(semCount)) {
+                for (let i = 1; i <= semCount; i++) {
+                    const label = `${i}${getOrdinalSuffix(i)} Semester`;
+                    $semesterSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
+                }
             }
-        }
 
-        // Hide semester if type is 'Year'
-        if (type === 'Year') {
-            $semesterSelect.closest('.col').hide();
-        } else if (type !== 'Semester') {
-            // Hide both selects if type not Semester or Year (optional)
-            $semesterSelect.closest('.col').hide();
-            if (!isDurationInMonths) {
-                $yearCol.hide();
+            // Hide selects based on type and whether months are present
+            if (isDurationInMonths) {
+                // If duration is in months, hide year select always
+                $yearSelect.closest('.col').hide();
+            } else if (type === 'Year') {
+                $semesterSelect.closest('.col').hide();
+            } else if (type !== 'Semester') {
+                $semesterSelect.closest('.col').hide();
+                $yearSelect.closest('.col').hide();
             }
-        }
 
-        $('#add-syllabus-admin .choose-syllabus-details').append($form);
+            $('#add-syllabus-admin .choose-syllabus-details').append($form);
+        }
     }
 }
 
-                        }
 
                     }
                 });

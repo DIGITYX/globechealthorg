@@ -3381,22 +3381,27 @@
                                             </div>
                                         </div>
                                     `);
-                                    if (value.choose_duration === "4 Years") {
+                                    let duration = value.choose_duration;
+                                    let yearCount = parseInt(duration);
+
+                                    if (!isNaN(yearCount)) {
                                         let options = '<option value="">Choose Year</option>';
 
-                                        for (let i = 1; i <= 4; i++) {
-                                            options += `<option value="${i}${getOrdinalSuffix(i)} Year">${i}${getOrdinalSuffix(i)} Year</option>`;
+                                        for (let i = 1; i <= yearCount; i++) {
+                                            let label = `${i}${getOrdinalSuffix(i)} Year`;
+                                            options += `<option value="${label}">${label}</option>`;
                                         }
 
                                         $('#choose-syllabus-count-year').append(options);
                                     }
 
                                     function getOrdinalSuffix(i) {
-                                        if (i === 1) return 'st';
-                                        if (i === 2) return 'nd';
-                                        if (i === 3) return 'rd';
+                                        if (i % 10 === 1 && i % 100 !== 11) return 'st';
+                                        if (i % 10 === 2 && i % 100 !== 12) return 'nd';
+                                        if (i % 10 === 3 && i % 100 !== 13) return 'rd';
                                         return 'th';
                                     }
+
 
                                 } else {
                                     $('#add-syllabus-admin .choose-syllabus-details').append(`

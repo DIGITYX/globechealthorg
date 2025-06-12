@@ -21,34 +21,45 @@
             </div>
             <div class="col-md-6 mb-2 pe-1">
                 <select class="form-select shadow-none text-capitalize main-font fze" id="choose-eligibility" name="choose-eligibility">
-                    <option value="" class="text-capitalize main-font fze">Choose Eligibility</option>
-                    <option value="1" class="text-capitalize main-font fze">One</option>
-                    <option value="2" class="text-capitalize main-font fze">Two</option>
-                    <option value="3" class="text-capitalize main-font fze">Three</option>
+                    <option class="text-capitalize main-font fze">Choose Eligibility</option>
+                    <option value="10th Plus or Equivalent" class="text-capitalize main-font fze">10th Plus or Equivalent</option>
+                    <option value="12th Plus or Equivalent" class="text-capitalize main-font fze">12th Plus or Equivalent</option>
+                    <option value="Diploma in a Relevant Field" class="text-capitalize main-font fze">Diploma in a Relevant Field</option>
                 </select>
             </div>
             <div class="col-md-6 mb-2 ps-1">
                 <select class="form-select shadow-none text-capitalize main-font fze" id="choose-duration" name="choose-duration">
                     <option value="" class="text-capitalize main-font fze">Choose Duration</option>
-                    <option value="1" class="text-capitalize main-font fze">One</option>
-                    <option value="2" class="text-capitalize main-font fze">Two</option>
-                    <option value="3" class="text-capitalize main-font fze">Three</option>
+                    <option value="1 Month" class="text-capitalize fze web-font-2">1 Month</option>
+                    <option value="3 Months" class="text-capitalize fze web-font-2">3 Months</option>
+                    <option value="6 Months" class="text-capitalize fze web-font-2">6 Months</option>
+                    <option value="1 Year" class="text-capitalize fze web-font-2">1 Year</option>
+                    <option value="2 Years" class="text-capitalize fze web-font-2">2 Years</option>
+                    <option value="3 Years" class="text-capitalize fze web-font-2">3 Years</option>
+                    <option value="4.5 Years" class="text-capitalize fze web-font-2">4 Years</option>
                 </select>
             </div>
             <div class="col-md-6 mb-2 pe-1">
                 <select class="form-select shadow-none text-capitalize main-font fze" id="choose-sem-or-year" name="choose-sem-or-year">
                     <option value="" class="text-capitalize main-font fze">Choose Semester or Year</option>
-                    <option value="1" class="text-capitalize main-font fze">One</option>
-                    <option value="2" class="text-capitalize main-font fze">Two</option>
-                    <option value="3" class="text-capitalize main-font fze">Three</option>
+                    <option value="Semester" class="web-font-2 font-500 fze">Semester</option>
+                    <option value="Year" class="web-font-2 font-500 fze">Year</option>
+                    <option value="Default" class="web-font-2 font-500 fze">Default</option>
                 </select>
             </div>
             <div class="col-md-6 mb-2 ps-1">
                 <select class="form-select shadow-none text-capitalize main-font fze" id="choose-sem-or-year-count" name="choose-sem-or-year-count">
                     <option value="" class="text-capitalize main-font fze">Semester/Year Count</option>
-                    <option value="1" class="text-capitalize main-font fze">One</option>
-                    <option value="2" class="text-capitalize main-font fze">Two</option>
-                    <option value="3" class="text-capitalize main-font fze">Three</option>
+                    <option value="1" class="web-font-2 font-500 fze">One</option>
+                    <option value="2" class="web-font-2 font-500 fze">Two</option>
+                    <option value="3" class="web-font-2 font-500 fze">Three</option>
+                    <option value="4" class="web-font-2 font-500 fze">Four</option>
+                    <option value="5" class="web-font-2 font-500 fze">Five</option>
+                    <option value="6" class="web-font-2 font-500 fze">Six</option>
+                    <option value="7" class="web-font-2 font-500 fze">Seven</option>
+                    <option value="8" class="web-font-2 font-500 fze">Eight</option>
+                    <option value="9" class="web-font-2 font-500 fze">Nine</option>
+                    <option value="10" class="web-font-2 font-500 fze">Ten</option>
                 </select>
             </div>
             <div class="col-md-12 mb-2">

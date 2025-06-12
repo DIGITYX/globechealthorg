@@ -62,6 +62,8 @@
                     <option value="8" class="web-font-2 font-500 fze">Eight</option>
                     <option value="9" class="web-font-2 font-500 fze">Nine</option>
                     <option value="10" class="web-font-2 font-500 fze">Ten</option>
+                    <option value="11" class="web-font-2 font-500 fze">Eleven</option>
+                    <option value="12" class="web-font-2 font-500 fze">Twelve</option>
                 </select>
             </div>
             <div class="col-md-12 mb-2">

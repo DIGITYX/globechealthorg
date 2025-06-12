@@ -3330,34 +3330,26 @@
                             }
 
                             function addSubjectForm(value) {
-                                const type = (value.choose_sem_or_year || '').trim();
+                                const type = value.choose_sem_or_year;
                                 const duration = parseInt(value.choose_duration);
                                 const semCount = parseInt(value.choose_sem_or_year_count);
-
-                                let yearSemesterHTML = '';
-                                if (type === 'Year' || type === 'Semester') {
-                                    yearSemesterHTML = `
-                                        <div class="row mb-2">
-                                            <div class="col">
-                                                <select class="form-select shadow-none text-capitalize main-font fze choose-year">
-                                                    <option value="">Choose Year</option>
-                                                </select>
-                                            </div>
-                                            <div class="col ps-2">
-                                                <select class="form-select shadow-none text-capitalize main-font fze choose-semester">
-                                                    <option value="">Choose Semester</option>
-                                                </select>
-                                            </div>
-                                        </div>`;
-                                }else{
-                                    yearSemesterHTML = ``;
-                                }
 
                                 let formHTML = `
                                         <div class="card border-0 shadow-sm mb-3 subject-form">
                                             <div class="card-body">
                                                 <div class="row">
-                                                    ${yearSemesterHTML}
+                                                    <div class="row mb-2">
+                                                        <div class="col">
+                                                            <select class="form-select shadow-none text-capitalize main-font fze choose-year">
+                                                                <option value="">Choose Year</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col ps-2">
+                                                            <select class="form-select shadow-none text-capitalize main-font fze choose-semester">
+                                                                <option value="">Choose Semester</option>
+                                                            </select>
+                                                        </div>                                                
+                                                    </div>
                                                     <div class="col-md-12 mb-2">
                                                         <label class="form-label text-capitalize main-font fze">Subject Name</label>
                                                         <input type="text" class="form-control main-font fze shadow-none">
@@ -3397,25 +3389,29 @@
                                 const $yearSelect = $form.find('.choose-year');
                                 const $semesterSelect = $form.find('.choose-semester');
 
-                                if (type === 'Year' && !isNaN(duration)) {
+                                if (!isNaN(duration)) {
                                     for (let i = 1; i <= duration; i++) {
                                         let label = `${i}${getOrdinalSuffix(i)} Year`;
                                         $yearSelect.append(`<option value="${label}">${label}</option>`);
                                     }
-                                    $semesterSelect.closest('.col').hide();
-                                } else if (type === 'Semester' && !isNaN(semCount)) {
+                                }
+
+                                if (type === 'Semester' && !isNaN(semCount)) {
                                     for (let i = 1; i <= semCount; i++) {
                                         let label = `${i}${getOrdinalSuffix(i)} Semester`;
                                         $semesterSelect.append(`<option value="${label}">${label}</option>`);
                                     }
-                                } else {
-                                    $yearSelect.closest('.col').hide();
+                                }
+
+                                if (type === 'Year') {
                                     $semesterSelect.closest('.col').hide();
+                                } else if (type !== 'Semester') {
+                                    $semesterSelect.closest('.col').hide();
+                                    $yearSelect.closest('.col').hide();
                                 }
 
                                 $('#add-syllabus-admin .choose-syllabus-details').append($form);
                             }
-
                         }
                     }
                 });

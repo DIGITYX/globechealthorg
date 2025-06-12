@@ -1,5 +1,7 @@
 <div class="nav-institute-add-view">
-    <form>
+    <form id="add-institute">
+        @csrf
+        <div class="result-institute-add"></div>
         <div class="mb-3">
             <label for="institute-name" class="form-label text-capitalize fze main-font">institute name</label>
             <input type="text" class="form-control shadow-none fze main-font" id="institute-name" name="institute-name">

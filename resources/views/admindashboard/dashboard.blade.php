@@ -3413,7 +3413,7 @@
                                     const $semesterSelect = $form.find('.choose-semester');
 
                                     // ✅ Populate Year options safely
-                                    if (type === 'Year' && !isNaN(duration) && duration > 0) {
+                                    if (type === 'Year') {
                                         for (let i = 1; i <= duration; i++) {
                                             const label = `${i}${getOrdinalSuffix(i)} Year`;
                                             $yearSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
@@ -3467,6 +3467,24 @@
                     data: $(this).serialize(),
                     success: function(response) {
                         $(document).find('.show-result-of-syllabus').html(`
+                        <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+                            <strong>${response.message}</strong>
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        `);
+                    }
+
+                });
+            });
+
+            $(this).on('submit', '#add-institute', function(e){
+                e.preventDefault();
+                $.ajax({
+                    url: "{{ route('add-institute') }}",
+                    method: 'POST',
+                    data: $(this).serialize(),
+                    success: function(response) {
+                        $(document).find('.result-institute-add').html(`
                         <div class="alert alert-success fze alert-dismissible fade show" role="alert">
                             <strong>${response.message}</strong>
                             <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>

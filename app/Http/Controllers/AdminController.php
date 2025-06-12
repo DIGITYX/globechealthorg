@@ -1310,4 +1310,22 @@ class AdminController extends Controller
 
         return redirect()->back()->with('message', 'Syllabus added successfully.');
     }
+
+    public function Addinstitute(Request $request){
+        $request->validate([
+            'institute-name' => 'required|string',
+            'institute-email' => 'required|email',
+            'institute-date' => 'required|date',
+            'institute-end-date' => 'required|date|after:institute-date',
+        ],[
+            'institute-name.required' => 'Please enter institute name',
+            'institute-email.required' => 'Please enter institute email',
+            'institute-email.email' => 'Please enter valid email',
+            'institute-date.required' => 'Please enter institute date',
+            'institute-date.date' => 'Please enter valid date',
+            'institute-end-date.required' => 'Please enter institute end date',
+            'institute-end-date.date' => 'Please enter valid date',
+            'institute-end-date.after' => 'Please enter valid date',
+        ]);
+    }
 }

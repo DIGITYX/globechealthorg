@@ -14,16 +14,13 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse($data as $item)
                         <tr>
-                            <td><input type="number" class="shadow-none fze main-font" value="{{ $item->applicant_enrollment_no }}"></td>
-                            <td><input type="text" class="shadow-none fze main-font" value="{{ $item->applicant_first_name . ' ' . $item->applicant_last_name  }}"></td>
-                            <td><input type="number" class="shadow-none fze main-font" value="{{ $item->applicant_father_name }}"></td>
-                            <td><input type="number" class="shadow-none fze main-font" value="{{ $item->applicant_course }}"></td>
+                            <td><input type="number" class="shadow-none fze main-font" value="{{ $data->applicant_enrollment_no }}"></td>
+                            <td><input type="text" class="shadow-none fze main-font" value="{{ $data->applicant_first_name . ' ' . $data->applicant_last_name  }}"></td>
+                            <td><input type="number" class="shadow-none fze main-font" value="{{ $data->applicant_father_name }}"></td>
+                            <td><input type="number" class="shadow-none fze main-font" value="{{ $data->applicant_course }}"></td>
                             <td><input type="number" class="shadow-none fze main-font" value=""></td>
                         </tr>
-                        @empty
-                        @endforelse
                     </tbody>
                 </table>
             </div>

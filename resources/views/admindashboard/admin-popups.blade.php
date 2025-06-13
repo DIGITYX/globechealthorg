@@ -138,6 +138,38 @@
               <option value="Year" class="web-font-2 font-500 fze">Year</option>
             </select>
           </div>
+          <div class="mb-3">
+            <label for="choose-sem-or-year-count" class="form-label main-font fze text-capitalize">semester/year count</label>
+            <select class="form-select shadow-none text-capitalize main-font fze" id="choose-sem-or-year-count" name="choose-sem-or-year-count">
+              <option value="" class="text-capitalize main-font fze">Semester/Year Count</option>
+              <option value="1" class="web-font-2 font-500 fze">One</option>
+              <option value="2" class="web-font-2 font-500 fze">Two</option>
+              <option value="3" class="web-font-2 font-500 fze">Three</option>
+              <option value="4" class="web-font-2 font-500 fze">Four</option>
+              <option value="5" class="web-font-2 font-500 fze">Five</option>
+              <option value="6" class="web-font-2 font-500 fze">Six</option>
+              <option value="7" class="web-font-2 font-500 fze">Seven</option>
+              <option value="8" class="web-font-2 font-500 fze">Eight</option>
+              <option value="9" class="web-font-2 font-500 fze">Nine</option>
+              <option value="10" class="web-font-2 font-500 fze">Ten</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="academic-admission-fees" class="form-label text-capitalize main-font fze">admission fees</label>
+            <input type="text" class="form-control main-font fze shadow-none" id="academic-admission-fees" name="academic-admission-fees">
+          </div>
+          <div class="mb-3">
+            <label for="academic-registration-fees" class="form-label text-capitalize main-font fze">registration fees</label>
+            <input type="text" class="form-control main-font fze shadow-none" id="academic-registration-fees" name="academic-registration-fees">
+          </div>
+          <div class="mb-3">
+            <label for="academic-semoryearly-fees" class="form-label text-capitalize main-font fze">semester/yearly fees</label>
+            <input type="text" class="form-control main-font fze shadow-none" id="academic-semoryearly-fees" name="academic-semoryearly-fees">
+          </div>
+          <div class="mb-3">
+            <label for="academic-total-fees" class="form-label text-capitalize main-font fze">total fees</label>
+            <input type="text" class="form-control main-font fze shadow-none" id="academic-total-fees" name="academic-total-fees">
+          </div>
           <button type="submit" class="btn btn-success fze px-4 py-2">Submit</button>
         </form>
       </div>

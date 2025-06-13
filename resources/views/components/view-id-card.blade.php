@@ -32,7 +32,9 @@
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course }}</td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_month }}</td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_session }}</td>
-                        <td class="text-capitalize fze main-font text-center"></td>
+                        <td class="text-capitalize fze main-font text-center">
+                            <a href="" target="_blank" rel="noopener noreferrer"></a>
+                        </td>
                     </tr>
                     @empty
                     <tr>

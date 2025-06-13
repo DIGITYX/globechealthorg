@@ -2598,5 +2598,7 @@
             });
         });
 
+        $(document).find('.admin-application-table').DataTable();
+
     });
 </script>

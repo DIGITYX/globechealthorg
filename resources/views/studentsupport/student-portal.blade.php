@@ -156,9 +156,7 @@
                 </div>
                 <div class="col-md-6 ps-1 mb-1">
                     <select id="applicant-CHcourse" class="form-select py-3 shadow-none main-font fze" name="applicant-CHcourse" value="{{ old('applicant-CHcourse') }}">
-                        <option class="fze main-font" value="">Choose Course</option>
-                        <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CHcourse') == 'example' ? 'selected' : '' }}>example</option>
-                        <option class="fze main-font text-capitalize" value="example" {{ old('applicant-CHcourse') == 'example' ? 'selected' : '' }}>example</option>
+                       
                     </select>
                     @error('applicant-CHcourse')
                     <p class="text-danger fst-italic fze">{{ $message }}</p>
@@ -311,4 +309,31 @@
             </div>
         </div>
     </form>
+    @section('page-js')
+    <script>
+        $(document).ready(function(){
+            $(this).on('change', '#applicant-CD', function() {
+            let val = $(this).val();
+            $.ajax({
+                url: "{{ route('course-fetch') }}",
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    department: val
+                },
+                success: function(response) {
+                    if (response.status == 200) {
+                        $('#applicant-CHcourse').html('<option value="">Choose Course</option>');
+                        $.each(response.course, function(index, value) {
+                            $('#applicant-CHcourse').append(`
+                                    <option value="${value.academic_course_name}" class="text-capitalize main-font fze">${value.academic_course_name}</option>
+                                `);
+                        });
+                    }
+                }
+            });
+        });
+        })
+    </script>
+    @endsection
 </x-online-admission>

@@ -110,7 +110,7 @@ Route::controller(StudentSupportController::class)->group(function () {
 
 Route::middleware('auth:center')->group(function () {
     Route::controller(InstituteController::class)->group(function () {
-        Route::get('center-dashboard', 'index')->name('center-dashboard');
+        Route::get('institute-dashboard', 'index')->name('center-dashboard');
     });
 });
 

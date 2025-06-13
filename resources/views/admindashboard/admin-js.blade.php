@@ -2541,11 +2541,12 @@
                 success: function(response) {
                     if (response.status === 200) {
                         $(document).find('.show-result-view-admin-courses').html(`
-                            <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
-                                <strong>Something went wrong: ${response.message}</strong>
+                            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+                                <strong>${response.message}</strong>
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>                        
                         `);
+                        $('.department-choose-for-course-view').trigger('change');
                         FetchCourses();
                     } else {
                         $(document).find('.show-result-view-admin-courses').html(`

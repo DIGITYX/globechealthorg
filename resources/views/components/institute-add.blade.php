@@ -50,6 +50,15 @@
                         <td class="fze main-font text-capitalize"></td>
                     </tr>
                     @empty
+                    <tr>
+                        <th scope="row" class="text-center fze main-font text-capitalize">Null</th>
+                        <td class="fze main-font text-capitalize">Null</td>
+                        <td class="fze main-font text-capitalize">Null</td>
+                        <td class="fze main-font text-capitalize">Null</td>
+                        <td class="fze main-font text-capitalize">Null</td>
+                        <td class="fze main-font text-capitalize">Null</td>
+                        <td class="fze main-font text-capitalize">Null</td>
+                    </tr>
                     @endforelse
                 </tbody>
             </table>

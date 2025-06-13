@@ -29,7 +29,7 @@
                 </thead>
                 <tbody id="view-courses-table">
                     <tr>
-                        <td colspan="13" class="text-capitalize main-font fze text-center">please choose the department first</td>
+                        <td colspan="13" class="text-capitalize main-font fze">please choose the department first</td>
                     </tr>
                 </tbody>
             </table>

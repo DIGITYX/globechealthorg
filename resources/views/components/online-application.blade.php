@@ -1,57 +1,61 @@
 <div class="online-application-from-website-view h-100">
-    <div class="result-online-application-from-website-view"></div>
-    <table class="table table-bordered table-hover table-striped table-responsive online-application-student-table">
-        <thead>
-            <tr>
-                <th scope="col" class="fze text-capitalize main-font">sl. no.</th>
-                <th scope="col" class="fze text-capitalize main-font text-center">profile</th>
-                <th scope="col" class="fze text-capitalize main-font text-center">name</th>
-                <th scope="col" class="fze text-capitalize main-font text-center">mobile no.</th>
-                <th scope="col" class="fze text-capitalize main-font text-center">email</th>
-                <th scope="col" class="fze text-capitalize main-font text-center">action</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse($onlineApplication as $data)
-            <tr>
-                <th scope="row" class="main-font fze text-center">{{ $loop->iteration }}</th>
-                <td class="d-flex justify-content-center align-items-center">
-                    <img src="{{ url('storage/app/public'). '/' . $data->online_applicant_profile }}" alt="{{ $data->online_applicant_name }}" style="height: 10vh; width: 10vh;">
-                </td>
-                <td class="text-capitalize main-font fze text-center">
-                    {{ $data->online_applicant_name }}<br>
-                    <span data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Application Number">{{ $data->online_applicant_applicstion_no }}</span>
-                </td>
-                <td class="text-capitalize main-font fze text-center">
-                    <a href="tel:{{ $data->online_applicant_mobile_no }}" class="text-capitalize main-font"><i class="fa-solid fa-phone me-2"></i>{{ $data->online_applicant_mobile_no }}</a>
-                </td>
-                <td class="main-font fze text-center">
-                    <a href="mailto:{{ $data->online_applicant_email_id }}" class="main-font d-block"><i class="fa-solid fa-envelope-open-text me-2"></i>{{ $data->online_applicant_email_id }}</a>
-                </td>
-                <td>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal-{{ $data->online_applicant_applicstion_no }}" class="btn btn-outline-info shadow-none no-radius w-100 fze me-2"><i class="fa-solid fa-eye" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Details"></i></a>
-                        <a href="javascript:void(0)" data-id="{{ $data->id }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Approve Student" class="btn web-btn-2 shadow-none border-0 no-radius w-100 fze me-2 approved-btn"><i class="fa-solid fa-check"></i></a>
-                        <a href="javascript:void(0)" data-id="{{ $data->id }}" data-bs-toggle="modal" data-bs-target="#reject-online-studentmodal" class="btn btn-outline-warning shadow-none no-radius w-100 fze me-2 reject-btn"><i class="fa-solid fa-xmark" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Reject Student"></i></a>
-                        <a href="javascript:void(0)" data-id="{{ $data->id }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Delete Student" class="btn btn-outline-danger shadow-none no-radius w-100 fze delete-btn"><i class="fa-solid fa-trash"></i></a>
-                        @if($data->status == 'approved')
-                        <a href="{{ route('student-id-card', $data->id) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Id Card" target="_blank" class="btn btn-outline-success shadow-none no-radius w-100 fze ms-2"><i class="fa-solid fa-id-card-clip"></i></a>
-                        @endif
-                    </div>
-                </td>
-            </tr>
-            @empty
-            <tr>
-                <th scope="row">1</th>
-                <td>Null</td>
-                <td>Null</td>
-                <td>Null</td>
-                <td>Null</td>
-                <td>Null</td>
-            </tr>
-            @endforelse
-        </tbody>
-    </table>
+    <div class="card border-0 shadow bg-light">
+        <div class="card-body">
+            <div class="result-online-application-from-website-view"></div>
+            <table class="table table-bordered table-hover table-striped table-responsive online-application-student-table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="fze text-capitalize main-font">sl. no.</th>
+                        <th scope="col" class="fze text-capitalize main-font text-center">profile</th>
+                        <th scope="col" class="fze text-capitalize main-font text-center">name</th>
+                        <th scope="col" class="fze text-capitalize main-font text-center">mobile no.</th>
+                        <th scope="col" class="fze text-capitalize main-font text-center">email</th>
+                        <th scope="col" class="fze text-capitalize main-font text-center">action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($onlineApplication as $data)
+                    <tr>
+                        <th scope="row" class="main-font fze text-center">{{ $loop->iteration }}</th>
+                        <td class="d-flex justify-content-center align-items-center">
+                            <img src="{{ url('storage/app/public'). '/' . $data->online_applicant_profile }}" alt="{{ $data->online_applicant_name }}" style="height: 10vh; width: 10vh;">
+                        </td>
+                        <td class="text-capitalize main-font fze text-center">
+                            {{ $data->online_applicant_name }}<br>
+                            <span data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Application Number">{{ $data->online_applicant_applicstion_no }}</span>
+                        </td>
+                        <td class="text-capitalize main-font fze text-center">
+                            <a href="tel:{{ $data->online_applicant_mobile_no }}" class="text-capitalize main-font"><i class="fa-solid fa-phone me-2"></i>{{ $data->online_applicant_mobile_no }}</a>
+                        </td>
+                        <td class="main-font fze text-center">
+                            <a href="mailto:{{ $data->online_applicant_email_id }}" class="main-font d-block"><i class="fa-solid fa-envelope-open-text me-2"></i>{{ $data->online_applicant_email_id }}</a>
+                        </td>
+                        <td>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal-{{ $data->online_applicant_applicstion_no }}" class="btn btn-outline-info shadow-none no-radius w-100 fze me-2"><i class="fa-solid fa-eye" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Details"></i></a>
+                                <a href="javascript:void(0)" data-id="{{ $data->id }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Approve Student" class="btn web-btn-2 shadow-none border-0 no-radius w-100 fze me-2 approved-btn"><i class="fa-solid fa-check"></i></a>
+                                <a href="javascript:void(0)" data-id="{{ $data->id }}" data-bs-toggle="modal" data-bs-target="#reject-online-studentmodal" class="btn btn-outline-warning shadow-none no-radius w-100 fze me-2 reject-btn"><i class="fa-solid fa-xmark" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Reject Student"></i></a>
+                                <a href="javascript:void(0)" data-id="{{ $data->id }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Delete Student" class="btn btn-outline-danger shadow-none no-radius w-100 fze delete-btn"><i class="fa-solid fa-trash"></i></a>
+                                @if($data->status == 'approved')
+                                <a href="{{ route('student-id-card', $data->id) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Id Card" target="_blank" class="btn btn-outline-success shadow-none no-radius w-100 fze ms-2"><i class="fa-solid fa-id-card-clip"></i></a>
+                                @endif
+                            </div>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <th scope="row">1</th>
+                        <td>Null</td>
+                        <td>Null</td>
+                        <td>Null</td>
+                        <td>Null</td>
+                        <td>Null</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
     @forelse($onlineApplication as $data)
     <div class="modal fade rounded-0" id="modal-{{ $data->online_applicant_applicstion_no }}" tabindex="-1" aria-labelledby="modal-{{ $data->online_applicant_applicstion_no }}Label" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-xl">

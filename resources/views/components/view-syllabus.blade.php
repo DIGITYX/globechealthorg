@@ -1,1 +1,3 @@
-<div class="view-admin-syllabus h-100"></div>
+<div class="view-admin-syllabus h-100">
+    
+</div>

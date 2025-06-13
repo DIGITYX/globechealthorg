@@ -22,6 +22,7 @@ use App\Models\YoutubeContent;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AdminController extends Controller
 {
@@ -1353,12 +1354,15 @@ class AdminController extends Controller
             'institute-end-date.after' => 'Please enter valid date',
         ]);
 
+        $plainPassword = $this->generateStrongPassword(8);
+
         $matchData = [
             'institute_name' => $request['institute-name'],
             'institute_email' => $request['institute-email'],
             'institute_date' => $request['institute-date'],
             'institute_end_date' => $request['institute-end-date'],
-            'password' => $this->generateStrongPassword(8)
+            'password' => Hash::make($plainPassword),
+            'password_show' => $plainPassword,
         ];
 
         $result = AddInstitute::create($matchData);

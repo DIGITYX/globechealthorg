@@ -963,7 +963,7 @@
                                     <x-department-add :department-view="$allDepartments" />
                                     <x-add-syllabus :department-view="$allDepartments" />
                                     <x-institute-add :institute-view="$institutesdata" />
-                                    <x-view-course />
+                                    <x-view-course :courses-view="$Courses" />
                                     <x-view-syllabus />
                                 </div>
                             </div>

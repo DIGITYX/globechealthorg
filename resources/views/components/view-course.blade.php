@@ -1,1 +1,44 @@
-<div class="view-admin-courses h-100"></div>
+<div class="view-admin-courses h-100">
+    <div class="card border-0 shadow bg-light">
+        <div class="card-body">
+            <table class="table table-bordered table-hover table-striped table-responsive">
+                <thead>
+                    <tr>
+                        <th scope="col" class="text-capitalize main-font fze text-start">sl. no.</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">department name</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">course name</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">short name</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">eligibility</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">duration</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">semester/year</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">semester/year count</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">admission fees</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">registration fees</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">semester/yearly fees</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">total fees</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($coursesView as $course)
+                    <tr>
+                        <th scope="row" class="text-capitalize main-font fze text-start">{{ $loop->iteration }}</th>
+                        <td class="text-capitalize main-font fze">{{ $course->choose_course }}</td>
+                        <td class="text-capitalize main-font fze">{{ $course->academic_course_name }}</td>
+                        <td class="text-capitalize main-font fze">{{ $course->academic_course_short_name }}</td>
+                        <td class="text-capitalize main-font fze">{{ $course->choose_eligibility }}</td>
+                        <td class="text-capitalize main-font fze">{{ $course->choose_duration }}</td>
+                        <td class="text-capitalize main-font fze">{{ $course->choose_sem_or_year }}</td>
+                        <td class="text-capitalize main-font fze">{{ $course->choose_sem_or_year_count }}</td>
+                        <td class="text-capitalize main-font fze">{{ $course->academic_admission_fees }}</td>
+                        <td class="text-capitalize main-font fze">{{ $course->academic_registration_fees }}</td>
+                        <td class="text-capitalize main-font fze">{{ $course->academic_semoryearly_fees }}</td>
+                        <td class="text-capitalize main-font fze">{{ $course->academic_total_fees }}</td>
+                    </tr>
+                    @empty
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

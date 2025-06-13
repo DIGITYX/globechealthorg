@@ -1,7 +1,7 @@
 <div class="id-card-view-data h-100">
     <div class="card border-0 bg-light shadow">
         <div class="card-body p-0">
-            <table class="table">
+            <table class="table table-bordered table-hover table-striped table-responsive">
                 <thead>
                     <tr>
                         <th scope="col" class="text-capitalize fze main-font">sl. no.</th>

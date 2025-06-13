@@ -28,7 +28,6 @@
                         <td class="text-capitalize fze main-font">{{ $student->applicant_father_name }}</td>
                         <td class="text-capitalize fze main-font">{{ $student->applicant_mother_name }}</td>
                         <td class="text-capitalize fze main-font">{{ $student->applicant_mobile_no }}</td>
-                        <td class="text-capitalize fze main-font">{{ $student->applicant_email_id }}</td>
                         <td class="text-capitalize fze main-font">{{ $student->applicant_course_department }}</td>
                         <td class="text-capitalize fze main-font">{{ $student->applicant_course }}</td>
                         <td class="text-capitalize fze main-font">{{ $student->applicant_course_month }}</td>

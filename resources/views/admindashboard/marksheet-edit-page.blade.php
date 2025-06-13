@@ -6,32 +6,24 @@
                 <table class="table table-bordered table-hover table-striped table-responsive">
                     <thead>
                         <tr>
+                            <th scope="col" class="text-capitalize main-font fze text-center">enrollment no</th>
                             <th scope="col" class="text-capitalize main-font fze text-center">name</th>
                             <th scope="col" class="text-capitalize main-font fze text-center">father's/husband's name</th>
-                            <th scope="col" class="text-capitalize main-font fze text-center">enrollment no</th>
                             <th scope="col" class="text-capitalize main-font fze text-center">course name</th>
                             <th scope="col" class="text-capitalize main-font fze text-center">institute name</th>
                         </tr>
                     </thead>
                     <tbody>
+                        @forelse($data as $item)
                         <tr>
-                            <th scope="row">1</th>
-                            <td>Mark</td>
-                            <td>Otto</td>
-                            <td>@mdo</td>
+                            <td><input type="number" class="shadow-none fze main-font" value="{{ $item->applicant_enrollment_no }}"></td>
+                            <td><input type="text" class="shadow-none fze main-font" value="{{ $item->applicant_first_name . ' ' . $item->applicant_last_name  }}"></td>
+                            <td><input type="number" class="shadow-none fze main-font" value="{{ $item->applicant_father_name }}"></td>
+                            <td><input type="number" class="shadow-none fze main-font" value="{{ $item->applicant_course }}"></td>
+                            <td><input type="number" class="shadow-none fze main-font" value=""></td>
                         </tr>
-                        <tr>
-                            <th scope="row">2</th>
-                            <td>Jacob</td>
-                            <td>Thornton</td>
-                            <td>@fat</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">3</th>
-                            <td>John</td>
-                            <td>Doe</td>
-                            <td>@social</td>
-                        </tr>
+                        @empty
+                        @endforelse
                     </tbody>
                 </table>
             </div>

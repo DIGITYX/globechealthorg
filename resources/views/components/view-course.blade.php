@@ -1,6 +1,6 @@
 <div class="view-admin-courses h-100">
-    <div class="card border-0 shadow bg-light">
-        <div class="card-body">
+    <div class="card border-0 shadow bg-light w-100 overflow-auto">
+        <div class="card-body" style="width: 120vw;">
             <table class="table table-bordered table-hover table-striped table-responsive">
                 <thead>
                     <tr>

@@ -1526,4 +1526,13 @@ class AdminController extends Controller
     {
         return view('admindashboard.marksheet');
     }
+
+    public function StudentIdCard($id)
+    {
+        $StudentDetails = StudentPersonalDetails::find($id);
+        if(!$StudentDetails){
+            $StudentDetails = OnlineApplication::find($id);
+        }
+        return view('studentsupport.idCard', compact('StudentDetails'));
+    }
 }

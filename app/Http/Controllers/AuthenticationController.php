@@ -92,6 +92,8 @@ class AuthenticationController extends Controller
                 'center-password.min' => 'Password must be 6 characters long!',
             ]
         );
+
+        
     }
 
     public function StudentCheck(Request $request)

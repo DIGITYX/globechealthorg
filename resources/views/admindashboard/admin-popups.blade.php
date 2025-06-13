@@ -130,6 +130,14 @@
               <option value="5 Years" class="text-capitalize fze web-font-2">5 Years</option>
             </select>
           </div>
+          <div class="mb-3">
+            <label for="choose-sem-or-year" class="form-label main-font fze text-capitalize">choose semester/year</label>
+            <select class="form-select shadow-none text-capitalize main-font fze" id="choose-sem-or-year" name="choose-sem-or-year">
+              <option value="" class="text-capitalize main-font fze">Choose Semester or Year</option>
+              <option value="Semester" class="web-font-2 font-500 fze">Semester</option>
+              <option value="Year" class="web-font-2 font-500 fze">Year</option>
+            </select>
+          </div>
           <button type="submit" class="btn btn-success fze px-4 py-2">Submit</button>
         </form>
       </div>

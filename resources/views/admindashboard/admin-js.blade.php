@@ -2600,6 +2600,16 @@
             let totalfee = $(this).closest('tr').find('td').eq(10).text();
 
             $(document).find('#update-academic-course-form #department-name').val(department);
+            $(document).find('#update-academic-course-form #course-name').val(coursename);
+            $(document).find('#update-academic-course-form #short-name').val(shortname);
+            $(document).find('#update-academic-course-form #choose-eligibility').val(eligibility);
+            $(document).find('#update-academic-course-form #choose-duration').val(duration);
+            $(document).find('#update-academic-course-form #choose-sem-or-year').val(semoryear);
+            $(document).find('#update-academic-course-form #choose-sem-or-year-count').val(semyearcount);
+            $(document).find('#update-academic-course-form #academic-admission-fees').val(admissionfee);
+            $(document).find('#update-academic-course-form #academic-registration-fees').val(registrationfee);
+            $(document).find('#update-academic-course-form #academic-semoryearly-fees').val(semyearltfee);
+            $(document).find('#update-academic-course-form #academic-total-fees').val(totalfee);
         });
 
     });

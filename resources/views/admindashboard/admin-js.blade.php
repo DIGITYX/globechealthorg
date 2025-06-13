@@ -2531,7 +2531,7 @@
 
             $.ajax({
                 url: "{{ route('delete-academic-course') }}",
-                method: 'POST',
+                method: 'DELETE',
                 data: {
                     id: id,
                     _token: "{{ csrf_token() }}"

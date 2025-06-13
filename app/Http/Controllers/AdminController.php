@@ -1521,4 +1521,9 @@ class AdminController extends Controller
             ]);
         }
     }
+
+    public function EditMarksheet()
+    {
+        return view('admindashboard.marksheet');
+    }
 }

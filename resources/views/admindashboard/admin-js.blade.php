@@ -2478,20 +2478,21 @@
 
         $(document).find('.institute-table').DataTable();
 
-        $(document).on('change', '.department-choose-for-course-view', function() {
-            let val = $(this).val();
-            $.ajax({
-                url: "{{ route('fetchcourse-by-department') }}",
-                method: 'POST',
-                data: {
-                    department: val,
-                    _token: "{{ csrf_token() }}"
-                },
-                success: function(response) {
-                    if (response.status == 200) {
-                        $('#view-courses-table').empty();
-                        $.each(response.data, function(index, value) {
-                            $('#view-courses-table').append(`                    
+        function FetchCourses() {
+            $(document).on('change', '.department-choose-for-course-view', function() {
+                let val = $(this).val();
+                $.ajax({
+                    url: "{{ route('fetchcourse-by-department') }}",
+                    method: 'POST',
+                    data: {
+                        department: val,
+                        _token: "{{ csrf_token() }}"
+                    },
+                    success: function(response) {
+                        if (response.status == 200) {
+                            $('#view-courses-table').empty();
+                            $.each(response.data, function(index, value) {
+                                $('#view-courses-table').append(`                    
                                     <tr>
                                         <th scope="row" class="text-capitalize main-font fze text-start">${index + 1}</th>
                                         <td class="text-capitalize main-font fze">${value.choose_course}</td>
@@ -2511,18 +2512,21 @@
                                         </td>
                                     </tr>                                
                                 `);
-                        });
+                            });
+                        }
+                    },
+                    error: function(xhr) {
+                        let errorMessage = 'An error occurred';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+                        $('#view-courses-table').html(`<tr><td colspan="13">${errorMessage}</td></tr>`);
                     }
-                },
-                error: function(xhr) {
-                    let errorMessage = 'An error occurred';
-                    if (xhr.responseJSON && xhr.responseJSON.message) {
-                        errorMessage = xhr.responseJSON.message;
-                    }
-                    $('#view-courses-table').html(`<tr><td colspan="13">${errorMessage}</td></tr>`);
-                }
+                });
             });
-        });
+        }
+
+        FetchCourses();
 
         $(document).on('click', '.delete-academic-course', function() {
             let id = $(this).data('id');
@@ -2536,8 +2540,13 @@
                 },
                 success: function(response) {
                     if (response.status === 200) {
-                        alert(response.message);
-                        $(`tr[data-id="${id}"]`).remove();
+                        $(document).find('.show-result-view-admin-courses').html(`
+                            <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                <strong>Something went wrong: ${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>                        
+                        `);
+                        FetchCourses();
                     } else {
                         $(document).find('.show-result-view-admin-courses').html(`
                             <div class="alert alert-danger fze alert-dismissible fade show" role="alert">

@@ -15,11 +15,11 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><input type="number" class="shadow-none fze main-font" value="{{ $data->applicant_enrollment_no }}"></td>
-                            <td><input type="text" class="shadow-none fze main-font" value="{{ $data->applicant_first_name . ' ' . $data->applicant_last_name  }}"></td>
-                            <td><input type="text" class="shadow-none fze main-font" value="{{ $data->applicant_father_name }}"></td>
-                            <td><input type="text" class="shadow-none fze main-font" value="{{ $data->applicant_course }}"></td>
-                            <td><input type="text" class="shadow-none fze main-font" value=""></td>
+                            <td><input type="number" class="shadow-none fze main-font form-control" value="{{ $data->applicant_enrollment_no }}"></td>
+                            <td><input type="text" class="form-control shadow-none fze main-font" value="{{ $data->applicant_first_name . ' ' . $data->applicant_last_name  }}"></td>
+                            <td><input type="text" class="shadow-none fze main-font form-control" value="{{ $data->applicant_father_name }}"></td>
+                            <td><input type="text" class="shadow-none fze main-font form-control" value="{{ $data->applicant_course }}"></td>
+                            <td><input type="text" class="shadow-none fze main-font form-control" value=""></td>
                         </tr>
                     </tbody>
                 </table>

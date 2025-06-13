@@ -2524,5 +2524,38 @@
             });
         });
 
+        $(document).on('click', '.delete-academic-course', function() {
+            let id = $(this).data('id');
+
+            if (!confirm('Are you sure you want to delete this course?')) return;
+
+            $.ajax({
+                url: "{{ route('delete-academic-course') }}",
+                method: 'POST',
+                data: {
+                    id: id,
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function(response) {
+                    if (response.status === 200) {
+                        alert(response.message);
+                        $(`tr[data-id="${id}"]`).remove();
+                    } else {
+                        alert('Something went wrong: ' + response.message);
+                    }
+                },
+                error: function(xhr) {
+                    if (xhr.status === 422) {
+                        alert('Validation error: ' + xhr.responseJSON.message);
+                    } else if (xhr.status === 404) {
+                        alert('Course not found.');
+                    } else {
+                        alert('An unexpected error occurred.');
+                    }
+                }
+            });
+        });
+
+
     });
 </script>

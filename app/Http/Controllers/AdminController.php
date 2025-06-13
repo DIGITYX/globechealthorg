@@ -19,10 +19,14 @@ use App\Models\StudentOnlinePayment;
 use App\Models\StudentPersonalDetails;
 use App\Models\Syllabus;
 use App\Models\YoutubeContent;
+use Exception;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 
 class AdminController extends Controller
 {
@@ -1401,5 +1405,46 @@ class AdminController extends Controller
             'status' => 200,
             'data' => $data,
         ]);
+    }
+
+    public function DeleteAcadmicCourse(Request $request)
+    {
+        try {
+            $request->validate(
+                [
+                    'id' => 'required|integer',
+                ],
+                [
+                    'id.required' => 'Please enter course id',
+                ]
+            );
+
+            $course = CreateCourse::findOrFail($request->id);
+
+            $course->delete();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Course deleted successfully!',
+            ]);
+        } catch (ValidationException $e) {
+            return response()->json([
+                'status' => 422,
+                'message' => $e->getMessage(),
+                'errors' => $e->errors(),
+            ]);
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'status' => 404,
+                'message' => 'Course not found.',
+            ]);
+        } catch (Exception $e) {
+            Log::error('Course deletion error: ' . $e->getMessage());
+
+            return response()->json([
+                'status' => 500,
+                'message' => 'An unexpected error occurred while deleting the course.',
+            ]);
+        }
     }
 }

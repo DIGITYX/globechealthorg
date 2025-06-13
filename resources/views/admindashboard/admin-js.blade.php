@@ -2489,8 +2489,8 @@
                 },
                 success: function(response) {
                     if (response.status == 200) {
+                        $('#view-courses-table').empty();
                         $.each(response.data, function(index, value) {
-                            $('#view-courses-table').empty();
                             $('#view-courses-table').append(`                    
                                     <tr>
                                         <th scope="row" class="text-capitalize main-font fze text-start">${index + 1}</th>

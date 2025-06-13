@@ -93,7 +93,10 @@ class AuthenticationController extends Controller
             ]
         );
 
-        
+         if (Auth::guard('center')->attempt($reqDetails)) {
+            return redirect()->route('center-dashboard')->with('CenterLoginSuccess', 'Institute login successfully!');
+        }
+        return back()->with('failed', 'Invalid credentials!')->withInput();
     }
 
     public function StudentCheck(Request $request)

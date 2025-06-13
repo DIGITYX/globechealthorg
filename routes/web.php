@@ -4,6 +4,7 @@ use App\Http\Controllers\AboutUsController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthenticationController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InstituteController;
 use App\Http\Controllers\StudentSupportController;
 use Illuminate\Support\Facades\Route;
 
@@ -105,6 +106,12 @@ Route::controller(StudentSupportController::class)->group(function () {
     Route::post('online-admission/admission-status-check', 'AdmissionStatusCheck')->name('status-check-admission');
     Route::post('online-application', 'onlineApplication')->name('online-application-data');
     Route::post('online-application/academic-details-upload', 'onlineApplicationAcademicdetails')->name('upload-academic-details');
+});
+
+Route::middleware('auth:center')->group(function () {
+    Route::controller(InstituteController::class)->group(function () {
+        Route::get('center-dashboard', 'index')->name('center-dashboard');
+    });
 });
 
 Route::fallback(function () {

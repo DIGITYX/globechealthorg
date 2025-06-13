@@ -329,6 +329,10 @@
                                     <option value="${value.academic_course_name}" class="text-capitalize main-font fze">${value.academic_course_name}</option>
                                 `);
                         });
+                    }else{
+                         $('#applicant-CHcourse').append(`
+                                    <option value="" class="text-capitalize main-font fze">Choose Department first!</option>
+                                `);
                     }
                 }
             });

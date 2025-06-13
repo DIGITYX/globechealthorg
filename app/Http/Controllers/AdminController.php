@@ -1382,23 +1382,24 @@ class AdminController extends Controller
 
     public function fetchByDepartmentwiseCourse(Request $request)
     {
-        $department = $request->validate([
+        $validated = $request->validate([
             'department' => 'required|string',
         ], [
             'department.required' => 'Please enter department',
         ]);
 
-        $data = CreateCourse::where('choose_course', $department['department'])->get();
-        if ($data) {
+        $data = CreateCourse::where('choose_course', $validated['department'])->get();
+
+        if ($data->isEmpty()) {
             return response()->json([
-                'status' => 200,
-                'data' => $data,
-            ]);
-        } else {
-            return response()->json([
-                'status' => 200,
-                'data' => "Something error occured!",
+                'status' => 404,
+                'message' => 'No courses found for the selected department.',
             ]);
         }
+
+        return response()->json([
+            'status' => 200,
+            'data' => $data,
+        ]);
     }
 }

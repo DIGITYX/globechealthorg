@@ -2511,9 +2511,11 @@
                     }
                 },
                 error: function(xhr) {
-                    $('#view-courses-table').append(`                    
-                        ${xhr.response.data}                                    
-                    `);
+                    let errorMessage = 'An error occurred';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+                    $('#view-courses-table').html(`<tr><td colspan="13">${errorMessage}</td></tr>`);
                 }
             });
         });

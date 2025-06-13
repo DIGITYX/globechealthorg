@@ -27,40 +27,7 @@
                         <th scope="col" class="text-capitalize main-font fze text-center">action</th>
                     </tr>
                 </thead>
-                <tbody>
-                    @forelse($coursesView as $course)
-                    <tr>
-                        <th scope="row" class="text-capitalize main-font fze text-start">{{ $loop->iteration }}</th>
-                        <td class="text-capitalize main-font fze">{{ $course->choose_course }}</td>
-                        <td class="text-capitalize main-font fze">{{ $course->academic_course_name }}</td>
-                        <td class="text-capitalize main-font fze">{{ $course->academic_course_short_name }}</td>
-                        <td class="text-capitalize main-font fze">{{ $course->choose_eligibility }}</td>
-                        <td class="text-capitalize main-font fze">{{ $course->choose_duration }}</td>
-                        <td class="text-capitalize main-font fze">{{ $course->choose_sem_or_year }}</td>
-                        <td class="text-capitalize main-font fze">{{ $course->choose_sem_or_year_count }}</td>
-                        <td class="text-capitalize main-font fze">{{ $course->academic_admission_fees }}</td>
-                        <td class="text-capitalize main-font fze">{{ $course->academic_registration_fees }}</td>
-                        <td class="text-capitalize main-font fze">{{ $course->academic_semoryearly_fees }}</td>
-                        <td class="text-capitalize main-font fze">{{ $course->academic_total_fees }}</td>
-                        <td class="text-capitalize main-font fze"></td>
-                    </tr>
-                    @empty
-                    <tr>
-                        <th scope="row" class="text-capitalize main-font fze text-start">null</th>
-                        <td class="text-capitalize main-font fze">null</td>
-                        <td class="text-capitalize main-font fze">null</td>
-                        <td class="text-capitalize main-font fze">null</td>
-                        <td class="text-capitalize main-font fze">null</td>
-                        <td class="text-capitalize main-font fze">null</td>
-                        <td class="text-capitalize main-font fze">null</td>
-                        <td class="text-capitalize main-font fze">null</td>
-                        <td class="text-capitalize main-font fze">null</td>
-                        <td class="text-capitalize main-font fze">null</td>
-                        <td class="text-capitalize main-font fze">null</td>
-                        <td class="text-capitalize main-font fze">null</td>
-                        <td class="text-capitalize main-font fze"></td>
-                    </tr>
-                    @endforelse
+                <tbody id="view-courses-table">
                 </tbody>
             </table>
         </div>

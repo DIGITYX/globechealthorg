@@ -2488,7 +2488,26 @@
                     _token: "{{ csrf_token() }}"
                 },
                 success: function(response) {
-                    console.log(response);
+                    $.each(response.data, function(index, value) {
+                        $('#view-courses-table').append(`                    
+                                <tr>
+                                    <th scope="row" class="text-capitalize main-font fze text-start"></th>
+                                    <td class="text-capitalize main-font fze">${value.choose_course}</td>
+                                    <td class="text-capitalize main-font fze">${value.academic_course_name}</td>
+                                    <td class="text-capitalize main-font fze">${value.academic_course_short_name}</td>
+                                    <td class="text-capitalize main-font fze">${value.choose_eligibility}</td>
+                                    <td class="text-capitalize main-font fze">${value.choose_duration}</td>
+                                    <td class="text-capitalize main-font fze">${value.choose_sem_or_year}</td>
+                                    <td class="text-capitalize main-font fze">${value.choose_sem_or_year_count}</td>
+                                    <td class="text-capitalize main-font fze">${value.academic_admission_fees}</td>
+                                    <td class="text-capitalize main-font fze">${value.academic_registration_fees}</td>
+                                    <td class="text-capitalize main-font fze">${value.academic_semoryearly_fees}</td>
+                                    <td class="text-capitalize main-font fze">${value.academic_total_fees}</td>
+                                    <td class="text-capitalize main-font fze"></td>
+                                </tr>
+                                
+                                `);
+                    });
                 }
             });
         });

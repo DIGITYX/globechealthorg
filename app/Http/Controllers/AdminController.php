@@ -37,8 +37,7 @@ class AdminController extends Controller
         $onlineApplications = OnlineApplication::with('academicDetails')->get();
         $allDepartments = CreateDepartment::all();
         $institutesdata = AddInstitute::all();
-        $Courses = CreateCourse::all();
-        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'Courses'));
+        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata'));
     }
 
     public function UpdateLandingContent(Request $request)

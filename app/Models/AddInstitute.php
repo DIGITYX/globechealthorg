@@ -15,6 +15,7 @@ class AddInstitute extends Authenticatable
         'institute_email',
         'institute_date',
         'institute_end_date',
-        'password'
+        'password',
+        'password_show'
     ];
 }

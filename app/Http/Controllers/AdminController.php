@@ -41,7 +41,8 @@ class AdminController extends Controller
         $onlineApplications = OnlineApplication::with('academicDetails')->get();
         $allDepartments = CreateDepartment::all();
         $institutesdata = AddInstitute::all();
-        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata'));
+        $adminStudents = StudentPersonalDetails::all();
+        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'adminStudents'));
     }
 
     public function UpdateLandingContent(Request $request)
@@ -1016,12 +1017,6 @@ class AdminController extends Controller
             'status' => 'success',
             'message' => 'Student offline payment details added successfully!'
         ]);
-    }
-
-    public function FetchIdCard()
-    {
-        $idcardDetails = StudentPersonalDetails::select('id', 'applicant_first_name', 'applicant_last_name', 'applicant_blood_grp', 'applicant_village', 'applicant_city', 'applicant_district', 'applicant_course_department', 'applicant_profile')->get();
-        return response()->json($idcardDetails);
     }
 
     public function destroy(Request $request)

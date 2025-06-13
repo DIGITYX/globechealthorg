@@ -905,39 +905,6 @@
             }).fail(() => alert('An error occurred while fetching data.'));
         }
 
-        function fetchIdCard() {
-            $.get('{{ route("fetch-id-card") }}', (response) => {
-                const content = response.length ?
-                    response.map((item) => {
-                        const studentId = '{{ route("student-id-card", ":id") }}'.replace(':id', item.id);
-                        const StudentProfile = '{{ url("storage/app/public") }}/' + item.applicant_profile;
-                        return `
-                                <div class="col-md-6 p-1">
-                                    <div class="card border-0 shadow-sm">
-                                        <div class="row g-0">
-                                            <div class="col-md-4">
-                                                <img src="${StudentProfile}" class="rounded-start" style="height: 150px; width: 100%;" alt="student-profile">
-                                            </div>
-                                            <div class="col-md-8">
-                                                <div class="card-body">
-                                                    <h5 class="card-title main-font fze-2 text-capitalize font-500">${item.applicant_first_name}</h5>
-                                                    <p class="card-text fze main-font my-2 text-capitalize">${item.applicant_course_department}</p>
-                                                    <a href="${studentId}" target="_blank" class="btn web-btn-2 shadow-none text-capitalize fze">
-                                                        <i class="fa-solid fa-id-card-clip me-2"></i>View ID Card
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            `;
-                    }).join('') :
-                    '<p class="text-center fw-bold my-3 fze-1 main-font">No content found.</p>';
-
-                $('#id-card-view-data-show').html(content);
-            }).fail(() => alert('An error occurred while fetching id card data.'));
-        }
-
         setTimeout(() => {
             fetchCampusContent();
             fetchNoticesContent();
@@ -946,7 +913,6 @@
             fetchPlacementPartnerContent();
             fetchMemberContent();
             fetchBlogsContent();
-            fetchIdCard();
         }, 1000);
 
         $(document).on('submit', '.campus-img-delete', function(e) {

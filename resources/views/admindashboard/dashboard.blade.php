@@ -957,7 +957,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <x-view-id-card />
+                                    <x-view-id-card :admin-students="$adminStudents" />
                                     <x-online-application :online-application="$onlineApplications" />
                                     <x-courses-add :department-view="$allDepartments" />
                                     <x-department-add :department-view="$allDepartments" />

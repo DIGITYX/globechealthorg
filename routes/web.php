@@ -54,7 +54,6 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('add-student-academic-pg-details', 'AddStudentAcademicPgDetails')->name('add-student-academic-pg-details');
         Route::post('add-applicant-online-payment-details', 'AddapplicantonlinePaymentDetails')->name('add-applicant-online-payment-details');
         Route::post('add-applicant-offline-payment-details', 'AddapplicantofflinePaymentDetails')->name('add-applicant-offline-payment-details');
-        Route::get('fetch-id-card', 'FetchIdCard')->name('fetch-id-card');
         Route::post('approved-online-admission', 'ApproveonlineAdmission')->name('approved-online-admission');
         Route::post('reject-online-admission', 'RejectonlineAdmission')->name('reject-online-admission');
         Route::post('delete-online-admission', 'DeleteonlineAdmission')->name('delete-online-admission');
@@ -69,6 +68,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('fetch-course-details', 'fetchByDepartmentwiseCourse')->name('fetchcourse-by-department');
         Route::delete('delete-academic-course', 'DeleteAcadmicCourse')->name('delete-academic-course');
         Route::patch('update-academic-course', 'UpdateAcademicCourse')->name('update-academic-course');
+        Route::get('studentidcard/studentid={id}', 'StudentIdCard')->name('student-id-card');
     });
 });
 
@@ -100,7 +100,6 @@ Route::controller(AboutUsController::class)->group(function () {
 });
 
 Route::controller(StudentSupportController::class)->group(function () {
-    Route::get('studentidcard/studentid={id}', 'StudentIdCard')->name('student-id-card');
     Route::get('studentmarksheet', 'StudentMarkSheet');
     Route::get('studentcertificate', 'StudentCertificate');
     Route::get('online-admission', 'Onlineapply')->name('online-application');

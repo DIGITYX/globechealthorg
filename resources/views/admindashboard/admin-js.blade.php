@@ -2513,7 +2513,7 @@
                                     </tr>                                
                                 `);
                             });
-                        }else{
+                        } else {
                             $('#view-courses-table').html(`<tr><td colspan="13">No Course Available for choosen department!</td></tr>`);
                         }
                     },

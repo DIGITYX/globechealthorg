@@ -3514,6 +3514,7 @@
 
             });
 
+            $(document).find('.institute-table').DataTable();
 
         });
     </script>

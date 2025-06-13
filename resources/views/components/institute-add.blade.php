@@ -24,9 +24,9 @@
             </form>
         </div>
     </div>
-    <div class="card border-0 shadow bg-light">
+    <div class="card border-0 shadow bg-light mt-3">
         <div class="card-body">
-            <table class="table table-hover table-striped table-bordered table-responsive">
+            <table class="table table-hover table-striped table-bordered table-responsive institute-table">
                 <thead>
                     <tr>
                         <th scope="col" class="text-center fze main-font text-capitalize">sl. no.</th>
@@ -43,7 +43,7 @@
                     <tr>
                         <th scope="row" class="text-center fze main-font text-capitalize">{{ $loop->iteration }}</th>
                         <td class="fze main-font text-capitalize">{{ $institute->institute_name }}</td>
-                        <td class="fze main-font text-capitalize">{{ $institute->institute_email }}</td>
+                        <td class="fze main-font">{{ $institute->institute_email }}</td>
                         <td class="fze main-font text-capitalize">{{ $institute->institute_date }}</td>
                         <td class="fze main-font text-capitalize">{{ $institute->institute_end_date }}</td>
                         <td class="fze main-font text-capitalize">{{ $institute->password_show }}</td>

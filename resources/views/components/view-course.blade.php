@@ -34,8 +34,24 @@
                         <td class="text-capitalize main-font fze">{{ $course->academic_registration_fees }}</td>
                         <td class="text-capitalize main-font fze">{{ $course->academic_semoryearly_fees }}</td>
                         <td class="text-capitalize main-font fze">{{ $course->academic_total_fees }}</td>
+                        <td class="text-capitalize main-font fze"></td>
                     </tr>
                     @empty
+                    <tr>
+                        <th scope="row" class="text-capitalize main-font fze text-start">null</th>
+                        <td class="text-capitalize main-font fze">null</td>
+                        <td class="text-capitalize main-font fze">null</td>
+                        <td class="text-capitalize main-font fze">null</td>
+                        <td class="text-capitalize main-font fze">null</td>
+                        <td class="text-capitalize main-font fze">null</td>
+                        <td class="text-capitalize main-font fze">null</td>
+                        <td class="text-capitalize main-font fze">null</td>
+                        <td class="text-capitalize main-font fze">null</td>
+                        <td class="text-capitalize main-font fze">null</td>
+                        <td class="text-capitalize main-font fze">null</td>
+                        <td class="text-capitalize main-font fze">null</td>
+                        <td class="text-capitalize main-font fze"></td>
+                    </tr>
                     @endforelse
                 </tbody>
             </table>

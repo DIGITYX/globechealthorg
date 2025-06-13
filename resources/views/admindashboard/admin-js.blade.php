@@ -2613,5 +2613,9 @@
             $(document).find('#update-academic-course-form #academic-total-fees').val(totalfee);
         });
 
+        $(document).on('submit', '#update-academic-course-form', function(e) {
+            e.preventDefault();
+        });
+
     });
 </script>

@@ -2527,8 +2527,6 @@
         $(document).on('click', '.delete-academic-course', function() {
             let id = $(this).data('id');
 
-            if (!confirm('Are you sure you want to delete this course?')) return;
-
             $.ajax({
                 url: "{{ route('delete-academic-course') }}",
                 method: 'DELETE',
@@ -2541,16 +2539,36 @@
                         alert(response.message);
                         $(`tr[data-id="${id}"]`).remove();
                     } else {
-                        alert('Something went wrong: ' + response.message);
+                        $(document).find('.show-result-view-admin-courses').html(`
+                            <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                <strong>Something went wrong: ${response.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>                        
+                        `);
                     }
                 },
                 error: function(xhr) {
                     if (xhr.status === 422) {
-                        alert('Validation error: ' + xhr.responseJSON.message);
+                        $(document).find('.show-result-view-admin-courses').html(`
+                            <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                <strong>${xhr.responseJSON.message}</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>                        
+                        `);
                     } else if (xhr.status === 404) {
-                        alert('Course not found.');
+                        $(document).find('.show-result-view-admin-courses').html(`
+                            <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                <strong>Course Not Found!</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>                        
+                        `);
                     } else {
-                        alert('An unexpected error occurred.');
+                        $(document).find('.show-result-view-admin-courses').html(`
+                            <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                <strong>An Unexpected Error Occured!</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>                        
+                        `);
                     }
                 }
             });

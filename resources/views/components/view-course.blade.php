@@ -9,6 +9,7 @@
                 <option value="">No Department added</option>
                 @endforelse
             </select>
+            <div class="show-result-view-admin-courses"></div>
             <table class="table table-bordered table-hover table-striped table-responsive">
                 <thead>
                     <tr>

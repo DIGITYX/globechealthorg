@@ -2599,6 +2599,7 @@
             let semyearltfee = $(this).closest('tr').find('td').eq(9).text();
             let totalfee = $(this).closest('tr').find('td').eq(10).text();
 
+            $(document).find('#update-academic-course-form #id').val(id);
             $(document).find('#update-academic-course-form #department-name').val(department);
             $(document).find('#update-academic-course-form #course-name').val(coursename);
             $(document).find('#update-academic-course-form #short-name').val(shortname);

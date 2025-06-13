@@ -1447,4 +1447,82 @@ class AdminController extends Controller
             ]);
         }
     }
+
+    public function UpdateAcademicCourse(Request $request)
+    {
+        $validated = $request->validate([
+            'id' => 'required|integer',
+            'department-name' => 'required|string',
+            'course-name' => 'required|string',
+            'short-name' => 'required|string',
+            'choose-eligibility' => 'required|string',
+            'choose-duration' => 'required|string',
+            'choose-sem-or-year' => 'required|string',
+            'choose-sem-or-year-count' => 'required|string',
+            'academic-admission-fees' => 'required|numeric',
+            'academic-registration-fees' => 'required|numeric',
+            'academic-semoryearly-fees' => 'required|numeric',
+            'academic-total-fees' => 'required|numeric',
+        ], [
+            'id.required' => 'Please enter course id',
+            'id.integer' => 'Please enter valid course id',
+            'department-name.required' => 'Please enter department name',
+            'department-name.string' => 'Please enter valid department name',
+            'course-name.required' => 'Please enter course name',
+            'course-name.string' => 'Please enter valid course name',
+            'short-name.required' => 'Please enter short name',
+            'short-name.string' => 'Please enter valid short name',
+            'choose-eligibility.required' => 'Please enter choose eligibility',
+            'choose-eligibility.string' => 'Please enter valid choose eligibility',
+            'choose-duration.required' => 'Please enter choose duration',
+            'choose-duration.string' => 'Please enter valid choose duration',
+            'choose-sem-or-year.required' => 'Please enter choose sem or year',
+            'choose-sem-or-year.string' => 'Please enter valid choose sem or year',
+            'choose-sem-or-year-count.required' => 'Please enter choose sem or year count',
+            'choose-sem-or-year-count.string' => 'Please enter valid choose sem or year count',
+            'academic-admission-fees.required' => 'Please enter academic admission fees',
+            'academic-admission-fees.numeric' => 'Please enter valid academic admission fees',
+            'academic-registration-fees.required' => 'Please enter academic registration fees',
+            'academic-registration-fees.numeric' => 'Please enter valid academic registration fees',
+            'academic-semoryearly-fees.required' => 'Please enter academic sem or year fees',
+            'academic-semoryearly-fees.numeric' => 'Please enter valid academic sem or year fees',
+            'academic-total-fees.required' => 'Please enter academic total fees',
+            'academic-total-fees.numeric' => 'Please enter valid academic total fees',
+        ]);
+
+        try {
+            $course = CreateCourse::findOrFail($validated['id']);
+
+            $course->update([
+                'choose_course' => $validated['department-name'],
+                'academic_course_name' => $validated['course-name'],
+                'academic_course_short_name' => $validated['short-name'],
+                'choose_eligibility' => $validated['choose-eligibility'],
+                'choose_duration' => $validated['choose-duration'],
+                'choose_sem_or_year' => $validated['choose-sem-or-year'],
+                'choose_sem_or_year_count' => $validated['choose-sem-or-year-count'],
+                'academic_admission_fees' => $validated['academic-admission-fees'],
+                'academic_registration_fees' => $validated['academic-registration-fees'],
+                'academic_semoryearly_fees' => $validated['academic-semoryearly-fees'],
+                'academic_total_fees' => $validated['academic-total-fees'],
+            ]);
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Course updated successfully!',
+            ]);
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'status' => 404,
+                'message' => 'Course not found.',
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Error updating course: ' . $e->getMessage());
+
+            return response()->json([
+                'status' => 500,
+                'message' => 'An error occurred while updating the course.',
+            ]);
+        }
+    }
 }

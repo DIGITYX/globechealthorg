@@ -68,6 +68,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('add-institute', 'Addinstitute')->name('add-institute');
         Route::post('fetch-course-details', 'fetchByDepartmentwiseCourse')->name('fetchcourse-by-department');
         Route::delete('delete-academic-course', 'DeleteAcadmicCourse')->name('delete-academic-course');
+        Route::patch('update-academic-course', 'UpdateAcademicCourse')->name('update-academic-course');
     });
 });
 

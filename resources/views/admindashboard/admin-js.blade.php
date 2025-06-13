@@ -2615,6 +2615,14 @@
 
         $(document).on('submit', '#update-academic-course-form', function(e) {
             e.preventDefault();
+            $.ajax({
+                url: "{{ route('update-academic-course') }}",
+                method: 'PATCH',
+                data: $(this).serialize(),
+                success: function(response) {
+                    
+                }
+            });
         });
 
     });

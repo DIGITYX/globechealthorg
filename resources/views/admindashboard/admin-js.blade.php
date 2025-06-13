@@ -2620,7 +2620,14 @@
                 method: 'PATCH',
                 data: $(this).serialize(),
                 success: function(response) {
-                    
+                    if(response.status == 200){
+                        $(document).find('.result-update-academic-course-form').html(`
+                              <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+                                <strong>${response.message}</strong>
+                                <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>                  
+                        `);
+                    }
                 }
             });
         });

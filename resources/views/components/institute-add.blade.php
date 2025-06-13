@@ -24,4 +24,35 @@
             </form>
         </div>
     </div>
+    <div class="card border-0 shadow bg-light">
+        <div class="card-body">
+            <table class="table table-hover table-striped table-bordered table-responsive">
+                <thead>
+                    <tr>
+                        <th scope="col" class="text-center fze main-font text-capitalize">sl. no.</th>
+                        <th scope="col" class="text-center fze main-font text-capitalize">institute name</th>
+                        <th scope="col" class="text-center fze main-font text-capitalize">institute email</th>
+                        <th scope="col" class="text-center fze main-font text-capitalize">start date</th>
+                        <th scope="col" class="text-center fze main-font text-capitalize">end date</th>
+                        <th scope="col" class="text-center fze main-font text-capitalize">password</th>
+                        <th scope="col" class="text-center fze main-font text-capitalize">action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($instituteView as $institute)
+                    <tr>
+                        <th scope="row" class="text-center fze main-font text-capitalize">{{ $loop->iteration }}</th>
+                        <td class="fze main-font text-capitalize">{{ $institute->institute_name }}</td>
+                        <td class="fze main-font text-capitalize">{{ $institute->institute_email }}</td>
+                        <td class="fze main-font text-capitalize">{{ $institute->institute_date }}</td>
+                        <td class="fze main-font text-capitalize">{{ $institute->institute_end_date }}</td>
+                        <td class="fze main-font text-capitalize">{{ $institute->password_show }}</td>
+                        <td class="fze main-font text-capitalize"></td>
+                    </tr>
+                    @empty
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>

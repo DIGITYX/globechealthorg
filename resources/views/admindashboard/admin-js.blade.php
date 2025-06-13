@@ -2507,7 +2507,7 @@
                                         <td class="text-capitalize main-font fze">${value.academic_semoryearly_fees}</td>
                                         <td class="text-capitalize main-font fze">${value.academic_total_fees}</td>
                                         <td class="text-capitalize main-font fze">
-                                        <button type="button" class="btn btn-primary shadow-none border-0 fze update-academic-course" data-id="${value.id}"><i class="fa-solid fa-pen-to-square"></i></button>
+                                        <button type="button" class="btn btn-primary shadow-none border-0 fze update-academic-course" data-bs-toggle="modal" data-bs-target="#edit-academic-course-modal" data-id="${value.id}"><i class="fa-solid fa-pen-to-square"></i></button>
                                         <button type="button" class="btn btn-danger shadow-none border-0 fze delete-academic-course" data-id="${value.id}"><i class="fa-solid fa-trash"></i></button>
                                         </td>
                                     </tr>                                

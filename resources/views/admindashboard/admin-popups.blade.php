@@ -84,3 +84,55 @@
     </div>
   </div>
 </div>
+<div class="modal fade" id="edit-academic-course-modal" tabindex="-1" aria-labelledby="edit-academic-course-modalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Edit Course</h1>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="update-academic-course-form">
+          @csrf
+          <div class="result-update-academic-course-form"></div>
+          <div class="mb-3">
+            <label for="department-name" class="form-label main-font fze text-capitalize">department name</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="department-name" name="department-name">
+          </div>
+          <div class="mb-3">
+            <label for="course-name" class="form-label main-font fze text-capitalize">course name</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="course-name" name="course-name">
+          </div>
+          <div class="mb-3">
+            <label for="short-name" class="form-label main-font fze text-capitalize">Short name</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="short-name" name="short-name">
+          </div>
+          <div class="mb-3">
+            <label for="choose-eligibility" class="form-label main-font fze text-capitalize">eligibility</label>
+            <select class="form-select shadow-none text-capitalize main-font fze" id="choose-eligibility" name="choose-eligibility">
+              <option class="text-capitalize main-font fze">Choose Eligibility</option>
+              <option value="10th Plus or Equivalent" class="text-capitalize main-font fze">10th Plus or Equivalent</option>
+              <option value="12th Plus or Equivalent" class="text-capitalize main-font fze">12th Plus or Equivalent</option>
+              <option value="Diploma in a Relevant Field" class="text-capitalize main-font fze">Diploma in a Relevant Field</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="choose-duration" class="form-label main-font fze text-capitalize">choose duration</label>
+            <select class="form-select shadow-none text-capitalize main-font fze" id="choose-duration" name="choose-duration">
+              <option value="" class="text-capitalize main-font fze">Choose Duration</option>
+              <option value="1 Month" class="text-capitalize fze web-font-2">1 Month</option>
+              <option value="3 Months" class="text-capitalize fze web-font-2">3 Months</option>
+              <option value="6 Months" class="text-capitalize fze web-font-2">6 Months</option>
+              <option value="1 Year" class="text-capitalize fze web-font-2">1 Year</option>
+              <option value="2 Years" class="text-capitalize fze web-font-2">2 Years</option>
+              <option value="3 Years" class="text-capitalize fze web-font-2">3 Years</option>
+              <option value="4 Years" class="text-capitalize fze web-font-2">4 Years</option>
+              <option value="5 Years" class="text-capitalize fze web-font-2">5 Years</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-success fze px-4 py-2">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

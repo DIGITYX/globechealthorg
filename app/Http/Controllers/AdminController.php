@@ -1380,4 +1380,26 @@ class AdminController extends Controller
             ]);
         }
     }
+
+    public function fetchByDepartmentwiseCourse(Request $request)
+    {
+        $department = $request->validate([
+            'department' => 'required|string',
+        ], [
+            'department.required' => 'Please enter department',
+        ]);
+
+        $data = CreateCourse::where('choose_course', $department['department'])->get();
+        if ($data) {
+            return response()->json([
+                'status' => 200,
+                'data' => $data,
+            ]);
+        } else {
+            return response()->json([
+                'status' => 200,
+                'data' => "Something error occured!",
+            ]);
+        }
+    }
 }

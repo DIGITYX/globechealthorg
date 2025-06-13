@@ -66,6 +66,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('duration-fetch', 'DurationFetch')->name('duration-fetch');
         Route::post('add-syllabus', 'AddSyllabus')->name('add-syllabus');
         Route::post('add-institute', 'Addinstitute')->name('add-institute');
+        Route::post()->name('fetchcourse-by-department');
     });
 });
 

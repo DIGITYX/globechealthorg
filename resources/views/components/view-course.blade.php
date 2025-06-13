@@ -1,7 +1,7 @@
 <div class="view-admin-courses h-100">
     <div class="card border-0 shadow bg-light w-100 overflow-auto">
         <div class="card-body" style="width: 120vw;">
-            <select class="form-select shadow-none fze main-font text-capitalize mb-3">
+            <select class="form-select shadow-none fze main-font text-capitalize mb-3 department-choose-for-course-view">
                 <option>Select Department</option>
                 @forelse($departmentView as $department)
                 <option value="{{ $department->academic_department_name }}">{{ $department->academic_department_name }}</option>

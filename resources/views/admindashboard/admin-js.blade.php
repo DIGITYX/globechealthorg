@@ -2478,5 +2478,20 @@
 
         $(document).find('.institute-table').DataTable();
 
+        $(document).on('change', '.department-choose-for-course-view', function() {
+            let val = $(this).val();
+            $.ajax({
+                url: "{{ route('fetchcourse-by-department') }}",
+                method: 'POST',
+                data: {
+                    department: val,
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function(response) {
+                    console.log(response);
+                }
+            });
+        });
+
     });
 </script>

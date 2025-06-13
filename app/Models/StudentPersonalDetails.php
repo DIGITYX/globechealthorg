@@ -11,6 +11,7 @@ class StudentPersonalDetails extends Model
     public $table = 'studentpersonaldetails';
     public $timestamps = false;
     protected $fillable = [
+        'application_no',
         'applicant_enrollment_no',
         'applicant_first_name',
         'applicant_last_name',

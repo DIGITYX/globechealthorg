@@ -23,6 +23,7 @@
                     <tr>
                         <th scope="row" class="text-capitalize fze main-font">{{ $loop->iteration }}</th>
                         <td class="text-capitalize fze main-font">{{ $student->applicant_enrollment_no }}</td>
+                        <td class="text-capitalize fze main-font">{{ $student->applicant_enrollment_no }}</td>
                         <td class="text-capitalize fze main-font">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
                         <td class="text-capitalize fze main-font">{{ $student->applicant_father_name }}</td>
                         <td class="text-capitalize fze main-font">{{ $student->applicant_mother_name }}</td>

@@ -6,10 +6,11 @@
                 <table class="table table-bordered table-hover table-striped table-responsive">
                     <thead>
                         <tr>
-                            <th scope="col">#</th>
-                            <th scope="col">First</th>
-                            <th scope="col">Last</th>
-                            <th scope="col">Handle</th>
+                            <th scope="col" class="text-uppercase main-font fze text-center">name</th>
+                            <th scope="col" class="text-uppercase main-font fze text-center">father's/husband's name</th>
+                            <th scope="col" class="text-uppercase main-font fze text-center">enrollment no</th>
+                            <th scope="col" class="text-uppercase main-font fze text-center">course name</th>
+                            <th scope="col" class="text-uppercase main-font fze text-center">institute name</th>
                         </tr>
                     </thead>
                     <tbody>

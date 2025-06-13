@@ -2508,11 +2508,12 @@
                                     </tr>                                
                                 `);
                         });
-                    } else {
-                        $('#view-courses-table').append(`
-                            <p class="fze main-font">Please Choose the Department First!</p>
-                        `);
                     }
+                },
+                error: function(xhr) {
+                    $('#view-courses-table').append(`                    
+                        ${xhr.response.data}                                    
+                    `);
                 }
             });
         });

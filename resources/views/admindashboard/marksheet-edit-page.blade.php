@@ -3,7 +3,7 @@
         <div class="card border-0 shadow h-100 w-100">
             <div class="card-body">
                 <h2 class="text-center fze-4 fw-bold main-font text-uppercase mb-5">edit marksheet</h2>
-                <table class="table">
+                <table class="table table-bordered table-hover table-striped table-responsive">
                     <thead>
                         <tr>
                             <th scope="col">#</th>

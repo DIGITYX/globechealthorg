@@ -129,11 +129,11 @@
             },
             {
                 nav: '.nav-academics-view-course',
-                view: '.nav-institute-add-view'
+                view: '.view-admin-courses'
             },
             {
                 nav: '.nav-academics-view-syllabus',
-                view: '.nav-institute-add-view'
+                view: '.view-admin-syllabus'
             }
         ];
         navItems.forEach(item => {

@@ -1172,6 +1172,14 @@
                 {
                     nav: '.nav-institute-add',
                     view: '.nav-institute-add-view'
+                },
+                {
+                    nav: '.nav-academics-view-course',
+                    view: '.nav-institute-add-view'
+                },
+                {
+                    nav: '.nav-academics-view-syllabus',
+                    view: '.nav-institute-add-view'
                 }
             ];
             navItems.forEach(item => {

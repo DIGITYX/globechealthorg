@@ -85,7 +85,7 @@
   </div>
 </div>
 <div class="modal fade" id="edit-academic-course-modal" tabindex="-1" aria-labelledby="edit-academic-course-modalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered rounded">
+  <div class="modal-dialog modal-lg modal-dialog-centered rounded">
     <div class="modal-content">
       <div class="modal-header">
         <h1 class="modal-title fs-5 main-font" id="edit-academic-course-modal">Edit Course</h1>
@@ -95,6 +95,7 @@
         <form id="update-academic-course-form">
           @csrf
           <div class="result-update-academic-course-form"></div>
+          <input type="hidden" name="id" id="id">
           <div class="mb-3">
             <label for="department-name" class="form-label main-font fze text-capitalize">department name</label>
             <input type="text" class="form-control shadow-none fze main-font" id="department-name" name="department-name">

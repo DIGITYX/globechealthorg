@@ -2585,7 +2585,22 @@
                 }
             });
         });
+        $(document).on('click', '.update-academic-course', function() {
+            let id = $(this).data('id');
+            let department = $(this).closest('tr').find('td').eq(0).text();
+            let coursename = $(this).closest('tr').find('td').eq(1).text();
+            let shortname = $(this).closest('tr').find('td').eq(2).text();
+            let eligibility = $(this).closest('tr').find('td').eq(3).text();
+            let duration = $(this).closest('tr').find('td').eq(4).text();
+            let semoryear = $(this).closest('tr').find('td').eq(5).text();
+            let semyearcount = $(this).closest('tr').find('td').eq(6).text();
+            let admissionfee = $(this).closest('tr').find('td').eq(7).text();
+            let registrationfee = $(this).closest('tr').find('td').eq(8).text();
+            let semyearltfee = $(this).closest('tr').find('td').eq(9).text();
+            let totalfee = $(this).closest('tr').find('td').eq(10).text();
 
+            $(document).find('#update-academic-course-form #department-name').val(department);
+        });
 
     });
 </script>

@@ -47,9 +47,9 @@
                     <table class="table table-bordered">
                         <thead>
                             <tr>
-                                <th class="text-capitalize main-font fze">Subject name</th>
-                                <th class="text-capitalize main-font fze">maximum marks</th>
-                                <th class="text-capitalize main-font fze">practical maximum marks</th>
+                                <th class="text-capitalize main-font fze text-center">Subject name</th>
+                                <th class="text-capitalize main-font fze text-center">maximum marks</th>
+                                <th class="text-capitalize main-font fze text-center">practical maximum marks</th>
                                 <th>Marks 3</th>
                                 <th>Marks 4</th>
                                 <th>Remarks</th>

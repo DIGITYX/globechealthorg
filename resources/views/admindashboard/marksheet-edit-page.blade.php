@@ -23,7 +23,7 @@
                         </tr>
                     </tbody>
                 </table>
-                @forelse ($course as $semester => $subjects)
+                @forelse ($courses as $semester => $subjects)
                 <h4 class="mt-5 text-uppercase">{{ $semester }}</h4>
                 <table class="table table-bordered">
                     <thead>

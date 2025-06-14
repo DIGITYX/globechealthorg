@@ -1044,7 +1044,10 @@ class AdminController extends Controller
             'id.integer' => 'Student id should be integer.',
         ]);
 
-        $status = OnlineApplication::find($request['id']);
+        $status = OnlineApplication::where('online_applicant_applicstion_no', $request['id'])->first();
+        if (!$status) {
+            $status = StudentPersonalDetails::where('application_no', $request['id'])->first();
+        }
         $status->status = 'approved';
         $status->save();
 

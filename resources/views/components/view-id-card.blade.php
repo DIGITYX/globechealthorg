@@ -41,6 +41,7 @@
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_month }}</td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_session }}</td>
                         <td class="text-capitalize fze main-font text-center d-flex justify-content-center align-items-center">
+                            <a href="javascript:void(0)" data-id="{{ $data->application_no }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Approve Student" class="btn web-btn-2 shadow-none border-0 no-radius w-100 fze me-2 approved-btn"><i class="fa-solid fa-check"></i></a>
                             <a href="javascript:void(0)" data-id="{{ $student->application_no }}" data-bs-toggle="modal" data-bs-target="#reject-online-studentmodal" class="btn btn-outline-warning shadow-none no-radius w-100 fze me-2 reject-btn"><i class="fa-solid fa-xmark" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Reject Student"></i></a>
                             <a href="javascript:void(0)" data-id="{{ $student->application_no }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Delete Student" class="btn btn-outline-danger shadow-none no-radius w-100 fze delete-btn"><i class="fa-solid fa-trash"></i></a>
                         </td>

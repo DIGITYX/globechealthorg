@@ -768,6 +768,7 @@ class AdminController extends Controller
                 'applicant-dob' => 'required',
                 'applicant-profile-img' => 'required|mimes:png,jpg,jpeg|max:300',
                 'applicant-aadhaar-img' => 'required|mimes:pdf',
+                'applicant-centre' => 'required',
             ],
             [
                 'applicant-first-name.required' => 'Please enter students first name.',
@@ -809,6 +810,7 @@ class AdminController extends Controller
                 'applicant-profile-img.max' => 'File size should not be greater than 300KB.',
                 'applicant-aadhaar-img.required' => 'Please upload student aadhaar.',
                 'applicant-aadhaar-img.mimes' => 'Only pdf file is allowed.',
+                'applicant-centre.required' => 'Please select student centre.',
             ]
         );
 
@@ -839,6 +841,7 @@ class AdminController extends Controller
             'applicant_city' => $getData['applicant-city'],
             'applicant_zip' => $getData['applicant-zip'],
             'applicant_dob' => $getData['applicant-dob'],
+            'institute_name' => $getData['institute-name'],
         ];
 
         if ($request->hasFile('applicant-profile-img')) {

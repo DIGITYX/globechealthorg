@@ -697,7 +697,7 @@
                                                                                 <option value="Others" class="main-font fze">Others</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-4">
+                                                                        <div class="col-md-4 px-2">
                                                                             <select id="applicant-centre" name="applicant-centre" class="form-select shadow-none main-font fze">
                                                                                 <option value="" class="main-font fze text-capitalize">Choose Institute</option>
                                                                                 @foreach($institutesdata as $institute)

@@ -38,6 +38,7 @@ class StudentPersonalDetails extends Model
         'applicant_zip',
         'applicant_dob',
         'applicant_profile',
-        'applicant_aadhaar'
+        'applicant_aadhaar',
+        'institute_name'
     ];
 }

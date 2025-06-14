@@ -41,6 +41,6 @@ class StudentPersonalDetails extends Model
         'applicant_aadhaar',
         'institute_name',
         'status',
-        'reject_reason'
+        'rejected_reason'
     ];
 }

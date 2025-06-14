@@ -47,15 +47,27 @@
                     <table class="table table-bordered">
                         <thead>
                             <tr>
-                                <th class="text-capitalize main-font fze text-center">Subject name</th>
-                                <th class="text-capitalize main-font fze text-center">maximum marks</th>
-                                <th class="text-capitalize main-font fze text-center">practical maximum marks</th>
-                                <th class="text-capitalize main-font fze text-center">result</th>
-                                <th class="text-capitalize main-font fze text-center">grade</th>
-                                <th class="text-capitalize main-font fze text-center">grade points</th>
+                                <th scope="col" class="text-capitalize fze main-font text-center" style="width: 20%;">subject name</th>
+                                <th scope="col" class="text-capitalize fze main-font text-center">maximum marks</th>
+                                <th scope="col" class="text-capitalize fze main-font text-center">practical maximum marks</th>
+                                <th scope="col" colspan="3" class="text-capitalize fze main-font text-center">marks obtained</th>
+                                <th scope="col" class="text-capitalize fze main-font text-center">result</th>
+                                <th scope="col" class="text-capitalize fze main-font text-center">grade</th>
+                                <th scope="col" class="text-capitalize fze main-font text-center">grade point</th>
                             </tr>
                         </thead>
                         <tbody>
+                            <tr>
+                                <td class="text-capitalize fze main-font"></td>
+                                <td class="text-capitalize fze main-font"></td>
+                                <td class="text-capitalize fze main-font"></td>
+                                <td class="text-capitalize fze main-font text-center">theory</td>
+                                <td class="text-capitalize fze main-font text-center">practical</td>
+                                <td class="text-capitalize fze main-font text-center">total</td>
+                                <td class="text-capitalize fze main-font"></td>
+                                <td class="text-capitalize fze main-font"></td>
+                                <td class="text-capitalize fze main-font"></td>
+                            </tr>
                             @foreach ($subjects as $subject)
                             <tr>
                                 <td class="text-capitalize main-font fze">{{ $subject->subject_name }}</td>

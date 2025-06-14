@@ -1644,7 +1644,6 @@ class AdminController extends Controller
     public function marksheet($enrollmentno)
     {
         $students = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
-        dd($students);
         $studentsprofile = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
         if (!$studentsprofile) {
             $studentsprofile = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->first();

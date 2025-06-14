@@ -24,8 +24,11 @@
                     </tbody>
                 </table>
                 @foreach($courses as $course)
-                {{ dump('course') }}
+                @php
+                dump($course);
+                @endphp
                 @endforeach
+
             </div>
         </div>
     </main>

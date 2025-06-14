@@ -39,6 +39,8 @@ class StudentPersonalDetails extends Model
         'applicant_dob',
         'applicant_profile',
         'applicant_aadhaar',
-        'institute_name'
+        'institute_name',
+        'status',
+        'reject_reason'
     ];
 }

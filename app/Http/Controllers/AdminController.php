@@ -1067,6 +1067,9 @@ class AdminController extends Controller
         ]);
 
         $application = OnlineApplication::where('online_applicant_applicstion_no', $validated['id'])->first();
+        if(!$application){
+            $application = StudentPersonalDetails::where('application_no', $validated['id'])->first();
+        }
         $application->status = 'reject';
         $application->rejected_reason = $validated['val'];
         $application->save();

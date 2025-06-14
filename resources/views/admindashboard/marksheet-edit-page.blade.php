@@ -102,7 +102,7 @@
                     @empty
                     <h2 class="text-center text-capitalize main-font fze-1 fw-bold mt-5">No semester data available for this course</h2>
                     @endforelse
-                    <button class="btn btn-success w-100 fze text-capitalize" type="submit">save</button>
+                    <button class="btn btn-outline-success shadow-none px-4 py-2 fze text-capitalize" type="submit">save</button>
                 </div>
             </div>
         </form>

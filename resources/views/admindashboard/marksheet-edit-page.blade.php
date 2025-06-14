@@ -1,5 +1,5 @@
 <x-DefaultLayout subheading="Edit Marksheet">
-    <main class="container-fluid p-5 h-100" style="background-color: #FFF9F9;">
+    <main class="container-fluid p-5 vh-100 w-100" style="background-color: #FFF9F9;">
         <div class="card border-0 shadow h-100 w-100">
             <div class="card-body">
                 <h2 class="text-center fze-4 fw-bold main-font text-uppercase mb-5">edit marksheet</h2>

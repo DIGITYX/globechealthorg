@@ -20,7 +20,7 @@
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_enrollment_no }}</td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
                         <td class="text-capitalize fze main-font d-flex justify-content-center align-items-center">
-                            <a href="{{ route('student-id-card', $student->application_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Id Card" target="_blank" class="btn btn-outline-success shadow-none no-radius w-100 fze ms-2"><i class="fa-solid fa-id-card-clip"></i></a>
+                            <a href="{{ route('student-id-card', $student->applicant_enrollment_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Id Card" target="_blank" class="btn btn-outline-success shadow-none no-radius w-100 fze ms-2"><i class="fa-solid fa-id-card-clip"></i></a>
                             <a href="{{ route('marksheet-show', $student->application_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Marksheet First" target="_blank" class="btn btn-outline-primary shadow-none no-radius w-100 fze ms-2"><i class="fa-solid fa-sheet-plastic"></i></a>
                         </td>
                     </tr>

@@ -33,17 +33,22 @@
                         <input type="date" name="main-exam-held" id="main-exam-held" class="form-control shadow-none fze main-font">
                     </div>
                 </div>
-                @if($courses->isNotEmpty())
+                @php
+                $hasSemester = $courses->keys()->filter(fn($sem) => !empty($sem))->isNotEmpty();
+                @endphp
+
+                @if ($hasSemester)
                 <div class="my-4">
                     <label for="semesterSelect" class="form-label fw-bold text-capitalize main-font fze">select semester</label>
                     <select id="semesterSelect" class="form-select shadow-none fze main-font text-capitalize">
-                        @foreach($courses as $semester => $subjects)
+                        @foreach ($courses as $semester => $subjects)
+                        @if (!empty($semester))
                         <option value="semester-{{ Str::slug($semester) }}">{{ $semester }}</option>
+                        @endif
                         @endforeach
                     </select>
                 </div>
                 @endif
-
                 @forelse ($courses as $semester => $subjects)
                 <div class="semester-section" id="semester-{{ Str::slug($semester) }}" style="display: none;">
                     <h4 class="text-uppercase text-center mb-3 fze-1 main-font fw-bold">{{ $semester }}</h4>

@@ -138,6 +138,10 @@
             {
                 nav: '.nav-admin-marksentry',
                 view: '.nav-admin-marksentry-view'
+            },
+            {
+                nav: '.nav-admin-all-download',
+                view: '.nav-admin-all-download-view'
             }
         ];
         navItems.forEach(item => {

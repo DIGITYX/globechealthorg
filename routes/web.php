@@ -68,7 +68,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('fetch-course-details', 'fetchByDepartmentwiseCourse')->name('fetchcourse-by-department');
         Route::delete('delete-academic-course', 'DeleteAcadmicCourse')->name('delete-academic-course');
         Route::patch('update-academic-course', 'UpdateAcademicCourse')->name('update-academic-course');
-        Route::get('studentidcard/studentid={id}', 'StudentIdCard')->name('student-id-card');
+        Route::get('studentidcard/{enrollmentno}', 'StudentIdCard')->name('student-id-card');
         Route::get('edit-marksheet/{enrollmentno}', 'EditMarksheet')->name('marksheet-edit');
     });
 });

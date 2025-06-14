@@ -71,6 +71,10 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('studentidcard/{enrollmentno}', 'StudentIdCard')->name('student-id-card');
         Route::get('edit-marksheet/{enrollmentno}', 'EditMarksheet')->name('marksheet-edit');
         Route::post('entry-marksheet-data', 'MarksheetEntry')->name('marksheet-submit');
+        Route::get('marksheet/{enrollmentno}', 'marksheet')->name('marksheet-show');
+        Route::get('marksheet/{enrollmentno}/2', 'marksheetsecond')->name('marksheet-show-second');
+        Route::get('marksheet/{enrollmentno}/3', 'marksheetthird')->name('marksheet-show-third');
+        Route::get('marksheet/{enrollmentno}/4', 'marksheetfourth')->name('marksheet-show-fourth');
     });
 });
 

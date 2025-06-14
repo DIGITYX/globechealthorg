@@ -1640,4 +1640,16 @@ class AdminController extends Controller
 
         return redirect()->back()->with('success', 'Marks saved successfully!');
     }
+
+    public function marksheet($enrollmentno)
+    {
+        $students = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $studentsprofile = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
+        if (!$studentsprofile) {
+            $studentsprofile = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->first();
+        }
+        $groupedByYear = $students->groupBy('syllabus_year');
+        $student = $students->first();
+        return view('admindashboard.marksheet', compact('groupedByYear', 'student', 'studentsprofile'));
+    }
 }

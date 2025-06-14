@@ -45,7 +45,7 @@
                                 <li class="text-capitalize main-font font-500 mb-1 fw-bold mt-5" style="font-size: 20px;">{{ ($StudentDetails->applicant_first_name && $StudentDetails->applicant_last_name)
                                 ? $StudentDetails->applicant_first_name . ' ' . $StudentDetails->applicant_last_name
                                 : $StudentDetails->online_applicant_name }}</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_enrollment_no }}</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_enrollment_no ?? $StudentDetails->online_applicant_enrollment_no }}</li>
                                 @php
                                 $dob = date('d-m-Y', strtotime($StudentDetails->applicant_dob ?? $StudentDetails->online_applicant_dob));
                                 @endphp
@@ -66,7 +66,7 @@
                         $studentName = strtoupper($StudentDetails->applicant_first_name . ' ' . $StudentDetails->applicant_last_name);
                         @endphp
                         <div class="me-2">
-                            <img class="qr-code" src="https://quickchart.io/qr?text=NAME: {{ $studentName }}, ENROLLMENT NO: {{ $StudentDetails->applicant_enrollment_no }}, DOB: {{ $dob }}, ISSUE DATE: {{ $issue_date }}, VALID UPTO: DUE" alt="QR">
+                            <img class="qr-code" src="https://quickchart.io/qr?text=NAME: {{ $studentName }}, ENROLLMENT NO: {{ $StudentDetails->applicant_enrollment_no ?? $StudentDetails->online_applicant_enrollment_no  }}, DOB: {{ $dob }}, ISSUE DATE: {{ $issue_date }}, VALID UPTO: DUE" alt="QR">
                         </div>
                         <div class="d-flex align-items-center">
                             <div class="me-2">

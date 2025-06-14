@@ -688,7 +688,7 @@
                                                                                 <option value="December" class="main-font fze text-capitalize">December</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-4">
+                                                                        <div class="col-md-4 mb-2">
                                                                             <select id="applicant-nationality" name="applicant-nationality" class="form-select shadow-none main-font fze">
                                                                                 <option value="" class="main-font fze text-capitalize">Choose Nationality</option>
                                                                                 <option value="Indian" class="main-font fze">Indian</option>
@@ -697,7 +697,7 @@
                                                                                 <option value="Others" class="main-font fze">Others</option>
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-4 px-2">
+                                                                        <div class="col-md-4 px-2 mb-2">
                                                                             <select id="applicant-centre" name="applicant-centre" class="form-select shadow-none main-font fze">
                                                                                 <option value="" class="main-font fze text-capitalize">Choose Institute</option>
                                                                                 @foreach($institutesdata as $institute)
@@ -705,7 +705,7 @@
                                                                                 @endforeach
                                                                             </select>
                                                                         </div>
-                                                                        <div class="col-md-4">
+                                                                        <div class="col-md-4 mb-2">
                                                                             <div class="input-group">
                                                                                 <span class="input-group-text main-font fze" id="dob">DOB</span>
                                                                                 <input type="date" class="form-control shadow-none main-font" id="applicant-dob" name="applicant-dob" aria-describedby="dob">

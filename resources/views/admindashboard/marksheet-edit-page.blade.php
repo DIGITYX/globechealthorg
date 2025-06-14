@@ -19,7 +19,7 @@
                             <td><input type="text" class="form-control shadow-none fze main-font text-center" value="{{ $data->applicant_first_name . ' ' . $data->applicant_last_name  }}" readonly></td>
                             <td><input type="text" class="shadow-none fze main-font form-control text-center" value="{{ $data->applicant_father_name }}" readonly></td>
                             <td><input type="text" class="shadow-none fze main-font form-control text-center" value="{{ $data->applicant_course }}" readonly></td>
-                            <td><input type="text" class="shadow-none fze main-font form-control text-center" value="" readonly></td>
+                            <td><input type="text" class="shadow-none fze main-font form-control text-center" value="{{ $data->institute_name }}" readonly></td>
                         </tr>
                     </tbody>
                 </table>

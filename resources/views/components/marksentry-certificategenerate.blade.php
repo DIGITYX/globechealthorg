@@ -20,6 +20,7 @@
                 </thead>
                 <tbody>
                     @forelse($adminStudents as $student)
+                    @if($student->status == 'approved')
                     <tr>
                         <th scope="row" class="text-capitalize fze main-font">{{ $loop->iteration }}</th>
                         <td class="text-capitalize fze main-font text-center">{{ $student->application_no }}</td>
@@ -36,6 +37,7 @@
                             <a href="{{ route('marksheet-edit', $student->applicant_enrollment_no) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-invoice"></i></a>
                         </td>
                     </tr>
+                    @endif
                     @empty
                     <tr>
                         <th scope="row" class="text-capitalize fze main-font">null</th>

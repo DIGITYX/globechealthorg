@@ -23,7 +23,7 @@
                         </tr>
                     </tbody>
                 </table>
-                <div class="mb-4">
+                <div class="my-4">
                     <label for="semesterSelect" class="form-label fw-bold text-capitalize main-font fze">Select Semester:</label>
                     <select id="semesterSelect" class="form-select shadow-none fze main-font text-capitalize">
                         @foreach($courses as $semester => $subjects)

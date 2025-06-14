@@ -23,6 +23,14 @@
                         </tr>
                     </tbody>
                 </table>
+                <div class="mb-4">
+                    <label for="semesterSelect" class="form-label fw-bold">Select Semester:</label>
+                    <select id="semesterSelect" class="form-select">
+                        @foreach($courses as $semester => $subjects)
+                        <option value="semester-{{ Str::slug($semester) }}">{{ $semester }}</option>
+                        @endforeach
+                    </select>
+                </div>
                 @forelse ($courses as $semester => $subjects)
                 <div class="semester-section" id="semester-{{ Str::slug($semester) }}" style="display: none;">
                     <h4 class="mt-5 text-uppercase">{{ $semester }}</h4>
@@ -57,4 +65,29 @@
             </div>
         </div>
     </main>
+    @section('extrajs')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const select = document.getElementById('semesterSelect');
+            const sections = document.querySelectorAll('.semester-section');
+
+            function showSelectedSemester() {
+                const selectedId = select.value;
+
+                sections.forEach(section => {
+                    section.style.display = section.id === selectedId ? 'block' : 'none';
+                });
+            }
+
+            select.addEventListener('change', showSelectedSemester);
+
+            // Show the first semester section by default
+            if (select.options.length > 0) {
+                select.selectedIndex = 0;
+                showSelectedSemester();
+            }
+        });
+    </script>
+
+    @endsection
 </x-DefaultLayout>

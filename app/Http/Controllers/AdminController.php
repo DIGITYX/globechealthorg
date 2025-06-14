@@ -1527,15 +1527,19 @@ class AdminController extends Controller
 
     public function EditMarksheet(string $enrollmentno)
     {
-        $data = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
-        $course = Syllabus::where('course', $data->applicant_course)->get();
+        $data = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->firstOrFail();
+        $course = Syllabus::where('course', $data->applicant_course)
+            ->orderBy('year')
+            ->orderBy('semester')
+            ->get()
+            ->groupBy('semester');
         return view('admindashboard.marksheet-edit-page', compact('data', 'course'));
     }
 
     public function StudentIdCard($id)
     {
         $StudentDetails = StudentPersonalDetails::find($id);
-        if(!$StudentDetails){
+        if (!$StudentDetails) {
             $StudentDetails = OnlineApplication::find($id);
         }
         return view('studentsupport.idCard', compact('StudentDetails'));

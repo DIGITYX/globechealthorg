@@ -23,10 +23,34 @@
                         </tr>
                     </tbody>
                 </table>
-                @forelse($course as $semester)
-                hello world
+                @forelse ($course as $semester => $subjects)
+                <h4 class="mt-5 text-uppercase">{{ $semester }}</h4>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Marks 1</th>
+                            <th>Marks 2</th>
+                            <th>Marks 3</th>
+                            <th>Marks 4</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($subjects as $subject)
+                        <tr>
+                            <td>{{ $subject->subject }}</td>
+                            <td><input type="number" name="marks1[{{ $subject->id }}]" class="form-control" value="{{ $subject->marks1 ?? '' }}"></td>
+                            <td><input type="number" name="marks2[{{ $subject->id }}]" class="form-control" value="{{ $subject->marks2 ?? '' }}"></td>
+                            <td><input type="number" name="marks3[{{ $subject->id }}]" class="form-control" value="{{ $subject->marks3 ?? '' }}"></td>
+                            <td><input type="number" name="marks4[{{ $subject->id }}]" class="form-control" value="{{ $subject->marks4 ?? '' }}"></td>
+                            <td><input type="text" name="remarks[{{ $subject->id }}]" class="form-control" value="{{ $subject->remarks ?? '' }}"></td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
                 @empty
-                <h2 class="text-center fze-1 fw-bold main-font text-capitalize mt-5">no semester present for this course</h2>
+                <h2 class="text-center text-muted mt-5">No semester data available for this course</h2>
                 @endforelse
             </div>
         </div>

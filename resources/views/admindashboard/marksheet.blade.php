@@ -9,7 +9,7 @@
                             <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 18px; font-weight: 800 !important;">GLOBE ALLIED</h5>
                             <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
                         </div>
-                        <p class="main-font" style="font-size: 15px;">Sr No. : 57003</p>
+                        <p class="main-font" style="font-size: 15px;">Sr No. : {{ $student->serial_no }}</p>
                     </div>
                     <div class="d-flex mt-2 justify-content-between">
                         <div></div>

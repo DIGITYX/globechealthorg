@@ -4,6 +4,12 @@
             @csrf
             <div class="card border-0 shadow h-100 w-100">
                 <div class="card-body">
+                    @if(session('success'))
+                    <div class="alert alert-success fze text-center alert-dismissible fade show" role="alert">
+                        <strong>{{ session('success') }}</strong>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    @endif
                     <h2 class="text-center fze-4 fw-bold main-font text-uppercase mb-5">edit marksheet</h2>
                     <table class="table table-bordered table-hover table-striped table-responsive">
                         <thead>

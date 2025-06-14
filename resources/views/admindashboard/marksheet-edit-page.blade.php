@@ -86,16 +86,21 @@
                                     <td class="text-capitalize fze main-font"></td>
                                 </tr>
                                 @foreach ($subjects as $subject)
+                                @php
+                                $existingMark = $previousResult->firstWhere(function ($item) use ($subject, $semester) {
+                                return $item->subject_name == $syllabus->subject_name && $item->syllabus_year == $semester;
+                                });
+                                @endphp
                                 <tr>
                                     <td class="text-capitalize main-font fze"><input type="text" id="edit-student-subject" name="edit-student-subject[{{ $semester }}][]" class="form-control shadow-none text-capitalize fze main-font text-center" value="{{ $subject->subject_name }}" readonly></td>
                                     <td><input type="number" id="edit-student-theory-total-marks" name="edit-student-theory-total-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->theory_max_marks }}" readonly></td>
                                     <td><input type="number" id="edit-student-practical-total-marks" name="edit-student-practical-total-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->practical_max_marks }}" readonly></td>
-                                    <td><input type="number" class="form-control shadow-none fze main-font text-center" id="edit-student-theory-marks" name="edit-student-theory-marks[{{ $semester }}][]"></td>
-                                    <td><input type="number" id="edit-student-practical-marks" name="edit-student-practical-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center"></td>
-                                    <td><input type="number" id="edit-student-total-marks" name="edit-student-total-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>
-                                    <td class="text-capitalize fze main-font"><input type="text" id="edit-student-result-marks" name="edit-student-result-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>
-                                    <td class="text-capitalize fze main-font"><input type="text" id="edit-student-grade-marks" name="edit-student-grade-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>
-                                    <td class="text-capitalize fze main-font"><input type="number" id="edit-student-grade-points" name="edit-student-grade-points[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>
+                                    <td><input type="number" class="form-control shadow-none fze main-font text-center" id="edit-student-theory-marks" name="edit-student-theory-marks[{{ $semester }}][]" value="{{ $existingMark->theory_marks ?? '' }}"></td>
+                                    <td><input type="number" id="edit-student-practical-marks" name="edit-student-practical-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" value="{{ $existingMark->practical_marks ?? '' }}"></td>
+                                    <td><input type="number" id="edit-student-total-marks" name="edit-student-total-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" value="{{ $existingMark->total_marks ?? '' }}" readonly></td>
+                                    <td class="text-capitalize fze main-font"><input type="text" id="edit-student-result-marks" name="edit-student-result-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" value="{{ $existingMark->result ?? '' }}" readonly></td>
+                                    <td class="text-capitalize fze main-font"><input type="text" id="edit-student-grade-marks" name="edit-student-grade-marks[{{ $semester }}][]" value="{{ $existingMark->grade ?? '' }}" class="form-control shadow-none fze main-font text-center" readonly></td>
+                                    <td class="text-capitalize fze main-font"><input type="number" id="edit-student-grade-points" name="edit-student-grade-points[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" value="{{ $existingMark->grade_point ?? '' }}" readonly></td>
                                 </tr>
                                 @endforeach
                                 <div class="row mb-2">

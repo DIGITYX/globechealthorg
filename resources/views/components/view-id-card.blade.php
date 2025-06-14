@@ -132,7 +132,7 @@
                             </tr>
                             <tr>
                                 <td class="text-capitalize main-font fze">district</td>
-                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_district }}</td>
+                                <td class="text-capitalize main-font fze">{{ $data->applicant_district }}</td>
                             </tr>
                             <tr>
                                 <td class="text-capitalize main-font fze">pincode</td>

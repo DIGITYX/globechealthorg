@@ -79,7 +79,7 @@
                                 <td><input type="number" name="marks2[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->practical_max_marks }}" readonly></td>
                                 <td><input type="number" name="marks3[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->marks3 ?? '' }}"></td>
                                 <td><input type="number" name="marks4[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->marks4 ?? '' }}"></td>
-                                <td><input type="text" name="remarks[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->remarks ?? '' }}"></td>
+                                <td><input type="text" name="remarks[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" readonly></td>
                                 <td class="text-capitalize fze main-font"></td>
                                 <td class="text-capitalize fze main-font"></td>
                                 <td class="text-capitalize fze main-font"></td>

@@ -24,8 +24,8 @@
                     </tbody>
                 </table>
                 <div class="mb-4">
-                    <label for="semesterSelect" class="form-label fw-bold">Select Semester:</label>
-                    <select id="semesterSelect" class="form-select">
+                    <label for="semesterSelect" class="form-label fw-bold text-capitalize main-font fze">Select Semester:</label>
+                    <select id="semesterSelect" class="form-select shadow-none fze main-font text-capitalize">
                         @foreach($courses as $semester => $subjects)
                         <option value="semester-{{ Str::slug($semester) }}">{{ $semester }}</option>
                         @endforeach
@@ -80,8 +80,6 @@
             }
 
             select.addEventListener('change', showSelectedSemester);
-
-            // Show the first semester section by default
             if (select.options.length > 0) {
                 select.selectedIndex = 0;
                 showSelectedSemester();

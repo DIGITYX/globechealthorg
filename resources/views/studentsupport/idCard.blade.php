@@ -50,9 +50,9 @@
                                 $dob = date('d-m-Y', strtotime($StudentDetails->applicant_dob ?? $StudentDetails->online_applicant_dob));
                                 @endphp
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $dob }}</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_blood_grp }}</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px; height: 45px;">{{ $StudentDetails->applicant_village }}, {{ $StudentDetails->applicant_city }}, {{ $StudentDetails->applicant_district }}</li>
-                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_course_department }}</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_blood_grp ?? $StudentDetails->online_applicant_bg }}</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px; height: 45px;">{{ $StudentDetails->applicant_village ?? $StudentDetails->online_applicant_village }}, {{ $StudentDetails->applicant_city ?? $StudentDetails->online_applicant_city }}, {{ $StudentDetails->applicant_district ?? $StudentDetails->online_applicant_district }}</li>
+                                <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_course ?? $StudentDetails->online_applicant_chcourse }}</li>
                                 @php
                                 $issue_date = date('d-m-Y', strtotime($StudentDetails->created_at));
                                 @endphp

@@ -1528,6 +1528,7 @@ class AdminController extends Controller
     public function EditMarksheet(string $enrollmentno)
     {
         $data = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->firstOrFail();
+        dd($data->applicant_course);
         $courses = Syllabus::where('course', $data->applicant_course)
             ->orderBy('year')
             ->orderBy('semester')

@@ -13,7 +13,7 @@
                         </div>
                     </div>
                     <div class="student-profile d-flex justify-content-center align-item-center">
-                        <img class="rounded-circle student-photo" src="{{ url('storage/app/public'). '/' . $StudentDetails->applicant_profile }}" alt="student-photo">
+                        <img class="rounded-circle student-photo" src="{{ url('storage/app/public'). '/' . $StudentDetails->applicant_profile ?? $StudentDetails->online_applicant_profile }}" alt="student-photo">
                     </div>
                     <div class="d-flex justify-content-start ps-5 align-items-center mt-5">
                         <div style="width: 35%;">

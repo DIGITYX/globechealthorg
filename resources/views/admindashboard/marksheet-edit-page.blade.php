@@ -80,9 +80,9 @@
                                 <td><input type="number" class="form-control shadow-none fze main-font text-center"  id="edit-student-theory-marks" name="edit-student-theory-marks[{{ $semester }}][]"></td>
                                 <td><input type="number" id="edit-student-practical-marks" name="edit-student-practical-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center"></td>
                                 <td><input type="number"  id="edit-student-total-marks" name="edit-student-total-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>
-                                <td class="text-capitalize fze main-font"><input type="text" name="remarks[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" readonly></td>
-                                <td class="text-capitalize fze main-font"><input type="text" name="remarks[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" readonly></td>
-                                <td class="text-capitalize fze main-font"><input type="number" name="remarks[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" readonly></td>
+                                <td class="text-capitalize fze main-font"><input type="text"  id="edit-student-result-marks" name="edit-student-result-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>
+                                <td class="text-capitalize fze main-font"><input type="text" id="edit-student-grade-marks" name="edit-student-grade-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>
+                                <td class="text-capitalize fze main-font"><input type="number" id="edit-student-grade-points" name="edit-student-grade-points[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>
                             </tr>
                             @endforeach
                         </tbody>

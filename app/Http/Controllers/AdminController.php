@@ -1091,7 +1091,7 @@ class AdminController extends Controller
 
         $status = OnlineApplication::where('online_applicant_applicstion_no', $request['id'])->first();
         if (!$status) {
-            $application = StudentPersonalDetails::where('application_no', $request['id'])->first();
+            $status = StudentPersonalDetails::where('application_no', $request['id'])->first();
         }
         $status->delete();
 

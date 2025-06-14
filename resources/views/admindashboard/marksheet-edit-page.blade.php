@@ -33,7 +33,7 @@
                 </div>
                 @forelse ($courses as $semester => $subjects)
                 <div class="semester-section" id="semester-{{ Str::slug($semester) }}" style="display: none;">
-                    <h4 class="mt-5 text-uppercase">{{ $semester }}</h4>
+                    <h4 class="text-uppercase text-center mb-3 fze-1 main-font">{{ $semester }}</h4>
                     <table class="table table-bordered">
                         <thead>
                             <tr>

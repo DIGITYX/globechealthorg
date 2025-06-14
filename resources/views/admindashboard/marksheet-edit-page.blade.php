@@ -36,9 +36,11 @@
                 <div class="my-4">
                     <label for="semesterSelect" class="form-label fw-bold text-capitalize main-font fze">select semester</label>
                     <select id="semesterSelect" class="form-select shadow-none fze main-font text-capitalize">
-                        @foreach($courses as $semester => $subjects)
+                        @forelse($courses as $semester => $subjects)
                         <option value="semester-{{ Str::slug($semester) }}">{{ $semester }}</option>
-                        @endforeach
+                        @empty
+                        <option value="">this course has no semester</option>
+                        @endforelse
                     </select>
                 </div>
                 @forelse ($courses as $semester => $subjects)

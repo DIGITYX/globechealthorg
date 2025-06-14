@@ -19,7 +19,7 @@
                             <p class="text-center mt-2 main-font" style="font-weight: 700;">2024</p>
                         </div>
                         <div>
-                            <img class="student-photo" src="https://img.freepik.com/free-photo/portrait-smiling-blonde-woman_23-2148316635.jpg?uid=R119104888&ga=GA1.1.1106605636.1719834042&semt=ais_hybrid" alt="student-photo">
+                            <img class="student-photo" src="{{ url('storage/app/public'). '/' . $studentsprofile->applicant_profile }}" alt="student-photo">
                         </div>
                     </div>
                     <div class="d-flex justify-content-between mt-2" style="font-size: 14px; font-family: serif; font-weight: 600">

@@ -648,9 +648,7 @@
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <select id="applicant-course" name="applicant-course" class="form-select shadow-none main-font fze">
-                                                                                <option value="" class="main-font fze text-capitalize">Choose Course</option>
-                                                                                <option value="example" class="main-font fze text-capitalize">example</option>
-                                                                                <option value="example" class="main-font fze text-capitalize">example</option>
+                                                                                <option value="" class="main-font fze text-capitalize">Choose Department First</option>
                                                                             </select>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">

@@ -841,7 +841,7 @@ class AdminController extends Controller
             'applicant_city' => $getData['applicant-city'],
             'applicant_zip' => $getData['applicant-zip'],
             'applicant_dob' => $getData['applicant-dob'],
-            'institute_name' => $getData['institute-name'],
+            'institute_name' => $getData['applicant-centre'],
         ];
 
         if ($request->hasFile('applicant-profile-img')) {

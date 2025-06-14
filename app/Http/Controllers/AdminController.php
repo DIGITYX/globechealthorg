@@ -1578,6 +1578,25 @@ class AdminController extends Controller
             $examHeldBySem      = $request->input("edit-student-exam-held-by-year.$semester");
 
             foreach ($subjects as $index => $subject) {
+                if (!empty($subject)) {
+                    if (
+                        empty($theoryMaxMarks[$index]) ||
+                        empty($practicalMaxMarks[$index]) ||
+                        empty($theoryMarks[$index]) ||
+                        empty($practicalMarks[$index]) ||
+                        empty($totalMarks[$index]) ||
+                        empty($results[$index]) ||
+                        empty($grades[$index]) ||
+                        empty($gradePoints[$index]) ||
+                        empty($dateOfIssueBySem) ||
+                        empty($examHeldBySem)
+                    ) {
+                        return redirect()->back()->with('error', "All fields are required for $semester.");
+                    }
+                }
+            }
+
+            foreach ($subjects as $index => $subject) {
                 if (empty($subject)) continue;
 
                 $existing = MarksheetSubmit::where('enrollment_no', $enrollmentNo)

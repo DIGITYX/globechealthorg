@@ -1543,7 +1543,7 @@ class AdminController extends Controller
         return view('admindashboard.marksheet-edit-page', compact('data', 'courses'));
     }
 
-    public function StudentIdCard(string $enrollmentno)
+    public function StudentIdCard($enrollmentno)
     {
         $StudentDetails = StudentPersonalDetails::where('application_no', $enrollmentno)->first();
         if (!$StudentDetails) {

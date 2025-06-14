@@ -47,7 +47,7 @@
                                 : $StudentDetails->online_applicant_name }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_enrollment_no }}</li>
                                 @php
-                                $dob = date('d-m-Y', strtotime($StudentDetails->applicant_dob));
+                                $dob = date('d-m-Y', strtotime($StudentDetails->applicant_dob ?? $StudentDetails->online_applicant_dob));
                                 @endphp
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $dob }}</li>
                                 <li class="text-capitalize main-font font-500 mb-1" style="font-size: 16px;">{{ $StudentDetails->applicant_blood_grp }}</li>

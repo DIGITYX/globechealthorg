@@ -1295,29 +1295,25 @@ class AdminController extends Controller
         $count = count($validated['syllabus-subject-name']);
 
         for ($i = 0; $i < $count; $i++) {
-            Syllabus::updateOrCreate(
-                [
-                    'department' => $validated['choose-syllabus-department'],
-                    'course' => $validated['choose-syllabus-course'],
-                    'year' => $validated['syllbus-choose-year'][$i] ?? null,
-                    'semester' => $validated['syllabus-choose-semester'][$i] ?? null,
-                ],
-                [
-                    'subject_name' => $validated['syllabus-subject-name'][$i],
-                    'theory_max_marks' => $validated['syllabus-theory-max-marks'][$i],
-                    'theory_max_hours' => $validated['syllabus-theory-max-hours'][$i],
-                    'practical_max_marks' => $validated['syllabus-practical-max-marks'][$i],
-                    'practical_max_hours' => $validated['syllabus-practical-max-hours'][$i],
-                    'topic' => $validated['syllabus-topic'][$i],
-                ]
-            );
+            Syllabus::create([
+                'department' => $validated['choose-syllabus-department'],
+                'course' => $validated['choose-syllabus-course'],
+                'year' => $validated['syllbus-choose-year'][$i] ?? null,
+                'semester' => $validated['syllabus-choose-semester'][$i] ?? null,
+                'subject_name' => $validated['syllabus-subject-name'][$i],
+                'theory_max_marks' => $validated['syllabus-theory-max-marks'][$i],
+                'theory_max_hours' => $validated['syllabus-theory-max-hours'][$i],
+                'practical_max_marks' => $validated['syllabus-practical-max-marks'][$i],
+                'practical_max_hours' => $validated['syllabus-practical-max-hours'][$i],
+                'topic' => $validated['syllabus-topic'][$i],
+            ]);
         }
-
 
         return response()->json([
             'message' => 'Syllabus added successfully',
         ]);
     }
+
 
     private function generateStrongPassword($length = 8)
     {

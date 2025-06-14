@@ -26,8 +26,10 @@
                         <td class="text-capitalize fze main-font text-center">
                             @if($student->status == 'approved')
                             {{ $student->applicant_enrollment_no }}
+                            @elseif($student->status == 'reject')
+                            <span class="badge text-bg-danger text-capitalize">rejected</span>
                             @else
-                            <span class="badge text-bg-danger fze text-capitalize">Approved pending!</span>
+                            <span class="badge text-bg-primary text-capitalize">Approved pending!</span>
                             @endif
                         </td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>

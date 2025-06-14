@@ -47,7 +47,7 @@
                     <table class="table table-bordered">
                         <thead>
                             <tr>
-                                <th>Subject</th>
+                                <th class="text-capitalize main-font fze">Subject name</th>
                                 <th>Marks 1</th>
                                 <th>Marks 2</th>
                                 <th>Marks 3</th>

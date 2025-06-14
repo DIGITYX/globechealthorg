@@ -75,8 +75,8 @@
                             @foreach ($subjects as $subject)
                             <tr>
                                 <td class="text-capitalize main-font fze">{{ $subject->subject_name }}</td>
-                                <td><input type="number" name="marks1[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->theory_max_marks }}" readonly></td>
-                                <td><input type="number" name="marks2[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->practical_max_marks }}" readonly></td>
+                                <td><input type="number" id="edit-student-theory-total-marks" name="edit-student-theory-total-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->theory_max_marks }}" readonly></td>
+                                <td><input type="number" id="edit-student-practical-total-marks" name="edit-student-practical-total-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->practical_max_marks }}" readonly></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font text-center"  id="edit-student-theory-marks" name="edit-student-theory-marks[{{ $semester }}][]"></td>
                                 <td><input type="number" id="edit-student-practical-marks" name="edit-student-practical-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center"></td>
                                 <td><input type="number"  id="edit-student-total-marks" name="edit-student-total-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>

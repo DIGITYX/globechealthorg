@@ -88,7 +88,7 @@
                                 @foreach ($subjects as $subject)
                                 @php
                                 $existingMark = $previousResult->firstWhere(function ($item) use ($subject, $semester) {
-                                return $item->subject_name == $syllabus->subject_name && $item->syllabus_year == $semester;
+                                return $item->subject_name == $subject->subject_name && $item->syllabus_year == $semester;
                                 });
                                 @endphp
                                 <tr>
@@ -103,14 +103,17 @@
                                     <td class="text-capitalize fze main-font"><input type="number" id="edit-student-grade-points" name="edit-student-grade-points[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" value="{{ $existingMark->grade_point ?? '' }}" readonly></td>
                                 </tr>
                                 @endforeach
+                                @php
+                                $firstInYear = $previousResult->firstWhere('syllabus_year', $semester);
+                                @endphp
                                 <div class="row mb-2">
                                     <div class="col-md-6 pe-1">
                                         <label for="edit-student-date-of-issue-by-year" class="form-label fze main-font text-capitalize">date of issue</label>
-                                        <input type="date" class="form-control shadow-none fze main-font" id="edit-student-date-of-issue-by-year" name="edit-student-date-of-issue-by-year[{{ $semester }}]">
+                                        <input type="date" class="form-control shadow-none fze main-font" id="edit-student-date-of-issue-by-year" name="edit-student-date-of-issue-by-year[{{ $semester }}]" value="{{ $firstInYear->date_of_issue ?? '' }}">
                                     </div>
                                     <div class="col-md-6 ps-1">
                                         <label for="edit-student-exam-held-by-year" class="form-label fze main-font text-capitalize">exam held</label>
-                                        <input type="date" class="form-control shadow-none fze main-font" id="edit-student-exam-held-by-year" name="edit-student-exam-held-by-year[{{ $semester }}]">
+                                        <input type="date" class="form-control shadow-none fze main-font" id="edit-student-exam-held-by-year" name="edit-student-exam-held-by-year[{{ $semester }}]" value="{{ $firstInYear->exam_held_date ?? '' }}">
                                     </div>
                                 </div>
                             </tbody>

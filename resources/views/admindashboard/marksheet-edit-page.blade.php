@@ -11,7 +11,7 @@
                     </div>
                     @endif
                     @if(session('error'))
-                    <div class="alert alert-success fze text-center alert-dismissible fade show" role="alert">
+                    <div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert">
                         <strong>{{ session('error') }}</strong>
                         <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>

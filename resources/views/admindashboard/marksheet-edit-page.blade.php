@@ -23,6 +23,14 @@
                         </tr>
                     </tbody>
                 </table>
+                <div class="row gap-2 mt-2">
+                    <div class="col">
+                        <input type="date" name="main-date-of-issue" id="main-date-of-issue" class="form-control shadow-none fze main-font">
+                    </div>
+                    <div class="col">
+                        <input type="date" name="main-exam-held" id="main-exam-held" class="form-control shadow-none fze main-font">
+                    </div>
+                </div>
                 <div class="my-4">
                     <label for="semesterSelect" class="form-label fw-bold text-capitalize main-font fze">select semester</label>
                     <select id="semesterSelect" class="form-select shadow-none fze main-font text-capitalize">

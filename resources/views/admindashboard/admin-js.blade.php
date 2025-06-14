@@ -2341,18 +2341,18 @@
                                 if (type === 'Year' && !isNaN(duration) && duration > 0) {
                                     for (let i = 1; i <= duration; i++) {
                                         const label = `${i}${getOrdinalSuffix(i)} Year`;
-                                        $yearSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
+                                        $yearSelect.append(`<option value="${label}">${label}</option>`);
                                     }
                                 }
 
                                 if (type === 'Semester' && !isNaN(semCount) && semCount > 0) {
                                     for (let i = 1; i <= semCount; i++) {
                                         const label = `${i}${getOrdinalSuffix(i)} Semester`;
-                                        $semesterSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
+                                        $semesterSelect.append(`<option value="${label}">${label}</option>`);
                                     }
                                     for (let i = 1; i <= duration; i++) {
                                         const label = `${i}${getOrdinalSuffix(i)} Year`;
-                                        $yearSelect.append(`<option value="${label}" ${i === formIndex ? 'selected' : ''}>${label}</option>`);
+                                        $yearSelect.append(`<option value="${label}">${label}</option>`);
                                     }
                                 }
 

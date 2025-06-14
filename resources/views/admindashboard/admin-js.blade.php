@@ -2279,14 +2279,14 @@
                             const formCount = type === 'Semester' ? semCount : (type === 'Year' ? duration : 1);
 
                             for (let formIndex = 1; formIndex <= formCount; formIndex++) {
-                                const buttonsHTML = (formCount === 1) ? `
+                                const buttonsHTML = `
                                     <div class="col-md-6 pe-1">
                                         <button type="button" class="btn btn-success shadow-none border-0 fze text-capitalize w-100 add-subject-btn">Add Subject</button>
                                     </div>
                                     <div class="col-md-6 ps-1">
                                         <button type="button" class="btn btn-danger shadow-none border-0 fze text-capitalize w-100 remove-subject-btn">Remove Subject</button>
                                     </div>
-                                ` : '';
+                                `;
 
                                 const formHTML = `
                                             <div class="card border-0 shadow-sm mb-3 subject-form">

@@ -70,6 +70,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::patch('update-academic-course', 'UpdateAcademicCourse')->name('update-academic-course');
         Route::get('studentidcard/{enrollmentno}', 'StudentIdCard')->name('student-id-card');
         Route::get('edit-marksheet/{enrollmentno}', 'EditMarksheet')->name('marksheet-edit');
+        Route::post('entry-marksheet-data', 'MarksheetEntry')->name('marksheet-submit');
     });
 });
 

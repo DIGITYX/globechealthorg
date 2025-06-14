@@ -9,6 +9,7 @@ use App\Models\CourseContent;
 use App\Models\CreateCourse;
 use App\Models\CreateDepartment;
 use App\Models\LandingContents;
+use App\Models\MarksheetSubmit;
 use App\Models\MemberContent;
 use App\Models\NoticeContent;
 use App\Models\OnlineApplication;
@@ -1550,5 +1551,75 @@ class AdminController extends Controller
             $StudentDetails = OnlineApplication::where('online_applicant_applicstion_no', $enrollmentno)->first();
         }
         return view('studentsupport.idCard', compact('StudentDetails'));
+    }
+
+    public function MarksheetEntry(Request $request)
+    {
+        $studentName     = $request->input('edit-student-name');
+        $fatherName      = $request->input('edit-student-father-name');
+        $enrollmentNo    = $request->input('edit-student-enrollment-no');
+        $courseName      = $request->input('edit-student-course-name');
+        $generalDate     = $request->input('main-date-of-issue');
+        $generalExamHeld = $request->input('main-exam-held');
+
+        $syllabusYears = $request->input('syllabus_years', []);
+
+        foreach ($syllabusYears as $semester) {
+            $subjects           = $request->input("edit-student-subject.$semester", []);
+            $theoryMaxMarks     = $request->input("edit-student-theory-total-marks.$semester", []);
+            $practicalMaxMarks  = $request->input("edit-student-practical-total-marks.$semester", []);
+            $theoryMarks        = $request->input("edit-student-theory-marks.$semester", []);
+            $practicalMarks     = $request->input("edit-student-practical-marks.$semester", []);
+            $totalMarks         = $request->input("edit-student-total-marks.$semester", []);
+            $results            = $request->input("edit-student-result-marks.$semester", []);
+            $grades             = $request->input("edit-student-grade-marks.$semester", []);
+            $gradePoints        = $request->input("edit-student-grade-points.$semester", []);
+            $dateOfIssueBySem   = $request->input("edit-student-date-of-issue-by-year.$semester");
+            $examHeldBySem      = $request->input("edit-student-exam-held-by-year.$semester");
+
+            foreach ($subjects as $index => $subject) {
+                if (empty($subject)) continue;
+
+                $existing = MarksheetSubmit::where('enrollment_no', $enrollmentNo)
+                    ->where('syllabus_year', $semester)
+                    ->where('subject_name', $subject)
+                    ->first();
+
+                $serialNo = $existing->serial_no ?? rand(10000, 99999);
+                $barCode  = $existing->bar_code ?? rand(100000000000, 999999999999);
+
+                MarksheetSubmit::updateOrCreate(
+                    [
+                        'enrollment_no' => $enrollmentNo,
+                        'syllabus_year' => $semester,
+                        'subject_name'  => $subject,
+                    ],
+                    [
+                        'student_name'        => $studentName,
+                        'father_name'         => $fatherName,
+                        'course_name'         => $courseName,
+
+                        'main_dateofissue'    => $generalDate,
+                        'main_examheld'       => $generalExamHeld,
+
+                        'theory_max_marks'    => $theoryMaxMarks[$index] ?? null,
+                        'practical_max_marks' => $practicalMaxMarks[$index] ?? null,
+                        'theory_marks'        => $theoryMarks[$index] ?? null,
+                        'practical_marks'     => $practicalMarks[$index] ?? null,
+                        'total_marks'         => $totalMarks[$index] ?? null,
+                        'result'              => $results[$index] ?? null,
+                        'grade'               => $grades[$index] ?? null,
+                        'grade_point'         => $gradePoints[$index] ?? null,
+
+                        'exam_held_date'      => $examHeldBySem,
+                        'date_of_issue'       => $dateOfIssueBySem,
+                        'serial_no'           => $serialNo,
+                        'bar_code'            => $barCode,
+                    ]
+                );
+            }
+        }
+
+        return redirect()->back()->with('success', 'Marks saved successfully!');
     }
 }

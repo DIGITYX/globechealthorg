@@ -1067,7 +1067,7 @@ class AdminController extends Controller
         ]);
 
         $application = OnlineApplication::where('online_applicant_applicstion_no', $validated['id'])->first();
-        if(!$application){
+        if (!$application) {
             $application = StudentPersonalDetails::where('application_no', $validated['id'])->first();
         }
         $application->status = 'reject';
@@ -1089,7 +1089,10 @@ class AdminController extends Controller
             'id.integer' => 'Student id should be integer.',
         ]);
 
-        $status = OnlineApplication::find($request['id']);
+        $status = OnlineApplication::where('online_applicant_applicstion_no', $request['id'])->first();
+        if (!$status) {
+            $application = StudentPersonalDetails::where('application_no', $request['id'])->first();
+        }
         $status->delete();
 
         return response()->json([

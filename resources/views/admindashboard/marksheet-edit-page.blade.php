@@ -23,7 +23,9 @@
                         </tr>
                     </tbody>
                 </table>
-                {{ dump('courses') }}
+                @foreach($courses as $course)
+                {{ dump('course') }}
+                @endforeach
             </div>
         </div>
     </main>

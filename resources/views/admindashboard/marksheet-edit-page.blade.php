@@ -40,6 +40,8 @@
                         @foreach($courses as $semester => $subjects)
                         @if (!empty($semester))
                         <option value="semester-{{ Str::slug($semester) }}">{{ $semester }}</option>
+                        @else
+                        <option value="">this course has no semseter</option>
                         @endif
                         @endforeach
                     </select>

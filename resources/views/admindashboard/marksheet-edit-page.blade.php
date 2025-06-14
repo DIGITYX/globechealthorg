@@ -58,7 +58,7 @@
                         <tbody>
                             @foreach ($subjects as $subject)
                             <tr>
-                                <td>{{ $subject->subject }}</td>
+                                <td>{{ $subject->course }}</td>
                                 <td><input type="number" name="marks1[{{ $subject->id }}]" class="form-control" value="{{ $subject->marks1 ?? '' }}"></td>
                                 <td><input type="number" name="marks2[{{ $subject->id }}]" class="form-control" value="{{ $subject->marks2 ?? '' }}"></td>
                                 <td><input type="number" name="marks3[{{ $subject->id }}]" class="form-control" value="{{ $subject->marks3 ?? '' }}"></td>

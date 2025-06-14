@@ -77,14 +77,24 @@
                                 <td class="text-capitalize main-font fze">{{ $subject->subject_name }}</td>
                                 <td><input type="number" id="edit-student-theory-total-marks" name="edit-student-theory-total-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->theory_max_marks }}" readonly></td>
                                 <td><input type="number" id="edit-student-practical-total-marks" name="edit-student-practical-total-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->practical_max_marks }}" readonly></td>
-                                <td><input type="number" class="form-control shadow-none fze main-font text-center"  id="edit-student-theory-marks" name="edit-student-theory-marks[{{ $semester }}][]"></td>
+                                <td><input type="number" class="form-control shadow-none fze main-font text-center" id="edit-student-theory-marks" name="edit-student-theory-marks[{{ $semester }}][]"></td>
                                 <td><input type="number" id="edit-student-practical-marks" name="edit-student-practical-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center"></td>
-                                <td><input type="number"  id="edit-student-total-marks" name="edit-student-total-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>
-                                <td class="text-capitalize fze main-font"><input type="text"  id="edit-student-result-marks" name="edit-student-result-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>
+                                <td><input type="number" id="edit-student-total-marks" name="edit-student-total-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>
+                                <td class="text-capitalize fze main-font"><input type="text" id="edit-student-result-marks" name="edit-student-result-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>
                                 <td class="text-capitalize fze main-font"><input type="text" id="edit-student-grade-marks" name="edit-student-grade-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>
                                 <td class="text-capitalize fze main-font"><input type="number" id="edit-student-grade-points" name="edit-student-grade-points[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>
                             </tr>
                             @endforeach
+                            <div class="row mb-2">
+                                <div class="col-md-6 pe-1">
+                                    <label for="edit-student-date-of-issue-by-year" class="form-label fze main-font text-capitalize">date of issue</label>
+                                    <input type="date" class="form-control shadow-none fze main-font" id="edit-student-date-of-issue-by-year" name="edit-student-date-of-issue-by-year[{{ $semester }}]">
+                                </div>
+                                <div class="col-md-6 ps-1">
+                                    <label for="edit-student-exam-held-by-year" class="form-label fze main-font text-capitalize">exam held</label>
+                                    <input type="date" class="form-control shadow-none fze main-font" id="edit-student-exam-held-by-year" name="edit-student-exam-held-by-year[{{ $semester }}]">
+                                </div>
+                            </div>
                         </tbody>
                     </table>
                 </div>

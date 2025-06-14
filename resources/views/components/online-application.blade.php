@@ -18,10 +18,10 @@
                     @forelse($onlineApplication as $data)
                     <tr>
                         <th scope="row" class="main-font fze text-center">{{ $loop->iteration }}</th>
+                        <td class="text-capitalize main-font fze text-center">{{ $data->online_applicant_applicstion_no }}</td>
                         <td class="d-flex justify-content-center align-items-center">
                             <img src="{{ url('storage/app/public'). '/' . $data->online_applicant_profile }}" alt="{{ $data->online_applicant_name }}" style="height: 10vh; width: 10vh;">
                         </td>
-                        <td class="text-capitalize main-font fze text-center">{{ $data->online_applicant_applicstion_no }}</td>
                         <td class="text-capitalize main-font fze text-center">{{ $data->online_applicant_name }}</td>
                         <td class="text-capitalize main-font fze text-center">
                             <a href="tel:{{ $data->online_applicant_mobile_no }}" class="text-capitalize main-font"><i class="fa-solid fa-phone me-2"></i>{{ $data->online_applicant_mobile_no }}</a>

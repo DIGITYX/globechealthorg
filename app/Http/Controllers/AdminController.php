@@ -1314,7 +1314,9 @@ class AdminController extends Controller
         }
 
 
-        return redirect()->back()->with('message', 'Syllabus added successfully.');
+        return response()->json([
+            'message' => 'Syllabus added successfully',
+        ]);
     }
 
     private function generateStrongPassword($length = 8)

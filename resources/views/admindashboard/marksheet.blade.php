@@ -24,14 +24,14 @@
                     </div>
                     <div class="d-flex justify-content-between mt-2" style="font-size: 14px; font-family: serif; font-weight: 600">
                         <div>
-                            <p class="main-font text-capitalized">NAME : Sneha.V</p>
-                            <p class="main-font text-capitalized">FATHER'S/HUSBAND'S NAME : Mohanan</p>
-                            <p class="main-font text-capitalized">ENROLLMENT NO. : G241000002</p>
-                            <p class="main-font text-capitalized">COURSE NAME : Certificate in General Duty Assistant</p>
-                            <p class="main-font text-capitalized">INSTITUTE/COLLEGE NAME : SMEG EDULABS</p>
+                            <p class="main-font text-capitalized">NAME : {{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}</p>
+                            <p class="main-font text-capitalized">FATHER'S/HUSBAND'S NAME : {{ $studentsprofile->applicant_father_name }}</p>
+                            <p class="main-font text-capitalized">ENROLLMENT NO. : {{ $studentsprofile->applicant_enrollment_no }}</p>
+                            <p class="main-font text-capitalized">COURSE NAME : {{ $studentsprofile->applicant_course }}</p>
+                            <p class="main-font text-capitalized">INSTITUTE/COLLEGE NAME : {{ $studentsprofile->institute_name }}</p>
                         </div>
                         <div>
-                            <p class="main-font text-capitalized">YEAR/SEMESTER : 1st Semester</p>
+                            <p class="main-font text-capitalized">YEAR/SEMESTER : {{ $student->syllabus_year }}</p>
                             <p class="main-font text-capitalized">EXAM HELD : May, 2024</p>
                             <p class="main-font text-capitalized">COURSE DURATION : 3 Months</p>
                         </div>

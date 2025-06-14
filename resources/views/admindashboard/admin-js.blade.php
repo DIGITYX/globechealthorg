@@ -1920,7 +1920,7 @@
                         `);
                         const toastEl = document.getElementById('liveToast');
                         if (toastEl) {
-                            toastEl.querySelector('.me-auto').textContent = 'Success';
+                            toastEl.querySelector('.heading-toast').textContent = 'Success';
                             toastEl.querySelector('.toast-body').textContent = response.message;
                             const toast = new bootstrap.Toast(toastEl);
                             toast.show();

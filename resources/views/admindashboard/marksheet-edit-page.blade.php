@@ -75,7 +75,7 @@
                                 </tr>
                                 @foreach ($subjects as $subject)
                                 <tr>
-                                    <td class="text-capitalize main-font fze"><input type="text" id="edit-student-subject" name="edit-student-subject[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->subject_name }}" readonly></td>
+                                    <td class="text-capitalize main-font fze"><input type="text" id="edit-student-subject" name="edit-student-subject[{{ $semester }}][]" class="form-control shadow-none text-capitalize fze main-font text-center" value="{{ $subject->subject_name }}" readonly></td>
                                     <td><input type="number" id="edit-student-theory-total-marks" name="edit-student-theory-total-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->theory_max_marks }}" readonly></td>
                                     <td><input type="number" id="edit-student-practical-total-marks" name="edit-student-practical-total-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->practical_max_marks }}" readonly></td>
                                     <td><input type="number" class="form-control shadow-none fze main-font text-center" id="edit-student-theory-marks" name="edit-student-theory-marks[{{ $semester }}][]"></td>

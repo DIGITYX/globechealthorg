@@ -23,7 +23,13 @@
                     <tr>
                         <th scope="row" class="text-capitalize fze main-font">{{ $loop->iteration }}</th>
                         <td class="text-capitalize fze main-font text-center">{{ $student->application_no }}</td>
-                        <td class="text-capitalize fze main-font text-center">{{ $student->applicant_enrollment_no ?? 'Not Approved Yet!' }}</td>
+                        <td class="text-capitalize fze main-font text-center">
+                            @if($student->status == 'approved')
+                            {{ $student->applicant_enrollment_no }}
+                            @else
+                            <span class="badge text-bg-danger fze text-capitalize">Approved pending!</span>
+                            @endif
+                        </td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_father_name }}</td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_mother_name }}</td>

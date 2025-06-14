@@ -44,6 +44,7 @@
                 @forelse ($courses as $semester => $subjects)
                 <div class="semester-section" id="semester-{{ Str::slug($semester) }}" style="display: none;">
                     <h4 class="text-uppercase text-center mb-3 fze-1 main-font fw-bold">{{ $semester }}</h4>
+                    <input type="hidden" name="syllabus_years[]" value="{{ $semester }}">
                     <table class="table table-bordered">
                         <thead>
                             <tr>

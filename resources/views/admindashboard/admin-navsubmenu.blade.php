@@ -31,7 +31,8 @@
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application">admin student apply</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-id-card">admin student view</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-marksentry">admin marks entry & certificate</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-marksentry">admin marks entry</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-all-download">admin all download</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application-from-website">online student</li>
         </ul>
     </div>

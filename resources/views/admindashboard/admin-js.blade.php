@@ -1948,14 +1948,13 @@
                 },
                 success: function(response) {
                     if (response.status == 200) {
-                        $(document).find('.result-online-application-from-website-view').html(`
-                            
-                            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
-                                <strong>${response.message}</strong>
-                                <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-
-                            `);
+                        const toastEl = document.getElementById('liveToast');
+                        if (toastEl) {
+                            toastEl.querySelector('.heading-toast').textContent = 'Success';
+                            toastEl.querySelector('.toast-body').textContent = response.message;
+                            const toast = new bootstrap.Toast(toastEl);
+                            toast.show();
+                        }
                     }
                 }
 

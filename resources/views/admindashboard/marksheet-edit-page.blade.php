@@ -25,11 +25,11 @@
                 </table>
                 <div class="row gap-2 mt-2">
                     <div class="col">
-                        <label for="main-date-of-issue" class="form-label text-capitalize main-font">date of issue for all</label>
+                        <label for="main-date-of-issue" class="form-label text-capitalize main-font fze">date of issue for all</label>
                         <input type="date" name="main-date-of-issue" id="main-date-of-issue" class="form-control shadow-none fze main-font">
                     </div>
                     <div class="col">
-                        <label for="main-date-of-issue" class="form-label text-capitalize main-font">date of exam held all</label>
+                        <label for="main-date-of-issue" class="form-label text-capitalize main-font fze">date of exam held all</label>
                         <input type="date" name="main-exam-held" id="main-exam-held" class="form-control shadow-none fze main-font">
                     </div>
                 </div>

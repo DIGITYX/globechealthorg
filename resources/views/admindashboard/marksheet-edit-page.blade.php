@@ -24,7 +24,7 @@
                     </tbody>
                 </table>
                 @forelse($course as $semester)
-                
+                hello world
                 @empty
                 <h2 class="text-center fze-1 fw-bold main-font text-capitalize">no semester present for this course</h2>
                 @forelse

@@ -77,9 +77,9 @@
                                 <td class="text-capitalize main-font fze">{{ $subject->subject_name }}</td>
                                 <td><input type="number" name="marks1[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->theory_max_marks }}" readonly></td>
                                 <td><input type="number" name="marks2[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->practical_max_marks }}" readonly></td>
-                                <td><input type="number" name="marks3[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->marks3 ?? '' }}"></td>
-                                <td><input type="number" name="marks4[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" value="{{ $subject->marks4 ?? '' }}"></td>
-                                <td><input type="number" name="remarks[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" readonly></td>
+                                <td><input type="number" class="form-control shadow-none fze main-font text-center"  id="edit-student-theory-marks" name="edit-student-theory-marks[{{ $semester }}][]"></td>
+                                <td><input type="number" id="edit-student-practical-marks" name="edit-student-practical-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center"></td>
+                                <td><input type="number"  id="edit-student-total-marks" name="edit-student-total-marks[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" readonly></td>
                                 <td class="text-capitalize fze main-font"><input type="text" name="remarks[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" readonly></td>
                                 <td class="text-capitalize fze main-font"><input type="text" name="remarks[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" readonly></td>
                                 <td class="text-capitalize fze main-font"><input type="number" name="remarks[{{ $subject->id }}]" class="form-control shadow-none fze main-font text-center" readonly></td>
@@ -115,6 +115,60 @@
             }
         });
     </script>
+    <script>
+        $(document).ready(function() {
+            $(document).on('input', '#edit-student-theory-marks, #edit-student-practical-marks', function() {
+                const row = $(this).closest('tr');
 
+                const theoryMarks = parseFloat(row.find('#edit-student-theory-marks').val()) || 0;
+                const practicalMarks = parseFloat(row.find('#edit-student-practical-marks').val()) || 0;
+
+                const totalMarks = theoryMarks + practicalMarks;
+                row.find('#edit-student-total-marks').val(totalMarks);
+
+                const maximumtheoryMarks = parseFloat(row.find('#edit-student-theory-total-marks').val()) || 0;
+                const maximumpracticalMarks = parseFloat(row.find('#edit-student-practical-total-marks').val()) || 0;
+
+                const PercentageMarks = (totalMarks / (maximumtheoryMarks + maximumpracticalMarks)) * 100;
+
+                switch (true) {
+                    case (PercentageMarks >= 90 && PercentageMarks <= 100):
+                        row.find('#edit-student-grade-marks').val("A+");
+                        row.find('#edit-student-grade-points').val(10);
+                        row.find('#edit-student-result-marks').val("Pass");
+                        break;
+
+                    case (PercentageMarks >= 80 && PercentageMarks <= 89):
+                        row.find('#edit-student-grade-marks').val("A");
+                        row.find('#edit-student-grade-points').val(9);
+                        row.find('#edit-student-result-marks').val("Pass");
+                        break;
+
+                    case (PercentageMarks >= 70 && PercentageMarks <= 79):
+                        row.find('#edit-student-grade-marks').val("B+");
+                        row.find('#edit-student-grade-points').val(8);
+                        row.find('#edit-student-result-marks').val("Pass");
+                        break;
+
+                    case (PercentageMarks >= 60 && PercentageMarks < 69):
+                        row.find('#edit-student-grade-marks').val("B");
+                        row.find('#edit-student-grade-points').val(7);
+                        row.find('#edit-student-result-marks').val("Pass");
+                        break;
+
+                    case (PercentageMarks >= 50 && PercentageMarks < 59):
+                        row.find('#edit-student-grade-marks').val("C");
+                        row.find('#edit-student-grade-points').val(6);
+                        row.find('#edit-student-result-marks').val("Pass");
+                        break;
+
+                    default:
+                        row.find('#edit-student-grade-marks').val("F");
+                        row.find('#edit-student-grade-points').val(0);
+                        row.find('#edit-student-result-marks').val("Fail");
+                }
+            });
+        });
+    </script>
     @endsection
 </x-DefaultLayout>

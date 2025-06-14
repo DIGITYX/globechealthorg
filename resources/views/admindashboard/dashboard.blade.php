@@ -969,6 +969,7 @@
                                     <x-institute-add :institute-view="$institutesdata" />
                                     <x-view-course :department-view="$allDepartments" />
                                     <x-view-syllabus />
+                                    <x-marksentry-certificategenerate :admin-students="$adminStudents" />
                                 </div>
                             </div>
                         </div>

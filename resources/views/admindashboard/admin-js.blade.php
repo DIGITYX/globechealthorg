@@ -134,6 +134,10 @@
             {
                 nav: '.nav-academics-view-syllabus',
                 view: '.view-admin-syllabus'
+            },
+            {
+                nav: '.nav-admin-marksentry',
+                view: '.nav-admin-marksentry-view'
             }
         ];
         navItems.forEach(item => {

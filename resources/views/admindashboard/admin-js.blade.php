@@ -1917,7 +1917,14 @@
                                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
 
-                            `);
+                        `);
+                        const toastEl = document.getElementById('liveToast');
+                        if (toastEl) {
+                            toastEl.querySelector('.me-auto').textContent = 'Success';
+                            toastEl.querySelector('.toast-body').textContent = response.message;
+                            const toast = new bootstrap.Toast(toastEl);
+                            toast.show();
+                        }
                     }
                 }
 

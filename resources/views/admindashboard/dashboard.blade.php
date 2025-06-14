@@ -582,11 +582,9 @@
                                                                             <input type="email" class="form-control shadow-none main-font fze" id="applicant-email-id" name="applicant-email-id" placeholder="Enter Email Id">
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-aadhaar-no" class="form-label text-capitalize main-font fze mb-0">aadhaar number</label>
                                                                             <input type="number" class="form-control shadow-none main-font fze" id="applicant-aadhaar-no" name="applicant-aadhaar-no" placeholder="Enter Aadhaar Number">
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <label for="applicant-caste" class="form-label text-capitalize main-font fze mb-0">caste</label>
                                                                             <select id="applicant-caste" name="applicant-caste" class="form-select shadow-none main-font fze">
                                                                                 <option value="" class="main-font fze text-capitalize">Choose Category</option>
                                                                                 <option value="Unreversed" class="main-font fze">Unreversed</option>

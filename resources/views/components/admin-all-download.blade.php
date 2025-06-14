@@ -20,7 +20,7 @@
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_enrollment_no }}</td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
                         <td class="text-capitalize fze main-font text-center">
-                            <a href="{{ route('student-id-card', $student->applicant_enrollment_no) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-invoice"></i></a>
+                            <a href="{{ route('student-id-card', $student->application_no) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-invoice"></i></a>
                         </td>
                     </tr>
                     @endif

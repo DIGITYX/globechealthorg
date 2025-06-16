@@ -56,6 +56,7 @@
                         @php
                         $totalTheoryMarks = 0;
                         $totalPracticalMarks = 0;
+                        $subjectcode = {{ $course->academic_course_short_name }}
                         @endphp
                         @foreach($marks as $mark => $value)
                         @php
@@ -65,7 +66,7 @@
                         @endphp
                         <tr>
                             <td class="main-font border-right">{{ $loop->iteration }}</td>
-                            <td class="main-font border-right"></td>
+                            <td class="main-font border-right">{{ $subjectcode }}</td>
                             <td class="main-font border-right">{{ $value->course_name }}</td>
                             <td class="main-font border-right">{{ $value->theory_max_marks }}</td>
                             <td class="main-font border-right">{{ $value->theory_marks }}</td>

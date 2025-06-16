@@ -78,8 +78,7 @@
                         @endforeach
                     </table>
                     @php
-                    $grandTotalMarks = $totalTheoryMarks + $totalPracticalMarks;
-
+                    $grandsecondTotalMarks = $totalTheoryMarks + $totalPracticalMarks;
                     @endphp
                     <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
@@ -96,7 +95,7 @@
                         <tr>
                             <td class="main-font border-right">FULL MARKS</td>
                             <td class="main-font border-right">{{ session('first_year_grand_total') }}</td>
-                            <td class="main-font border-right"></td>
+                            <td class="main-font border-right">{{ $grandsecondTotalMarks }}</td>
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right"></td>

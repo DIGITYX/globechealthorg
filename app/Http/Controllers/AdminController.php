@@ -1544,6 +1544,9 @@ class AdminController extends Controller
 
         $previousResult = MarksheetSubmit::where('enrollment_no', $enrollmentNo)->get();
         $data = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->firstOrFail();
+        if (!$data) {
+            $data = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->firstOrFail();
+        }
         $courses = Syllabus::where('course', $data->applicant_course)
             ->orderBy('year')
             ->orderBy('semester')

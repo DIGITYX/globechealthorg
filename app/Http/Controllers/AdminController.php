@@ -1558,7 +1558,7 @@ class AdminController extends Controller
         if (!$StudentDetails) {
             $StudentDetails = OnlineApplication::where('online_applicant_applicstion_no', $enrollmentno)->first();
         }
-        return view('studentsupport.idCard', compact('StudentDetails'));
+        return view('admindashboard.idCard', compact('StudentDetails'));
     }
 
     public function MarksheetEntry(Request $request)

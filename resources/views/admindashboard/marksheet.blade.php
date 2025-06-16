@@ -61,6 +61,7 @@
                         @php
                         $totalTheoryMarks += $value->theory_marks;
                         $totalPracticalMarks += $value->practical_marks;
+                        $coursename = $value->course_name;
                         @endphp
                         <tr>
                             <td class="main-font border-right">{{ $loop->iteration }}</td>
@@ -118,7 +119,7 @@
                         <div>
                             <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">checked by</p>
                             <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
-                                <img src="https://quickchart.io/qr?text=Name: {{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}" alt="">
+                                <img src="https://quickchart.io/qr?text=NAME: {{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}, COURSE NAME: {{ $coursename }}" alt="">
                             </p>
                         </div>
                     </div>

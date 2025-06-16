@@ -16,6 +16,7 @@
                         $secondYear = $groupedByYear->skip(1)->first();
                         $secondYearExamDate = optional($secondYear->first())->exam_held_date;
                         $secondYearIssueDate = optional($secondYear->first())->date_of_issue;
+                        $secondYearSemester = optional($secondYear->first())->syllabus_year;
                         $totalTheoryMarks = 0;
                         $totalPracticalMarks = 0;
                         $subjectcode = $course->academic_course_short_name;
@@ -39,7 +40,7 @@
                             <p class="main-font text-capitalized">INSTITUTE/COLLEGE NAME : {{ $studentsprofile->institute_name }}</p>
                         </div>
                         <div>
-                            <p class="main-font text-capitalized">YEAR/SEMESTER : {{ $student->syllabus_year }}</p>
+                            <p class="main-font text-capitalized">YEAR/SEMESTER : {{ $secondYearSemester }}</p>
                             <p class="main-font text-capitalized">EXAM HELD : {{ \Carbon\Carbon::parse($secondYearExamDate)->format('F, Y') }}</p>
                             <p class="main-font text-capitalized">COURSE DURATION : {{ $course->choose_duration }}</p>
                         </div>

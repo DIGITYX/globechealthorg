@@ -1681,7 +1681,7 @@ class AdminController extends Controller
         $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
         $student = $students->first();
         $sign = AddSign::first();
-        return view('admindashboard.marksheet-second-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+        return view('admindashboard.marksheet-third-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
     }
 
     public function marksheetfourth($enrollmentno)
@@ -1695,7 +1695,7 @@ class AdminController extends Controller
         $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
         $student = $students->first();
         $sign = AddSign::first();
-        return view('admindashboard.marksheet-second-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+        return view('admindashboard.marksheet-fourth-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
     }
 
     public function AddSignature(Request $request)

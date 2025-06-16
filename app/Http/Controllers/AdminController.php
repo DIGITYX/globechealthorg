@@ -1658,19 +1658,22 @@ class AdminController extends Controller
     public function AddSignature(Request $request)
     {
         $request->validate([
-            'examination-controller' => 'required|image|mimes:png',
-            'prepared-by' => 'required|image|mimes:png',
-            'checked-by' => 'required|image|mimes:png',
+            'examination-controller' => 'required|image|mimes:png|max:200',
+            'prepared-by' => 'required|image|mimes:png|max:200',
+            'checked-by' => 'required|image|mimes:png|max:200',
         ], [
             'examination-controller.required' => 'Please upload Examination Controller Signature',
             'examination-controller.image' => 'Uploaded image must be in valid image format.',
             'examination-controller.mimes' => 'Uploaded image must be in PNG format.',
+            'examination-controller.max' => 'Uploaded image size must be less than 200KB.',
             'prepared-by.required' => 'Please upload Prepared By Signature',
             'prepared-by.image' => 'Uploaded image must be in valid image format.',
             'prepared-by.mimes' => 'Uploaded image must be in PNG format.',
+            'prepared-by.max' => 'Uploaded image size must be less than 200KB.',
             'checked-by.required' => 'Please upload Checked By Signature',
             'checked-by.image' => 'Uploaded image must be in valid image format.',
             'checked-by.mimes' => 'Uploaded image must be in PNG format.',
+            'checked-by.max' => 'Uploaded image size must be less than 200KB.',
         ]);
 
         if ($request->hasFile('examination-controller')) {

@@ -95,6 +95,9 @@
                         <tr>
                             <td class="main-font border-right">FULL MARKS</td>
                             <td class="main-font border-right">{{ $grandTotalMarks }}</td>
+                            @php
+                            session()->put('first_year_grand_total', $grandTotalMarks);
+                            @endphp
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right"></td>

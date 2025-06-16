@@ -118,7 +118,10 @@
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">checked by</p>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mt-4">
-                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">controller of examination</p>
+                        <center>
+                            <img src="{{ url('storage/app/public'). '/' . $sign->examination_controller }}" alt="prepared-by" style="height: 50px; max-width: 100%;">
+                            <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">controller of examination</p>
+                        </center>
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
                             <img src="https://quickchart.io/barcode?type=code39&text={{ $student->bar_code }}" style="height: 50px; width: 250px; mix-blend-mode: multiply;">
                         </p>

@@ -1,3 +1,30 @@
 <div class="h-100 nav-online-application-marks-entry-view">
-    
+    <div class="card border-0 shadow bg-white">
+        <div class="card-body">
+            <table class="table table-bordered table-striped table-hover table-responsive">
+                <thead>
+                    <tr>
+                        <th scope="col" class="text-capitalize main-font fze text-center">sl. no.</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">enrollment no</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">name</th>
+                        <th scope="col" class="text-capitalize main-font fze text-center">action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($onlinemarksentryApplications as $application)
+                    @if($application->status == 'approved')
+                    <tr>
+                        <th scope="row" class="text-capitalize main-font fze text-center">{{ $loop->iteration }}</th>
+                        <td class="text-capitalize main-font fze text-center">{{ $application->online_applicant_enrollment_no }}</td>
+                        <td class="text-capitalize main-font fze text-center">{{ $application->online_applicant_name }}</td>
+                        <td class="text-capitalize main-font fze text-center">
+                            <a href="{{ route('marksheet-show', $application->online_applicant_enrollment_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Marksheet" target="_blank" class="btn btn-outline-primary shadow-none no-radius w-100 fze ms-2"><i class="fa-solid fa-sheet-plastic"></i></a>
+                        </td>
+                    </tr>
+                    @endif
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>

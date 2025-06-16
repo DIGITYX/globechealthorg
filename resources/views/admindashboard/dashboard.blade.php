@@ -973,7 +973,7 @@
                                     <x-admin-all-download :admin-students="$adminStudents" />
                                     <x-add-sign />
                                     <x-online-all-download :online-applications="$onlineApplications" />
-                                    <x-online-marks-entry />
+                                    <x-online-marks-entry :onlinemarksentry-applications="$onlineApplications" />
                                 </div>
                             </div>
                         </div>

@@ -12,11 +12,20 @@
                         <p class="main-font" style="font-size: 15px;">Sr No. : {{ $student->serial_no }}</p>
                     </div>
                     <div class="d-flex mt-2 justify-content-between">
+                        @php
+                        $thirdYear = $groupedByYear->skip(2)->first();
+                        $thirdYearExamDate = optional($thirdYear->first())->exam_held_date;
+                        $thirdYearIssueDate = optional($thirdYear->first())->date_of_issue;
+                        $thirdYearSemester = optional($thirdYear->first())->syllabus_year;
+                        $totalTheoryMarks = 0;
+                        $totalPracticalMarks = 0;
+                        $subjectcode = $course->academic_course_short_name;
+                        @endphp
                         <div></div>
                         <div class="ps-5 ms-5">
                             <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
                             <h5 class="text-center my-3 main-font" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
-                            <p class="text-center mt-2 main-font" style="font-weight: 700;">{{ \Carbon\Carbon::parse($student->exam_held_date)->format('Y') - 1 }} - {{ \Carbon\Carbon::parse($student->exam_held_date)->format('Y') }}</p>
+                            <p class="text-center mt-2 main-font" style="font-weight: 700;">{{ \Carbon\Carbon::parse($thirdYearExamDate)->format('Y') - 1 }} - {{ \Carbon\Carbon::parse($thirdYearExamDate)->format('Y') }}</p>
                         </div>
                         <div>
                             <img class="student-photo" src="{{ url('storage/app/public'). '/' . $studentsprofile->applicant_profile }}" alt="student-photo">
@@ -31,17 +40,11 @@
                             <p class="main-font text-capitalized">INSTITUTE/COLLEGE NAME : {{ $studentsprofile->institute_name }}</p>
                         </div>
                         <div>
-                            <p class="main-font text-capitalized">YEAR/SEMESTER : {{ $student->syllabus_year }}</p>
-                            <p class="main-font text-capitalized">EXAM HELD : {{ \Carbon\Carbon::parse($student->exam_held_date)->format('F, Y') }}</p>
+                            <p class="main-font text-capitalized">YEAR/SEMESTER : {{ $thirdYearSemester }}</p>
+                            <p class="main-font text-capitalized">EXAM HELD : {{ \Carbon\Carbon::parse($thirdYearExamDate)->format('F, Y') }}</p>
                             <p class="main-font text-capitalized">COURSE DURATION : {{ $course->choose_duration }}</p>
                         </div>
                     </div>
-                    @php
-                    $secondYear = $groupedByYear->skip(1)->first();
-                    $totalTheoryMarks = 0;
-                    $totalPracticalMarks = 0;
-                    $subjectcode = $course->academic_course_short_name;
-                    @endphp
                     <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
                             <th rowspan="2" class="main-font p-1 border-right">SL NO.</th>
@@ -58,7 +61,7 @@
                             <td class="main-font border-right">F.M</td>
                             <td class="main-font border-right">M.Q</td>
                         </tr>
-                        @foreach($secondYear as $value)
+                        @foreach($thirdYear as $value)
                         @php
                         $totalTheoryMarks += $value->theory_marks;
                         $totalPracticalMarks += $value->practical_marks;
@@ -78,7 +81,7 @@
                         @endforeach
                     </table>
                     @php
-                    $grandsecondTotalMarks = $totalTheoryMarks + $totalPracticalMarks;
+                    $grandthirdTotalMarks = $totalTheoryMarks + $totalPracticalMarks;
                     @endphp
                     <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
@@ -95,8 +98,8 @@
                         <tr>
                             <td class="main-font border-right">FULL MARKS</td>
                             <td class="main-font border-right">{{ session('first_year_grand_total') }}</td>
-                            <td class="main-font border-right">{{ $grandsecondTotalMarks }}</td>
-                            <td class="main-font border-right"></td>
+                            <td class="main-font border-right">{{ session('second_year_grand_total') }}</td>
+                            <td class="main-font border-right">{{ $grandthirdTotalMarks }}</td>
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right"></td>
@@ -106,7 +109,7 @@
                         </tr>
                     </table>
                     <div class="d-flex justify-content-between align-items-center mt-4">
-                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">result declaired : {{ \Carbon\Carbon::parse($student->date_of_issue)->format('d-m-Y') }}</p>
+                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">result declaired : {{ \Carbon\Carbon::parse($thirdYearIssueDate)->format('d-m-Y') }}</p>
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">qualitiative value : </p>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mt-4">
@@ -127,16 +130,16 @@
                         <div>
                             <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">checked by</p>
                             <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
-                                <img src="https://quickchart.io/qr?text=NAME: {{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}, COURSE NAME: {{ $coursename }}" alt="{{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}" style="height: 100px; width: 100px; mix-blend-mode: multiply;">
+                                <img src="https://quickchart.io/qr?text=NAME: {{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}, COURSE NAME: {{ $coursename }}" alt="{{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}, ISSUEDATE: {{ $thirdYearIssueDate }}" style="height: 100px; width: 100px; mix-blend-mode: multiply;">
                             </p>
                         </div>
                     </div>
                 </div>
                 @php
-                $thirdYearData = $groupedByYear->skip(2)->first();
+                $fourthYearData = $groupedByYear->skip(3)->first();
                 @endphp
-                @if($thirdYearData && $thirdYearData->count())
-                <a href="{{ route('marksheet-show-third', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" class="btn text-capitalize btn-info shadow-none">next marksheet</a>
+                @if($fourthYearData && $fourthYearData->count())
+                <a href="{{ route('marksheet-show-fourth', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" class="btn text-capitalize btn-info shadow-none">next marksheet</a>
                 @endif
             </div>
         </div>

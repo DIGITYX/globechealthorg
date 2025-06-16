@@ -99,6 +99,9 @@
                             <td class="main-font border-right">FULL MARKS</td>
                             <td class="main-font border-right">{{ session('first_year_grand_total') }}</td>
                             <td class="main-font border-right">{{ $grandsecondTotalMarks }}</td>
+                            @php
+                            session()->put('second_year_grand_total', $grandsecondTotalMarks);
+                            @endphp
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right"></td>

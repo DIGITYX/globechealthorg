@@ -132,6 +132,12 @@
                         </div>
                     </div>
                 </div>
+                @php
+                $thirdYearData = $groupedByYear->skip(2)->first();
+                @endphp
+                @if($thirdYearData && $thirdYearData->count())
+                <a href="{{ route('marksheet-show-third', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" class="btn text-capitalize btn-info shadow-none">next marksheet</a>
+                @endif
             </div>
         </div>
     </section>

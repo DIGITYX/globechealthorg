@@ -56,7 +56,7 @@
                         @php
                         $totalTheoryMarks = 0;
                         $totalPracticalMarks = 0;
-                        $subjectcode = {{ $course->academic_course_short_name }};
+                        $subjectcode = $course->academic_course_short_name;
                         @endphp
                         @foreach($marks as $mark => $value)
                         @php

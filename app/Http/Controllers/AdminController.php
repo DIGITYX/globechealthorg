@@ -1601,7 +1601,6 @@ class AdminController extends Controller
 
                 $existing = MarksheetSubmit::where('enrollment_no', $enrollmentNo)
                     ->where('syllabus_year', $semester)
-                    ->where('subject_name', $subject)
                     ->first();
 
                 $serialNo = $existing->serial_no ?? rand(10000, 99999);

@@ -55,15 +55,15 @@
                         </tr>
                         @foreach($marks as $mark => $value)
                         <tr>
-                            <td class="main-font border-right">1</td>
-                            <td class="main-font border-right">GDA-01</td>
-                            <td class="main-font border-right">Introduction to Healthcare</td>
-                            <td class="main-font border-right">70</td>
-                            <td class="main-font border-right">45</td>
-                            <td class="main-font border-right">30</td>
-                            <td class="main-font border-right">15</td>
-                            <td class="main-font border-right text-uppercase">B</td>
-                            <td class="main-font border-right">7</td>
+                            <td class="main-font border-right">{{ $loop->iteration }}</td>
+                            <td class="main-font border-right"></td>
+                            <td class="main-font border-right">{{ $value->course_name }}</td>
+                            <td class="main-font border-right">{{ $value->theory_max_marks }}</td>
+                            <td class="main-font border-right">{{ $value->theory_marks }}</td>
+                            <td class="main-font border-right">{{ $value->practical_max_marks }}</td>
+                            <td class="main-font border-right">{{ $value->practical_marks }}</td>
+                            <td class="main-font border-right text-uppercase">{{ $value->grade }}</td>
+                            <td class="main-font border-right">{{ $value->grade_point }}</td>
                         </tr>
                         @endforeach
                     </table>

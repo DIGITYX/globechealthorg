@@ -94,7 +94,7 @@
                         </tr>
                     </table>
                     <div class="d-flex justify-content-between align-items-center mt-4">
-                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">result declaired : {{ \Carbon\Carbon::parse($student->date_of_issue)->format('Y-m-d') }}</p>
+                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">result declaired : {{ \Carbon\Carbon::parse($student->date_of_issue)->format('d-m-Y') }}</p>
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">qualitiative value : good</p>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mt-4">

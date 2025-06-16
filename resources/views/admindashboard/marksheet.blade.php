@@ -12,24 +12,24 @@
                         <p class="main-font" style="font-size: 15px;">Sr No. : {{ $student->serial_no }}</p>
                     </div>
                     <div class="d-flex mt-2 justify-content-between">
+                        @php
+                        $firstYear = $groupedByYear->first();
+                        $firstYearExamDate = optional($firstYear->first())->exam_held_date;
+                        $firstYearIssueDate = optional($firstYear->first())->date_of_issue;
+                        $totalTheoryMarks = 0;
+                        $totalPracticalMarks = 0;
+                        $subjectcode = $course->academic_course_short_name;
+                        @endphp
                         <div></div>
                         <div class="ps-5 ms-5">
                             <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
                             <h5 class="text-center my-3 main-font" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
-                            <p class="text-center mt-2 main-font" style="font-weight: 700;">{{ \Carbon\Carbon::parse($student->exam_held_date)->format('Y') - 1 }} - {{ \Carbon\Carbon::parse($student->exam_held_date)->format('Y') }}</p>
+                            <p class="text-center mt-2 main-font" style="font-weight: 700;">{{ \Carbon\Carbon::parse($firstYearExamDate)->format('Y') - 1 }} - {{ \Carbon\Carbon::parse($firstYearExamDate)->format('Y') }}</p>
                         </div>
                         <div>
                             <img class="student-photo" src="{{ url('storage/app/public'). '/' . $studentsprofile->applicant_profile }}" alt="student-photo">
                         </div>
                     </div>
-                    @php
-                    $firstYear = $groupedByYear->first();
-                    $firstYearExamDate = optional($firstYear->first())->exam_held_date;
-                    $firstYearIssueDate = optional($firstYear->first())->date_of_issue;
-                    $totalTheoryMarks = 0;
-                    $totalPracticalMarks = 0;
-                    $subjectcode = $course->academic_course_short_name;
-                    @endphp
                     <div class="d-flex justify-content-between mt-2" style="font-size: 14px; font-family: serif; font-weight: 600">
                         <div>
                             <p class="main-font text-capitalized">NAME : {{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}</p>

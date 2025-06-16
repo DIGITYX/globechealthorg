@@ -12,11 +12,19 @@
                         <p class="main-font" style="font-size: 15px;">Sr No. : {{ $student->serial_no }}</p>
                     </div>
                     <div class="d-flex mt-2 justify-content-between">
+                        @php
+                        $secondYear = $groupedByYear->skip(1)->first();
+                        $secondYearExamDate = optional($secondYear->first())->exam_held_date;
+                        $secondYearIssueDate = optional($secondYear->first())->date_of_issue;
+                        $totalTheoryMarks = 0;
+                        $totalPracticalMarks = 0;
+                        $subjectcode = $course->academic_course_short_name;
+                        @endphp
                         <div></div>
                         <div class="ps-5 ms-5">
                             <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
                             <h5 class="text-center my-3 main-font" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
-                            <p class="text-center mt-2 main-font" style="font-weight: 700;">{{ \Carbon\Carbon::parse($student->exam_held_date)->format('Y') - 1 }} - {{ \Carbon\Carbon::parse($student->exam_held_date)->format('Y') }}</p>
+                            <p class="text-center mt-2 main-font" style="font-weight: 700;">{{ \Carbon\Carbon::parse($secondYearExamDate)->format('Y') - 1 }} - {{ \Carbon\Carbon::parse($secondYearExamDate)->format('Y') }}</p>
                         </div>
                         <div>
                             <img class="student-photo" src="{{ url('storage/app/public'). '/' . $studentsprofile->applicant_profile }}" alt="student-photo">
@@ -30,14 +38,6 @@
                             <p class="main-font text-capitalized">COURSE NAME : {{ $studentsprofile->applicant_course }}</p>
                             <p class="main-font text-capitalized">INSTITUTE/COLLEGE NAME : {{ $studentsprofile->institute_name }}</p>
                         </div>
-                        @php
-                        $secondYear = $groupedByYear->skip(1)->first();
-                        $secondYearExamDate = optional($secondYear->first())->exam_held_date;
-                        $secondYearIssueDate = optional($secondYear->first())->date_of_issue;
-                        $totalTheoryMarks = 0;
-                        $totalPracticalMarks = 0;
-                        $subjectcode = $course->academic_course_short_name;
-                        @endphp
                         <div>
                             <p class="main-font text-capitalized">YEAR/SEMESTER : {{ $student->syllabus_year }}</p>
                             <p class="main-font text-capitalized">EXAM HELD : {{ \Carbon\Carbon::parse($secondYearExamDate)->format('F, Y') }}</p>

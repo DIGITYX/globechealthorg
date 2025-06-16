@@ -115,7 +115,9 @@
                     </div>
                     <div class="d-flex justify-content-between align-items-center mt-4">
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">controller of examination</p>
-                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">bar code</p>
+                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
+                            <img src="https://quickchart.io/qr?text={{ $student->bar_code }}" style="height: 100px; width: 100px; mix-blend-mode: multiply;">
+                        </p>
                         <div>
                             <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">checked by</p>
                             <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">

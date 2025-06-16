@@ -42,7 +42,6 @@
                     $totalPracticalMarks = 0;
                     $subjectcode = $course->academic_course_short_name;
                     @endphp
-                    @foreach($groupedByYear as $semester => $marks)
                     <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
                             <th rowspan="2" class="main-font p-1 border-right">SL NO.</th>
@@ -59,7 +58,7 @@
                             <td class="main-font border-right">F.M</td>
                             <td class="main-font border-right">M.Q</td>
                         </tr>
-                        @foreach($marks as $mark => $value)
+                        @foreach($firstYear as $value)
                         @php
                         $totalTheoryMarks += $value->theory_marks;
                         $totalPracticalMarks += $value->practical_marks;
@@ -78,7 +77,6 @@
                         </tr>
                         @endforeach
                     </table>
-                    @endforeach
                     @php
                     $grandTotalMarks = $totalTheoryMarks + $totalPracticalMarks;
                     @endphp

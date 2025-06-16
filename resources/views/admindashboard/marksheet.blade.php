@@ -22,6 +22,13 @@
                             <img class="student-photo" src="{{ url('storage/app/public'). '/' . $studentsprofile->applicant_profile }}" alt="student-photo">
                         </div>
                     </div>
+                    @php
+                    $firstYear = $groupedByYear->first();
+                    $firstYearExamDate = optional($firstYear->first())->exam_held_date;
+                    $totalTheoryMarks = 0;
+                    $totalPracticalMarks = 0;
+                    $subjectcode = $course->academic_course_short_name;
+                    @endphp
                     <div class="d-flex justify-content-between mt-2" style="font-size: 14px; font-family: serif; font-weight: 600">
                         <div>
                             <p class="main-font text-capitalized">NAME : {{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}</p>
@@ -32,16 +39,10 @@
                         </div>
                         <div>
                             <p class="main-font text-capitalized">YEAR/SEMESTER : {{ $student->syllabus_year }}</p>
-                            <p class="main-font text-capitalized">EXAM HELD : {{ \Carbon\Carbon::parse($student->exam_held_date)->format('F, Y') }}</p>
+                            <p class="main-font text-capitalized">EXAM HELD : {{ \Carbon\Carbon::parse($firstYearExamDate)->format('F, Y') }}</p>
                             <p class="main-font text-capitalized">COURSE DURATION : {{ $course->choose_duration }}</p>
                         </div>
                     </div>
-                    @php
-                    $firstYear = $groupedByYear->first();
-                    $totalTheoryMarks = 0;
-                    $totalPracticalMarks = 0;
-                    $subjectcode = $course->academic_course_short_name;
-                    @endphp
                     <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
                             <th rowspan="2" class="main-font p-1 border-right">SL NO.</th>

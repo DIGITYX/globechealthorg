@@ -1652,7 +1652,7 @@ class AdminController extends Controller
         $groupedByYear = $students->groupBy('syllabus_year');
         $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
         $student = $students->first();
-        $sign = AddSign::all();
+        $sign = AddSign::first();
         return view('admindashboard.marksheet', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
     }
 

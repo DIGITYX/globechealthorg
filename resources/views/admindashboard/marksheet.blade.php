@@ -25,6 +25,7 @@
                     @php
                     $firstYear = $groupedByYear->first();
                     $firstYearExamDate = optional($firstYear->first())->exam_held_date;
+                    $firstYearIssueDate = optional($firstYear->first())->date_of_issue;
                     $totalTheoryMarks = 0;
                     $totalPracticalMarks = 0;
                     $subjectcode = $course->academic_course_short_name;
@@ -110,7 +111,7 @@
                         </tr>
                     </table>
                     <div class="d-flex justify-content-between align-items-center mt-4">
-                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">result declaired : {{ \Carbon\Carbon::parse($student->date_of_issue)->format('d-m-Y') }}</p>
+                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">result declaired : {{ \Carbon\Carbon::parse($firstYearIssueDate)->format('d-m-Y') }}</p>
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">qualitiative value : </p>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mt-4">

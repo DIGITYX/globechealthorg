@@ -142,7 +142,7 @@
                 $fourthYearData = $groupedByYear->skip(3)->first();
                 @endphp
                 @if($fourthYearData && $fourthYearData->count())
-                <a href="{{ route('marksheet-show-fourth', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" class="btn text-capitalize btn-info shadow-none">next marksheet</a>
+                <a href="{{ route('marksheet-show-fourth', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" class="btn text-capitalize btn-outline-success shadow-none">next marksheet</a>
                 @endif
             </div>
         </div>

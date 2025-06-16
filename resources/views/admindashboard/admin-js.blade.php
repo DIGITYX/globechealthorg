@@ -2656,7 +2656,7 @@
                 contentType: false,
                 success: function(response) {
                     if (response.status == 200) {
-                        form.empty();
+                        form.trigger('reset');
                         form.find('.controller-signature-result-view').html(`
                         <div class="alert alert-success alert-dismissible fade show" role="alert">
                         <strong>${response.message}</strong>

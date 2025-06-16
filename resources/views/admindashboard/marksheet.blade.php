@@ -189,7 +189,7 @@
         }
     </style>
     @endsection
-    @section('extracdnjs')
+    @section('extrajscdns')
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
     @endsection
     @section('extrajs')

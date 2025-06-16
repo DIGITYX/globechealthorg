@@ -36,6 +36,7 @@
                             <p class="main-font text-capitalized">COURSE DURATION : {{ $course->choose_duration }}</p>
                         </div>
                     </div>
+                    @foreach($groupedByYear as $semester => $marks)
                     <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
                             <th rowspan="2" class="main-font p-1 border-right">SL NO.</th>
@@ -64,6 +65,7 @@
                             <td class="main-font border-right">7</td>
                         </tr>
                     </table>
+                    @endforeach
                     <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
                             <th class="main-font p-2 border-right">Sem/Year</th>

@@ -53,6 +53,7 @@
                             <td class="main-font border-right">F.M</td>
                             <td class="main-font border-right">M.Q</td>
                         </tr>
+                        @foreach($marks as $mark => $value)
                         <tr>
                             <td class="main-font border-right">1</td>
                             <td class="main-font border-right">GDA-01</td>
@@ -64,6 +65,7 @@
                             <td class="main-font border-right text-uppercase">B</td>
                             <td class="main-font border-right">7</td>
                         </tr>
+                        @endforeach
                     </table>
                     @endforeach
                     <table class="mt-2" style="border: 2px solid #7a0202;">

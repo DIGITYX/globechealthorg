@@ -76,6 +76,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('marksheet/{enrollmentno}/3', 'marksheetthird')->name('marksheet-show-third');
         Route::get('marksheet/{enrollmentno}/4', 'marksheetfourth')->name('marksheet-show-fourth');
         Route::post('add-signature', 'AddSignature')->name('add-signature');
+        Route::get('admin-password-change', 'AdminPasschange')->name('admin-password-change');
     });
 });
 

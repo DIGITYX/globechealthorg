@@ -1750,4 +1750,9 @@ class AdminController extends Controller
             ]);
         }
     }
+
+    public function AdminPasschange()
+    {
+        return view('admindashboard.password-change');
+    }
 }

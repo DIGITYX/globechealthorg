@@ -971,6 +971,7 @@
                                     <x-view-syllabus />
                                     <x-marksentry-certificategenerate :admin-students="$adminStudents" />
                                     <x-admin-all-download :admin-students="$adminStudents" />
+                                    <x-add-sign />
                                 </div>
                             </div>
                         </div>

@@ -142,6 +142,10 @@
             {
                 nav: '.nav-admin-all-download',
                 view: '.nav-admin-all-download-view'
+            },
+            {
+                nav: '.nav-add-sign',
+                view: '.nav-add-sign-view'
             }
         ];
         navItems.forEach(item => {

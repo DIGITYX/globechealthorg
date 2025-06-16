@@ -2651,7 +2651,7 @@
             $.ajax({
                 url: "{{ route('add-signature') }}",
                 method: 'PATCH',
-                data: new FormData(form[0]),
+                data: new FormData(this),
                 processData: false,
                 contentType: false,
                 success: function(response) {

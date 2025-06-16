@@ -972,6 +972,8 @@
                                     <x-marksentry-certificategenerate :admin-students="$adminStudents" />
                                     <x-admin-all-download :admin-students="$adminStudents" />
                                     <x-add-sign />
+                                    <x-online-all-download />
+                                    <x-online-marks-entry />
                                 </div>
                             </div>
                         </div>

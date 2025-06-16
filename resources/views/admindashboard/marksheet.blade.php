@@ -32,7 +32,7 @@
                         </div>
                         <div>
                             <p class="main-font text-capitalized">YEAR/SEMESTER : {{ $student->syllabus_year }}</p>
-                            <p class="main-font text-capitalized">EXAM HELD : May, 2024</p>
+                            <p class="main-font text-capitalized">EXAM HELD : {{ $student->exam_held_date }}</p>
                             <p class="main-font text-capitalized">COURSE DURATION : 3 Months</p>
                         </div>
                     </div>

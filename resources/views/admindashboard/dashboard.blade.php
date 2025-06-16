@@ -968,7 +968,7 @@
                                     <x-add-syllabus :department-view="$allDepartments" />
                                     <x-institute-add :institute-view="$institutesdata" />
                                     <x-view-course :department-view="$allDepartments" />
-                                    <x-view-syllabus />
+                                    <x-view-syllabus :view-syllabuses="$allSyllabuses" />
                                     <x-marksentry-certificategenerate :admin-students="$adminStudents" />
                                     <x-admin-all-download :admin-students="$adminStudents" />
                                     <x-add-sign />

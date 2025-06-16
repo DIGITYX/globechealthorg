@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AddInstitute;
+use App\Models\AddSign;
 use App\Models\BlogsContent;
 use App\Models\CampusContents;
 use App\Models\CourseContent;
@@ -1652,5 +1653,51 @@ class AdminController extends Controller
         $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
         $student = $students->first();
         return view('admindashboard.marksheet', compact('groupedByYear', 'student', 'studentsprofile', 'course'));
+    }
+
+    public function AddSignature(Request $request)
+    {
+        $request->validate([
+            'examination-controller' => 'required|image|mimes:png',
+            'prepared-by' => 'required|image|mimes:png',
+            'checked-by' => 'required|image|mimes:png',
+        ], [
+            'examination-controller.required' => 'Please upload Examination Controller Signature',
+            'examination-controller.image' => 'Uploaded image must be in valid image format.',
+            'examination-controller.mimes' => 'Uploaded image must be in PNG format.',
+            'prepared-by.required' => 'Please upload Prepared By Signature',
+            'prepared-by.image' => 'Uploaded image must be in valid image format.',
+            'prepared-by.mimes' => 'Uploaded image must be in PNG format.',
+            'checked-by.required' => 'Please upload Checked By Signature',
+            'checked-by.image' => 'Uploaded image must be in valid image format.',
+            'checked-by.mimes' => 'Uploaded image must be in PNG format.',
+        ]);
+
+        if ($request->hasFile('examination-controller')) {
+            $matchData['examination_controller'] = $request->file('examination-controller')->store('admindetails', 'public');
+        }
+        if ($request->hasFile('prepared-by')) {
+            $matchData['prepared_by'] = $request->file('prepared-by')->store('admindetails', 'public');
+        }
+        if ($request->hasFile('checked-by')) {
+            $matchData['checked_by'] = $request->file('checked-by')->store('admindetails', 'public');
+        }
+
+        $result = AddSign::updateOrCreate(
+            ['id' => 1],
+            [$matchData]
+        );
+
+        if ($result) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Signature Stored Successfully',
+            ]);
+        } else {
+            return response()->json([
+                'status' => 500,
+                'message' => 'Something went wrong!',
+            ]);
+        }
     }
 }

@@ -1,8 +1,9 @@
 <div class="nav-add-sign-view h-100">
     <div class="card border-0 shadow bg-light">
         <div class="card-body">
-            <form>
+            <form id="controller-signature" enctype="multipart/form-data">
                 @csrf
+                <div class="controller-signature-result-view"></div>
                 <div class="mb-3">
                     <label for="examination-controller" class="form-label text-capitalize main-font fze">examination controller</label>
                     <input type="file" accept=".png" class="form-control shadow-none fze" id="examination-controller" name="examination-controller">

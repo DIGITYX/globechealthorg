@@ -2645,5 +2645,31 @@
             });
         });
 
+        $(this).on('submit', '#controller-signature', function(e) {
+            e.preventDefault();
+            let form = $(this);
+            $.ajax({
+                url: "{{ route('add-signature') }}",
+                method: 'PATCH',
+                data: new FormData(form[0]),
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.status == 200) {
+                        form.empty();
+                        form.find('.controller-signature-result-view').html(`
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <strong>${response.message}</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        `);
+                    }
+                },
+                error: function(xhr) {
+
+                }
+            });
+        });
+
     });
 </script>

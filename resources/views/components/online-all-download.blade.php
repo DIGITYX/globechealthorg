@@ -1,4 +1,4 @@
-<div class="h-100 nav-online-application-all download-view">
+<div class="h-100 nav-online-application-all-download-view">
     <div class="card border-0 shadow bg-white">
         <div class="card-body">
             <table class="table table-bordered table-striped table-hover table-responsive">

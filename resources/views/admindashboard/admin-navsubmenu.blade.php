@@ -36,7 +36,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-all-download">admin all download</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application-from-website">online student view</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application-marks-entry">online marks entry</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application-all download">online all download</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application-all-download">online all download</li>
         </ul>
     </div>
 

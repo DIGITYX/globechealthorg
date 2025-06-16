@@ -152,8 +152,8 @@
                 view: '.nav-online-application-marks-entry-view'
             },
             {
-                nav: '.nav-online-application-all download',
-                view: '.nav-online-application-all download-view'
+                nav: '.nav-online-application-all-download',
+                view: '.nav-online-application-all-download-view'
             }
         ];
         navItems.forEach(item => {

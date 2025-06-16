@@ -141,9 +141,12 @@
                 @php
                 $thirdYearData = $groupedByYear->skip(2)->first();
                 @endphp
-                @if($thirdYearData && $thirdYearData->count())
-                <a href="{{ route('marksheet-show-third', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" class="btn text-capitalize btn-outline-success shadow-none">next marksheet</a>
-                @endif
+                <div class="d-flex justify-content-center align-items-center">
+                    <button class="btn text-capitalize btn-outline-primary me-2" onclick="downloadImage();">download marksheet</button>
+                    @if($thirdYearData && $thirdYearData->count())
+                    <a href="{{ route('marksheet-show-third', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" class="btn text-capitalize btn-outline-success shadow-none">next marksheet</a>
+                    @endif
+                </div>
             </div>
         </div>
     </section>
@@ -185,5 +188,33 @@
             padding: 1px 0px;
         }
     </style>
+    @endsection
+    @section('extrajscdns')
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
+    @endsection
+    @section('extrajs')
+    <script>
+        function downloadImage() {
+            var container = document.querySelector(".card");
+            var certificateName = "{{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}";
+            var a4Height = 1122;
+            var a4Width = 793;
+            html2canvas(container, {
+                useCORS: true,
+                width: a4Width,
+                height: a4Height,
+                x: 0,
+                y: 0,
+                scale: 3
+            }).then(function(canvas) {
+                var link = document.createElement("a");
+                link.download = certificateName + ".jpg";
+                link.href = canvas.toDataURL('image/jpeg', 1.0);
+                link.click();
+            }).catch(function(error) {
+                console.error("Error capturing the image: ", error);
+            });
+        }
+    </script>
     @endsection
 </x-DefaultLayout>

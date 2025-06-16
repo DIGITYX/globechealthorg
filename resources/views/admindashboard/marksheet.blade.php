@@ -126,6 +126,7 @@
                             <img src="https://quickchart.io/barcode?type=code39&text={{ $student->bar_code }}" style="height: 50px; width: 250px; mix-blend-mode: multiply;">
                         </p>
                         <div>
+                            <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">checked by</p>
                             <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
                                 <img src="https://quickchart.io/qr?text=NAME: {{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}, COURSE NAME: {{ $coursename }}" alt="{{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}" style="height: 100px; width: 100px; mix-blend-mode: multiply;">
                             </p>

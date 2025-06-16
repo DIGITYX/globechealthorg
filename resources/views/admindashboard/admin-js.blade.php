@@ -2650,7 +2650,7 @@
             let form = $(this);
             $.ajax({
                 url: "{{ route('add-signature') }}",
-                method: 'PATCH',
+                method: 'POST',
                 data: new FormData(this),
                 processData: false,
                 contentType: false,

@@ -2685,5 +2685,7 @@
             });
         });
 
+        $(this).find('.syllabus-view-table').DataTable();
+
     });
 </script>

@@ -1,7 +1,7 @@
 <div class="view-admin-syllabus h-100">
-    <div class="card border-0 shadow bg-light">
-        <div class="card-body">
-            <table class="table table-hover table-bordered table-striped">
+    <div class="card border-0 shadow bg-light w-100 overflow-auto">
+        <div class="card-body" style="width: 120vw;">
+            <table class="table table-hover table-bordered table-striped syllabus-view-table">
                 <thead>
                     <tr>
                         <th scope="col" class="text-capitalize fze main-font text-center">sl. no.</th>

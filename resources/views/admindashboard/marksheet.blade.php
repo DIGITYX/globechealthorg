@@ -33,7 +33,7 @@
                         <div>
                             <p class="main-font text-capitalized">YEAR/SEMESTER : {{ $student->syllabus_year }}</p>
                             <p class="main-font text-capitalized">EXAM HELD : {{ \Carbon\Carbon::parse($student->exam_held_date)->format('F, Y') }}</p>
-                            <p class="main-font text-capitalized">COURSE DURATION : 3 Months</p>
+                            <p class="main-font text-capitalized">COURSE DURATION : {{ $course->choose_duration }}</p>
                         </div>
                     </div>
                     <table class="mt-2" style="border: 2px solid #7a0202;">

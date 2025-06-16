@@ -1649,7 +1649,8 @@ class AdminController extends Controller
             $studentsprofile = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->first();
         }
         $groupedByYear = $students->groupBy('syllabus_year');
+        $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
         $student = $students->first();
-        return view('admindashboard.marksheet', compact('groupedByYear', 'student', 'studentsprofile'));
+        return view('admindashboard.marksheet', compact('groupedByYear', 'student', 'studentsprofile', 'course'));
     }
 }

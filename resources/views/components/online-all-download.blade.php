@@ -17,7 +17,9 @@
                         <th scope="row" class="text-capitalize main-font fze text-center">{{ $loop->iteration }}</th>
                         <td class="text-capitalize main-font fze text-center">{{ $application->online_applicant_enrollment_no }}</td>
                         <td class="text-capitalize main-font fze text-center">{{ $application->online_applicant_name }}</td>
-                        <td class="text-capitalize main-font fze text-center"></td>
+                        <td class="text-capitalize main-font fze text-center">
+                            <a href="{{ route('marksheet-show', $application->online_applicant_enrollment_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Marksheet" target="_blank" class="btn btn-outline-primary shadow-none no-radius w-100 fze ms-2"><i class="fa-solid fa-sheet-plastic"></i></a>
+                        </td>
                     </tr>
                     @endif
                     @endforeach

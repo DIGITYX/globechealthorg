@@ -54,6 +54,9 @@
                             <td class="main-font border-right">M.Q</td>
                         </tr>
                         @foreach($marks as $mark => $value)
+                        @php
+                        $totalFirstsemmarks = $value->theory_marks + $value->practical_marks;
+                        @endphp
                         <tr>
                             <td class="main-font border-right">{{ $loop->iteration }}</td>
                             <td class="main-font border-right"></td>
@@ -82,7 +85,7 @@
                         </tr>
                         <tr>
                             <td class="main-font border-right">FULL MARKS</td>
-                            <td class="main-font border-right">600</td>
+                            <td class="main-font border-right">{{ $totalFirstsemmarks }}</td>
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right"></td>

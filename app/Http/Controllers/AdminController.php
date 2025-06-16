@@ -1607,13 +1607,11 @@ class AdminController extends Controller
                 $serialNo = $existing->serial_no ?? rand(10000, 99999);
                 $barCode  = $existing->bar_code ?? rand(100000000000, 999999999999);
 
-                MarksheetSubmit::updateOrCreate(
+                MarksheetSubmit::Create(
                     [
                         'enrollment_no' => $enrollmentNo,
                         'syllabus_year' => $semester,
                         'subject_name'  => $subject,
-                    ],
-                    [
                         'student_name'        => $studentName,
                         'father_name'         => $fatherName,
                         'course_name'         => $courseName,

@@ -2660,13 +2660,19 @@
                         form.find('.controller-signature-result-view').html(`
                         <div class="alert alert-success alert-dismissible fade show" role="alert">
                         <strong>${response.message}</strong>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                         `);
                     }
                 },
                 error: function(xhr) {
-
+                    let responsemessage = xhr.responseText;
+                    form.find('.controller-signature-result-view').html(`
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>${response.responsemessage}</strong>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    `);
                 }
             });
         });

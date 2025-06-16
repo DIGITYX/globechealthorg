@@ -1538,7 +1538,7 @@ class AdminController extends Controller
     {
         $studentDetails = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
         if (!$studentDetails) {
-            $studentDetails = OnlineApplication::where('application_no', $enrollmentno)->first();
+            $studentDetails = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->first();
         }
         $enrollmentNo = $studentDetails->applicant_enrollment_no ?? $studentDetails->online_applicant_enrollment_no;
 

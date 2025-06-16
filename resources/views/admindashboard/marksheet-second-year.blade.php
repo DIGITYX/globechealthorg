@@ -30,18 +30,18 @@
                             <p class="main-font text-capitalized">COURSE NAME : {{ $studentsprofile->applicant_course }}</p>
                             <p class="main-font text-capitalized">INSTITUTE/COLLEGE NAME : {{ $studentsprofile->institute_name }}</p>
                         </div>
+                        @php
+                        $secondYear = $groupedByYear->skip(1)->first();
+                        $totalTheoryMarks = 0;
+                        $totalPracticalMarks = 0;
+                        $subjectcode = $course->academic_course_short_name;
+                        @endphp
                         <div>
                             <p class="main-font text-capitalized">YEAR/SEMESTER : {{ $student->syllabus_year }}</p>
-                            <p class="main-font text-capitalized">EXAM HELD : {{ \Carbon\Carbon::parse($student->exam_held_date)->format('F, Y') }}</p>
+                            <p class="main-font text-capitalized">EXAM HELD : {{ \Carbon\Carbon::parse($secondYear->exam_held_date)->format('F, Y') }}</p>
                             <p class="main-font text-capitalized">COURSE DURATION : {{ $course->choose_duration }}</p>
                         </div>
                     </div>
-                    @php
-                    $secondYear = $groupedByYear->skip(1)->first();
-                    $totalTheoryMarks = 0;
-                    $totalPracticalMarks = 0;
-                    $subjectcode = $course->academic_course_short_name;
-                    @endphp
                     <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
                             <th rowspan="2" class="main-font p-1 border-right">SL NO.</th>

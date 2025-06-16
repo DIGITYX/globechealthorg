@@ -53,9 +53,14 @@
                             <td class="main-font border-right">F.M</td>
                             <td class="main-font border-right">M.Q</td>
                         </tr>
+                        @php
+                        $totalTheoryMarks = 0;
+                        $totalPracticalMarks = 0;
+                        @endphp
                         @foreach($marks as $mark => $value)
                         @php
-                        $totalFirstsemmarks = $value->theory_marks + $value->practical_marks;
+                        $totalTheoryMarks += $value->theory_marks;
+                        $totalPracticalMarks += $value->practical_marks;
                         @endphp
                         <tr>
                             <td class="main-font border-right">{{ $loop->iteration }}</td>
@@ -71,6 +76,9 @@
                         @endforeach
                     </table>
                     @endforeach
+                    @php
+                    $grandTotalMarks = $totalTheoryMarks + $totalPracticalMarks;
+                    @endphp
                     <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
                             <th class="main-font p-2 border-right">Sem/Year</th>
@@ -85,7 +93,7 @@
                         </tr>
                         <tr>
                             <td class="main-font border-right">FULL MARKS</td>
-                            <td class="main-font border-right">{{ $totalFirstsemmarks }}</td>
+                            <td class="main-font border-right">{{ $grandTotalMarks }}</td>
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right"></td>
                             <td class="main-font border-right"></td>

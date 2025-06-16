@@ -1688,7 +1688,7 @@ class AdminController extends Controller
 
         $result = AddSign::updateOrCreate(
             ['id' => 1],
-            [$matchData]
+            $matchData
         );
 
         if ($result) {

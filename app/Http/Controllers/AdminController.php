@@ -1656,6 +1656,20 @@ class AdminController extends Controller
         return view('admindashboard.marksheet', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
     }
 
+    public function marksheetsecond($enrollmentno)
+    {
+        $students = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $studentsprofile = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
+        if (!$studentsprofile) {
+            $studentsprofile = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->first();
+        }
+        $groupedByYear = $students->groupBy('syllabus_year');
+        $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
+        $student = $students->first();
+        $sign = AddSign::first();
+        return view('admindashboard.marksheet-second-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+    }
+
     public function AddSignature(Request $request)
     {
         $request->validate([

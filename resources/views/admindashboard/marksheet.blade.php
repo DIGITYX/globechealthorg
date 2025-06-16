@@ -36,7 +36,13 @@
                             <p class="main-font text-capitalized">COURSE DURATION : {{ $course->choose_duration }}</p>
                         </div>
                     </div>
-                    @foreach($groupedByYear as $semester => $marks)
+                    @php
+                    $firstYear = $groupedByYear->first();
+                    $totalTheoryMarks = 0;
+                    $totalPracticalMarks = 0;
+                    $subjectcode = $course->academic_course_short_name;
+                    @endphp
+                    @foreach($firstYear as $semester => $marks)
                     <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
                             <th rowspan="2" class="main-font p-1 border-right">SL NO.</th>
@@ -53,11 +59,6 @@
                             <td class="main-font border-right">F.M</td>
                             <td class="main-font border-right">M.Q</td>
                         </tr>
-                        @php
-                        $totalTheoryMarks = 0;
-                        $totalPracticalMarks = 0;
-                        $subjectcode = $course->academic_course_short_name;
-                        @endphp
                         @foreach($marks as $mark => $value)
                         @php
                         $totalTheoryMarks += $value->theory_marks;

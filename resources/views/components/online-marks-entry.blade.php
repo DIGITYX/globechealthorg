@@ -18,7 +18,7 @@
                         <td class="text-capitalize main-font fze text-center">{{ $application->online_applicant_enrollment_no }}</td>
                         <td class="text-capitalize main-font fze text-center">{{ $application->online_applicant_name }}</td>
                         <td class="text-capitalize main-font fze text-center">
-                            <a href="{{ route('marksheet-show', $application->online_applicant_enrollment_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Marksheet" target="_blank" class="btn btn-outline-primary shadow-none no-radius w-100 fze ms-2"><i class="fa-solid fa-sheet-plastic"></i></a>
+                            <a href="{{ route('marksheet-edit', $application->online_applicant_enrollment_no ) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-invoice"></i></a>
                         </td>
                     </tr>
                     @endif

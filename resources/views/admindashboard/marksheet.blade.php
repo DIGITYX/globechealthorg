@@ -117,7 +117,9 @@
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">bar code</p>
                         <div>
                             <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">checked by</p>
-                            <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">qr code</p>
+                            <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
+                                <img src="https://quickchart.io/qr?text=Name: {{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}" alt="">
+                            </p>
                         </div>
                     </div>
                 </div>

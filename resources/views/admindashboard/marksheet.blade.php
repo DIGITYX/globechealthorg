@@ -111,6 +111,7 @@
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">qualitiative value : </p>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mt-4">
+                        <img src="{{ url('storage/app/public'). '/' . $sign->prepared_by }}" alt="prepared-by" style="height: 100px; width: 100px;">
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">prepaired by</p>
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">checked by</p>
                     </div>

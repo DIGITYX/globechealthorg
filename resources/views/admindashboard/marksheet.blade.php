@@ -16,7 +16,7 @@
                         <div class="ps-5 ms-5">
                             <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
                             <h5 class="text-center my-3 main-font" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
-                            <p class="text-center mt-2 main-font" style="font-weight: 700;">2024</p>
+                            <p class="text-center mt-2 main-font" style="font-weight: 700;">{{ \Carbon\Carbon::parse($student->exam_held_date)->format('Y') - 1 }} - {{ \Carbon\Carbon::parse($student->exam_held_date)->format('Y') }}</p>
                         </div>
                         <div>
                             <img class="student-photo" src="{{ url('storage/app/public'). '/' . $studentsprofile->applicant_profile }}" alt="student-photo">

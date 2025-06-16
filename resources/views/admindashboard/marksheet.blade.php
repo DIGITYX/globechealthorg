@@ -196,7 +196,7 @@
     <script>
         function downloadImage() {
             var container = document.querySelector(".card");
-            var certificateName = "{{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}";
+            var certificateName = "{{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name . ' - ' . $firstYearSemester }}";
             var a4Height = 1122;
             var a4Width = 793;
             html2canvas(container, {

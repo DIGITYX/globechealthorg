@@ -1768,7 +1768,7 @@ class AdminController extends Controller
             'admin-password.required' => 'Please enter Admin Password',
         ]);
 
-        $result = Admin::update(
+        $result = Admin::where('id', 2)->update(
             [
                 'adminemail' => $request->input('admin-email-id'),
                 'password' => bcrypt($request->input('admin-password'))

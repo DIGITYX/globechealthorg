@@ -5,6 +5,7 @@
                 <thead>
                     <tr>
                         <th scope="col" class="fze text-capitalize main-font text-center">sl. no.</th>
+                        <th scope="col" class="fze text-capitalize main-font text-center">admission number</th>
                         <th scope="col" class="fze text-capitalize main-font text-center">enrollment number</th>
                         <th scope="col" class="fze text-capitalize main-font text-center">profile</th>
                         <th scope="col" class="fze text-capitalize main-font text-center">name</th>
@@ -17,11 +18,12 @@
                     @foreach($oldStudentsview as $oldStudent)
                     <tr>
                         <th scope="row" class="fze text-capitalize main-font text-center">{{ $loop->iteration }}</th>
+                        <td class="fze text-capitalize main-font text-center">{{ $oldStudent->admission_no }}</td>
+                        <td class="fze text-capitalize main-font text-center">{{ $oldStudent->enrollment_number }}</td>
                         <td class="fze text-capitalize main-font text-center"></td>
-                        <td class="fze text-capitalize main-font text-center"></td>
-                        <td class="fze text-capitalize main-font text-center"></td>
-                        <td class="fze text-capitalize main-font text-center"></td>
-                        <td class="fze text-capitalize main-font text-center"></td>
+                        <td class="fze text-capitalize main-font text-center">{{ $oldStudent->student_name }}</td>
+                        <td class="fze text-capitalize main-font text-center">{{ $oldStudent->mobile_no }}</td>
+                        <td class="fze text-capitalize main-font text-center">{{ $oldStudent->email_id }}</td>
                         <td class="fze text-capitalize main-font text-center"></td>
                     </tr>
                     @endforeach

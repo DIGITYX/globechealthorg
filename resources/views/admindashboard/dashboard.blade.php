@@ -63,7 +63,7 @@
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
                                                 <i class="bi bi-backpack3 me-2"></i>
-                                                student
+                                                new students
                                             </div>
                                             <i class="fa-solid fa-angle-right"></i>
                                         </div>

@@ -25,7 +25,7 @@
                         </div>
                         <div class="mb-4">
                             <label for="admin-password" class="form-label text-capitalize main-font fze">Password</label>
-                            <input type="password" class="form-control shadow-none main-font fze" id="admin-password">
+                            <input type="password" class="form-control shadow-none main-font fze" id="admin-password" name="admin-password">
                         </div>
                         <button type="submit" class="btn btn-success px-4 py-2 fze">Submit</button>
                     </form>

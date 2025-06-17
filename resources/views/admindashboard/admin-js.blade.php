@@ -1516,6 +1516,9 @@
         $('#students-navsubmenu').on('click', '.list-group-item', function() {
             $('#students-navsubmenu').hide();
         });
+        $('#old-students-navsubmenu').on('click', '.list-group-item', function() {
+            $('#old-students-navsubmenu').hide();
+        });
         $('#academics-navsubmenu').on('click', '.list-group-item', function() {
             $('#academics-navsubmenu').hide();
         });

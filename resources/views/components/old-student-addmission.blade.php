@@ -226,26 +226,26 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-6 pe-1">
-                                                <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">School/Institution</label>
-                                                <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution" name="applicant-class-tenschoolorinstitution">
+                                                <label for="old-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">School/Institution</label>
+                                                <input type="text" class="form-control shadow-none" id="old-class-tenschoolorinstitution" name="old-class-tenschoolorinstitution">
                                             </div>
                                             <div class="col-md-6 ps-1">
-                                                <label for="applicant-class-tenboardorcouncil" class="form-label fze main-font text-capitalize">board/council</label>
-                                                <input type="text" class="form-control shadow-none" id="applicant-class-tenboardorcouncil" name="applicant-class-tenboardorcouncil">
+                                                <label for="old-class-tenboardorcouncil" class="form-label fze main-font text-capitalize">board/council</label>
+                                                <input type="text" class="form-control shadow-none" id="old-class-tenboardorcouncil" name="old-class-tenboardorcouncil">
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-md-6 pe-1">
-                                                <label for="applicant-class-tenfullmarks" class="form-label fze main-font text-capitalize">full marks</label>
-                                                <input type="text" class="form-control shadow-none" id="applicant-class-tenfullmarks" name="applicant-class-tenfullmarks">
+                                                <label for="old-class-tenfullmarks" class="form-label fze main-font text-capitalize">full marks</label>
+                                                <input type="text" class="form-control shadow-none" id="old-class-tenfullmarks" name="old-class-tenfullmarks">
                                             </div>
                                             <div class="col-md-6 ps-1">
-                                                <label for="applicant-class-tenmarksobtained" class="form-label fze main-font text-capitalize">marks obtained</label>
-                                                <input type="text" class="form-control shadow-none" id="applicant-class-tenmarksobtained" name="applicant-class-tenmarksobtained">
+                                                <label for="old-class-tenmarksobtained" class="form-label fze main-font text-capitalize">marks obtained</label>
+                                                <input type="text" class="form-control shadow-none" id="old-class-tenmarksobtained" name="old-class-tenmarksobtained">
                                             </div>
                                             <div class="col-md-12">
-                                                <label for="applicant-class-tensupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                <input accept=".pdf, .jpg, .jpeg, .png" type="file" class="form-control shadow-none" id="applicant-class-tensupporteddocument" name="applicant-class-tensupporteddocument">
+                                                <label for="old-class-tensupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
+                                                <input accept=".pdf, .jpg, .jpeg, .png" type="file" class="form-control shadow-none" id="old-class-tensupporteddocument" name="old-class-tensupporteddocument">
                                             </div>
                                         </div>
                                     </div>
@@ -260,28 +260,28 @@
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-6 pe-1">
-                                                <label for="applicant-class-twschoolinstitution" class="form-label fze main-font text-capitalize">School/Institution</label>
-                                                <input type="text" class="form-control shadow-none" id="applicant-class-twschoolinstitution" name="applicant-class-twschoolinstitution">
+                                                <label for="old-class-twschoolinstitution" class="form-label fze main-font text-capitalize">School/Institution</label>
+                                                <input type="text" class="form-control shadow-none" id="old-class-twschoolinstitution" name="old-class-twschoolinstitution">
                                             </div>
                                             <div class="col-md-6 ps-1">
-                                                <label for="applicant-class-twboardorcouncil" class="form-label fze main-font text-capitalize">board/council</label>
-                                                <input type="text" class="form-control shadow-none" id="applicant-class-twboardorcouncil" name="applicant-class-twboardorcouncil">
+                                                <label for="old-class-twboardorcouncil" class="form-label fze main-font text-capitalize">board/council</label>
+                                                <input type="text" class="form-control shadow-none" id="old-class-twboardorcouncil" name="old-class-twboardorcouncil">
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-md-6 pe-1">
-                                                <label for="applicant-class-twfullmarks" class="form-label fze main-font text-capitalize">full marks</label>
-                                                <input type="text" class="form-control shadow-none" id="applicant-class-twfullmarks" name="applicant-class-twfullmarks">
+                                                <label for="old-class-twfullmarks" class="form-label fze main-font text-capitalize">full marks</label>
+                                                <input type="text" class="form-control shadow-none" id="old-class-twfullmarks" name="old-class-twfullmarks">
                                             </div>
                                             <div class="col-md-6 ps-1">
-                                                <label for="applicant-class-twmarksobtained" class="form-label fze main-font text-capitalize">marks obtained</label>
-                                                <input type="text" class="form-control shadow-none" id="applicant-class-twmarksobtained" name="applicant-class-twmarksobtained">
+                                                <label for="old-class-twmarksobtained" class="form-label fze main-font text-capitalize">marks obtained</label>
+                                                <input type="text" class="form-control shadow-none" id="old-class-twmarksobtained" name="old-class-twmarksobtained">
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-md-12">
-                                                <label for="applicant-class-twsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                <input accept=".pdf, .jpg, .jpeg, .png" type="file" class="form-control shadow-none" id="applicant-class-twsupporteddocument" name="applicant-class-twsupporteddocument">
+                                                <label for="old-class-twsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
+                                                <input accept=".pdf, .jpg, .jpeg, .png" type="file" class="form-control shadow-none" id="old-class-twsupporteddocument" name="old-class-twsupporteddocument">
                                             </div>
                                         </div>
                                     </div>

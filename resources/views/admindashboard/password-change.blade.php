@@ -9,7 +9,7 @@
                             <label for="admin-email-id" class="form-label text-capitalize main-font fze">Email address</label>
                             <input type="email" class="form-control shadow-none main-font fze" id="admin-email-id" name="admin-email-id">
                         </div>
-                        <div class="mb-3">
+                        <div class="mb-4">
                             <label for="admin-password" class="form-label text-capitalize main-font fze">Password</label>
                             <input type="password" class="form-control shadow-none main-font fze" id="admin-password">
                         </div>

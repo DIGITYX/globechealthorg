@@ -1768,17 +1768,15 @@ class AdminController extends Controller
             'admin-password.required' => 'Please enter Admin Password',
         ]);
 
-        $result = Admin::where('id', 2)->update(
-            [
-                'adminemail' => $request->input('admin-email-id'),
-                'password' => bcrypt($request->input('admin-password'))
-            ]
-        );
-
-        if ($result) {
-            return back()->with('success', 'Password Changed Successfully');
-        } else {
-            return back()->with('error', 'Something went wrong!');
+        $admin = Admin::find(2);
+        if (!$admin) {
+            return back()->with('error', 'Admin not found!');
         }
+
+        $admin->adminemail = $request->input('admin-email-id');
+        $admin->password = bcrypt($request->input('admin-password'));
+        $admin->save();
+
+        return back()->with('success', 'Password Changed Successfully');
     }
 }

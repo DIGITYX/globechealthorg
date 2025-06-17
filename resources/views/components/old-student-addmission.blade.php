@@ -5,7 +5,7 @@
                 <div class="col-md-12">
                     <form>
                         <div class="row">
-                            <h3 class="text-uppercase fze main-font fw-semibold mb-3">personal details<i class="bi bi-chevron-double-right me-2"></i></h3>
+                            <h3 class="text-uppercase fze main-font fw-semibold mb-3 text-decoration-underline">personal details<i class="bi bi-chevron-double-right me-2"></i></h3>
                             <div class="col-md-6 pe-1 mb-2">
                                 <label for="old-name" class="form-label text-capitalize main-font fze">name</label>
                                 <input type="text" class="form-control shadow-none fze" id="old-name" name="old-name">
@@ -214,6 +214,9 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row mt-2">
+                            <h3 class="text-uppercase fze main-font fw-semibold mb-3 text-decoration-underline">academic details<i class="bi bi-chevron-double-right me-2"></i></h3>
                         </div>
                         <button type="submit" class="btn btn-success px-4 py-2 mt-3">Submit</button>
                     </form>

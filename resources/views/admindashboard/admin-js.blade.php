@@ -27,6 +27,7 @@
         Shownavsubmenubar('#about-nav', '#about-navsubmenu');
         Shownavsubmenubar('#academics-nav', '#academics-navsubmenu');
         Shownavsubmenubar('#students-nav', '#students-navsubmenu');
+        Shownavsubmenubar('#old-students-nav', '#old-students-navsubmenu');
         Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
 
         function Hideonclick(navsubmenuName) {

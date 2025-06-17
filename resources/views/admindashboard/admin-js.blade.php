@@ -159,6 +159,10 @@
             {
                 nav: '.nav-old-students',
                 view: '.nav-old-students-view'
+            },
+            {
+                nav: '.nav-old-students-admission',
+                view: '.nav-old-students-admission-view'
             }
         ];
         navItems.forEach(item => {

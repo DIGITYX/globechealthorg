@@ -62,7 +62,7 @@ return [
         'old_mysql' => [
             'driver' => 'mysql',
             'url' => env('https://auth-db1149.hstgr.io/'),
-            'host' => env('OLD_DB_HOST', '127.0.0.1'),
+            'host' => env('OLD_DB_HOST', 'srv1149.hstgr.io'),
             'port' => env('OLD_DB_PORT', '3306'),
             'database' => env('OLD_DB_DATABASE', 'u880225827_global'),
             'username' => env('OLD_DB_USERNAME', 'u880225827_global'),

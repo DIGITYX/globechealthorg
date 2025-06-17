@@ -2701,5 +2701,9 @@
 
         $(this).find('.old-application-student-table').DataTable();
 
+        $(this).on('submit', '#old-student-admission', function(e) {
+            e.preventDefault();
+        });
+
     });
 </script>

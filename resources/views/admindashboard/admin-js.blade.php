@@ -2703,6 +2703,9 @@
 
         $(this).on('submit', '#old-student-admission', function(e) {
             e.preventDefault();
+            $.ajax({
+                
+            });
         });
 
     });

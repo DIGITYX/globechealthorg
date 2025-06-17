@@ -1781,4 +1781,46 @@ class AdminController extends Controller
 
         return back()->with('success', 'Password Changed Successfully');
     }
+
+    public function OldStudentAdmission(Request $request)
+    {
+        $request->validate([
+            'old-name' => 'required',
+            'old-fathername' => 'required',
+            'old-mothername' => 'required',
+            'old-email' => 'required|email',
+            'old-aadhaar-no' => 'required|digits:12',
+            'old-caste' => 'required',
+            'old-gender' => 'required',
+            'old-religion' => 'required',
+            'old-physicallychallenged' => 'required',
+            'old-blood-grp' => 'required',
+            'old-course-department' => 'required',
+            'old-course' => 'required',
+            'old-session' => 'required',
+            'old-months' => 'required',
+            'old-months' => 'required',
+            'old-nationality' => 'required',
+            'old-centre' => 'required',
+            'old-dob' => 'required|date',
+            'old-profile-img' => 'required|mimes:jpg,jpeg,png,gif|max:25',
+            'old-aadhaar-img' => 'required|mimes:pdf|max:80',
+            'old-village' => 'required',
+            'old-post' => 'required',
+            'old-city' => 'required',
+            'old-district' => 'required',
+            'old-zip' => 'required',
+            'old-state' => 'required',
+            'old-class-tenschoolorinstitution' => 'nullable',
+            'old-class-tenboardorcouncil' => 'nullable',
+            'old-class-tenfullmarks' => 'nullable',
+            'old-class-tenmarksobtained' => 'nullable',
+            'old-class-tensupporteddocument' => 'nullable|mimes:pdf|max:80',
+            'old-class-professionalinstitution' => 'nullable',
+            'old-class-professionalboard' => 'nullable',
+            'old-class-professionalfullmarks' => 'nullable',
+            'old-class-professionalmarksobtained' => 'nullable',
+            'old-class-professionalsupporteddocument' => 'nullable|mimes:pdf|max:80',
+        ]);
+    }
 }

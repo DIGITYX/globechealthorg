@@ -5,7 +5,7 @@
                 <div class="col-md-12">
                     <form>
                         <div class="row">
-                            <h3 class="text-uppercase fze main-font fw-semibold mb-3">personal details</h3>
+                            <h3 class="text-uppercase fze main-font fw-semibold mb-3">personal details<i class="bi bi-chevron-double-right me-2"></i></h3>
                             <div class="col-md-6 pe-1 mb-2">
                                 <label for="old-name" class="form-label text-capitalize main-font fze">name</label>
                                 <input type="text" class="form-control shadow-none fze" id="old-name" name="old-name">
@@ -23,7 +23,7 @@
                                 <input type="email" class="form-control shadow-none fze" id="old-email" name="old-email">
                             </div>
                             <div class="col-md-6 pe-1 mb-2">
-                                <input type="number" class="form-control shadow-none fze" id="old-aadhaar-no" placeholder="PLease enter your aadhaar number" name="old-aadhaar-no">
+                                <input type="number" class="form-control shadow-none fze" id="old-aadhaar-no" placeholder="Please enter your aadhaar number" name="old-aadhaar-no">
                             </div>
                             <div class="col-md-6 mb-2 ps-1">
                                 <select id="old-caste" name="old-caste" class="form-select shadow-none main-font fze">

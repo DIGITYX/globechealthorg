@@ -322,6 +322,9 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="mt-2 row">
+                            <h3 class="text-uppercase fze main-font fw-semibold mb-3 text-decoration-underline">payment details<i class="bi bi-chevron-double-right me-2"></i></h3>
+                        </div>
                         <button type="submit" class="btn btn-success px-4 py-2 mt-3">Submit</button>
                     </form>
                 </div>

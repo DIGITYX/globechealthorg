@@ -2695,5 +2695,7 @@
 
         $(this).find('.syllabus-view-table').DataTable();
 
+        $(this).find('.old-application-student-table').DataTable();
+
     });
 </script>

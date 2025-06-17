@@ -986,7 +986,7 @@
                                     <x-online-all-download :online-applications="$onlineApplications" />
                                     <x-online-marks-entry :onlinemarksentry-applications="$onlineApplications" />
                                     <x-old-student-view :old-studentsview="$oldstudents" />
-                                    <x-old-student-addmission :department-view="$allDepartments" />
+                                    <x-old-student-addmission :department-view="$allDepartments" :institute-view="$institutesdata" />
                                 </div>
                             </div>
                         </div>

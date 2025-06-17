@@ -1755,4 +1755,9 @@ class AdminController extends Controller
     {
         return view('admindashboard.password-change');
     }
+
+    public function AdminPasswordSave(Request $request)
+    {
+        dd($request);
+    }
 }

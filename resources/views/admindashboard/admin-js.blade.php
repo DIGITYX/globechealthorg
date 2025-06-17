@@ -155,6 +155,10 @@
             {
                 nav: '.nav-online-application-all-download',
                 view: '.nav-online-application-all-download-view'
+            },
+            {
+                nav: '.nav-old-students',
+                view: '.nav-old-students-view'
             }
         ];
         navItems.forEach(item => {

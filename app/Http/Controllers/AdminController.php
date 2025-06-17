@@ -14,6 +14,7 @@ use App\Models\LandingContents;
 use App\Models\MarksheetSubmit;
 use App\Models\MemberContent;
 use App\Models\NoticeContent;
+use App\Models\OldStudents;
 use App\Models\OnlineApplication;
 use App\Models\PlacementpartnerContent;
 use App\Models\studentacademicdetails;
@@ -46,7 +47,8 @@ class AdminController extends Controller
         $institutesdata = AddInstitute::all();
         $adminStudents = StudentPersonalDetails::all();
         $allSyllabuses = Syllabus::all();
-        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'adminStudents', 'allSyllabuses'));
+        $oldstudents = OldStudents::all();
+        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'adminStudents', 'allSyllabuses', 'oldstudents'));
     }
 
     public function UpdateLandingContent(Request $request)

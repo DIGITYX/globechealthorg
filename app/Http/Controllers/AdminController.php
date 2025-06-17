@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AddInstitute;
 use App\Models\AddSign;
+use App\Models\Admin;
 use App\Models\BlogsContent;
 use App\Models\CampusContents;
 use App\Models\CourseContent;
@@ -1758,6 +1759,26 @@ class AdminController extends Controller
 
     public function AdminPasswordSave(Request $request)
     {
-        dd($request);
+        $request->validate([
+            'admin-email-id' => 'required|email',
+            'admin-password' => 'required',
+        ], [
+            'admin-email-id.required' => 'Please enter Admin Email ID',
+            'admin-email-id.email' => 'Please enter valid email address',
+            'admin-password.required' => 'Please enter Admin Password',
+        ]);
+
+        $result = Admin::update(
+            [
+                'adminemail' => $request->input('admin-email-id'),
+                'password' => bcrypt($request->input('admin-password'))
+            ]
+        );
+
+        if ($result) {
+            return back()->with('success', 'Password Changed Successfully');
+        } else {
+            return back()->with('error', 'Something went wrong!');
+        }
     }
 }

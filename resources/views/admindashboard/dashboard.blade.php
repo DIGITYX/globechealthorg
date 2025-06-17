@@ -985,7 +985,7 @@
                                     <x-add-sign />
                                     <x-online-all-download :online-applications="$onlineApplications" />
                                     <x-online-marks-entry :onlinemarksentry-applications="$onlineApplications" />
-                                    <x-old-student-view :oldStudents="$oldstudents" />
+                                    <x-old-student-view :old-studentsview="$oldstudents" />
                                 </div>
                             </div>
                         </div>

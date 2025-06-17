@@ -48,7 +48,6 @@ class AdminController extends Controller
         $adminStudents = StudentPersonalDetails::all();
         $allSyllabuses = Syllabus::all();
         $oldstudents = OldStudents::all();
-        dd($oldstudents);
         return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'adminStudents', 'allSyllabuses', 'oldstudents'));
     }
 

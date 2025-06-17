@@ -3,7 +3,7 @@
         <div class="container-fluid d-flex h-100 justify-content-center align-items-center">
             <div class="card border-0 shadow w-50 p-4">
                 <div class="card-body">
-                    <h2 class="text-capitalize main-font text-center fze-4 mb-3">change credentials</h2>
+                    <h2 class="text-uppercase fw-bold main-font text-center fze-4 mb-3">change credentials</h2>
                     <form>
                         <div class="mb-3">
                             <label for="admin-email-id" class="form-label text-capitalize main-font fze">Email address</label>

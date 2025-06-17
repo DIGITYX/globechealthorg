@@ -4,7 +4,8 @@
             <div class="card border-0 shadow w-50 p-4">
                 <div class="card-body">
                     <h2 class="text-uppercase fw-bold main-font text-center fze-4 mb-3">change credentials</h2>
-                    <form>
+                    <form id="admin-credential-change">
+                        @csrf
                         <div class="mb-3">
                             <label for="admin-email-id" class="form-label text-capitalize main-font fze">Email address</label>
                             <input type="email" class="form-control shadow-none main-font fze" id="admin-email-id" name="admin-email-id">

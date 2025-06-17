@@ -2687,5 +2687,20 @@
 
         $(this).find('.syllabus-view-table').DataTable();
 
+        $(this).on('submit', '#admin-credential-change', function(e) {
+            e.preventDefault();
+            let form = $(this);
+            $.ajax({
+                url: "{{ route('admin-password-save') }}",
+                method: 'PATCH',
+                data: $(this).serialize(),
+                success: function(response) {
+                    if (response.status == 200) {
+
+                    }
+                }
+            });
+        });
+
     });
 </script>

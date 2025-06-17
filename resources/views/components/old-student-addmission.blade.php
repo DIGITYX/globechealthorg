@@ -359,7 +359,6 @@
                                             <label for="applicant-transaction-supported-document" class="form-label text-capitalize fze main-font">supported document</label>
                                             <input type="file" class="form-control" id="applicant-transaction-supported-document" name="applicant-transaction-supported-document">
                                         </div>
-                                        <button type="submit" class="text-capitalize fze w-100 mt-2 btn btn-outline-success shadow-none">save</button>
                                     </div>
                                 </div>
                                 <div class="card applicant-payment-mode-offline border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">

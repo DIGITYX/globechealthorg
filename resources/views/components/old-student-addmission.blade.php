@@ -145,6 +145,76 @@
                                     @endforeach
                                 </select>
                             </div>
+                            <div class="col-md-6 pe-1 mb-2">
+                                <div class="input-group">
+                                    <span class="input-group-text main-font fze" id="dob">DOB</span>
+                                    <input type="date" class="form-control shadow-none main-font" id="old-dob" name="old-dob" aria-describedby="dob">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-2 ps-1">
+                                <div class="input-group">
+                                    <span class="input-group-text main-font fze" id="profile">Profile</span>
+                                    <input type="file" class="form-control shadow-none main-font" id="old-profile-img" name="old-profile-img" aria-describedby="profile">
+                                </div>
+                            </div>
+                            <div class="col-md-6 pe-1 mb-2">
+                                <div class="input-group">
+                                    <span class="input-group-text main-font fze" id="applicantAadhaar">Aadhaar</span>
+                                    <input type="file" class="form-control shadow-none main-font" id="old-aadhaar-img" accept=".pdf" name="old-aadhaar-img" aria-describedby="applicantAadhaar">
+                                </div>
+                            </div>
+                            <div class="col-md-12 mb-2 ps-1">
+                                <div class="row">
+                                    <div class="col-md-3 pe-1">
+                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="Village" aria-label="Village" id="old-village" name="old-village">
+                                    </div>
+                                    <div class="col-md-3 pe-1">
+                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="Post" aria-label="Post" id="old-post" name="old-post">
+                                    </div>
+                                    <div class="col-md-3 pe-1">
+                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="City" aria-label="City" id="old-city" name="old-city">
+                                    </div>
+                                    <div class="col-md-3 pe-1">
+                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="District" aria-label="District" id="old-district" name="old-district">
+                                    </div>
+                                    <div class="col-md-6 pe-1 mt-2">
+                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="Pin" aria-label="Zip" id="old-zip" name="old-zip">
+                                    </div>
+                                    <div class="col-md-6 pe-1 mt-2">
+                                        <select id="old-state" name="old-state" class="form-select shadow-none main-font fze">
+                                            <option value="" class="main-font fze text-capitalize">Choose State</option>
+                                            <option value="Andhra Pradesh" class="main-font fze">Andhra Pradesh</option>
+                                            <option value="Arunachal Pradesh" class="main-font fze">Arunachal Pradesh</option>
+                                            <option value="Assam" class="main-font fze">Assam</option>
+                                            <option value="Bihar" class="main-font fze">Bihar</option>
+                                            <option value="Chhattisgarh" class="main-font fze">Chhattisgarh</option>
+                                            <option value="Goa" class="main-font fze">Goa</option>
+                                            <option value="Gujarat" class="main-font fze">Gujarat</option>
+                                            <option value="Haryana" class="main-font fze">Haryana</option>
+                                            <option value="Himachal Pradesh" class="main-font fze">Himachal Pradesh</option>
+                                            <option value="Jharkhand" class="main-font fze">Jharkhand</option>
+                                            <option value="Karnataka" class="main-font fze">Karnataka</option>
+                                            <option value="Kerala" class="main-font fze">Kerala</option>
+                                            <option value="Madhya Pradesh" class="main-font fze">Madhya Pradesh</option>
+                                            <option value="Maharashtra" class="main-font fze">Maharashtra</option>
+                                            <option value="Manipur" class="main-font fze">Manipur</option>
+                                            <option value="Meghalaya" class="main-font fze">Meghalaya</option>
+                                            <option value="Mizoram" class="main-font fze">Mizoram</option>
+                                            <option value="Nagaland" class="main-font fze">Nagaland</option>
+                                            <option value="Odisha" class="main-font fze">Odisha</option>
+                                            <option value="Punjab" class="main-font fze">Punjab</option>
+                                            <option value="Rajasthan" class="main-font fze">Rajasthan</option>
+                                            <option value="Sikkim" class="main-font fze">Sikkim</option>
+                                            <option value="Tamil Nadu" class="main-font fze">Tamil Nadu</option>
+                                            <option value="Telangana" class="main-font fze">Telangana</option>
+                                            <option value="Tripura" class="main-font fze">Tripura</option>
+                                            <option value="Uttar Pradesh" class="main-font fze">Uttar Pradesh</option>
+                                            <option value="Uttarakhand" class="main-font fze">Uttarakhand</option>
+                                            <option value="West Bengal" class="main-font fze">West Bengal</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <button type="submit" class="btn btn-success px-4 py-2 mt-3">Submit</button>
                     </form>

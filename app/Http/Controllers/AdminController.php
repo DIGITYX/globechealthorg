@@ -1821,6 +1821,17 @@ class AdminController extends Controller
             'old-class-professionalfullmarks' => 'nullable',
             'old-class-professionalmarksobtained' => 'nullable',
             'old-class-professionalsupporteddocument' => 'nullable|mimes:pdf|max:80',
+            'applicant-transaction-id' => 'nullable',
+            'applicant-transaction-supported-document' => 'nullable|mimes:pdf|max:80',
+            'applicant-transaction-supported-document-offline' => 'nullable|mimes:pdf|max:80',
+        ],[
+            'old-name.required' => 'Please Enter Students Name',
+            'old-fathername.required' => 'Please Enter Students Father Name',
+            'old-mothername.required' => 'Please Enter Students Mother Name',
+            'old-email.required' => 'Please Enter Students Email',
+            'old-email.email' => 'Please Enter Valid Email',
+            'old-aadhaar-no.required' => 'Please Enter Aadhaar Number',
+            'old-aadhaar-no.digits' => 'Please Enter 12 Digit Aadhaar Number',
         ]);
     }
 }

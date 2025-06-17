@@ -358,7 +358,7 @@
                                         </div>
                                         <div>
                                             <label for="applicant-transaction-supported-document" class="form-label text-capitalize fze main-font">supported document</label>
-                                            <input type="file" class="form-control" id="applicant-transaction-supported-document" name="applicant-transaction-supported-document">
+                                            <input type="file" accept=".pdf" class="form-control" id="applicant-transaction-supported-document" name="applicant-transaction-supported-document">
                                         </div>
                                     </div>
                                 </div>
@@ -366,7 +366,7 @@
                                     <div class="card-body">
                                         <div class="applicant-payment-offline-show-result"></div>
                                         <label for="applicant-transaction-supported-document-offline" class="form-label text-capitalize fze main-font">supported document</label>
-                                        <input type="file" class="form-control" id="applicant-transaction-supported-document-offline" name="applicant-transaction-supported-document-offline">
+                                        <input type="file" accept=".pdf" class="form-control" id="applicant-transaction-supported-document-offline" name="applicant-transaction-supported-document-offline">
                                     </div>
                                 </div>
                             </div>

@@ -23,8 +23,7 @@
                                 <input type="email" class="form-control shadow-none fze" id="old-email" name="old-email">
                             </div>
                             <div class="col-md-6 pe-1 mb-2">
-                                <label for="old-aadhaar-no" class="form-label text-capitalize main-font fze">aadhaar no</label>
-                                <input type="number" class="form-control shadow-none fze" id="old-aadhaar-no" name="old-aadhaar-no">
+                                <input type="number" class="form-control shadow-none fze" id="old-aadhaar-no" placeholder="PLease enter your aadhaar number" name="old-aadhaar-no">
                             </div>
                             <div class="col-md-6 mb-2 ps-1">
                                 <select id="old-caste" name="old-caste" class="form-select shadow-none main-font fze">

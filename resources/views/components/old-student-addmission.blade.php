@@ -157,7 +157,7 @@
                                     <input type="file" class="form-control shadow-none main-font" id="old-profile-img" name="old-profile-img" aria-describedby="profile">
                                 </div>
                             </div>
-                            <div class="col-md-6 pe-1 mb-2">
+                            <div class="col-md-12 mb-2">
                                 <div class="input-group">
                                     <span class="input-group-text main-font fze" id="applicantAadhaar">Aadhaar</span>
                                     <input type="file" class="form-control shadow-none main-font" id="old-aadhaar-img" accept=".pdf" name="old-aadhaar-img" aria-describedby="applicantAadhaar">

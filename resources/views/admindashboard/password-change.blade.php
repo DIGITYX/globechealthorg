@@ -4,6 +4,12 @@
             <div class="card border-0 shadow w-50 p-4">
                 <div class="card-body">
                     <h2 class="text-uppercase fw-bold main-font text-center fze-4 mb-3">change credentials</h2>
+                    @if(session('success'))
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <strong>{{ session('success') }}</strong>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    @endif
                     <form action="{{ route('admin-password-save') }}" method="POST">
                         @csrf
                         @method('PATCH')

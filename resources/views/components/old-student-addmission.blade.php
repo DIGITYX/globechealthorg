@@ -6,6 +6,7 @@
                     <form id="old-student-admission" enctype="multipart/form-data">
                         @csrf
                         <div class="row">
+                            <div class="col-md-12 result-old-student-admission"></div>
                             <h3 class="text-uppercase fze main-font fw-semibold mb-3 text-decoration-underline">personal details<i class="bi bi-chevron-double-right me-2"></i></h3>
                             <div class="col-md-6 pe-1 mb-2">
                                 <label for="old-name" class="form-label text-capitalize main-font fze">name</label>

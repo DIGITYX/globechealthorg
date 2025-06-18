@@ -24,7 +24,7 @@
     </main>
     @section('extracss')
     <style>
-        .nav .nav-link .active {
+        .nav-link .active {
             background-color: #FFCBC8 !important;
         }
     </style>

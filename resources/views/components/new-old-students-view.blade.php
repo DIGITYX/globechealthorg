@@ -48,7 +48,7 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="col d-flex align-items-center text-capitalize">
-                            enrollment no: {{ $oldstudent->enrollment_no }}
+                            enrollment no: {{ $oldStudent->enrollment_no }}
                         </div>
                         <div class="col d-flex align-items-center"></div>
                         <div class="col d-flex align-items-center"></div>

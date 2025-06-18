@@ -39,7 +39,7 @@
     </div>
     @foreach($newoldStudentsview as $oldStudent)
     <div class="modal fade" id="show-{{ $oldStudent->enrollment_no }}" tabindex="-1" aria-labelledby="show-{{ $oldStudent->enrollment_no }}Label" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-centered">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="show-{{ $oldStudent->enrollment_no }}Label">{{ $oldStudent->old_name }}</h1>
@@ -47,18 +47,18 @@
                 </div>
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col d-flex align-items-center text-capitalize">
+                        <div class="col-md-6 d-flex align-items-center text-capitalize">
                             enrollment no: {{ $oldStudent->enrollment_no }}
                         </div>
-                        <div class="col d-flex align-items-center"></div>
-                        <div class="col d-flex align-items-center"></div>
-                        <div class="col d-flex align-items-center"></div>
-                        <div class="col d-flex align-items-center"></div>
-                        <div class="col d-flex align-items-center"></div>
-                        <div class="col d-flex align-items-center"></div>
-                        <div class="col d-flex align-items-center"></div>
-                        <div class="col d-flex align-items-center"></div>
-                        <div class="col d-flex align-items-center"></div>
+                        <div class="col-md-6 d-flex align-items-center"></div>
+                        <div class="col-md-6 d-flex align-items-center"></div>
+                        <div class="col-md-6 d-flex align-items-center"></div>
+                        <div class="col-md-6 d-flex align-items-center"></div>
+                        <div class="col-md-6 d-flex align-items-center"></div>
+                        <div class="col-md-6 d-flex align-items-center"></div>
+                        <div class="col-md-6 d-flex align-items-center"></div>
+                        <div class="col-md-6 d-flex align-items-center"></div>
+                        <div class="col-md-6 d-flex align-items-center"></div>
                     </div>
                 </div>
             </div>

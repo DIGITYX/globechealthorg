@@ -2719,9 +2719,11 @@
             $('.old-applicant-payment-mode').slideToggle();
         });
         $(document).on('click', '.old-applicant-payment-mode-online-form', function() {
+            $('.old-applicant-payment-mode-offline').hide();
             $('.old-applicant-payment-mode-online').slideToggle();
         });
         $(document).on('click', '.old-applicant-payment-mode-offline-form', function() {
+            $('.old-applicant-payment-mode-online').hide();
             $('.old-applicant-payment-mode-offline').slideToggle();
         });
 

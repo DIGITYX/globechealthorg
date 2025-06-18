@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class OldStudentfromNew extends Model
+{
+    use HasFactory;
+    public $table = 'oldstudents_fromnew';
+    public $timestamps = false;
+    protected $fillable = [
+        'old_name',
+        'old_fathername',
+        'old_mothername',
+        'old_email',
+        'old_aadhaar_no',
+        'old_caste',
+        'old_gender',
+        'old_religion',
+        'old_physicallychallenged',
+        'old_blood_grp',
+        'old_course_department',
+        'old_course',
+        'old_session',
+        'old_months',
+        'old_nationality',
+        'old_centre',
+        'old_dob',
+        'old_profile_img',
+        'old_aadhaar_img',
+        'old_village',
+        'old_post',
+        'old_city',
+        'old_district',
+        'old_zip',
+        'old_state',
+        'old_class_tenschoolorinstitution',
+        'old_class_tenboardorcouncil',
+        'old_class_tenfullmarks',
+        'old_class_tenmarksobtained',
+        'old_class_tensupporteddocument',
+        'old_class_professionalinstitution',
+        'old_class_professionalboard',
+        'old_class_professionalfullmarks',
+        'old_class_professionalmarksobtained',
+        'old_class_professionalsupporteddocument',
+        'applicant_transaction_id',
+        'applicant_transaction_supported_document',
+        'applicant_transaction_supported_document_offline'
+    ];
+}

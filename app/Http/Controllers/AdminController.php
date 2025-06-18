@@ -1799,7 +1799,6 @@ class AdminController extends Controller
             'old-course' => 'required',
             'old-session' => 'required',
             'old-months' => 'required',
-            'old-months' => 'required',
             'old-nationality' => 'required',
             'old-centre' => 'required',
             'old-dob' => 'required|date',
@@ -1824,7 +1823,7 @@ class AdminController extends Controller
             'applicant-transaction-id' => 'nullable',
             'applicant-transaction-supported-document' => 'nullable|mimes:pdf|max:80',
             'applicant-transaction-supported-document-offline' => 'nullable|mimes:pdf|max:80',
-        ],[
+        ], [
             'old-name.required' => 'Please Enter Students Name',
             'old-fathername.required' => 'Please Enter Students Father Name',
             'old-mothername.required' => 'Please Enter Students Mother Name',
@@ -1857,5 +1856,7 @@ class AdminController extends Controller
             'old-zip.required' => 'Please Enter Students Zip',
             'old-state.required' => 'Please Enter Students State',
         ]);
+
+        
     }
 }

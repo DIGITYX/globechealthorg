@@ -14,7 +14,7 @@
                 </div>
             </div>
             <div class="col-md-10">
-                <div class="tab-content" id="v-pills-tabContent">
+                <div class="tab-content vh-100" id="v-pills-tabContent">
                     <div class="tab-pane fade show active" id="v-pills-dashboard" role="tabpanel" aria-labelledby="v-pills-dashboard-tab" tabindex="0">...</div>
                     <div class="tab-pane fade" id="v-pills-new-students" role="tabpanel" aria-labelledby="v-pills-new-students-tab" tabindex="0">
                         <div class="online-application-view-data h-100">

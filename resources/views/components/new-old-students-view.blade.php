@@ -191,22 +191,22 @@
                                 <tbody>
                                     <tr>
                                         <td class="text-center text-capitalize main-font fze">
-                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->old_aadhaar_img }}"><i class="bi bi-box-arrow-up-right"></i></a>
+                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->old_aadhaar_img }}" target="_blank"><i class="bi bi-box-arrow-up-right"></i></a>
                                         </td>
                                         <td class="text-center text-capitalize main-font fze">
-                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->old_class_tensupporteddocument }}"><i class="bi bi-box-arrow-up-right"></i></a>
+                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->old_class_tensupporteddocument }}" target="_blank"><i class="bi bi-box-arrow-up-right"></i></a>
                                         </td>
                                         <td class="text-center text-capitalize main-font fze">
-                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->old_class_twsupporteddocument }}"><i class="bi bi-box-arrow-up-right"></i></a>
+                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->old_class_twsupporteddocument }}" target="_blank"><i class="bi bi-box-arrow-up-right"></i></a>
                                         </td>
                                         <td class="text-center text-capitalize main-font fze">
-                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->old_class_professionalsupporteddocument }}"><i class="bi bi-box-arrow-up-right"></i></a>
+                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->old_class_professionalsupporteddocument }}" target="_blank"><i class="bi bi-box-arrow-up-right"></i></a>
                                         </td>
                                         <td class="text-center text-capitalize main-font fze">
-                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->applicant_transaction_supported_document }}"><i class="bi bi-box-arrow-up-right"></i></a>
+                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->applicant_transaction_supported_document }}" target="_blank"><i class="bi bi-box-arrow-up-right"></i></a>
                                         </td>
                                         <td class="text-center text-capitalize main-font fze">
-                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->applicant_transaction_supported_document_offline }}"><i class="bi bi-box-arrow-up-right"></i></a>
+                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->applicant_transaction_supported_document_offline }}" target="_blank"><i class="bi bi-box-arrow-up-right"></i></a>
                                         </td>
                                     </tr>
                                 </tbody>

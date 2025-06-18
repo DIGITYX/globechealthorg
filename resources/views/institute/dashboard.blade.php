@@ -6,7 +6,7 @@
                     <img src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="centre-name" class="rounded-circle" style="height: 10vh; width: 10vh;">
                 </div>
                 <h5 class="fze main-font text-capitalize text-center mb-2 fw-semibold">{{ $instituteDocuments->institute_name }}</h5>
-                <p class="text-center mb-4 text-capitalize fze main-font">institute panel</p>
+                <p class="text-center mb-4 text-capitalize fze main-font font-500">institute panel</p>
                 <div class="nav flex-column nav-pills px-4" id="v-pills-tab" role="tablist" aria-orientation="vertical">
                     <button class="nav-link active text-capitalize main-font fze" id="v-pills-dashboard-tab" data-bs-toggle="pill" data-bs-target="#v-pills-dashboard" type="button" role="tab" aria-controls="v-pills-dashboard" aria-selected="true">dashboard</button>
                     <button class="nav-link text-capitalize main-font fze" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="false">new students</button>

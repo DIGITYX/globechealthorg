@@ -277,11 +277,11 @@
                                         <div class="row">
                                             <div class="col-md-6 pe-1">
                                                 <label for="old-class-twfullmarks" class="form-label fze main-font text-capitalize">full marks</label>
-                                                <input type="text" class="form-control shadow-none" id="old-class-twfullmarks" name="old-class-twfullmarks">
+                                                <input type="number" class="form-control shadow-none" id="old-class-twfullmarks" name="old-class-twfullmarks">
                                             </div>
                                             <div class="col-md-6 ps-1">
                                                 <label for="old-class-twmarksobtained" class="form-label fze main-font text-capitalize">marks obtained</label>
-                                                <input type="text" class="form-control shadow-none" id="old-class-twmarksobtained" name="old-class-twmarksobtained">
+                                                <input type="number" class="form-control shadow-none" id="old-class-twmarksobtained" name="old-class-twmarksobtained">
                                             </div>
                                         </div>
                                         <div class="row">

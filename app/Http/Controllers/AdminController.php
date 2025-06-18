@@ -1826,6 +1826,11 @@ class AdminController extends Controller
             'applicant-transaction-id' => 'nullable',
             'applicant-transaction-supported-document' => 'nullable|mimes:pdf|max:80',
             'applicant-transaction-supported-document-offline' => 'nullable|mimes:pdf|max:80',
+            'old-class-twschoolinstitution' => 'nullable',
+            'old-class-twboardorcouncil' => 'nullable',
+            'old-class-twfullmarks' => 'nullable',
+            'old-class-twmarksobtained' => 'nullable',
+            'old-class-twsupporteddocument' => 'nullable|mimes:pdf|max:80',
         ], [
             'old-name.required' => 'Please Enter Students Name',
             'old-fathername.required' => 'Please Enter Students Father Name',
@@ -1900,7 +1905,11 @@ class AdminController extends Controller
             'serial_no' => 'R50' . rand(100, 999),
             'application_no' => rand(1000000000, 9999999999),
             'password' => $this->generateStrongPassword(8),
-            'enrollment_no' => 'R1' . rand(10000000, 99999999)
+            'enrollment_no' => 'R1' . rand(10000000, 99999999),
+            'old_class_twschoolinstitution' => $request['old-class-twschoolinstitution'],
+            'old_class_twboardorcouncil' => $request['old-class-twboardorcouncil'],
+            'old_class_twfullmarks' => $request['old-class-twfullmarks'],
+            'old_class_twmarksobtained' => $request['old-class-twmarksobtained'],
         ];
 
         if ($request->hasFile('old-profile-img')) {
@@ -1925,6 +1934,10 @@ class AdminController extends Controller
 
         if ($request->hasFile('applicant-transaction-supported-document-offline')) {
             $matchData['applicant_transaction_supported_document_offline'] = $request->file('applicant-transaction-supported-document-offline')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('old-class-twsupporteddocument')) {
+            $matchData['old_class_twsupporteddocument'] = $request->file('old-class-twsupporteddocument')->store('studentdetails', 'public');
         }
 
         $result = OldStudentfromNew::create($matchData);

@@ -11,7 +11,7 @@
                     <button class="nav-link font-500 active text-capitalize main-font fze" id="v-pills-dashboard-tab" data-bs-toggle="pill" data-bs-target="#v-pills-dashboard" type="button" role="tab" aria-controls="v-pills-dashboard" aria-selected="true">dashboard</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students" type="button" role="tab" aria-controls="v-pills-new-students" aria-selected="false">new students admission</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-view-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students-view" type="button" role="tab" aria-controls="v-pills-new-students-view" aria-selected="false">new students view</button>
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-students-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students" type="button" role="tab" aria-controls="v-pills-old-students" aria-selected="false">old students</button>
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students-marks-entry-view" type="button" role="tab" aria-controls="v-pills-new-students-marks-entry-view" aria-selected="false">new students marks entry</button>
                 </div>
             </div>
             <div class="col-md-10">
@@ -631,7 +631,63 @@
                             @endforelse
                         </div>
                     </div>
-                    <div class="tab-pane fade" id="v-pills-old-students" role="tabpanel" aria-labelledby="v-pills-old-students-tab" tabindex="0">...</div>
+                    <div class="tab-pane fade" id="v-pills-new-students-marks-entry-view" role="tabpanel" aria-labelledby="v-pills-new-students-marks-entry-tab" tabindex="0">
+                        <div class="nav-admin-marksentry-view h-100">
+                            <div class="card border-0 bg-light shadow w-100 overflow-auto">
+                                <div class="card-body p-0" style="width: 100vw;">
+                                    <table class="table table-bordered table-hover table-striped table-responsive p-2 admin-application-table">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col" class="text-capitalize fze main-font">sl. no.</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">application no</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">enrollment no</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">name</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">mobile no</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">department</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">course</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">applied month</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">session</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @forelse($instituteStudents as $student)
+                                            @if($student->status == 'approved')
+                                            <tr>
+                                                <th scope="row" class="text-capitalize fze main-font">{{ $loop->iteration }}</th>
+                                                <td class="text-capitalize fze main-font text-center">{{ $student->application_no }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_enrollment_no }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_mobile_no }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_department }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_month }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_session }}</td>
+                                                <td class="text-capitalize fze main-font text-center">
+                                                    <a href="{{ route('marksheet-edit', $student->applicant_enrollment_no) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-invoice"></i></a>
+                                                </td>
+                                            </tr>
+                                            @endif
+                                            @empty
+                                            <tr>
+                                                <th scope="row" class="text-capitalize fze main-font">null</th>
+                                                <td class="text-capitalize fze main-font">null</td>
+                                                <td class="text-capitalize fze main-font">null</td>
+                                                <td class="text-capitalize fze main-font">null</td>
+                                                <td class="text-capitalize fze main-font">null</td>
+                                                <td class="text-capitalize fze main-font">null</td>
+                                                <td class="text-capitalize fze main-font">null</td>
+                                                <td class="text-capitalize fze main-font">null</td>
+                                                <td class="text-capitalize fze main-font">null</td>
+                                                <td class="text-capitalize fze main-font">null</td>
+                                            </tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

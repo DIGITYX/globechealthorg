@@ -2737,5 +2737,32 @@
             $('.old-applicant-payment-mode-offline').slideToggle();
         });
 
+        $(this).on('change', '#old-course-department', function() {
+            let val = $(this).val();
+            $.ajax({
+                url: "{{ route('course-fetch') }}",
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    department: val
+                },
+                success: function(response) {
+                    if (response.status == 200) {
+                        $('#old-course').empty();
+                        $('#old-course').html('<option value="">Choose Course</option>');
+                        $.each(response.course, function(index, value) {
+                            $('#old-course').append(`
+                                    <option value="${value.academic_course_name}" class="text-capitalize main-font fze">${value.academic_course_name}</option>
+                                `);
+                        });
+                    } else {
+                        $('#old-course').append(`
+                                    <option value="" class="text-capitalize main-font fze">Choose Department first!</option>
+                                `);
+                    }
+                }
+            });
+        });
+
     });
 </script>

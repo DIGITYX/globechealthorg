@@ -15,6 +15,7 @@ class OldStudentfromNew extends Model
         'old_fathername',
         'old_mothername',
         'old_email',
+        'old_mobile_number',
         'old_aadhaar_no',
         'old_caste',
         'old_gender',

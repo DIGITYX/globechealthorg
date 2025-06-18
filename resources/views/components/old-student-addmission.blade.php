@@ -23,6 +23,10 @@
                                 <label for="old-email" class="form-label text-capitalize main-font fze">email id</label>
                                 <input type="email" class="form-control shadow-none fze" id="old-email" name="old-email">
                             </div>
+                            <div class="col-md-12 mb-2">
+                                <label for="old-mobile-number" class="form-label text-capitalize main-font fze">contact no.</label>
+                                <input type="tel" class="form-control shadow-none fze" id="old-mobile-number" name="old-mobile-number">
+                            </div>
                             <div class="col-md-6 pe-1 mb-2">
                                 <input type="number" class="form-control shadow-none fze" id="old-aadhaar-no" placeholder="Please enter your aadhaar number" name="old-aadhaar-no">
                             </div>

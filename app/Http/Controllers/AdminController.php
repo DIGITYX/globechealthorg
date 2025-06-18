@@ -1789,6 +1789,7 @@ class AdminController extends Controller
             'old-fathername' => 'required',
             'old-mothername' => 'required',
             'old-email' => 'required|email',
+            'old-mobile-number' => 'required|digits:10',
             'old-aadhaar-no' => 'required|digits:12',
             'old-caste' => 'required',
             'old-gender' => 'required',
@@ -1829,6 +1830,8 @@ class AdminController extends Controller
             'old-mothername.required' => 'Please Enter Students Mother Name',
             'old-email.required' => 'Please Enter Students Email',
             'old-email.email' => 'Please Enter Valid Email',
+            'old-mobile-number.required' => 'Please Enter Students Mobile Number',
+            'old-mobile-number.digits' => 'Please Enter 10 Digit Mobile Number',
             'old-aadhaar-no.required' => 'Please Enter Aadhaar Number',
             'old-aadhaar-no.digits' => 'Please Enter 12 Digit Aadhaar Number',
             'old-caste.required' => 'Please Select Students Caste',
@@ -1856,7 +1859,5 @@ class AdminController extends Controller
             'old-zip.required' => 'Please Enter Students Zip',
             'old-state.required' => 'Please Enter Students State',
         ]);
-
-        
     }
 }

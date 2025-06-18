@@ -53,6 +53,7 @@ class OldStudentfromNew extends Model
         'bar_code',
         'serial_no',
         'application_no',
-        'password'
+        'password',
+        'enrollment_no'
     ];
 }

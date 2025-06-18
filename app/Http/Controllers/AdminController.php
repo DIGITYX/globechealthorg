@@ -1899,7 +1899,8 @@ class AdminController extends Controller
             'bar_code' => rand(1000000000, 9999999999),
             'serial_no' => 'R50' . rand(100, 999),
             'application_no' => rand(1000000000, 9999999999),
-            'password' => $this->generateStrongPassword(8)
+            'password' => $this->generateStrongPassword(8),
+            'enrollment_no' => 'R1' . rand(10000000, 99999999)
         ];
 
         if ($request->hasFile('old-profile-img')) {

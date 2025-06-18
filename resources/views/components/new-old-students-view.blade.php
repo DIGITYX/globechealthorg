@@ -18,14 +18,14 @@
                     @foreach($newoldStudentsview as $oldStudent)
                     <tr>
                         <th scope="row" class="fze text-capitalize main-font text-center">{{ $loop->iteration }}</th>
-                        <td class="fze text-capitalize main-font text-center">{{ $oldStudent->admission_no }}</td>
-                        <td class="fze text-capitalize main-font text-center">{{ $oldStudent->enrollment_number }}</td>
+                        <td class="fze text-capitalize main-font text-center">{{ $oldStudent->serial_no }}</td>
+                        <td class="fze text-capitalize main-font text-center">{{ $oldStudent->enrollment_no }}</td>
                         <td class="fze text-capitalize main-font text-center">
-                            <a href="{{ 'https://globechealth.ac.in/assets/img/student/' . $oldStudent->profile }}" target="_blank"><i class="bi bi-person-square"></i></a>
+                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->old_profile_img }}" target="_blank"><i class="bi bi-person-square"></i></a>
                         </td>
-                        <td class="fze text-capitalize main-font text-center">{{ $oldStudent->name }}</td>
-                        <td class="fze text-capitalize main-font text-center">{{ $oldStudent->mobile_no }}</td>
-                        <td class="fze main-font text-center">{{ $oldStudent->email_id }}</td>
+                        <td class="fze text-capitalize main-font text-center">{{ $oldStudent->old_name }}</td>
+                        <td class="fze text-capitalize main-font text-center">{{ $oldStudent->old_mobile_number }}</td>
+                        <td class="fze main-font text-center">{{ $oldStudent->old_email }}</td>
                         <td class="fze text-capitalize main-font text-center"></td>
                     </tr>
                     @endforeach

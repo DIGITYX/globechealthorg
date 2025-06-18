@@ -9,16 +9,15 @@
                 <p class="text-center mb-4 text-capitalize fze main-font font-500">institute panel</p>
                 <div class="nav flex-column nav-pills px-4" id="v-pills-tab" role="tablist" aria-orientation="vertical">
                     <button class="nav-link font-500 active text-capitalize main-font fze" id="v-pills-dashboard-tab" data-bs-toggle="pill" data-bs-target="#v-pills-dashboard" type="button" role="tab" aria-controls="v-pills-dashboard" aria-selected="true">dashboard</button>
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="false">new students</button>
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-messages-tab" data-bs-toggle="pill" data-bs-target="#v-pills-messages" type="button" role="tab" aria-controls="v-pills-messages" aria-selected="false">old students</button>
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students" type="button" role="tab" aria-controls="v-pills-new-students" aria-selected="false">new students</button>
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-students-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students" type="button" role="tab" aria-controls="v-pills-old-students" aria-selected="false">old students</button>
                 </div>
             </div>
             <div class="col-md-10">
                 <div class="tab-content" id="v-pills-tabContent">
                     <div class="tab-pane fade show active" id="v-pills-dashboard" role="tabpanel" aria-labelledby="v-pills-dashboard-tab" tabindex="0">...</div>
-                    <div class="tab-pane fade" id="v-pills-profile" role="tabpanel" aria-labelledby="v-pills-profile-tab" tabindex="0">...</div>
-                    <div class="tab-pane fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab" tabindex="0">...</div>
-                    <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="v-pills-settings-tab" tabindex="0">...</div>
+                    <div class="tab-pane fade" id="v-pills-new-students" role="tabpanel" aria-labelledby="v-pills-new-students-tab" tabindex="0">...</div>
+                    <div class="tab-pane fade" id="v-pills-old-students" role="tabpanel" aria-labelledby="v-pills-old-students-tab" tabindex="0">...</div>
                 </div>
             </div>
         </div>

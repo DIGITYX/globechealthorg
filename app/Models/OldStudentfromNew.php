@@ -49,6 +49,10 @@ class OldStudentfromNew extends Model
         'old_class_professionalsupporteddocument',
         'applicant_transaction_id',
         'applicant_transaction_supported_document',
-        'applicant_transaction_supported_document_offline'
+        'applicant_transaction_supported_document_offline',
+        'bar_code',
+        'serial_no',
+        'application_no',
+        'password'
     ];
 }

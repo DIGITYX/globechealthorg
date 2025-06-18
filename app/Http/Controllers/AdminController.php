@@ -14,6 +14,7 @@ use App\Models\LandingContents;
 use App\Models\MarksheetSubmit;
 use App\Models\MemberContent;
 use App\Models\NoticeContent;
+use App\Models\OldStudentfromNew;
 use App\Models\OldStudents;
 use App\Models\OnlineApplication;
 use App\Models\PlacementpartnerContent;
@@ -1859,5 +1860,58 @@ class AdminController extends Controller
             'old-zip.required' => 'Please Enter Students Zip',
             'old-state.required' => 'Please Enter Students State',
         ]);
+
+        $matchData = [
+            'old_name' => $request['old-name'],
+            'old_fathername' => $request['old-fathername'],
+            'old_mothername' => $request['old-mothername'],
+            'old_email' => $request['old-email'],
+            'old_mobile_number' => $request['old-mobile-number'],
+            'old_aadhaar_no' => $request['old-aadhaar-no'],
+            'old_caste' => $request['old-caste'],
+            'old_gender' => $request['old-gender'],
+            'old_religion' => $request['old-religion'],
+            'old_physicallychallenged' => $request['old-physicallychallenged'],
+            'old_blood_grp' => $request['old-blood-grp'],
+            'old_course_department' => $request['old-course-department'],
+            'old_course' => $request['old-course'],
+            'old_session' => $request['old-session'],
+            'old_months' => $request['old-months'],
+            'old_nationality' => $request['old-nationality'],
+            'old_centre' => $request['old-centre'],
+            'old_dob' => $request['old-dob'],
+            'old_village' => $request['old-village'],
+            'old_post' => $request['old-village'],
+            'old_city' => $request['old-village'],
+            'old_district' => $request['old-village'],
+            'old_zip' => $request['old-village'],
+            'old_state' => $request['old-village'],
+            'old_class_tenschoolorinstitution' => $request['old-village'],
+            'old_class_tenboardorcouncil' => $request['old-village'],
+            'old_class_tenfullmarks' => $request['old-village'],
+            'old_class_tenmarksobtained' => $request['old-village'],
+            'old_class_professionalinstitution' => $request['old-village'],
+            'old_class_professionalboard' => $request['old-village'],
+            'old_class_professionalfullmarks' => $request['old-village'],
+            'old_class_professionalmarksobtained' => $request['old-village'],
+            'applicant_transaction_id' => $request['old-village'],
+            'bar_code' => rand(1000000000, 9999999999),
+            'serial_no' => 'R50' . rand(100, 999),
+            'application_no' => rand(1000000000, 9999999999),
+            'password' => $this->generateStrongPassword(8)
+        ];
+
+        $result = OldStudentfromNew::create($matchData);
+        if ($result) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Student Data Successfully Added',
+            ]);
+        }else{
+             return response()->json([
+                'status' => 500,
+                'message' => 'Something went wrong!',
+            ]);
+        }
     }
 }

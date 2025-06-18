@@ -467,6 +467,10 @@
         .nav .active {
             background-color: #FFCBC8 !important;
         }
+
+        .online-application-view-data .list-group .list-group-item {
+            cursor: pointer;
+        }
     </style>
     @endsection
 </x-DefaultLayout>

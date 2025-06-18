@@ -47,34 +47,34 @@
                 </div>
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze">
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
                             enrollment no: {{ $oldStudent->enrollment_no }}
                         </div>
-                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze">
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
                             father name: {{ $oldStudent->old_fathername }}
                         </div>
-                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze">
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
                             mother name: {{ $oldStudent->old_mothername }}
                         </div>
-                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze">
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
                             aadhaar number: {{ $oldStudent->old_aadhaar_no }}
                         </div>
-                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze">
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
                             category: {{ $oldStudent->old_caste }}
                         </div>
-                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze">
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
                             gender: {{ $oldStudent->old_gender }}
                         </div>
-                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze">
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
                             religion: {{ $oldStudent->old_religion }}
                         </div>
-                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze">
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
                             physicallychallenged?: {{ $oldStudent->old_physicallychallenged }}
                         </div>
-                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze">
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
                             blood group: {{ $oldStudent->old_blood_grp }}
                         </div>
-                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze">
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
                             course department: {{ $oldStudent->old_course_department }}
                         </div>
                     </div>

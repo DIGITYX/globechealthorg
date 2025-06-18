@@ -476,6 +476,8 @@
     @section('extrajs')
     <script>
         $(document).ready(function() {
+            $('.online-application-view-data .col-md-9 .personal-details-form').siblings().hide();
+
             function studentapplicationBody(StudentListLi, StudentListViewForm) {
                 $(StudentListLi).on('click', function() {
                     $(StudentListViewForm).siblings().hide();

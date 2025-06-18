@@ -193,7 +193,7 @@
                                                                 </select>
                                                             </div>
                                                             <div class="col-md-4 px-2 mb-2">
-                                                                <input type="text" class="form-control shadow-none main-font fze" id="applicant-centre" name="applicant-centre" value="{{ $instituteDocuments->institute_name }}">
+                                                                <input type="text" class="form-control shadow-none main-font fze" id="applicant-centre" name="applicant-centre" value="{{ $instituteDocuments->institute_name }}" readonly>
                                                             </div>
                                                             <div class="col-md-4 mb-2">
                                                                 <div class="input-group">

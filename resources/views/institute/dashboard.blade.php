@@ -17,10 +17,10 @@
             <div class="col-md-10">
                 <div class="tab-content vh-100 p-3" id="v-pills-tabContent">
                     <div class="tab-pane fade show active" id="v-pills-dashboard" role="tabpanel" aria-labelledby="v-pills-dashboard-tab" tabindex="0">...</div>
-                    <div class="tab-pane fade h-100 shadow" id="v-pills-new-students" role="tabpanel" aria-labelledby="v-pills-new-students-tab" tabindex="0">
+                    <div class="tab-pane fade h-100" id="v-pills-new-students" role="tabpanel" aria-labelledby="v-pills-new-students-tab" tabindex="0">
                         <div class="online-application-view-data h-100">
                             <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
-                                <div class="card shadow-sm border-0">
+                                <div class="card shadow border-0">
                                     <div class="card-body">
                                         <div class="row h-100">
                                             <div class="col-md-3 pt-3">

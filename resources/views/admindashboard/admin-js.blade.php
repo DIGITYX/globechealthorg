@@ -2713,6 +2713,7 @@
         });
 
         $('.old-applicant-payment-mode').hide();
+        $('.old-applicant-payment-mode-online').hide();
         $(document).on('click', '.old-applicant-payment-done', function() {
             $('.old-applicant-payment-mode').slideToggle();
         });

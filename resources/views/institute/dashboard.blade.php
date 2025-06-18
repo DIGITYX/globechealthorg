@@ -24,7 +24,7 @@
                                         <div class="row h-100">
                                             <div class="col-md-3 pt-3">
                                                 <div class="d-flex justify-content-center align-items-center pt-2">
-                                                    <img src="{{ asset('assets/images/logo.png') }}" alt="web-site-logo" class="web-site-logo">
+                                                    <img src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="web-site-logo" style="width: 10vh; height: 10vh;">
                                                 </div>
                                                 <h5 class="text-uppercase fze-2 fw-bold main-font text-center mt-3">student application</h5>
                                                 <ul class="list-group mt-5 px-3">
@@ -195,7 +195,7 @@
                                                             <div class="col-md-4 px-2 mb-2">
                                                                 <select id="applicant-centre" name="applicant-centre" class="form-select shadow-none main-font fze">
                                                                     <option value="" class="main-font fze text-capitalize">Choose Institute</option>
-                                                        
+
                                                                 </select>
                                                             </div>
                                                             <div class="col-md-4 mb-2">

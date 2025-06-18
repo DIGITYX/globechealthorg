@@ -27,7 +27,7 @@
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->old_mobile_number }}</td>
                         <td class="fze main-font text-center">{{ $oldStudent->old_email }}</td>
                         <td class="fze text-capitalize main-font text-center">
-                            <button type="button" class="btn btn-outline-primary shadow-none border-0" data-bs-toggle="modal" data-bs-target="#show-{{ $oldStudent->enrollment_no }}">
+                            <button type="button" class="btn btn-outline-primary shadow-none rounded-0" data-bs-toggle="modal" data-bs-target="#show-{{ $oldStudent->enrollment_no }}">
                                 <i class="bi bi-eye"></i>
                             </button>
                         </td>

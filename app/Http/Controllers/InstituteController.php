@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AddInstitute;
 use App\Models\CreateDepartment;
+use App\Models\InstituteStudentPersonalDetails;
 use Illuminate\Http\Request;
 
 class InstituteController extends Controller
@@ -13,5 +14,126 @@ class InstituteController extends Controller
         $instituteDocuments = AddInstitute::first();
         $allDepartments = CreateDepartment::all();
         return view('institute.dashboard', compact('instituteDocuments', 'allDepartments'));
+    }
+
+    public function AddInstituteStudentPersonalDetails(Request $request)
+    {
+        $getData = $request->validate(
+            [
+                'applicant-first-name' => 'required|min:2',
+                'applicant-last-name' => 'required|min:2',
+                'applicant-father-name' => 'required|min:2',
+                'applicant-mother-name' => 'required|min:2',
+                'applicant-mobile-no' => 'required|numeric|digits:10',
+                'applicant-email-id' => 'required|email',
+                'applicant-aadhaar-no' => 'required|numeric|digits:12',
+                'applicant-caste' => 'required',
+                'applicant-gender' => 'required',
+                'applicant-religion' => 'required',
+                'applicant-physicallychallenged' => 'required',
+                'applicant-blood-grp' => 'required',
+                'applicant-course-department' => 'required',
+                'applicant-course' => 'required',
+                'applicant-months' => 'required',
+                'applicant-session' => 'required',
+                'applicant-nationality' => 'required',
+                'applicant-village' => 'required',
+                'applicant-post' => 'required',
+                'applicant-district' => 'required',
+                'applicant-state' => 'required',
+                'applicant-city' => 'required',
+                'applicant-zip' => 'required|digits:6',
+                'applicant-dob' => 'required',
+                'applicant-profile-img' => 'required|mimes:png,jpg,jpeg|max:300',
+                'applicant-aadhaar-img' => 'required|mimes:pdf',
+                'applicant-centre' => 'required',
+            ],
+            [
+                'applicant-first-name.required' => 'Please enter students first name.',
+                'applicant-first-name.min' => 'First name should be at least 2 characters.',
+                'applicant-last-name.required' => 'Please enter students last name.',
+                'applicant-last-name.min' => 'Last name should be at least 2 characters.',
+                'applicant-father-name.required' => 'Please enter students father name.',
+                'applicant-father-name.min' => 'Father name should be at least 2 characters.',
+                'applicant-mother-name.required' => 'Please enter student mother name.',
+                'applicant-mother-name.min' => 'Mother name should be at least 2 characters.',
+                'applicant-mobile-no.required' => 'Please enter student mobile number.',
+                'applicant-mobile-no.numeric' => 'Mobile number should be numeric.',
+                'applicant-mobile-no.digits' => 'Mobile number should be at least 10 digits.',
+                'applicant-email-id.required' => 'Please enter student email id.',
+                'applicant-email-id.email' => 'Invalid email id.',
+                'applicant-aadhaar-no.required' => 'Please enter student aadhaar number.',
+                'applicant-aadhaar-no.numeric' => 'Aadhaar number should be numeric.',
+                'applicant-aadhaar-no.digits' => 'Aadhaar number should 12 digits long.',
+                'applicant-caste.required' => 'Please select student caste.',
+                'applicant-gender.required' => 'Please select student gender.',
+                'applicant-religion.required' => 'Please select student religion.',
+                'applicant-physicallychallenged.required' => 'Please select student physically challenged status.',
+                'applicant-blood-grp.required' => 'Please select student blood group.',
+                'applicant-course-department.required' => 'Please select student course department.',
+                'applicant-course.required' => 'Please select student course.',
+                'applicant-months.required' => 'Please select student months.',
+                'applicant-session.required' => 'Please select student session.',
+                'applicant-nationality.required' => 'Please select student nationality.',
+                'applicant-district.required' => 'Please enter student district.',
+                'applicant-village.required' => 'Please enter student village.',
+                'applicant-post.required' => 'Please enter student post.',
+                'applicant-state.required' => 'Please enter student state.',
+                'applicant-city.required' => 'Please enter student city.',
+                'applicant-zip.required' => 'Please enter student zip.',
+                'applicant-zip.digits' => 'Pin code must be 6 digits long.',
+                'applicant-dob.required' => 'Please enter DOB.',
+                'applicant-profile-img.required' => 'Please upload student profile image.',
+                'applicant-profile-img.mimes' => 'Only png, jpg, jpeg file is allowed.',
+                'applicant-profile-img.max' => 'File size should not be greater than 300KB.',
+                'applicant-aadhaar-img.required' => 'Please upload student aadhaar.',
+                'applicant-aadhaar-img.mimes' => 'Only pdf file is allowed.',
+                'applicant-centre.required' => 'Please select student centre.',
+            ]
+        );
+
+        $matchData = [
+            'application_no' => rand(1000000000, 9999999999),
+            'applicant_enrollment_no' => 'G' . rand(100000000, 999999999),
+            'applicant_first_name' => $getData['applicant-first-name'],
+            'applicant_last_name' => $getData['applicant-last-name'],
+            'applicant_father_name' => $getData['applicant-father-name'],
+            'applicant_mother_name' => $getData['applicant-mother-name'],
+            'applicant_mobile_no' => $getData['applicant-mobile-no'],
+            'applicant_email_id' => $getData['applicant-email-id'],
+            'applicant_aadhaar_no' => $getData['applicant-aadhaar-no'],
+            'applicant_caste' => $getData['applicant-caste'],
+            'applicant_gender' => $getData['applicant-gender'],
+            'applicant_religion' => $getData['applicant-religion'],
+            'applicant_physicallychallenged' => $getData['applicant-physicallychallenged'],
+            'applicant_blood_grp' => $getData['applicant-blood-grp'],
+            'applicant_course_department' => $getData['applicant-course-department'],
+            'applicant_course' => $getData['applicant-course'],
+            'applicant_course_month' => $getData['applicant-months'],
+            'applicant_course_session' => $getData['applicant-session'],
+            'applicant_post' => $getData['applicant-post'],
+            'applicant_state' => $getData['applicant-state'],
+            'applicant_nationality' => $getData['applicant-nationality'],
+            'applicant_district' => $getData['applicant-district'],
+            'applicant_village' => $getData['applicant-village'],
+            'applicant_city' => $getData['applicant-city'],
+            'applicant_zip' => $getData['applicant-zip'],
+            'applicant_dob' => $getData['applicant-dob'],
+            'institute_name' => $getData['applicant-centre'],
+        ];
+
+        if ($request->hasFile('applicant-profile-img')) {
+            $matchData['applicant_profile'] = $request->file('applicant-profile-img')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('applicant-aadhaar-img')) {
+            $matchData['applicant_aadhaar'] = $request->file('applicant-aadhaar-img')->store('studentdetails', 'public');
+        }
+
+        InstituteStudentPersonalDetails::create($matchData);
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Student personal details added successfully!'
+        ]);
     }
 }

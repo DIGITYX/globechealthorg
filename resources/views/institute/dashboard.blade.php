@@ -193,10 +193,7 @@
                                                                 </select>
                                                             </div>
                                                             <div class="col-md-4 px-2 mb-2">
-                                                                <select id="applicant-centre" name="applicant-centre" class="form-select shadow-none main-font fze">
-                                                                    <option value="" class="main-font fze text-capitalize">Choose Institute</option>
-
-                                                                </select>
+                                                                <input type="text" class="form-control shadow-none main-font fze" id="applicant-centre" name="applicant-centre" value="{{ $instituteDocuments->institute_name }}">
                                                             </div>
                                                             <div class="col-md-4 mb-2">
                                                                 <div class="input-group">

@@ -114,7 +114,7 @@
                             pincode: {{ $oldStudent->old_zip }}
                         </div>
                         <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
-                            old_state: {{ $oldStudent->old_state }}
+                            state: {{ $oldStudent->old_state }}
                         </div>
                     </div>
                 </div>

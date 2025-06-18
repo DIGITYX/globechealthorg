@@ -195,9 +195,7 @@
                                                             <div class="col-md-4 px-2 mb-2">
                                                                 <select id="applicant-centre" name="applicant-centre" class="form-select shadow-none main-font fze">
                                                                     <option value="" class="main-font fze text-capitalize">Choose Institute</option>
-                                                                    @foreach($institutesdata as $institute)
-                                                                    <option value="{{ $institute->institute_name }}" class="main-font fze">{{ $institute->institute_name }}</option>
-                                                                    @endforeach
+                                                        
                                                                 </select>
                                                             </div>
                                                             <div class="col-md-4 mb-2">

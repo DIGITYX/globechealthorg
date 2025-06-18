@@ -117,7 +117,7 @@
                             state: {{ $oldStudent->old_state }}
                         </div>
                         <div class="col-md-12">
-                            <table class="table">
+                            <table class="table table-striped table-bordered table-hover">
                                 <thead>
                                     <tr>
                                         <th scope="col" class="text-center text-capitalize main-font fze">class 10th school/institution</th>

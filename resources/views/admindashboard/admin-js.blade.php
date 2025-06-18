@@ -2707,8 +2707,18 @@
 
         $(this).on('submit', '#old-student-admission', function(e) {
             e.preventDefault();
+            let form = $(this);
             $.ajax({
-
+                url: "{{ route('old-student-admission') }}",
+                method: 'POST',
+                data: new FormData(this),
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.status == 200) {
+                        form.trigger('reset');
+                    }
+                }
             });
         });
 

@@ -13,7 +13,8 @@ class InstituteController extends Controller
     {
         $instituteDocuments = AddInstitute::first();
         $allDepartments = CreateDepartment::all();
-        return view('institute.dashboard', compact('instituteDocuments', 'allDepartments'));
+        $instituteStudents = InstituteStudentPersonalDetails::all();
+        return view('institute.dashboard', compact('instituteDocuments', 'allDepartments', 'instituteStudents'));
     }
 
     public function AddInstituteStudentPersonalDetails(Request $request)

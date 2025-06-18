@@ -148,10 +148,10 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_tenschoolorinstitution }}</td>
-                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_tenboardorcouncil }}</td>
-                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_tenfullmarks }}</td>
-                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_tenmarksobtained }}</td>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_twschoolinstitution }}</td>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_twboardorcouncil }}</td>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_twfullmarks }}</td>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_twmarksobtained }}</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -172,6 +172,42 @@
                                         <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_professionalboard }}</td>
                                         <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_professionalfullmarks }}</td>
                                         <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_professionalmarksobtained }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-md-12">
+                            <table class="table table-striped table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">aadhaar</th>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">class 10th document</th>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">class 12th document</th>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">graduation/professional document</th>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">online tranaction</th>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">offline tranaction</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center text-capitalize main-font fze">
+                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->old_aadhaar_img }}"><i class="bi bi-box-arrow-up-right"></i></a>
+                                        </td>
+                                        <td class="text-center text-capitalize main-font fze">
+                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->old_class_tensupporteddocument }}"><i class="bi bi-box-arrow-up-right"></i></a>
+                                        </td>
+                                        <td class="text-center text-capitalize main-font fze">
+                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->old_class_twsupporteddocument }}"><i class="bi bi-box-arrow-up-right"></i></a>
+                                        </td>
+                                        <td class="text-center text-capitalize main-font fze">
+                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->old_class_professionalsupporteddocument }}"><i class="bi bi-box-arrow-up-right"></i></a>
+                                        </td>
+                                        <td class="text-center text-capitalize main-font fze">
+                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->applicant_transaction_supported_document }}"><i class="bi bi-box-arrow-up-right"></i></a>
+                                        </td>
+                                        <td class="text-center text-capitalize main-font fze">
+                                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->applicant_transaction_supported_document_offline }}"><i class="bi bi-box-arrow-up-right"></i></a>
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>

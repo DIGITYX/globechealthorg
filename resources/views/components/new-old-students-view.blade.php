@@ -39,7 +39,7 @@
     </div>
     @foreach($newoldStudentsview as $oldStudent)
     <div class="modal fade" id="show-{{ $oldStudent->enrollment_no }}" tabindex="-1" aria-labelledby="show-{{ $oldStudent->enrollment_no }}Label" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h1 class="modal-title fs-5 main-font text-uppercase" id="show-{{ $oldStudent->enrollment_no }}Label">{{ $oldStudent->old_name }}</h1>
@@ -115,6 +115,26 @@
                         </div>
                         <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2 border px-2">
                             state: {{ $oldStudent->old_state }}
+                        </div>
+                        <div class="col-md-12">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">class 10th school/institution</th>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">class 10th board/council</th>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">class 10th full marks</th>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">class 10th marks obtained</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_tenschoolorinstitution }}</td>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_tenboardorcouncil }}</td>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_tenfullmarks }}</td>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_tenmarksobtained }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>

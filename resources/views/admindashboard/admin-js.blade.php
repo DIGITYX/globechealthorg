@@ -2717,7 +2717,7 @@
                 success: function(response) {
                     if (response.status == 200) {
                         form.trigger('reset');
-                        $form.find('.result-old-student-admission').html(`
+                        form.find('.result-old-student-admission').html(`
                             <div class="alert alert-success fze alert-dismissible fade show" role="alert">
                                 ${response.message}
                                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -2740,7 +2740,7 @@
                         message = xhr.responseJSON.message;
                     }
 
-                    $form.find('.result-old-student-admission').html(`
+                    form.find('.result-old-student-admission').html(`
                         <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
                             ${message}
                             <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>

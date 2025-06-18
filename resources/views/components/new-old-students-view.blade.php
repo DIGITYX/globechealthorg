@@ -27,7 +27,7 @@
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->old_mobile_number }}</td>
                         <td class="fze main-font text-center">{{ $oldStudent->old_email }}</td>
                         <td class="fze text-capitalize main-font text-center">
-                            <button type="button" class="btn btn-outline-primary shadow-none rounded-0" data-bs-toggle="modal" data-bs-target="#show-{{ $oldStudent->enrollment_no }}">
+                            <button type="button" class="btn btn-outline-primary shadow-none rounded-0 fze" data-bs-toggle="modal" data-bs-target="#show-{{ $oldStudent->enrollment_no }}">
                                 <i class="bi bi-eye"></i>
                             </button>
                         </td>
@@ -50,15 +50,33 @@
                         <div class="col-md-6 d-flex align-items-center text-capitalize">
                             enrollment no: {{ $oldStudent->enrollment_no }}
                         </div>
-                        <div class="col-md-6 d-flex align-items-center"></div>
-                        <div class="col-md-6 d-flex align-items-center"></div>
-                        <div class="col-md-6 d-flex align-items-center"></div>
-                        <div class="col-md-6 d-flex align-items-center"></div>
-                        <div class="col-md-6 d-flex align-items-center"></div>
-                        <div class="col-md-6 d-flex align-items-center"></div>
-                        <div class="col-md-6 d-flex align-items-center"></div>
-                        <div class="col-md-6 d-flex align-items-center"></div>
-                        <div class="col-md-6 d-flex align-items-center"></div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize">
+                            father name: {{ $oldStudent->old_fathername }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize">
+                            mother name: {{ $oldStudent->old_mothername }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize">
+                            aadhaar number: {{ $oldStudent->old_aadhaar_no }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize">
+                            category: {{ $oldStudent->old_caste }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize">
+                            gender: {{ $oldStudent->old_gender }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize">
+                            religion: {{ $oldStudent->old_religion }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize">
+                            physicallychallenged?: {{ $oldStudent->old_physicallychallenged }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize">
+                            blood group: {{ $oldStudent->old_blood_grp }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize">
+                            course department: {{ $oldStudent->old_course_department }}
+                        </div>
                     </div>
                 </div>
             </div>

@@ -46,7 +46,7 @@
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="row">
+                    <div class="row border p-2">
                         <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
                             enrollment no: {{ $oldStudent->enrollment_no }}
                         </div>

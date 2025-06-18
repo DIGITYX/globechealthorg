@@ -348,7 +348,7 @@
                                             <div class="col-md-6 ps-1">
                                                 <div class="float-end">
                                                     <button type="button" class="btn btn-info text-capitalize shadow-none border-0 fze me-2 old-applicant-payment-mode-online-form">online</button>
-                                                    <button type="button" class="btn btn-primary shadow-none text-capitalize border-0 fze applicant-payment-mode-offline-form">offline</button>
+                                                    <button type="button" class="btn btn-primary shadow-none text-capitalize border-0 fze old-applicant-payment-mode-offline-form">offline</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -366,7 +366,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="card applicant-payment-mode-offline border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
+                                <div class="card old-applicant-payment-mode-offline border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
                                     <div class="card-body">
                                         <div class="applicant-payment-offline-show-result"></div>
                                         <label for="applicant-transaction-supported-document-offline" class="form-label text-capitalize fze main-font">supported document</label>

@@ -26,11 +26,43 @@
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->old_name }}</td>
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->old_mobile_number }}</td>
                         <td class="fze main-font text-center">{{ $oldStudent->old_email }}</td>
-                        <td class="fze text-capitalize main-font text-center"></td>
+                        <td class="fze text-capitalize main-font text-center">
+                            <button type="button" class="btn btn-primary shadow-none border-0" data-bs-toggle="modal" data-bs-target="#show-{{ $oldStudent->enrollment_no }}">
+                                Launch demo modal
+                            </button>
+                        </td>
                     </tr>
                     @endforeach
                 </tbody>
             </table>
         </div>
     </div>
+    @foreach($newoldStudentsview as $oldStudent)
+    <div class="modal fade" id="show-{{ $oldStudent->enrollment_no }}" tabindex="-1" aria-labelledby="show-{{ $oldStudent->enrollment_no }}Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="show-{{ $oldStudent->enrollment_no }}Label">{{ $oldStudent->old_name }}</h1>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col d-flex align-items-center text-capitalize">
+                            enrollment no: {{ $oldstudent->enrollment_no }}
+                        </div>
+                        <div class="col d-flex align-items-center"></div>
+                        <div class="col d-flex align-items-center"></div>
+                        <div class="col d-flex align-items-center"></div>
+                        <div class="col d-flex align-items-center"></div>
+                        <div class="col d-flex align-items-center"></div>
+                        <div class="col d-flex align-items-center"></div>
+                        <div class="col d-flex align-items-center"></div>
+                        <div class="col d-flex align-items-center"></div>
+                        <div class="col d-flex align-items-center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @endforeach
 </div>

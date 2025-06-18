@@ -1901,14 +1901,38 @@ class AdminController extends Controller
             'password' => $this->generateStrongPassword(8)
         ];
 
+        if ($request->hasFile('old-profile-img')) {
+            $matchData['old_profile_img'] = $request->file('old-profile-img')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('old-aadhaar-img')) {
+            $matchData['old_aadhaar_img'] = $request->file('old-aadhaar-img')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('old-class-tensupporteddocument')) {
+            $matchData['old_class_tensupporteddocument'] = $request->file('old-class-tensupporteddocument')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('old-class-professionalsupporteddocument')) {
+            $matchData['old_class_professionalsupporteddocument'] = $request->file('old-class-professionalsupporteddocument')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('applicant-transaction-supported-document')) {
+            $matchData['applicant_transaction_supported_document'] = $request->file('applicant-transaction-supported-document')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('applicant-transaction-supported-document-offline')) {
+            $matchData['applicant_transaction_supported_document_offline'] = $request->file('applicant-transaction-supported-document-offline')->store('studentdetails', 'public');
+        }
+
         $result = OldStudentfromNew::create($matchData);
         if ($result) {
             return response()->json([
                 'status' => 200,
                 'message' => 'Student Data Successfully Added',
             ]);
-        }else{
-             return response()->json([
+        } else {
+            return response()->json([
                 'status' => 500,
                 'message' => 'Something went wrong!',
             ]);

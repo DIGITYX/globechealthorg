@@ -59,6 +59,8 @@ class OldStudentfromNew extends Model
         'serial_no',
         'application_no',
         'password',
-        'enrollment_no'
+        'enrollment_no',
+        'status', 
+        'reject_reason'
     ];
 }

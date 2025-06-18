@@ -51,6 +51,9 @@
                             enrollment no: {{ $oldStudent->enrollment_no }}
                         </div>
                         <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
+                            password: {{ $oldStudent->password }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
                             father name: {{ $oldStudent->old_fathername }}
                         </div>
                         <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
@@ -76,6 +79,42 @@
                         </div>
                         <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
                             course department: {{ $oldStudent->old_course_department }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
+                            course: {{ $oldStudent->old_course }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
+                            session: {{ $oldStudent->old_session }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
+                            months: {{ $oldStudent->old_months }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
+                            nationality: {{ $oldStudent->old_nationality }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
+                            institute name: {{ $oldStudent->old_centre }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
+                            DOB: {{ $oldStudent->old_dob }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
+                            Village: {{ $oldStudent->old_village }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
+                            post: {{ $oldStudent->old_post }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
+                            city: {{ $oldStudent->old_city }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
+                            district: {{ $oldStudent->old_district }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
+                            pincode: {{ $oldStudent->old_zip }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center text-capitalize main-font fze mb-2">
+                            old_state: {{ $oldStudent->old_state }}
                         </div>
                     </div>
                 </div>

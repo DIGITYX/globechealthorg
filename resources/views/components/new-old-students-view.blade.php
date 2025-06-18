@@ -136,6 +136,46 @@
                                 </tbody>
                             </table>
                         </div>
+                        <div class="col-md-12">
+                            <table class="table table-striped table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">class 12th school/institution</th>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">class 12th board/council</th>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">class 12th full marks</th>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">class 12th marks obtained</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_tenschoolorinstitution }}</td>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_tenboardorcouncil }}</td>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_tenfullmarks }}</td>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_tenmarksobtained }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-md-12">
+                            <table class="table table-striped table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">graduation/professional college/institution</th>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">graduation/professional university/board/council</th>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">graduation/professional full marks</th>
+                                        <th scope="col" class="text-center text-capitalize main-font fze">graduation/professional marks obtained</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_professionalinstitution }}</td>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_professionalboard }}</td>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_professionalfullmarks }}</td>
+                                        <td class="text-center text-capitalize main-font fze">{{ $oldStudent->old_class_professionalmarksobtained }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>

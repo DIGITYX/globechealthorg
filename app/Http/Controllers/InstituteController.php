@@ -242,7 +242,7 @@ class InstituteController extends Controller
     public function Institutemarksheet($enrollmentno)
     {
         $students = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
-        $studentsprofile = InstituteStudentPersonalDetails::where('application_no', $enrollmentno)->first();
+        $studentsprofile = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
         $groupedByYear = $students->groupBy('syllabus_year');
         $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
         $student = $students->first();

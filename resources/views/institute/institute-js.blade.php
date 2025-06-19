@@ -327,7 +327,7 @@
          $(this).on('click', '.approved-btn', function() {
             let id = $(this).data('id');
             $.post({
-                url: "{{ route('approved-online-admission') }}",
+                url: "{{ route('approved-center-admission') }}",
                 data: {
                     id: id,
                     _token: '{{ csrf_token() }}'

@@ -138,7 +138,7 @@ class InstituteController extends Controller
         ]);
     }
 
-    public function ApproveonlineAdmission(Request $request)
+    public function ApprovecenterAdmission(Request $request)
     {
         $request->validate([
             'id' => 'required|integer',

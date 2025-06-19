@@ -20,7 +20,7 @@
                     <div class="tab-pane fade h-100" id="v-pills-new-students" role="tabpanel" aria-labelledby="v-pills-new-students-tab" tabindex="0">
                         <div class="online-application-view-data h-100">
                             <div class="container-fluid h-100 d-flex justify-content-center align-items-center">
-                                <div class="card shadow border-0">
+                                <div class="card shadow border-0 w-100">
                                     <div class="card-body">
                                         <div class="row h-100">
                                             <div class="col-md-3 pt-3">

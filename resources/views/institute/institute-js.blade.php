@@ -439,5 +439,16 @@
             $('.old-applicant-payment-mode-online').hide();
             $('.old-applicant-payment-mode-offline').slideToggle();
         });
+
+        $(document).find('.class-tenthdetails-form, .class-twelvethdetails-form, .professional-course-form').hide();
+        $(document).on('click', '.class-tenthdetails', function() {
+            $('.class-tenthdetails-form').slideToggle();
+        });
+        $(document).on('click', '.class-twelvethdetails', function() {
+            $('.class-twelvethdetails-form').slideToggle();
+        });
+        $(document).on('click', '.professional-course', function() {
+            $('.professional-course-form').slideToggle();
+        });
     });
 </script>

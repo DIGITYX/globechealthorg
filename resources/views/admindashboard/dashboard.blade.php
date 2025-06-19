@@ -982,7 +982,7 @@
                                     <x-view-syllabus :view-syllabuses="$allSyllabuses" />
                                     <x-marksentry-certificategenerate :admin-students="$adminStudents" />
                                     <x-admin-all-download :admin-students="$adminStudents" />
-                                    <x-add-sign />
+                                    <x-add-sign :sign-data="$signdata" />
                                     <x-online-all-download :online-applications="$onlineApplications" />
                                     <x-online-marks-entry :onlinemarksentry-applications="$onlineApplications" />
                                     <x-old-student-view :old-studentsview="$oldstudents" />

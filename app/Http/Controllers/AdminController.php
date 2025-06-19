@@ -50,7 +50,8 @@ class AdminController extends Controller
         $allSyllabuses = Syllabus::all();
         $oldstudents = OldStudents::all();
         $newoldStudents = OldStudentfromNew::all();
-        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'adminStudents', 'allSyllabuses', 'oldstudents', 'newoldStudents'));
+        $signdata = AddSign::all();
+        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'adminStudents', 'allSyllabuses', 'oldstudents', 'newoldStudents', 'signdata'));
     }
 
     public function UpdateLandingContent(Request $request)

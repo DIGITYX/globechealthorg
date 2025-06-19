@@ -20,4 +20,26 @@
             </form>
         </div>
     </div>
+    <div class="card border-0 shadow bg-light">
+        <div class="card-body">
+            <table class="table table-bordered table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col" class="text-capitalize main-font fze">examination controller</th>
+                        <th scope="col" class="text-capitalize main-font fze">prepared by</th>
+                        <th scope="col" class="text-capitalize main-font fze">checked by</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($signData as $sign)
+                    <tr>
+                        <td><a href="{{ $sign->examination_controller }}" target="_blank" class="text-capitalize main-font fze"><i class="bi bi-file-earmark-break"></i></a></td>
+                        <td><a href="{{ $sign->prepared_by }}" target="_blank" class="text-capitalize main-font fze"><i class="bi bi-file-earmark-break"></i></a></td>
+                        <td><a href="{{ $sign->checked_by }}" target="_blank" class="text-capitalize main-font fze"><i class="bi bi-file-earmark-break"></i></a></td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>

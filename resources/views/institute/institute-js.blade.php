@@ -423,5 +423,6 @@
         });
 
         $(this).find('.old-application-student-table').DataTable();
+        $(this).find('.admin-application-table').DataTable();
     });
 </script>

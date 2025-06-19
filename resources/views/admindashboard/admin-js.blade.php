@@ -2818,5 +2818,7 @@
             $('#syllabus-edit-form #syllabus-topic').val(description);
         });
 
+        $(this).find('.online-marks-entry-table').DataTable();
+
     });
 </script>

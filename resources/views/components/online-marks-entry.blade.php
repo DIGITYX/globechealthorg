@@ -1,7 +1,7 @@
 <div class="h-100 nav-online-application-marks-entry-view">
     <div class="card border-0 shadow bg-white">
         <div class="card-body">
-            <table class="table table-bordered table-striped table-hover table-responsive">
+            <table class="table table-bordered table-striped table-hover table-responsive online-marks-entry-table">
                 <thead>
                     <tr>
                         <th scope="col" class="text-capitalize main-font fze text-center">sl. no.</th>

@@ -82,7 +82,7 @@
           @csrf
           <div class="view-result-edit-department"></div>
           <input type="hidden" name="id" id="id">
-          <div class="mb-3">
+          <div class="mb-3 col-md-6">
             <label for="department-name" class="form-label text-capitalize main-font">Department name</label>
             <input type="text" class="form-control shadow-none fze main-font" id="department-name" name="department-name">
           </div>
@@ -192,7 +192,7 @@
   </div>
 </div>
 <div class="modal fade" id="edit-syllabus" tabindex="-1" aria-labelledby="edit-syllabusLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
         <h1 class="modal-title fze text-capitalize main-font" id="edit-syllabusLabel">edit syllabus</h1>
@@ -201,45 +201,47 @@
       <div class="modal-body">
         <form>
           @csrf
-          <div class="mb-3">
-            <label for="syllabus-department" class="form-label text-capitalize main-font fze">department</label>
-            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-department" name="syllabus-department">
-          </div>
-          <div class="mb-3">
-            <label for="syllabus-course" class="form-label text-capitalize main-font fze">course</label>
-            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-course" name="syllabus-course">
-          </div>
-          <div class="mb-3">
-            <label for="syllabus-year" class="form-label text-capitalize main-font fze">year</label>
-            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-year" name="syllabus-year">
-          </div>
-          <div class="mb-3">
-            <label for="syllabus-semester" class="form-label text-capitalize main-font fze">semester</label>
-            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-semester" name="syllabus-semester">
-          </div>
-          <div class="mb-3">
-            <label for="syllabus-subject" class="form-label text-capitalize main-font fze">subject</label>
-            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-subject" name="syllabus-subject">
-          </div>
-          <div class="mb-3">
-            <label for="syllabus-tmmarks" class="form-label text-capitalize main-font fze">theory maximum marks</label>
-            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-tmmarks" name="syllabus-tmmarks">
-          </div>
-          <div class="mb-3">
-            <label for="syllabus-tmhours" class="form-label text-capitalize main-font fze">theory maximum hours</label>
-            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-tmhours" name="syllabus-tmhours">
-          </div>
-          <div class="mb-3">
-            <label for="syllabus-pmmarks" class="form-label text-capitalize main-font fze">practical maximum marks</label>
-            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-pmmarks" name="syllabus-pmmarks">
-          </div>
-          <div class="mb-3">
-            <label for="syllabus-pmhours" class="form-label text-capitalize main-font fze">practical maximum hours</label>
-            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-pmhours" name="syllabus-pmhours">
-          </div>
-          <div class="mb-3">
-            <label for="syllabus-topic" class="form-label text-capitalize main-font fze">topic</label>
-            <textarea name="syllabus-topic" id="syllabus-topic" class="form-label text-capitalize main-font fze" style="height: 100px;"></textarea>
+          <div class="row">
+            <div class="mb-3 col-md-6">
+              <label for="syllabus-department" class="form-label text-capitalize main-font fze">department</label>
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-department" name="syllabus-department">
+            </div>
+            <div class="mb-3 col-md-6">
+              <label for="syllabus-course" class="form-label text-capitalize main-font fze">course</label>
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-course" name="syllabus-course">
+            </div>
+            <div class="mb-3 col-md-6">
+              <label for="syllabus-year" class="form-label text-capitalize main-font fze">year</label>
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-year" name="syllabus-year">
+            </div>
+            <div class="mb-3 col-md-6">
+              <label for="syllabus-semester" class="form-label text-capitalize main-font fze">semester</label>
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-semester" name="syllabus-semester">
+            </div>
+            <div class="mb-3 col-md-6">
+              <label for="syllabus-subject" class="form-label text-capitalize main-font fze">subject</label>
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-subject" name="syllabus-subject">
+            </div>
+            <div class="mb-3 col-md-6">
+              <label for="syllabus-tmmarks" class="form-label text-capitalize main-font fze">theory maximum marks</label>
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-tmmarks" name="syllabus-tmmarks">
+            </div>
+            <div class="mb-3 col-md-6">
+              <label for="syllabus-tmhours" class="form-label text-capitalize main-font fze">theory maximum hours</label>
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-tmhours" name="syllabus-tmhours">
+            </div>
+            <div class="mb-3 col-md-6">
+              <label for="syllabus-pmmarks" class="form-label text-capitalize main-font fze">practical maximum marks</label>
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-pmmarks" name="syllabus-pmmarks">
+            </div>
+            <div class="mb-3 col-md-6">
+              <label for="syllabus-pmhours" class="form-label text-capitalize main-font fze">practical maximum hours</label>
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-pmhours" name="syllabus-pmhours">
+            </div>
+            <div class="mb-3 col-md-6">
+              <label for="syllabus-topic" class="form-label text-capitalize main-font fze">topic</label>
+              <textarea name="syllabus-topic" id="syllabus-topic" class="form-control shadow-none fze main-font" style="height: 100px;"></textarea>
+            </div>
           </div>
           <button type="submit" class="btn btn-success px-4 py-2 fze shadow-none border-0">Submit</button>
         </form>

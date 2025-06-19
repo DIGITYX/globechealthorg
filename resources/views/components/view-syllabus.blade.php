@@ -33,8 +33,8 @@
                         <td class="text-capitalize fze main-font text-center">{{ $syllabus->practical_max_hours }}</td>
                         <td class="text-capitalize fze main-font text-center">{{ $syllabus->topic }}</td>
                         <td class="text-capitalize fze main-font d-flex">
-                            <button class="fze btn btn-primary shadow-none border-0 edit-syllabus-content me-2" data-id="{{ $syllabus->id }}" data-bs-toggle="modal" data-bs-target="#edit-syllabus"><i class="bi bi-pencil-square"></i></button>
-                            <button class="btn btn-outline-danger shadow-none fze delete-syllabus-content" data-id="{{ $syllabus->id }}"><i class="bi bi-trash"></i></button>
+                            <button class="fze btn btn-primary shadow-none border-0 edit-syllabus-content me-2" data-id="{{ $syllabus->id }}" data-bs-toggle="modal" data-bs-target="#edit-syllabus"><i class="bi bi-pencil-square" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Edit Syllabus"></i></button>
+                            <button class="btn btn-outline-danger shadow-none fze delete-syllabus-content" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Delete Syllabus" data-id="{{ $syllabus->id }}"><i class="bi bi-trash"></i></button>
                         </td>
                     </tr>
                     @empty

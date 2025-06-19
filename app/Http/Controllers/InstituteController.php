@@ -157,7 +157,7 @@ class InstituteController extends Controller
         ]);
     }
 
-    public function RejectonlineAdmission(Request $request)
+    public function RejectInstituteAdmission(Request $request)
     {
         $validated = $request->validate([
             'id' => 'required|integer',

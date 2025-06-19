@@ -20,7 +20,7 @@
             </form>
         </div>
     </div>
-    <div class="card border-0 shadow bg-light">
+    <div class="card border-0 shadow bg-light mt-3">
         <div class="card-body">
             <table class="table table-bordered table-striped table-hover">
                 <thead>

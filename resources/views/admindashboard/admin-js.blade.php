@@ -2792,7 +2792,7 @@
             });
         });
 
-        $(this).on('click', '.edit-syllabus-content', function(){
+        $(this).on('click', '.edit-syllabus-content', function() {
             let id = $(this).data('id');
             let department = $(this).closest('tr').find('td').eq(0).text();
             let course = $(this).closest('tr').find('td').eq(1).text();
@@ -2804,6 +2804,18 @@
             let pmmarks = $(this).closest('tr').find('td').eq(7).text();
             let pmhrs = $(this).closest('tr').find('td').eq(8).text();
             let description = $(this).closest('tr').find('td').eq(9).text();
+
+            $('#syllabus-edit-form #syllabus-id').val(id);
+            $('#syllabus-edit-form #syllabus-department').val(department);
+            $('#syllabus-edit-form #syllabus-course').val(course);
+            $('#syllabus-edit-form #syllabus-year').val(year);
+            $('#syllabus-edit-form #syllabus-semester').val(semester);
+            $('#syllabus-edit-form #syllabus-subject').val(subject);
+            $('#syllabus-edit-form #syllabus-tmmarks').val(tmmarks);
+            $('#syllabus-edit-form #syllabus-tmhours').val(tmmhrs);
+            $('#syllabus-edit-form #syllabus-pmmarks').val(pmmarks);
+            $('#syllabus-edit-form #syllabus-pmhours').val(pmhrs);
+            $('#syllabus-edit-form #syllabus-topic').val(description);
         });
 
     });

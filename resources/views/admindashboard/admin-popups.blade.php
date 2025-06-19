@@ -199,8 +199,9 @@
         <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <form>
+        <form id="syllabus-edit-form">
           @csrf
+          <input type="hidden" name="syllabus-id" id="syllabus-id">
           <div class="row">
             <div class="mb-3 col-md-6 pe-1">
               <label for="syllabus-department" class="form-label text-capitalize main-font fze">department</label>

@@ -6,6 +6,8 @@ use App\Models\AddInstitute;
 use App\Models\CreateCourse;
 use App\Models\CreateDepartment;
 use App\Models\InstituteStudentPersonalDetails;
+use App\Models\MarksheetSubmit;
+use App\Models\Syllabus;
 use Illuminate\Http\Request;
 
 class InstituteController extends Controller
@@ -219,5 +221,20 @@ class InstituteController extends Controller
                 'message' => 'No Course Found!'
             ]);
         }
+    }
+
+    public function EditMarksheetInstitute(string $enrollmentno)
+    {
+        $studentDetails = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
+        $enrollmentNo = $studentDetails->applicant_enrollment_no;
+
+        $previousResult = MarksheetSubmit::where('enrollment_no', $enrollmentNo)->get();
+        $data = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
+        $courses = Syllabus::where('course', $data->applicant_course)
+            ->orderBy('year')
+            ->orderBy('semester')
+            ->get()
+            ->groupBy('semester');
+        return view('institute.marksheet-edit-page', compact('data', 'courses', 'previousResult'));
     }
 }

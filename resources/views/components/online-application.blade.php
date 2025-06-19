@@ -19,8 +19,8 @@
                     <tr>
                         <th scope="row" class="main-font fze text-center">{{ $loop->iteration }}</th>
                         <td class="text-capitalize main-font fze text-center">{{ $data->online_applicant_applicstion_no }}</td>
-                        <td class="d-flex justify-content-center align-items-center">
-                            <img src="{{ url('storage/app/public'). '/' . $data->online_applicant_profile }}" alt="{{ $data->online_applicant_name }}" style="height: 10vh; width: 10vh;">
+                        <td class="text-center">
+                           <a href="{{ url('storage/app/public'). '/' . $data->online_applicant_profile }}" target="_blank" class="main-font fze"><i class="bi bi-file-earmark-person-fill"></i></a>
                         </td>
                         <td class="text-capitalize main-font fze text-center">{{ $data->online_applicant_name }}</td>
                         <td class="text-capitalize main-font fze text-center">

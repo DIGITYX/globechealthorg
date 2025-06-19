@@ -82,7 +82,7 @@
           @csrf
           <div class="view-result-edit-department"></div>
           <input type="hidden" name="id" id="id">
-          <div class="mb-3 col-md-6">
+          <div class="mb-3">
             <label for="department-name" class="form-label text-capitalize main-font">Department name</label>
             <input type="text" class="form-control shadow-none fze main-font" id="department-name" name="department-name">
           </div>

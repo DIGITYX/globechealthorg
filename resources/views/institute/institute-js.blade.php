@@ -424,5 +424,20 @@
 
         $(this).find('.old-application-student-table').DataTable();
         $(this).find('.admin-application-table').DataTable();
+
+        $('.old-applicant-payment-mode').hide();
+        $('.old-applicant-payment-mode-online').hide();
+        $('.old-applicant-payment-mode-offline').hide();
+        $(document).on('click', '.old-applicant-payment-done', function() {
+            $('.old-applicant-payment-mode').slideToggle();
+        });
+        $(document).on('click', '.old-applicant-payment-mode-online-form', function() {
+            $('.old-applicant-payment-mode-offline').hide();
+            $('.old-applicant-payment-mode-online').slideToggle();
+        });
+        $(document).on('click', '.old-applicant-payment-mode-offline-form', function() {
+            $('.old-applicant-payment-mode-online').hide();
+            $('.old-applicant-payment-mode-offline').slideToggle();
+        });
     });
 </script>

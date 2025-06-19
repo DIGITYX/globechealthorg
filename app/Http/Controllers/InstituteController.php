@@ -247,7 +247,7 @@ class InstituteController extends Controller
         $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
         $student = $students->first();
         $sign = AddSign::first();
-        return view('admindashboard.marksheet', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+        return view('institute.marksheet', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
     }
 
     public function marksheetsecond($enrollmentno)

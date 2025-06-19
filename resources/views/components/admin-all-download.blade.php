@@ -1,6 +1,6 @@
 <div class="nav-admin-all-download-view h-100">
     <div class="card border-0 bg-light shadow w-100">
-        <div class="card-body p-0">
+        <div class="card-body">
             <table class="table table-bordered table-hover table-striped table-responsive p-2 admin-application-table">
                 <thead>
                     <tr>

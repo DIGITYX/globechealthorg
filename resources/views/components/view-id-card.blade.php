@@ -1,6 +1,6 @@
 <div class="id-card-view-data h-100">
     <div class="card border-0 bg-light shadow w-100 overflow-auto">
-        <div class="card-body p-0" style="width: 120vw;">
+        <div class="card-body" style="width: 120vw;">
             <table class="table table-bordered table-hover table-striped table-responsive p-2 admin-application-table">
                 <thead>
                     <tr>

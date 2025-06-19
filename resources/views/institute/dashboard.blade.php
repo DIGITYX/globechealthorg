@@ -692,7 +692,7 @@
                     </div>
                     <div class="tab-pane fade" id="v-pills-new-students-download-view" role="tabpanel" aria-labelledby="v-pills-new-students-download-tab" tabindex="0">
                         <div class="card border-0 bg-light shadow w-100">
-                            <div class="card-body p-0">
+                            <div class="card-body">
                                 <table class="table table-bordered table-hover table-striped table-responsive p-2 admin-application-table">
                                     <thead>
                                         <tr>

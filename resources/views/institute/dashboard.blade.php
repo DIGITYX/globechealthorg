@@ -635,7 +635,7 @@
                     <div class="tab-pane fade" id="v-pills-new-students-marks-entry-view" role="tabpanel" aria-labelledby="v-pills-new-students-marks-entry-tab" tabindex="0">
                         <div class="nav-admin-marksentry-view h-100">
                             <div class="card border-0 bg-light shadow w-100 overflow-auto">
-                                <div class="card-body p-0" style="width: 100vw;">
+                                <div class="card-body" style="width: 100vw;">
                                     <table class="table table-bordered table-hover table-striped table-responsive p-2 admin-application-table">
                                         <thead>
                                             <tr>
@@ -693,6 +693,7 @@
             </div>
         </div>
     </main>
+    @include('institute.institute-popups')
     @section('extracss')
     <style>
         .nav .active {

@@ -786,4 +786,10 @@
     @section('extrajs')
     @include('institute.institute-js')
     @endsection
+    @section('extrajscdns')
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
+    @endsection
+    @section('extracsscdns')
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.min.css">
+    @endsection
 </x-DefaultLayout>

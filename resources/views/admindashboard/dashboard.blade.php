@@ -1072,7 +1072,6 @@
     @include('admindashboard.admin-js')
     @endsection
     @section('extrajscdns')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/jquery-ui.min.js" integrity="sha512-MSOo1aY+3pXCOCdGAYoBZ6YGI0aragoQsg1mKKBHXCYPIWxamwOE7Drh+N5CPgGI5SA9IEKJiPjdfqWFWmZtRA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
     @endsection
     @section('extracsscdns')

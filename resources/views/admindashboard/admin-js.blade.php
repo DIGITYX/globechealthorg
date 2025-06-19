@@ -2819,6 +2819,6 @@
         });
 
         $(this).find('.online-marks-entry-table').DataTable();
-
+        $(this).find('.online-all-download-table').DataTable();
     });
 </script>

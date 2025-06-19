@@ -1,7 +1,7 @@
 <div class="h-100 nav-online-application-all-download-view">
     <div class="card border-0 shadow bg-white">
         <div class="card-body">
-            <table class="table table-bordered table-striped table-hover table-responsive">
+            <table class="table table-bordered table-striped table-hover table-responsive online-all-download-table">
                 <thead>
                     <tr>
                         <th scope="col" class="text-capitalize main-font fze text-center">sl. no.</th>
@@ -19,6 +19,7 @@
                         <td class="text-capitalize main-font fze text-center">{{ $application->online_applicant_name }}</td>
                         <td class="text-capitalize main-font fze text-center">
                             <a href="{{ route('marksheet-show', $application->online_applicant_enrollment_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Marksheet" target="_blank" class="btn btn-outline-primary shadow-none no-radius w-100 fze ms-2"><i class="fa-solid fa-sheet-plastic"></i></a>
+                            <a href="{{ route('student-id-card', $data->online_applicant_applicstion_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Id Card" target="_blank" class="btn btn-outline-success shadow-none no-radius w-100 fze ms-2"><i class="fa-solid fa-id-card-clip"></i></a>
                         </td>
                     </tr>
                     @endif

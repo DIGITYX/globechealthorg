@@ -239,7 +239,7 @@ class InstituteController extends Controller
         return view('institute.marksheet-edit-page', compact('data', 'courses', 'previousResult'));
     }
 
-    public function marksheet($enrollmentno)
+    public function Institutemarksheet($enrollmentno)
     {
         $students = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
         $studentsprofile = InstituteStudentPersonalDetails::where('application_no', $enrollmentno)->first();

@@ -129,6 +129,7 @@ Route::middleware('auth:center')->group(function () {
         Route::post('delete-institute-admission', 'DeleteinstituteAdmission')->name('delete-institute-admission');
         Route::post('course-fetch-for-institute', 'CourseFetchInstitute')->name('course-fetch-institute');
         Route::get('edit-marksheet-institute/{enrollmentno}', 'EditMarksheetInstitute')->name('marksheet-edit-institute');
+        Route::get('marksheet-institute/{enrollmentno}', 'Institutemarksheet')->name('marksheet-show-institute');
     });
 });
 

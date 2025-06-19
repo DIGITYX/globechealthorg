@@ -712,7 +712,7 @@
                                             <td class="text-capitalize fze main-font text-center">{{ $student->applicant_enrollment_no }}</td>
                                             <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
                                             <td class="text-capitalize fze main-font d-flex justify-content-center align-items-center">
-                                                <a href="{{ route('marksheet-show', $student->applicant_enrollment_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Marksheet First" target="_blank" class="btn btn-outline-primary shadow-none no-radius fze"><i class="fa-solid fa-sheet-plastic"></i></a>
+                                                <a href="{{ route('marksheet-show-institute', $student->applicant_enrollment_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Marksheet First" target="_blank" class="btn btn-outline-primary shadow-none no-radius fze"><i class="fa-solid fa-sheet-plastic"></i></a>
                                             </td>
                                         </tr>
                                         @endif

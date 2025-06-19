@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AddInstitute;
+use App\Models\AddSign;
 use App\Models\CreateCourse;
 use App\Models\CreateDepartment;
 use App\Models\InstituteStudentPersonalDetails;
@@ -236,5 +237,49 @@ class InstituteController extends Controller
             ->get()
             ->groupBy('semester');
         return view('institute.marksheet-edit-page', compact('data', 'courses', 'previousResult'));
+    }
+
+    public function marksheet($enrollmentno)
+    {
+        $students = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $studentsprofile = InstituteStudentPersonalDetails::where('application_no', $enrollmentno)->first();
+        $groupedByYear = $students->groupBy('syllabus_year');
+        $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
+        $student = $students->first();
+        $sign = AddSign::first();
+        return view('admindashboard.marksheet', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+    }
+
+    public function marksheetsecond($enrollmentno)
+    {
+        $students = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $studentsprofile = InstituteStudentPersonalDetails::where('application_no', $enrollmentno)->first();
+        $groupedByYear = $students->groupBy('syllabus_year');
+        $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
+        $student = $students->first();
+        $sign = AddSign::first();
+        return view('admindashboard.marksheet-second-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+    }
+
+    public function marksheetthird($enrollmentno)
+    {
+        $students = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $studentsprofile = InstituteStudentPersonalDetails::where('application_no', $enrollmentno)->first();
+        $groupedByYear = $students->groupBy('syllabus_year');
+        $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
+        $student = $students->first();
+        $sign = AddSign::first();
+        return view('admindashboard.marksheet-third-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+    }
+
+    public function marksheetfourth($enrollmentno)
+    {
+        $students = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $studentsprofile = InstituteStudentPersonalDetails::where('application_no', $enrollmentno)->first();
+        $groupedByYear = $students->groupBy('syllabus_year');
+        $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
+        $student = $students->first();
+        $sign = AddSign::first();
+        return view('admindashboard.marksheet-fourth-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
     }
 }

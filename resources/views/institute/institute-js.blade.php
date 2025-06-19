@@ -300,7 +300,7 @@
         $(this).on('change', '#applicant-course-department', function() {
             let val = $(this).val();
             $.ajax({
-                url: "{{ route('course-fetch') }}",
+                url: "{{ route('course-fetch-institute') }}",
                 method: 'POST',
                 data: {
                     _token: '{{ csrf_token() }}',

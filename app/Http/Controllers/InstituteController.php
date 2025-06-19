@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AddInstitute;
+use App\Models\CreateCourse;
 use App\Models\CreateDepartment;
 use App\Models\InstituteStudentPersonalDetails;
 use Illuminate\Http\Request;
@@ -196,5 +197,27 @@ class InstituteController extends Controller
             'status' => 200,
             'message' => 'Student admission deleted successfully!'
         ]);
+    }
+
+    public function CourseFetchInstitute(Request $request)
+    {
+        $request->validate([
+            'department' => 'required',
+        ]);
+
+        $result = CreateCourse::where('choose_course', $request->department)->get();
+
+        if ($result->isNotEmpty()) {
+            return response()->json([
+                'status' => 200,
+                'course' => $result,
+            ]);
+        } else {
+            return response()->json([
+                'status' => 200,
+                'course' => [],
+                'message' => 'No Course Found!'
+            ]);
+        }
     }
 }

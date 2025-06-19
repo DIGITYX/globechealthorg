@@ -130,6 +130,9 @@ Route::middleware('auth:center')->group(function () {
         Route::post('course-fetch-for-institute', 'CourseFetchInstitute')->name('course-fetch-institute');
         Route::get('edit-marksheet-institute/{enrollmentno}', 'EditMarksheetInstitute')->name('marksheet-edit-institute');
         Route::get('marksheet-institute/{enrollmentno}', 'Institutemarksheet')->name('marksheet-show-institute');
+        Route::get('marksheet-institute/{enrollmentno}/2', 'Institutemarksheetsecond')->name('marksheet-show-second-Institute');
+        Route::get('marksheet-institute/{enrollmentno}/3', 'Institutemarksheetthird')->name('marksheet-show-third-Institute');
+        Route::get('marksheet-institute/{enrollmentno}/4', 'Institutemarksheetfourth')->name('marksheet-show-fourth-Institute');
         Route::post('instituteentry-marksheet-data', 'InstituteMarksheetEntry')->name('marksheet-submit-institute');
     });
 });

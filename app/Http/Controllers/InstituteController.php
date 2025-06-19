@@ -8,6 +8,7 @@ use App\Models\CreateCourse;
 use App\Models\CreateDepartment;
 use App\Models\InstituteStudentPersonalDetails;
 use App\Models\MarksheetSubmit;
+use App\Models\OldStudents;
 use App\Models\Syllabus;
 use Illuminate\Http\Request;
 
@@ -18,7 +19,8 @@ class InstituteController extends Controller
         $instituteDocuments = AddInstitute::first();
         $allDepartments = CreateDepartment::all();
         $instituteStudents = InstituteStudentPersonalDetails::all();
-        return view('institute.dashboard', compact('instituteDocuments', 'allDepartments', 'instituteStudents'));
+        $oldstudents = OldStudents::all();
+        return view('institute.dashboard', compact('instituteDocuments', 'allDepartments', 'instituteStudents', 'oldstudents'));
     }
 
     public function AddInstituteStudentPersonalDetails(Request $request)

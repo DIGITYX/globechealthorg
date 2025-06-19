@@ -421,5 +421,7 @@
 
             });
         });
+
+        $(this).find('.old-application-student-table').DataTable();
     });
 </script>

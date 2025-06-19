@@ -398,5 +398,28 @@
                 }
             });
         });
+
+        $(this).on('click', '.delete-btn', function() {
+            let id = $(this).data('id');
+            $.post({
+                url: "{{ route('delete-institute-admission') }}",
+                data: {
+                    id: id,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    if (response.status == 200) {
+                        const toastEl = document.getElementById('liveToast');
+                        if (toastEl) {
+                            toastEl.querySelector('.heading-toast').textContent = 'Success';
+                            toastEl.querySelector('.toast-body').textContent = response.message;
+                            const toast = new bootstrap.Toast(toastEl);
+                            toast.show();
+                        }
+                    }
+                }
+
+            });
+        });
     });
 </script>

@@ -153,7 +153,7 @@ class InstituteController extends Controller
 
         return response()->json([
             'status' => 200,
-            'message' => 'Student online admission approved successfully!'
+            'message' => 'Student admission approved successfully!'
         ]);
     }
 
@@ -176,7 +176,25 @@ class InstituteController extends Controller
 
         return response()->json([
             'status' => 200,
-            'message' => 'Student online admission rejected successfully!'
+            'message' => 'Student admission rejected successfully!'
+        ]);
+    }
+
+    public function DeleteinstituteAdmission(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+        ], [
+            'id.required' => 'Please select student id.',
+            'id.integer' => 'Student id should be integer.',
+        ]);
+
+        $status = InstituteStudentPersonalDetails::where('application_no', $request['id'])->first();
+        $status->delete();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Student admission deleted successfully!'
         ]);
     }
 }

@@ -258,7 +258,7 @@ class InstituteController extends Controller
         $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
         $student = $students->first();
         $sign = AddSign::first();
-        return view('institute.marksheet', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+        return view('institute.marksheet-second-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
     }
 
     public function Institutemarksheetthird($enrollmentno)
@@ -269,7 +269,7 @@ class InstituteController extends Controller
         $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
         $student = $students->first();
         $sign = AddSign::first();
-        return view('institute.marksheet', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+        return view('institute.marksheet-third-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
     }
 
     public function Institutemarksheetfourth($enrollmentno)
@@ -280,7 +280,7 @@ class InstituteController extends Controller
         $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
         $student = $students->first();
         $sign = AddSign::first();
-        return view('institute.marksheet', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+        return view('institute.marksheet-fourth-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
     }
 
     public function InstituteMarksheetEntry(Request $request)

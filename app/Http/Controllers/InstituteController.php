@@ -367,4 +367,197 @@ class InstituteController extends Controller
 
         return redirect()->back()->with('success', 'Marks saved successfully!');
     }
+
+    private function generateStrongPassword($length = 8)
+    {
+        $upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $lower = 'abcdefghijklmnopqrstuvwxyz';
+        $numbers = '0123456789';
+        $special = '@$!%*#?&';
+
+        $password = [
+            $upper[random_int(0, strlen($upper) - 1)],
+            $lower[random_int(0, strlen($lower) - 1)],
+            $numbers[random_int(0, strlen($numbers) - 1)],
+            $special[random_int(0, strlen($special) - 1)],
+        ];
+
+        $all = $upper . $lower . $numbers . $special;
+        for ($i = 4; $i < $length; $i++) {
+            $password[] = $all[random_int(0, strlen($all) - 1)];
+        }
+        shuffle($password);
+
+        return implode('', $password);
+    }
+
+    public function InstituteOldStudentAdmission(Request $request)
+    {
+        $request->validate([
+            'old-name' => 'required',
+            'old-fathername' => 'required',
+            'old-mothername' => 'required',
+            'old-email' => 'required|email',
+            'old-mobile-number' => 'required|digits:10',
+            'old-aadhaar-no' => 'required|digits:12',
+            'old-caste' => 'required',
+            'old-gender' => 'required',
+            'old-religion' => 'required',
+            'old-physicallychallenged' => 'required',
+            'old-blood-grp' => 'required',
+            'old-course-department' => 'required',
+            'old-course' => 'required',
+            'old-session' => 'required',
+            'old-months' => 'required',
+            'old-nationality' => 'required',
+            'old-centre' => 'required',
+            'old-dob' => 'required|date',
+            'old-profile-img' => 'required|mimes:jpg,jpeg,png,gif|max:25',
+            'old-aadhaar-img' => 'required|mimes:pdf|max:80',
+            'old-village' => 'required',
+            'old-post' => 'required',
+            'old-city' => 'required',
+            'old-district' => 'required',
+            'old-zip' => 'required',
+            'old-state' => 'required',
+            'old-class-tenschoolorinstitution' => 'nullable',
+            'old-class-tenboardorcouncil' => 'nullable',
+            'old-class-tenfullmarks' => 'nullable',
+            'old-class-tenmarksobtained' => 'nullable',
+            'old-class-tensupporteddocument' => 'nullable|mimes:pdf|max:80',
+            'old-class-professionalinstitution' => 'nullable',
+            'old-class-professionalboard' => 'nullable',
+            'old-class-professionalfullmarks' => 'nullable',
+            'old-class-professionalmarksobtained' => 'nullable',
+            'old-class-professionalsupporteddocument' => 'nullable|mimes:pdf|max:80',
+            'applicant-transaction-id' => 'nullable',
+            'applicant-transaction-supported-document' => 'nullable|mimes:pdf|max:80',
+            'applicant-transaction-supported-document-offline' => 'nullable|mimes:pdf|max:80',
+            'old-class-twschoolinstitution' => 'nullable',
+            'old-class-twboardorcouncil' => 'nullable',
+            'old-class-twfullmarks' => 'nullable',
+            'old-class-twmarksobtained' => 'nullable',
+            'old-class-twsupporteddocument' => 'nullable|mimes:pdf|max:80',
+        ], [
+            'old-name.required' => 'Please Enter Students Name',
+            'old-fathername.required' => 'Please Enter Students Father Name',
+            'old-mothername.required' => 'Please Enter Students Mother Name',
+            'old-email.required' => 'Please Enter Students Email',
+            'old-email.email' => 'Please Enter Valid Email',
+            'old-mobile-number.required' => 'Please Enter Students Mobile Number',
+            'old-mobile-number.digits' => 'Please Enter 10 Digit Mobile Number',
+            'old-aadhaar-no.required' => 'Please Enter Aadhaar Number',
+            'old-aadhaar-no.digits' => 'Please Enter 12 Digit Aadhaar Number',
+            'old-caste.required' => 'Please Select Students Caste',
+            'old-gender.required' => 'Please Select Students Gender',
+            'old-religion.required' => 'Please Select Students Religion',
+            'old-physicallychallenged.required' => 'Please Select Students Physically Challenged',
+            'old-blood-grp.required' => 'Please Select Students Blood Group',
+            'old-course-department.required' => 'Please Select Students Course Department',
+            'old-course.required' => 'Please Select Students Course',
+            'old-session.required' => 'Please Select Students Session',
+            'old-months.required' => 'Please Select Students Months',
+            'old-nationality.required' => 'Please Select Students Nationality',
+            'old-centre.required' => 'Please Select Students Centre',
+            'old-dob.required' => 'Please Enter Students Date of Birth',
+            'old-profile-img.required' => 'Please Upload Students Profile Image',
+            'old-profile-img.mimes' => 'Please Upload Only Image File',
+            'old-profile-img.max' => 'Please Upload Only Image File',
+            'old-aadhaar-img.required' => 'Please Upload Students Aadhaar Image',
+            'old-aadhaar-img.mimes' => 'Please Upload Only PDF File',
+            'old-aadhaar-img.max' => 'PDF must be less than 80KB',
+            'old-village.required' => 'Please Enter Students Village',
+            'old-post.required' => 'Please Enter Students Post',
+            'old-city.required' => 'Please Enter Students City',
+            'old-district.required' => 'Please Enter Students District',
+            'old-zip.required' => 'Please Enter Students Zip',
+            'old-state.required' => 'Please Enter Students State',
+        ]);
+
+        $matchData = [
+            'old_name' => $request['old-name'],
+            'old_fathername' => $request['old-fathername'],
+            'old_mothername' => $request['old-mothername'],
+            'old_email' => $request['old-email'],
+            'old_mobile_number' => $request['old-mobile-number'],
+            'old_aadhaar_no' => $request['old-aadhaar-no'],
+            'old_caste' => $request['old-caste'],
+            'old_gender' => $request['old-gender'],
+            'old_religion' => $request['old-religion'],
+            'old_physicallychallenged' => $request['old-physicallychallenged'],
+            'old_blood_grp' => $request['old-blood-grp'],
+            'old_course_department' => $request['old-course-department'],
+            'old_course' => $request['old-course'],
+            'old_session' => $request['old-session'],
+            'old_months' => $request['old-months'],
+            'old_nationality' => $request['old-nationality'],
+            'old_centre' => $request['old-centre'],
+            'old_dob' => $request['old-dob'],
+            'old_village' => $request['old-village'],
+            'old_post' => $request['old-post'],
+            'old_city' => $request['old-city'],
+            'old_district' => $request['old-district'],
+            'old_zip' => $request['old-zip'],
+            'old_state' => $request['old-state'],
+            'old_class_tenschoolorinstitution' => $request['old-class-tenschoolorinstitution'],
+            'old_class_tenboardorcouncil' => $request['old-class-tenboardorcouncil'],
+            'old_class_tenfullmarks' => $request['old-class-tenfullmarks'],
+            'old_class_tenmarksobtained' => $request['old-class-tenmarksobtained'],
+            'old_class_professionalinstitution' => $request['old-class-professionalinstitution'],
+            'old_class_professionalboard' => $request['old-class-professionalboard'],
+            'old_class_professionalfullmarks' => $request['old-class-professionalfullmarks'],
+            'old_class_professionalmarksobtained' => $request['old-class-professionalmarksobtained'],
+            'applicant_transaction_id' => $request['applicant-transaction-id'],
+            'bar_code' => rand(1000000000, 9999999999),
+            'serial_no' => 'R50' . rand(100, 999),
+            'application_no' => rand(1000000000, 9999999999),
+            'password' => $this->generateStrongPassword(8),
+            'enrollment_no' => 'R1' . rand(10000000, 99999999),
+            'old_class_twschoolinstitution' => $request['old-class-twschoolinstitution'],
+            'old_class_twboardorcouncil' => $request['old-class-twboardorcouncil'],
+            'old_class_twfullmarks' => $request['old-class-twfullmarks'],
+            'old_class_twmarksobtained' => $request['old-class-twmarksobtained'],
+        ];
+
+        if ($request->hasFile('old-profile-img')) {
+            $matchData['old_profile_img'] = $request->file('old-profile-img')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('old-aadhaar-img')) {
+            $matchData['old_aadhaar_img'] = $request->file('old-aadhaar-img')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('old-class-tensupporteddocument')) {
+            $matchData['old_class_tensupporteddocument'] = $request->file('old-class-tensupporteddocument')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('old-class-professionalsupporteddocument')) {
+            $matchData['old_class_professionalsupporteddocument'] = $request->file('old-class-professionalsupporteddocument')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('applicant-transaction-supported-document')) {
+            $matchData['applicant_transaction_supported_document'] = $request->file('applicant-transaction-supported-document')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('applicant-transaction-supported-document-offline')) {
+            $matchData['applicant_transaction_supported_document_offline'] = $request->file('applicant-transaction-supported-document-offline')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('old-class-twsupporteddocument')) {
+            $matchData['old_class_twsupporteddocument'] = $request->file('old-class-twsupporteddocument')->store('studentdetails', 'public');
+        }
+
+        $result = OldStudentfromNew::create($matchData);
+        if ($result) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Student Data Successfully Added',
+            ]);
+        } else {
+            return response()->json([
+                'status' => 500,
+                'message' => 'Something went wrong!',
+            ]);
+        }
+    }
 }

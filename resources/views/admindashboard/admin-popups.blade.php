@@ -200,19 +200,48 @@
       </div>
       <div class="modal-body">
         <form>
+          @csrf
           <div class="mb-3">
-            <label for="exampleInputEmail1" class="form-label">Email address</label>
-            <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+            <label for="syllabus-department" class="form-label text-capitalize main-font fze">department</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-department" name="syllabus-department">
           </div>
           <div class="mb-3">
-            <label for="exampleInputPassword1" class="form-label">Password</label>
-            <input type="password" class="form-control" id="exampleInputPassword1">
+            <label for="syllabus-course" class="form-label text-capitalize main-font fze">course</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-course" name="syllabus-course">
           </div>
-          <div class="mb-3 form-check">
-            <input type="checkbox" class="form-check-input" id="exampleCheck1">
-            <label class="form-check-label" for="exampleCheck1">Check me out</label>
+          <div class="mb-3">
+            <label for="syllabus-year" class="form-label text-capitalize main-font fze">year</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-year" name="syllabus-year">
           </div>
-          <button type="submit" class="btn btn-primary">Submit</button>
+          <div class="mb-3">
+            <label for="syllabus-semester" class="form-label text-capitalize main-font fze">semester</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-semester" name="syllabus-semester">
+          </div>
+          <div class="mb-3">
+            <label for="syllabus-subject" class="form-label text-capitalize main-font fze">subject</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-subject" name="syllabus-subject">
+          </div>
+          <div class="mb-3">
+            <label for="syllabus-tmmarks" class="form-label text-capitalize main-font fze">theory maximum marks</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-tmmarks" name="syllabus-tmmarks">
+          </div>
+          <div class="mb-3">
+            <label for="syllabus-tmhours" class="form-label text-capitalize main-font fze">theory maximum hours</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-tmhours" name="syllabus-tmhours">
+          </div>
+          <div class="mb-3">
+            <label for="syllabus-pmmarks" class="form-label text-capitalize main-font fze">practical maximum marks</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-pmmarks" name="syllabus-pmmarks">
+          </div>
+          <div class="mb-3">
+            <label for="syllabus-pmhours" class="form-label text-capitalize main-font fze">practical maximum hours</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="syllabus-pmhours" name="syllabus-pmhours">
+          </div>
+          <div class="mb-3">
+            <label for="syllabus-topic" class="form-label text-capitalize main-font fze">topic</label>
+            <textarea name="syllabus-topic" id="syllabus-topic" class="form-label text-capitalize main-font fze" style="height: 100px;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-success px-4 py-2 fze shadow-none border-0">Submit</button>
         </form>
       </div>
     </div>

@@ -2792,5 +2792,19 @@
             });
         });
 
+        $(this).on('click', '.edit-syllabus-content', function(){
+            let id = $(this).data('id');
+            let department = $(this).closest('tr').find('td').eq(0).text();
+            let course = $(this).closest('tr').find('td').eq(1).text();
+            let year = $(this).closest('tr').find('td').eq(2).text();
+            let semester = $(this).closest('tr').find('td').eq(3).text();
+            let subject = $(this).closest('tr').find('td').eq(4).text();
+            let tmmarks = $(this).closest('tr').find('td').eq(5).text();
+            let tmmhrs = $(this).closest('tr').find('td').eq(6).text();
+            let pmmarks = $(this).closest('tr').find('td').eq(7).text();
+            let pmhrs = $(this).closest('tr').find('td').eq(8).text();
+            let description = $(this).closest('tr').find('td').eq(9).text();
+        });
+
     });
 </script>

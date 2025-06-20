@@ -185,7 +185,6 @@
                                                         $totalTheoryMarks += $value->theory_marks;
                                                         $totalPracticalMarks += $value->practical_marks;
                                                         $totalMaxMarks += $value->theory_max_marks + $value->practical_max_marks;
-                                                        $totalpracticalpresentMarks += 0;
                                                         $coursename = $value->old_course;
                                                         @endphp
                                                         <tr>

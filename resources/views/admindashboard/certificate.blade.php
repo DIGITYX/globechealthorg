@@ -103,7 +103,7 @@
 
     <div style="height: 800px;">
         <div style="background-position: center;max-width: 297mm;min-width:297mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg" id="printabledownloadArea">
-            <div style="background-image: url('/public/assets/images/certificate.jpg'); background-position: center;background-size: 100% 100%;max-height:790px;min-height: 790px;max-width: 297mm;min-width:297mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg">
+            <div style="background-image: url('/public/assets/images/certificate.jpg'); background-position: center;background-size: 100% 100%;max-height:790px;min-height: 790px;max-width: 297mm;min-width:297mm; border-collapse:collapse;margin: 0px auto;font-weight:400; padding: 45px;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg">
                 <div style="display: flex; justify-content: space-between;">
 
                 </div>
@@ -111,7 +111,7 @@
                     <div>
                         <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="" style="max-height: 100px;">
                     </div>
-                    <div style="margin-left: 40px;">
+                    <div style="margin-left: 40px; margin-top: -20px;">
                         <h1 class="font fs-3 fw-bold" style="margin-bottom: 0px; color: #7A0202;">GLOBE ALLIED</h1>
                         <div>
                             <h1 class="font fs-3 fw-bold" style="background-color: #f59b29; color: #7A0202; padding: 5px 15px; border-radius: 25px;">HEALTHCARE SKILL
@@ -126,7 +126,7 @@
                     </div>
                 </div>
                 <div>
-                    <h2 style="color: #7A0202; font-size: 80px; margin-top: -40px; font-family: serif; margin-bottom: 0px;">CERTIFICATE</h2>
+                    <h2 style="color: #7A0202; font-size: 65px; margin-top: -40px; font-family: serif; margin-bottom: 0px;">CERTIFICATE</h2>
                     <h1 style="color: #7A0202; font-size: 25px; margin-top: -20px; margin-bottom: -1px; font-family: serif;">OF COMPLETION</h1>
 
                     <img src="{{ asset('assets/images/logo2.webp') }}" alt="name" style="max-height: 30px;">

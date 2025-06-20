@@ -16,5 +16,6 @@ class StudentAcademicPgDetails extends Model
         'professionalfullmarks',
         'professionalmarksobtained',
         'professionalsupporteddocument',
+        'student_enrollment_no_two'
     ];
 }

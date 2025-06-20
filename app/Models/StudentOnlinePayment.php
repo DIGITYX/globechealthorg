@@ -13,5 +13,6 @@ class StudentOnlinePayment extends Model
     protected $fillable = [
         'online-tr-id',
         'online-tr-supported-document',
+        'student_enrollment_no_three',
     ];
 }

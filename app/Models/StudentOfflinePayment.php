@@ -12,5 +12,6 @@ class StudentOfflinePayment extends Model
     public $timestamps = false;
     protected $fillable = [
         'supported-document',
+        'student_enrollment_no_four'
     ];
 }

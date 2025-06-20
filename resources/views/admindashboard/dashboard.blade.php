@@ -941,6 +941,7 @@
                                                                             <div class="card-body">
                                                                                 <form id="applicant-payment-online" enctype="multipart/form-data">
                                                                                     @csrf
+                                                                                    <input type="hidden" name="student_enrollment_no_three" id="student-enrollment-no-three">
                                                                                     <div class="applicant-transaction-online-show-result"></div>
                                                                                     <div class="mb-3">
                                                                                         <label for="applicant-transaction-id" class="form-label text-capitalize fze main-font">transaction id</label>
@@ -958,6 +959,7 @@
                                                                             <div class="card-body">
                                                                                 <form id="applicant-payment-offline" enctype="multipart/form-data">
                                                                                     @csrf
+                                                                                    <input type="hidden" name="student_enrollment_no_four" id="student-enrollment-no-four">
                                                                                     <div class="applicant-payment-offline-show-result"></div>
                                                                                     <label for="applicant-transaction-supported-document-offline" class="form-label text-capitalize fze main-font">supported document</label>
                                                                                     <input type="file" class="form-control" id="applicant-transaction-supported-document-offline" name="applicant-transaction-supported-document-offline">

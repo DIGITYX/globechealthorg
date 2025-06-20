@@ -20,6 +20,7 @@ use App\Models\OnlineApplication;
 use App\Models\PlacementpartnerContent;
 use App\Models\studentacademicdetails;
 use App\Models\StudentAcademicPgDetails;
+use App\Models\StudentOfflinePayment;
 use App\Models\StudentOnlinePayment;
 use App\Models\StudentPersonalDetails;
 use App\Models\Syllabus;
@@ -952,6 +953,7 @@ class AdminController extends Controller
                 'applicant-class-professionalfullmarks' => 'required|numeric',
                 'applicant-class-professionalmarksobtained' => 'required|numeric',
                 'applicant-class-professionalsupporteddocument' => 'required|mimes:png,jpg,jpeg,pdf|max:300',
+                'student_enrollment_no_two' => 'required',
             ],
             [
                 'applicant-class-professionalinstitution.required' => 'Please enter student 10th institution name.',
@@ -965,6 +967,7 @@ class AdminController extends Controller
                 'applicant-class-professionalsupporteddocument.required' => 'Please attached student 10th supported document.',
                 'applicant-class-professionalsupporteddocument.mimes' => 'Attached document should be in png, jpg, jpeg, pdf format.',
                 'applicant-class-professionalsupporteddocument.max' => 'Attached document size should not be more than 300 KB.',
+                'student_enrollment_no_two.required' => 'Please fillup the personal details first..',
             ]
         );
 
@@ -973,6 +976,7 @@ class AdminController extends Controller
             'professionalboard' => $getData['applicant-class-professionalboard'],
             'professionalfullmarks' => $getData['applicant-class-professionalfullmarks'],
             'professionalmarksobtained' => $getData['applicant-class-professionalmarksobtained'],
+            'student_enrollment_no_two' => $getData['student_enrollment_no_two'],
         ];
 
         if ($request->hasFile('applicant-class-professionalsupporteddocument')) {
@@ -992,6 +996,7 @@ class AdminController extends Controller
             [
                 'applicant-transaction-id' => 'required|min:2',
                 'applicant-transaction-supported-document' => 'required|mimes:png,jpg,jpeg,pdf|max:300',
+                'student_enrollment_no_three' => 'required',
             ],
             [
                 'applicant-transaction-id.required' => 'Please enter transaction id.',
@@ -999,11 +1004,13 @@ class AdminController extends Controller
                 'applicant-transaction-supported-document.required' => 'Please attached supported document.',
                 'applicant-transaction-supported-document.mimes' => 'Attached document should be in png, jpg, jpeg, pdf format.',
                 'applicant-transaction-supported-document.max' => 'Attached document size should not be more than 300 KB.',
+                'student_enrollment_no_three.required' => 'Please fillup the personal details first..',
             ]
         );
 
         $matchData = [
             'online-tr-id' => $getData['applicant-transaction-id'],
+            'student_enrollment_no_three' => $getData['student_enrollment_no_three'],
         ];
 
         if ($request->hasFile('applicant-transaction-supported-document')) {
@@ -1022,19 +1029,25 @@ class AdminController extends Controller
         $getData = $request->validate(
             [
                 'applicant-transaction-supported-document-offline' => 'required|mimes:png,jpg,jpeg,pdf|max:300',
+                'student_enrollment_no_four' => 'required',
             ],
             [
                 'applicant-transaction-supported-document-offline.required' => 'Please attached supported document.',
                 'applicant-transaction-supported-document-offline.mimes' => 'Attached document should be in png, jpg, jpeg, pdf format.',
                 'applicant-transaction-supported-document-offline.max' => 'Attached document size should not be more than 300 KB.',
+                'student_enrollment_no_four.required' => 'Please fillup the personal details first..',
             ]
         );
 
+        $matchData = [
+            'student_enrollment_no_four' => $getData['student_enrollment_no_four'],
+        ];
+
         if ($request->hasFile('applicant-transaction-supported-document-offline')) {
-            $matchData['online-tr-supported-document'] = $request->file('applicant-transaction-supported-document-offline')->store('studentpaymentdetails', 'public');
+            $matchData['supported-document'] = $request->file('applicant-transaction-supported-document-offline')->store('studentpaymentdetails', 'public');
         }
 
-        StudentOnlinePayment::create($matchData);
+        StudentOfflinePayment::create($matchData);
         return response()->json([
             'status' => 'success',
             'message' => 'Student offline payment details added successfully!'

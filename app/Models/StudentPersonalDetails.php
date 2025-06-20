@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -43,4 +44,11 @@ class StudentPersonalDetails extends Model
         'status',
         'rejected_reason'
     ];
+
+    protected function applicantfullname(): Attribute
+    {
+        return Attribute::get(
+            fn() => "{$this->applicant_first_name} {$this->applicant_last_name}"
+        );
+    }
 }

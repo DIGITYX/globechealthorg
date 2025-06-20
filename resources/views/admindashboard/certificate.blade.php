@@ -127,7 +127,7 @@
                 </div>
                 <div>
                     <h2 style="color: #7A0202; font-size: 55px; margin-top: -61px; font-family: serif; margin-bottom: 0px;">CERTIFICATE</h2>
-                    <h1 style="color: #7A0202; font-size: 25px; margin-top: -20px; margin-bottom: -1px; font-family: serif;">OF COMPLETION</h1>
+                    <h1 style="color: #7A0202; font-size: 25px; margin-top: -10px; margin-bottom: -1px; font-family: serif;">OF COMPLETION</h1>
 
                     <img src="{{ asset('assets/images/logo2.webp') }}" alt="name" style="max-height: 30px;">
                 </div>
@@ -163,7 +163,7 @@
                     </div>
 
                 </div>
-                <div style="display: flex; justify-content: space-between; padding: 0px 120px 0px 100px; margin-top: 15px;">
+                <div style="display: flex; justify-content: space-between; padding: 0px 150px 0px 120px; margin-top: 15px;">
                     <div>
                         <img src="https://quickchart.io/barcode?type=code39&text={{ $studentPersonalDetails->barcode_no }}" alt="barcode" style="height: 40px; width: 100%;">
                     </div>
@@ -171,7 +171,7 @@
                         <img src="{{ url('storage/app/public'). '/' . $sign->examination_controller }}" alt="name" style="height: 30px; text-align: center; margin-right: 100px;">
                     </div>
                 </div>
-                <div style="display: flex; justify-content: space-between; padding: 0px 120px;  margin-top: 0px; align-items: center;">
+                <div style="display: flex; justify-content: space-between; padding: 0px 140px;  margin-top: 0px; align-items: center;">
                     <div>
                         <div class="fw-bold" style="color: #7A0202;">DATE : {{ $dates->main_dateofissue }}</div>
                     </div>

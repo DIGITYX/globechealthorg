@@ -851,6 +851,9 @@ class AdminController extends Controller
             'applicant_zip' => $getData['applicant-zip'],
             'applicant_dob' => $getData['applicant-dob'],
             'institute_name' => $getData['applicant-centre'],
+            'serial_no' => rand(10000, 99999),
+            'certificate_no' => rand(10000, 99999),
+            'barcode_no' => rand(100000000000, 999999999999),
         ];
 
         if ($request->hasFile('applicant-profile-img')) {

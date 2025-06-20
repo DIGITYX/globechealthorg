@@ -119,9 +119,9 @@
                         </div>
                     </div>
                     <div style="margin-right: 18px;">
-                        <p class="col fw-bold mb-1" style="margin-top: 20px; color: #7A0202;  font-family: serif;">SL NO. </p>
+                        <p class="col fw-bold mb-1" style="margin-top: 20px; color: #7A0202;  font-family: serif;">SL NO. {{ $studentPersonalDetails->serial_no }}</p>
                         
-                        <img src="" alt="qr code" style="height: 80px; margin-left: 33px;">
+                        <img src="https://quickchart.io/qr?text=NAME: {{ $studentPersonalDetails->applicant_full_name }}, ENROLLMENT NO: {{ $studentPersonalDetails->applicant_enrollment_no }}, COURSE NAME: {{ $studentPersonalDetails->applicant_course }}" alt="qr code" style="height: 80px; margin-left: 33px;">
 
                     </div>
                 </div>
@@ -133,15 +133,15 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; padding: 0px 100px;">
                     <div>
-                        <div class="fw-bold" style="color: #7A0202;">CERTIFICATE NO : </div>
+                        <div class="fw-bold" style="color: #7A0202;">CERTIFICATE NO : {{ $studentPersonalDetails->certificate_no }}</div>
                     </div>
                     <div>
-                        <div class="fw-bold" style="color: #7A0202;">ENROLLMENT NO : </div>
+                        <div class="fw-bold" style="color: #7A0202;">ENROLLMENT NO : {{ $studentPersonalDetails->applicant_enrollment_no }}</div>
                     </div>
                 </div>
                 <div class="pt-2 fs-5" style="line-height: normal; font-family: serif;">
-                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_full_name  }}</strong><br>Son/Daughter of <strong class="text-uppercase"></strong><br>has passed <strong class="text-uppercase"></strong><br>in
-                        <strong class="text-uppercase"></strong> Examination bearing Enrollment no. <strong class="text-uppercase"></strong><br>He/She completed all requirements and criteria for
+                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_full_name  }}</strong><br>Son/Daughter of <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_father_name }}</strong><br>has passed <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_course }}</strong><br>in
+                        <strong class="text-uppercase">date asbe</strong> Examination bearing Enrollment no. <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_enrollment_no }}</strong><br>He/She completed all requirements and criteria for
                         the said certification <br>through examination. <br>His/Her conduct as per our official record is
                         satisfactory.
                     </p>

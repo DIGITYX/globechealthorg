@@ -81,6 +81,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('old-student-admission', 'OldStudentAdmission')->name('old-student-admission');
         Route::get('certificate/{enrollmentno}', 'certificate')->name('certificate-view');
         Route::get('edit-old-marksheet/{enrollmentno}', 'EditOldMarksheet')->name('old-marksheet-edit');
+        Route::post('entry-old-marksheet-data', 'OldMarksheetEntry')->name('old-marksheet-submit');
     });
 });
 

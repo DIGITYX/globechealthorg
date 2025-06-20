@@ -38,7 +38,7 @@ class OldMarksheetSubmit extends Model
     protected function examHeldDate(): Attribute
     {
         return Attribute::get(
-            fn($value) => $value ? Carbon::parse($value)->format('M-Y') : null
+            fn($value) => $value ? Carbon::parse($value)->format('m-Y') : null
         );
     }
 

@@ -171,6 +171,10 @@
             {
                 nav: '.nav-new-old-students-marks-entry',
                 view: '.nav-new-old-students-marks-entry-view'
+            },
+            {
+                nav: '.nav-new-old-students-old-download',
+                view: '.nav-new-old-students-old-download-view'
             }
         ];
         navItems.forEach(item => {

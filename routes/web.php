@@ -82,6 +82,10 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('certificate/{enrollmentno}', 'certificate')->name('certificate-view');
         Route::get('edit-old-marksheet/{enrollmentno}', 'EditOldMarksheet')->name('old-marksheet-edit');
         Route::post('entry-old-marksheet-data', 'OldMarksheetEntry')->name('old-marksheet-submit');
+        Route::get('old-marksheet/{enrollmentno}', 'Oldmarksheet')->name('old-marksheet-show');
+        Route::get('old-marksheet/{enrollmentno}/2', 'Oldmarksheetsecond')->name('old-marksheet-show-second');
+        Route::get('old-marksheet/{enrollmentno}/3', 'Oldmarksheetthird')->name('old-marksheet-show-third');
+        Route::get('old-marksheet/{enrollmentno}/4', 'Oldmarksheetfourth')->name('old-marksheet-show-fourth');
     });
 });
 

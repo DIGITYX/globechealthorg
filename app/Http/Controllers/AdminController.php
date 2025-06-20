@@ -2083,4 +2083,57 @@ class AdminController extends Controller
 
         return redirect()->back()->with('success', 'Marks saved successfully!');
     }
+
+    public function Oldmarksheet($enrollmentno)
+    {
+        $students = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $studentsprofile = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
+        $groupedByYear = $students->groupBy('syllabus_year');
+        $course = CreateCourse::where('academic_course_name', $studentsprofile->old_course)->first();
+        $student = $students->first();
+        $sign = AddSign::first();
+        return view('admindashboard.old-marksheet', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+    }
+
+    public function Oldmarksheetsecond($enrollmentno)
+    {
+        $students = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $studentsprofile = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
+        if (!$studentsprofile) {
+            $studentsprofile = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->first();
+        }
+        $groupedByYear = $students->groupBy('syllabus_year');
+        $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
+        $student = $students->first();
+        $sign = AddSign::first();
+        return view('admindashboard.marksheet-second-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+    }
+
+    public function Oldmarksheetthird($enrollmentno)
+    {
+        $students = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $studentsprofile = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
+        if (!$studentsprofile) {
+            $studentsprofile = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->first();
+        }
+        $groupedByYear = $students->groupBy('syllabus_year');
+        $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
+        $student = $students->first();
+        $sign = AddSign::first();
+        return view('admindashboard.marksheet-third-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+    }
+
+    public function Oldmarksheetfourth($enrollmentno)
+    {
+        $students = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $studentsprofile = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
+        if (!$studentsprofile) {
+            $studentsprofile = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->first();
+        }
+        $groupedByYear = $students->groupBy('syllabus_year');
+        $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
+        $student = $students->first();
+        $sign = AddSign::first();
+        return view('admindashboard.marksheet-fourth-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+    }
 }

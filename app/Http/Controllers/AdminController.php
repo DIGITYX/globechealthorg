@@ -888,6 +888,7 @@ class AdminController extends Controller
                 'applicant-class-twfullmarks' => 'required|numeric',
                 'applicant-class-twmarksobtained' => 'required|numeric',
                 'applicant-class-twsupporteddocument' => 'required|mimes:png,jpg,jpeg,pdf|max:300',
+                'student_enrollment_no_one' => 'required',
             ],
             [
                 'applicant-class-tenschoolorinstitution.required' => 'Please enter student 10th institution name.',
@@ -911,6 +912,7 @@ class AdminController extends Controller
                 'applicant-class-twmarksobtained.numeric' => 'Student 12th marks obtained should be numeric.',
                 'applicant-class-twsupporteddocument.required' => 'Please attach student 12th supported document.',
                 'applicant-class-twsupporteddocument.mimes' => 'Attached document should be in png, jpg, jpeg, pdf format.',
+                'student_enrollment_no_one.required' => 'Please fillup the personal details first.',
             ]
         );
 
@@ -923,6 +925,7 @@ class AdminController extends Controller
             'class-tw-board-council' => $getData['applicant-class-twboardorcouncil'],
             'class-tw-full-marks' => $getData['applicant-class-twfullmarks'],
             'class-tw-marks-obtained' => $getData['applicant-class-twmarksobtained'],
+            'student_enrollment_no_one' => $getData['student_enrollment_no_one'],
         ];
 
         if ($request->hasFile('applicant-class-tensupporteddocument')) {

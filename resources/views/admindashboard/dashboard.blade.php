@@ -794,7 +794,7 @@
                                                                 <div class="row align-items-baseline">
                                                                     <form id="academic-basic-details-form-view" class="p-2 border rounded-2" enctype="multipart/form-data">
                                                                         @csrf
-                                                                        <input type="hidden" name="student_enrollment_no" id="student-enrollment-no">
+                                                                        <input type="hidden" name="student_enrollment_no_one" id="student-enrollment-no">
                                                                         <div class="row align-items-baseline">
                                                                             <div class="academic-basic-details-form-view-result"></div>
                                                                             <div class="col-md-6 pe-1">
@@ -872,7 +872,7 @@
                                                                     </form>
                                                                     <form id="academic-pg-details-form-view" class="p-2 border rounded-2" enctype="multipart/form-data">
                                                                         @csrf
-                                                                        <input type="hidden" name="student_enrollment_no" id="student-enrollment-no-two">
+                                                                        <input type="hidden" name="student_enrollment_no_two" id="student-enrollment-no-two">
                                                                         <div class="academic-pg-details-form-view-result"></div>
                                                                         <div class="col-md-12 mt-2">
                                                                             <button type="button" class="btn w-100 py-2 border shadow-none text-capitalize fze main-font d-flex justify-content-between align-items-center professional-course">

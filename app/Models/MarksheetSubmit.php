@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -32,4 +34,32 @@ class MarksheetSubmit extends Model
         'serial_no',
         'bar_code',
     ];
+
+    protected function examHeldDate(): Attribute
+    {
+        return Attribute::get(
+            fn($value) => $value ? Carbon::parse($value)->format('d-m-Y') : null
+        );
+    }
+
+    protected function dateOfIssue(): Attribute
+    {
+        return Attribute::get(
+            fn($value) => $value ? Carbon::parse($value)->format('d-m-Y') : null
+        );
+    }
+
+    protected function mainDateofissue(): Attribute
+    {
+        return Attribute::get(
+            fn($value) => $value ? Carbon::parse($value)->format('d-m-Y') : null
+        );
+    }
+
+    protected function mainExamheld(): Attribute
+    {
+        return Attribute::get(
+            fn($value) => $value ? Carbon::parse($value)->format('d-m-Y') : null
+        );
+    }
 }

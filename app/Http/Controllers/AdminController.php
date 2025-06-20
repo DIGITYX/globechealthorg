@@ -1993,7 +1993,7 @@ class AdminController extends Controller
 
     public function EditOldMarksheet(string $enrollmentno)
     {
-        $previousResult = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $previousResult = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
         $data = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
         $courses = Syllabus::where('course', $data->old_course)
             ->orderBy('year')

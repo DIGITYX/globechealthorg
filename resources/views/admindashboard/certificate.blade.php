@@ -1,0 +1,204 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="icon" href="http://rahsc-india.org/assets/img/logo/favicons/1673442385rahsc-fab11.png" type="image/x-icon">
+    <title>Student Certificate</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <style type="text/css">
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin-left: 0px;
+                margin-right: 0px;
+                margin-top: 0px;
+                margin-bottom: 0px;
+                margin: 0;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .bg {
+                visibility: visible;
+                /* The image used */
+                background-image: url("");
+                /* Full height */
+                height: 100%;
+                /* Center and scale the image nicely */
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+
+                /* Position the printed content in each corner  */
+                .print-area {
+                    position: absolute;
+                    width: 50%;
+                    height: 50%;
+                }
+
+                .top-left {
+                    top: 0;
+                    left: 0;
+                }
+
+                .top-right {
+                    top: 0;
+                    right: 0;
+                }
+
+                .bottom-left {
+                    bottom: 0;
+                    left: 0;
+                }
+
+                .bottom-right {
+                    bottom: 0;
+                    right: 0;
+                }
+
+                .font {
+                    font-family: "Montserrat", sans-serif;
+                    font-optical-sizing: auto;
+                    /* font-weight: 400; */
+                    font-style: normal;
+                }
+            }
+        }
+    </style>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
+    </script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
+
+    <script type="text/javascript">
+        function downloadimage(name) {
+            var container = document.getElementById("printabledownloadArea"); /* full page */
+            html2canvas(container, {
+                allowTaint: true,
+                scale: 4
+            }).then(function(canvas) {
+
+                var link = document.createElement("a");
+                document.body.appendChild(link);
+                link.download = name + ".jpg";
+                link.href = canvas.toDataURL('image/jpeg', 1.0);
+                link.target = '_blank';
+                link.click();
+            });
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <div style="height: 800px;">
+        <div style="background-position: center;max-width: 297mm;min-width:297mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg" id="printabledownloadArea">
+            <div style="background-image:url(); background-position: center;background-size: 100% 100%;max-height:790px;min-height: 790px;max-width: 297mm;min-width:297mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg">
+                <div style="display: flex; justify-content: space-between;">
+
+                </div>
+                <div style="display: flex;justify-content: space-between; align-items: center; padding: 0px 80px; margin-top: 55px;">
+                    <div>
+                        <img src="" alt="logo" class="" style="max-height: 100px;">
+                    </div>
+                    <div style="margin-left: 40px;">
+                        <h1 class="font fs-3 fw-bold" style="margin-bottom: 0px; color: #7A0202;">GLOBE ALLIED</h1>
+                        <div>
+                            <h1 class="font fs-3 fw-bold" style="background-color: #f59b29; color: #7A0202; padding: 5px 15px; border-radius: 25px;">HEALTHCARE SKILL
+                                COUNCIL</h1>
+                        </div>
+                    </div>
+                    <div style="margin-right: 18px;">
+                        <p class="col fw-bold mb-1" style="margin-top: 20px; color: #7A0202;  font-family: serif;">SL NO. </p>
+                        
+                        <img src="" alt="qr code" style="height: 80px; margin-left: 33px;">
+
+                    </div>
+                </div>
+                <div>
+                    <h2 style="color: #7A0202; font-size: 80px; margin-top: -40px; font-family: serif; margin-bottom: 0px;">CERTIFICATE</h2>
+                    <h1 style="color: #7A0202; font-size: 25px; margin-top: -20px; margin-bottom: -1px; font-family: serif;">OF COMPLETION</h1>
+
+                    <img src="" alt="name" style="max-height: 30px;">
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 0px 100px;">
+                    <div>
+                        <div class="fw-bold" style="color: #7A0202;">CERTIFICATE NO : </div>
+                    </div>
+                    <div>
+                        <div class="fw-bold" style="color: #7A0202;">ENROLLMENT NO : </div>
+                    </div>
+                </div>
+                <div class="pt-2 fs-5" style="line-height: normal; font-family: serif;">
+                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase"></strong><br>Son/Daughter of <strong class="text-uppercase"></strong><br>has passed <strong class="text-uppercase"></strong><br>in
+                        <strong class="text-uppercase"></strong> Examination bearing Enrollment no. <strong class="text-uppercase"></strong><br>He/She completed all requirements and criteria for
+                        the said certification <br>through examination. <br>His/Her conduct as per our official record is
+                        satisfactory.
+                    </p>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 0px 100px;">
+                    <div>
+                        <div class="fw-bold" style="color: #7A0202;">NOTE :</div>
+                    </div>
+                    <div>
+
+                    </div>
+                </div>
+                <div class="font" style=" font-family: serif; line-height: normal; width: 70%;">
+                    <div>
+                        <p style="color: #7A0202; margin: 0px;">1. The Advanced Diploma/Diploma/Certificate is only valid, if presented with the statement of marks.
+                        </p>
+                        <p style="color: #7A0202; margin: 0px;">2. Employers are requested/advised to obtain a verified photocopy of the Advanced Diploma, Diploma, or Certificate from the Council Head Office. Until the Council Head Office has verified the document, employers are requested/advised not to appoint or consider the individual for any position.
+                        </p>
+                    </div>
+
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 0px 100px 0px 87px; margin-top: 30px;">
+                    <div>
+                        <img src="" alt="barcode" style="height: 40px; width: 100%;">
+                    </div>
+                    <div>
+                        <img src="" alt="name" style="height: 30px; text-align: center; margin-right: 100px;">
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 0px 100px;  margin-top: 0px; align-items: center;">
+                    <div>
+                        <div class="fw-bold" style="color: #7A0202;">DATE : </div>
+                    </div>
+                    <div>
+                        <div class="col fw-bold" style="color: #7A0202;">Director (Academic)<br>Globe Allied Healthcare Skill Council</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</body>
+
+<center style="display: flex; justify-content: center;">
+    <form>
+        <button onclick="printDiv('printabledownloadArea')">Print </button>
+    </form>
+    <button id="download" onclick="downloadimage('ABC');">Download </button>
+</center>
+<script type="text/javascript">
+    function printDiv(divName) {
+        var printContents = document.getElementById(divName).innerHTML;
+        var originalContents = document.body.innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+    }
+</script>
+
+</html>

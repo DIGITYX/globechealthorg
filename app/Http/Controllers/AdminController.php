@@ -1958,12 +1958,8 @@ class AdminController extends Controller
     public function certificate($enrollmentno)
     {
         $studentDetails = MarksheetSubmit::where('enrollment_no', $enrollmentno)->first();
-        if ($studentDetails) {
-            return view('admindashboard.certificate')->with('error', 'Marks not submitted yet!');
-        }
-
         $studentPersonalDetails = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
 
-        return view('admindashboard.certificate', compact('studentPersonalDetails'));
+        return view('admindashboard.certificate', compact('studentDetails', 'studentPersonalDetails'));
     }
 }

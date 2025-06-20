@@ -42,7 +42,10 @@ class StudentPersonalDetails extends Model
         'applicant_aadhaar',
         'institute_name',
         'status',
-        'rejected_reason'
+        'rejected_reason',
+        'serial_no',
+        'certificate_no',
+        'barcode_no'
     ];
 
     protected function applicantFullName(): Attribute

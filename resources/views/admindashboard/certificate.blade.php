@@ -121,7 +121,7 @@
                     <div style="margin-right: 18px;">
                         <p class="col fw-bold mb-1" style="margin-top: 20px; color: #7A0202;  font-family: serif;">SL NO. {{ $studentPersonalDetails->serial_no }}</p>
 
-                        <img src="https://quickchart.io/qr?text=NAME: {{ $studentPersonalDetails->applicant_full_name }}, ENROLLMENT NO: {{ $studentPersonalDetails->applicant_enrollment_no }}, COURSE NAME: {{ $studentPersonalDetails->applicant_course }}" alt="qr code" style="height: 80px; margin-left: 33px;">
+                        <img src="https://quickchart.io/qr?text=NAME: {{ $studentPersonalDetails->applicant_full_name }}, ENROLLMENT NO: {{ $studentPersonalDetails->applicant_enrollment_no }}, COURSE NAME: {{ $studentPersonalDetails->applicant_course }}" alt="qr code" style="height: 80px; margin-left: 33px; mix-blend-mode: multiply;">
 
                     </div>
                 </div>

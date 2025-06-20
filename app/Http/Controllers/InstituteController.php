@@ -560,4 +560,16 @@ class InstituteController extends Controller
             ]);
         }
     }
+
+    public function EditMarksheet(string $enrollmentno)
+    {
+        $previousResult = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $data = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
+        $courses = Syllabus::where('course', $data->old_course)
+            ->orderBy('year')
+            ->orderBy('semester')
+            ->get()
+            ->groupBy('semester');
+        return view('institute.marksheet-edit-page', compact('data', 'courses', 'previousResult'));
+    }
 }

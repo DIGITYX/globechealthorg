@@ -181,14 +181,14 @@
                                                         $coursename = $value->old_course;
                                                         @endphp
                                                         <tr>
-                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d;">{{ $loop->iteration }}</td>
                                                             <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d;">{{ $subjectcode }}</td>
                                                             <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->course_name }}</td>
                                                             <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->theory_max_marks }}</td>
                                                             <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->theory_marks }}</td>
                                                             <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->practical_max_marks }}</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->grade }}</td>
                                                             <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;"></td>
-                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;"></td>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d;"></td>
                                                         </tr>
                                                         @endforeach
                                                         <tr>

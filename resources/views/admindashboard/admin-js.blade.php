@@ -1703,7 +1703,8 @@
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                             
-                            `);
+                        `);
+                        $(document).find('#student-enrollment-no').val(response.enrollment_no);
                     }
 
                     fetchIdCard();

@@ -79,20 +79,26 @@
     </script>
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
 
-    <script type="text/javascript">
-        function downloadimage(name) {
-            var container = document.getElementById("printabledownloadArea"); /* full page */
+    <script>
+        function downloadImage() {
+            var container = document.querySelector(".card");
+            var certificateName = "{{ $studentPersonalDetails->applicant_full_name }}";
+            var a4Height = 1122;
+            var a4Width = 793;
             html2canvas(container, {
-                allowTaint: true,
-                scale: 4
+                useCORS: true,
+                width: a4Width,
+                height: a4Height,
+                x: 0,
+                y: 0,
+                scale: 3
             }).then(function(canvas) {
-
                 var link = document.createElement("a");
-                document.body.appendChild(link);
-                link.download = name + ".jpg";
+                link.download = certificateName + ".jpg";
                 link.href = canvas.toDataURL('image/jpeg', 1.0);
-                link.target = '_blank';
                 link.click();
+            }).catch(function(error) {
+                console.error("Error capturing the image: ", error);
             });
         }
     </script>
@@ -189,7 +195,7 @@
     <form>
         <button onclick="printDiv('printabledownloadArea')">Print </button>
     </form>
-    <button id="download" onclick="downloadimage('ABC');">Download </button>
+    <button id="download" onclick="downloadImage();">Download </button>
 </center>
 <script type="text/javascript">
     function printDiv(divName) {

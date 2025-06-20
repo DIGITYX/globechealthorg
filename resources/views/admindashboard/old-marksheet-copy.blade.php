@@ -5,7 +5,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="http://rahsc-india.org/assets/img/logo/favicons/1673442385rahsc-fab11.png" type="image/x-icon">
+    <link rel="icon" href="{{ asset('assets/images/old-logo.webp') }}" type="image/x-icon">
     <title>Old Marksheet</title>
 
     <style type="text/css">

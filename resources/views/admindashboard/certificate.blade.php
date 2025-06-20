@@ -107,7 +107,7 @@
                 <div style="display: flex; justify-content: space-between;">
 
                 </div>
-                <div style="display: flex;justify-content: space-between; align-items: center; padding: 0px 80px; margin-top: 55px;">
+                <div style="display: flex;justify-content: space-between; align-items: center; padding: 0px 90px; margin-top: 40px;">
                     <div>
                         <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="" style="max-height: 100px;">
                     </div>

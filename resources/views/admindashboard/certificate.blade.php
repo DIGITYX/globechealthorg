@@ -109,7 +109,7 @@
                 </div>
                 <div style="display: flex;justify-content: space-between; align-items: center; padding: 0px 80px; margin-top: 55px;">
                     <div>
-                        <img src="" alt="logo" class="" style="max-height: 100px;">
+                        <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="" style="max-height: 100px;">
                     </div>
                     <div style="margin-left: 40px;">
                         <h1 class="font fs-3 fw-bold" style="margin-bottom: 0px; color: #7A0202;">GLOBE ALLIED</h1>

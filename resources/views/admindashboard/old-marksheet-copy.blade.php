@@ -85,6 +85,15 @@
                                                         </td>
                                                     </tr>
                                                 </table>
+                                                @php
+                                                $firstYear = $groupedByYear->first();
+                                                $firstYearExamDate = optional($firstYear->first())->exam_held_date;
+                                                $firstYearIssueDate = optional($firstYear->first())->date_of_issue;
+                                                $firstYearSemester = optional($firstYear->first())->syllabus_year;
+                                                $totalTheoryMarks = 0;
+                                                $totalPracticalMarks = 0;
+                                                $subjectcode = $course->academic_course_short_name;
+                                                @endphp
                                                 <table width="100%" cellpadding="0" cellspacing="0" align="center" style="margin-top: 10px;">
                                                     <tbody>
                                                         <tr style="width: 100%;">
@@ -93,7 +102,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr style="width: 100%;">
-                                                            <td style=" text-align:center; text-transform:uppercase; color:#9a2d2d; font-weight:bold; font-size:22px;"></td>
+                                                            <td style=" text-align:center; text-transform:uppercase; color:#9a2d2d; font-weight:bold; font-size:22px;">{{ $firstYearSemester }}</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>

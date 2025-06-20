@@ -167,6 +167,10 @@
             {
                 nav: '.nav-new-old-students',
                 view: '.nav-new-old-students-view'
+            },
+            {
+                nav: '.nav-new-old-students-marks-entry',
+                view: '.nav-new-old-students-marks-entry-view'
             }
         ];
         navItems.forEach(item => {

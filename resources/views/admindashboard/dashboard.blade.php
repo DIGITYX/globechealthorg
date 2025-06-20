@@ -992,6 +992,7 @@
                                     <x-old-student-view :old-studentsview="$oldstudents" />
                                     <x-old-student-addmission :department-view="$allDepartments" :institute-view="$institutesdata" />
                                     <x-new-old-students-view :newold-studentsview="$newoldStudents" />
+                                    <x-new-old-students-marks-entry :newold-studentsview="$newoldStudents" />
                                 </div>
                             </div>
                         </div>

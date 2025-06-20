@@ -45,6 +45,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-students">old students view - old</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-students-admission">old students admission</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-new-old-students">old students view - new</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-new-old-students-marks-entry">old students marks entry</li>
         </ul>
     </div>
 

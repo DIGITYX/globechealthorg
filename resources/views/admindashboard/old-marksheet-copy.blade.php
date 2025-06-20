@@ -102,7 +102,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr style="width: 100%;">
-                                                            <td style=" text-align:center; text-transform:uppercase; color:#9a2d2d; font-weight:bold; font-size:22px;">{{ $firstYearSemester }} examination, {{  $student->main_examheld }}</td>
+                                                            <td style=" text-align:center; text-transform:uppercase; color:#9a2d2d; font-weight:bold; font-size:22px;">{{ $firstYearSemester }} examination, {{  $student->exam_held_date }}</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>

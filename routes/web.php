@@ -80,6 +80,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::patch('admin-password-save', 'AdminPasswordSave')->name('admin-password-save');
         Route::post('old-student-admission', 'OldStudentAdmission')->name('old-student-admission');
         Route::get('certificate/{enrollmentno}', 'certificate')->name('certificate-view');
+        Route::get('edit-old-marksheet/{enrollmentno}', 'EditOldMarksheet')->name('old-marksheet-edit');
     });
 });
 
@@ -136,7 +137,6 @@ Route::middleware('auth:center')->group(function () {
         Route::get('marksheet-institute/{enrollmentno}/4', 'Institutemarksheetfourth')->name('marksheet-show-fourth-Institute');
         Route::post('instituteentry-marksheet-data', 'InstituteMarksheetEntry')->name('marksheet-submit-institute');
         Route::post('institute-old-student-admission', 'InstituteOldStudentAdmission')->name('institute-old-student-admission');
-        Route::get('edit-old-marksheet/{enrollmentno}', 'EditOldMarksheet')->name('old-marksheet-edit');
     });
 });
 

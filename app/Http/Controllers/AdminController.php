@@ -1981,12 +1981,24 @@ class AdminController extends Controller
     {
         $studentDetails = MarksheetSubmit::where('enrollment_no', $enrollmentno)->first();
         $studentPersonalDetails = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
-        if(!$studentPersonalDetails){
+        if (!$studentPersonalDetails) {
             $studentPersonalDetails = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->first();
         }
         $sign = AddSign::first();
         $dates = MarksheetSubmit::where('enrollment_no', $enrollmentno)->first();
 
         return view('admindashboard.certificate', compact('studentDetails', 'studentPersonalDetails', 'sign', 'dates'));
+    }
+
+    public function EditOldMarksheet(string $enrollmentno)
+    {
+        $previousResult = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $data = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
+        $courses = Syllabus::where('course', $data->old_course)
+            ->orderBy('year')
+            ->orderBy('semester')
+            ->get()
+            ->groupBy('semester');
+        return view('institute.marksheet-edit-page', compact('data', 'courses', 'previousResult'));
     }
 }

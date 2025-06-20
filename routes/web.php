@@ -79,9 +79,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('admin-password-change', 'AdminPasschange')->name('admin-password-change');
         Route::patch('admin-password-save', 'AdminPasswordSave')->name('admin-password-save');
         Route::post('old-student-admission', 'OldStudentAdmission')->name('old-student-admission');
-        Route::get('certificate', function () {
-            return view('admindashboard.certificate');
-        })->name('certificate-view');
+        Route::get('certificate/{enrollmentno}', 'certificate')->name('certificate-view');
     });
 });
 

@@ -12,6 +12,7 @@
         @media print {
             .bg {
                 visibility: visible;
+                background-image: url("{{ asset('assets/images/background-image.webp') }}");
                 height: 100%;
                 background-position: center;
                 background-repeat: no-repeat;

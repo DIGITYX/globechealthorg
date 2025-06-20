@@ -146,7 +146,7 @@
                     </div>
                 </div>
                 <div class="pt-2 fs-5" style="line-height: normal; font-family: serif;">
-                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_full_name ?? online_applicant_name  }}</strong><br>Son/Daughter of <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_father_name ?? online_applicant_father_name }}</strong><br>has passed <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_course ?? 'online_applicant_chcourse' }}</strong><br>in
+                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_full_name ?? 'online_applicant_name'  }}</strong><br>Son/Daughter of <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_father_name ?? 'online_applicant_father_name' }}</strong><br>has passed <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_course ?? 'online_applicant_chcourse' }}</strong><br>in
                         <strong class="text-uppercase">{{ $dates->main_examheld ?? '' }}</strong> Examination bearing Enrollment no. <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_enrollment_no ?? 'online_applicant_enrollment_no' }}</strong><br>He/She completed all requirements and criteria for
                         the said certification <br>through examination. <br>His/Her conduct as per our official record is
                         satisfactory.

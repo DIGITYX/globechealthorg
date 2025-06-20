@@ -5,7 +5,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link rel="icon" href="{{ asset('assets/images/logo.png') }}" type="image/x-icon">
-    <title>Student Certificate - {{ $studentPersonalDetails->applicant_full_name ?? online_applicant_name  }}</title>
+    <title>Student Certificate - {{ $studentPersonalDetails->applicant_full_name ?? 'online_applicant_name' }}</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 
@@ -82,7 +82,7 @@
     <script>
         function downloadImage() {
             var container = document.querySelector("#printabledownloadArea");
-            var certificateName = "{{ $studentPersonalDetails->applicant_full_name ?? online_applicant_name }}";
+            var certificateName = "{{ $studentPersonalDetails->applicant_full_name ?? 'online_applicant_name' }}";
             var a4Height = 793;
             var a4Width = 1122;
             html2canvas(container, {
@@ -127,7 +127,7 @@
                     <div style="margin-right: 15px;">
                         <p class="col fw-bold mb-1" style="margin-top: 20px; color: #7A0202;  font-family: serif;">SL NO. {{ $studentPersonalDetails->serial_no ?? '' }}</p>
 
-                        <img src="https://quickchart.io/qr?text=NAME: {{ $studentPersonalDetails->applicant_full_name ?? online_applicant_name }}, ENROLLMENT NO: {{ $studentPersonalDetails->applicant_enrollment_no ?? online_applicant_enrollment_no }}, COURSE NAME: {{ $studentPersonalDetails->applicant_course ?? online_applicant_chcourse }}" alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
+                        <img src="https://quickchart.io/qr?text=NAME: {{ $studentPersonalDetails->applicant_full_name ?? 'online_applicant_name' }}, ENROLLMENT NO: {{ $studentPersonalDetails->applicant_enrollment_no ?? online_applicant_enrollment_no }}, COURSE NAME: {{ $studentPersonalDetails->applicant_course ?? online_applicant_chcourse }}" alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
 
                     </div>
                 </div>

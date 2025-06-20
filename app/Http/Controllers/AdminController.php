@@ -2041,7 +2041,7 @@ class AdminController extends Controller
                     continue;
                 }
 
-                $existing = MarksheetSubmit::where('enrollment_no', $enrollmentNo)
+                $existing = OldMarksheetSubmit::where('enrollment_no', $enrollmentNo)
                     ->where('syllabus_year', $semester)
                     ->where('subject_name', $subject)
                     ->first();

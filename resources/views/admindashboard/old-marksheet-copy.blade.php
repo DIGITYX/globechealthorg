@@ -25,7 +25,7 @@
         .bg {
             visibility: visible;
             height: 100%;
-
+            background-image: url("{{ asset('assets/images/background-image.webp') }}");
             background-position: center;
             background-repeat: no-repeat;
             background-size: cover;
@@ -195,10 +195,10 @@
                                                             <img width="35%" src="" alt="" />
                                                         </td>
                                                         <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%;">
-                                                            
+
                                                         </td>
                                                         <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%;">
-                                                            
+
                                                         </td>
                                                     </tr>
                                                 </table>

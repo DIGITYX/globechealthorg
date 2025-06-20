@@ -1962,7 +1962,7 @@ class AdminController extends Controller
             return view('admindashboard.certificate')->with('error', 'Marks not submitted yet!');
         }
 
-        $studentPersonalDetails = StudentPersonalDetails::where('enrollment_no', $enrollmentno)->first();
+        $studentPersonalDetails = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
 
         return view('admindashboard.certificate', compact('studentPersonalDetails'));
     }

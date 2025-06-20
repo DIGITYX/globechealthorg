@@ -81,7 +81,7 @@
 
     <script>
         function downloadImage() {
-            var container = document.querySelector(".card");
+            var container = document.querySelector("#printabledownloadArea");
             var certificateName = "{{ $studentPersonalDetails->applicant_full_name }}";
             var a4Height = 1122;
             var a4Width = 793;

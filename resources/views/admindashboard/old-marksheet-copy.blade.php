@@ -231,9 +231,7 @@
 
     </form>
 
-    <button id="download" onclick="downloadimage('<?php if (!empty($marksheet[0]['student_name'])) {
-                                                        echo $marksheet[0]['student_name'];
-                                                    } ?>');">Download </button>
+    <button id="download" onclick="downloadimage('abc');">Download </button>
 
 
 </center>

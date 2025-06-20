@@ -73,10 +73,10 @@
                                                 <table width="100%" cellpadding="0" cellspacing="0" align="">
                                                     <tr>
                                                         <td style="width:12%; padding-right:10px;">
-                                                            <img style=" width:100%" src="{{ asset('assets/images/old-logo.webp') }}" alt="old-logo" />
+                                                            <img style="width:100%" src="{{ asset('assets/images/old-logo.webp') }}" alt="old-logo" />
                                                         </td>
                                                         <td style="width:70%; text-align:center;">
-                                                            <img style="width:90%" src="" alt="" /><br />
+                                                            <img style="width:90%" src="{{ asset('assets/images/header-text.webp') }}" alt="header-text" /><br />
 
                                                             <h3 style="text-transform: uppercase; margin: 10px 0 0 0; color: #9a2d2d; font-weight: 800; font-size: 16px;">(AN AUTONOMOUS INSTITUTION, RECOGNIZED BY THE GOVERNMENT OF INDIA)</h3>
                                                         </td>

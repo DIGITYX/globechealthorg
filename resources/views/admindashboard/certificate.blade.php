@@ -121,12 +121,12 @@
                     <div style="margin-right: 15px;">
                         <p class="col fw-bold mb-1" style="margin-top: 20px; color: #7A0202;  font-family: serif;">SL NO. {{ $studentPersonalDetails->serial_no }}</p>
 
-                        <img src="https://quickchart.io/qr?text=NAME: {{ $studentPersonalDetails->applicant_full_name }}, ENROLLMENT NO: {{ $studentPersonalDetails->applicant_enrollment_no }}, COURSE NAME: {{ $studentPersonalDetails->applicant_course }}" alt="qr code" style="height: 100px; margin-left: 33px; mix-blend-mode: multiply;">
+                        <img src="https://quickchart.io/qr?text=NAME: {{ $studentPersonalDetails->applicant_full_name }}, ENROLLMENT NO: {{ $studentPersonalDetails->applicant_enrollment_no }}, COURSE NAME: {{ $studentPersonalDetails->applicant_course }}" alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
 
                     </div>
                 </div>
                 <div>
-                    <h2 style="color: #7A0202; font-size: 55px; margin-top: -55px; font-family: serif; margin-bottom: 0px;">CERTIFICATE</h2>
+                    <h2 style="color: #7A0202; font-size: 55px; margin-top: -61px; font-family: serif; margin-bottom: 0px;">CERTIFICATE</h2>
                     <h1 style="color: #7A0202; font-size: 25px; margin-top: -20px; margin-bottom: -1px; font-family: serif;">OF COMPLETION</h1>
 
                     <img src="{{ asset('assets/images/logo2.webp') }}" alt="name" style="max-height: 30px;">

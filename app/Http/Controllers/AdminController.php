@@ -1999,6 +1999,6 @@ class AdminController extends Controller
             ->orderBy('semester')
             ->get()
             ->groupBy('semester');
-        return view('institute.marksheet-edit-page', compact('data', 'courses', 'previousResult'));
+        return view('admindashboard.old-marksheet-edit-page', compact('data', 'courses', 'previousResult'));
     }
 }

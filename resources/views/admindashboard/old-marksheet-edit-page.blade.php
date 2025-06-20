@@ -30,7 +30,7 @@
                         <tbody>
                             <tr>
                                 <td><input type="text" class="shadow-none fze main-font form-control text-center" value="{{ $data->enrollment_no }}" id="edit-student-enrollment-no" name="edit-student-enrollment-no" readonly></td>
-                                <td><input type="text" class="form-control shadow-none fze main-font text-center" value="{{ $data->old_name }}" id="edit-student-name" name="edit-student-name" readonly></td>
+                                <td><input type="text" class="form-control shadow-none fze main-font text-center" value="{{ $data->old_name  }}" id="edit-student-name" name="edit-student-name" readonly></td>
                                 <td><input type="text" class="shadow-none fze main-font form-control text-center" value="{{ $data->old_fathername }}" id="edit-student-father-name" name="edit-student-father-name" readonly></td>
                                 <td><input type="text" class="shadow-none fze main-font form-control text-center" value="{{ $data->old_course }}" id="edit-student-course-name" name="edit-student-course-name" readonly></td>
                                 <td><input type="text" class="shadow-none fze main-font form-control text-center" value="{{ $data->old_centre }}" id="edit-student-institute-name" name="edit-student-institute-name" readonly></td>

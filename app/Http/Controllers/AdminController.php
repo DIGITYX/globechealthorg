@@ -1982,7 +1982,8 @@ class AdminController extends Controller
         $studentDetails = MarksheetSubmit::where('enrollment_no', $enrollmentno)->first();
         $studentPersonalDetails = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
         $sign = AddSign::first();
+        $dates = MarksheetSubmit::where('enrollment_no', $enrollmentno)->first();
 
-        return view('admindashboard.certificate', compact('studentDetails', 'studentPersonalDetails', 'sign'));
+        return view('admindashboard.certificate', compact('studentDetails', 'studentPersonalDetails', 'sign', 'dates'));
     }
 }

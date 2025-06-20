@@ -28,16 +28,16 @@
                             <p class="text-center mt-2 main-font" style="font-weight: 700;">{{ \Carbon\Carbon::parse($firstYearExamDate)->format('Y') - 1 }} - {{ \Carbon\Carbon::parse($firstYearExamDate)->format('Y') }}</p>
                         </div>
                         <div>
-                            <img class="student-photo" src="{{ url('storage/app/public'). '/' . $studentsprofile->applicant_profile }}" alt="student-photo">
+                            <img class="student-photo" src="{{ url('storage/app/public'). '/' . $studentsprofile->old_profile_img }}" alt="student-photo">
                         </div>
                     </div>
                     <div class="d-flex justify-content-between mt-2" style="font-size: 14px; font-family: serif; font-weight: 600">
                         <div>
-                            <p class="main-font text-capitalized">NAME : {{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}</p>
-                            <p class="main-font text-capitalized">FATHER'S/HUSBAND'S NAME : {{ $studentsprofile->applicant_father_name }}</p>
-                            <p class="main-font text-capitalized">ENROLLMENT NO. : {{ $studentsprofile->applicant_enrollment_no }}</p>
-                            <p class="main-font text-capitalized">COURSE NAME : {{ $studentsprofile->applicant_course }}</p>
-                            <p class="main-font text-capitalized">INSTITUTE/COLLEGE NAME : {{ $studentsprofile->institute_name }}</p>
+                            <p class="main-font text-capitalized">NAME : {{ $studentsprofile->old_name }}</p>
+                            <p class="main-font text-capitalized">FATHER'S/HUSBAND'S NAME : {{ $studentsprofile->old_fathername }}</p>
+                            <p class="main-font text-capitalized">ENROLLMENT NO. : {{ $studentsprofile->enrollment_no }}</p>
+                            <p class="main-font text-capitalized">COURSE NAME : {{ $studentsprofile->old_course }}</p>
+                            <p class="main-font text-capitalized">INSTITUTE/COLLEGE NAME : {{ $studentsprofile->old_centre }}</p>
                         </div>
                         <div>
                             <p class="main-font text-capitalized">YEAR/SEMESTER : {{ $firstYearSemester }}</p>
@@ -65,7 +65,7 @@
                         @php
                         $totalTheoryMarks += $value->theory_marks;
                         $totalPracticalMarks += $value->practical_marks;
-                        $coursename = $value->course_name;
+                        $coursename = $value->old_course;
                         @endphp
                         <tr>
                             <td class="main-font border-right">{{ $loop->iteration }}</td>
@@ -133,7 +133,7 @@
                         <div>
                             <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">checked by</p>
                             <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
-                                <img src="https://quickchart.io/qr?text=NAME: {{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}, COURSE NAME: {{ $coursename }}" alt="{{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name }}, ISSUEDATE: {{ $firstYearIssueDate }}" style="height: 100px; width: 100px; mix-blend-mode: multiply;">
+                                <img src="https://quickchart.io/qr?text=NAME: {{ $studentsprofile->old_name }}, COURSE NAME: {{ $coursename }}" alt="{{ $studentsprofile->old_name }}, ISSUEDATE: {{ $firstYearIssueDate }}" style="height: 100px; width: 100px; mix-blend-mode: multiply;">
                             </p>
                         </div>
                     </div>
@@ -145,7 +145,7 @@
             <div class="d-flex justify-content-center align-items-center">
                 <button class="btn text-capitalize btn-outline-primary me-2" onclick="downloadImage();">download marksheet</button>
                 @if($secondYearData && $secondYearData->count())
-                <a href="{{ route('marksheet-show-second', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" class="btn text-capitalize btn-outline-success shadow-none">next marksheet</a>
+                <a href="{{ route('old-marksheet-show-second', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" class="btn text-capitalize btn-outline-success shadow-none">next marksheet</a>
                 @endif
             </div>
         </div>

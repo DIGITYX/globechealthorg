@@ -1704,7 +1704,7 @@
                             </div>
                             
                         `);
-                        $(document).find('#student-enrollment-no, #student-enrollment-no-two #student-enrollment-no-three #student-enrollment-no-four').val(response.enrollment_no);
+                        $(document).find('#student-enrollment-no, #student-enrollment-no-two, #student-enrollment-no-three, #student-enrollment-no-four').val(response.enrollment_no);
                     }
 
                     fetchIdCard();

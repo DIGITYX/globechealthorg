@@ -89,7 +89,7 @@
                                                     <tbody>
                                                         <tr style="width: 100%;">
                                                             <td style=" text-align:center; padding:0 0 15px 0;">
-                                                                <img style=" width:100%" src="" alt="marksheet-back" />
+                                                                <img style=" width:100%" src="{{ asset('assets/images/statement.webp') }}" alt="marksheet-back" />
                                                             </td>
                                                         </tr>
                                                         <tr style="width: 100%;">

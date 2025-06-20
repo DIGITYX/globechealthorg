@@ -102,7 +102,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr style="width: 100%;">
-                                                            <td style=" text-align:center; text-transform:uppercase; color:#9a2d2d; font-weight:bold; font-size:22px;">{{ $firstYearSemester }} examination, {{  $student->exam_held_date }}</td>
+                                                            <td style=" text-align:center; text-transform:uppercase; color:#9a2d2d; font-weight:bold; font-size:22px;">{{ $firstYearSemester }} examination, {{ $student->exam_held_date }}</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -174,16 +174,23 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
+                                                        @foreach($firstYear as $value)
+                                                        @php
+                                                        $totalTheoryMarks += $value->theory_marks;
+                                                        $totalPracticalMarks += $value->practical_marks;
+                                                        $coursename = $value->old_course;
+                                                        @endphp
                                                         <tr>
-                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d;"></td>
-                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d;"></td>
-                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;"></td>
-                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;"></td>
-                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;"></td>
-                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;"></td>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d;">{{ $loop->iteration }}</td>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d;">{{ $subjectcode }}</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->course_name }}</td>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->theory_max_marks }}</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->theory_marks }}</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->practical_max_marks }}</td>
                                                             <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;"></td>
                                                             <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;"></td>
                                                         </tr>
+                                                        @endforeach
                                                         <tr>
                                                             <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;"></td>
                                                             <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align:right;"> Grand Total</td>

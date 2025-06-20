@@ -136,6 +136,7 @@ Route::middleware('auth:center')->group(function () {
         Route::get('marksheet-institute/{enrollmentno}/4', 'Institutemarksheetfourth')->name('marksheet-show-fourth-Institute');
         Route::post('instituteentry-marksheet-data', 'InstituteMarksheetEntry')->name('marksheet-submit-institute');
         Route::post('institute-old-student-admission', 'InstituteOldStudentAdmission')->name('institute-old-student-admission');
+        Route::get('edit-old-marksheet/{enrollmentno}', 'EditOldMarksheet')->name('old-marksheet-edit');
     });
 });
 

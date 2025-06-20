@@ -80,7 +80,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::patch('admin-password-save', 'AdminPasswordSave')->name('admin-password-save');
         Route::post('old-student-admission', 'OldStudentAdmission')->name('old-student-admission');
         Route::get('certificate', function () {
-            return view('admindaahboard.certificate');
+            return view('admindashboard.certificate');
         })->name('certificate-view');
     });
 });

@@ -111,7 +111,7 @@
                     <div>
                         <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="" style="max-height: 100px;">
                     </div>
-                    <div style="margin-left: 40px; margin-top: -20px;">
+                    <div style="margin-left: 40px; margin-top: -35px;">
                         <h1 class="font fs-3 fw-bold" style="margin-bottom: 0px; color: #7A0202;">GLOBE ALLIED</h1>
                         <div>
                             <h1 class="font fs-3 fw-bold" style="background-color: #f59b29; color: #7A0202; padding: 5px 15px; border-radius: 25px;">HEALTHCARE SKILL
@@ -163,7 +163,7 @@
                     </div>
 
                 </div>
-                <div style="display: flex; justify-content: space-between; padding: 0px 100px 0px 87px; margin-top: 30px;">
+                <div style="display: flex; justify-content: space-between; padding: 0px 100px 0px 87px; margin-top: 15px;">
                     <div>
                         <img src="https://quickchart.io/barcode?type=code39&text={{ $studentPersonalDetails->barcode_no }}" alt="barcode" style="height: 40px; width: 100%;">
                     </div>

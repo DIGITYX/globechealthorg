@@ -140,7 +140,7 @@
                     </div>
                 </div>
                 <div class="pt-2 fs-5" style="line-height: normal; font-family: serif;">
-                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase"></strong><br>Son/Daughter of <strong class="text-uppercase"></strong><br>has passed <strong class="text-uppercase"></strong><br>in
+                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_full_name  }}</strong><br>Son/Daughter of <strong class="text-uppercase"></strong><br>has passed <strong class="text-uppercase"></strong><br>in
                         <strong class="text-uppercase"></strong> Examination bearing Enrollment no. <strong class="text-uppercase"></strong><br>He/She completed all requirements and criteria for
                         the said certification <br>through examination. <br>His/Her conduct as per our official record is
                         satisfactory.

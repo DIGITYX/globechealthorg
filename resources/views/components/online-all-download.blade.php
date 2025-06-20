@@ -20,7 +20,7 @@
                         <td class="text-capitalize main-font fze d-flex align-items-center">
                             <a href="{{ route('marksheet-show', $application->online_applicant_enrollment_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Marksheet" target="_blank" class="btn btn-outline-primary w-100 shadow-none no-radius fze"><i class="fa-solid fa-sheet-plastic"></i></a>
                             <a href="{{ route('student-id-card', $application->online_applicant_applicstion_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Id Card" target="_blank" class="btn btn-outline-success w-100 shadow-none no-radius fze mx-2"><i class="fa-solid fa-id-card-clip"></i></a>
-                            <a href="{{ route('certificate-view', $application->online_applicant_enrollment_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Certificate" target="_blank" class="btn btn-outline-dark w-100 shadow-none no-radius fze ms-2"><i class="bi bi-file-plus"></i></a>
+                            <a href="{{ route('certificate-view', $application->online_applicant_enrollment_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Certificate" target="_blank" class="btn btn-outline-dark w-100 shadow-none no-radius fze"><i class="bi bi-file-plus"></i></a>
                         </td>
                     </tr>
                     @endif

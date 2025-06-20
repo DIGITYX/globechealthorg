@@ -45,7 +45,7 @@ class StudentPersonalDetails extends Model
         'rejected_reason'
     ];
 
-    protected function applicantfullname(): Attribute
+    protected function applicantFullName(): Attribute
     {
         return Attribute::get(
             fn() => "{$this->applicant_first_name} {$this->applicant_last_name}"

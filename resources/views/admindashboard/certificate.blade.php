@@ -165,10 +165,10 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; padding: 0px 100px 0px 87px; margin-top: 30px;">
                     <div>
-                        <img src="" alt="barcode" style="height: 40px; width: 100%;">
+                        <img src="https://quickchart.io/barcode?type=code39&text={{ $studentPersonalDetails->barcode_no }}" alt="barcode" style="height: 40px; width: 100%;">
                     </div>
                     <div>
-                        <img src="" alt="name" style="height: 30px; text-align: center; margin-right: 100px;">
+                        <img src="{{ $sign->examination_controller }}" alt="name" style="height: 30px; text-align: center; margin-right: 100px;">
                     </div>
                 </div>
                 <div style="display: flex; justify-content: space-between; padding: 0px 100px;  margin-top: 0px; align-items: center;">

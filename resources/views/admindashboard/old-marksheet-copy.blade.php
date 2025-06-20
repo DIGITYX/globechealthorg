@@ -185,6 +185,7 @@
                                                         $totalTheoryMarks += $value->theory_marks;
                                                         $totalPracticalMarks += $value->practical_marks;
                                                         $totalMaxMarks += $value->theory_max_marks + $value->practical_max_marks;
+                                                        $totalpracticalpresentMarks += 0;
                                                         $coursename = $value->old_course;
                                                         @endphp
                                                         <tr>
@@ -202,9 +203,9 @@
                                                             <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;"></td>
                                                             <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align:right;"> Grand Total</td>
                                                             <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;">{{ $totalMaxMarks }}</td>
-                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;"></td>
-                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;"></td>
-                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;"></td>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;">{{ $totalTheoryMarks }}</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;">{{ $totalPracticalMarks }}</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;">{{ $totalTheoryMarks + $totalPracticalMarks }}</td>
                                                             <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;"></td>
                                                             <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;"></td>
                                                         </tr>

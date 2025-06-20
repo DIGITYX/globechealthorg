@@ -1,0 +1,257 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="http://rahsc-india.org/assets/img/logo/favicons/1673442385rahsc-fab11.png" type="image/x-icon">
+    <title>Old Marksheet</title>
+
+    <style type="text/css">
+        @media print {
+            .bg {
+                visibility: visible;
+                height: 100%;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        .bg {
+            visibility: visible;
+            height: 100%;
+
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+    </style>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
+    </script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
+
+    <script type="text/javascript">
+        function downloadimage(name) {
+            var container = document.getElementById("printableArea");
+            html2canvas(container, {
+                allowTaint: true
+            }).then(function(canvas) {
+
+                var link = document.createElement("a");
+                document.body.appendChild(link);
+                link.download = name + ".jpg";
+                link.href = canvas.toDataURL();
+                link.target = '_blank';
+                link.click();
+            });
+        }
+    </script>
+</head>
+
+<body style="margin-left: 1px;">
+
+    <div style="margin: 6px auto; font-family: 'Roboto Condensed', sans-serif; height: 1322px;">
+        <div style=" background-position: center center;background-size: 100% 100%;max-height:inherit;min-height: inherit;max-width: 250mm;min-width:250mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg" id="printableArea">
+            <table style="max-width:100%;min-width: 100%;border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center">
+                <tr>
+                    <td valign="top">
+                        <table width="100%" cellpadding="0" cellspacing="0" align="center;" style="padding:50px 70px 25px;">
+                            <tr>
+                                <td>
+                                    <table width="100%" cellpadding="0" cellspacing="0" align="center;" style="padding:10px 10px;height:100%;">
+                                        <tr>
+                                            <td>
+                                                <table width="100%" cellpadding="0" cellspacing="0" align="">
+                                                    <tr>
+                                                        <td style="width:12%; padding-right:10px;">
+                                                            <img style=" width:100%" src="{{ asset('assets/images/old-logo.webp') }}" alt="old-logo" />
+                                                        </td>
+                                                        <td style="width:70%; text-align:center;">
+                                                            <img style="width:90%" src="" alt="" /><br />
+
+                                                            <h3 style="text-transform: uppercase; margin: 10px 0 0 0; color: #9a2d2d; font-weight: 800; font-size: 16px;">(AN AUTONOMOUS INSTITUTION, RECOGNIZED BY THE GOVERNMENT OF INDIA)</h3>
+                                                        </td>
+                                                        <td style="width:12%; padding-left:10px;">
+                                                            <img style=" width:100%" src="{{ url('storage/app/public'). '/' . $studentsprofile->old_profile_img }}" alt="{{ $studentsprofile->old_name }}" />
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                                <table width="100%" cellpadding="0" cellspacing="0" align="center" style="margin-top: 10px;">
+                                                    <tbody>
+                                                        <tr style="width: 100%;">
+                                                            <td style=" text-align:center; padding:0 0 15px 0;">
+                                                                <img style=" width:100%" src="" alt="marksheet-back" />
+                                                            </td>
+                                                        </tr>
+                                                        <tr style="width: 100%;">
+                                                            <td style=" text-align:center; text-transform:uppercase; color:#9a2d2d; font-weight:bold; font-size:22px;"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <table width="90%" cellpadding="0" cellspacing="0" align="center" style="margin-top: 15px;">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="text-align:center; border:1px solid #000; padding:10px; font-weight:600;">Enrolment No.</td>
+                                                            <td style="text-align:center; border:1px solid #000; padding:10px; font-weight:600;">Centre/School Code.</td>
+                                                            <td style="text-align:center; border:1px solid #000; padding:10px; font-weight:600;">Marksheet Serial No.</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;"></td>
+                                                            <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;"></td>
+                                                            <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <table width="90%" cellpadding="0" cellspacing="0" align="center" style="margin-top: 20px; font-size: 18px;">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">Name <span style="float:right;">:</span></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">Father's Name <span style="float:right;">:</span></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">Mother's Name <span style="float:right;">:</span> </td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">Date of Birth <span style="float:right;">:</span></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">School/Centre <span style="float:right;">:</span></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">Course <span style="float:right;">:</span></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:70px; margin-bottom:30px; border:1px solid #000;">
+                                                    <thead>
+                                                        <tr>
+                                                            <th style="padding:5px; font-size:16px; border:1px solid #000; border-bottom:none; text-align: left;">
+                                                                <p style="margin: 0; position: relative; top: 10px;">Subject's <br />Code</p>
+                                                            </th>
+                                                            <th style="padding:5px; font-size:16px; border:1px solid #000; border-bottom:none; text-align:left;">Subject's Name</th>
+                                                            <th style="padding:5px; font-size:16px; border:1px solid #000; border-bottom:none;">
+                                                                <p style="margin: 0; position: relative; top: 10px;">Maximum <br />Marks</p>
+                                                            </th>
+                                                            <th colspan="3" style="padding:5px; font-size:16px; border:1px solid #000; border-bottom:none;">Marks Obtained</th>
+                                                            <th style="padding:5px; font-size:16px; border:1px solid #000; border-bottom:none;">Result</th>
+                                                            <th style="padding:5px; font-size:16px; border:1px solid #000; border-bottom:none;">Grade</th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th rowspan="1" style="padding:5px; font-size:16px; border:1px solid #000; border-top:none;"></th>
+                                                            <th rowspan="1" style="padding:5px; font-size:16px; border:1px solid #000; border-top:none;"></th>
+                                                            <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #000; border-top:none;"></th>
+                                                            <th rowspan="1" style="padding:5px; font-size:16px; border:1px solid #000;">Theory</th>
+                                                            <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #000;">Practical</th>
+                                                            <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #000;">Total</th>
+                                                            <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #000; border-top:none;"></th>
+                                                            <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #000; border-top:none;"></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d;"></td>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d;"></td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;"></td>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;"></td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;"></td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;"></td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;"></td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;"></td>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align:right;"> Grand Total</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;"></td>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;"></td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;"></td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;"></td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;"></td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+
+
+                                                <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="margin-top:200px;bottom: 10px;">
+                                                    <tr>
+                                                        <td style="margin: 0;padding:0; text-align:center; width:33%;">
+                                                            <img width="35%" src="" alt="" />
+                                                        </td>
+                                                        <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%;">
+                                                            
+                                                        </td>
+                                                        <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%;">
+                                                            
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                                <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="margin-top:40px;bottom: 0px;">
+                                                    <tr>
+                                                        <td style=" width:40%;text-align:left; font-weight: bold;">Date of Issue: </td>
+                                                        <td style="text-align:right;"><img width="90%" src="" alt="" /></td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+
+
+
+<center>
+    <form>
+
+        <button onclick="printDiv('printableArea')">Print </button>
+
+
+
+    </form>
+
+    <button id="download" onclick="downloadimage('<?php if (!empty($marksheet[0]['student_name'])) {
+                                                        echo $marksheet[0]['student_name'];
+                                                    } ?>');">Download </button>
+
+
+</center>
+
+
+
+
+
+
+<script type="text/javascript">
+    function printDiv(divName) {
+
+        var printContents = document.getElementById(divName).innerHTML;
+        var originalContents = document.body.innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+    }
+</script>
+
+</html>

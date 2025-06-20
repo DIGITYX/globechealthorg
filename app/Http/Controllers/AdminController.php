@@ -2092,7 +2092,7 @@ class AdminController extends Controller
         $course = CreateCourse::where('academic_course_name', $studentsprofile->old_course)->first();
         $student = $students->first();
         $sign = AddSign::first();
-        return view('admindashboard.old-marksheet', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+        return view('admindashboard.old-marksheet-copy', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
     }
 
     public function Oldmarksheetsecond($enrollmentno)

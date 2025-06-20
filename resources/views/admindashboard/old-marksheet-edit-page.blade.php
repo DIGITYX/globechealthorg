@@ -1,4 +1,4 @@
-<x-DefaultLayout subheading="Edit Marksheet">
+<x-DefaultLayout subheading="Edit Old Marksheet">
     <main class="container-fluid p-5 h-100 w-100" style="background-color: #FFF9F9;">
         <form action="{{ route('marksheet-submit') }}" method="POST">
             @csrf

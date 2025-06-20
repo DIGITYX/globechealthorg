@@ -5,7 +5,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link rel="icon" href="{{ asset('assets/images/logo.png') }}" type="image/x-icon">
-    <title>Student Certificate - {{ $studentPersonalDetails->applicant_full_name  }}</title>
+    <title>Student Certificate - {{ $studentPersonalDetails->applicant_full_name ?? online_applicant_name  }}</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 
@@ -82,7 +82,7 @@
     <script>
         function downloadImage() {
             var container = document.querySelector("#printabledownloadArea");
-            var certificateName = "{{ $studentPersonalDetails->applicant_full_name }}";
+            var certificateName = "{{ $studentPersonalDetails->applicant_full_name ?? online_applicant_name }}";
             var a4Height = 793;
             var a4Width = 1122;
             html2canvas(container, {
@@ -125,9 +125,9 @@
                         </div>
                     </div>
                     <div style="margin-right: 15px;">
-                        <p class="col fw-bold mb-1" style="margin-top: 20px; color: #7A0202;  font-family: serif;">SL NO. {{ $studentPersonalDetails->serial_no }}</p>
+                        <p class="col fw-bold mb-1" style="margin-top: 20px; color: #7A0202;  font-family: serif;">SL NO. {{ $studentPersonalDetails->serial_no ?? '' }}</p>
 
-                        <img src="https://quickchart.io/qr?text=NAME: {{ $studentPersonalDetails->applicant_full_name }}, ENROLLMENT NO: {{ $studentPersonalDetails->applicant_enrollment_no }}, COURSE NAME: {{ $studentPersonalDetails->applicant_course }}" alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
+                        <img src="https://quickchart.io/qr?text=NAME: {{ $studentPersonalDetails->applicant_full_name ?? online_applicant_name }}, ENROLLMENT NO: {{ $studentPersonalDetails->applicant_enrollment_no ?? online_applicant_enrollment_no }}, COURSE NAME: {{ $studentPersonalDetails->applicant_course ?? online_applicant_chcourse }}" alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
 
                     </div>
                 </div>
@@ -139,15 +139,15 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; padding: 0px 100px;">
                     <div>
-                        <div class="fw-bold" style="color: #7A0202;">CERTIFICATE NO : {{ $studentPersonalDetails->certificate_no }}</div>
+                        <div class="fw-bold" style="color: #7A0202;">CERTIFICATE NO : {{ $studentPersonalDetails->certificate_no ?? '' }}</div>
                     </div>
                     <div>
-                        <div class="fw-bold" style="color: #7A0202;">ENROLLMENT NO : {{ $studentPersonalDetails->applicant_enrollment_no }}</div>
+                        <div class="fw-bold" style="color: #7A0202;">ENROLLMENT NO : {{ $studentPersonalDetails->applicant_enrollment_no ?? online_applicant_enrollment_no }}</div>
                     </div>
                 </div>
                 <div class="pt-2 fs-5" style="line-height: normal; font-family: serif;">
-                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_full_name  }}</strong><br>Son/Daughter of <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_father_name }}</strong><br>has passed <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_course }}</strong><br>in
-                        <strong class="text-uppercase">{{ $dates->main_examheld }}</strong> Examination bearing Enrollment no. <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_enrollment_no }}</strong><br>He/She completed all requirements and criteria for
+                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_full_name ?? online_applicant_name  }}</strong><br>Son/Daughter of <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_father_name ?? online_applicant_father_name }}</strong><br>has passed <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_course ?? online_applicant_chcourse }}</strong><br>in
+                        <strong class="text-uppercase">{{ $dates->main_examheld ?? '' }}</strong> Examination bearing Enrollment no. <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_enrollment_no ?? online_applicant_enrollment_no }}</strong><br>He/She completed all requirements and criteria for
                         the said certification <br>through examination. <br>His/Her conduct as per our official record is
                         satisfactory.
                     </p>
@@ -171,7 +171,7 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; padding: 0px 150px 0px 120px; margin-top: 15px;">
                     <div>
-                        <img src="https://quickchart.io/barcode?type=code39&text={{ $studentPersonalDetails->barcode_no }}" alt="barcode" style="height: 40px; width: 100%;">
+                        <img src="https://quickchart.io/barcode?type=code39&text={{ $studentPersonalDetails->barcode_no ?? '' }}" alt="barcode" style="height: 40px; width: 100%;">
                     </div>
                     <div>
                         <img src="{{ url('storage/app/public'). '/' . $sign->examination_controller }}" alt="name" style="height: 30px; text-align: center; margin-right: 100px;">
@@ -179,7 +179,7 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; padding: 0px 140px;  margin-top: 0px; align-items: center;">
                     <div>
-                        <div class="fw-bold" style="color: #7A0202;">DATE : {{ $dates->main_dateofissue }}</div>
+                        <div class="fw-bold" style="color: #7A0202;">DATE : {{ $dates->main_dateofissue ?? '' }}</div>
                     </div>
                     <div>
                         <div class="col fw-bold" style="color: #7A0202;">Director (Academic)<br>Globe Allied Healthcare Skill Council</div>

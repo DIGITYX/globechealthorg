@@ -1981,6 +1981,9 @@ class AdminController extends Controller
     {
         $studentDetails = MarksheetSubmit::where('enrollment_no', $enrollmentno)->first();
         $studentPersonalDetails = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
+        if(!$studentPersonalDetails){
+            $studentPersonalDetails = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->first();
+        }
         $sign = AddSign::first();
         $dates = MarksheetSubmit::where('enrollment_no', $enrollmentno)->first();
 

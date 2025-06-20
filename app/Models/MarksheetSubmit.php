@@ -59,7 +59,7 @@ class MarksheetSubmit extends Model
     protected function mainExamheld(): Attribute
     {
         return Attribute::get(
-            fn($value) => $value ? Carbon::parse($value)->format('d-m-Y') : null
+            fn($value) => $value ? Carbon::parse($value)->format('M-Y') : null
         );
     }
 }

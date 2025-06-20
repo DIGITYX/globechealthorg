@@ -118,10 +118,10 @@
                                 COUNCIL</h1>
                         </div>
                     </div>
-                    <div style="margin-right: 18px;">
+                    <div style="margin-right: 15px;">
                         <p class="col fw-bold mb-1" style="margin-top: 20px; color: #7A0202;  font-family: serif;">SL NO. {{ $studentPersonalDetails->serial_no }}</p>
 
-                        <img src="https://quickchart.io/qr?text=NAME: {{ $studentPersonalDetails->applicant_full_name }}, ENROLLMENT NO: {{ $studentPersonalDetails->applicant_enrollment_no }}, COURSE NAME: {{ $studentPersonalDetails->applicant_course }}" alt="qr code" style="height: 80px; margin-left: 33px; mix-blend-mode: multiply;">
+                        <img src="https://quickchart.io/qr?text=NAME: {{ $studentPersonalDetails->applicant_full_name }}, ENROLLMENT NO: {{ $studentPersonalDetails->applicant_enrollment_no }}, COURSE NAME: {{ $studentPersonalDetails->applicant_course }}" alt="qr code" style="height: 100px; margin-left: 33px; mix-blend-mode: multiply;">
 
                     </div>
                 </div>
@@ -163,7 +163,7 @@
                     </div>
 
                 </div>
-                <div style="display: flex; justify-content: space-between; padding: 0px 100px 0px 87px; margin-top: 15px;">
+                <div style="display: flex; justify-content: space-between; padding: 0px 120px 0px 100px; margin-top: 15px;">
                     <div>
                         <img src="https://quickchart.io/barcode?type=code39&text={{ $studentPersonalDetails->barcode_no }}" alt="barcode" style="height: 40px; width: 100%;">
                     </div>
@@ -171,7 +171,7 @@
                         <img src="{{ url('storage/app/public'). '/' . $sign->examination_controller }}" alt="name" style="height: 30px; text-align: center; margin-right: 100px;">
                     </div>
                 </div>
-                <div style="display: flex; justify-content: space-between; padding: 0px 100px;  margin-top: 0px; align-items: center;">
+                <div style="display: flex; justify-content: space-between; padding: 0px 120px;  margin-top: 0px; align-items: center;">
                     <div>
                         <div class="fw-bold" style="color: #7A0202;">DATE : {{ $dates->main_dateofissue }}</div>
                     </div>

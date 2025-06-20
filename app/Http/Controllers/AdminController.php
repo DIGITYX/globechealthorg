@@ -864,11 +864,14 @@ class AdminController extends Controller
             $matchData['applicant_aadhaar'] = $request->file('applicant-aadhaar-img')->store('studentdetails', 'public');
         }
 
-        StudentPersonalDetails::create($matchData);
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Student personal details added successfully!'
-        ]);
+        $result = StudentPersonalDetails::create($matchData);
+        if ($result) {
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Student personal details added successfully!',
+                'enrollment_no' => $result->applicant_enrollment_no,
+            ]);
+        }
     }
 
     public function AddStudentAcademicBasicDetails(Request $request)

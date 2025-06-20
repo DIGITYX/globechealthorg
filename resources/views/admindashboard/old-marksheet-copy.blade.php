@@ -105,9 +105,9 @@
                                                             <td style="text-align:center; border:1px solid #000; padding:10px; font-weight:600;">Marksheet Serial No.</td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;"></td>
-                                                            <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;"></td>
-                                                            <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;"></td>
+                                                            <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;">{{ $studentsprofile->enrollment_no }}</td>
+                                                            <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;">code-due</td>
+                                                            <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;">{{ $student->serial_no }}</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -115,27 +115,27 @@
                                                     <tbody>
                                                         <tr>
                                                             <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">Name <span style="float:right;">:</span></td>
-                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;"></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;">{{ $studentsprofile->old_name }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">Father's Name <span style="float:right;">:</span></td>
-                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;"></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;">{{ $studentsprofile->old_fathername }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">Mother's Name <span style="float:right;">:</span> </td>
-                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;"></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;">{{ $studentsprofile->old_mothername }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">Date of Birth <span style="float:right;">:</span></td>
-                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;"></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;">{{ $studentsprofile->old_dob }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">School/Centre <span style="float:right;">:</span></td>
-                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;"></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;">{{ $studentsprofile->old_centre }}</td>
                                                         </tr>
                                                         <tr>
                                                             <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">Course <span style="float:right;">:</span></td>
-                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;"></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;">{{ $studentsprofile->old_course }}</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>

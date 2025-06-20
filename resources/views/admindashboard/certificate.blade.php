@@ -127,7 +127,7 @@
                     <div style="margin-right: 15px;">
                         <p class="col fw-bold mb-1" style="margin-top: 20px; color: #7A0202;  font-family: serif;">SL NO. {{ $studentPersonalDetails->serial_no ?? '' }}</p>
 
-                        <img src="https://quickchart.io/qr?text=NAME: {{ $studentPersonalDetails->applicant_full_name ?? 'online_applicant_name' }}, ENROLLMENT NO: {{ $studentPersonalDetails->applicant_enrollment_no ?? online_applicant_enrollment_no }}, COURSE NAME: {{ $studentPersonalDetails->applicant_course ?? online_applicant_chcourse }}" alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
+                        <img src="https://quickchart.io/qr?text=NAME: {{ $studentPersonalDetails->applicant_full_name ?? 'online_applicant_name' }}, ENROLLMENT NO: {{ $studentPersonalDetails->applicant_enrollment_no ?? 'online_applicant_enrollment_no' }}, COURSE NAME: {{ $studentPersonalDetails->applicant_course ?? 'online_applicant_chcourse' }}" alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
 
                     </div>
                 </div>
@@ -142,12 +142,12 @@
                         <div class="fw-bold" style="color: #7A0202;">CERTIFICATE NO : {{ $studentPersonalDetails->certificate_no ?? '' }}</div>
                     </div>
                     <div>
-                        <div class="fw-bold" style="color: #7A0202;">ENROLLMENT NO : {{ $studentPersonalDetails->applicant_enrollment_no ?? online_applicant_enrollment_no }}</div>
+                        <div class="fw-bold" style="color: #7A0202;">ENROLLMENT NO : {{ $studentPersonalDetails->applicant_enrollment_no ?? 'online_applicant_enrollment_no' }}</div>
                     </div>
                 </div>
                 <div class="pt-2 fs-5" style="line-height: normal; font-family: serif;">
-                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_full_name ?? online_applicant_name  }}</strong><br>Son/Daughter of <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_father_name ?? online_applicant_father_name }}</strong><br>has passed <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_course ?? online_applicant_chcourse }}</strong><br>in
-                        <strong class="text-uppercase">{{ $dates->main_examheld ?? '' }}</strong> Examination bearing Enrollment no. <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_enrollment_no ?? online_applicant_enrollment_no }}</strong><br>He/She completed all requirements and criteria for
+                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_full_name ?? online_applicant_name  }}</strong><br>Son/Daughter of <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_father_name ?? online_applicant_father_name }}</strong><br>has passed <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_course ?? 'online_applicant_chcourse' }}</strong><br>in
+                        <strong class="text-uppercase">{{ $dates->main_examheld ?? '' }}</strong> Examination bearing Enrollment no. <strong class="text-uppercase">{{ $studentPersonalDetails->applicant_enrollment_no ?? 'online_applicant_enrollment_no' }}</strong><br>He/She completed all requirements and criteria for
                         the said certification <br>through examination. <br>His/Her conduct as per our official record is
                         satisfactory.
                     </p>

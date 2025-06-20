@@ -82,7 +82,7 @@
     <script>
         function downloadImage() {
             var container = document.querySelector("#printabledownloadArea");
-            var certificateName = "{{ $studentPersonalDetails->applicant_full_name ?? $studentPersonalDetails->online_applicant_name$studentPersonalDetails-> }}";
+            var certificateName = "{{ $studentPersonalDetails->applicant_full_name ?? $studentPersonalDetails->online_applicant_name }}";
             var a4Height = 793;
             var a4Width = 1122;
             html2canvas(container, {

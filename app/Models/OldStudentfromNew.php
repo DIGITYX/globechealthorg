@@ -62,11 +62,11 @@ class OldStudentfromNew extends Model
         'application_no',
         'password',
         'enrollment_no',
-        'status', 
+        'status',
         'reject_reason'
     ];
 
-     protected function oldDob(): Attribute
+    protected function oldDob(): Attribute
     {
         return Attribute::get(
             fn($value) => $value ? Carbon::parse($value)->format('d-m-Y') : null

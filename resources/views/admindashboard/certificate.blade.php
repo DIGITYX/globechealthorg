@@ -129,7 +129,7 @@
                     <h2 style="color: #7A0202; font-size: 80px; margin-top: -40px; font-family: serif; margin-bottom: 0px;">CERTIFICATE</h2>
                     <h1 style="color: #7A0202; font-size: 25px; margin-top: -20px; margin-bottom: -1px; font-family: serif;">OF COMPLETION</h1>
 
-                    <img src="" alt="name" style="max-height: 30px;">
+                    <img src="{{ asset('assets/images/logo2.webp') }}" alt="name" style="max-height: 30px;">
                 </div>
                 <div style="display: flex; justify-content: space-between; padding: 0px 100px;">
                     <div>

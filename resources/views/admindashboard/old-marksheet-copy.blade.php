@@ -353,7 +353,7 @@
                                         </tr>
                                     </table>
 
-                                    <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="margin-top:200px;bottom: 10px;">
+                                    <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="bottom: 10px;">
                                         <tr>
                                             <td style="margin: 0;padding:0; text-align:center; width:33%;">
                                                 <img width="35%" src="https://quickchart.io/qr?text=Name : {{ $studentsprofile->old_name }}" alt="qr-code" />

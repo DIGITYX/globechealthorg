@@ -188,7 +188,7 @@
                                                             </td>
 
                                                             <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%; padding-left: 40px;">
-                                                                <img src="{{ url('storage/app/public'). '/' . $sign->examination_controller }}" alt="signature-img" />
+                                                                <img src="{{ url('storage/app/public'). '/' . $sign->examination_controller }}" alt="signature-img" style="height: 80px;" />
                                                                 <p style="text-transform: capitalize; font-weight: 600; margin-top:0; margin-bottom: 5px;">controller of the examination</p>
                                                                 <p style="text-transform: capitalize; font-weight: 600; margin-top:0; margin-bottom: 5px;">rural allied healthcare skill council of india</p>
                                                             </td>

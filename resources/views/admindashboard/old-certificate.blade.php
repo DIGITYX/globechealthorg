@@ -141,7 +141,7 @@
                                                         </tbody>
                                                     </table>
 
-                                                    <table width="95%" style="background-image:url(); margin:30px auto; background-size: 100% 100%;  background-repeat: no-repeat; min-height: 350px; background-position:bottom; padding-bottom: 25px;">
+                                                    <table width="95%" style="background-image:url('/public/assets/images/fill-text-img.webp'); margin:30px auto; background-size: 100% 100%;  background-repeat: no-repeat; min-height: 350px; background-position:bottom; padding-bottom: 25px;">
                                                         <tbody>
                                                             <tr>
                                                                 <td style="padding: 0; margin: 0;"></td>

@@ -123,7 +123,7 @@
                                                         <tbody>
                                                             <tr style="width: 100%;">
                                                                 <td style=" text-align:center">
-                                                                    <img src="">
+                                                                    <img src="{{ asset('assets/images/logo-t.webp') }}">
                                                                 </td>
                                                             </tr>
                                                         </tbody>
@@ -135,7 +135,7 @@
                                                         <tbody>
                                                             <tr style="width: 100%;">
                                                                 <td style=" text-align:center">
-                                                                    <img src="">
+                                                                    <img src="{{ asset('assets/images/mid-text-img.webp') }}">
                                                                 </td>
                                                             </tr>
                                                         </tbody>

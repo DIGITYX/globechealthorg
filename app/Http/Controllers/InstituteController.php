@@ -147,24 +147,6 @@ class InstituteController extends Controller
         ]);
     }
 
-    public function DeleteinstituteAdmission(Request $request)
-    {
-        $request->validate([
-            'id' => 'required|integer',
-        ], [
-            'id.required' => 'Please select student id.',
-            'id.integer' => 'Student id should be integer.',
-        ]);
-
-        $status = InstituteStudentPersonalDetails::where('application_no', $request['id'])->first();
-        $status->delete();
-
-        return response()->json([
-            'status' => 200,
-            'message' => 'Student admission deleted successfully!'
-        ]);
-    }
-
     public function CourseFetchInstitute(Request $request)
     {
         $request->validate([

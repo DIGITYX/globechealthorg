@@ -356,7 +356,7 @@
                                     <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="bottom: 10px;">
                                         <tr>
                                             <td style="margin: 0;padding:0; text-align:center; width:33%;">
-                                                <img width="35%" src="https://quickchart.io/qr?text=Name : {{ $studentsprofile->old_name }}" alt="qr-code" />
+                                                <img style="height: 100px; mix-blend-mode: multiply;" src="https://quickchart.io/qr?text=Name : {{ $studentsprofile->old_name }}" alt="qr-code" />
                                             </td>
                                             <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%;">
 

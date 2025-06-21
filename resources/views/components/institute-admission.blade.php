@@ -9,6 +9,7 @@
                             <th scope="col" class="text-capitalize fze main-font">sl. no.</th>
                             <th scope="col" class="text-capitalize fze main-font text-center">application no</th>
                             <th scope="col" class="text-capitalize fze main-font text-center">enrollment no</th>
+                            <th scope="col" class="text-capitalize fze main-font text-center">profile</th>
                             <th scope="col" class="text-capitalize fze main-font text-center">name</th>
                             <th scope="col" class="text-capitalize fze main-font text-center">institute name</th>
                             <th scope="col" class="text-capitalize fze main-font text-center">father name</th>
@@ -35,6 +36,7 @@
                                 <span class="badge text-bg-primary text-capitalize">Approved pending!</span>
                                 @endif
                             </td>
+                            <td class="text-capitalize fze main-font text-center"><a href="{{ url('storage/app/public'). '/' . $student->applicant_profile }}" target="_blank" class="fze main-font"></a></td>
                             <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
                             <td class="text-capitalize fze main-font text-center">{{ $student->institute_name }}</td>
                             <td class="text-capitalize fze main-font text-center">{{ $student->applicant_father_name }}</td>

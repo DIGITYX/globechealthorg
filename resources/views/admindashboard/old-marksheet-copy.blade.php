@@ -209,7 +209,118 @@
                                                         </tr>
                                                     </tbody>
                                                 </table>
+                                                <table style="max-width:100%;min-width: 100%;border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center">
+                                                    <tr>
+                                                        <td valign="top">
+                                                            <table width="100%" cellpadding="0" cellspacing="0" align="center;">
+                                                                <tr>
+                                                                    <td>
+                                                                        <table width="100%" cellpadding="0" cellspacing="0" align="center;" style="height:100%;">
+                                                                            <tr>
+                                                                                <td>
+                                                                                    <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px; margin-bottom:0px; border:1px solid #111;">
+                                                                                        <thead>
+                                                                                            <tr>
+                                                                                                <th style="padding:5px; font-size:16px; border:1px solid #111; border-bottom:none; text-align: center; width: 20%;">
+                                                                                                    <p style="margin: 0; position: relative; top: 10px; font-weight: 600;">
+                                                                                                        Year</p>
+                                                                                                </th>
+                                                                                                <th style="padding:5px; font-size:16px; border:1px solid #111; border-bottom:none; text-align: center; width: 20%;">
+                                                                                                    <p style="margin: 0; position: relative; top: 10px; font-weight: 600;">
+                                                                                                        First<br>Year</p>
+                                                                                                </th>
+                                                                                                <th style="padding:5px; font-size:16px; border:1px solid #111; border-bottom:none; text-align:center; width: 20%;">
+                                                                                                    <p style="margin: 0; position: relative; top: 10px; font-weight: 600;">
+                                                                                                        Second<br>Year</p>
+                                                                                                </th>
+                                                                                                <th style="padding:5px; font-size:16px; border:1px solid #111; border-bottom:none; width: 20%;">
+                                                                                                    <p style="margin: 0; position: relative; top: 10px; font-weight: 600;">
+                                                                                                        Third<br>Year</p>
+                                                                                                </th>
+                                                                                                <th style="padding:5px 15px; font-size:16px; border:1px solid #111; border-bottom:none; width: 20%;">
+                                                                                                    <p style="margin: 0; position: relative; top: 10px; font-weight: 600;">
+                                                                                                        Grand Total</p>
+                                                                                                </th>
+                                                                                                <th colspan="2" style="padding:5px 35px; font-size:16px; border:1px solid #111; border-bottom:none;">
+                                                                                                    <p style="margin: 0; position: relative; top: 10px; font-weight: 600;">
+                                                                                                        Result Overall:</p>
+                                                                                                </th>
+                                                                                            </tr>
+                                                                                            <tr>
+                                                                                                <th rowspan="1" style="padding:5px; font-size:16px; border:1px solid #111; border-top:none;">
+                                                                                                </th>
+                                                                                                <th rowspan="1" style="padding:5px; font-size:16px; border:1px solid #111; border-top:none;">
+                                                                                                </th>
+                                                                                                <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #111; border-top:none;">
+                                                                                                </th>
+                                                                                                <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #111; border-top:none;">
+                                                                                                </th>
+                                                                                                <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #111; border-top:none;">
+                                                                                                </th>
+                                                                                                <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #111; border-top:none; border-right:none;">
+                                                                                                </th>
+                                                                                                <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #111; border-top:none; border-left:none;">
+                                                                                                </th>
+                                                                                            </tr>
+                                                                                        </thead>
+                                                                                        <tbody>
+                                                                                            <tr>
+                                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d; text-align: center;">
+                                                                                                    Full&nbsp;Marks
+                                                                                                </td>
+                                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d; text-align: center;">
 
+                                                                                                </td>
+                                                                                                <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">
+
+                                                                                                </td>
+                                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">
+
+                                                                                                </td>
+                                                                                                <td rowspan="1" style=" border:1px solid #111;  font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">
+
+                                                                                                </td>
+                                                                                                <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; width: 30%; text-align: center;color: #9a2d2d;">
+                                                                                                    Grade
+                                                                                                </td>
+                                                                                                <td rowspan="1" style=" border:1px solid #111;  font-weight:600; font-size:16px; padding:5px; width: 30%; text-align: center;color: #9a2d2d;">
+
+                                                                                                </td>
+                                                                                            </tr>
+                                                                                            <tr>
+                                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+                                                                                                    Total&nbsp;Marks<br>Obtained
+                                                                                                </td>
+                                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+
+                                                                                                </td>
+                                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align:right;">
+
+                                                                                                </td>
+                                                                                                <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+
+                                                                                                </td>
+                                                                                                <td rowspan="1" style=" border:1px solid #111;  font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+
+                                                                                                </td>
+                                                                                                <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+                                                                                                    Grade Point
+                                                                                                </td>
+                                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+
+                                                                                                </td>
+                                                                                            </tr>
+                                                                                        </tbody>
+                                                                                    </table>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </table>
+                                                                    </td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>
+                                                </table>
 
                                                 <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="margin-top:200px;bottom: 10px;">
                                                     <tr>

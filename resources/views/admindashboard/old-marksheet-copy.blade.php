@@ -35,23 +35,29 @@
     </style>
 
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
-    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
 
     <script type="text/javascript">
-        function downloadimage(name) {
-            var container = document.getElementById("printableArea");
+        function downloadImage() {
+            var container = document.querySelector("#printableArea");
+            var certificateName = "{{ $studentsprofile->old_name }}";
+            var a4Height = 1122;
+            var a4Width = 793;
             html2canvas(container, {
-                allowTaint: true
+                useCORS: true,
+                width: a4Width,
+                height: a4Height,
+                x: 0,
+                y: 0,
+                scale: 3
             }).then(function(canvas) {
-
                 var link = document.createElement("a");
-                document.body.appendChild(link);
-                link.download = name + ".jpg";
-                link.href = canvas.toDataURL();
-                link.target = '_blank';
+                link.download = certificateName + ".jpg";
+                link.href = canvas.toDataURL('image/jpeg', 1.0);
                 link.click();
+            }).catch(function(error) {
+                console.error("Error capturing the image: ", error);
             });
         }
     </script>
@@ -396,33 +402,10 @@
 
 
 <center>
-    <form>
-
-        <button onclick="printDiv('printableArea')">Print </button>
-
-
-
-    </form>
 
     <button id="download" onclick="downloadimage('abc');">Download </button>
 
 
 </center>
-
-
-
-
-
-
-<script type="text/javascript">
-    function printDiv(divName) {
-
-        var printContents = document.getElementById(divName).innerHTML;
-        var originalContents = document.body.innerHTML;
-        document.body.innerHTML = printContents;
-        window.print();
-        document.body.innerHTML = originalContents;
-    }
-</script>
 
 </html>

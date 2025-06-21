@@ -115,7 +115,7 @@
                                                         </tr>
                                                         <tr>
                                                             <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;">{{ $studentsprofile->enrollment_no }}</td>
-                                                            <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;">code-due</td>
+                                                            <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;">{{ $institutecode->institute_code }}</td>
                                                             <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;">{{ $student->serial_no }}</td>
                                                         </tr>
                                                     </tbody>

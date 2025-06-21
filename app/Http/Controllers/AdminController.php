@@ -2091,11 +2091,12 @@ class AdminController extends Controller
     {
         $students = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
         $studentsprofile = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
+        $institutecode = AddInstitute::where('institute_name', $studentsprofile->old_centre)->first();
         $groupedByYear = $students->groupBy('syllabus_year');
         $course = CreateCourse::where('academic_course_name', $studentsprofile->old_course)->first();
         $student = $students->first();
         $sign = AddSign::first();
-        return view('admindashboard.old-marksheet-copy', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+        return view('admindashboard.old-marksheet-copy', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign', 'institutecode'));
     }
 
     public function Oldmarksheetsecond($enrollmentno)

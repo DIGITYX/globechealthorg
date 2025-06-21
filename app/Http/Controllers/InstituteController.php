@@ -9,6 +9,7 @@ use App\Models\CreateDepartment;
 use App\Models\InstituteStudentPersonalDetails;
 use App\Models\MarksheetSubmit;
 use App\Models\OldMarksheetSubmit;
+use App\Models\OldStudentfromInstituteNew;
 use App\Models\OldStudentfromNew;
 use App\Models\OldStudents;
 use App\Models\Syllabus;
@@ -488,7 +489,7 @@ class InstituteController extends Controller
             $matchData['old_class_twsupporteddocument'] = $request->file('old-class-twsupporteddocument')->store('studentdetails', 'public');
         }
 
-        $result = OldStudentfromNew::create($matchData);
+        $result = OldStudentfromInstituteNew::create($matchData);
         if ($result) {
             return response()->json([
                 'status' => 200,

@@ -35,6 +35,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
 class AdminController extends Controller
@@ -2168,21 +2169,34 @@ class AdminController extends Controller
         ]);
 
         $application = InstituteStudentPersonalDetails::where('application_no', $validated['id'])->first();
-        if(!$application){
+
+        if (!$application) {
             $application = OldStudentfromInstituteNew::where('enrollment_no', $validated['id'])->first();
         }
-        $application->status = 'reject';
-        $result = $application->rejected_reason = $validated['val'];
-        if(!$result){
-            $result = $application->reject_reason = $validated['val'];
+
+        if (!$application) {
+            return response()->json([
+                'status' => 404,
+                'message' => 'Student application not found.',
+            ], 404);
         }
-        $result->save();
+
+        $application->status = 'reject';
+
+        if (Schema::hasColumn($application->getTable(), 'rejected_reason')) {
+            $application->rejected_reason = $validated['val'];
+        } elseif (Schema::hasColumn($application->getTable(), 'reject_reason')) {
+            $application->reject_reason = $validated['val'];
+        }
+
+        $application->save();
 
         return response()->json([
             'status' => 200,
-            'message' => 'Student admission rejected successfully!'
+            'message' => 'Student admission rejected successfully!',
         ]);
     }
+
 
     public function DeleteinstituteAdmission(Request $request)
     {

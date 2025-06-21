@@ -2860,7 +2860,7 @@
 
         $(this).on('click', '.institute-reject-btn', function() {
             let id = $(this).data('id');
-            $(document).find('#student-online-id').val(id);
+            $(document).find('#student-institute-id').val(id);
         });
 
         $('#reject-institute-studentmodal .save-institute-reject-reason').on('click', function() {

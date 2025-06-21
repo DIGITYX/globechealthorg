@@ -10,7 +10,6 @@ use App\Models\InstituteStudentPersonalDetails;
 use App\Models\MarksheetSubmit;
 use App\Models\OldMarksheetSubmit;
 use App\Models\OldStudentfromInstituteNew;
-use App\Models\OldStudentfromNew;
 use App\Models\OldStudents;
 use App\Models\Syllabus;
 use Illuminate\Http\Request;
@@ -23,7 +22,7 @@ class InstituteController extends Controller
         $allDepartments = CreateDepartment::all();
         $instituteStudents = InstituteStudentPersonalDetails::all();
         $oldstudents = OldStudents::all();
-        $newoldStudents = OldStudentfromNew::all();
+        $newoldStudents = OldStudentfromInstituteNew::all();
         return view('institute.dashboard', compact('instituteDocuments', 'allDepartments', 'instituteStudents', 'oldstudents', 'newoldStudents'));
     }
 
@@ -506,7 +505,7 @@ class InstituteController extends Controller
     public function EditInstituteOldMarksheet(string $enrollmentno)
     {
         $previousResult = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
-        $data = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
+        $data = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentno)->first();
         $courses = Syllabus::where('course', $data->old_course)
             ->orderBy('year')
             ->orderBy('semester')

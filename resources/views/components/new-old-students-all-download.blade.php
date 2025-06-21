@@ -20,7 +20,7 @@
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->old_name }}</td>
                         <td class="fze text-capitalize main-font d-flex justify-content-center">
                             <a href="{{ route('old-marksheet-show', $oldStudent->enrollment_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Marksheet" target="_blank" class="btn btn-outline-primary w-100 shadow-none no-radius fze"><i class="fa-solid fa-sheet-plastic"></i></a>
-                            <a href="{{ route('old-certificate', $oldStudent->enrollment_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Marksheet" target="_blank" class="btn btn-outline-secondary w-100 shadow-none no-radius fze ms-2"><i class="fa-solid fa-sheet-plastic"></i></a>
+                            <a href="{{ route('old-certificate', $oldStudent->enrollment_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Certificate" target="_blank" class="btn btn-outline-secondary w-100 shadow-none no-radius fze ms-2"><i class="fa-solid fa-sheet-plastic"></i></a>
                         </td>
                     </tr>
                     @endforeach

@@ -147,29 +147,6 @@ class InstituteController extends Controller
         ]);
     }
 
-    public function RejectInstituteAdmission(Request $request)
-    {
-        $validated = $request->validate([
-            'id' => 'required|integer',
-            'val' => 'required|string',
-        ], [
-            'id.required' => 'Please select student id.',
-            'id.integer' => 'Student id should be integer.',
-            'val.required' => 'Please select reason for rejecting student online admission.',
-            'val.string' => 'Reason for rejecting student online admission should be string.',
-        ]);
-
-        $application = InstituteStudentPersonalDetails::where('application_no', $validated['id'])->first();
-        $application->status = 'reject';
-        $application->rejected_reason = $validated['val'];
-        $application->save();
-
-        return response()->json([
-            'status' => 200,
-            'message' => 'Student admission rejected successfully!'
-        ]);
-    }
-
     public function DeleteinstituteAdmission(Request $request)
     {
         $request->validate([

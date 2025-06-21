@@ -89,6 +89,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('old-marksheet/{enrollmentno}/4', 'Oldmarksheetfourth')->name('old-marksheet-show-fourth');
         Route::get('old-certificate/{enrollmentno}', 'OldCertificate')->name('old-certificate');
         Route::post('approved-center-admission', 'ApprovecenterAdmission')->name('approved-center-admission');
+        Route::post('reject-institute-admission', 'RejectInstituteAdmission')->name('reject-institute-admission');
     });
 });
 
@@ -134,7 +135,6 @@ Route::middleware('auth:center')->group(function () {
     Route::controller(InstituteController::class)->group(function () {
         Route::get('institute-dashboard', 'index')->name('center-dashboard');
         Route::post('institute-add-student-personal-details', 'AddInstituteStudentPersonalDetails')->name('add-institute-student-personal-details');
-        Route::post('reject-institute-admission', 'RejectInstituteAdmission')->name('reject-institute-admission');
         Route::post('delete-institute-admission', 'DeleteinstituteAdmission')->name('delete-institute-admission');
         Route::post('course-fetch-for-institute', 'CourseFetchInstitute')->name('course-fetch-institute');
         Route::get('edit-marksheet-institute/{enrollmentno}', 'EditMarksheetInstitute')->name('marksheet-edit-institute');

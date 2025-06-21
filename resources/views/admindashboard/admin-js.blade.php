@@ -2857,5 +2857,53 @@
 
             });
         });
+
+        $(this).on('click', '.institute-reject-btn', function() {
+            let id = $(this).data('id');
+            $(document).find('#student-online-id').val(id);
+        });
+
+         $('#reject-institute-studentmodal .save-institute-reject-reason').on('click', function() {
+            const val = $('#reject-online-studentmodal #reject-online-studentreason').val();
+            const id = $('#reject-online-studentmodal #student-online-id').val();
+
+            $.ajax({
+                url: "{{ route('reject-institute-admission') }}",
+                method: "POST",
+                data: {
+                    id: id,
+                    val: val,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    if (response.status === 200) {
+                        $('.show-result-online-application').html(`
+                                <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+                                    <strong>${response.message}</strong>
+                                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                    }
+                },
+                error: function(xhr) {
+                    try {
+                        let response = JSON.parse(xhr.responseText);
+                        $('.show-result-online-application').html(`
+                                <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                    <strong>${response.message ?? response.error}</strong>
+                                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                    } catch (e) {
+                        $('.show-result-online-application').html(`
+                                <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                    <strong>Unexpected error occurred</strong>
+                                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                    }
+                }
+            });
+        });
     });
 </script>

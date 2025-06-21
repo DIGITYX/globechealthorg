@@ -8,7 +8,7 @@
                                                 <th scope="col" class="text-capitalize fze main-font text-center">application no</th>
                                                 <th scope="col" class="text-capitalize fze main-font text-center">enrollment no</th>
                                                 <th scope="col" class="text-capitalize fze main-font text-center">name</th>
-                                                <th scope="col" class="text-capitalize fze main-font text-center">mobile no</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">institute name</th>
                                                 <th scope="col" class="text-capitalize fze main-font text-center">department</th>
                                                 <th scope="col" class="text-capitalize fze main-font text-center">course</th>
                                                 <th scope="col" class="text-capitalize fze main-font text-center">applied month</th>
@@ -24,7 +24,7 @@
                                                 <td class="text-capitalize fze main-font text-center">{{ $student->application_no }}</td>
                                                 <td class="text-capitalize fze main-font text-center">{{ $student->applicant_enrollment_no }}</td>
                                                 <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
-                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_mobile_no }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $student->institute_name }}</td>
                                                 <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_department }}</td>
                                                 <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course }}</td>
                                                 <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_month }}</td>

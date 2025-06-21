@@ -13,7 +13,7 @@
                 </thead>
                 <tbody>
                     @foreach($newoldStudents as $oldStudent)
-                    @if($oldStudent->status == 'approve')
+                    @if($oldStudent->status == 'approved')
                     <tr>
                         <th scope="row" class="fze text-capitalize main-font text-center">{{ $loop->iteration }}</th>
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->serial_no }}</td>

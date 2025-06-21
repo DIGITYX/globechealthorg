@@ -145,16 +145,16 @@
                                                         <tbody>
                                                             <tr>
                                                                 <td style="padding: 0; margin: 0;"></td>
-                                                                <td style="padding: 0 0 0 100px; margin: 0;vertical-align: top; line-height: 1px; font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px; text-align: left;"></td>
+                                                                <td style="padding: 0 0 0 100px; margin: 0;vertical-align: top; line-height: 1px; font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px; text-align: left;">{{ $studentData->old_name }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td style="margin: 0;padding:0;"></td>
-                                                                <td style="padding: 0 0 0 30px; margin: 0;vertical-align: top; line-height: 1px; font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px;     text-align: left;"></td>
+                                                                <td style="padding: 0 0 0 30px; margin: 0;vertical-align: top; line-height: 1px; font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px;     text-align: left;">{{ $studentData->enrollment_no }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td style="margin: 0;padding:0;"></td>
                                                                 <td style="padding: 0 ; margin: 0;vertical-align: top; line-height: 1px; font-family:'Montserrat';font-weight:600;color:#40121a; font-size:18px; text-align: left;">
-                                                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                                                                    {{ $studentData->old_course }}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
                                                             </tr>
                                                             <tr>
                                                                 <td style="padding: 0; margin: 0 0 1px 0;vertical-align: top; line-height: 1px;font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>

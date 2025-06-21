@@ -102,7 +102,7 @@
                                                             <td style="margin: 0;padding:0;width: 35%; position: relative;">
                                                                 <p style="text-align:left;font-family:'Montserrat', sans-serif;font-weight:600;color:#000;line-height: 1;margin: 0; text-transform: uppercase; position: absolute;top: 0; font-size: 20px;">Sr. No. {{ $studentData->serial_no }}</p>
                                                                 <div>
-                                                                    <img src="" alt="barcode" style="height: 40px; width: 57%;">
+                                                                    <img src="https://quickchart.io/barcode?type=code39&text={{ $studentData->bar_code }}" alt="barcode" style="height: 40px; width: 57%;">
                                                                 </div>
                                                             </td>
                                                             <td style="margin: 0;padding:0;width: 30%; text-align:center;">

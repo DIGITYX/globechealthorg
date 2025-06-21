@@ -259,10 +259,10 @@
         <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <div class="show-result-online-application"></div>
-        <input type="hidden" id="student-online-id" name="student-online-id">
+        <div class="show-result-institute-application"></div>
+        <input type="hidden" id="student-institute-id" name="student-institute-id">
         <div class="form-floating">
-          <textarea class="form-control shadow-none fze main-font" style="height: 100px;" placeholder="Leave a comment here" id="reject-online-studentreason" name="reject-online-studentreason"></textarea>
+          <textarea class="form-control shadow-none fze main-font" style="height: 100px;" placeholder="Leave a comment here" id="reject-institute-studentreason" name="reject-institute-studentreason"></textarea>
           <label for="reject-reason">Write down the reason here</label>
         </div>
       </div>

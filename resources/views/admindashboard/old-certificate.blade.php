@@ -190,6 +190,7 @@
                                                             <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%; padding-left: 80px;">
                                                                 <img src="" alt="signature-img" />
                                                                 <p style="text-transform: capitalize; font-weight: 600; margin-top:0; margin-bottom: 5px;">controller of the examination</p>
+                                                                <p style="text-transform: capitalize; font-weight: 600; margin-top:0; margin-bottom: 5px;">rural allied healthcare skill council of india</p>
                                                             </td>
                                                         </tr>
                                                     </table>

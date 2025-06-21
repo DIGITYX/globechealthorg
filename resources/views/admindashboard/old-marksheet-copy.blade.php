@@ -353,7 +353,7 @@
                                         </tr>
                                     </table>
 
-                                    <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="bottom: 10px;">
+                                    <table width="100%" cellpadding="0" cellspacing="0" text-align="center">
                                         <tr>
                                             <td style="margin: 0;padding:0; text-align:center; width:33%;">
                                                 <img style="height: 100px; mix-blend-mode: multiply;" src="https://quickchart.io/qr?text=Name : {{ $studentsprofile->old_name }}" alt="qr-code" />
@@ -366,7 +366,7 @@
                                             </td>
                                         </tr>
                                     </table>
-                                    <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="margin-top:40px;bottom: 0px;">
+                                    <table width="100%" cellpadding="0" cellspacing="0" text-align="center">
                                         <tr>
                                             <td style=" width:40%;text-align:left; font-weight: bold;">Date of Issue: </td>
                                             <td style="text-align:right;"><img width="90%" src="" alt="" /></td>

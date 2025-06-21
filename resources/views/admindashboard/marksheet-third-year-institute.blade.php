@@ -144,7 +144,7 @@
                 <div class="d-flex justify-content-center align-items-center">
                     <button class="btn text-capitalize btn-outline-primary me-2" onclick="downloadImage();">download marksheet</button>
                     @if($fourthYearData && $fourthYearData->count())
-                    <a href="{{ route('marksheet-show-fourth-institute', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" class="btn text-capitalize btn-outline-success shadow-none">next marksheet</a>
+                    <a href="{{ route('marksheet-show-fourth-Institute-view', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" class="btn text-capitalize btn-outline-success shadow-none">next marksheet</a>
                     @endif
                 </div>
             </div>

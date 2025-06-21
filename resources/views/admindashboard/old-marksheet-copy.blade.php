@@ -185,6 +185,7 @@
                                                         $totalTheoryMarks += $value->theory_marks;
                                                         $totalPracticalMarks += $value->practical_marks;
                                                         $totalMaxMarks += $value->theory_max_marks + $value->practical_max_marks;
+                                                        $studentissueDate = $value->date_of_issue;
                                                         @endphp
                                                         <tr>
                                                             <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d;">{{ $value->theory_marks }}</td>
@@ -356,7 +357,7 @@
                                     <table width="100%" cellpadding="0" cellspacing="0" text-align="center">
                                         <tr>
                                             <td style="margin: 0;padding:0; text-align:center; width:33%;">
-                                                <img style="height: 100px; mix-blend-mode: multiply;" src="https://quickchart.io/qr?text=Name : {{ $studentsprofile->old_name }}" alt="qr-code" />
+                                                <img style="height: 100px; mix-blend-mode: multiply;" src="https://quickchart.io/qr?text=Name : {{ $studentsprofile->old_name }}, DATE OF ISSUE : " alt="qr-code" />
                                             </td>
                                             <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%;">
 
@@ -368,7 +369,7 @@
                                     </table>
                                     <table width="100%" cellpadding="0" cellspacing="0" text-align="center">
                                         <tr>
-                                            <td style=" width:40%;text-align:left; font-weight: bold;">Date of Issue: {{ $student->date_of_issue }}</td>
+                                            <td style=" width:40%;text-align:left; font-weight: bold;">Date of Issue: {{ $studentissueDate }}</td>
                                             <td style="text-align:right;"><img width="90%" src="" alt="" /></td>
                                         </tr>
                                     </table>

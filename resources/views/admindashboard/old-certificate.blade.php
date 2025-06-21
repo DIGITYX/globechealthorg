@@ -100,7 +100,7 @@
                                                     <table width="100%" cellpadding="0" cellspacing="0" align="">
                                                         <tr>
                                                             <td style="margin: 0;padding:0;width: 35%; position: relative;">
-                                                                <p style="text-align:left;font-family:'Montserrat', sans-serif;font-weight:600;color:#000;line-height: 1;margin: 0; text-transform: uppercase; position: absolute;top: 0; font-size: 20px;">Sr. No. </p>
+                                                                <p style="text-align:left;font-family:'Montserrat', sans-serif;font-weight:600;color:#000;line-height: 1;margin: 0; text-transform: uppercase; position: absolute;top: 0; font-size: 20px;">Sr. No. {{ $studentData->serial_no }}</p>
                                                                 <div>
                                                                     <img src="" alt="barcode" style="height: 40px; width: 57%;">
                                                                 </div>

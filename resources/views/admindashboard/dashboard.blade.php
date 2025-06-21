@@ -998,6 +998,8 @@
                                     <x-institute-date-entry :institute-students="$institutestudents" />
                                     <x-institute-all-download :institute-students="$institutestudents" />
                                     <x-old-student-admission-view :new-oldstudents="$instituteOldStudents" />
+                                    <x-nav-institute-old-student-date-entry :new-oldstudents="$instituteOldStudents" />
+                                    <x-nav-institute-old-student-all-download :new-oldstudents="$instituteOldStudents" />
                                 </div>
                             </div>
                         </div>

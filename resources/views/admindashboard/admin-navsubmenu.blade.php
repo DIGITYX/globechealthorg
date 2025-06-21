@@ -56,6 +56,8 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-approve">new student date entry</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-all-download">new student all download</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-old-student">old student admission</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-old-student-date-entry">old student date entry</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-old-student-all-download">old student all download</li>
         </ul>
     </div>
 </div>

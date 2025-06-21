@@ -191,6 +191,14 @@
             {
                 nav: '.nav-institute-old-student',
                 view: '.nav-institute-old-student-view'
+            },
+            {
+                nav: '.nav-institute-old-student-date-entry',
+                view: '.nav-institute-old-student-date-entry-view'
+            },
+            {
+                nav: '.nav-institute-old-student-all-download',
+                view: '.nav-institute-old-student-all-download-view'
             }
         ];
         navItems.forEach(item => {

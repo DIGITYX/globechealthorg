@@ -370,7 +370,7 @@
                                     <table width="100%" cellpadding="0" cellspacing="0" text-align="center">
                                         <tr>
                                             <td>
-                                                <img src="https://quickchart.io/barcode?type=code39&text={{ $studentsprofile->bar_code }}" alt="bar_code" style="width: 120px; height: 80px;">
+                                                <img src="https://quickchart.io/barcode?type=code39&text={{ $studentsprofile->bar_code }}" alt="bar_code" style="width: 170px; height: 50px; margin-bottom: 10px;">
                                             </td>
                                         </tr>
                                         <tr>

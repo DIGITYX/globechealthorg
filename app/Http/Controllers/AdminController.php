@@ -16,6 +16,7 @@ use App\Models\MarksheetSubmit;
 use App\Models\MemberContent;
 use App\Models\NoticeContent;
 use App\Models\OldMarksheetSubmit;
+use App\Models\OldStudentfromInstituteNew;
 use App\Models\OldStudentfromNew;
 use App\Models\OldStudents;
 use App\Models\OnlineApplication;
@@ -55,7 +56,8 @@ class AdminController extends Controller
         $newoldStudents = OldStudentfromNew::all();
         $signdata = AddSign::all();
         $institutestudents = InstituteStudentPersonalDetails::all();
-        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'adminStudents', 'allSyllabuses', 'oldstudents', 'newoldStudents', 'signdata', 'institutestudents'));
+        $instituteOldStudents = OldStudentfromInstituteNew::all();
+        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'adminStudents', 'allSyllabuses', 'oldstudents', 'newoldStudents', 'signdata', 'institutestudents', 'instituteOldStudents'));
     }
 
     public function UpdateLandingContent(Request $request)

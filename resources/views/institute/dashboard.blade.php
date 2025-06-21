@@ -14,7 +14,6 @@
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-download-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students-download-view" type="button" role="tab" aria-controls="v-pills-new-students-download-view" aria-selected="false">download - new</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-site-old-student-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-site-old-students-view" type="button" role="tab" aria-controls="v-pills-old-site-old-students-view" aria-selected="false">old site old student view</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-admission-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-admisiion-view" type="button" role="tab" aria-controls="v-pills-old-students-admisiion-view" aria-selected="false">old students admission</button>
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-admission-view-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-admisiion-table-view" type="button" role="tab" aria-controls="v-pills-old-students-admisiion-table-view" aria-selected="false">old students view</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-marks-entry-table-view" type="button" role="tab" aria-controls="v-pills-old-students-marks-entry-table-view" aria-selected="false">old students marks entry</button>
                 </div>
             </div>
@@ -594,9 +593,6 @@
                     </div>
                     <div class="tab-pane fade" id="v-pills-old-students-admisiion-view" role="tabpanel" aria-labelledby="v-pills-old-student-admission-tab" tabindex="0">
                         @include('institute.old-student-admission')
-                    </div>
-                    <div class="tab-pane fade" id="v-pills-old-students-admisiion-table-view" role="tabpanel" aria-labelledby="v-pills-old-student-admission-view-tab" tabindex="0">
-                        @include('institute.old-student-admission-view')
                     </div>
                     <div class="tab-pane fade" id="v-pills-old-students-marks-entry-table-view" role="tabpanel" aria-labelledby="v-pills-old-student-marks-entry-tab" tabindex="0">
                         @include('institute.old-students-marks-entry')

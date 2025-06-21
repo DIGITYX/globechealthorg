@@ -14,7 +14,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach($newoldStudents as $oldStudent)
+                @foreach($newOldstudents as $oldStudent)
                 <tr>
                     <th scope="row" class="fze text-capitalize main-font text-center">{{ $loop->iteration }}</th>
                     <td class="fze text-capitalize main-font text-center">{{ $oldStudent->serial_no }}</td>

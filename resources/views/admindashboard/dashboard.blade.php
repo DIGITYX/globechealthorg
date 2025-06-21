@@ -997,6 +997,7 @@
                                     <x-institute-admission :institute-students="$institutestudents" />
                                     <x-institute-date-entry :institute-students="$institutestudents" />
                                     <x-institute-all-download :institute-students="$institutestudents" />
+                                    <x-old-student-admission-view :new-oldstudents="$instituteOldStudents" />
                                 </div>
                             </div>
                         </div>

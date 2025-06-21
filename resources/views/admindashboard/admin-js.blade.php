@@ -175,6 +175,10 @@
             {
                 nav: '.nav-new-old-students-old-download',
                 view: '.nav-new-old-students-old-download-view'
+            },
+            {
+                nav: '.nav-institute-addmission',
+                view: '.nav-institute-addmission-view'
             }
         ];
         navItems.forEach(item => {

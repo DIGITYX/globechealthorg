@@ -92,6 +92,10 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('reject-institute-admission', 'RejectInstituteAdmission')->name('reject-institute-admission');
         Route::post('delete-institute-admission', 'DeleteinstituteAdmission')->name('delete-institute-admission');
         Route::get('date-entry-marksheet-institute/{enrollmentno}', 'DateentryEditMarksheetInstitute')->name('date-entry-marksheet-edit-institute');
+        Route::get('marksheet-institute-view/{enrollmentno}', 'Institutemarksheetview')->name('marksheet-show-institute-view');
+        Route::get('marksheet-institute-view/{enrollmentno}/2', 'Institutemarksheetsecondview')->name('marksheet-show-second-Institute-view');
+        Route::get('marksheet-institute-view/{enrollmentno}/3', 'Institutemarksheetthirdview')->name('marksheet-show-third-Institute-view');
+        Route::get('marksheet-institute-view/{enrollmentno}/4', 'Institutemarksheetfourthview')->name('marksheet-show-fourth-Institute-view');
     });
 });
 

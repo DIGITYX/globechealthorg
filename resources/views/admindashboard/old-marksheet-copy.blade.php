@@ -377,7 +377,7 @@
                                         </tr>
                                         <tr>
                                             <td style=" width:40%;text-align:left; font-weight: bold;">Date of Issue: {{ $studentissueDate }}</td>
-                                            <td style="text-align:right; color: #7a0202;">Website: http://rahsc-india.org / Email: info.rahscindia@g,mail.com</td>
+                                            <td style="text-align:right; color: #7a0202;">Website: http://rahsc-india.org / Email: info.rahscindia@gmail.com</td>
                                         </tr>
                                     </table>
                                 </td>

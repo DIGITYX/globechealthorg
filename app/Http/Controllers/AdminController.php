@@ -1386,6 +1386,7 @@ class AdminController extends Controller
             'institute-email' => 'required|email',
             'institute-date' => 'required|date',
             'institute-end-date' => 'required|date|after:institute-date',
+            'institute-code' => 'required',
         ], [
             'institute-name.required' => 'Please enter institute name',
             'institute-email.required' => 'Please enter institute email',
@@ -1395,6 +1396,7 @@ class AdminController extends Controller
             'institute-end-date.required' => 'Please enter institute end date',
             'institute-end-date.date' => 'Please enter valid date',
             'institute-end-date.after' => 'Please enter valid date',
+            'institute-code.required' => 'Please enter institute code',
         ]);
 
         $plainPassword = $this->generateStrongPassword(8);
@@ -1406,6 +1408,7 @@ class AdminController extends Controller
             'institute_end_date' => $request['institute-end-date'],
             'password' => Hash::make($plainPassword),
             'password_show' => $plainPassword,
+            'institute_code' => $request['institute-code'],
         ];
 
         $result = AddInstitute::create($matchData);

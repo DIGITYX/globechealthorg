@@ -9,6 +9,10 @@
                     <input type="text" class="form-control shadow-none fze main-font" id="institute-name" name="institute-name">
                 </div>
                 <div class="mb-3">
+                    <label for="institute-code" class="form-label text-capitalize fze main-font">institute code</label>
+                    <input type="text" class="form-control shadow-none fze main-font" id="institute-code" name="institute-code">
+                </div>
+                <div class="mb-3">
                     <label for="institute-email" class="form-label text-capitalize fze main-font">email</label>
                     <input type="email" class="form-control shadow-none fze main-font" id="institute-email" name="institute-email">
                 </div>
@@ -31,6 +35,7 @@
                     <tr>
                         <th scope="col" class="text-center fze main-font text-capitalize">sl. no.</th>
                         <th scope="col" class="text-center fze main-font text-capitalize">institute name</th>
+                        <th scope="col" class="text-center fze main-font text-capitalize">institute code</th>
                         <th scope="col" class="text-center fze main-font text-capitalize">institute email</th>
                         <th scope="col" class="text-center fze main-font text-capitalize">start date</th>
                         <th scope="col" class="text-center fze main-font text-capitalize">end date</th>
@@ -43,6 +48,7 @@
                     <tr>
                         <th scope="row" class="text-center fze main-font text-capitalize">{{ $loop->iteration }}</th>
                         <td class="fze main-font text-capitalize">{{ $institute->institute_name }}</td>
+                        <td class="fze main-font text-capitalize">{{ $institute->institute_name }}</td>
                         <td class="fze main-font">{{ $institute->institute_email }}</td>
                         <td class="fze main-font text-capitalize">{{ $institute->institute_date }}</td>
                         <td class="fze main-font text-capitalize">{{ $institute->institute_end_date }}</td>
@@ -52,6 +58,7 @@
                     @empty
                     <tr>
                         <th scope="row" class="text-center fze main-font text-capitalize">Null</th>
+                        <td class="fze main-font text-capitalize">Null</td>
                         <td class="fze main-font text-capitalize">Null</td>
                         <td class="fze main-font text-capitalize">Null</td>
                         <td class="fze main-font text-capitalize">Null</td>

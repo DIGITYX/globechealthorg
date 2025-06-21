@@ -42,12 +42,8 @@
         function downloadImage() {
             var container = document.querySelector("#printableArea");
             var certificateName = "{{ $studentsprofile->old_name }}";
-            var a4Height = 1122;
-            var a4Width = 793;
             html2canvas(container, {
                 useCORS: true,
-                width: a4Width,
-                height: a4Height,
                 x: 0,
                 y: 0,
                 scale: 3

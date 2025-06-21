@@ -53,6 +53,7 @@
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-add">institute</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-addmission">new student admission</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-approve">new student date entry</li>
         </ul>
     </div>
 </div>

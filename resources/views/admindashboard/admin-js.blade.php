@@ -179,6 +179,10 @@
             {
                 nav: '.nav-institute-addmission',
                 view: '.nav-institute-addmission-view'
+            },
+            {
+                nav: '.nav-institute-approve',
+                view: '.nav-institute-approve-view'
             }
         ];
         navItems.forEach(item => {

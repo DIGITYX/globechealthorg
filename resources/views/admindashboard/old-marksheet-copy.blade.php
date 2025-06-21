@@ -359,10 +359,10 @@
                                             <td style="margin: 0;padding:0; width:33%;">
                                                 <img style="height: 100px; mix-blend-mode: multiply; margin-left: 30px;" src="https://quickchart.io/qr?text=Name : {{ $studentsprofile->old_name }}, DATE OF ISSUE : {{ $studentissueDate }}, COURSE : {{ $studentsprofile->old_course }}" alt="qr-code" />
                                             </td>
-                                            <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%;">
+                                            <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:25%;">
 
                                             </td>
-                                            <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%;">
+                                            <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:35%;">
                                                 <p style="text-transform: capitalize; margin-bottom: 5px; font-weight: 600;">controller of the examination</p>
                                                 <p style="text-transform: capitalize; margin-bottom: 0px; margin-top: 0px; font-weight: 600;">rural allied healthcare skill council of india</p>
                                             </td>

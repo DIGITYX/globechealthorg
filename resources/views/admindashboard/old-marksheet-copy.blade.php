@@ -368,7 +368,7 @@
                                     </table>
                                     <table width="100%" cellpadding="0" cellspacing="0" text-align="center">
                                         <tr>
-                                            <td style=" width:40%;text-align:left; font-weight: bold;">Date of Issue: {{ $studentsprofile->date_of_issue }}</td>
+                                            <td style=" width:40%;text-align:left; font-weight: bold;">Date of Issue: {{ $student->date_of_issue }}</td>
                                             <td style="text-align:right;"><img width="90%" src="" alt="" /></td>
                                         </tr>
                                     </table>

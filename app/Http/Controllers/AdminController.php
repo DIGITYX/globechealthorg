@@ -2096,48 +2096,30 @@ class AdminController extends Controller
         $course = CreateCourse::where('academic_course_name', $studentsprofile->old_course)->first();
         $student = $students->first();
         $sign = AddSign::first();
-        return view('admindashboard.old-marksheet-copy', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign', 'institutecode'));
+        return view('admindashboard.old-marksheet-first', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign', 'institutecode'));
     }
 
     public function Oldmarksheetsecond($enrollmentno)
     {
-        $students = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
-        $studentsprofile = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
-        if (!$studentsprofile) {
-            $studentsprofile = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->first();
-        }
+        $students = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $studentsprofile = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
+        $institutecode = AddInstitute::where('institute_name', $studentsprofile->old_centre)->first();
         $groupedByYear = $students->groupBy('syllabus_year');
-        $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
+        $course = CreateCourse::where('academic_course_name', $studentsprofile->old_course)->first();
         $student = $students->first();
         $sign = AddSign::first();
-        return view('admindashboard.marksheet-second-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+        return view('admindashboard.old-marksheet-second', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign', 'institutecode'));
     }
 
     public function Oldmarksheetthird($enrollmentno)
     {
-        $students = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
-        $studentsprofile = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
-        if (!$studentsprofile) {
-            $studentsprofile = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->first();
-        }
+        $students = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $studentsprofile = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
+        $institutecode = AddInstitute::where('institute_name', $studentsprofile->old_centre)->first();
         $groupedByYear = $students->groupBy('syllabus_year');
-        $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
+        $course = CreateCourse::where('academic_course_name', $studentsprofile->old_course)->first();
         $student = $students->first();
         $sign = AddSign::first();
-        return view('admindashboard.marksheet-third-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
-    }
-
-    public function Oldmarksheetfourth($enrollmentno)
-    {
-        $students = MarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
-        $studentsprofile = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
-        if (!$studentsprofile) {
-            $studentsprofile = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->first();
-        }
-        $groupedByYear = $students->groupBy('syllabus_year');
-        $course = CreateCourse::where('academic_course_name', $studentsprofile->applicant_course)->first();
-        $student = $students->first();
-        $sign = AddSign::first();
-        return view('admindashboard.marksheet-fourth-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+        return view('admindashboard.old-marksheet-first', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign', 'institutecode'));
     }
 }

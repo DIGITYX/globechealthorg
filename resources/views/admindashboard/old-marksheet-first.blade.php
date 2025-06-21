@@ -404,7 +404,7 @@
     $secondYearData = $groupedByYear->skip(1)->first();
     @endphp
     @if($secondYearData && $secondYearData->count())
-    <a href="{{ route('old-marksheet-show-second', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" style="padding: 10px; text-transform: capitalize; color: black; background-color: grey;">next marksheet</a>
+    <a href="{{ route('old-marksheet-show-second', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" style="padding: 5px; text-transform: capitalize; color: black; background-color: grey; text-decoration: none;">next marksheet</a>
     @endif
 
 </center>

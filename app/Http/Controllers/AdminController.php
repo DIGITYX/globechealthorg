@@ -2127,6 +2127,7 @@ class AdminController extends Controller
     {
         $studentData = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
         $sign = AddSign::first();
-        return view('admindashboard.old-certificate', compact('studentData', 'sign'));
+        $students = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        return view('admindashboard.old-certificate', compact('studentData', 'sign', 'students'));
     }
 }

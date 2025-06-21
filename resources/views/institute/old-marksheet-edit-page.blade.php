@@ -37,16 +37,6 @@
                             </tr>
                         </tbody>
                     </table>
-                    <div class="row gap-2 mt-2">
-                        <div class="col">
-                            <label for="main-date-of-issue" class="form-label text-capitalize main-font fze">date of issue for all</label>
-                            <input type="date" name="main-date-of-issue" id="main-date-of-issue" class="form-control shadow-none fze main-font">
-                        </div>
-                        <div class="col">
-                            <label for="main-date-of-issue" class="form-label text-capitalize main-font fze">date of exam held all</label>
-                            <input type="date" name="main-exam-held" id="main-exam-held" class="form-control shadow-none fze main-font">
-                        </div>
-                    </div>
                     @if($courses->isNotEmpty())
                     <div class="my-4">
                         <label for="semesterSelect" class="form-label fw-bold text-capitalize main-font fze">select semester</label>
@@ -103,6 +93,19 @@
                                     <td class="text-capitalize fze main-font"><input type="number" id="edit-student-grade-points" name="edit-student-grade-points[{{ $semester }}][]" class="form-control shadow-none fze main-font text-center" value="{{ $existingMark->grade_point ?? '' }}" readonly></td>
                                 </tr>
                                 @endforeach
+                                @php
+                                $firstInYear = $previousResult->firstWhere('syllabus_year', $semester);
+                                @endphp
+                                <div class="row mb-2">
+                                    <div class="col-md-6 pe-1">
+                                        <label for="edit-student-date-of-issue-by-year" class="form-label fze main-font text-capitalize">date of issue</label>
+                                        <input type="date" class="form-control shadow-none fze main-font" id="edit-student-date-of-issue-by-year" name="edit-student-date-of-issue-by-year[{{ $semester }}]" value="{{ $firstInYear ? \Carbon\Carbon::parse($firstInYear->date_of_issue)->format('Y-m-d') : '' }}">
+                                    </div>
+                                    <div class="col-md-6 ps-1">
+                                        <label for="edit-student-exam-held-by-year" class="form-label fze main-font text-capitalize">exam held</label>
+                                        <input type="date" class="form-control shadow-none fze main-font" id="edit-student-exam-held-by-year" name="edit-student-exam-held-by-year[{{ $semester }}]" value="{{ $firstInYear ? \Carbon\Carbon::parse($firstInYear->exam_held_date)->format('Y-m-d') : '' }}">
+                                    </div>
+                                </div>
                             </tbody>
                         </table>
                     </div>

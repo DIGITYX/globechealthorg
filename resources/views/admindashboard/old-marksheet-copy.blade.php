@@ -269,10 +269,10 @@
                                                                                                     Full&nbsp;Marks
                                                                                                 </td>
                                                                                                 <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d; text-align: center;">
-
+                                                                                                    {{ $totalMaxMarks }}
                                                                                                 </td>
                                                                                                 <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">
-
+                                                                                                    {{ $totalTheoryMarks + $totalPracticalMarks }}
                                                                                                 </td>
                                                                                                 <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">
 

@@ -1,208 +1,49 @@
-<x-DefaultLayout>
-    <section id="student-marksheet">
-        <div class="container w-50 h-100">
-            <div class="card">
-                <div class="card-body py-1">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <img class="website-logo" src="{{ asset('assets/images/old-logo.webp') }}" alt="web-logo">
-                        <div>
-                            <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 18px; font-weight: 800 !important;">GLOBE ALLIED</h5>
-                            <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
-                        </div>
-                        <p class="main-font" style="font-size: 15px;">Sr No. : {{ $student->serial_no }}</p>
-                    </div>
-                    <div class="d-flex mt-2 justify-content-between">
-                        @php
-                        $firstYear = $groupedByYear->first();
-                        $firstYearExamDate = optional($firstYear->first())->exam_held_date;
-                        $firstYearIssueDate = optional($firstYear->first())->date_of_issue;
-                        $firstYearSemester = optional($firstYear->first())->syllabus_year;
-                        $totalTheoryMarks = 0;
-                        $totalPracticalMarks = 0;
-                        $subjectcode = $course->academic_course_short_name;
-                        @endphp
-                        <div></div>
-                        <div class="ps-5 ms-5">
-                            <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
-                            <h5 class="text-center my-3 main-font" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
-                            <p class="text-center mt-2 main-font" style="font-weight: 700;">{{ \Carbon\Carbon::parse($firstYearExamDate)->format('Y') - 1 }} - {{ \Carbon\Carbon::parse($firstYearExamDate)->format('Y') }}</p>
-                        </div>
-                        <div>
-                            <img class="student-photo" src="{{ url('storage/app/public'). '/' . $studentsprofile->old_profile_img }}" alt="student-photo">
-                        </div>
-                    </div>
-                    <div class="d-flex justify-content-between mt-2" style="font-size: 14px; font-family: serif; font-weight: 600">
-                        <div>
-                            <p class="main-font text-capitalized">NAME : {{ $studentsprofile->old_name }}</p>
-                            <p class="main-font text-capitalized">FATHER'S/HUSBAND'S NAME : {{ $studentsprofile->old_fathername }}</p>
-                            <p class="main-font text-capitalized">ENROLLMENT NO. : {{ $studentsprofile->enrollment_no }}</p>
-                            <p class="main-font text-capitalized">COURSE NAME : {{ $studentsprofile->old_course }}</p>
-                            <p class="main-font text-capitalized">INSTITUTE/COLLEGE NAME : {{ $studentsprofile->old_centre }}</p>
-                        </div>
-                        <div>
-                            <p class="main-font text-capitalized">YEAR/SEMESTER : {{ $firstYearSemester }}</p>
-                            <p class="main-font text-capitalized">EXAM HELD : {{ \Carbon\Carbon::parse($firstYearExamDate)->format('F, Y') }}</p>
-                            <p class="main-font text-capitalized">COURSE DURATION : {{ $course->choose_duration }}</p>
-                        </div>
-                    </div>
-                    <table class="mt-2" style="border: 2px solid #7a0202;">
-                        <tr>
-                            <th rowspan="2" class="main-font p-1 border-right">SL NO.</th>
-                            <th rowspan="2" class="main-font p-1 border-right">Subject Code</th>
-                            <th rowspan="2" class="main-font p-1 px-4 border-right">SUBJECT(S)/PAPER(S)</th>
-                            <th colspan="2" class="main-font p-1 border-right">Theory Assessment</th>
-                            <th colspan="2" class="main-font p-1 border-right">Practical / Internal Assessment</th>
-                            <th rowspan="2" class="main-font p-1 border-right">Grade</th>
-                            <th rowspan="2" class="main-font p-1" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Grade Point</th>
-                        </tr>
-                        <tr>
-                            <td class="main-font border-right">F.M</td>
-                            <td class="main-font border-right">M.Q</td>
-                            <td class="main-font border-right">F.M</td>
-                            <td class="main-font border-right">M.Q</td>
-                        </tr>
-                        @foreach($firstYear as $value)
-                        @php
-                        $totalTheoryMarks += $value->theory_marks;
-                        $totalPracticalMarks += $value->practical_marks;
-                        $coursename = $value->old_course;
-                        @endphp
-                        <tr>
-                            <td class="main-font border-right">{{ $loop->iteration }}</td>
-                            <td class="main-font border-right text-uppercase">{{ $subjectcode }}</td>
-                            <td class="main-font border-right text-capitalize">{{ $value->course_name }}</td>
-                            <td class="main-font border-right">{{ $value->theory_max_marks }}</td>
-                            <td class="main-font border-right">{{ $value->theory_marks }}</td>
-                            <td class="main-font border-right">{{ $value->practical_max_marks }}</td>
-                            <td class="main-font border-right">{{ $value->practical_marks }}</td>
-                            <td class="main-font border-right text-uppercase">{{ $value->grade }}</td>
-                            <td class="main-font border-right">{{ $value->grade_point }}</td>
-                        </tr>
-                        @endforeach
-                    </table>
-                    @php
-                    $grandTotalMarks = $totalTheoryMarks + $totalPracticalMarks;
-                    @endphp
-                    <table class="mt-2" style="border: 2px solid #7a0202;">
-                        <tr>
-                            <th class="main-font p-2 border-right">Sem/Year</th>
-                            <th class="main-font p-2 border-right">First Sem/Year</th>
-                            <th class="main-font p-2 px-3 border-right">Second Sem/Year</th>
-                            <th class="main-font p-2 border-right">Third Sem/Year</th>
-                            <th class="main-font p-2 border-right">Fourth Sem/Year</th>
-                            <th class="main-font p-2 border-right">Fifth Sem/Year</th>
-                            <th class="main-font p-2 border-right">Sixth Sem/Year</th>
-                            <th class="main-font p-2 border-right">Grand Total</th>
-                            <th colspan="2" class="main-font p-2" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Result Overall</th>
-                        </tr>
-                        <tr>
-                            <td class="main-font border-right">FULL MARKS</td>
-                            <td class="main-font border-right">{{ $grandTotalMarks }}</td>
-                            @php
-                            session()->put('first_year_grand_total', $grandTotalMarks);
-                            @endphp
-                            <td class="main-font border-right"></td>
-                            <td class="main-font border-right"></td>
-                            <td class="main-font border-right"></td>
-                            <td class="main-font border-right"></td>
-                            <td class="main-font border-right"></td>
-                            <td class="main-font border-right">M.Q</td>
-                            <td class="main-font border-right" style="width: 50%;">GRADE</td>
-                            <td class="main-font border-right" style="width: 50%;">C</td>
-                        </tr>
-                    </table>
-                    <div class="d-flex justify-content-between align-items-center mt-4">
-                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">result declaired : {{ \Carbon\Carbon::parse($firstYearIssueDate)->format('d-m-Y') }}</p>
-                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">qualitiative value : </p>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center mt-4">
-                        <center>
-                            <img src="{{ url('storage/app/public'). '/' . $sign->prepared_by }}" alt="prepared-by" style="height: 50px; max-width: 100%;">
-                            <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">prepaired by</p>
-                        </center>
-                        <img src="{{ url('storage/app/public'). '/' . $sign->checked_by }}" alt="prepared-by" style="height: 50px; max-width: 100%;">
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center mt-4">
-                        <center>
-                            <img src="{{ url('storage/app/public'). '/' . $sign->examination_controller }}" alt="prepared-by" style="height: 50px; max-width: 100%;">
-                            <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">controller of examination</p>
-                        </center>
-                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
-                            <img src="https://quickchart.io/barcode?type=code39&text={{ $student->bar_code }}" style="height: 50px; width: 250px; mix-blend-mode: multiply;">
-                        </p>
-                        <div>
-                            <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">checked by</p>
-                            <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
-                                <img src="https://quickchart.io/qr?text=NAME: {{ $studentsprofile->old_name }}, COURSE NAME: {{ $studentsprofile->old_course }}, ISSUEDATE: {{ \Carbon\Carbon::parse($firstYearIssueDate)->format('d-m-Y') }}" style="height: 100px; width: 100px; mix-blend-mode: multiply;">
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            @php
-            $secondYearData = $groupedByYear->skip(1)->first();
-            @endphp
-            <div class="d-flex justify-content-center align-items-center">
-                <button class="btn text-capitalize btn-outline-primary me-2" onclick="downloadImage();">download marksheet</button>
-                @if($secondYearData && $secondYearData->count())
-                <a href="{{ route('old-marksheet-show-second', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" class="btn text-capitalize btn-outline-success shadow-none">next marksheet</a>
-                @endif
-            </div>
-        </div>
-    </section>
-    @section('extracss')
-    <style>
-        #student-marksheet {
-            height: 1225px;
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="{{ asset('assets/images/old-logo.webp') }}" type="image/x-icon">
+    <title>Old Marksheet</title>
+
+    <style type="text/css">
+        @media print {
+            .bg {
+                visibility: visible;
+                background-image: url("{{ asset('assets/images/background-image.webp') }}");
+                height: 100%;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
         }
 
-        #student-marksheet .website-logo {
-            height: 100px;
-        }
-
-        #student-marksheet .container .card {
-            height: 297mm;
-            width: 210mm;
-            border: 0;
-            border-radius: 0;
-        }
-
-        #student-marksheet .container .card .card-body {
-            background-image: url(" {{ asset('assets/images/marksheet1.jpg') }}");
+        .bg {
+            visibility: visible;
+            height: 100%;
+            background-image: url("{{ asset('assets/images/background-image.webp') }}");
+            background-position: center;
             background-repeat: no-repeat;
-            background-size: contain;
-        }
-
-        #student-marksheet .student-photo {
-            height: 115px;
-            width: 115px;
-            border: 2px solid #7a0202;
-        }
-
-        .border-right {
-            border-right: 2px solid #7a0202;
-            text-align: center;
-            font-size: 12px;
-            border-bottom: 2px solid #7a0202;
-            font-weight: 600;
-            padding: 1px 0px;
+            background-size: cover;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
         }
     </style>
-    @endsection
-    @section('extrajscdns')
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
-    @endsection
-    @section('extrajs')
-    <script>
+
+    <script type="text/javascript">
         function downloadImage() {
-            var container = document.querySelector(".card");
-            var certificateName = "{{ $studentsprofile->applicant_first_name . ' ' . $studentsprofile->applicant_last_name . ' - ' . $firstYearSemester }}";
-            var a4Height = 1122;
-            var a4Width = 793;
+            var container = document.querySelector("#printableArea");
+            var certificateName = "{{ $studentsprofile->old_name }}";
             html2canvas(container, {
                 useCORS: true,
-                width: a4Width,
-                height: a4Height,
                 x: 0,
                 y: 0,
                 scale: 3
@@ -216,5 +57,356 @@
             });
         }
     </script>
-    @endsection
-</x-DefaultLayout>
+</head>
+
+<body style="margin-left: 1px;">
+
+    <div style="margin: 6px auto; font-family: 'Roboto Condensed', sans-serif; height: 1322px;">
+        <div style=" background-position: center center;background-size: 100% 100%;max-height:inherit;min-height: inherit;max-width: 250mm;min-width:250mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg" id="printableArea">
+            <table style="max-width:100%;min-width: 100%;border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center">
+                <tr>
+                    <td valign="top">
+                        <table width="100%" cellpadding="0" cellspacing="0" align="center;" style="padding:50px 70px 25px;">
+                            <tr>
+                                <td>
+                                    <table width="100%" cellpadding="0" cellspacing="0" align="center;" style="padding:10px 10px;height:100%;">
+                                        <tr>
+                                            <td>
+                                                <table width="100%" cellpadding="0" cellspacing="0" align="">
+                                                    <tr>
+                                                        <td style="width:12%; padding-right:10px;">
+                                                            <img style="width:100%" src="{{ asset('assets/images/old-logo.webp') }}" alt="old-logo" />
+                                                        </td>
+                                                        <td style="width:70%; text-align:center;">
+                                                            <img style="width:90%" src="{{ asset('assets/images/header-text.webp') }}" alt="header-text" /><br />
+
+                                                            <h3 style="text-transform: uppercase; margin: 10px 0 0 0; color: #9a2d2d; font-weight: 800; font-size: 16px;">(AN AUTONOMOUS INSTITUTION, RECOGNIZED BY THE GOVERNMENT OF INDIA)</h3>
+                                                        </td>
+                                                        <td style="width:12%; padding-left:10px;">
+                                                            <img style=" width:100%" src="{{ url('storage/app/public'). '/' . $studentsprofile->old_profile_img }}" alt="{{ $studentsprofile->old_name }}" />
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                                @php
+                                                $firstYear = $groupedByYear->skip(1)->first();
+                                                $firstYearExamDate = optional($firstYear->first())->exam_held_date;
+                                                $firstYearIssueDate = optional($firstYear->first())->date_of_issue;
+                                                $firstYearSemester = optional($firstYear->first())->syllabus_year;
+                                                $totalTheoryMarks = 0;
+                                                $totalPracticalMarks = 0;
+                                                $subjectcode = $course->academic_course_short_name;
+                                                @endphp
+                                                <table width="100%" cellpadding="0" cellspacing="0" align="center" style="margin-top: 10px;">
+                                                    <tbody>
+                                                        <tr style="width: 100%;">
+                                                            <td style=" text-align:center; padding:0 0 15px 0;">
+                                                                <img style=" width:100%" src="{{ asset('assets/images/statement.webp') }}" alt="marksheet-back" />
+                                                            </td>
+                                                        </tr>
+                                                        <tr style="width: 100%;">
+                                                            <td style=" text-align:center; text-transform:uppercase; color:#9a2d2d; font-weight:bold; font-size:22px;">{{ $firstYearSemester }} examination, {{ $student->exam_held_date }}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <table width="90%" cellpadding="0" cellspacing="0" align="center" style="margin-top: 15px;">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="text-align:center; border:1px solid #000; padding:10px; font-weight:600;">Enrolment No.</td>
+                                                            <td style="text-align:center; border:1px solid #000; padding:10px; font-weight:600;">Centre/School Code.</td>
+                                                            <td style="text-align:center; border:1px solid #000; padding:10px; font-weight:600;">Marksheet Serial No.</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;">{{ $studentsprofile->enrollment_no }}</td>
+                                                            <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;">{{ $institutecode->institute_code }}</td>
+                                                            <td style="text-align:center; border:1px solid #000; border-top:0px; padding:10px; font-weight:600; color: #9a2d2d;">{{ $student->serial_no }}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <table width="90%" cellpadding="0" cellspacing="0" align="center" style="margin-top: 20px; font-size: 18px;">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">Name <span style="float:right;">:</span></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;">{{ $studentsprofile->old_name }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">Father's Name <span style="float:right;">:</span></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;">{{ $studentsprofile->old_fathername }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">Mother's Name <span style="float:right;">:</span> </td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;">{{ $studentsprofile->old_mothername }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">Date of Birth <span style="float:right;">:</span></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;">{{ $studentsprofile->old_dob }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">School/Centre <span style="float:right;">:</span></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;">{{ $studentsprofile->old_centre }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td width="20%" style="font-weight:600;padding: 0 0 3px 0; color: #000;">Course <span style="float:right;">:</span></td>
+                                                            <td width="80%" style="font-weight:600;padding: 0 0 3px 50px; color: #9a2d2d;">{{ $studentsprofile->old_course }}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:70px; margin-bottom:30px; border:1px solid #000;">
+                                                    <thead>
+                                                        <tr>
+                                                            <th style="padding:5px; font-size:16px; border:1px solid #000; border-bottom:none; text-align: left;">
+                                                                <p style="margin: 0; position: relative; top: 10px;">Subject's <br />Code</p>
+                                                            </th>
+                                                            <th style="padding:5px; font-size:16px; border:1px solid #000; border-bottom:none; text-align:left;">Subject's Name</th>
+                                                            <th style="padding:5px; font-size:16px; border:1px solid #000; border-bottom:none;">
+                                                                <p style="margin: 0; position: relative; top: 10px;">Maximum <br />Marks</p>
+                                                            </th>
+                                                            <th colspan="3" style="padding:5px; font-size:16px; border:1px solid #000; border-bottom:none;">Marks Obtained</th>
+                                                            <th style="padding:5px; font-size:16px; border:1px solid #000; border-bottom:none;">Result</th>
+                                                            <th style="padding:5px; font-size:16px; border:1px solid #000; border-bottom:none;">Grade</th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th rowspan="1" style="padding:5px; font-size:16px; border:1px solid #000; border-top:none;"></th>
+                                                            <th rowspan="1" style="padding:5px; font-size:16px; border:1px solid #000; border-top:none;"></th>
+                                                            <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #000; border-top:none;"></th>
+                                                            <th rowspan="1" style="padding:5px; font-size:16px; border:1px solid #000;">Theory</th>
+                                                            <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #000;">Practical</th>
+                                                            <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #000;">Total</th>
+                                                            <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #000; border-top:none;"></th>
+                                                            <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #000; border-top:none;"></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @php
+                                                        $totalTheoryMarks = 0;
+                                                        $totalPracticalMarks = 0;
+                                                        $totalMaxMarks = 0;
+                                                        @endphp
+
+                                                        @foreach($firstYear as $value)
+                                                        @php
+                                                        $totalTheoryMarks += $value->theory_marks;
+                                                        $totalPracticalMarks += $value->practical_marks;
+                                                        $totalMaxMarks += $value->theory_max_marks + $value->practical_max_marks;
+                                                        $studentissueDate = $value->date_of_issue;
+                                                        @endphp
+                                                        <tr>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d;"></td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->subject_name }}</td>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->theory_max_marks + $value->practical_max_marks }}</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->theory_marks }}</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->practical_marks }}</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->theory_marks + $value->practical_marks }}</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->result }}</td>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d; text-align: center;">{{ $value->grade }}</td>
+                                                        </tr>
+                                                        @endforeach
+                                                        <tr>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;"></td>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align:right;"> Grand Total</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;">{{ $totalMaxMarks }}</td>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;">{{ $totalTheoryMarks }}</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;">{{ $totalPracticalMarks }}</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;">{{ $totalTheoryMarks + $totalPracticalMarks }}</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;"></td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <table style="max-width:100%;min-width: 100%;border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center">
+                                                    <tr>
+                                                        <td valign="top">
+                                                            <table width="100%" cellpadding="0" cellspacing="0" align="center;">
+                                                                <tr>
+                                                                    <td>
+                                                                        <table width="100%" cellpadding="0" cellspacing="0" align="center;" style="height:100%;">
+                                                                            <tr>
+                                                                                <td>
+                                                                                    <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px; margin-bottom:0px; border:1px solid #111;">
+                                                                                        <thead>
+                                                                                            <tr>
+                                                                                                <th style="padding:5px; font-size:16px; border:1px solid #111; border-bottom:none; text-align: center; width: 20%;">
+                                                                                                    <p style="margin: 0; position: relative; top: 10px; font-weight: 600;">
+                                                                                                        Year</p>
+                                                                                                </th>
+                                                                                                <th style="padding:5px; font-size:16px; border:1px solid #111; border-bottom:none; text-align: center; width: 20%;">
+                                                                                                    <p style="margin: 0; position: relative; top: 10px; font-weight: 600;">
+                                                                                                        First<br>Year</p>
+                                                                                                </th>
+                                                                                                <th style="padding:5px; font-size:16px; border:1px solid #111; border-bottom:none; text-align:center; width: 20%;">
+                                                                                                    <p style="margin: 0; position: relative; top: 10px; font-weight: 600;">
+                                                                                                        Second<br>Year</p>
+                                                                                                </th>
+                                                                                                <th style="padding:5px; font-size:16px; border:1px solid #111; border-bottom:none; width: 20%;">
+                                                                                                    <p style="margin: 0; position: relative; top: 10px; font-weight: 600;">
+                                                                                                        Third<br>Year</p>
+                                                                                                </th>
+                                                                                                <th style="padding:5px 15px; font-size:16px; border:1px solid #111; border-bottom:none; width: 20%;">
+                                                                                                    <p style="margin: 0; position: relative; top: 10px; font-weight: 600;">
+                                                                                                        Grand Total</p>
+                                                                                                </th>
+                                                                                                <th colspan="2" style="padding:5px 35px; font-size:16px; border:1px solid #111; border-bottom:none;">
+                                                                                                    <p style="margin: 0; position: relative; top: 10px; font-weight: 600;">
+                                                                                                        Result Overall:</p>
+                                                                                                </th>
+                                                                                            </tr>
+                                                                                            <tr>
+                                                                                                <th rowspan="1" style="padding:5px; font-size:16px; border:1px solid #111; border-top:none;">
+                                                                                                </th>
+                                                                                                <th rowspan="1" style="padding:5px; font-size:16px; border:1px solid #111; border-top:none;">
+                                                                                                </th>
+                                                                                                <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #111; border-top:none;">
+                                                                                                </th>
+                                                                                                <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #111; border-top:none;">
+                                                                                                </th>
+                                                                                                <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #111; border-top:none;">
+                                                                                                </th>
+                                                                                                <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #111; border-top:none; border-right:none;">
+                                                                                                </th>
+                                                                                                <th colspan="1" style="padding:5px; font-size:16px; border:1px solid #111; border-top:none; border-left:none;">
+                                                                                                </th>
+                                                                                            </tr>
+                                                                                        </thead>
+                                                                                        <tbody>
+                                                                                            <tr>
+                                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d; text-align: center;">
+                                                                                                    Full&nbsp;Marks
+                                                                                                </td>
+                                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d; text-align: center;">
+                                                                                                    {{ $totalMaxMarks }}
+                                                                                                </td>
+                                                                                                <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">
+
+                                                                                                </td>
+                                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">
+
+                                                                                                </td>
+                                                                                                <td rowspan="1" style=" border:1px solid #111;  font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">
+                                                                                                    {{ $totalMaxMarks }}
+                                                                                                </td>
+                                                                                                @php
+                                                                                                $finalFullMarks = ($totalMaxMarks ?? 0);
+                                                                                                $finalObtainedMarks = ($totalTheoryMarks + $totalPracticalMarks ?? 0);
+
+                                                                                                $finalPercentage = $finalFullMarks > 0 ? round(($finalObtainedMarks / $finalFullMarks) * 100, 2) : 0;
+
+                                                                                                $grade = 'F';
+
+                                                                                                if ($finalFullMarks == 0 || $finalObtainedMarks == 0) {
+                                                                                                $grade = 'F';
+                                                                                                $gradepoint = 0;
+                                                                                                } elseif ($finalPercentage >= 90) {
+                                                                                                $grade = 'A+';
+                                                                                                $gradepoint = 10;
+                                                                                                } elseif ($finalPercentage >= 80) {
+                                                                                                $grade = 'A';
+                                                                                                $gradepoint = 9;
+                                                                                                } elseif ($finalPercentage >= 70) {
+                                                                                                $grade = 'B+';
+                                                                                                $gradepoint = 8;
+                                                                                                } elseif ($finalPercentage >= 60) {
+                                                                                                $grade = 'B';
+                                                                                                $gradepoint = 7;
+                                                                                                } elseif ($finalPercentage >= 50) {
+                                                                                                $grade = 'C';
+                                                                                                $gradepoint = 6;
+                                                                                                } elseif ($finalPercentage < 50) {
+                                                                                                    $grade='F' ;
+                                                                                                    $gradepoint=0;
+                                                                                                    }
+                                                                                                    @endphp
+                                                                                                    <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; width: 30%; text-align: center;color: #9a2d2d;">
+                                                                                                    Grade
+                                                                                </td>
+                                                                                <td rowspan="1" style=" border:1px solid #111;  font-weight:600; font-size:16px; padding:5px; width: 30%; text-align: center;color: #9a2d2d;">
+                                                                                    {{ $grade }}
+                                                                                </td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+                                                                                    Total&nbsp;Marks<br>Obtained
+                                                                                </td>
+                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+                                                                                    {{ $totalTheoryMarks + $totalPracticalMarks }}
+                                                                                </td>
+                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align:right;">
+
+                                                                                </td>
+                                                                                <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+
+                                                                                </td>
+                                                                                <td rowspan="1" style=" border:1px solid #111;  font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+                                                                                    {{ $totalTheoryMarks + $totalPracticalMarks }}
+                                                                                </td>
+                                                                                <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+                                                                                    Grade Point
+                                                                                </td>
+                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+                                                                                    {{ $gradepoint }}
+                                                                                </td>
+                                                                            </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                    <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="margin-top: 10px;">
+                                        <tr>
+                                            <td style="margin: 0;padding:0; width:33%;">
+                                                <img style="height: 100px; mix-blend-mode: multiply; margin-left: 30px;" src="https://quickchart.io/qr?text=Name : {{ $studentsprofile->old_name }}, DATE OF ISSUE : {{ $studentissueDate }}, COURSE : {{ $studentsprofile->old_course }}" alt="qr-code" />
+                                            </td>
+                                            <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:25%;">
+
+                                            </td>
+                                            <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:35%;">
+                                                <img src="{{ url('storage/app/public'). '/' . $sign->examination_controller }}" alt="examination-controller-sign" style="height: 80px;">
+                                                <p style="text-transform: capitalize; margin-bottom: 5px; font-weight: 600;">controller of the examination</p>
+                                                <p style="text-transform: capitalize; margin-bottom: 0px; margin-top: 0px; font-weight: 600;">rural allied healthcare skill council of india</p>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <table width="100%" cellpadding="0" cellspacing="0" text-align="center">
+                                        <tr>
+                                            <td>
+                                                <img src="https://quickchart.io/barcode?type=code39&text={{ $studentsprofile->bar_code }}" alt="bar_code" style="width: 170px; height: 50px; margin-bottom: 10px;">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style=" width:40%;text-align:left; font-weight: bold;">Date of Issue: {{ $studentissueDate }}</td>
+                                            <td style="text-align:right; color: #7a0202;">Website: http://rahsc-india.org / Email: info.rahscindia@gmail.com</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+            </td>
+            </tr>
+            </table>
+        </div>
+    </div>
+</body>
+
+
+
+<center>
+
+    <button id="download" onclick="downloadImage();">Download </button>
+    @php
+    $secondYearData = $groupedByYear->skip(1)->first();
+    @endphp
+    @if($secondYearData && $secondYearData->count())
+    <a href="{{ route('old-marksheet-show-second', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" class="btn text-capitalize btn-info shadow-none">next marksheet</a>
+    @endif
+
+</center>
+
+</html>

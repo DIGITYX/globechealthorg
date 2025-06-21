@@ -2255,4 +2255,22 @@ class AdminController extends Controller
         $sign = AddSign::first();
         return view('admindashboard.marksheet-fourth-year-institute', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
     }
+
+    public function ApproveOldStudent(Request $request)
+    {
+        $request->validate([
+            'enroll' => 'required',
+        ], [
+            'enroll.required' => 'Please select enrollment number',
+        ]);
+
+        $data = OldStudentfromInstituteNew::where('enrollment_no', $request['enroll'])->first();
+        $data->status = 'approved';
+        $data->save();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Student approved successfully',
+        ]);
+    }
 }

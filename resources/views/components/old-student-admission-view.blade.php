@@ -1,6 +1,7 @@
 <div class="nav-institute-old-student-view h-100">
     <div class="card border-0 shadow bg-light">
         <div class="card-body">
+            <div class="view-result-old-students-from-centre"></div>
             <table class="table table-bordered table-hover table-striped table-responsive old-application-student-table">
                 <thead>
                     <tr>
@@ -27,9 +28,10 @@
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->old_mobile_number }}</td>
                         <td class="fze main-font text-center">{{ $oldStudent->old_email }}</td>
                         <td class="fze text-capitalize main-font text-center">
-                            <button type="button" class="btn btn-outline-primary shadow-none rounded-0 fze" data-bs-toggle="modal" data-bs-target="#show-{{ $oldStudent->enrollment_no }}">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Student Details" class="btn btn-outline-primary shadow-none rounded-0 fze" data-bs-toggle="modal" data-bs-target="#show-{{ $oldStudent->enrollment_no }}">
                                 <i class="bi bi-eye"></i>
                             </button>
+                            <button type="button" class="btn btn-outline-success rounded-0 fze shadow-none approve-institute-old-students" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Approve Student" data-enrollmentno="{{ $oldStudent->enrollment_no }}"><i class="bi bi-check-lg"></i></button>
                         </td>
                     </tr>
                     @endforeach

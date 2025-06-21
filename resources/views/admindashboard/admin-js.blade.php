@@ -187,6 +187,10 @@
             {
                 nav: '.nav-institute-all-download',
                 view: '.nav-institute-all-download-view'
+            },
+            {
+                nav: '.nav-institute-old-student',
+                view: '.nav-institute-old-student-view'
             }
         ];
         navItems.forEach(item => {

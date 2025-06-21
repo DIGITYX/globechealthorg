@@ -1,4 +1,4 @@
-<div class="card border-0 shadow bg-light">
+<div class="card border-0 shadow bg-light nav-institute-old-student-view h-100">
     <div class="card-body">
         <table class="table table-bordered table-hover table-striped table-responsive old-application-student-table">
             <thead>

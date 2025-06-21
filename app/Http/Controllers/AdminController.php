@@ -2134,4 +2134,23 @@ class AdminController extends Controller
         $institutecode = AddInstitute::where('institute_name', $studentData->old_centre)->first();
         return view('admindashboard.old-certificate', compact('studentData', 'sign', 'students', 'duration', 'institutecode'));
     }
+
+    public function ApprovecenterAdmission(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+        ], [
+            'id.required' => 'Please select student id.',
+            'id.integer' => 'Student id should be integer.',
+        ]);
+
+        $status = InstituteStudentPersonalDetails::where('application_no', $request['id'])->first();
+        $status->status = 'approved';
+        $status->save();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Student admission approved successfully!'
+        ]);
+    }
 }

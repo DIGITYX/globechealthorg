@@ -147,25 +147,6 @@ class InstituteController extends Controller
         ]);
     }
 
-    public function ApprovecenterAdmission(Request $request)
-    {
-        $request->validate([
-            'id' => 'required|integer',
-        ], [
-            'id.required' => 'Please select student id.',
-            'id.integer' => 'Student id should be integer.',
-        ]);
-
-        $status = InstituteStudentPersonalDetails::where('application_no', $request['id'])->first();
-        $status->status = 'approved';
-        $status->save();
-
-        return response()->json([
-            'status' => 200,
-            'message' => 'Student admission approved successfully!'
-        ]);
-    }
-
     public function RejectInstituteAdmission(Request $request)
     {
         $validated = $request->validate([

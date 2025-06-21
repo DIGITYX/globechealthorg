@@ -2194,4 +2194,19 @@ class AdminController extends Controller
             'message' => 'Student admission deleted successfully!'
         ]);
     }
+
+    public function DateentryEditMarksheetInstitute(string $enrollmentno)
+    {
+        $studentDetails = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
+        $enrollmentNo = $studentDetails->applicant_enrollment_no;
+
+        $previousResult = MarksheetSubmit::where('enrollment_no', $enrollmentNo)->get();
+        $data = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
+        $courses = Syllabus::where('course', $data->applicant_course)
+            ->orderBy('year')
+            ->orderBy('semester')
+            ->get()
+            ->groupBy('semester');
+        return view('admindashboard.marksheet-edit-page', compact('data', 'courses', 'previousResult'));
+    }
 }

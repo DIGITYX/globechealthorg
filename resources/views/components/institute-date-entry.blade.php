@@ -30,7 +30,7 @@
                                                 <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_month }}</td>
                                                 <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_session }}</td>
                                                 <td class="text-capitalize fze main-font text-center">
-                                                    <a href="{{ route('marksheet-edit-institute', $student->applicant_enrollment_no) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-invoice"></i></a>
+                                                    <a href="{{ route('date-entry-marksheet-edit-institute', $student->applicant_enrollment_no) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-invoice"></i></a>
                                                 </td>
                                             </tr>
                                             @endif

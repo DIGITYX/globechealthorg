@@ -363,7 +363,8 @@
 
                                             </td>
                                             <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%;">
-
+                                                <p style="text-transform: capitalize;">controller of the examination</p>
+                                                <p style="text-transform: capitalize;">rural allied healthcare skill council of india</p>
                                             </td>
                                         </tr>
                                     </table>

@@ -2983,7 +2983,7 @@
                 },
                 success: function(response) {
                     if (response.status === 200) {
-                        $('.view-result-old-students-from-centre').html(`
+                        $('.show-result-institute-old-application').html(`
                                 <div class="alert alert-success fze alert-dismissible fade show" role="alert">
                                     <strong>${response.message}</strong>
                                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -2994,14 +2994,14 @@
                 error: function(xhr) {
                     try {
                         let response = JSON.parse(xhr.responseText);
-                        $('.view-result-old-students-from-centre').html(`
+                        $('.show-result-institute-old-application').html(`
                                 <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
                                     <strong>${response.message ?? response.error}</strong>
                                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
                             `);
                     } catch (e) {
-                        $('.view-result-old-students-from-centre').html(`
+                        $('.show-result-institute-old-application').html(`
                                 <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
                                     <strong>Unexpected error occurred</strong>
                                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>

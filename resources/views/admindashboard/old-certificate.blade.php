@@ -85,7 +85,7 @@
 
     <div style="height:1000px">
         <div style="background-position: center center;background-size: 100% 100%;max-height:inherit;min-height: inherit;max-width: 240mm;min-width:240mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg" id="printableArea">
-            <div style="background-image: url('/public/assets/images/ol-certificate-body-bg.webp'); background-position: center center;background-size: 100% 100%;max-height:inherit;min-height: inherit;max-width: 240mm;min-width:240mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg">
+            <div style="background-image: url('/public/assets/images/ol-cerificate-body-bg.webp'); background-position: center center;background-size: 100% 100%;max-height:inherit;min-height: inherit;max-width: 240mm;min-width:240mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg">
 
                 <table style="max-width:100%;min-width: 100%;border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center">
 

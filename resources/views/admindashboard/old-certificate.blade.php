@@ -107,13 +107,13 @@
                                                             </td>
                                                             <td style="margin: 0;padding:0;width: 30%; text-align:center;">
                                                                 <a href="#" style="display: block;width: 100%;margin-top: 0px;">
-                                                                    <img src="{{ url('storage/app/public'). '/' . $studentData->old_profile_img }}" style="width:70%; margin-left:auto; margin-right:auto " />
+                                                                    <img src="{{ asset('assets/images/old-logo.webp') }}" style="width:70%; margin-left:auto; margin-right:auto " />
                                                                 </a>
                                                             </td>
 
                                                             <td style="margin:0;padding:0;width: 35%; text-align: right; position: relative;">
                                                                 <a href="#" style="position: absolute; right: 0;top: 0;">
-                                                                    <img src="" style="width:49%">
+                                                                    <img src="{{ url('storage/app/public'). '/' . $studentData->old_profile_img }}" style="width:49%">
                                                                 </a>
                                                             </td>
                                                         </tr>

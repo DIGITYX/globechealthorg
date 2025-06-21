@@ -107,7 +107,7 @@
                                                             </td>
                                                             <td style="margin: 0;padding:0;width: 30%; text-align:center;">
                                                                 <a href="#" style="display: block;width: 100%;margin-top: 0px;">
-                                                                    <img src="" style="width:70%; margin-left:auto; margin-right:auto " />
+                                                                    <img src="{{ url('storage/app/public'). '/' . $studentData->old_profile_img }}" style="width:70%; margin-left:auto; margin-right:auto " />
                                                                 </a>
                                                             </td>
 

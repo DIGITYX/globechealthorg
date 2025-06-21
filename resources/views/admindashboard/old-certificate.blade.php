@@ -154,12 +154,13 @@
                                                             <tr>
                                                                 <td style="margin: 0;padding:0;"></td>
                                                                 <td style="padding: 0 ; margin: 0;vertical-align: top; line-height: 1px; font-family:'Montserrat';font-weight:600;color:#40121a; font-size:18px; text-align: left;">
-                                                                    {{ $studentData->old_course }}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                                                                    {{ $studentData->old_course }}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td style="padding: 0; margin: 0 0 1px 0;vertical-align: top; line-height: 1px;font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
                                                                 <td style=" margin: 0; line-height: 1px;vertical-align: top; font-family:'Roboto', sans-serif;font-weight:600;color:#40121a; font-size:22px; text-align: center; padding: 0 0 0 100px;">
-                                                                    </td>
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td style="margin: 0;padding:0;"></td>
@@ -170,9 +171,9 @@
                                                                 <td style="padding: 0 0 0 100px;vertical-align: top; margin: 0; line-height: 1px; font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px; "></td>
                                                             </tr>
                                                             <tr>
-                                                                
+
                                                                 <td colspan="2" style=" padding: 0; margin: 0;vertical-align: top; line-height: 1px; font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                                                
+
                                                                 </td>
                                                             </tr>
                                                         </tbody>
@@ -180,14 +181,15 @@
 
                                                     <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="margin-top:40px;bottom: 10px;">
                                                         <tr>
-                                                            <td style="margin: 0;padding:0; text-align:center; width:33%; padding-right: 80px;">                                                
+                                                            <td style="margin: 0;padding:0; text-align:center; width:33%; padding-right: 80px;">
                                                                 <img src="" alt="qr code" width="100px">
-                                                                
+
                                                                 <p style="clear: both; text-align:center;font-family:'Roboto', sans-serif;font-weight:600;color:#40121a;font-size: 16px;line-height: 1;padding: 10px;padding-right: 0;padding-bottom: 5px;"> Date of Issue - </p>
                                                             </td>
-                                                            
+
                                                             <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%; padding-left: 80px;">
                                                                 <img src="" alt="signature-img" />
+                                                                <p style="text-transform: capitalize; font-weight: 600; margin-top:0; margin-bottom: 5px;">controller of the examination</p>
                                                             </td>
                                                         </tr>
                                                     </table>

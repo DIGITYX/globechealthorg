@@ -278,7 +278,7 @@
 
                                                                                                 </td>
                                                                                                 <td rowspan="1" style=" border:1px solid #111;  font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">
-
+                                                                                                    {{ $totalMaxMarks }}
                                                                                                 </td>
                                                                                                 <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; width: 30%; text-align: center;color: #9a2d2d;">
                                                                                                     Grade
@@ -301,7 +301,7 @@
 
                                                                                                 </td>
                                                                                                 <td rowspan="1" style=" border:1px solid #111;  font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
-
+                                                                                                    {{ $totalTheoryMarks + $totalPracticalMarks }}
                                                                                                 </td>
                                                                                                 <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
                                                                                                     Grade Point

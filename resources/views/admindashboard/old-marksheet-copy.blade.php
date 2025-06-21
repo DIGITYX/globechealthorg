@@ -403,7 +403,7 @@
 
 <center>
 
-    <button id="download" onclick="downloadimage('abc');">Download </button>
+    <button id="download" onclick="downloadImage();">Download </button>
 
 
 </center>

@@ -172,7 +172,7 @@
                                                             <tr>
 
                                                                 <td colspan="2" style=" padding: 0; margin: 0;vertical-align: top; line-height: 1px; font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-
+                                                                    {{ $students->main_examheld }}
                                                                 </td>
                                                             </tr>
                                                         </tbody>

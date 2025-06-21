@@ -2172,8 +2172,11 @@ class AdminController extends Controller
             $application = OldStudentfromInstituteNew::where('enrollment_no', $validated['id'])->first();
         }
         $application->status = 'reject';
-        $application->rejected_reason = $validated['val'];
-        $application->save();
+        $result = $application->rejected_reason = $validated['val'];
+        if(!$result){
+            $result = $application->reject_reason = $validated['val'];
+        }
+        $result->save();
 
         return response()->json([
             'status' => 200,

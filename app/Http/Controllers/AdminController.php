@@ -10,6 +10,7 @@ use App\Models\CampusContents;
 use App\Models\CourseContent;
 use App\Models\CreateCourse;
 use App\Models\CreateDepartment;
+use App\Models\InstituteStudentPersonalDetails;
 use App\Models\LandingContents;
 use App\Models\MarksheetSubmit;
 use App\Models\MemberContent;
@@ -53,7 +54,8 @@ class AdminController extends Controller
         $oldstudents = OldStudents::all();
         $newoldStudents = OldStudentfromNew::all();
         $signdata = AddSign::all();
-        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'adminStudents', 'allSyllabuses', 'oldstudents', 'newoldStudents', 'signdata'));
+        $institutestudents = InstituteStudentPersonalDetails::all();
+        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'adminStudents', 'allSyllabuses', 'oldstudents', 'newoldStudents', 'signdata', 'institutestudents'));
     }
 
     public function UpdateLandingContent(Request $request)

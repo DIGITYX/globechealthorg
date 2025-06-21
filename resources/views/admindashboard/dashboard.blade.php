@@ -994,7 +994,7 @@
                                     <x-new-old-students-view :newold-studentsview="$newoldStudents" />
                                     <x-new-old-students-marks-entry :newold-studentsview="$newoldStudents" />
                                     <x-new-old-students-all-download :newold-studentsview="$newoldStudents" />
-                                    <x-institute-admission />
+                                    <x-institute-admission :institute-students="$institutestudents" />
                                 </div>
                             </div>
                         </div>

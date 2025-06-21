@@ -40,6 +40,7 @@
                                 <i class="bi bi-eye" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Student Details"></i>
                             </button>
                             <button type="button" class="btn btn-outline-success rounded-0 fze shadow-none approve-institute-old-students" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Approve Student" data-enrollmentno="{{ $oldStudent->enrollment_no }}"><i class="bi bi-check-lg"></i></button>
+                            <button type="button" class="btn btn-outline-warning rounded-0 fze shadow-none reject-institute-old-students"  data-enrollmentno="{{ $oldStudent->enrollment_no }}"><i class="bi bi-x-lg" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Reject Student"></i></button>
                         </td>
                     </tr>
                     @endforeach

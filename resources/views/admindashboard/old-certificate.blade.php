@@ -159,8 +159,7 @@
                                                             </tr>
                                                             <tr>
                                                                 <td style="padding: 0; margin: 0 0 1px 0;vertical-align: top; line-height: 1px;font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $duration->choose_duration }}</td>
-                                                                <td style=" margin: 0; line-height: 1px;vertical-align: top; font-family:'Roboto', sans-serif;font-weight:600;color:#40121a; font-size:22px; text-align: center; padding: 0 0 0 100px;">A
-                                                                </td>
+                                                                <td style=" margin: 0; line-height: 1px;vertical-align: top; font-family:'Roboto', sans-serif;font-weight:600;color:#40121a; font-size:22px; text-align: center; padding: 0 0 0 100px;">A</td>
                                                             </tr>
                                                             <tr>
                                                                 <td style="margin: 0;padding:0;"></td>

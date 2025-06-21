@@ -562,7 +562,7 @@ class InstituteController extends Controller
         }
     }
 
-    public function EditOldMarksheet(string $enrollmentno)
+    public function EditInstituteOldMarksheet(string $enrollmentno)
     {
         $previousResult = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
         $data = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();

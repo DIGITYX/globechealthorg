@@ -19,7 +19,7 @@
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->enrollment_no }}</td>
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->old_name }}</td>
                         <td class="fze text-capitalize main-font text-center">
-                            <a href="{{ route('old-marksheet-edit', $oldStudent->enrollment_no ) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-invoice"></i></a>
+                            <a href="{{ route('institute-old-marksheet-edit', $oldStudent->enrollment_no ) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-invoice"></i></a>
                         </td>
                     </tr>
                     @endforeach

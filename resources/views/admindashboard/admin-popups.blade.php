@@ -272,3 +272,24 @@
     </div>
   </div>
 </div>
+<div class="modal fade" id="reject-institute-old-studentmodal" tabindex="-1" aria-labelledby="rejectmodalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5 text-capitalize main-font" id="rejectmodalLabel">Reject reson</h1>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="show-result-institute-old-application"></div>
+        <input type="hidden" id="student-institute-old-id" name="student-institute-old-id">
+        <div class="form-floating">
+          <textarea class="form-control shadow-none fze main-font" style="height: 100px;" placeholder="Leave a comment here" id="reject-institute-old-studentreason" name="reject-institute-old-studentreason"></textarea>
+          <label for="reject-reason">Write down the reason here</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success fze text-capitalize px-4 py-2 save-institute-old-reject-reason">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>

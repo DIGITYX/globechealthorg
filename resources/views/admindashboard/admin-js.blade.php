@@ -2963,5 +2963,53 @@
                 }
             });
         });
+
+        $(this).on('click', '.reject-institute-old-students', function() {
+            let id = $(this).data('id');
+            $(document).find('#student-institute-old-id').val(id);
+        });
+
+        $('#reject-institute-old-studentmodal .save-institute-old-reject-reason').on('click', function() {
+            const val = $('#reject-institute-old-studentmodal #reject-institute-old-studentreason').val();
+            const id = $('#reject-institute-old-studentmodal #student-institute-old-id').val();
+
+            $.ajax({
+                url: "{{ route('reject-institute-admission') }}",
+                method: "POST",
+                data: {
+                    id: id,
+                    val: val,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    if (response.status === 200) {
+                        $('.show-result-institute-application').html(`
+                                <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+                                    <strong>${response.message}</strong>
+                                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                    }
+                },
+                error: function(xhr) {
+                    try {
+                        let response = JSON.parse(xhr.responseText);
+                        $('.show-result-institute-application').html(`
+                                <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                    <strong>${response.message ?? response.error}</strong>
+                                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                    } catch (e) {
+                        $('.show-result-institute-application').html(`
+                                <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                                    <strong>Unexpected error occurred</strong>
+                                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            `);
+                    }
+                }
+            });
+        });
     });
 </script>

@@ -2169,6 +2169,9 @@ class AdminController extends Controller
         ]);
 
         $application = InstituteStudentPersonalDetails::where('application_no', $validated['id'])->first();
+        if(!$application){
+            $application = OldStudentfromInstituteNew::where('enrollment_no', $validated['id'])->first();
+        }
         $application->status = 'reject';
         $application->rejected_reason = $validated['val'];
         $application->save();

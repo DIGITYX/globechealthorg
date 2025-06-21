@@ -280,40 +280,68 @@
                                                                                                 <td rowspan="1" style=" border:1px solid #111;  font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">
                                                                                                     {{ $totalMaxMarks }}
                                                                                                 </td>
-                                                                                                <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; width: 30%; text-align: center;color: #9a2d2d;">
+                                                                                                @php
+                                                                                                $finalFullMarks = ($totalMaxMarks ?? 0);
+                                                                                                $finalObtainedMarks = ($totalTheoryMarks + $totalPracticalMarks ?? 0);
+
+                                                                                                $finalPercentage = $finalFullMarks > 0 ? round(($finalObtainedMarks / $finalFullMarks) * 100, 2) : 0;
+
+                                                                                                $grade = 'F';
+
+                                                                                                if ($finalFullMarks == 0 || $finalObtainedMarks == 0) {
+                                                                                                $grade = 'F';
+                                                                                                $gradepoint = 0;
+                                                                                                } elseif ($finalPercentage >= 90) {
+                                                                                                $grade = 'A+';
+                                                                                                $gradepoint = 10;
+                                                                                                } elseif ($finalPercentage >= 80) {
+                                                                                                $grade = 'A';
+                                                                                                $gradepoint = 9;
+                                                                                                } elseif ($finalPercentage >= 70) {
+                                                                                                $grade = 'B+';
+                                                                                                $gradepoint = 8;
+                                                                                                } elseif ($finalPercentage >= 60) {
+                                                                                                $grade = 'B';
+                                                                                                $gradepoint = 7;
+                                                                                                } elseif ($finalPercentage >= 50) {
+                                                                                                $grade = 'C';
+                                                                                                $gradepoint = 6;
+                                                                                                } elseif ($finalPercentage < 50) {
+                                                                                                    $grade='F' ;
+                                                                                                    $gradepoint=0;
+                                                                                                    }
+                                                                                                    @endphp
+                                                                                                    <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px; width: 30%; text-align: center;color: #9a2d2d;">
                                                                                                     Grade
-                                                                                                </td>
-                                                                                                <td rowspan="1" style=" border:1px solid #111;  font-weight:600; font-size:16px; padding:5px; width: 30%; text-align: center;color: #9a2d2d;">
-
-                                                                                                </td>
-                                                                                            </tr>
-                                                                                            <tr>
-                                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
-                                                                                                    Total&nbsp;Marks<br>Obtained
-                                                                                                </td>
-                                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
-                                                                                                    {{ $totalTheoryMarks + $totalPracticalMarks }}
-                                                                                                </td>
-                                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align:right;">
-
-                                                                                                </td>
-                                                                                                <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
-
-                                                                                                </td>
-                                                                                                <td rowspan="1" style=" border:1px solid #111;  font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
-                                                                                                    {{ $totalTheoryMarks + $totalPracticalMarks }}
-                                                                                                </td>
-                                                                                                <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
-                                                                                                    Grade Point
-                                                                                                </td>
-                                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
-
-                                                                                                </td>
-                                                                                            </tr>
-                                                                                        </tbody>
-                                                                                    </table>
+                                                                                </td>
+                                                                                <td rowspan="1" style=" border:1px solid #111;  font-weight:600; font-size:16px; padding:5px; width: 30%; text-align: center;color: #9a2d2d;">
+                                                                                    {{ $grade }}
                                                                                 </td>
                                                                             </tr>
+                                                                            <tr>
+                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+                                                                                    Total&nbsp;Marks<br>Obtained
+                                                                                </td>
+                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+                                                                                    {{ $totalTheoryMarks + $totalPracticalMarks }}
+                                                                                </td>
+                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align:right;">
+
+                                                                                </td>
+                                                                                <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+
+                                                                                </td>
+                                                                                <td rowspan="1" style=" border:1px solid #111;  font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+                                                                                    {{ $totalTheoryMarks + $totalPracticalMarks }}
+                                                                                </td>
+                                                                                <td colspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+                                                                                    Grade Point
+                                                                                </td>
+                                                                                <td rowspan="1" style=" border:1px solid #111; font-weight:600; font-size:16px;color: #9a2d2d;  padding:5px; text-align: center;">
+                                                                                    {{ $gradepoint }}
+                                                                                </td>
+                                                                            </tr>
+                                                                            </tbody>
                                                                         </table>
                                                                     </td>
                                                                 </tr>
@@ -321,27 +349,27 @@
                                                         </td>
                                                     </tr>
                                                 </table>
-
-                                                <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="margin-top:200px;bottom: 10px;">
-                                                    <tr>
-                                                        <td style="margin: 0;padding:0; text-align:center; width:33%;">
-                                                            <img width="35%" src="" alt="" />
-                                                        </td>
-                                                        <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%;">
-
-                                                        </td>
-                                                        <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%;">
-
-                                                        </td>
-                                                    </tr>
-                                                </table>
-                                                <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="margin-top:40px;bottom: 0px;">
-                                                    <tr>
-                                                        <td style=" width:40%;text-align:left; font-weight: bold;">Date of Issue: </td>
-                                                        <td style="text-align:right;"><img width="90%" src="" alt="" /></td>
-                                                    </tr>
-                                                </table>
                                             </td>
+                                        </tr>
+                                    </table>
+
+                                    <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="margin-top:200px;bottom: 10px;">
+                                        <tr>
+                                            <td style="margin: 0;padding:0; text-align:center; width:33%;">
+                                                <img width="35%" src="" alt="" />
+                                            </td>
+                                            <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%;">
+
+                                            </td>
+                                            <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%;">
+
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="margin-top:40px;bottom: 0px;">
+                                        <tr>
+                                            <td style=" width:40%;text-align:left; font-weight: bold;">Date of Issue: </td>
+                                            <td style="text-align:right;"><img width="90%" src="" alt="" /></td>
                                         </tr>
                                     </table>
                                 </td>
@@ -349,6 +377,9 @@
                         </table>
                     </td>
                 </tr>
+            </table>
+            </td>
+            </tr>
             </table>
         </div>
     </div>

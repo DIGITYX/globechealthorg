@@ -327,29 +327,6 @@
         const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
         const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
 
-        $(this).on('click', '.delete-btn', function() {
-            let id = $(this).data('id');
-            $.post({
-                url: "{{ route('delete-institute-admission') }}",
-                data: {
-                    id: id,
-                    _token: '{{ csrf_token() }}'
-                },
-                success: function(response) {
-                    if (response.status == 200) {
-                        const toastEl = document.getElementById('liveToast');
-                        if (toastEl) {
-                            toastEl.querySelector('.heading-toast').textContent = 'Success';
-                            toastEl.querySelector('.toast-body').textContent = response.message;
-                            const toast = new bootstrap.Toast(toastEl);
-                            toast.show();
-                        }
-                    }
-                }
-
-            });
-        });
-
         $(this).find('.old-application-student-table').DataTable();
         $(this).find('.admin-application-table').DataTable();
 

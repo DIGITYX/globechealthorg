@@ -113,7 +113,7 @@
                                     </div>
                                     <div class="col-md-6 ps-1">
                                         <label for="edit-student-exam-held-by-year" class="form-label fze main-font text-capitalize">exam held</label>
-                                        <input type="date" class="form-control shadow-none fze main-font" id="edit-student-exam-held-by-year" name="edit-student-exam-held-by-year[{{ $semester }}]" value="{{ $firstInYear->exam_held_date ?? '' }}">
+                                        <input type="date" class="form-control shadow-none fze main-font" id="edit-student-exam-held-by-year" name="edit-student-exam-held-by-year[{{ $semester }}]" value="{{ $firstInYear ? \Carbon\Carbon::parse($firstInYear->exam_held_date)->format('Y-m-d') : '' }}">
                                     </div>
                                 </div>
                             </tbody>

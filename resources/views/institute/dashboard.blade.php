@@ -777,6 +777,7 @@
                         @include('institute.old-student-admission-view')
                     </div>
                     <div class="tab-pane fade" id="v-pills-old-students-marks-entry-table-view" role="tabpanel" aria-labelledby="v-pills-old-student-marks-entry-tab" tabindex="0">
+                        @include('institute.old-students-marks-entry')
                     </div>
                 </div>
             </div>

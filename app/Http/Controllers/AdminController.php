@@ -2129,7 +2129,7 @@ class AdminController extends Controller
         $sign = AddSign::first();
         $students = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->first();
         $duration = CreateCourse::where('academic_course_name', $students->course_name)->first();
-        $institutecode = AddInstitute::where('institute_name', $students->old_centre)->first();
+        $institutecode = AddInstitute::where('institute_name', $studentData->old_centre)->first();
         return view('admindashboard.old-certificate', compact('studentData', 'sign', 'students', 'duration', 'institutecode'));
     }
 }

@@ -183,6 +183,10 @@
             {
                 nav: '.nav-institute-approve',
                 view: '.nav-institute-approve-view'
+            },
+            {
+                nav: '.nav-institute-all-download',
+                view: '.nav-institute-all-download-view'
             }
         ];
         navItems.forEach(item => {

@@ -2159,11 +2159,10 @@ class AdminController extends Controller
     public function RejectInstituteAdmission(Request $request)
     {
         $validated = $request->validate([
-            'id' => 'required|integer',
+            'id' => 'required',
             'val' => 'required|string',
         ], [
             'id.required' => 'Please select student id.',
-            'id.integer' => 'Student id should be integer.',
             'val.required' => 'Please select reason for rejecting student online admission.',
             'val.string' => 'Reason for rejecting student online admission should be string.',
         ]);

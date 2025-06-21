@@ -20,7 +20,15 @@
                     <tr>
                         <th scope="row" class="fze text-capitalize main-font text-center">{{ $loop->iteration }}</th>
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->serial_no }}</td>
-                        <td class="fze text-capitalize main-font text-center">{{ $oldStudent->enrollment_no }}</td>
+                        <td class="fze text-capitalize main-font text-center">
+                            @if($student->status == 'approved')
+                            {{ $oldStudent->enrollment_no }}
+                            @elseif($student->status == 'reject')
+                            <span class="badge text-bg-danger text-capitalize">rejected</span>
+                            @else
+                            <span class="badge text-bg-primary text-capitalize">Approved pending!</span>
+                            @endif
+                        </td>
                         <td class="fze text-capitalize main-font text-center">
                             <a href="{{ url('storage/app/public'). '/' . $oldStudent->old_profile_img }}" target="_blank"><i class="bi bi-person-square"></i></a>
                         </td>

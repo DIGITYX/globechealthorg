@@ -13,6 +13,7 @@
                 </thead>
                 <tbody>
                     @foreach($newoldStudents as $oldStudent)
+                    @if($oldStudent->status == 'approve')
                     <tr>
                         <th scope="row" class="fze text-capitalize main-font text-center">{{ $loop->iteration }}</th>
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->serial_no }}</td>
@@ -22,6 +23,7 @@
                             <a href="{{ route('institute-old-marksheet-edit', $oldStudent->enrollment_no ) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-invoice"></i></a>
                         </td>
                     </tr>
+                    @endif
                     @endforeach
                 </tbody>
             </table>

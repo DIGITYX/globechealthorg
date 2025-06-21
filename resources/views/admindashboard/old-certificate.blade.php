@@ -187,8 +187,8 @@
                                                                 <p style="clear: both; text-align:center;font-family:'Roboto', sans-serif;font-weight:600;color:#40121a;font-size: 16px;line-height: 1;padding: 10px;padding-right: 0;padding-bottom: 5px;"> Date of Issue - </p>
                                                             </td>
 
-                                                            <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%; padding-left: 80px;">
-                                                                <img src="" alt="signature-img" />
+                                                            <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%; padding-left: 40px;">
+                                                                <img src="{{ url('storage/app/public'). '/' . $sign->examination_controller }}" alt="signature-img" />
                                                                 <p style="text-transform: capitalize; font-weight: 600; margin-top:0; margin-bottom: 5px;">controller of the examination</p>
                                                                 <p style="text-transform: capitalize; font-weight: 600; margin-top:0; margin-bottom: 5px;">rural allied healthcare skill council of india</p>
                                                             </td>

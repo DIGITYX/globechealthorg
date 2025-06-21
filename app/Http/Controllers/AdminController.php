@@ -2126,6 +2126,7 @@ class AdminController extends Controller
     public function OldCertificate($enrollmentno)
     {
         $studentData = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
-        return view('admindashboard.old-certificate', compact('studentData'));
+        $sign = AddSign::first();
+        return view('admindashboard.old-certificate', compact('studentData', 'sign'));
     }
 }

@@ -182,7 +182,7 @@
                                                     <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="margin-top:40px;bottom: 10px;">
                                                         <tr>
                                                             <td style="margin: 0;padding:0; text-align:center; width:33%; padding-right: 80px;">
-                                                                <img src="" alt="qr code" width="100px">
+                                                                <img src="https://quickchart.io/qr?text=NAME: {{ $studentData->old_name }}, COURSE NMAE: {{ $studentData->old_course }}, ENROLLMENT NO: {{ $studentData->enrollment_no }}" alt="qr code" width="100px">
 
                                                                 <p style="clear: both; text-align:center;font-family:'Roboto', sans-serif;font-weight:600;color:#40121a;font-size: 16px;line-height: 1;padding: 10px;padding-right: 0;padding-bottom: 5px;"> Date of Issue - </p>
                                                             </td>

@@ -8,6 +8,7 @@ use App\Models\CreateCourse;
 use App\Models\CreateDepartment;
 use App\Models\InstituteStudentPersonalDetails;
 use App\Models\MarksheetSubmit;
+use App\Models\OldMarksheetSubmit;
 use App\Models\OldStudentfromNew;
 use App\Models\OldStudents;
 use App\Models\Syllabus;
@@ -559,5 +560,17 @@ class InstituteController extends Controller
                 'message' => 'Something went wrong!',
             ]);
         }
+    }
+
+    public function EditOldMarksheet(string $enrollmentno)
+    {
+        $previousResult = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
+        $data = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
+        $courses = Syllabus::where('course', $data->old_course)
+            ->orderBy('year')
+            ->orderBy('semester')
+            ->get()
+            ->groupBy('semester');
+        return view('institute.old-marksheet-edit-page', compact('data', 'courses', 'previousResult'));
     }
 }

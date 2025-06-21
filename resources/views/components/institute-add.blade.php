@@ -48,7 +48,7 @@
                     <tr>
                         <th scope="row" class="text-center fze main-font text-capitalize">{{ $loop->iteration }}</th>
                         <td class="fze main-font text-capitalize">{{ $institute->institute_name }}</td>
-                        <td class="fze main-font text-capitalize">{{ $institute->institute_name }}</td>
+                        <td class="fze main-font text-capitalize">{{ $institute->institute_code }}</td>
                         <td class="fze main-font">{{ $institute->institute_email }}</td>
                         <td class="fze main-font text-capitalize">{{ $institute->institute_date }}</td>
                         <td class="fze main-font text-capitalize">{{ $institute->institute_end_date }}</td>

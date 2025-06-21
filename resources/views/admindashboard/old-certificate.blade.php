@@ -55,7 +55,7 @@
             }
         }
         .bg{
-            background-image: url("{{ asset('assets/images/ol-certificate-body-bg-.webp') }}");
+            background-image: url("{{ asset('assets/images/ol-certificate-body-bg.webp') }}");
         }
     </style>
 

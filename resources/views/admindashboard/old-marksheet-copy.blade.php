@@ -354,7 +354,7 @@
                                         </tr>
                                     </table>
 
-                                    <table width="100%" cellpadding="0" cellspacing="0" text-align="center">
+                                    <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="margin-top: 10px;">
                                         <tr>
                                             <td style="margin: 0;padding:0; width:33%;">
                                                 <img style="height: 100px; mix-blend-mode: multiply; margin-left: 30px;" src="https://quickchart.io/qr?text=Name : {{ $studentsprofile->old_name }}, DATE OF ISSUE : {{ $studentissueDate }}, COURSE : {{ $studentsprofile->old_course }}" alt="qr-code" />

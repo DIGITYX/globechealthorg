@@ -369,6 +369,11 @@
                                     </table>
                                     <table width="100%" cellpadding="0" cellspacing="0" text-align="center">
                                         <tr>
+                                            <td>
+                                                <img src="https://quickchart.io/barcode?type=code39&text={{ $studentsprofile->bar_code }}" alt="bar_code" style="width: 120px; height: 80px;">
+                                            </td>
+                                        </tr>
+                                        <tr>
                                             <td style=" width:40%;text-align:left; font-weight: bold;">Date of Issue: {{ $studentissueDate }}</td>
                                             <td style="text-align:right;"><img width="90%" src="" alt="" /></td>
                                         </tr>

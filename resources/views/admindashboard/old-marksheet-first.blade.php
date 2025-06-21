@@ -400,7 +400,12 @@
 <center>
 
     <button id="download" onclick="downloadImage();">Download </button>
-
+    @php
+    $secondYearData = $groupedByYear->skip(1)->first();
+    @endphp
+    @if($secondYearData && $secondYearData->count())
+    <a href="{{ route('old-marksheet-show-second', ['enrollmentno' => $student->enrollment_no]) }}" target="_blank" class="btn text-capitalize btn-info shadow-none">next marksheet</a>
+    @endif
 
 </center>
 

@@ -2122,4 +2122,9 @@ class AdminController extends Controller
         $sign = AddSign::first();
         return view('admindashboard.old-marksheet-first', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign', 'institutecode'));
     }
+
+    public function OldCertificate($enrollmentno)
+    {
+        return view('admindashboard.old-certificate');
+    }
 }

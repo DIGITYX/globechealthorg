@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthenticationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InstituteController;
 use App\Http\Controllers\StudentSupportController;
+use Faker\Guesser\Name;
 use Illuminate\Support\Facades\Route;
 
 
@@ -86,6 +87,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('old-marksheet/{enrollmentno}/2', 'Oldmarksheetsecond')->name('old-marksheet-show-second');
         Route::get('old-marksheet/{enrollmentno}/3', 'Oldmarksheetthird')->name('old-marksheet-show-third');
         Route::get('old-marksheet/{enrollmentno}/4', 'Oldmarksheetfourth')->name('old-marksheet-show-fourth');
+        Route::get('old-certificate/{enrollmentno}', 'OldCertificate')->name('old-certificate');
     });
 });
 

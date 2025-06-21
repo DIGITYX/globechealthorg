@@ -36,7 +36,7 @@
         </table>
     </div>
 </div>
-@foreach($newoldStudents as $oldStudent)
+@foreach($newOldstudents as $oldStudent)
 <div class="modal fade" id="show-{{ $oldStudent->enrollment_no }}" tabindex="-1" aria-labelledby="show-{{ $oldStudent->enrollment_no }}Label" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-centered">
         <div class="modal-content">

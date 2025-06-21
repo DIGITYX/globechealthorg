@@ -21,9 +21,9 @@
                         <th scope="row" class="fze text-capitalize main-font text-center">{{ $loop->iteration }}</th>
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->serial_no }}</td>
                         <td class="fze text-capitalize main-font text-center">
-                            @if($student->status == 'approved')
+                            @if($oldStudent->status == 'approved')
                             {{ $oldStudent->enrollment_no }}
-                            @elseif($student->status == 'reject')
+                            @elseif($oldStudent->status == 'reject')
                             <span class="badge text-bg-danger text-capitalize">rejected</span>
                             @else
                             <span class="badge text-bg-primary text-capitalize">Approved pending!</span>

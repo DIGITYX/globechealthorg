@@ -185,11 +185,10 @@
                                                         $totalTheoryMarks += $value->theory_marks;
                                                         $totalPracticalMarks += $value->practical_marks;
                                                         $totalMaxMarks += $value->theory_max_marks + $value->practical_max_marks;
-                                                        $coursename = $value->old_course;
                                                         @endphp
                                                         <tr>
-                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d;">{{ $subjectcode }}</td>
-                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $coursename }}</td>
+                                                            <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px;color: #9a2d2d;">{{ $value->theory_marks }}</td>
+                                                            <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->subject_name }}</td>
                                                             <td rowspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->theory_max_marks + $value->practical_max_marks }}</td>
                                                             <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->theory_marks }}</td>
                                                             <td colspan="1" style=" border:1px solid #000; font-weight:600; font-size:16px; padding:5px; text-align: center;color: #9a2d2d;">{{ $value->practical_marks }}</td>

@@ -18,7 +18,7 @@
                         <td class="text-capitalize main-font fze text-center">{{ $application->online_applicant_enrollment_no }}</td>
                         <td class="text-capitalize main-font fze text-center">{{ $application->online_applicant_name }}</td>
                         <td class="text-capitalize main-font fze d-flex align-items-center">
-                            @if(in_array($application->online_applicant_enrollment_no, $submittedEnrollments))
+                            @if(in_array($application->online_applicant_enrollment_no, $submissonMarks))
                             <a href="{{ route('marksheet-show', $application->online_applicant_enrollment_no) }}"
                                 data-bs-toggle="tooltip"
                                 data-bs-placement="left"

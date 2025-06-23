@@ -21,10 +21,8 @@
                     <tr>
                         <th scope="row" class="fze text-capitalize main-font text-center">{{ $loop->iteration }}</th>
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->serial_no }}</td>
+                        <td class="fze text-capitalize main-font text-center">{{ $oldStudent->enrollment_no }}</td>
                         <td class="fze text-capitalize main-font text-center"></td>
-                        <td class="fze text-capitalize main-font text-center">
-                            <a href="{{ url('storage/app/public'). '/' . $oldStudent->old_profile_img }}" target="_blank"><i class="bi bi-person-square"></i></a>
-                        </td>
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->old_name }}</td>
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->old_mobile_number }}</td>
                         <td class="fze main-font text-center">{{ $oldStudent->old_email }}</td>

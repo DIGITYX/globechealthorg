@@ -1585,7 +1585,7 @@ class AdminController extends Controller
         if (!$data) {
             $data = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->first();
         }
-        $courses = Syllabus::where('course', $data->applicant_course)
+        $courses = Syllabus::where('course', $data->applicant_course ?? $data->online_applicant_chcourse )
             ->orderBy('year')
             ->orderBy('semester')
             ->get()

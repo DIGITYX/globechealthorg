@@ -55,6 +55,7 @@ class StudentSupportController extends Controller
             'online-applicant-city' => 'required',
             'online-applicant-zip' => 'required',
             'online-applicant-state' => 'required',
+            'applicant-institute' => 'required',
         ], [
             'applicant-name.required' => 'Please enter your name.',
             'applicant-name.min' => 'Please enter your full name.',
@@ -92,6 +93,7 @@ class StudentSupportController extends Controller
             'applicant-aadhaar.mimes' => 'Please upload only pdf document.',
             'online-applicant-post.required' => 'Please enter your post office.',
             'online-applicant-state.required' => 'Please select your state.',
+            'applicant-institute.required' => 'Please select your institute.',
         ]);
 
         $matchData = [
@@ -120,6 +122,7 @@ class StudentSupportController extends Controller
             'online_applicant_dob' => $getData['applicant-DOB'],
             'online_applicant_post' => $getData['online-applicant-post'],
             'online_applicant_state' => $getData['online-applicant-state'],
+            'applicant_institute' => $getData['applicant-institute'],
         ];
 
         if ($request->hasFile('applicant-profile')) {

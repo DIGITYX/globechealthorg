@@ -166,7 +166,7 @@
                     <select id="applicant-institute" class="form-select py-3 shadow-none main-font fze" name="applicant-institute" value="{{ old('applicant-institute') }}">
                         <option class="fze main-font" value="">Choose Institute</option>
                         @forelse($allInstitute as $institute)
-                        <option value="{{ $department->academic_department_name }}" class="text-capitalize main-font fze">{{ $institute->institute_name }}</option>
+                        <option value="{{ $institute->institute_name }}" class="text-capitalize main-font fze">{{ $institute->institute_name }}</option>
                         @empty
                         <option value="" class="text-capitalize main-font fze">no institute found</option>
                         @endforelse

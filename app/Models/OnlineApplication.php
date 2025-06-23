@@ -40,6 +40,7 @@ class OnlineApplication extends Model
         'online_applicant_applicstion_no',
         'status',
         'rejected_reason',
+        'applicant_institute'
     ];
 
     public function academicDetails()

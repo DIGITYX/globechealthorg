@@ -96,6 +96,7 @@ Route::middleware('auth:admin')->group(function () {
         Route::get('marksheet-institute-view/{enrollmentno}/3', 'Institutemarksheetthirdview')->name('marksheet-show-third-Institute-view');
         Route::get('marksheet-institute-view/{enrollmentno}/4', 'Institutemarksheetfourthview')->name('marksheet-show-fourth-Institute-view');
         Route::post('approve-centre-old-student', 'ApproveOldStudent')->name('approve-centre-old-student');
+        Route::post('entry-old-marksheet-data', 'OldMarksheetEntry')->name('old-marksheet-submit');
     });
 });
 

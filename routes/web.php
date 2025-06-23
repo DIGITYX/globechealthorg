@@ -82,7 +82,6 @@ Route::middleware('auth:admin')->group(function () {
         Route::post('old-student-admission', 'OldStudentAdmission')->name('old-student-admission');
         Route::get('certificate/{enrollmentno}', 'certificate')->name('certificate-view');
         Route::get('edit-old-marksheet/{enrollmentno}', 'EditOldMarksheet')->name('old-marksheet-edit');
-        Route::post('entry-old-marksheet-data', 'OldMarksheetEntry')->name('old-marksheet-submit');
         Route::get('old-marksheet/{enrollmentno}', 'Oldmarksheet')->name('old-marksheet-show');
         Route::get('old-marksheet/{enrollmentno}/2', 'Oldmarksheetsecond')->name('old-marksheet-show-second');
         Route::get('old-marksheet/{enrollmentno}/3', 'Oldmarksheetthird')->name('old-marksheet-show-third');
@@ -151,6 +150,7 @@ Route::middleware('auth:center')->group(function () {
         Route::post('instituteentry-marksheet-data', 'InstituteMarksheetEntry')->name('marksheet-submit-institute');
         Route::post('institute-old-student-admission', 'InstituteOldStudentAdmission')->name('institute-old-student-admission');
         Route::get('edit-institute-old-marksheet/{enrollmentno}', 'EditInstituteOldMarksheet')->name('institute-old-marksheet-edit');
+        Route::post('institute-entry-old-marksheet-data', 'OldMarksheetEntryInstitute')->name('institute-old-marksheet-submit');
     });
 });
 

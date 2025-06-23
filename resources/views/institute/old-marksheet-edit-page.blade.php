@@ -1,6 +1,6 @@
 <x-DefaultLayout subheading="Edit Old Marksheet">
     <main class="container-fluid p-5 h-100 w-100" style="background-color: #FFF9F9;">
-        <form action="{{ route('old-marksheet-submit') }}" method="POST">
+        <form action="{{ route('institute-old-marksheet-submit') }}" method="POST">
             @csrf
             <div class="card border-0 shadow h-100 w-100">
                 <div class="card-body">

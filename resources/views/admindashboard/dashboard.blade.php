@@ -987,7 +987,7 @@
                                     <x-marksentry-certificategenerate :admin-students="$adminStudents" />
                                     <x-admin-all-download :admin-students="$adminStudents" />
                                     <x-add-sign :sign-data="$signdata" />
-                                    <x-online-all-download :online-applications="$onlineApplications" :submisson-marks="$submissonMarks" />
+                                    <x-online-all-download :online-applications="$onlineApplications" :submisson-marks="$submittedEnrollments" />
                                     <x-online-marks-entry :onlinemarksentry-applications="$onlineApplications" />
                                     <x-old-student-view :old-studentsview="$oldstudents" />
                                     <x-old-student-addmission :department-view="$allDepartments" :institute-view="$institutesdata" />

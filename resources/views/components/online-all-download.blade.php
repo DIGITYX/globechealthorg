@@ -33,7 +33,7 @@
                             $enrollment = $application->online_applicant_enrollment_no;
                             $marksheet = $submissonMarks[$enrollment] ?? null;
                             @endphp
-                            @if($marksheet && $marksheet->issue_date && $marksheet->held_date)
+                            @if($marksheet && $marksheet->main_dateofissue && $marksheet->main_examheld)
                             <a href="{{ route('certificate-view', $application->online_applicant_enrollment_no) }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Certificate" target="_blank" class="btn btn-outline-dark w-100 shadow-none no-radius fze"><i class="bi bi-file-plus"></i></a>
                             @endif
                         </td>

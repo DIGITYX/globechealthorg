@@ -1585,7 +1585,7 @@ class AdminController extends Controller
         if (!$data) {
             $data = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentno)->first();
         }
-        $courses = Syllabus::where('course', $data->applicant_course ?? $data->online_applicant_chcourse )
+        $courses = Syllabus::where('course', $data->applicant_course ?? $data->online_applicant_chcourse)
             ->orderBy('year')
             ->orderBy('semester')
             ->get()
@@ -2003,7 +2003,7 @@ class AdminController extends Controller
     {
         $previousResult = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
         $data = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
-        if(!$data){
+        if (!$data) {
             $data = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentno)->first();
         }
         $courses = Syllabus::where('course', $data->old_course)
@@ -2099,7 +2099,7 @@ class AdminController extends Controller
     {
         $students = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
         $studentsprofile = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
-        if(!$studentsprofile){
+        if (!$studentsprofile) {
             $studentsprofile = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentno)->first();
         }
         $institutecode = AddInstitute::where('institute_name', $studentsprofile->old_centre)->first();
@@ -2114,7 +2114,7 @@ class AdminController extends Controller
     {
         $students = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
         $studentsprofile = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
-        if(!$studentsprofile){
+        if (!$studentsprofile) {
             $studentsprofile = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentno)->first();
         }
         $institutecode = AddInstitute::where('institute_name', $studentsprofile->old_centre)->first();
@@ -2129,7 +2129,7 @@ class AdminController extends Controller
     {
         $students = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
         $studentsprofile = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
-        if(!$studentsprofile){
+        if (!$studentsprofile) {
             $studentsprofile = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentno)->first();
         }
         $institutecode = AddInstitute::where('institute_name', $studentsprofile->old_centre)->first();

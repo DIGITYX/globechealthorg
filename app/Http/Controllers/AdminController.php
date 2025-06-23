@@ -2003,6 +2003,9 @@ class AdminController extends Controller
     {
         $previousResult = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
         $data = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
+        if(!$data){
+            $data = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentno)->first();
+        }
         $courses = Syllabus::where('course', $data->old_course)
             ->orderBy('year')
             ->orderBy('semester')

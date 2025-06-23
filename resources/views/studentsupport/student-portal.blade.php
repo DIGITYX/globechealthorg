@@ -162,7 +162,7 @@
                     <p class="text-danger fst-italic fze">{{ $message }}</p>
                     @enderror
                 </div>
-                <div class="col-md-12">
+                <div class="col-md-12 mb-1">
                     <select id="applicant-institute" class="form-select py-3 shadow-none main-font fze" name="applicant-institute" value="{{ old('applicant-institute') }}">
                         <option class="fze main-font" value="">Choose Institute</option>
                         @forelse($allInstitute as $institute)

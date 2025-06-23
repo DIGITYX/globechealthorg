@@ -2114,6 +2114,9 @@ class AdminController extends Controller
     {
         $students = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
         $studentsprofile = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
+        if(!$studentsprofile){
+            $studentsprofile = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentno)->first();
+        }
         $institutecode = AddInstitute::where('institute_name', $studentsprofile->old_centre)->first();
         $groupedByYear = $students->groupBy('syllabus_year');
         $course = CreateCourse::where('academic_course_name', $studentsprofile->old_course)->first();
@@ -2126,6 +2129,9 @@ class AdminController extends Controller
     {
         $students = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->get();
         $studentsprofile = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
+        if(!$studentsprofile){
+            $studentsprofile = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentno)->first();
+        }
         $institutecode = AddInstitute::where('institute_name', $studentsprofile->old_centre)->first();
         $groupedByYear = $students->groupBy('syllabus_year');
         $course = CreateCourse::where('academic_course_name', $studentsprofile->old_course)->first();

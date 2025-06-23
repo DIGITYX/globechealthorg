@@ -61,7 +61,7 @@ class AdminController extends Controller
         $submissonMarks = MarksheetSubmit::select('enrollment_no', 'main_dateofissue', 'main_examheld')
             ->get()
             ->keyBy('enrollment_no');
-        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'adminStudents', 'allSyllabuses', 'oldstudents', 'newoldStudents', 'signdata', 'institutestudents', 'instituteOldStudents', 'submittedEnrollments'));
+        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'adminStudents', 'allSyllabuses', 'oldstudents', 'newoldStudents', 'signdata', 'institutestudents', 'instituteOldStudents', 'submissonMarks'));
     }
 
     public function UpdateLandingContent(Request $request)

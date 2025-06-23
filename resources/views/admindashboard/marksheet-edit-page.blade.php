@@ -30,7 +30,9 @@
                         <tbody>
                             <tr>
                                 <td><input type="text" class="shadow-none fze main-font form-control text-center" value="{{ $data->applicant_enrollment_no ?? $data->online_applicant_enrollment_no }}" id="edit-student-enrollment-no" name="edit-student-enrollment-no" readonly></td>
-                                <td><input type="text" class="form-control shadow-none fze main-font text-center" value="{{ ($data->applicant_first_name . ' ' . $data->applicant_last_name) ?? $data->online_applicant_name }}" id="edit-student-name" name="edit-student-name" readonly></td>
+                                <td><input type="text" class="form-control shadow-none fze main-font text-center" value="{{ $data->applicant_first_name && $data->applicant_last_name
+                                ? $data->applicant_first_name . ' ' . $data->applicant_last_name
+                                : $data->online_applicant_name }}" id="edit-student-name" name="edit-student-name" readonly></td>
                                 <td><input type="text" class="shadow-none fze main-font form-control text-center" value="{{ $data->applicant_father_name ?? $data->online_applicant_father_name }}" id="edit-student-father-name" name="edit-student-father-name" readonly></td>
                                 <td><input type="text" class="shadow-none fze main-font form-control text-center" value="{{ $data->applicant_course ?? $data->online_applicant_chcourse }}" id="edit-student-course-name" name="edit-student-course-name" readonly></td>
                                 <td><input type="text" class="shadow-none fze main-font form-control text-center" value="{{ $data->institute_name ?? $data->applicant_institute }}" id="edit-student-institute-name" name="edit-student-institute-name" readonly></td>

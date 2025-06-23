@@ -49,7 +49,7 @@
     @section('extracss')
     <style>
         #online-admission-portal {
-            height: 100vh;
+            height: 100%;
             background-color: #7a020221;
         }
 

@@ -58,7 +58,8 @@ class AdminController extends Controller
         $signdata = AddSign::all();
         $institutestudents = InstituteStudentPersonalDetails::all();
         $instituteOldStudents = OldStudentfromInstituteNew::all();
-        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'adminStudents', 'allSyllabuses', 'oldstudents', 'newoldStudents', 'signdata', 'institutestudents', 'instituteOldStudents'));
+        $submittedEnrollments = MarksheetSubmit::pluck('enrollment_no')->toArray();
+        return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'adminStudents', 'allSyllabuses', 'oldstudents', 'newoldStudents', 'signdata', 'institutestudents', 'instituteOldStudents', 'submittedEnrollments'));
     }
 
     public function UpdateLandingContent(Request $request)

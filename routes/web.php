@@ -6,7 +6,6 @@ use App\Http\Controllers\AuthenticationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InstituteController;
 use App\Http\Controllers\StudentSupportController;
-use Faker\Guesser\Name;
 use Illuminate\Support\Facades\Route;
 
 

@@ -156,7 +156,7 @@
                 </div>
                 <div class="col-md-6 ps-1 mb-1">
                     <select id="applicant-CHcourse" class="form-select py-3 shadow-none main-font fze" name="applicant-CHcourse" value="{{ old('applicant-CHcourse') }}">
-
+                        <option class="fze main-font" value="">Choose Course</option>
                     </select>
                     @error('applicant-CHcourse')
                     <p class="text-danger fst-italic fze">{{ $message }}</p>

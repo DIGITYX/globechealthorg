@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AddInstitute;
 use App\Models\AdmissionAcademicDetails;
 use App\Models\CreateDepartment;
 use App\Models\OnlineApplication;
@@ -22,7 +23,8 @@ class StudentSupportController extends Controller
     public function Onlineapply()
     {
         $allDepartments = CreateDepartment::all();
-        return view('studentsupport.student-portal', compact('allDepartments'));
+        $allInstitute = AddInstitute::select('institute_name')->get();
+        return view('studentsupport.student-portal', compact('allDepartments', 'allInstitute'));
     }
 
     public function onlineApplication(Request $request)

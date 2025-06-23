@@ -162,6 +162,19 @@
                     <p class="text-danger fst-italic fze">{{ $message }}</p>
                     @enderror
                 </div>
+                <div class="col-md-12">
+                    <select id="applicant-institute" class="form-select py-3 shadow-none main-font fze" name="applicant-institute" value="{{ old('applicant-institute') }}">
+                        <option class="fze main-font" value="">Choose Institute</option>
+                        @forelse($allInstitute as $institute)
+                        <option value="{{ $department->academic_department_name }}" class="text-capitalize main-font fze">{{ $institute->institute_name }}</option>
+                        @empty
+                        <option value="" class="text-capitalize main-font fze">no institute found</option>
+                        @endforelse
+                    </select>
+                    @error('applicant-institute')
+                    <p class="text-danger fst-italic fze">{{ $message }}</p>
+                    @enderror
+                </div>
                 <div class="col-md-6 pe-1 mb-1">
                     <select id="applicant-CSession" class="form-select py-3 shadow-none main-font fze" name="applicant-CSession" value="{{ old('applicant-CSession') }}">
                         <option class="fze main-font" value="">Course Session</option>

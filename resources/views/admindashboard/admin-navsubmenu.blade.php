@@ -35,7 +35,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-marksentry">admin marks entry</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-all-download">admin all download</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application-from-website">online student view</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application-marks-entry">online marks entry</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application-marks-entry">online marks/date entry</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application-all-download">online all download</li>
         </ul>
     </div>
@@ -45,7 +45,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-students">old students view - old</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-students-admission">old students admission</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-new-old-students">old students view - new</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-new-old-students-marks-entry">old students marks/date entry</li><li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-new-old-students-old-download">old students all download</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-new-old-students-marks-entry">old students marks entry</li><li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-new-old-students-old-download">old students all download</li>
         </ul>
     </div>
 

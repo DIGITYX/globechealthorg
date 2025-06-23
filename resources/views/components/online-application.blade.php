@@ -11,6 +11,7 @@
                         <th scope="col" class="fze text-capitalize main-font text-center">name</th>
                         <th scope="col" class="fze text-capitalize main-font text-center">mobile no.</th>
                         <th scope="col" class="fze text-capitalize main-font text-center">email</th>
+                        <th scope="col" class="fze text-capitalize main-font text-center">institute</th>
                         <th scope="col" class="fze text-capitalize main-font text-center">action</th>
                     </tr>
                 </thead>
@@ -29,6 +30,7 @@
                         <td class="main-font fze text-center">
                             <a href="mailto:{{ $data->online_applicant_email_id }}" class="main-font d-block"><i class="fa-solid fa-envelope-open-text me-2"></i>{{ $data->online_applicant_email_id }}</a>
                         </td>
+                        <td class="main-font fze text-center text-capitalize">{{ $data->applicant_institute }}</td>
                         <td>
                             <div class="d-flex justify-content-between align-items-center">
                                 <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal-{{ $data->online_applicant_applicstion_no }}" class="btn btn-outline-info shadow-none no-radius w-100 fze me-2"><i class="fa-solid fa-eye" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Details"></i></a>

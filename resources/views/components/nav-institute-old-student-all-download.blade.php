@@ -28,6 +28,7 @@
                         <td class="fze text-capitalize main-font text-center text-center">{{ $oldStudent->old_months }}</td>
                         <td class="fze text-capitalize main-font text-center">
                             <a href="{{ route('old-marksheet-show', $oldStudent->enrollment_no ) }}" target="_blank" class="btn btn-outline-primary fze rounded-0 w-100"><i class="fa-solid fa-sheet-plastic"></i></a>
+                            <a href="{{ route('old-certificate', $oldStudent->enrollment_no ) }}" target="_blank" class="btn btn-outline-secondary ms-2 fze rounded-0 w-100"><i class="fa-solid fa-sheet-plastic"></i></a>
                         </td>
                     </tr>
                     @endif

@@ -2144,6 +2144,9 @@ class AdminController extends Controller
     public function OldCertificate($enrollmentno)
     {
         $studentData = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
+        if (!$studentData) {
+            $studentData = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentno)->first();
+        }
         $sign = AddSign::first();
         $students = OldMarksheetSubmit::where('enrollment_no', $enrollmentno)->first();
         $duration = CreateCourse::where('academic_course_name', $students->course_name)->first();

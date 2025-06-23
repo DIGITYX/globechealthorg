@@ -58,7 +58,7 @@ class AdminController extends Controller
         $signdata = AddSign::all();
         $institutestudents = InstituteStudentPersonalDetails::all();
         $instituteOldStudents = OldStudentfromInstituteNew::all();
-        $submissonMarks = MarksheetSubmit::select('enrollment_no', 'issue_date', 'held_date')
+        $submissonMarks = MarksheetSubmit::select('enrollment_no', 'main_dateofissue', 'main_examheld')
             ->get()
             ->keyBy('enrollment_no');
         return view('admindashboard.dashboard', compact('onlineApplications', 'allDepartments', 'institutesdata', 'adminStudents', 'allSyllabuses', 'oldstudents', 'newoldStudents', 'signdata', 'institutestudents', 'instituteOldStudents', 'submittedEnrollments'));

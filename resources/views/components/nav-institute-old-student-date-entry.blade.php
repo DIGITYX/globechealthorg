@@ -27,11 +27,7 @@
                         <td class="fze text-capitalize main-font text-center">{{ $oldStudent->old_session }}</td>
                         <td class="fze text-capitalize main-font text-center text-center">{{ $oldStudent->old_months }}</td>
                         <td class="fze text-capitalize main-font text-center">
-                            <button type="button" class="btn btn-outline-primary shadow-none rounded-0 fze" data-bs-toggle="modal" data-bs-target="#show-{{ $oldStudent->enrollment_no }}">
-                                <i class="bi bi-eye" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Student Details"></i>
-                            </button>
-                            <button type="button" class="btn btn-outline-success rounded-0 fze shadow-none approve-institute-old-students" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Approve Student" data-enrollmentno="{{ $oldStudent->enrollment_no }}"><i class="bi bi-check-lg"></i></button>
-                            <button type="button" class="btn btn-outline-warning rounded-0 fze shadow-none reject-institute-old-students" data-id="{{ $oldStudent->enrollment_no }}" data-bs-toggle="modal" data-bs-target="#reject-institute-old-studentmodal"><i class="bi bi-x-lg" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Reject Student"></i></button>
+                            <a href="{{ route('old-marksheet-edit', $oldStudent->enrollment_no ) }}" class="btn btn-outline-info fze"><i class="fa-solid fa-file-invoice"></i></a>
                         </td>
                     </tr>
                     @endif

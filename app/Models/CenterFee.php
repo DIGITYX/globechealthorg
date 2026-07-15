@@ -1,0 +1,162 @@
+<?php
+
+namespace App\Models;
+
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class CenterFee extends Model
+{
+    use HasFactory;
+
+    protected $table = 'center_fees';
+
+    protected $fillable = [
+        'department',
+        'course',
+        'center_fee1',
+        'center_fee2',
+        'center_fee3',
+        'old_fee',
+        'consultant_fee',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'center_fee1'    => 'decimal:2',
+            'center_fee2'    => 'decimal:2',
+            'center_fee3'    => 'decimal:2',
+            'old_fee'        => 'decimal:2',
+            'consultant_fee' => 'decimal:2',
+        ];
+    }
+
+    public function departmentInfo()
+    {
+        return $this->belongsTo(CreateDepartment::class, 'department', 'academic_department_name');
+    }
+
+    public function courseInfo()
+    {
+        return $this->belongsTo(CreateCourse::class, 'course', 'academic_course_name');
+    }
+
+    /**
+     * Determine whether a given session should use center fee pricing.
+     *
+     * Priority:
+     * 1. If the session is explicitly marked `is_current` by admin → current.
+     * 2. If the session's end_date is today or in the future → current
+     *    (handles ongoing sessions where admin forgot to toggle the flag,
+     *     and future sessions that institutes are enrolling into).
+     * 3. Only sessions whose end_date is fully in the past get old_fee.
+     */
+    private static function isCurrentSession(?string $sessionName): bool
+    {
+        if (!$sessionName) {
+            return false;
+        }
+
+        $session = AcademicSession::where('session_name', $sessionName)->first();
+        if (!$session) {
+            return false;
+        }
+
+        // Explicit admin flag always counts
+        if ($session->is_current) {
+            return true;
+        }
+
+        // If session hasn't ended yet (ongoing or future), it's current for fee purposes
+        if ($session->end_date) {
+            return now()->startOfDay()->lessThanOrEqualTo(
+                Carbon::parse($session->end_date)->endOfDay()
+            );
+        }
+
+        return false;
+    }
+
+    /**
+     * Resolve the applicable fee for a given institute and session.
+     */
+    public static function resolveForAdmission(AddInstitute $institute, string $courseName, ?string $sessionName = null): float
+    {
+        $feeRow = self::where('course', $courseName)->first();
+        if (!$feeRow) {
+            return (float) (CreateCourse::where('academic_course_name', $courseName)->value('academic_total_fees') ?? 0);
+        }
+
+        if (!self::isCurrentSession($sessionName)) {
+            return (float) $feeRow->old_fee;
+        }
+
+        $feeType = $institute->center_fee_type;
+        return match ($feeType) {
+            'center1' => (float) $feeRow->center_fee1,
+            'center2' => (float) $feeRow->center_fee2,
+            'center3' => (float) $feeRow->center_fee3,
+            default   => (float) (CreateCourse::where('academic_course_name', $courseName)->value('academic_total_fees') ?? 0),
+        };
+    }
+
+    /**
+     * Return structured fee info for a given institute + course + session.
+     * Used by the ResolveFee API for the live fee preview in the admission form.
+     */
+    public static function resolveInfo(AddInstitute $institute, string $courseName, ?string $sessionName = null): array
+    {
+        $feeRow      = self::where('course', $courseName)->first();
+        $fallbackFee = (float) (CreateCourse::where('academic_course_name', $courseName)->value('academic_total_fees') ?? 0);
+
+        if (!$feeRow) {
+            return [
+                'fee'                => $fallbackFee,
+                'fee_label'          => 'Standard Fee',
+                'is_current_session' => null,
+                'center_fee_type'    => $institute->center_fee_type,
+                'has_center_fee'     => false,
+            ];
+        }
+
+        $isCurrent = self::isCurrentSession($sessionName);
+        $feeType   = $institute->center_fee_type;
+
+        if (!$isCurrent) {
+            return [
+                'fee'                => (float) $feeRow->old_fee,
+                'fee_label'          => 'Old Fee (Session Concluded)',
+                'is_current_session' => false,
+                'center_fee_type'    => $feeType,
+                'has_center_fee'     => true,
+            ];
+        }
+
+        // Build a label that indicates ongoing vs future
+        $sessionRecord = AcademicSession::where('session_name', $sessionName)->first();
+        $sessionLabel  = 'Current Session';
+        if ($sessionRecord && $sessionRecord->start_date) {
+            $sessionStart = Carbon::parse($sessionRecord->start_date)->startOfDay();
+            if (now()->startOfDay()->lessThan($sessionStart)) {
+                $sessionLabel = 'Upcoming Session';
+            }
+        }
+
+        [$fee, $label] = match ($feeType) {
+            'center1' => [(float) $feeRow->center_fee1, "Center Fee 1 ({$sessionLabel})"],
+            'center2' => [(float) $feeRow->center_fee2, "Center Fee 2 ({$sessionLabel})"],
+            'center3' => [(float) $feeRow->center_fee3, "Center Fee 3 ({$sessionLabel})"],
+            default   => [$fallbackFee, "Standard Fee ({$sessionLabel})"],
+        };
+
+        return [
+            'fee'                => $fee,
+            'fee_label'          => $label,
+            'is_current_session' => true,
+            'center_fee_type'    => $feeType,
+            'has_center_fee'     => true,
+        ];
+    }
+}

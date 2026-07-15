@@ -1,0 +1,185 @@
+<div class="online-application-from-website-view h-100">
+    <div class="card border-0 shadow bg-light">
+        <div class="card-body">
+            <div class="result-online-application-from-website-view"></div>
+            <table class="table table-bordered table-hover table-striped table-responsive online-application-student-table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="fze text-capitalize main-font">sl. no.</th>
+                        <th scope="col" class="fze text-capitalize main-font text-center">application number</th>
+                        <th scope="col" class="fze text-capitalize main-font text-center">profile</th>
+                        <th scope="col" class="fze text-capitalize main-font text-center">name</th>
+                        <th scope="col" class="fze text-capitalize main-font text-center">mobile no.</th>
+                        <th scope="col" class="fze text-capitalize main-font text-center">email</th>
+                        <th scope="col" class="fze text-capitalize main-font text-center">institute</th>
+                        <th scope="col" class="fze text-capitalize main-font text-center">action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($onlineApplication as $data)
+                    <tr>
+                        <th scope="row" class="main-font fze text-center">{{ $loop->iteration }}</th>
+                        <td class="text-capitalize main-font fze text-center">{{ $data->online_applicant_applicstion_no }}</td>
+                        <td class="text-center">
+                           <a href="{{ asset('storage/'. $data->online_applicant_profile) }}" target="_blank" class="main-font fze"><i class="bi bi-file-earmark-person-fill"></i></a>
+                        </td>
+                        <td class="text-capitalize main-font fze text-center">{{ $data->online_applicant_name }}</td>
+                        <td class="text-capitalize main-font fze text-center">
+                            <a href="tel:{{ $data->online_applicant_mobile_no }}" class="text-capitalize main-font"><i class="fa-solid fa-phone me-2"></i>{{ $data->online_applicant_mobile_no }}</a>
+                        </td>
+                        <td class="main-font fze text-center">
+                            <a href="mailto:{{ $data->online_applicant_email_id }}" class="main-font d-block"><i class="fa-solid fa-envelope-open-text me-2"></i>{{ $data->online_applicant_email_id }}</a>
+                        </td>
+                        <td class="main-font fze text-center text-capitalize">{{ $data->applicant_institute }}</td>
+                        <td>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modal-{{ $data->online_applicant_applicstion_no }}" class="btn btn-outline-info shadow-none no-radius w-100 fze me-2"><i class="fa-solid fa-eye" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="View Details"></i></a>
+                                <a href="javascript:void(0)" data-id="{{ $data->online_applicant_applicstion_no }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Approve Student" class="btn web-btn-2 shadow-none border-0 no-radius w-100 fze me-2 approved-btn"><i class="fa-solid fa-check"></i></a>
+                                <a href="javascript:void(0)" data-id="{{ $data->online_applicant_applicstion_no }}" data-bs-toggle="modal" data-bs-target="#reject-online-studentmodal" class="btn btn-outline-warning shadow-none no-radius w-100 fze me-2 reject-btn"><i class="fa-solid fa-xmark" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Reject Student"></i></a>
+                                <a href="javascript:void(0)" data-id="{{ $data->online_applicant_applicstion_no }}" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Delete Student" class="btn btn-outline-danger shadow-none no-radius w-100 fze me-2 delete-btn"><i class="fa-solid fa-trash"></i></a>
+                                @if($data->status == 'approved')
+                                <a href="{{ route('download-admission-pdf', $data->online_applicant_applicstion_no) }}" target="_blank" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Download PDF" class="btn btn-outline-primary shadow-none no-radius w-100 fze ms-2"><i class="fa-solid fa-file-pdf"></i></a>
+                                @endif
+                            </div>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <th scope="row">1</th>
+                        <td>Null</td>
+                        <td>Null</td>
+                        <td>Null</td>
+                        <td>Null</td>
+                        <td>Null</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @forelse($onlineApplication as $data)
+    <div class="modal fade rounded-0" id="modal-{{ $data->online_applicant_applicstion_no }}" tabindex="-1" aria-labelledby="modal-{{ $data->online_applicant_applicstion_no }}Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fze fw-semibold main-font text-capitalize" id="modal-{{ $data->online_applicant_applicstion_no }}Label">View details of {{ $data->online_applicant_name }}</h1>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-bordered table-hover table-striped table-responsive">
+                        <tbody>
+                            <tr>
+                                <td class="text-capitalize main-font fze">enrollment no</td>
+                                <td class="text-capitalize main-font fze">
+                                    @if($data->status == 'approved')
+                                    {{ $data->online_applicant_enrollment_no }}
+                                    @else
+                                    Not Approved Yet.
+                                    @endif
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">Father name: {{ $data->online_applicant_father_name }}</td>
+                                <td class="text-capitalize main-font fze">Mother name: {{ $data->online_applicant_mother_name }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">aadhaar no: {{ $data->online_applicant_aadhaar }}</td>
+                                <td class="text-capitalize main-font fze">caste: {{ $data->online_applicant_caste }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">gender: {{ $data->online_applicant_gender }}</td>
+                                <td class="text-capitalize main-font fze">religion: {{ $data->online_applicant_religion }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">physical challenged?</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_physical_status }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">blood group</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_bg }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">department</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_cd }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">course name</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_chcourse }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">session</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_csession }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">month</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_chmonths }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">nationality</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_nationality }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">DOB</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_dob }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">village</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_village }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">post</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_post }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">city</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_city }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">district</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_district }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">pincode</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_zip }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">state</td>
+                                <td class="text-capitalize main-font fze">{{ $data->online_applicant_state }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">last qualification</td>
+                                <td class="text-capitalize main-font fze">
+                                    {{ $data->academicDetails?->last_qualification ?? 'N/A' }}
+                                    <div class="d-flex align-items-center">
+                                        <a href="{{ $data->academicDetails?->diploma ? asset('storage/'. $data->academicDetails->diploma) : 'javascript:void(0)' }}" target="_blank" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0 me-2 {{ !$data->academicDetails?->diploma ? 'disabled opacity-50' : '' }}">Diploma or Equivalent</a>
+                                        <a href="{{ $data->academicDetails?->class_twelveth ? asset('storage/'. $data->academicDetails->class_twelveth) : 'javascript:void(0)' }}" target="_blank" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0 me-2 {{ !$data->academicDetails?->class_twelveth ? 'disabled opacity-50' : '' }}">class 12th</a>
+                                        <a href="{{ $data->academicDetails?->class_tenth ? asset('storage/'. $data->academicDetails->class_tenth) : 'javascript:void(0)' }}" target="_blank" class="btn btn-primary rounded-0 px-4 py-2 text-capitalize shadow-none border-0 {{ !$data->academicDetails?->class_tenth ? 'disabled opacity-50' : '' }}">class 10th</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    @empty
+    <div class="modal fade" id="modal-demo" tabindex="-1" aria-labelledby="modal-demoLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="modal-demoLabel">Modal title</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    ...
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    @endforelse
+</div>

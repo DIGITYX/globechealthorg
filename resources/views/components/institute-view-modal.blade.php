@@ -1,0 +1,142 @@
+<!-- View Institute Modal -->
+<div class="modal fade" id="viewInstituteModal" tabindex="-1" aria-labelledby="viewInstituteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow" style="border-radius: 12px; overflow: hidden;">
+            <!-- Header -->
+            <div class="modal-header" style="background: linear-gradient(135deg, #7a0202 0%, #5a0101 100%); border-bottom: none; padding: 1.2rem 1.5rem;">
+                <div class="d-flex align-items-center">
+                    <div class="rounded-circle bg-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                        <i class="bi bi-building" style="color: #7a0202; font-size: 1.2rem;"></i>
+                    </div>
+                    <div>
+                        <h5 class="modal-title fze main-font fw-bold text-white mb-0" id="viewInstituteModalLabel">Institute Details</h5>
+                        <small class="text-white-50 fze">Complete information about the institute</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" style="background-color: #FFF9F9; padding: 1.5rem;">
+                <div class="container-fluid px-0">
+                    <!-- Logo & Basic Info Row -->
+                    <div class="row mb-4">
+                        <div class="col-md-4 text-center">
+                            <div class="card border-0 shadow-sm" style="background-color: white; border-radius: 12px;">
+                                <div class="card-body py-4">
+                                    <div id="view-inst-logo-container" class="mb-3 d-flex justify-content-center">
+                                        <img id="view-inst-logo" src="" alt="Institute Logo" 
+                                            class="rounded-circle shadow-sm" 
+                                            style="width: 120px; height: 120px; object-fit: cover; border: 4px solid #ffcbc8; display: none;">
+                                        <div id="view-inst-no-logo" class="rounded-circle bg-light shadow-sm" 
+                                            style="width: 120px; height: 120px; border: 4px solid #ffcbc8; display: none; align-items: center; justify-content: center;">
+                                            <i class="bi bi-building" style="font-size: 3rem; color: #ccc;"></i>
+                                        </div>
+                                    </div>
+                                    <h5 class="main-font fw-bold fze mb-1 text-capitalize" id="view-inst-name" style="color: #7a0202;">—</h5>
+                                    <span class="badge fze px-3 py-1" id="view-inst-status-badge" style="background-color: #28a745; color:white;">active</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="card border-0 shadow-sm h-100" style="background-color: white; border-radius: 10px; border-left: 3px solid #7a0202 !important;">
+                                        <div class="card-body py-3">
+                                            <small class="text-muted fze text-capitalize main-font d-block mb-1">
+                                                <i class="bi bi-envelope me-1" style="color: #7a0202;"></i>email
+                                            </small>
+                                            <p class="fze main-font fw-semibold mb-0" id="view-inst-email">—</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card border-0 shadow-sm h-100" style="background-color: white; border-radius: 10px; border-left: 3px solid #F59B29 !important;">
+                                        <div class="card-body py-3">
+                                            <small class="text-muted fze text-capitalize main-font d-block mb-1">
+                                                <i class="bi bi-telephone me-1" style="color: #F59B29;"></i>phone
+                                            </small>
+                                            <p class="fze main-font fw-semibold mb-0" id="view-inst-phone">—</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card border-0 shadow-sm h-100" style="background-color: white; border-radius: 10px; border-left: 3px solid #7a0202 !important;">
+                                        <div class="card-body py-3">
+                                            <small class="text-muted fze text-capitalize main-font d-block mb-1">
+                                                <i class="bi bi-upc-scan me-1" style="color: #7a0202;"></i>institute code
+                                            </small>
+                                            <p class="fze main-font fw-semibold mb-0 text-uppercase" id="view-inst-code">—</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card border-0 shadow-sm h-100" style="background-color: white; border-radius: 10px; border-left: 3px solid #F59B29 !important;">
+                                        <div class="card-body py-3">
+                                            <small class="text-muted fze text-capitalize main-font d-block mb-1">
+                                                <i class="bi bi-currency-rupee me-1" style="color: #F59B29;"></i>center fee
+                                            </small>
+                                            <p class="fze main-font fw-semibold mb-0" id="view-inst-fee">—</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Address Card -->
+                    <div class="card border-0 shadow-sm mb-3" style="background-color: white; border-radius: 10px; border-left: 3px solid #7a0202 !important;">
+                        <div class="card-body py-3">
+                            <small class="text-muted fze text-capitalize main-font d-block mb-1">
+                                <i class="bi bi-geo-alt me-1" style="color: #7a0202;"></i>address
+                            </small>
+                            <p class="fze main-font mb-0" id="view-inst-address">—</p>
+                        </div>
+                    </div>
+
+                    <!-- Date Details Row -->
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm" style="background-color: white; border-radius: 10px; border-left: 3px solid #28a745 !important;">
+                                <div class="card-body py-3">
+                                    <small class="text-muted fze text-capitalize main-font d-block mb-1">
+                                        <i class="bi bi-calendar-plus me-1" style="color: #28a745;"></i>start date
+                                    </small>
+                                    <p class="fze main-font fw-semibold mb-0" id="view-inst-start">—</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm" style="background-color: white; border-radius: 10px; border-left: 3px solid #dc3545 !important;">
+                                <div class="card-body py-3">
+                                    <small class="text-muted fze text-capitalize main-font d-block mb-1">
+                                        <i class="bi bi-calendar-x me-1" style="color: #dc3545;"></i>end date
+                                    </small>
+                                    <p class="fze main-font fw-semibold mb-0" id="view-inst-end">—</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm" style="background-color: white; border-radius: 10px; border-left: 3px solid #F59B29 !important;">
+                                <div class="card-body py-3">
+                                    <small class="text-muted fze text-capitalize main-font d-block mb-1">
+                                        <i class="bi bi-clock me-1" style="color: #F59B29;"></i>validity
+                                    </small>
+                                    <p class="fze main-font fw-semibold mb-0" id="view-inst-years">—</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="background-color: #FFF9F9; border-top: 1px solid #ffcbc8; padding: 1rem 1.5rem;">
+                <button type="button" class="btn fze main-font shadow-none" data-bs-dismiss="modal" 
+                    style="background-color: #6c757d; color:white; padding: 0.5rem 1.5rem;">
+                    <i class="bi bi-x-lg me-1"></i>Close
+                </button>
+                <button type="button" class="btn fze main-font shadow-none" id="view-inst-edit-btn"
+                    style="background-color: #0d6efd; color:white; padding: 0.5rem 1.5rem;">
+                    <i class="bi bi-pencil-square me-1"></i>Edit Institute
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,611 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\AddInstitute;
+use App\Models\AdmissionAcademicDetails;
+use App\Models\CreateDepartment;
+use App\Models\CreateCourse;
+use App\Models\OnlineApplication;
+use App\Models\StudentPersonalDetails;
+use App\Models\InstituteStudentPersonalDetails;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
+
+class StudentSupportController extends Controller
+{
+    public function StudentMarksheet()
+    {
+        return view("studentsupport.student-portal");
+    }
+    public function StudentCertificate()
+    {
+        return view("studentsupport.student-certificate");
+    }
+
+    public function StudentPortal()
+    {
+        if (!session('student_login')) {
+            return redirect()->route('Studentlogin')->with('failed', 'Please login first.');
+        }
+
+        $enrollment = session('student_enrollment');
+        $studentType = session('student_type');
+
+        // Find student
+        $student = null;
+        if ($studentType === 'admin') {
+            $student = StudentPersonalDetails::where('applicant_enrollment_no', $enrollment)->first();
+        } elseif ($studentType === 'institute') {
+            $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollment)->first();
+        } else {
+            $student = OnlineApplication::where('online_applicant_enrollment_no', $enrollment)->first();
+        }
+
+        if (!$student) {
+            session()->forget(['student_login', 'student_enrollment', 'student_type', 'student_name']);
+            return redirect()->route('Studentlogin')->with('failed', 'Student record not found.');
+        }
+
+        // Check passout status
+        $passout = \App\Models\PassoutStudent::where('enrollment_no', $enrollment)->where('status', 'approved')->first();
+
+        return view('studentsupport.student-portal-dashboard', compact('student', 'passout', 'studentType'));
+    }
+
+    public function StudentLogout(Request $request)
+    {
+        session()->forget(['student_login', 'student_enrollment', 'student_type', 'student_name']);
+        return redirect()->route('Studentlogin')->with('success', 'Logged out successfully.');
+    }
+
+    public function VerifyEnrollment()
+    {
+        return view('studentsupport.verify-enrollment');
+    }
+
+    public function VerifyEnrollmentCheck(Request $request)
+    {
+        $validated = $request->validate([
+            'enrollment-no' => 'required|string',
+            'dob' => 'required|date',
+        ], [
+            'enrollment-no.required' => 'Enrollment number is required.',
+            'dob.required' => 'Date of birth is required.',
+            'dob.date' => 'Please enter a valid date.',
+        ]);
+
+        $enrollment = $validated['enrollment-no'];
+        $dob = $validated['dob'];
+
+        $student = StudentPersonalDetails::where('applicant_enrollment_no', $enrollment)
+            ->where('applicant_dob', $dob)
+            ->first();
+
+        if (!$student) {
+            $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollment)
+                ->where('applicant_dob', $dob)
+                ->first();
+        }
+        if (!$student) {
+            $student = OnlineApplication::where('online_applicant_enrollment_no', $enrollment)
+                ->where('online_applicant_dob', $dob)
+                ->first();
+        }
+
+        if (!$student) {
+            return back()->with('failed', 'No student found with the provided details.');
+        }
+
+        $passout = \App\Models\PassoutStudent::where('enrollment_no', $enrollment)->first();
+
+        return back()->with('verified', true)
+            ->with('student_name', ($student->applicant_first_name ?? $student->online_applicant_name ?? '') . ' ' . ($student->applicant_last_name ?? ''))
+            ->with('student_course', $student->applicant_course ?? $student->online_applicant_chcourse ?? '')
+            ->with('student_institute', $student->institute_name ?? 'Online')
+            ->with('student_status', $student->status ?? 'pending')
+            ->with('passout_status', $passout ? $passout->status : 'not_applied')
+            ->with('enrollment_no', $enrollment);
+    }
+
+    public function Onlineapply()
+    {
+        $allDepartments = CreateDepartment::all();
+        $allInstitute = AddInstitute::select("institute_name")->get();
+        $allSessions = \App\Models\AcademicSession::where('status', 'active')->orderBy('session_name')->get();
+        return view(
+            "studentsupport.student-portal",
+            compact("allDepartments", "allInstitute", "allSessions"),
+        );
+    }
+
+public function onlineApplication(Request $request)
+    {
+        $getData = $request->validate(
+            [
+                "applicant-name" => "required|min:2",
+                "applicant-father-name" => "required|min:2",
+                "applicant-mother-name" => "required|min:2",
+                "applicant-mobile-number" => "required|numeric|digits:10",
+                "applicant-email-id" => "required|email",
+                "applicant-Aadhaar" => "required|numeric|digits:12",
+                "applicant-caste" => "required",
+                "inlineRadioOptions" => "required",
+                "applicant-religion" => "required",
+                "applicant-physicall" => "required",
+                "applicant-BG" => "required",
+                "applicant-CD" => "required",
+                "applicant-CHcourse" => "required",
+                "applicant-CSession" => "required",
+                "applicant-CHMonths" => "required",
+                'applicant-CYear' => 'required',
+                "applicant-DOB" => "required",
+                "applicant-profile" => "required|mimes:jpg,png,jpeg|max:300",
+                "applicant-aadhaar" => "required|mimes:pdf|max:300",
+                "applicant-signature" => "required|mimes:jpg,png,jpeg|max:300",
+                "applicant-Nationality" => "required",
+                "online-applicant-district" => "required",
+                "online-applicant-village" => "required",
+                "online-applicant-post" => "required",
+                "online-applicant-city" => "required",
+                "online-applicant-zip" => "required",
+                "online-applicant-state" => "required",
+                "applicant-institute" => "required",
+            ],
+            [
+                "applicant-name.required" => "Please enter your name.",
+                "applicant-name.min" => "Please enter your full name.",
+                "applicant-father-name.required" =>
+                    "Please enter your father name.",
+                "applicant-father-name.min" =>
+                    "Please enter your father full name.",
+                "applicant-mother-name.required" =>
+                    "Please enter your mother name.",
+                "applicant-mother-name.min" =>
+                    "Please enter your mother full name.",
+                "applicant-mobile-number.required" =>
+                    "Please enter your mobile number.",
+                "applicant-mobile-number.digits" =>
+                    "Please enter your 10 digit mobile number.",
+                "applicant-mobile-number.numeric" =>
+                    "Mobile number should be numeric.",
+                "applicant-email-id.required" => "Please enter your email id.",
+                "applicant-email-id.email" =>
+                    "Please enter your valid email id.",
+                "applicant-Aadhaar.required" =>
+                    "Please enter your Aadhaar number.",
+                "applicant-Aadhaar.numeric" =>
+                    "Aadhaar number should be numeric.",
+                "applicant-Aadhaar.digits" =>
+                    "Please enter valid aadhaar number.",
+                "applicant-caste.required" => "Please select your caste.",
+                "inlineRadioOptions.required" => "Please select your category.",
+                "applicant-religion.required" => "Please select your religion.",
+                "applicant-physicall.required" =>
+                    "Please select your physical status.",
+                "applicant-BG.required" => "Please select your Blood Group.",
+                "applicant-CD.required" =>
+                    "Please select your course department.",
+                "applicant-Nationality.required" =>
+                    "Please select your Nationality.",
+                "online-applicant-district.required" =>
+                    "Please enter your district.",
+                "online-applicant-village.required" =>
+                    "Please enter your village.",
+                "online-applicant-city.required" => "Please enter your city.",
+                "online-applicant-zip.required" =>
+                    "Please enter your pin code.",
+                "applicant-CHcourse.required" => "Please select your course.",
+                "applicant-CSession.required" => "Please select your session.",
+                "applicant-CHMonths.required" => "Please select your month.",
+                "applicant-DOB.required" => "Please select your date of birth.",
+                'applicant-CYear.required' => 'Please select your year.',
+                "applicant-profile.required" =>
+                    "Please upload your profile picture.",
+                "applicant-profile.mimes" =>
+                    "Please upload only jpg, png, jpeg image.",
+                "applicant-profile.max" =>
+                    "Profile picture size should not be more than 300 KB.",
+                "applicant-aadhaar.required" =>
+                    "Please upload your aadhaar document.",
+                "applicant-aadhaar.mimes" => "Please upload only pdf document.",
+                "applicant-aadhaar.max" => "Aadhaar document size should not be more than 300 KB.",
+                "applicant-signature.required" =>
+                    "Please upload your signature.",
+                "applicant-signature.mimes" =>
+                    "Please upload only jpg, png, jpeg image.",
+                "applicant-signature.max" =>
+                    "Signature size should not be more than 300 KB.",
+                "online-applicant-post.required" =>
+                    "Please enter your post office.",
+                "online-applicant-state.required" =>
+                    "Please select your state.",
+                "applicant-institute.required" =>
+                    "Please select your institute.",
+            ],
+        );
+
+        $matchData = [
+            "online_applicant_applicstion_no" => rand(1000000000, 9999999999),
+            "online_applicant_name" => $getData["applicant-name"],
+            "online_applicant_father_name" => $getData["applicant-father-name"],
+            "online_applicant_mother_name" => $getData["applicant-mother-name"],
+            "online_applicant_mobile_no" => $getData["applicant-mobile-number"],
+            "online_applicant_email_id" => $getData["applicant-email-id"],
+            "online_applicant_aadhaar" => $getData["applicant-Aadhaar"],
+            "online_applicant_caste" => $getData["applicant-caste"],
+            "online_applicant_gender" => $getData["inlineRadioOptions"],
+            "online_applicant_religion" => $getData["applicant-religion"],
+            "online_applicant_physical_status" =>
+                $getData["applicant-physicall"],
+            "online_applicant_bg" => $getData["applicant-BG"],
+            "online_applicant_cd" => $getData["applicant-CD"],
+            "online_applicant_nationality" => $getData["applicant-Nationality"],
+            "online_applicant_district" =>
+                $getData["online-applicant-district"],
+            "online_applicant_village" => $getData["online-applicant-village"],
+            "online_applicant_city" => $getData["online-applicant-city"],
+            "online_applicant_zip" => $getData["online-applicant-zip"],
+            "online_applicant_chcourse" => $getData["applicant-CHcourse"],
+            "online_applicant_csession" => $getData["applicant-CSession"],
+            'online_applicant_cyear' => $getData['applicant-CYear'],
+            "online_applicant_chmonths" => $getData["applicant-CHMonths"],
+            "online_applicant_dob" => $getData["applicant-DOB"],
+            "online_applicant_post" => $getData["online-applicant-post"],
+            "online_applicant_state" => $getData["online-applicant-state"],
+            "applicant_institute" => $getData["applicant-institute"],
+        ];
+
+        if ($request->hasFile("applicant-profile")) {
+            $matchData["online_applicant_profile"] = $request
+                ->file("applicant-profile")
+                ->store("studentdetails", "public");
+        }
+
+        if ($request->hasFile("applicant-aadhaar")) {
+            $matchData["online_applicant_aadhaar_document"] = $request
+                ->file("applicant-aadhaar")
+                ->store("studentdetails", "public");
+        }
+
+        if ($request->hasFile("applicant-signature")) {
+            $matchData["online_applicant_signature"] = $request
+                ->file("applicant-signature")
+                ->store("studentdetails", "public");
+        }
+
+        session()->forget("applicationo");
+        $onlineApplication = OnlineApplication::create($matchData);
+        $application_no = $onlineApplication->online_applicant_applicstion_no;
+        session()->put("applicationo", $application_no);
+
+        return redirect()
+            ->route("online-application-academic-details")
+            ->with(
+                "pdf_generated",
+                "Your admission form PDF will be generated when you download it from the status check page.",
+            );
+    }
+
+    public function OnlineapplyAcademicdetails()
+    {
+        $selectedCourseName = null;
+        $selectedCourseEligibility = null;
+        $applicationNo = session('applicationo');
+
+        if ($applicationNo) {
+            $onlineApplication = OnlineApplication::where('online_applicant_applicstion_no', $applicationNo)->first();
+            if ($onlineApplication) {
+                $selectedCourseName = $onlineApplication->online_applicant_chcourse;
+                $course = CreateCourse::where('academic_course_name', $selectedCourseName)->first();
+                if ($course) {
+                    $selectedCourseEligibility = $course->choose_eligibility;
+                }
+            }
+        }
+
+        return view(
+            "studentsupport.online-admission-academic-details",
+            compact("selectedCourseName", "selectedCourseEligibility"),
+        );
+    }
+
+    public function Onlineapplicationstatuscheck()
+    {
+        $allInstitute = AddInstitute::select("institute_name")
+            ->orderBy("institute_name")
+            ->get();
+        return view("studentsupport.status-check", compact("allInstitute"));
+    }
+
+    public function onlineApplicationAcademicdetails(Request $request)
+    {
+        $request->validate(
+            [
+                "last-qualification" => "required",
+                "class-tenth-board" => "required|string|max:255",
+                "class-tenth-percentage" => "required|numeric|min:0|max:100",
+                "class-tenth-document" => "required|max:300",
+                "class-twelveth-board" => "required_if:last-qualification,12th Plus or Equivalent,Diploma in a Relevant Field|string|max:255",
+                "class-twelveth-percentage" => "nullable|required_if:last-qualification,12th Plus or Equivalent,Diploma in a Relevant Field|numeric|min:0|max:100",
+                "class-twelveth-document" => "nullable|required_if:last-qualification,12th Plus or Equivalent,Diploma in a Relevant Field|max:300",
+                "diploma-board" => "required_if:last-qualification,Diploma in a Relevant Field|string|max:255",
+                "diploma-percentage" => "nullable|required_if:last-qualification,Diploma in a Relevant Field|numeric|min:0|max:100",
+                "diploma-document" => "nullable|required_if:last-qualification,Diploma in a Relevant Field|max:300",
+            ],
+            [
+                "last-qualification.required" =>
+                    "Please select your last qualification",
+                "class-tenth-board.required" =>
+                    "Please enter your 10th board / council / university",
+                "class-tenth-percentage.required" =>
+                    "Please enter your 10th percentage",
+                "class-tenth-percentage.numeric" =>
+                    "Percentage should be a number",
+                "class-tenth-percentage.min" =>
+                    "Percentage cannot be less than 0",
+                "class-tenth-percentage.max" =>
+                    "Percentage cannot be more than 100",
+                "class-tenth-document.max" =>
+                    "File size should not be greater than 300KB",
+                "class-tenth-document.required" =>
+                    "Please upload class 10th document",
+                "class-twelveth-board.required_if" =>
+                    "Please enter your 12th board / council / university",
+                "class-twelveth-percentage.required_if" =>
+                    "Please enter your 12th percentage",
+                "class-twelveth-percentage.numeric" =>
+                    "Percentage should be a number",
+                "class-twelveth-percentage.min" =>
+                    "Percentage cannot be less than 0",
+                "class-twelveth-percentage.max" =>
+                    "Percentage cannot be more than 100",
+                "class-twelveth-document.required_if" =>
+                    "Please upload class 12th document",
+                "class-twelveth-document.max" =>
+                    "File size should not be greater than 300KB for 12th document",
+                "diploma-board.required_if" =>
+                    "Please enter your diploma board / council / university",
+                "diploma-percentage.required_if" =>
+                    "Please enter your diploma percentage",
+                "diploma-percentage.numeric" =>
+                    "Percentage should be a number",
+                "diploma-percentage.min" =>
+                    "Percentage cannot be less than 0",
+                "diploma-percentage.max" =>
+                    "Percentage cannot be more than 100",
+                "diploma-document.required_if" =>
+                    "Please upload diploma document",
+                "diploma-document.max" =>
+                    "File size should not be greater than 300KB for diploma document",
+            ],
+        );
+
+        $applicationNo = session("applicationo");
+
+        if (!$applicationNo) {
+            return back()->with(
+                "error",
+                "Please submit the personal details first!",
+            );
+        }
+
+        $onlineApplication = OnlineApplication::where('online_applicant_applicstion_no', $applicationNo)->first();
+
+        if (!$onlineApplication) {
+            return back()->with("error", "Application not found.");
+        }
+
+        $course = \App\Models\CreateCourse::where('academic_course_name', $onlineApplication->online_applicant_chcourse)->first();
+
+        if ($course && $course->choose_eligibility) {
+            $qualificationHierarchy = [
+                '10th Plus or Equivalent' => 1,
+                '12th Plus or Equivalent' => 2,
+                'Diploma in a Relevant Field' => 3,
+            ];
+
+            $studentQualification = $request->input('last-qualification');
+            $requiredEligibility = $course->choose_eligibility;
+
+            $studentLevel = $qualificationHierarchy[$studentQualification] ?? 0;
+            $requiredLevel = $qualificationHierarchy[$requiredEligibility] ?? 0;
+
+            if ($studentLevel < $requiredLevel) {
+                return back()
+                    ->with('error', "Your qualification ($studentQualification) does not meet the minimum eligibility requirement ($requiredEligibility) for this course.")
+                    ->withInput();
+            }
+        }
+
+        $matchData = [
+            "application_no" => $applicationNo,
+            "last_qualification" => $request->input("last-qualification"),
+            "class_tenth_board_council" => $request->input("class-tenth-board"),
+            "class_tenth_percentage" => $request->input("class-tenth-percentage"),
+            "class_twelveth_board_council" => $request->input("class-twelveth-board"),
+            "class_twelveth_percentage" => $request->input("class-twelveth-percentage"),
+            "diploma_board_council" => $request->input("diploma-board"),
+            "diploma_percentage" => $request->input("diploma-percentage"),
+        ];
+
+        if ($request->hasFile("class-tenth-document")) {
+            $matchData["class_tenth"] = $request
+                ->file("class-tenth-document")
+                ->store("studentdetails", "public");
+        }
+        if ($request->hasFile("class-twelveth-document")) {
+            $matchData["class_twelveth"] = $request
+                ->file("class-twelveth-document")
+                ->store("studentdetails", "public");
+        }
+        if ($request->hasFile("diploma-document")) {
+            $matchData["diploma"] = $request
+                ->file("diploma-document")
+                ->store("studentdetails", "public");
+        }
+
+        $result = AdmissionAcademicDetails::create($matchData);
+        session()->forget("applicationo");
+
+        return back()
+            ->with(
+                "success",
+                "Academic details saved successfully. Now you can check your application status.",
+            )
+            ->with("new-applicationno", $result->application_no);
+    }
+
+    public function generateAdmissionPDF($application)
+    {
+        $logoPath = public_path("assets/images/logo.png");
+        $logoBase64 = file_exists($logoPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath)) : null;
+
+        $photoBase64 = null;
+        if ($application->online_applicant_profile) {
+            $photoFullPath = Storage::disk('public')->path($application->online_applicant_profile);
+            if (file_exists($photoFullPath)) {
+                $ext = pathinfo($photoFullPath, PATHINFO_EXTENSION);
+                $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : $ext;
+                $photoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($photoFullPath));
+            }
+        }
+
+        $signatureBase64 = null;
+        if ($application->online_applicant_signature) {
+            $sigFullPath = Storage::disk('public')->path($application->online_applicant_signature);
+            if (file_exists($sigFullPath)) {
+                $ext = pathinfo($sigFullPath, PATHINFO_EXTENSION);
+                $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : $ext;
+                $signatureBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($sigFullPath));
+            }
+        }
+
+        $academicDetails = \App\Models\AdmissionAcademicDetails::where('application_no', $application->online_applicant_applicstion_no)->first();
+
+        $courseDetails = null;
+        if ($application->online_applicant_chcourse) {
+            $courseDetails = CreateCourse::where('academic_course_name', $application->online_applicant_chcourse)->first();
+        }
+
+        $data = [
+            "application" => $application,
+            "logoBase64" => $logoBase64,
+            "photoBase64" => $photoBase64,
+            "signatureBase64" => $signatureBase64,
+            "academicDetails" => $academicDetails,
+            "courseDetails" => $courseDetails,
+            "currentDate" => date('d-m-Y'),
+        ];
+
+        $pdf = Pdf::loadView("studentsupport.admission-form-pdf", $data);
+        $pdf->setPaper("A4", "portrait");
+
+        $filename =
+            "admission-form-" .
+            $application->online_applicant_applicstion_no .
+            ".pdf";
+        $path = "studentdetails/pdfs/" . $filename;
+
+        Storage::disk("public")->put($path, $pdf->output());
+
+        $application->update(["admission_pdf" => $path]);
+
+        return $path;
+    }
+
+    public function downloadAdmissionPDF($applicationNo)
+    {
+        $application = OnlineApplication::where(
+            "online_applicant_applicstion_no",
+            $applicationNo,
+        )->first();
+
+        if (!$application) {
+            return back()->with(
+                "error",
+                "No application found with this number.",
+            );
+        }
+
+        if (!$application->admission_pdf) {
+            $this->generateAdmissionPDF($application);
+        }
+
+        $pdfPath = Storage::disk('public')->path($application->admission_pdf);
+
+        if (!file_exists($pdfPath)) {
+            return back()->with(
+                "error",
+                "Unable to generate PDF. Please try again.",
+            );
+        }
+
+        return response()->download(
+            $pdfPath,
+            "admission-form-" . $applicationNo . ".pdf",
+        );
+    }
+
+    public function AdmissionStatusCheck(Request $request)
+    {
+        $request->validate(
+            [
+                "student-application-no" => "required|digits:10|integer",
+                "student-dob" => "required|date",
+                "applicant-institute" => "required|string",
+            ],
+            [
+                "student-application-no.required" =>
+                    "Please enter your application number",
+                "student-application-no.digits" =>
+                    "Application number should be 10 digits",
+                "student-application-no.integer" =>
+                    "Application number should be integer",
+                "student-dob.required" => "Please enter your date of birth",
+                "student-dob.date" => "Invalid date of birth",
+                "applicant-institute.required" =>
+                    "Please select your institute",
+            ],
+        );
+
+        $institute = AddInstitute::where(
+            "institute_name",
+            $request["applicant-institute"],
+        )->first();
+        $statusdata = $institute
+            ? $institute
+                ->onlineApplications()
+                ->where(
+                    "online_applicant_applicstion_no",
+                    $request["student-application-no"],
+                )
+                ->where("online_applicant_dob", $request["student-dob"])
+                ->first()
+            : null;
+
+        if (!$statusdata) {
+            return back()->with(
+                "error",
+                "No application found with the provided details.",
+            );
+        }
+
+        if ($statusdata->status === "reject") {
+            return back()
+                ->with("rejected", "Application rejected.")
+                ->with("dueto", $statusdata->rejected_reason);
+        }
+
+        if ($statusdata->status === "approved") {
+            return back()->with(
+                "approved",
+                "Congratulations! Your application is approved.",
+            );
+        }
+
+        return back()->with("pending", "Your application is pending.");
+    }
+}

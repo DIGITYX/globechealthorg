@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syllabus {{ $course ? '- ' . $course : '' }}{{ $subject ? '- ' . $subject : '' }}</title>
+    <style>
+        @page { margin: 10mm; }
+        body {
+            font-family: 'DejaVu Sans', sans-serif;
+            font-size: 9px;
+            color: #2d2d2d;
+            line-height: 1.5;
+        }
+
+        /* ── Watermark ── */
+        .watermark {
+            position: fixed;
+            top: 180px;
+            left: 120px;
+            opacity: 0.15;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .watermark img {
+            width: 400px;
+            height: auto;
+        }
+
+        /* ── Header ── */
+        .header {
+            text-align: center;
+            border-bottom: 3px double #7a0202;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+        }
+        .header-logo {
+            margin-bottom: 6px;
+        }
+        .header-logo img {
+            max-height: 60px;
+            width: auto;
+        }
+        .header .org-name {
+            color: #7a0202;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 2px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .header .doc-title {
+            font-size: 14px;
+            color: #444;
+            margin: 6px 0 0 0;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .header .doc-ref {
+            font-size: 8px;
+            color: #999;
+            margin: 2px 0 0 0;
+        }
+        .header .sub-info {
+            margin: 6px 0 0 0;
+            font-size: 10px;
+            color: #666;
+        }
+        .header .sub-info span {
+            display: inline-block;
+            margin: 0 10px;
+        }
+        .header .sub-info strong {
+            color: #333;
+        }
+
+        /* ── Meta bar ── */
+        .meta-bar {
+            background-color: #ffcbc8;
+            background: linear-gradient(to bottom, #ffdcd9, #ffcbc8);
+            padding: 7px 12px;
+            margin-bottom: 14px;
+            border-radius: 4px;
+            font-size: 9px;
+            color: #5a0101;
+            border-left: 3px solid #7a0202;
+        }
+        .meta-bar strong {
+            font-weight: 700;
+        }
+
+        /* ── Course block ── */
+        .course-block {
+            margin-bottom: 16px;
+            page-break-inside: avoid;
+        }
+        .course-title {
+            background-color: #7a0202;
+            background: linear-gradient(to bottom, #a30505, #7a0202);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 6px 12px;
+            margin: 0 0 6px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 4px 4px 0 0;
+        }
+        .semester-block {
+            margin-bottom: 10px;
+        }
+        .semester-label {
+            font-size: 9px;
+            font-weight: 700;
+            color: #7a0202;
+            padding: 4px 10px;
+            margin: 0 0 4px 0;
+            border-left: 4px solid #7a0202;
+            background: #f8f0f0;
+        }
+
+        /* ── Table ── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 4px;
+        }
+        table thead th {
+            background: #7a0202;
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 6px 5px;
+            font-size: 7.5px;
+            text-align: center;
+            border: 1px solid #6a0101;
+        }
+        table tbody td {
+            padding: 5px 6px;
+            border: 1px solid #ddd;
+            text-align: center;
+            font-size: 8px;
+            vertical-align: middle;
+        }
+        /* Alternating row colors */
+        table tbody tr:nth-child(even) {
+            background-color: #f7f2f2;
+        }
+        table tbody tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+        .col-subject {
+            text-align: left;
+            font-weight: 600;
+            color: #2a2a2a;
+        }
+        .col-marks {
+            font-weight: 600;
+            color: #5a0101;
+        }
+
+        /* ── Topic content below table ── */
+        .topic-section {
+            margin: 2px 0 10px 0;
+            page-break-inside: avoid;
+        }
+        .topic-subject-label {
+            font-size: 8px;
+            font-weight: 700;
+            color: #7a0202;
+            padding: 3px 8px;
+            background: #f5ecec;
+            border-left: 3px solid #7a0202;
+            margin: 0;
+        }
+        .topic-content {
+            padding: 6px 10px;
+            background: #fcfafa;
+            border: 1px solid #eee;
+            border-top: none;
+            font-size: 7.5px;
+            line-height: 1.8;
+            color: #444;
+        }
+        .topic-content p {
+            margin: 2px 0;
+        }
+        .topic-content ul, .topic-content ol {
+            margin: 2px 0;
+            padding-left: 14px;
+        }
+        .topic-content li {
+            margin: 1px 0;
+        }
+
+        /* ── Single subject content box ── */
+        .topic-box {
+            padding: 12px 14px;
+            background: #f9f9f9;
+            border: 1px solid #e0dcdc;
+            border-left: 4px solid #7a0202;
+            border-radius: 4px;
+            line-height: 2;
+            font-size: 10px;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            font-size: 7px;
+            color: #aaa;
+            border-top: 1px solid #ddd;
+            padding-top: 6px;
+            margin-top: 16px;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+    @if(!empty($logoBase64))
+    <div class="watermark">
+        <img src="{{ $logoBase64 }}" alt="watermark">
+    </div>
+    @endif
+
+    <div class="header">
+        @if(!empty($logoBase64))
+        <div class="header-logo">
+            <img src="{{ $logoBase64 }}" alt="Institute Logo">
+        </div>
+        @endif
+        <p class="org-name">Global Health &amp; Education</p>
+        <p class="doc-title">
+            @if($subject)
+                Syllabus — {{ $subject }}
+            @else
+                Course Syllabus
+            @endif
+        </p>
+        <p class="doc-ref">Curriculum &amp; Academic Planning Document</p>
+        <p class="sub-info">
+            @if($department)<span><strong>Department:</strong> {{ $department }}</span>@endif
+            @if($course)<span><strong>Course:</strong> {{ $course }}</span>@endif
+        </p>
+    </div>
+
+    @if(!$subject)
+        {{-- Full syllabus view grouped by course and semester --}}
+        @php
+            $groupedByCourse = $syllabuses->groupBy('course');
+        @endphp
+
+        @forelse($groupedByCourse as $courseName => $courseSyllabuses)
+            <div class="course-block">
+                <div class="course-title">{{ $courseName }}</div>
+                @php
+                    $groupedBySemester = $courseSyllabuses->groupBy(function($item) {
+                        return $item->semester ?: $item->year ?: 'General';
+                    });
+                @endphp
+                @foreach($groupedBySemester as $semester => $subjects)
+                    <div class="semester-block">
+                        <div class="semester-label">{{ $semester }}</div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width:4%;">#</th>
+                                    <th style="width:34%;">Subject</th>
+                                    <th style="width:15%;">Th. Marks</th>
+                                    <th style="width:15%;">Th. Hrs</th>
+                                    <th style="width:16%;">Pr. Marks</th>
+                                    <th style="width:16%;">Pr. Hrs</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($subjects as $index => $subj)
+                                <tr>
+                                    <td>{{ $index + 1 }}</td>
+                                    <td class="col-subject">{{ $subj->subject_name }}</td>
+                                    <td class="col-marks">{{ $subj->theory_max_marks }}</td>
+                                    <td>{{ $subj->theory_max_hours }}</td>
+                                    <td class="col-marks">{{ $subj->practical_max_marks }}</td>
+                                    <td>{{ $subj->practical_max_hours }}</td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+
+                        {{-- Topic content displayed below the table --}}
+                        @foreach($subjects as $subj)
+                            @if($subj->topic && trim(strip_tags($subj->topic)))
+                            <div class="topic-section">
+                                <div class="topic-subject-label">{{ $subj->subject_name }} — Topic / Syllabus Content</div>
+                                <div class="topic-content">
+                                    {!! $subj->topic !!}
+                                </div>
+                            </div>
+                            @endif
+                        @endforeach
+                    </div>
+                @endforeach
+            </div>
+        @empty
+            <p style="text-align:center; color:#999; padding:30px 0;">
+                <em>No syllabus data found.</em>
+            </p>
+        @endforelse
+    @else
+        {{-- Single subject view --}}
+        @php
+            $single = $syllabuses->first();
+        @endphp
+        @if($single)
+            <div class="meta-bar">
+                <strong>Subject:</strong> {{ $single->subject_name }} &nbsp;|&nbsp;
+                <strong>Semester:</strong> {{ $single->semester ?: $single->year ?: 'General' }} &nbsp;|&nbsp;
+                <strong>Theory:</strong> {{ $single->theory_max_marks }} marks / {{ $single->theory_max_hours }} hrs &nbsp;|&nbsp;
+                <strong>Practical:</strong> {{ $single->practical_max_marks }} marks / {{ $single->practical_max_hours }} hrs
+            </div>
+
+            @if($single->topic && trim(strip_tags($single->topic)))
+                <div class="topic-box">
+                    {!! $single->topic !!}
+                </div>
+            @else
+                <p style="text-align:center; color:#999; padding:20px 0;">
+                    <em>No topic/content details available for this subject.</em>
+                </p>
+            @endif
+        @endif
+    @endif
+
+    </body>
+</html>

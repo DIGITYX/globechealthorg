@@ -1,0 +1,5995 @@
+<x-DefaultLayout subheading="Institute Dashboard">
+
+
+
+    <main class="w-100">
+
+
+
+        <div class="row w-100 m-0 p-0" style="min-height:100vh;">
+
+
+
+            <div class="col-md-2 shadow pt-4 d-flex flex-column" style="min-height:100vh; position:sticky; top:0; height:100vh; overflow-y:auto;">
+
+
+
+                <div class="d-flex flex-column align-items-center mb-3 px-2">
+
+
+
+                    @if($instituteDocuments->institute_logo)
+
+
+
+                        <img src="{{ asset('storage/' . $instituteDocuments->institute_logo) }}" alt="logo" class="rounded-circle mb-2" style="height:9vh; width:9vh; object-fit:cover;">
+
+
+
+                    @else
+
+
+
+                        <img src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="logo" class="rounded-circle mb-2" style="height:9vh; width:9vh;">
+
+
+
+                    @endif
+
+
+
+                    <h6 class="fze main-font text-capitalize mb-0 fw-semibold text-center" style="font-size:1.5vh;">{{ $instituteDocuments->institute_name }}</h6>
+                    <small class="fze main-font text-muted text-center d-block" style="font-size:1.5vh; line-height:1.2;">Code: {{ $instituteDocuments->institute_code }}</small>
+
+
+
+                    
+
+
+
+                    <!-- Renewal Status Card -->
+
+
+
+                    @if($renewalDaysRemaining !== null)
+
+
+
+                        <div class="mt-3 px-2 w-100">
+
+
+
+                            <div class="card border-0 text-center shadow-sm" style="background-color: #FFF9F9; border-left: 4px solid #7a0202 !important; cursor: pointer;" onclick="document.getElementById('v-pills-renewal-tab').click();">
+
+
+
+                                <div class="card-body py-2 px-2">
+
+
+
+                                    @if($renewalDaysRemaining > 30)
+
+
+
+                                        <small class="main-font font-500" style="color: #7a0202; font-size: 0.72rem;">
+
+
+
+                                            <i class="bi bi-arrow-repeat me-1"></i>{{ $renewalDaysRemaining }} days left
+
+
+
+                                        </small>
+
+
+
+                                    @elseif($renewalDaysRemaining > 0)
+
+
+
+                                        <small class="main-font font-500" style="color: #F59B29; font-size: 0.72rem;">
+
+
+
+                                            <i class="bi bi-exclamation-triangle me-1"></i>{{ $renewalDaysRemaining }} days left
+
+
+
+                                        </small>
+
+
+
+                                    @else
+
+
+
+                                        <small class="main-font font-500 text-danger" style="font-size: 0.72rem;">
+
+
+
+                                            <i class="bi bi-x-circle me-1"></i>Expired
+
+
+
+                                        </small>
+
+
+
+                                    @endif
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    @endif
+
+
+
+                </div>
+
+
+
+                <div class="nav flex-column nav-pills px-4" id="v-pills-tab" role="tablist" aria-orientation="vertical" data-expired="{{ $isExpired ? 'true' : 'false' }}">
+
+
+
+                    <button class="nav-link font-500 active text-capitalize main-font fze" id="v-pills-dashboard-tab" data-bs-toggle="pill" data-bs-target="#v-pills-dashboard" type="button" role="tab" aria-controls="v-pills-dashboard" aria-selected="true">dashboard</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students" type="button" role="tab" aria-controls="v-pills-new-students" aria-selected="false">new student admission</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-applications-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-applications" type="button" role="tab" aria-controls="v-pills-student-applications" aria-selected="false">student applications</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students-marks-entry-view" type="button" role="tab" aria-controls="v-pills-new-students-marks-entry-view" aria-selected="false">marks entry</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-marksheet-review-tab" data-bs-toggle="pill" data-bs-target="#v-pills-marksheet-review" type="button" role="tab" aria-controls="v-pills-marksheet-review" aria-selected="false">marksheet review</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-download-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students-download-view" type="button" role="tab" aria-controls="v-pills-new-students-download-view" aria-selected="false">Result</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-site-old-student-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-site-old-students-view" type="button" role="tab" aria-controls="v-pills-old-site-old-students-view" aria-selected="false">old site old student view</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-admission-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-admisiion-view" type="button" role="tab" aria-controls="v-pills-old-students-admisiion-view" aria-selected="false">old students admission</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-marks-entry-table-view" type="button" role="tab" aria-controls="v-pills-old-students-marks-entry-table-view" aria-selected="false">old students marks entry</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-passout-students-tab" data-bs-toggle="pill" data-bs-target="#v-pills-passout-students-view" type="button" role="tab" aria-controls="v-pills-passout-students-view" aria-selected="false">passout students</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-wallet-tab" data-bs-toggle="pill" data-bs-target="#v-pills-wallet-view" type="button" role="tab" aria-controls="v-pills-wallet-view" aria-selected="false">wallet</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-renewal-tab" data-bs-toggle="pill" data-bs-target="#v-pills-renewal-view" type="button" role="tab" aria-controls="v-pills-renewal-view" aria-selected="false"><i class="bi bi-arrow-repeat me-1"></i>renewal</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-institute-syllabus-tab" data-bs-toggle="pill" data-bs-target="#v-pills-institute-syllabus-view" type="button" role="tab" aria-controls="v-pills-institute-syllabus-view" aria-selected="false"><i class="bi bi-journal-text me-1"></i>syllabus</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-center-fee-tab" data-bs-toggle="pill" data-bs-target="#v-pills-center-fee-view" type="button" role="tab" aria-controls="v-pills-center-fee-view" aria-selected="false"><i class="bi bi-currency-rupee me-1"></i>center fee</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-institute-datesheet-tab" data-bs-toggle="pill" data-bs-target="#v-pills-institute-datesheet-view" type="button" role="tab" aria-controls="v-pills-institute-datesheet-view" aria-selected="false"><i class="bi bi-calendar2-week me-1"></i>datesheet</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-admit-card-tab" data-bs-toggle="pill" data-bs-target="#v-pills-admit-card-view" type="button" role="tab" aria-controls="v-pills-admit-card-view" aria-selected="false"><i class="bi bi-person-vcard me-1"></i>admit card</button>
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-id-card-tab" data-bs-toggle="pill" data-bs-target="#v-pills-id-card-view" type="button" role="tab" aria-controls="v-pills-id-card-view" aria-selected="false"><i class="bi bi-person-badge me-1"></i>id card</button>
+
+
+
+                    <button class="nav-link d-none" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile-view" type="button" role="tab" aria-controls="v-pills-profile-view"></button>
+
+
+
+                </div>
+
+
+
+                <div class="mt-auto px-4 pb-4 pt-5">
+
+
+
+                    <a href="{{ route('center-logout') }}" class="btn btn-outline-danger w-100 fze text-capitalize shadow-none"><i class="bi bi-box-arrow-right me-2"></i>logout</a>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+            <div class="col-md-10 p-0">
+
+
+
+                <nav class="navbar navbar-expand-lg bg-white shadow sticky-top">
+
+
+
+                    <div class="container-fluid">
+
+
+
+                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+
+
+
+                            <li class="nav-item">
+
+
+
+                                <div class="btn-group">
+
+
+
+                                    <button class="btn border-0 shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+
+
+
+                                        @if($instituteDocuments->institute_logo)
+
+
+
+                                            <img src="{{ asset('storage/' . $instituteDocuments->institute_logo) }}" alt="logo" style="height:5vh; width:5vh; object-fit:cover;" class="rounded-circle shadow-sm">
+
+
+
+                                        @else
+
+
+
+                                            <img src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="logo" style="height:5vh; width:5vh;" class="rounded-circle shadow-sm">
+
+
+
+                                        @endif
+
+
+
+                                    </button>
+
+
+
+                                    <ul class="dropdown-menu border-0 shadow-sm no-radius dropdown-menu-lg-end mt-2">
+
+
+
+                                        <li><a class="dropdown-item text-capitalize main-font" id="header-profile-dropdown" href="#"><i class="bi bi-person me-2"></i>profile</a></li>
+
+
+
+                                        <li><a class="dropdown-item text-capitalize main-font" id="header-password-dropdown" href="#"><i class="bi bi-lock me-2"></i>change password</a></li>
+
+
+
+                                        <li><a class="dropdown-item text-capitalize main-font" id="header-logo-dropdown" href="#"><i class="bi bi-image me-2"></i>update logo</a></li>
+
+
+
+                                        <li><hr class="dropdown-divider"></li>
+
+
+
+                                        <li><a class="dropdown-item text-capitalize main-font text-danger" href="{{ route('center-logout') }}"><i class="bi bi-box-arrow-right me-2"></i>logout</a></li>
+
+
+
+                                    </ul>
+
+
+
+                                </div>
+
+
+
+                            </li>
+
+
+
+                        </ul>
+
+
+
+                    </div>
+
+
+
+                </nav>
+
+
+
+                @if($isExpired)
+
+
+
+                <div class="alert alert-danger fze main-font rounded-0 mx-3 mt-3 mb-0 py-3 border-0 text-center" role="alert">
+
+
+
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+
+
+                    <strong>Account Expired!</strong> Your institute account has expired.
+
+
+
+                    Only <strong>Wallet</strong> and <strong>Renewal</strong> features are available.
+
+
+
+                    Please visit the <a href="#" onclick="event.preventDefault(); document.getElementById('v-pills-renewal-tab').click();" class="alert-link fw-bold">Renewal</a> section to submit a renewal request.
+
+
+
+                </div>
+
+
+
+                @endif
+
+
+
+                <div class="tab-content p-3" style="min-height:92vh;">
+
+
+
+                    <div class="tab-pane fade show active" id="v-pills-dashboard" role="tabpanel" aria-labelledby="v-pills-dashboard-tab" tabindex="0">
+
+
+
+                        <div class="container-fluid py-3">
+
+
+
+                            <h4 class="main-font fze-4 fw-bold mb-3">Welcome, {{ $instituteDocuments->institute_name }}</h4>
+
+
+
+                            <div class="row mb-4">
+
+
+
+                                <div class="col-md-6">
+
+
+
+                                    <div class="card border-0 shadow">
+
+
+
+                                        <div class="card-body text-center py-4">
+
+
+
+                                            <i class="bi bi-wallet2" style="font-size:2rem; color:#7a0202;"></i>
+
+
+
+                                            <h6 class="fze main-font text-capitalize text-muted mt-2">wallet balance</h6>
+
+
+
+                                            <h2 class="fw-bold main-font mb-0" id="dashboard-wallet-balance" style="color:#7a0202;">--</h2>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div class="col-md-6">
+
+
+
+                                    <div class="card border-0 shadow">
+
+
+
+                                        <div class="card-body py-4">
+
+
+
+                                            <div class="d-flex justify-content-around">
+
+
+
+                                                <div class="text-center">
+
+
+
+                                                    <h6 class="fze main-font text-capitalize text-muted">students</h6>
+
+
+
+                                                    <h4 class="fw-bold main-font mb-0 text-primary">{{ $instituteStudents->count() }}</h4>
+
+
+
+                                                </div>
+
+
+
+                                                <div class="vr"></div>
+
+
+
+                                                <div class="text-center">
+
+
+
+                                                    <h6 class="fze main-font text-capitalize text-muted">old students</h6>
+
+
+
+                                                    <h4 class="fw-bold main-font mb-0 text-success">{{ count($oldstudents) }}</h4>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                            <div class="card border-0 shadow">
+
+
+
+                                <div class="card-body">
+
+
+
+                                    <h5 class="main-font fw-bold fze mb-3 text-capitalize" style="color:#7a0202;">student lookup</h5>
+
+
+
+                                    <div id="student-lookup-result" class="mb-2"></div>
+
+
+
+                                    <div class="row g-2">
+
+
+
+                                        <div class="col-md-8">
+
+
+
+                                            <input type="text" class="form-control main-font fze shadow-none" id="student-lookup-input" placeholder="Enter Enrollment or Application Number">
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-4">
+
+
+
+                                            <button class="btn web-btn-2 w-100 fze" id="student-lookup-btn">Search</button>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                    <div id="student-lookup-details" class="mt-3" style="display:none;"></div>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    <div class="tab-pane fade" id="v-pills-new-students" role="tabpanel" aria-labelledby="v-pills-new-students-tab" tabindex="0">
+
+
+
+                        <div class="online-application-view-data">
+
+
+
+                            <div class="container-fluid py-3">
+
+
+
+                                <div class="card shadow border-0 w-100">
+
+
+
+                                    <div class="card-body">
+
+
+
+                                        <div class="row h-100">
+
+
+
+                                            <div class="col-md-3 pt-3">
+
+
+
+                                                <div class="d-flex justify-content-center align-items-center pt-2">
+
+
+
+                                                    <img src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="web-site-logo" style="width: 10vh; height: 10vh;">
+
+
+
+                                                </div>
+
+
+
+                                                <h5 class="text-uppercase fze-2 fw-bold main-font text-center mt-3">student application</h5>
+
+
+
+                                                <ul class="list-group mt-5 px-3">
+
+
+
+                                                    <li class="list-group-item text-capitalize personal-details-li border-0 student-application-list rounded-2 mb-2">
+
+
+
+                                                        <div class="d-flex justify-content-between align-items-center">
+
+
+
+                                                            <p class="main-font font-500 fze">personal details</p>
+
+
+
+                                                            <i class="bi bi-plus main-font fze font-500"></i>
+
+
+
+                                                        </div>
+
+
+
+                                                    </li>
+
+
+
+                                                    <li class="list-group-item text-capitalize border-0 academic-details-li rounded-2 mb-2 bg-transparent">
+
+
+
+                                                        <div class="d-flex justify-content-between align-items-center">
+
+
+
+                                                            <p class="main-font font-500 fze">academic details</p>
+
+
+
+                                                            <i class="bi bi-plus main-font fze font-500"></i>
+
+
+
+                                                        </div>
+
+
+
+                                                    </li>
+
+
+
+                                                    
+
+
+
+                                                </ul>
+
+
+
+                                            </div>
+
+
+
+                                            <div class="col-md-9 ps-2">
+
+
+
+                                                <div class="personal-details-form">
+
+
+
+                                                    <form id="personal-details-form-show" enctype="multipart/form-data" class="pt-2">
+
+
+
+                                                        @csrf
+
+
+
+                                                        <div class="row">
+
+
+
+                                                            <div class="personal-details-form-show-result"></div>
+
+
+
+                                                            <div class="col-md-6 pe-1">
+
+
+
+                                                                <label for="applicant-first-name" class="form-label text-capitalize main-font fze mb-0">first name</label>
+
+
+
+                                                                <input type="text" class="form-control shadow-none main-font fze" id="applicant-first-name" name="applicant-first-name" placeholder="Enter First Name">
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1">
+
+
+
+                                                                <label for="applicant-last-name" class="form-label text-capitalize main-font fze mb-0">last name</label>
+
+
+
+                                                                <input type="text" class="form-control shadow-none main-font fze" id="applicant-last-name" name="applicant-last-name" placeholder="Enter Last Name">
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 pe-1">
+
+
+
+                                                                <label for="applicant-father-name" class="form-label text-capitalize main-font fze mb-0">father's name</label>
+
+
+
+                                                                <input type="text" class="form-control shadow-none main-font fze" id="applicant-father-name" name="applicant-father-name" placeholder="Enter Father's Name">
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1">
+
+
+
+                                                                <label for="applicant-mother-name" class="form-label text-capitalize main-font fze mb-0">mother's name</label>
+
+
+
+                                                                <input type="text" class="form-control shadow-none main-font fze" id="applicant-mother-name" name="applicant-mother-name" placeholder="Enter Mother's Name">
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1">
+
+
+
+                                                                <label for="applicant-mobile-no" class="form-label text-capitalize main-font fze mb-0">mobile no.</label>
+
+
+
+                                                                <input type="number" class="form-control shadow-none main-font fze" id="applicant-mobile-no" name="applicant-mobile-no" placeholder="Enter Mobile No.">
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1">
+
+
+
+                                                                <label for="applicant-email-id" class="form-label text-capitalize main-font fze mb-0">email id</label>
+
+
+
+                                                                <input type="email" class="form-control shadow-none main-font fze" id="applicant-email-id" name="applicant-email-id" placeholder="Enter Email Id">
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1">
+
+
+
+                                                                <input type="number" class="form-control shadow-none main-font fze" id="applicant-aadhaar-no" name="applicant-aadhaar-no" placeholder="Enter Aadhaar Number">
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1">
+
+
+
+                                                                <select id="applicant-caste" name="applicant-caste" class="form-select shadow-none main-font fze">
+
+
+
+                                                                    <option value="" class="main-font fze text-capitalize">Choose Category</option>
+
+
+
+                                                                    <option value="Unreversed" class="main-font fze">Unreversed</option>
+
+
+
+                                                                    <option value="SC" class="main-font fze">SC</option>
+
+
+
+                                                                    <option value="ST" class="main-font fze">ST</option>
+
+
+
+                                                                    <option value="OBC" class="main-font fze">OBC</option>
+
+
+
+                                                                    <option value="Economically Weaker Section" class="main-font fze">Economically Weaker Section</option>
+
+
+
+                                                                </select>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1 my-2">
+
+
+
+                                                                <select id="applicant-gender" name="applicant-gender" class="form-select shadow-none main-font fze">
+
+
+
+                                                                    <option value="" class="main-font fze text-capitalize">Choose Gender</option>
+
+
+
+                                                                    <option value="Male" class="main-font fze">Male</option>
+
+
+
+                                                                    <option value="Female" class="main-font fze">Female</option>
+
+
+
+                                                                    <option value="Others" class="main-font fze">Others</option>
+
+
+
+                                                                </select>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1 my-2">
+
+
+
+                                                                <select id="applicant-religion" name="applicant-religion" class="form-select shadow-none main-font fze">
+
+
+
+                                                                    <option value="" class="main-font fze text-capitalize">Choose Religion</option>
+
+
+
+                                                                    <option value="Hindu" class="main-font fze">Hindu</option>
+
+
+
+                                                                    <option value="Muslim" class="main-font fze">Muslim</option>
+
+
+
+                                                                    <option value="Chirstan" class="main-font fze">Chirstan</option>
+
+
+
+                                                                    <option value="Sikh" class="main-font fze">Sikh</option>
+
+
+
+                                                                    <option value="Jain" class="main-font fze">Jain</option>
+
+
+
+                                                                    <option value="Buddhist" class="main-font fze">Buddhist</option>
+
+
+
+                                                                    <option value="Parsi" class="main-font fze">Parsi</option>
+
+
+
+                                                                    <option value="Jews" class="main-font fze">Jews</option>
+
+
+
+                                                                    <option value="Others" class="main-font fze">Others</option>
+
+
+
+                                                                </select>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1 mb-2">
+
+
+
+                                                                <select id="applicant-physicallychallenged" name="applicant-physicallychallenged" class="form-select shadow-none main-font fze">
+
+
+
+                                                                    <option value="" class="main-font fze text-capitalize">Physically Challenged?</option>
+
+
+
+                                                                    <option value="Yes" class="main-font fze">Yes</option>
+
+
+
+                                                                    <option value="No" class="main-font fze">No</option>
+
+
+
+                                                                </select>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1 mb-2">
+
+
+
+                                                                <select id="applicant-blood-grp" name="applicant-blood-grp" class="form-select shadow-none main-font fze">
+
+
+
+                                                                    <option value="" class="main-font fze text-capitalize">Choose Blood Group</option>
+
+
+
+                                                                    <option value="A+" class="main-font fze">A+</option>
+
+
+
+                                                                    <option value="A-" class="main-font fze">A-</option>
+
+
+
+                                                                    <option value="B+" class="main-font fze">B+</option>
+
+
+
+                                                                    <option value="B-" class="main-font fze">B-</option>
+
+
+
+                                                                    <option value="AB+" class="main-font fze">AB+</option>
+
+
+
+                                                                    <option value="AB-" class="main-font fze">AB-</option>
+
+
+
+                                                                    <option value="O+" class="main-font fze">O+</option>
+
+
+
+                                                                    <option value="O-" class="main-font fze">O-</option>
+
+
+
+                                                                </select>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1">
+
+
+
+                                                                <select id="applicant-course-department" name="applicant-course-department" class="form-select shadow-none main-font fze">
+
+
+
+                                                                    <option value="" class="main-font fze text-capitalize">Choose Department</option>
+
+
+
+                                                                    @forelse($allDepartments as $department)
+
+
+
+                                                                    <option value="{{ $department->academic_department_name }}" class="text-capitalize main-font fze">{{ $department->academic_department_name }}</option>
+
+
+
+                                                                    @empty
+
+
+
+                                                                    <option value="" class="text-capitalize main-font fze">no department found</option>
+
+
+
+                                                                    @endforelse
+
+
+
+                                                                </select>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1">
+
+
+
+                                                                <select id="applicant-course" name="applicant-course" class="form-select shadow-none main-font fze">
+
+
+
+                                                                    <option value="" class="main-font fze text-capitalize">Choose Department First</option>
+
+
+
+                                                                </select>
+
+
+
+                                                                <small class="fze main-font text-muted" id="course-fees-display" style="display:none;"></small>
+
+
+
+                                                            </div>                                                            <div class="col-md-6 ps-1">
+
+
+
+                                                                <select id="applicant-session" name="applicant-session" class="form-select shadow-none main-font fze">
+
+
+
+                                                                    <option value="" class="main-font fze text-capitalize">Choose Session</option>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@forelse($allSessions as $session)
+
+
+
+                                                                         <option value="{{ $session->session_name }}" class="main-font fze text-capitalize">{{ $session->session_name }}</option>
+
+
+
+                                                                         @empty
+
+
+
+                                                                         <option value="" class="main-font fze text-capitalize">No active sessions found</option>
+
+
+
+                                                                         @endforelse
+
+
+
+                                                                </select>
+
+
+
+                                                                {{-- Live fee preview badge — updates when course + session are both selected --}}
+
+
+
+                                                                <div id="inst-fee-preview" class="mt-2" style="display:none;">
+
+
+
+                                                                    <div class="alert mb-0 py-2 px-3 fze main-font" id="inst-fee-preview-alert" role="alert">
+
+
+
+                                                                        <i class="bi bi-currency-rupee me-1"></i>
+
+
+
+                                                                        <strong>Course Fee: </strong>
+
+
+
+                                                                        <span id="inst-fee-preview-amount"></span>
+
+
+
+                                                                        <span class="ms-1 text-muted small" id="inst-fee-preview-label"></span>
+
+
+
+                                                                    </div>
+
+
+
+                                                                </div>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1">
+
+
+
+                                                                <select id="applicant-year" name="applicant-year" class="form-select shadow-none main-font fze">
+
+
+
+                                                                    <option value="" class="main-font fze text-capitalize">Choose Year</option>
+
+
+
+                                                                </select>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1">
+
+
+
+                                                                <select id="applicant-months" name="applicant-months" class="form-select shadow-none main-font fze">
+
+
+
+                                                                    <option value="" class="main-font fze text-capitalize">Choose Months</option>
+
+
+
+                                                                </select>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1">
+
+
+
+                                                                <input type="text" class="form-control shadow-none main-font fze" id="applicant-centre" name="applicant-centre" value="{{ $instituteDocuments->institute_name }}" readonly>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1 mb-2">
+
+
+
+                                                                <select id="applicant-nationality" name="applicant-nationality" class="form-select shadow-none main-font fze">
+
+
+
+                                                                    <option value="" class="main-font fze text-capitalize">Choose Nationality</option>
+
+
+
+                                                                    <option value="Indian" class="main-font fze">Indian</option>
+
+
+
+                                                                    <option value="Nepal" class="main-font fze">Nepal</option>
+
+
+
+                                                                    <option value="Bangladesh" class="main-font fze">Bangladesh</option>
+
+
+
+                                                                    <option value="Others" class="main-font fze">Others</option>
+
+
+
+                                                                </select>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1 mb-2">
+
+
+
+                                                                <div class="input-group">
+
+
+
+                                                                    <span class="input-group-text main-font fze" id="dob">DOB</span>
+
+
+
+                                                                    <input type="date" class="form-control shadow-none main-font" id="applicant-dob" name="applicant-dob" aria-describedby="dob">
+
+
+
+                                                                </div>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1 mb-2">
+
+
+
+                                                                <div class="input-group">
+
+
+
+                                                                    <span class="input-group-text main-font fze" id="profile">Profile</span>
+
+
+
+                                                                    <input type="file" class="form-control shadow-none main-font" id="applicant-profile-img" name="applicant-profile-img" aria-describedby="profile">
+
+
+
+                                                                </div>
+
+
+
+                                                                <small class="text-muted fze main-font">Allowed: JPG, PNG | Max: 300KB</small>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1 mb-2">
+
+
+
+                                                                <div class="input-group">
+
+
+
+                                                                    <span class="input-group-text main-font fze" id="applicantAadhaar">Aadhaar</span>
+
+
+
+                                                                    <input type="file" class="form-control shadow-none main-font" id="applicant-aadhaar-img" accept=".pdf" name="applicant-aadhaar-img" aria-describedby="applicantAadhaar">
+
+
+
+                                                                </div>
+
+
+
+                                                                <small class="text-muted fze main-font">Allowed: PDF</small>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 ps-1 mb-2">
+
+
+
+                                                                <div class="input-group">
+
+
+
+                                                                    <span class="input-group-text main-font fze" id="applicantSignature">Signature</span>
+
+
+
+                                                                    <input type="file" class="form-control shadow-none main-font" id="applicant-signature" accept=".jpg,.jpeg,.png" name="applicant-signature" aria-describedby="applicantSignature">
+
+
+
+                                                                </div>
+
+
+
+                                                                <small class="text-muted fze main-font">Allowed: JPG, PNG | Max: 300KB</small>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-12 ps-1">
+
+
+
+                                                                <div class="row">
+
+
+
+                                                                    <div class="col-md-3 pe-1">
+
+
+
+                                                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="Village" aria-label="Village" id="applicant-village" name="applicant-village">
+
+
+
+                                                                    </div>
+
+
+
+                                                                    <div class="col-md-3 pe-1">
+
+
+
+                                                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="Post" aria-label="Post" id="applicant-post" name="applicant-post">
+
+
+
+                                                                    </div>
+
+
+
+                                                                    <div class="col-md-3 pe-1">
+
+
+
+                                                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="City" aria-label="City" id="applicant-city" name="applicant-city">
+
+
+
+                                                                    </div>
+
+
+
+                                                                    <div class="col-md-3 pe-1">
+
+
+
+                                                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="District" aria-label="District" id="applicant-district" name="applicant-district">
+
+
+
+                                                                    </div>
+
+
+
+                                                                    <div class="col-md-4 pe-1 mt-2">
+
+
+
+                                                                        <input type="text" class="form-control shadow-none fze main-font" placeholder="Pin" aria-label="Zip" id="applicant-zip" name="applicant-zip">
+
+
+
+                                                                    </div>
+
+
+
+                                                                    <div class="col-md-4 pe-1 mt-2">
+
+
+
+                                                                        <select id="applicant-state" name="applicant-state" class="form-select shadow-none main-font fze">
+
+
+
+                                                                            <option value="" class="main-font fze text-capitalize">Choose State</option>
+
+
+
+                                                                            <option value="Andhra Pradesh" class="main-font fze">Andhra Pradesh</option>
+
+
+
+                                                                            <option value="Arunachal Pradesh" class="main-font fze">Arunachal Pradesh</option>
+
+
+
+                                                                            <option value="Assam" class="main-font fze">Assam</option>
+
+
+
+                                                                            <option value="Bihar" class="main-font fze">Bihar</option>
+
+
+
+                                                                            <option value="Chhattisgarh" class="main-font fze">Chhattisgarh</option>
+
+
+
+                                                                            <option value="Goa" class="main-font fze">Goa</option>
+
+
+
+                                                                            <option value="Gujarat" class="main-font fze">Gujarat</option>
+
+
+
+                                                                            <option value="Haryana" class="main-font fze">Haryana</option>
+
+
+
+                                                                            <option value="Himachal Pradesh" class="main-font fze">Himachal Pradesh</option>
+
+
+
+                                                                            <option value="Jharkhand" class="main-font fze">Jharkhand</option>
+
+
+
+                                                                            <option value="Karnataka" class="main-font fze">Karnataka</option>
+
+
+
+                                                                            <option value="Kerala" class="main-font fze">Kerala</option>
+
+
+
+                                                                            <option value="Madhya Pradesh" class="main-font fze">Madhya Pradesh</option>
+
+
+
+                                                                            <option value="Maharashtra" class="main-font fze">Maharashtra</option>
+
+
+
+                                                                            <option value="Manipur" class="main-font fze">Manipur</option>
+
+
+
+                                                                            <option value="Meghalaya" class="main-font fze">Meghalaya</option>
+
+
+
+                                                                            <option value="Mizoram" class="main-font fze">Mizoram</option>
+
+
+
+                                                                            <option value="Nagaland" class="main-font fze">Nagaland</option>
+
+
+
+                                                                            <option value="Odisha" class="main-font fze">Odisha</option>
+
+
+
+                                                                            <option value="Punjab" class="main-font fze">Punjab</option>
+
+
+
+                                                                            <option value="Rajasthan" class="main-font fze">Rajasthan</option>
+
+
+
+                                                                            <option value="Sikkim" class="main-font fze">Sikkim</option>
+
+
+
+                                                                            <option value="Tamil Nadu" class="main-font fze">Tamil Nadu</option>
+
+
+
+                                                                            <option value="Telangana" class="main-font fze">Telangana</option>
+
+
+
+                                                                            <option value="Tripura" class="main-font fze">Tripura</option>
+
+
+
+                                                                            <option value="Uttar Pradesh" class="main-font fze">Uttar Pradesh</option>
+
+
+
+                                                                            <option value="Uttarakhand" class="main-font fze">Uttarakhand</option>
+
+
+
+                                                                            <option value="West Bengal" class="main-font fze">West Bengal</option>
+
+
+
+                                                                        </select>
+
+
+
+                                                                    </div>
+
+
+
+                                                                    <div class="col-md-4 mt-2">
+
+
+
+                                                                        <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize w-100">save & next</button>
+
+
+
+                                                                    </div>
+
+
+
+                                                                </div>
+
+
+
+                                                            </div>
+
+
+
+                                                        </div>
+
+
+
+                                                    </form>
+
+
+
+                                                </div>
+
+
+
+                                                <div class="academic-details-form">
+
+
+
+                                                    <div class="row align-items-baseline">
+
+
+
+                                                        <form id="academic-basic-details-form-view" class="p-2 border rounded-2" enctype="multipart/form-data">
+
+
+
+                                                            @csrf
+
+
+
+                                                            <input type="hidden" name="student_enrollment_no_one" id="student-enrollment-no">
+
+
+
+                                                            <input type="hidden" id="inst-selected-course-eligibility" name="inst-selected-course-eligibility">
+
+
+
+                                                            <div class="row mb-3">
+
+
+
+                                                                <div class="col-md-6 pe-1">
+
+
+
+                                                                    <label for="inst-last-qualification" class="form-label fze main-font text-capitalize">Last Qualification</label>
+
+
+
+                                                                    <select id="inst-last-qualification" name="admin-last-qualification" class="form-select shadow-none main-font fze">
+
+
+
+                                                                        <option value="" class="main-font fze text-capitalize">Choose Your Last Qualification</option>
+
+
+
+                                                                        <option value="10th Plus or Equivalent" class="main-font fze">10th Plus or Equivalent</option>
+
+
+
+                                                                        <option value="12th Plus or Equivalent" class="main-font fze">12th Plus or Equivalent</option>
+
+
+
+                                                                        <option value="Diploma in a Relevant Field" class="main-font fze">Diploma in a Relevant Field</option>
+
+
+
+                                                                    </select>
+
+
+
+                                                                </div>
+
+
+
+                                                                <div class="col-md-6 ps-1">
+
+
+
+                                                                    <div id="inst-academic-eligibility-error" class="alert alert-danger fze small mt-4" style="display:none;"></div>
+
+
+
+                                                                </div>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="row align-items-baseline">
+
+
+
+                                                                <div class="academic-basic-details-form-view-result"></div>
+
+
+
+                                                                <div class="col-md-12">
+
+
+
+                                                                    <div class="card border-top-0 class-tenthdetails-form mb-3">
+
+
+
+                                                                        <div class="card-body">
+
+
+
+                                                                            <h6 class="fze fw-bold mb-3">Class 10 Details</h6>
+
+
+
+                                                                            <div class="row mb-2">
+
+
+
+                                                                                <div class="col-md-6 pe-1">
+
+
+
+                                                                                    <label for="applicant-class-tenschoolorinstitution" class="form-label fze main-font text-capitalize">School/Institution</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-tenschoolorinstitution" name="applicant-class-tenschoolorinstitution">
+
+
+
+                                                                                </div>
+
+
+
+                                                                                <div class="col-md-6 ps-1">
+
+
+
+                                                                                    <label for="applicant-class-tenboardorcouncil" class="form-label fze main-font text-capitalize">Board/Council</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-tenboardorcouncil" name="applicant-class-tenboardorcouncil">
+
+
+
+                                                                                </div>
+
+
+
+                                                                            </div>
+
+
+
+                                                                            <div class="row mb-2">
+
+
+
+                                                                                <div class="col-md-6 pe-1">
+
+
+
+                                                                                    <label for="applicant-class-tenfullmarks" class="form-label fze main-font text-capitalize">Full Marks</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-tenfullmarks" name="applicant-class-tenfullmarks">
+
+
+
+                                                                                </div>
+
+
+
+                                                                                <div class="col-md-6 ps-1">
+
+
+
+                                                                                    <label for="applicant-class-tenmarksobtained" class="form-label fze main-font text-capitalize">Marks Obtained</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-tenmarksobtained" name="applicant-class-tenmarksobtained">
+
+
+
+                                                                                </div>
+
+
+
+                                                                            </div>
+
+
+
+                                                                            <div class="row">
+
+
+
+                                                                                <div class="col-md-12">
+
+
+
+                                                                                    <label for="applicant-class-tensupporteddocument" class="form-label fze main-font text-capitalize">Supported Document</label>
+
+
+
+                                                                                    <input accept=".pdf,.jpg,.jpeg,.png" type="file" class="form-control shadow-none" id="applicant-class-tensupporteddocument" name="applicant-class-tensupporteddocument">
+
+
+
+                                                                                </div>
+
+
+
+                                                                            </div>
+
+
+
+                                                                        </div>
+
+
+
+                                                                    </div>
+
+
+
+                                                                    <div class="card border-top-0 class-twelvethdetails-form mb-3">
+
+
+
+                                                                        <div class="card-body">
+
+
+
+                                                                            <h6 class="fze fw-bold mb-3">Class 12 Details</h6>
+
+
+
+                                                                            <div class="row mb-2">
+
+
+
+                                                                                <div class="col-md-6 pe-1">
+
+
+
+                                                                                    <label for="applicant-class-twschoolinstitution" class="form-label fze main-font text-capitalize">School/Institution</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-twschoolinstitution" name="applicant-class-twschoolinstitution">
+
+
+
+                                                                                </div>
+
+
+
+                                                                                <div class="col-md-6 ps-1">
+
+
+
+                                                                                    <label for="applicant-class-twboardorcouncil" class="form-label fze main-font text-capitalize">Board/Council</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-twboardorcouncil" name="applicant-class-twboardorcouncil">
+
+
+
+                                                                                </div>
+
+
+
+                                                                            </div>
+
+
+
+                                                                            <div class="row mb-2">
+
+
+
+                                                                                <div class="col-md-6 pe-1">
+
+
+
+                                                                                    <label for="applicant-class-twfullmarks" class="form-label fze main-font text-capitalize">Full Marks</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-twfullmarks" name="applicant-class-twfullmarks">
+
+
+
+                                                                                </div>
+
+
+
+                                                                                <div class="col-md-6 ps-1">
+
+
+
+                                                                                    <label for="applicant-class-twmarksobtained" class="form-label fze main-font text-capitalize">Marks Obtained</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-twmarksobtained" name="applicant-class-twmarksobtained">
+
+
+
+                                                                                </div>
+
+
+
+                                                                            </div>
+
+
+
+                                                                            <div class="row">
+
+
+
+                                                                                <div class="col-md-12">
+
+
+
+                                                                                    <label for="applicant-class-twsupporteddocument" class="form-label fze main-font text-capitalize">Supported Document</label>
+
+
+
+                                                                                    <input accept=".pdf,.jpg,.jpeg,.png" type="file" class="form-control shadow-none" id="applicant-class-twsupporteddocument" name="applicant-class-twsupporteddocument">
+
+
+
+                                                                                </div>
+
+
+
+                                                                            </div>
+
+
+
+                                                                        </div>
+
+
+
+                                                                    </div>
+
+
+
+                                                                    <div class="card border-top-0 professional-course-form mb-3">
+
+
+
+                                                                        <div class="card-body">
+
+
+
+                                                                            <h6 class="fze fw-bold mb-3">Graduation / Professional Diploma / PG Diploma</h6>
+
+
+
+                                                                            <div class="row mb-2">
+
+
+
+                                                                                <div class="col-md-6 pe-1">
+
+
+
+                                                                                    <label for="applicant-class-professionalinstitution" class="form-label fze main-font text-capitalize">College/Institution</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-professionalinstitution" name="applicant-class-professionalinstitution">
+
+
+
+                                                                                </div>
+
+
+
+                                                                                <div class="col-md-6 ps-1">
+
+
+
+                                                                                    <label for="applicant-class-professionalboard" class="form-label fze main-font text-capitalize">University/Board/Council</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-professionalboard" name="applicant-class-professionalboard">
+
+
+
+                                                                                </div>
+
+
+
+                                                                            </div>
+
+
+
+                                                                            <div class="row mb-2">
+
+
+
+                                                                                <div class="col-md-6 pe-1">
+
+
+
+                                                                                    <label for="applicant-class-professionalfullmarks" class="form-label fze main-font text-capitalize">Full Marks</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-professionalfullmarks" name="applicant-class-professionalfullmarks">
+
+
+
+                                                                                </div>
+
+
+
+                                                                                <div class="col-md-6 ps-1">
+
+
+
+                                                                                    <label for="applicant-class-professionalmarksobtained" class="form-label fze main-font text-capitalize">Marks Obtained</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-professionalmarksobtained" name="applicant-class-professionalmarksobtained">
+
+
+
+                                                                                </div>
+
+
+
+                                                                            </div>
+
+
+
+                                                                            <div class="row">
+
+
+
+                                                                                <div class="col-md-12">
+
+
+
+                                                                                    <label for="applicant-class-professionalsupporteddocument" class="form-label fze main-font text-capitalize">Supported Document</label>
+
+
+
+                                                                                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
+
+
+
+                                                                                </div>
+
+
+
+                                                                            </div>
+
+
+
+                                                                        </div>
+
+
+
+                                                                    </div>
+
+
+
+                                                                </div>
+
+
+
+                                                                <button type="submit" class="btn shadow-none btn-outline-success fze text-capitalize float-end mt-2">save & next</button>
+
+
+
+                                                            </div>
+
+
+
+                                                        </form>
+
+
+
+                                                    </div>
+
+
+
+                                                </div>
+
+
+
+                                                
+
+
+
+                                            </div>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    {{-- ═══ STUDENT APPLICATIONS TAB ═══ --}}
+
+
+
+                    <div class="tab-pane fade" id="v-pills-student-applications" role="tabpanel" aria-labelledby="v-pills-student-applications-tab" tabindex="0">
+
+
+
+                        <div class="container-fluid py-3">
+
+
+
+                            <ul class="nav nav-pills mb-3" id="inst-app-tabs" role="tablist">
+
+
+
+                                <li class="nav-item me-1">
+
+
+
+                                    <button class="nav-link active fze main-font text-capitalize" id="inst-app-pending-tab" data-bs-toggle="pill" data-bs-target="#inst-app-pending" type="button"><i class="bi bi-hourglass-split me-1"></i>Pending <span class="badge bg-warning text-dark ms-1" id="inst-pending-count">0</span></button>
+
+
+
+                                </li>
+
+
+
+                                <li class="nav-item me-1">
+
+
+
+                                    <button class="nav-link fze main-font text-capitalize" id="inst-app-approved-tab" data-bs-toggle="pill" data-bs-target="#inst-app-approved" type="button"><i class="bi bi-check-circle me-1"></i>Approved <span class="badge bg-success ms-1" id="inst-approved-count">0</span></button>
+
+
+
+                                </li>
+
+
+
+                                <li class="nav-item">
+
+
+
+                                    <button class="nav-link fze main-font text-capitalize" id="inst-app-rejected-tab" data-bs-toggle="pill" data-bs-target="#inst-app-rejected" type="button"><i class="bi bi-x-circle me-1"></i>Rejected <span class="badge bg-danger ms-1" id="inst-rejected-count">0</span></button>
+
+
+
+                                </li>
+
+
+
+                            </ul>
+
+
+
+                            <div class="tab-content">
+
+
+
+                                <div class="tab-pane fade show active" id="inst-app-pending">
+
+
+
+                                    <div class="table-responsive">
+
+
+
+                                        <table class="table table-bordered table-hover mb-0">
+
+
+
+                                            <thead style="background-color:#ffcbc8;">
+
+
+
+                                                <tr>
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">#</th>
+                    <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
+
+
+
+
+
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Batch</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:12%;">Action</th>
+
+
+
+                                                </tr>
+
+
+
+                                            </thead>
+
+
+
+                                            <tbody id="inst-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+
+
+
+                                        </table>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div class="tab-pane fade" id="inst-app-approved">
+
+
+
+                                    <div class="row g-2 mb-3">
+
+
+
+                                        <div class="col-md-3">
+
+
+
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-approved-filter-dept">
+
+
+
+                                                <option value="">All Departments</option>
+
+
+
+                                                @forelse($instituteDepartments as $dept)
+
+
+
+                                                <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+
+
+
+                                                @empty
+
+
+
+                                                @endforelse
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-3">
+
+
+
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-approved-filter-course">
+
+
+
+                                                <option value="">All Courses</option>
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-3">
+
+
+
+                                            <select class="form-select shadow-none fze main-font" id="inst-approved-filter-session">
+
+
+
+                                                <option value="">All Sessions</option>
+
+
+
+                                                @forelse($allSessions as $sess)
+
+
+
+                                                <option value="{{ $sess->session_name }}">{{ $sess->session_name }}</option>
+
+
+
+                                                @empty
+
+
+
+                                                @endforelse
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-3">
+
+
+
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-approved-filter-batch">
+
+
+
+                                                <option value="">All Batches</option>
+
+
+
+                                                <option value="January">January</option>
+
+
+
+                                                <option value="February">February</option>
+
+
+
+                                                <option value="March">March</option>
+
+
+
+                                                <option value="April">April</option>
+
+
+
+                                                <option value="May">May</option>
+
+
+
+                                                <option value="June">June</option>
+
+
+
+                                                <option value="July">July</option>
+
+
+
+                                                <option value="August">August</option>
+
+
+
+                                                <option value="September">September</option>
+
+
+
+                                                <option value="October">October</option>
+
+
+
+                                                <option value="November">November</option>
+
+
+
+                                                <option value="December">December</option>
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                    <div class="table-responsive">
+
+
+
+                                        <table class="table table-bordered table-hover mb-0">
+
+
+
+                                            <thead style="background-color:#d1e7dd;">
+
+
+
+                                                <tr>
+
+
+
+                                                    <th class="fze text-capitalize">#</th>
+                    <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
+
+
+
+                                                    <th class="fze text-capitalize">Enrollment No</th>
+
+
+
+                                                    <th class="fze text-capitalize">Name</th>
+
+
+
+                                                    <th class="fze text-capitalize">Course</th>
+
+
+
+                                                    <th class="fze text-capitalize">Session</th>
+
+
+
+                                                    <th class="fze text-capitalize">Batch</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="width:10%;">Action</th>
+
+
+
+                                                </tr>
+
+
+
+                                            </thead>
+
+
+
+                                            <tbody id="inst-approved-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+
+
+
+                                        </table>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div class="tab-pane fade" id="inst-app-rejected">
+
+
+
+                                    <div class="row g-2 mb-3">
+
+
+
+                                        <div class="col-md-3">
+
+
+
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-rejected-filter-dept">
+
+
+
+                                                <option value="">All Departments</option>
+
+
+
+                                                @forelse($instituteDepartments as $dept)
+
+
+
+                                                <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+
+
+
+                                                @empty
+
+
+
+                                                @endforelse
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-3">
+
+
+
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-rejected-filter-course">
+
+
+
+                                                <option value="">All Courses</option>
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-3">
+
+
+
+                                            <select class="form-select shadow-none fze main-font" id="inst-rejected-filter-session">
+
+
+
+                                                <option value="">All Sessions</option>
+
+
+
+                                                @forelse($allSessions as $sess)
+
+
+
+                                                <option value="{{ $sess->session_name }}">{{ $sess->session_name }}</option>
+
+
+
+                                                @empty
+
+
+
+                                                @endforelse
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-3">
+
+
+
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-rejected-filter-batch">
+
+
+
+                                                <option value="">All Batches</option>
+
+
+
+                                                <option value="January">January</option>
+
+
+
+                                                <option value="February">February</option>
+
+
+
+                                                <option value="March">March</option>
+
+
+
+                                                <option value="April">April</option>
+
+
+
+                                                <option value="May">May</option>
+
+
+
+                                                <option value="June">June</option>
+
+
+
+                                                <option value="July">July</option>
+
+
+
+                                                <option value="August">August</option>
+
+
+
+                                                <option value="September">September</option>
+
+
+
+                                                <option value="October">October</option>
+
+
+
+                                                <option value="November">November</option>
+
+
+
+                                                <option value="December">December</option>
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                    <div class="table-responsive">
+
+
+
+                                        <table class="table table-bordered table-hover mb-0">
+
+
+
+                                            <thead style="background-color:#f8d7da;">
+
+
+
+                                                <tr>
+
+
+
+                    <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
+                                                    <th class="fze text-capitalize">#</th>
+
+
+
+                                                    <th class="fze text-capitalize">Enrollment No</th>
+
+
+
+                                                    <th class="fze text-capitalize">Name</th>
+
+
+
+                                                    <th class="fze text-capitalize">Course</th>
+
+
+
+                                                    <th class="fze text-capitalize">Session</th>
+
+
+
+                                                    <th class="fze text-capitalize">Batch</th>
+
+
+
+                                                    <th class="fze text-capitalize">Rejection Reason</th>
+
+
+
+                                                </tr>
+
+
+
+                                            </thead>
+
+
+
+                                            <tbody id="inst-rejected-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+
+
+
+                                        </table>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+
+
+
+
+                    <div class="tab-pane fade" id="v-pills-new-students-marks-entry-view" role="tabpanel" aria-labelledby="v-pills-new-students-marks-entry-tab" tabindex="0">
+                        @if($pendingMarksheetWarnings->isNotEmpty())
+                        <div class="alert alert-danger fze main-font border-0 rounded-0 shadow-sm mb-3">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                            <strong>Pending Marksheet Reminder!</strong>
+                            The following students have incomplete/pending marksheets past their course end date:
+                            <ul class="mb-0 mt-2">
+                                @foreach($pendingMarksheetWarnings as $warn)
+                                <li><strong>{{ $warn['student_name'] }}</strong> ({{ $warn['enrollment_no'] }}) — {{ $warn['pending_semesters'] }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        @endif
+                        <div class="card border-0 bg-light shadow w-100 overflow-auto">
+                            <div class="card-body" style="width: 100vw;">
+                                    <table class="table table-bordered table-hover table-striped table-responsive p-2 admin-application-table">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col" class="text-capitalize fze main-font">sl. no.</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">application no</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">enrollment no</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">name</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">mobile no</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">department</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">course</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">semester statuses</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @forelse($instituteStudents as $student)
+                                            @if($student->status == 'approved')
+                                            @php
+                                                $semStatuses = $student->semesterStatuses;
+                                            @endphp
+                                            <tr>
+                                                <th scope="row" class="text-capitalize fze main-font">{{ $loop->iteration }}</th>
+                                                <td class="text-capitalize fze main-font text-center">{{ $student->application_no }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_enrollment_no }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_mobile_no }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_department }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course }}</td>
+                                                <td class="text-capitalize fze main-font text-center">
+                                                    @if($semStatuses->isNotEmpty())
+                                                        @foreach($semStatuses as $sem)
+                                                            @php
+                                                                $semBadge = match($sem->marksheet_status) {
+                                                                    'saved' => 'bg-info text-dark',
+                                                                    'submitted' => 'bg-warning text-dark',
+                                                                    'approved' => 'bg-success',
+                                                                    'rejected' => 'bg-danger',
+                                                                    default => 'bg-secondary'
+                                                                };
+                                                                $semIcon = match($sem->marksheet_status) {
+                                                                    'saved' => 'bi-save',
+                                                                    'submitted' => 'bi-hourglass-split',
+                                                                    'approved' => 'bi-check-circle',
+                                                                    'rejected' => 'bi-x-circle',
+                                                                    default => 'bi-clock'
+                                                                };
+                                                            @endphp
+                                                            <span class="badge {{ $semBadge }} fze me-1 mb-1" title="{{ $sem->marksheet_status }}">
+                                                                <i class="bi {{ $semIcon }} me-1"></i>{{ $sem->syllabus_year }}
+                                                            </span>
+                                                        @endforeach
+                                                    @else
+                                                        <span class="badge bg-secondary fze">No semesters yet</span>
+                                                    @endif
+                                                </td>
+                                                <td class="text-capitalize fze main-font text-center">
+                                                    <a href="{{ route('marksheet-edit-institute', $student->applicant_enrollment_no) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Edit Marksheet"><i class="fa-solid fa-file-invoice"></i></a>
+                                                </td>
+                                            </tr>
+                                            @endif
+                                            @empty
+                                            <tr>
+                                                <td colspan="9" class="text-center text-muted fze py-4">No approved students found for marks entry.</td>
+                                            </tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-new-students-download-view" role="tabpanel" aria-labelledby="v-pills-new-students-download-tab" tabindex="0">
+                        <div class="card border-0 bg-light shadow w-100">
+                            <div class="card-body">
+                                <table class="table table-bordered table-hover table-striped table-responsive p-2 admin-application-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" class="text-capitalize fze main-font">sl. no.</th>
+                                            <th scope="col" class="text-capitalize fze main-font text-center">enrollment no</th>
+                                            <th scope="col" class="text-capitalize fze main-font text-center">name</th>
+                                            <th scope="col" class="text-capitalize fze main-font text-center">course</th>
+                                            <th scope="col" class="text-capitalize fze main-font text-center">semester marksheets</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse($instituteStudents as $student)
+                                        @if($student->status == 'approved')
+                                        @php
+                                            $semStatuses = $student->semesterStatuses;
+                                        @endphp
+                                        <tr>
+                                            <th scope="row" class="text-capitalize fze main-font">{{ $loop->iteration }}</th>
+                                            <td class="text-capitalize fze main-font text-center">{{ $student->applicant_enrollment_no }}</td>
+                                            <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
+                                            <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course }}</td>
+                                            <td class="text-capitalize fze main-font text-center">
+                                                @if($semStatuses->isNotEmpty())
+                                                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                                                    @foreach($semStatuses as $sem)
+                                                        @php
+                                                            $btnClass = match($sem->marksheet_status) {
+                                                                'approved' => 'btn-success',
+                                                                'submitted' => 'btn-warning',
+                                                                'saved' => 'btn-outline-primary',
+                                                                default => 'btn-outline-secondary disabled'
+                                                            };
+                                                            $canView = $sem->marksheet_status === 'approved';
+                                                        @endphp
+                                                        @if($canView)
+                                                        <a href="{{ route('marksheet-show-institute-semester', ['enrollmentno' => $student->applicant_enrollment_no, 'syllabus_year' => $sem->syllabus_year]) }}"
+                                                           target="_blank"
+                                                           class="btn {{ $btnClass }} shadow-none fze no-radius"
+                                                           data-bs-toggle="tooltip"
+                                                           data-bs-placement="top"
+                                                           title="STATEMENT OF MARKS — {{ $sem->syllabus_year }}">
+                                                            <i class="bi bi-file-text me-1"></i> View Result — {{ $sem->syllabus_year }}
+                                                        </a>
+                                                        @else
+                                                        <span class="btn btn-outline-secondary shadow-none fze no-radius disabled" data-bs-toggle="tooltip" title="Not available">
+                                                            <i class="bi bi-lock me-1"></i> {{ $sem->syllabus_year }}
+                                                        </span>
+                                                        @endif
+                                                    @endforeach
+                                                    </div>
+                                                @else
+                                                    <span class="text-muted fze">No marksheets yet</span>
+                                                @endif
+                                            </td>
+                                        </tr>
+                                        @endif
+                                        @empty
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted fze py-4">No approved students found.</td>
+                                        </tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-old-site-old-students-view" role="tabpanel" aria-labelledby="v-pills-old-site-old-student-tab" tabindex="0">
+
+
+
+                        <div class="card border-0 shadow bg-light">
+
+
+
+                            <div class="card-body">
+
+
+
+                                <table class="table table-bordered table-hover table-striped table-responsive old-application-student-table">
+
+
+
+                                    <thead>
+
+
+
+                                        <tr>
+
+
+
+                                            <th scope="col" class="fze text-capitalize main-font text-center">sl. no.</th>
+
+
+
+                                            <th scope="col" class="fze text-capitalize main-font text-center">admission number</th>
+
+
+
+                                            <th scope="col" class="fze text-capitalize main-font text-center">enrollment number</th>
+
+
+
+                                            <th scope="col" class="fze text-capitalize main-font text-center">profile</th>
+
+
+
+                                            <th scope="col" class="fze text-capitalize main-font text-center">name</th>
+
+
+
+                                            <th scope="col" class="fze text-capitalize main-font text-center">mobile no.</th>
+
+
+
+                                            <th scope="col" class="fze text-capitalize main-font text-center">email</th>
+
+
+
+                                            <th scope="col" class="fze text-capitalize main-font text-center">action</th>
+
+
+
+                                        </tr>
+
+
+
+                                    </thead>
+
+
+
+                                    <tbody>
+
+
+
+                                        @foreach($oldstudents as $oldStudent)
+
+
+
+                                        <tr>
+
+
+
+                                            <th scope="row" class="fze text-capitalize main-font text-center">{{ $loop->iteration }}</th>
+
+
+
+                                            <td class="fze text-capitalize main-font text-center">{{ $oldStudent->admission_no }}</td>
+
+
+
+                                            <td class="fze text-capitalize main-font text-center">{{ $oldStudent->enrollment_number }}</td>
+
+
+
+                                            <td class="fze text-capitalize main-font text-center">
+
+
+
+                                                <a href="{{ 'https://globechealth.ac.in/assets/img/student/' . $oldStudent->profile }}" target="_blank"><i class="bi bi-person-square"></i></a>
+
+
+
+                                            </td>
+
+
+
+                                            <td class="fze text-capitalize main-font text-center">{{ $oldStudent->name }}</td>
+
+
+
+                                            <td class="fze text-capitalize main-font text-center">{{ $oldStudent->mobile_no }}</td>
+
+
+
+                                            <td class="fze main-font text-center">{{ $oldStudent->email_id }}</td>
+
+
+
+                                            <td class="fze text-capitalize main-font text-center"></td>
+
+
+
+                                        </tr>
+
+
+
+                                        @endforeach
+
+
+
+                                    </tbody>
+
+
+
+                                </table>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    <div class="tab-pane fade" id="v-pills-old-students-admisiion-view" role="tabpanel" aria-labelledby="v-pills-old-student-admission-tab" tabindex="0">
+
+
+
+                        @include('institute.old-student-admission')
+
+
+
+                    </div>
+
+
+
+                    <div class="tab-pane fade" id="v-pills-old-students-marks-entry-table-view" role="tabpanel" aria-labelledby="v-pills-old-student-marks-entry-tab" tabindex="0">
+
+
+
+                        @include('institute.old-students-marks-entry')
+
+
+
+                    </div>
+
+
+
+                    <div class="tab-pane fade" id="v-pills-passout-students-view" role="tabpanel" aria-labelledby="v-pills-passout-students-tab" tabindex="0">
+
+
+
+                        <div class="container-fluid py-3">
+
+
+
+                            <div class="passout-check-result mb-3"></div>
+
+
+
+
+
+
+
+                            <div class="card border-0 shadow-sm mb-4">
+
+
+
+                                <div class="card-header" style="background-color:#7a0202;">
+
+
+
+                                    <h5 class="main-font fw-bold mb-0 text-white">Submit Passout Request</h5>
+
+
+
+                                </div>
+
+
+
+                                <div class="card-body">
+
+
+
+                                    <p class="main-font fze mb-3">Enter an enrollment number to check passout eligibility before submitting.</p>
+
+
+
+                                    <div class="row g-2">
+
+
+
+                                        <div class="col-md-8">
+
+
+
+                                            <input type="text" class="form-control main-font fze shadow-none" id="passout-enrollment-input" placeholder="Enter Enrollment Number">
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-4">
+
+
+
+                                            <button class="btn web-btn-2 w-100 fze" id="check-passout-eligibility-btn">Check Eligibility</button>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                    <div id="eligibility-result" class="mt-3" style="display:none;"></div>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+
+
+
+
+                            <div class="card border-0 shadow-sm">
+
+
+
+                                <div class="card-header bg-primary text-white">
+
+
+
+                                    <h5 class="main-font fw-bold mb-0">Passout Requests</h5>
+
+
+
+                                </div>
+
+
+
+                                <div class="card-body">
+
+
+
+                                    <div class="table-responsive" id="passout-requests-table">
+
+
+
+                                        <p class="fze main-font text-muted text-center">Loading...</p>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    <div class="tab-pane fade" id="v-pills-wallet-view" role="tabpanel" aria-labelledby="v-pills-wallet-tab" tabindex="0">
+
+
+
+                        <div class="container-fluid py-3">
+
+
+
+                            <div id="wallet-loader" class="text-center py-5" style="display:none;">
+
+
+
+                                <div class="spinner-border text-primary" role="status">
+
+
+
+                                    <span class="visually-hidden">Loading...</span>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                            <div id="wallet-content">
+
+
+
+                                <div class="row mb-4">
+
+
+
+                                    <div class="col-md-4">
+
+
+
+                                        <div class="card border-0 shadow text-center">
+
+
+
+                                            <div class="card-body">
+
+
+
+                                                <h6 class="fze main-font text-capitalize text-muted">current balance</h6>
+
+
+
+                                                <h3 class="fw-bold main-font mb-0" id="wallet-balance" style="color:#7a0202;">--</h3>
+
+
+
+                                            </div>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                    <div class="col-md-4">
+
+
+
+                                        <div class="card border-0 shadow text-center">
+
+
+
+                                            <div class="card-body">
+
+
+
+                                                <h6 class="fze main-font text-capitalize text-muted">total credited</h6>
+
+
+
+                                                <h4 class="fw-bold main-font mb-0 text-success" id="wallet-credited">--</h4>
+
+
+
+                                            </div>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                    <div class="col-md-4">
+
+
+
+                                        <div class="card border-0 shadow text-center">
+
+
+
+                                            <div class="card-body">
+
+
+
+                                                <h6 class="fze main-font text-capitalize text-muted">total debited</h6>
+
+
+
+                                                <h4 class="fw-bold main-font mb-0 text-danger" id="wallet-debited">--</h4>
+
+
+
+                                            </div>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div class="text-end mb-3">
+
+
+
+                                    <button class="btn web-btn-2 fze shadow-none" id="institute-request-topup-btn" data-bs-toggle="modal" data-bs-target="#requestTopupModal">Request Top-Up</button>
+
+
+
+                                </div>
+
+
+
+                                <div class="card border-0 shadow mb-4">
+
+
+
+                                    <div class="card-body">
+
+
+
+                                        <h5 class="main-font fw-bold fze mb-3 text-capitalize" style="color:#7a0202">recent transactions</h5>
+
+
+
+                                        <div class="table-responsive" id="wallet-transactions-table">
+
+
+
+                                            <p class="fze main-font text-muted text-center">No transactions yet.</p>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div class="card border-0 shadow">
+
+
+
+                                    <div class="card-body">
+
+
+
+                                        <h5 class="main-font fw-bold fze mb-3 text-capitalize" style="color:#7a0202">credit requests</h5>
+
+
+
+                                        <div class="table-responsive" id="wallet-requests-table">
+
+
+
+                                            <p class="fze main-font text-muted text-center">No credit requests yet.</p>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+
+
+
+
+                    {{-- ═══ RENEWAL TAB PANE ═══ --}}
+
+
+
+                    <div class="tab-pane fade" id="v-pills-renewal-view" role="tabpanel" aria-labelledby="v-pills-renewal-tab" tabindex="0">
+
+
+
+                        <div class="container-fluid py-3">
+
+
+
+                            <x-institute-renewal />
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+
+
+
+
+                    {{-- ═══ SYLLABUS TAB PANE ═══ --}}
+
+
+
+                    <div class="tab-pane fade" id="v-pills-institute-syllabus-view" role="tabpanel" aria-labelledby="v-pills-institute-syllabus-tab" tabindex="0">
+
+
+
+                        <div class="container-fluid py-3">
+
+
+
+                            <div class="card border-0 shadow">
+
+
+
+                                <div class="card-body">
+
+
+
+                                    <h4 class="main-font fw-bold fze mb-4 text-capitalize" style="color:#7a0202;">
+
+
+
+                                        <i class="bi bi-journal-text me-2"></i>Course Syllabus
+
+
+
+                                    </h4>
+
+
+
+                                    <div class="inst-syllabus-result mb-3"></div>
+
+
+
+                                    <div class="row g-3 mb-4">
+
+
+
+                                        <div class="col-md-6">
+
+
+
+                                            <label class="form-label fze main-font text-capitalize">department <span class="text-danger">*</span></label>
+
+
+
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-syllabus-department">
+
+
+
+                                                <option value="">Select Department</option>
+
+
+
+                                                @forelse($instituteDepartments as $dept)
+
+
+
+                                                <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+
+
+
+                                                @empty
+
+
+
+                                                <option value="">No departments found</option>
+
+
+
+                                                @endforelse
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-6">
+
+
+
+                                            <label class="form-label fze main-font text-capitalize">course</label>
+
+
+
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-syllabus-course">
+
+
+
+                                                <option value="">Select Department First</option>
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+
+
+                                        <h5 class="main-font fze font-500 mb-0 text-capitalize" style="color:#7a0202;">
+
+
+
+                                            <i class="bi bi-list-columns me-1"></i>syllabus details
+
+
+
+                                        </h5>
+
+
+
+                                        <div id="inst-syllabus-pdf-actions" style="display:none;">
+
+
+
+                                            <button class="btn web-btn-2 fze shadow-none" id="inst-download-syllabus-pdf">
+
+
+
+                                                <span id="inst-syllabus-pdf-btn-text"><i class="bi bi-file-earmark-pdf me-1"></i> Download PDF</span>
+
+
+
+                                                <span id="inst-syllabus-pdf-btn-loading" style="display:none;"><span class="spinner-border spinner-border-sm me-1" role="status"></span> Generating...</span>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                    <div class="table-responsive">
+
+
+
+                                        <table class="table table-bordered table-hover table-striped mb-0">
+
+
+
+                                            <thead style="background-color:#ffcbc8;">
+
+
+
+                                                <tr>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:4%;">#</th>
+
+
+
+                                                    <th class="fze text-capitalize text-start" style="color:#7a0202; width:16%;">subject</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:7%;">semester</th>
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202; width:12%;">course</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">theory marks</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">theory hrs</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">practical marks</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">practical hrs</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:6%;"><i class="bi bi-file-earmark-pdf"></i></th>
+
+
+
+                                                </tr>
+
+
+
+                                            </thead>
+
+
+
+                                            <tbody id="inst-syllabus-tbody">
+
+
+
+                                                <tr>
+
+
+
+                                                    <td colspan="9" class="text-center fze text-muted py-4">
+
+
+
+                                                        <i class="bi bi-inbox me-2"></i>Select a department to view syllabus
+
+
+
+                                                    </td>
+
+
+
+                                                </tr>
+
+
+
+                                            </tbody>
+
+
+
+                                        </table>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+
+
+
+
+                    {{-- ═══ CENTER FEE TAB PANE ═══ --}}
+
+
+
+                    <div class="tab-pane fade" id="v-pills-center-fee-view" role="tabpanel" aria-labelledby="v-pills-center-fee-tab" tabindex="0">
+
+
+
+                        <div class="container-fluid py-3">
+
+
+
+                            <div class="alert fze main-font mb-3 py-2" style="background-color:#fff3cd; border-left:4px solid #7a0202;">
+
+
+
+                                <i class="bi bi-info-circle me-2" style="color:#7a0202;"></i>
+
+
+
+                                <strong>Your Fee Tier:</strong>
+
+
+
+                                <span id="inst-cf-tier-badge" class="ms-1 badge text-white" style="background-color:#7a0202;">Loading...</span>
+
+
+
+                                <span class="ms-2 text-muted small">Current session uses this tier. Past sessions use Old Fee.</span>
+
+
+
+                            </div>
+
+
+
+                            <div class="row mb-3">
+
+
+
+                                <div class="col-md-4">
+
+
+
+                                    <label class="form-label fze main-font text-capitalize">filter by department</label>
+
+
+
+                                    <select class="form-select shadow-none fze main-font" id="inst-cf-department">
+
+
+
+                                        <option value="">-- Select Department --</option>
+
+
+
+                                        @foreach($allDepartments as $dept)
+
+
+
+                                            <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+
+
+
+                                        @endforeach
+
+
+
+                                    </select>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                            <div id="inst-cf-table-wrapper" style="display:none;">
+
+
+
+                                <div class="table-responsive">
+
+
+
+                                    <table class="table table-bordered table-striped table-hover mb-0">
+
+
+
+                                        <thead style="background-color:#ffcbc8;">
+
+
+
+                                            <tr>
+
+
+
+                                                <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+
+
+
+                                                <th class="fze text-capitalize text-center" style="color:#7a0202;" id="inst-cf-fee-col-header">Your Fee (₹)</th>
+
+
+
+                                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee (₹)</th>
+
+
+
+                                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Consultant Fee (₹)</th>
+
+
+
+                                            </tr>
+
+
+
+                                        </thead>
+
+
+
+                                        <tbody id="inst-cf-tbody"></tbody>
+
+
+
+                                    </table>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                            <div id="inst-cf-empty" class="text-center text-muted fze py-4" style="display:none;">
+
+
+
+                                <i class="bi bi-info-circle me-2"></i>No fee records found for this department.
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+
+
+
+
+                    {{-- ═══ DATESHEET TAB PANE ═══ --}}
+
+
+
+                    <div class="tab-pane fade" id="v-pills-institute-datesheet-view" role="tabpanel" aria-labelledby="v-pills-institute-datesheet-tab" tabindex="0">
+
+
+
+                        <div class="container-fluid py-3">
+
+
+
+                            <div class="card border-0 shadow">
+
+
+
+                                <div class="card-body">
+
+
+
+                                    <h4 class="main-font fw-bold fze mb-4 text-capitalize" style="color:#7a0202;">
+
+
+
+                                        <i class="bi bi-calendar2-week me-2"></i>Exam Datesheet
+
+
+
+                                    </h4>
+
+
+
+                                    <div class="inst-datesheet-result mb-3"></div>
+
+
+
+                                    <div class="row g-3 mb-4">
+
+
+
+                                        <div class="col-md-3">
+
+
+
+                                            <label class="form-label fze main-font text-capitalize">department <span class="text-danger">*</span></label>
+
+
+
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-ds-department">
+
+
+
+                                                <option value="">Select Department</option>
+
+
+
+                                                @forelse($instituteDepartments as $dept)
+
+
+
+                                                <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+
+
+
+                                                @empty
+
+
+
+                                                <option value="">No departments found</option>
+
+
+
+                                                @endforelse
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-3">
+
+
+
+                                            <label class="form-label fze main-font text-capitalize">course</label>
+
+
+
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-ds-course">
+
+
+
+                                                <option value="">Select Department First</option>
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-2">
+
+
+
+                                            <label class="form-label fze main-font text-capitalize">session</label>
+
+
+
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-ds-session">
+
+
+
+                                                <option value="">All Sessions</option>
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-2">
+
+
+
+                                            <label class="form-label fze main-font text-capitalize">batch</label>
+
+
+
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-ds-batch">
+
+
+
+                                                <option value="">All Batches</option>
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-2">
+
+
+
+                                            <label class="form-label fze main-font text-capitalize">year / sem</label>
+
+
+
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-ds-year-sem">
+
+
+
+                                                <option value="">All</option>
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+
+
+                                        <h5 class="main-font fze font-500 mb-0 text-capitalize" style="color:#7a0202;">
+
+
+
+                                            <i class="bi bi-list-columns me-1"></i>datesheet details
+
+
+
+                                        </h5>
+
+
+
+                                        <div id="inst-ds-pdf-actions" style="display:none;">
+
+
+
+                                            <button class="btn web-btn-2 fze shadow-none" id="inst-download-datesheet-pdf">
+
+
+
+                                                <span id="inst-ds-pdf-btn-text"><i class="bi bi-file-earmark-pdf me-1"></i> Download PDF</span>
+
+
+
+                                                <span id="inst-ds-pdf-btn-loading" style="display:none;"><span class="spinner-border spinner-border-sm me-1" role="status"></span> Generating...</span>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                    <div class="table-responsive">
+
+
+
+                                        <table class="table table-bordered table-hover table-striped mb-0">
+
+
+
+                                            <thead style="background-color:#ffcbc8;">
+
+
+
+                                                <tr>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:4%;">#</th>
+
+
+
+                                                    <th class="fze text-capitalize text-start" style="color:#7a0202; width:20%;">subject</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">year/sem</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:12%;">exam date</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">start time</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">end time</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:7%;">max hrs</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">batch</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">exam held</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">session</th>
+
+
+
+                                                </tr>
+
+
+
+                                            </thead>
+
+
+
+                                            <tbody id="inst-ds-tbody">
+
+
+
+                                                <tr>
+
+
+
+                                                    <td colspan="11" class="text-center fze text-muted py-4">
+
+
+
+                                                        <i class="bi bi-inbox me-2"></i>Select a department to view datesheet
+
+
+
+                                                    </td>
+
+
+
+                                                </tr>
+
+
+
+                                            </tbody>
+
+
+
+                                        </table>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    {{-- ═══ ADMIT CARD TAB PANE ═══ --}}
+
+
+
+                    <div class="tab-pane fade" id="v-pills-admit-card-view" role="tabpanel" aria-labelledby="v-pills-admit-card-tab" tabindex="0">
+
+
+
+                        <div class="container-fluid py-3">
+
+
+
+                            <div class="card border-0 shadow">
+
+
+
+                                <div class="card-body">
+
+
+
+                                    <h4 class="main-font fw-bold fze mb-4 text-capitalize" style="color:#7a0202;">
+
+
+
+                                        <i class="bi bi-person-vcard me-2"></i>Admit Card
+
+
+
+                                    </h4>
+
+
+
+                                    <div id="inst-admit-card-result" class="mb-3"></div>
+
+
+
+
+
+
+
+                                    {{-- Filters --}}
+
+
+
+                                    <div class="row g-3 mb-4">
+
+
+
+                                        <div class="col-md-2">
+
+
+
+                                            <label class="form-label fze main-font text-capitalize">department</label>
+
+
+
+                                            <select class="form-select shadow-none fze main-font" id="inst-ac-dept">
+
+
+
+                                                <option value="">-- All Departments --</option>
+
+
+
+                                                @forelse($allDepartments ?? [] as $dept)
+
+
+
+                                                <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+
+
+
+                                                @empty
+
+
+
+                                                @endforelse
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-2">
+
+
+
+                                            <label class="form-label fze main-font text-capitalize">course</label>
+
+
+
+                                            <select class="form-select shadow-none fze main-font" id="inst-ac-course" disabled>
+
+
+
+                                                <option value="">-- Select Department First --</option>
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-2">
+
+
+
+                                            <label class="form-label fze main-font text-capitalize">session</label>
+
+
+
+                                            <select class="form-select shadow-none fze main-font" id="inst-ac-session" disabled>
+
+
+
+                                                <option value="">-- Select Course First --</option>
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-2">
+
+
+
+                                            <label class="form-label fze main-font text-capitalize">year/semester</label>
+
+
+
+                                            <select class="form-select shadow-none fze main-font" id="inst-ac-year" disabled>
+
+
+
+                                                <option value="">-- Select Session First --</option>
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-2">
+
+
+
+                                            <label class="form-label fze main-font text-capitalize">batch</label>
+
+
+
+                                            <select class="form-select shadow-none fze main-font" id="inst-ac-batch" disabled>
+
+
+
+                                                <option value="">-- Select Year/Semester First --</option>
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-2">
+
+
+
+                                            <label class="form-label fze main-font text-capitalize">search</label>
+
+
+
+                                            <input type="text" class="form-control shadow-none fze main-font" id="inst-ac-search" placeholder="Search by name or enrollment...">
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+
+
+
+
+                                    {{-- Students Table --}}
+
+
+
+                                    <div class="table-responsive">
+
+
+
+                                        <table class="table table-bordered table-hover table-striped mb-0">
+
+
+
+                                            <thead style="background-color:#ffcbc8;">
+
+
+
+                                                <tr>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:5%;">Sr.</th>
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Batch</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:12%;">Action</th>
+
+
+
+                                                </tr>
+
+
+
+                                            </thead>
+
+
+
+                                            <tbody id="inst-admit-card-tbody">
+
+
+
+                                                <tr><td colspan="7" class="text-center fze text-muted py-4">Select session and batch to load admit cards...</td></tr>
+
+
+
+                                            </tbody>
+
+
+
+                                        </table>
+
+
+
+                                    </div>
+
+
+
+                                    <div id="inst-admit-card-empty" class="text-center text-muted fze py-4" style="display:none;">
+
+
+
+                                        <i class="bi bi-info-circle me-2"></i>No admit cards available for selected criteria.
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    {{-- ═══ MARKSHEET REVIEW TAB PANE ═══ --}}
+
+
+
+                    <div class="tab-pane fade" id="v-pills-marksheet-review" role="tabpanel" aria-labelledby="v-pills-marksheet-review-tab" tabindex="0">
+
+
+
+                        <div class="container-fluid py-3">
+
+
+
+                            <div class="card border-0 shadow-sm mb-3">
+
+
+
+                                <div class="card-header" style="background-color:#ffcbc8;">
+
+
+
+                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-arrow-repeat me-2"></i>Marksheet Review - Rejected by Admin</h5>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                            <div class="alert fze main-font py-2" style="background-color:#f8d7da; border-left:4px solid #721c24;">
+
+
+
+                                <i class="bi bi-exclamation-triangle me-2" style="color:#721c24;"></i>
+
+
+
+                                <strong>Note:</strong> These marksheets were rejected by the admin. Please review the rejection reason, edit your marksheet, and resubmit for approval.
+
+
+
+                            </div>
+
+
+
+                            <div class="table-responsive">
+
+
+
+                                <table class="table table-bordered table-striped table-hover mb-0">
+
+
+
+                                    <thead style="background-color:#ffcbc8;">
+
+
+
+                                        <tr>
+
+
+
+                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+
+
+
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+
+
+
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+
+
+
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+
+
+
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Rejection Reason</th>
+
+
+
+                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+
+
+
+                                        </tr>
+
+
+
+                                    </thead>
+
+
+
+                                    <tbody>
+
+
+
+                                        @php
+
+
+
+                                            $rejectedCount = 0;
+
+
+
+                                        @endphp
+
+
+
+                                        @forelse($instituteStudents as $student)
+
+
+
+                                            @if($student->marksheet_status === 'rejected')
+
+
+
+                                                @php
+
+
+
+                                                    $rejectedCount++;
+
+
+
+                                                @endphp
+
+
+
+                                                <tr>
+
+
+
+                                                    <td class="text-center fze">{{ $rejectedCount }}</td>
+
+
+
+                                                    <td class="fze">{{ $student->applicant_enrollment_no }}</td>
+
+
+
+                                                    <td class="fze">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
+
+
+
+                                                    <td class="fze">{{ $student->applicant_course }}</td>
+
+
+
+                                                    <td class="fze" title="{{ $student->marksheet_rejected_reason }}">
+
+
+
+                                                        <span class="text-truncate d-inline-block" style="max-width: 200px;">
+
+
+
+                                                            {{ $student->marksheet_rejected_reason }}
+
+
+
+                                                        </span>
+
+
+
+                                                    </td>
+
+
+
+                                                    <td class="text-center">
+
+
+
+                                                        <a href="{{ route('date-entry-marksheet-edit-institute', $student->applicant_enrollment_no) }}" class="btn btn-sm btn-warning fze" target="_blank" rel="noopener noreferrer" title="Edit & Resubmit">
+
+
+
+                                                            <i class="bi bi-pencil-square me-1"></i>Edit & Resubmit
+
+
+
+                                                        </a>
+
+
+
+                                                    </td>
+
+
+
+                                                </tr>
+
+
+
+                                            @endif
+
+
+
+                                        @empty
+
+
+
+                                        @endforelse
+
+
+
+                                        @if($rejectedCount === 0)
+
+
+
+                                            <tr>
+
+
+
+                                                <td colspan="7" class="text-center fze text-muted py-4">
+
+
+
+                                                    <i class="bi bi-info-circle me-2"></i>No rejected marksheets found.
+
+
+
+                                                </td>
+
+
+
+                                            </tr>
+
+
+
+                                        @endif
+
+
+
+                                    </tbody>
+
+
+
+                                </table>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+
+
+
+
+                                        <div class="tab-pane fade" id="v-pills-id-card-view" role="tabpanel" aria-labelledby="v-pills-id-card-tab" tabindex="0">
+
+
+
+                        <div class="container-fluid py-3">
+
+
+
+                            <div class="card border-0 shadow">
+
+
+
+                                <div class="card-body">
+
+
+
+                                    <h4 class="main-font fw-bold fze mb-4 text-capitalize" style="color:#7a0202;">
+
+
+
+                                        <i class="bi bi-person-badge me-2"></i>Student ID Card
+
+
+
+                                    </h4>
+
+
+
+                                    <div id="inst-id-card-result" class="mb-3"></div>
+
+
+
+                                    <div class="row g-3 mb-4">
+
+
+
+                                        <div class="col-md-3">
+
+
+
+                                            <label class="form-label fze main-font text-capitalize">department</label>
+
+
+
+                                            <select class="form-select shadow-none fze main-font" id="inst-idcard-dept">
+
+
+
+                                                <option value="">-- All Departments --</option>
+
+
+
+                                                @forelse($instituteDepartments as $dept)
+
+
+
+                                                <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+
+
+
+                                                @empty
+
+
+
+                                                @endforelse
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-3">
+
+
+
+                                            <label class="form-label fze main-font text-capitalize">course</label>
+
+
+
+                                            <select class="form-select shadow-none fze main-font" id="inst-idcard-course" disabled>
+
+
+
+                                                <option value="">-- Select Department First --</option>
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-3">
+
+
+
+                                            <label class="form-label fze main-font">session</label>
+
+
+
+                                            <select class="form-select shadow-none fze main-font" id="inst-idcard-session" disabled>
+
+
+
+                                                <option value="">-- Select Course First --</option>
+
+
+
+                                            </select>
+
+
+
+                                        </div>
+
+
+
+                                        <div class="col-md-3 d-flex align-items-end">
+
+
+
+                                            <button class="btn web-btn-2 w-100 fze shadow-none" id="inst-idcard-load-btn"><i class="bi bi-search me-1"></i>Load ID Cards</button>
+
+
+                                            <small class="text-muted fze main-font small ms-2"><i class="bi bi-info-circle me-1"></i>Filters above narrow results.</small>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                    <div class="table-responsive">
+
+
+
+                                        <table class="table table-bordered table-hover mb-0">
+
+
+
+                                            <thead style="background-color:#ffcbc8;">
+
+
+
+                                                <tr>
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">#</th>
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+
+
+
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">ID Card</th>
+
+
+
+                                                </tr>
+
+
+
+                                            </thead>
+
+
+
+                                            <tbody id="inst-id-card-tbody">
+
+
+
+                                                <tr><td colspan="7" class="text-center fze text-muted py-3">@forelse($instituteStudents as $student)
+
+
+                                            @if($student->status == 'approved')
+
+
+                                            <tr data-department="{{ $student->applicant_course_department }}" data-course="{{ $student->applicant_course }}" data-session="{{ $student->applicant_course_session }}">
+
+
+                                                <td class="fze text-capitalize">{{ $loop->iteration }}</td>
+
+
+                                                <td class="fze text-capitalize">{{ $student->applicant_enrollment_no }}</td>
+
+
+                                                <td class="fze text-capitalize">{{ $student->applicant_first_name }} {{ $student->applicant_last_name }}</td>
+
+
+                                                <td class="fze text-capitalize">{{ $student->applicant_course_department }}</td>
+
+
+                                                <td class="fze text-capitalize">{{ $student->applicant_course }}</td>
+
+
+                                                <td class="fze text-capitalize">{{ $student->applicant_course_session }}</td>
+
+
+                                                <td class="text-center">
+
+
+                                                    <a href="{{ url('institute/id-card') }}/{{ $student->applicant_enrollment_no }}" target="_blank" style="background-color:#7a0202; color:white;" class="btn btn-sm" onmouseover="this.style.backgroundColor='#5a0101'" onmouseout="this.style.backgroundColor='#7a0202'" title="View ID Card"><i class="bi bi-person-vcard"></i></a>
+
+
+                                                </td>
+
+
+                                            </tr>
+
+
+                                            @endif
+
+
+                                            @empty
+
+
+                                            <tr><td colspan="7" class="text-center fze text-muted py-3">No approved students found.</td></tr>
+
+
+                                            @endforelse
+
+
+
+                                            </tbody>
+
+
+
+                                        </table>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+<div class="tab-pane fade" id="v-pills-profile-view" role="tabpanel" aria-labelledby="v-pills-profile-tab" tabindex="0">
+
+
+
+                        <div class="container-fluid py-3">
+
+
+
+                            <ul class="nav nav-pills mb-4" id="profileSubTabs" role="tablist">
+
+
+
+                                <li class="nav-item">
+
+
+
+                                    <button class="nav-link active font-500 text-capitalize main-font fze" id="profile-info-tab" data-bs-toggle="tab" data-bs-target="#profile-info" type="button" role="tab">profile</button>
+
+
+
+                                </li>
+
+
+
+                                <li class="nav-item">
+
+
+
+                                    <button class="nav-link font-500 text-capitalize main-font fze" id="profile-password-tab" data-bs-toggle="tab" data-bs-target="#profile-password" type="button" role="tab">change password</button>
+
+
+
+                                </li>
+
+
+
+                                <li class="nav-item">
+
+
+
+                                    <button class="nav-link font-500 text-capitalize main-font fze" id="profile-logo-tab" data-bs-toggle="tab" data-bs-target="#profile-logo" type="button" role="tab">update logo</button>
+
+
+
+                                </li>
+
+
+
+                            </ul>
+
+
+
+                            <div class="tab-content" id="profileSubTabsContent">
+
+
+
+                                <div class="tab-pane fade show active" id="profile-info" role="tabpanel" aria-labelledby="profile-info-tab">
+
+
+
+                                    <div class="row justify-content-center">
+
+
+
+                                        <div class="col-md-8">
+
+
+
+                                            <div class="card border-0 shadow">
+
+
+
+                                                <div class="card-body">
+
+
+
+                                                    <div class="text-center mb-4">
+
+
+
+                                                        @if($instituteDocuments->institute_logo)
+
+
+
+                                                            <img src="{{ asset('storage/' . $instituteDocuments->institute_logo) }}" alt="logo" id="profile-logo-preview" class="rounded-circle mb-3" style="height: 12vh; width: 12vh; object-fit: cover;">
+
+
+
+                                                        @else
+
+
+
+                                                            <img src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="logo" id="profile-logo-preview" class="rounded-circle mb-3" style="height: 12vh; width: 12vh;">
+
+
+
+                                                        @endif
+
+
+
+                                                        <h5 class="fze main-font text-capitalize mb-1">{{ $instituteDocuments->institute_name }}</h5>
+
+
+
+                                                        <p class="fze text-muted mb-0">{{ $instituteDocuments->institute_email }}</p>
+
+
+
+                                                    </div>
+
+
+
+                                                    <form id="institute-profile-form" enctype="multipart/form-data">
+
+
+
+                                                        @csrf
+
+
+
+                                                        <div class="profile-form-result mb-3"></div>
+
+
+
+                                                        <div class="row">
+
+
+
+                                                            <div class="col-md-6 mb-3">
+
+
+
+                                                                <label class="form-label fze main-font text-capitalize">institute name (read-only)</label>
+
+
+
+                                                                <input type="text" class="form-control shadow-none fze main-font bg-light" value="{{ $instituteDocuments->institute_name }}" readonly>
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 mb-3">
+
+
+
+                                                                <label class="form-label fze main-font text-capitalize">email (read-only)</label>
+
+
+
+                                                                <input type="email" class="form-control shadow-none fze main-font bg-light" value="{{ $instituteDocuments->institute_email }}" readonly>
+
+
+
+                                                            </div>
+
+
+
+                                                        </div>
+
+
+
+                                                        <div class="row">
+
+
+
+                                                            <div class="col-md-6 mb-3">
+
+
+
+                                                                <label class="form-label fze main-font text-capitalize">phone</label>
+
+
+
+                                                                <input type="text" class="form-control shadow-none fze main-font" name="institute_phone" value="{{ $instituteDocuments->institute_phone ?? '' }}" maxlength="20" placeholder="Enter phone number">
+
+
+
+                                                            </div>
+
+
+
+                                                            <div class="col-md-6 mb-3">
+
+
+
+                                                                <label class="form-label fze main-font text-capitalize">institute code (read-only)</label>
+
+
+
+                                                                <input type="text" class="form-control shadow-none fze main-font bg-light" value="{{ $instituteDocuments->institute_code }}" readonly>
+
+
+
+                                                            </div>
+
+
+
+                                                        </div>
+
+
+
+                                                        <div class="mb-3">
+
+
+
+                                                            <label class="form-label fze main-font text-capitalize">address</label>
+
+
+
+                                                            <textarea class="form-control shadow-none fze main-font" name="institute_address" rows="3" maxlength="500" placeholder="Enter address">{{ $instituteDocuments->institute_address ?? '' }}</textarea>
+
+
+
+                                                        </div>
+
+
+
+                                                        <button type="submit" class="btn web-btn-2 fze shadow-none text-capitalize w-100">save changes</button>
+
+
+
+                                                    </form>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+
+
+
+
+                                <div class="tab-pane fade" id="profile-password" role="tabpanel" aria-labelledby="profile-password-tab">
+
+
+
+                                    <div class="row justify-content-center">
+
+
+
+                                        <div class="col-md-6">
+
+
+
+                                            <div class="card border-0 shadow">
+
+
+
+                                                <div class="card-body">
+
+
+
+                                                    <h5 class="fze main-font fw-bold mb-3 text-capitalize" style="color:#7a0202;">change password</h5>
+
+
+
+                                                    <form id="institute-password-form">
+
+
+
+                                                        @csrf
+
+
+
+                                                        <div class="password-form-result mb-3"></div>
+
+
+
+                                                        <div class="mb-3">
+
+
+
+                                                            <label class="form-label fze main-font text-capitalize">current password</label>
+
+
+
+                                                            <input type="password" class="form-control shadow-none fze main-font" name="current_password" required placeholder="Enter current password">
+
+
+
+                                                        </div>
+
+
+
+                                                        <div class="mb-3">
+
+
+
+                                                            <label class="form-label fze main-font text-capitalize">new password</label>
+
+
+
+                                                            <input type="password" class="form-control shadow-none fze main-font" name="new_password" required placeholder="Min 8 chars — uppercase, lowercase & digit required">
+
+
+
+                                                        </div>
+
+
+
+                                                        <div class="mb-3">
+
+
+
+                                                            <label class="form-label fze main-font text-capitalize">confirm new password</label>
+
+
+
+                                                            <input type="password" class="form-control shadow-none fze main-font" name="new_password_confirmation" required placeholder="Re-enter new password">
+
+
+
+                                                        </div>
+
+
+
+                                                        <button type="submit" class="btn web-btn-2 fze shadow-none text-capitalize w-100">change password</button>
+
+
+
+                                                    </form>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+
+
+
+
+                                <div class="tab-pane fade" id="profile-logo" role="tabpanel" aria-labelledby="profile-logo-tab">
+
+
+
+                                    <div class="row justify-content-center">
+
+
+
+                                        <div class="col-md-6">
+
+
+
+                                            <div class="card border-0 shadow">
+
+
+
+                                                <div class="card-body text-center">
+
+
+
+                                                    <h5 class="fze main-font fw-bold mb-3 text-capitalize" style="color:#7a0202;">update logo</h5>
+
+
+
+                                                    <div class="mb-4">
+
+
+
+                                                        @if($instituteDocuments->institute_logo)
+
+
+
+                                                            <img src="{{ asset('storage/' . $instituteDocuments->institute_logo) }}" alt="logo" id="logo-upload-preview" class="rounded-circle mb-3" style="height: 15vh; width: 15vh; object-fit: cover;">
+
+
+
+                                                        @else
+
+
+
+                                                            <img src="https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid&w=740" alt="logo" id="logo-upload-preview" class="rounded-circle mb-3" style="height: 15vh; width: 15vh;">
+
+
+
+                                                        @endif
+
+
+
+                                                        <p class="fze text-muted">Current Logo</p>
+
+
+
+                                                    </div>
+
+
+
+                                                    <form id="institute-logo-form" enctype="multipart/form-data">
+
+
+
+                                                        @csrf
+
+
+
+                                                        <div class="logo-form-result mb-3"></div>
+
+
+
+                                                        <div class="mb-3">
+
+
+
+                                                            <label class="form-label fze main-font text-capitalize">select new logo (jpg/png — max 1mb)</label>
+
+
+
+                                                            <input type="file" class="form-control shadow-none fze main-font" name="logo" id="logo-file-input" accept=".jpg,.jpeg,.png" required onchange="previewLogo(this);">
+
+
+
+                                                        </div>
+
+
+
+                                                        <button type="submit" class="btn web-btn-2 fze shadow-none text-capitalize w-100">upload logo</button>
+
+
+
+                                                    </form>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+    </main>
+
+
+
+        <x-institute-student-view-modal />
+        <x-institute-student-edit-modal :allDepartments="$allDepartments" :allSessions="$allSessions" />
+
+
+
+    @include('institute.institute-popups')
+
+
+
+
+
+
+
+    <div class="modal fade" id="requestTopupModal" tabindex="-1">
+
+
+
+        <div class="modal-dialog modal-dialog-centered">
+
+
+
+            <div class="modal-content">
+
+
+
+                <div class="modal-header">
+
+
+
+                    <h5 class="modal-title main-font fze text-capitalize">request top-up</h5>
+
+
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+
+
+                </div>
+
+
+
+                <div class="modal-body">
+
+
+
+                    <form id="request-topup-form" enctype="multipart/form-data">
+
+
+
+                        @csrf
+
+
+
+                        <div class="request-topup-result mb-2"></div>
+
+
+
+                        <div class="mb-2">
+
+
+
+                            <label for="requested-amount" class="form-label main-font fze text-capitalize">amount</label>
+
+
+
+                            <input type="number" class="form-control main-font fze shadow-none" id="requested-amount" name="requested_amount" min="1" max="9999999" step="0.01" required>
+
+
+
+                        </div>
+
+
+
+                        <div class="mb-2">
+
+
+
+                            <label for="payment-reference" class="form-label main-font fze text-capitalize">payment reference / UTR number</label>
+
+
+
+                            <input type="text" class="form-control main-font fze shadow-none" id="payment-reference" name="payment_reference" maxlength="100" required>
+
+
+
+                        </div>
+
+
+
+                        <div class="mb-2">
+
+
+
+                            <label for="payment-mode" class="form-label main-font fze text-capitalize">payment mode</label>
+
+
+
+                            <select class="form-select main-font fze shadow-none" id="payment-mode" name="payment_mode" required>
+
+
+
+                                <option value="" class="main-font fze">Choose Payment Mode</option>
+
+
+
+                                <option value="NEFT" class="main-font fze">NEFT</option>
+
+
+
+                                <option value="RTGS" class="main-font fze">RTGS</option>
+
+
+
+                                <option value="IMPS" class="main-font fze">IMPS</option>
+
+
+
+                                <option value="UPI" class="main-font fze">UPI</option>
+
+
+
+                                <option value="Cheque" class="main-font fze">Cheque</option>
+
+
+
+                                <option value="Cash Deposit" class="main-font fze">Cash Deposit</option>
+
+
+
+                                <option value="Online Transfer" class="main-font fze">Online Transfer</option>
+
+
+
+                                <option value="Other" class="main-font fze">Other</option>
+
+
+
+                            </select>
+
+
+
+                        </div>
+
+
+
+                        <div class="mb-2">
+
+
+
+                            <label for="payment-date" class="form-label main-font fze text-capitalize">payment date</label>
+
+
+
+                            <input type="date" class="form-control main-font fze shadow-none" id="payment-date" name="payment_date" required>
+
+
+
+                        </div>
+
+
+
+                        <div class="mb-3">
+
+
+
+                            <label for="payment-screenshot" class="form-label main-font fze text-capitalize">payment screenshot <span class="text-danger">*</span></label>
+
+
+
+                            <input type="file" class="form-control main-font fze shadow-none" id="payment-screenshot" name="payment_screenshot" accept=".jpg,.jpeg,.png,.pdf" required>
+
+
+
+                            <small class="fze main-font text-muted">jpg, jpeg, png, pdf — max 2MB</small>
+
+
+
+                        </div>
+
+
+
+                        <button type="submit" class="btn web-btn-2 w-100 fze">Submit Request</button>
+
+
+
+                    </form>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+
+
+    @section('extracss')
+
+
+
+    <style>
+
+
+
+        .nav .active {
+
+
+
+            background-color: #FFCBC8 !important;
+
+
+
+        }
+
+
+
+
+
+
+
+        .online-application-view-data .list-group .list-group-item {
+
+
+
+            cursor: pointer;
+
+
+
+        }
+
+
+
+
+
+
+
+        /* When institute is expired, hide non-allowed sidebar tabs */
+
+
+
+        .nav-pills[data-expired="true"] .nav-link:not(#v-pills-dashboard-tab):not(#v-pills-wallet-tab):not(#v-pills-renewal-tab) {
+
+
+
+            display: none !important;
+
+
+
+        }
+
+
+
+    </style>
+
+
+
+    @endsection
+
+
+
+    @section('extrajs')
+
+
+
+    @include('institute.institute-js')
+
+
+
+
+
+
+
+    @if($isExpired)
+
+
+
+    <script>
+
+
+
+        // Auto-click the renewal tab when account is expired
+
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+
+
+            setTimeout(function() {
+
+
+
+                var tab = document.getElementById('v-pills-renewal-tab');
+
+
+
+                if (tab) tab.click();
+
+
+
+            }, 600);
+
+
+
+        });
+
+
+
+    </script>
+
+
+
+    @endif
+
+
+
+
+
+
+
+    @if(session('expired_warning'))
+
+
+
+    <script>
+
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+
+
+            setTimeout(function() {
+
+
+
+                if (window.showInstituteRenewalToast) {
+
+
+
+                    window.showInstituteRenewalToast("{{ session('expired_warning') }}", 'warning');
+
+
+
+                }
+
+
+
+            }, 1000);
+
+
+
+        });
+
+
+
+    </script>
+
+
+
+    @endif
+
+
+
+    @endsection
+
+
+
+    @section('extrajscdns')
+
+
+
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
+
+
+
+    @endsection
+
+
+
+    @section('extracsscdns')
+
+
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.min.css">
+
+
+
+    @endsection
+
+
+
+</x-DefaultLayout>
+
+
+

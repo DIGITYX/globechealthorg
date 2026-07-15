@@ -1,0 +1,647 @@
+<?php
+
+use App\Http\Controllers\AboutUsController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AuthenticationController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InstituteController;
+use App\Http\Controllers\StudentSupportController;
+use App\Http\Controllers\DocumentVerificationController;
+use Illuminate\Support\Facades\Route;
+
+Route::controller(HomeController::class)->group(function () {
+    Route::get("/", "index")->name("login");
+    Route::get("landingcontent", "LandingComponent")->name(
+        "fetch-landing-content",
+    );
+    Route::get("landingnotice", "LandingNotice")->name("fetch-landing-notice");
+});
+
+Route::middleware("auth:admin")->group(function () {
+    Route::controller(AdminController::class)->group(function () {
+        Route::get("admin-dashboard", "index")->name("admindashboard");
+        Route::post("admin-logout", "destroy")->name("logout");
+        Route::post("update-landing-content", "UpdateLandingContent")->name(
+            "update-landing-content",
+        );
+        Route::post("create-campus-content", "CreateCampusContent")->name(
+            "create-campus-content",
+        );
+        Route::get("fetch-campus-content", "FetchCampusContent")->name(
+            "fetch-campus-content",
+        );
+        Route::delete(
+            "delete-campus-content/{id}",
+            "DeleteCampusContent",
+        )->name("delete-campus-content");
+        Route::post("update-campus-content/{id}", "UpdateCampusContent")->name(
+            "update-campus-content",
+        );
+        Route::post("create-notice-content", "CreatenoticeContent")->name(
+            "create-notice-content",
+        );
+        Route::delete(
+            "delete-notice-content/{id}",
+            "DeleteNoticeContent",
+        )->name("delete-notice-content");
+        Route::post("update-notice-content/{id}", "UpdateNoticeContent")->name(
+            "update-notice-content",
+        );
+        Route::get("fetch-notice-content", "FetchNoticeContent")->name(
+            "fetch-notice-content",
+        );
+        Route::post("create-course-content", "CreatecourseContent")->name(
+            "create-course-content",
+        );
+        Route::get("fetch-course-content", "FetchCourseContent")->name(
+            "fetch-course-content",
+        );
+        Route::delete(
+            "delete-course-content/{id}",
+            "DeleteCourseContent",
+        )->name("delete-course-content");
+        Route::post("update-course-content/{id}", "UpdateCourseContent")->name(
+            "update-course-content",
+        );
+        Route::post("create-video-content", "CreatevideoContent")->name(
+            "create-video-content",
+        );
+        Route::get("fetch-video-content", "FetchVideoContent")->name(
+            "fetch-video-content",
+        );
+        Route::delete("delete-video-content/{id}", "DeleteVideoContent")->name(
+            "delete-video-content",
+        );
+        Route::post("update-video-content/{id}", "UpdateVideosContent")->name(
+            "update-youtube-content",
+        );
+        Route::post("create-partner-content", "CreatepartnerContent")->name(
+            "create-partner-content",
+        );
+        Route::get("fetch-partner-content", "FetchPartnerContent")->name(
+            "fetch-partner-content",
+        );
+        Route::delete(
+            "delete-partner-content/{id}",
+            "DeletePlacementContent",
+        )->name("delete-placement-content");
+        Route::post(
+            "update-partner-content/{id}",
+            "UpdatePartnerContent",
+        )->name("update-partner-content");
+        Route::post("create-member-content", "CreatememberContent")->name(
+            "create-member-content",
+        );
+        Route::get("fetch-member-content", "FetchMemberContent")->name(
+            "fetch-member-content",
+        );
+        Route::delete(
+            "delete-member-content/{id}",
+            "DeleteMemberContent",
+        )->name("delete-member-content");
+        Route::post("update-member-content/{id}", "UpdateMemberContent")->name(
+            "update-member-content",
+        );
+        Route::post("create-blog-content", "CreateblogContent")->name(
+            "create-blog-content",
+        );
+        Route::get("fetch-blog-content", "FetchBlogContent")->name(
+            "fetch-blog-content",
+        );
+        Route::delete("delete-blogs-content/{id}", "DeleteBlogContent")->name(
+            "delete-blogs-content",
+        );
+        Route::post("update-blog-content/{id}", "UpdateBlogContent")->name(
+            "update-blog-content",
+        );
+        Route::post(
+            "add-student-personal-details",
+            "AddStudentPersonalDetails",
+        )->name("add-student-personal-details");
+        Route::post(
+            "add-student-academic-basic-details",
+            "AddStudentAcademicBasicDetails",
+        )->name("add-student-academic-basic-details");
+        Route::post(
+            "add-student-academic-pg-details",
+            "AddStudentAcademicPgDetails",
+        )->name("add-student-academic-pg-details");
+        Route::post(
+            "add-applicant-online-payment-details",
+            "AddapplicantonlinePaymentDetails",
+        )->name("add-applicant-online-payment-details");
+        Route::post(
+            "add-applicant-offline-payment-details",
+            "AddapplicantofflinePaymentDetails",
+        )->name("add-applicant-offline-payment-details");
+        Route::post(
+            "approved-online-admission",
+            "ApproveonlineAdmission",
+        )->name("approved-online-admission");
+        Route::post("reject-online-admission", "RejectonlineAdmission")->name(
+            "reject-online-admission",
+        );
+        Route::post("delete-online-admission", "DeleteonlineAdmission")->name(
+            "delete-online-admission",
+        );
+        Route::post("add-course", "AddCourse")->name("add-course-admin");
+        Route::post("add-department", "AddDepartment")->name(
+            "add-course-department",
+        );
+        Route::post("update-department", "updateDepartment")->name(
+            "update-department",
+        );
+        Route::post("delete-department", "DeleteDepartment")->name(
+            "delete-department",
+        );
+        // course-fetch moved to public routes below
+        Route::post("duration-fetch", "DurationFetch")->name("duration-fetch");
+        Route::post("add-syllabus", "AddSyllabus")->name("add-syllabus");
+        Route::patch("update-syllabus", "UpdateSyllabus")->name("update-syllabus");
+        Route::delete("delete-syllabus", "DeleteSyllabus")->name("delete-syllabus");
+        Route::post("fetch-syllabus-by-department", "FetchSyllabusByDepartment")->name("fetch-syllabus-by-department");
+        // Datesheet
+        Route::post("datesheet/year-sems", "FetchDatesheetYearSems")->name("datesheet-year-sems");
+        Route::post("datesheet/subjects", "FetchDatesheetSubjects")->name("datesheet-subjects");
+        Route::post("datesheet/save", "SaveDatesheet")->name("datesheet-save");
+        Route::get("datesheet/fetch", "FetchDatesheet")->name("datesheet-fetch");
+        Route::delete("datesheet/delete-row", "DeleteDatesheetRow")->name("datesheet-delete-row");
+        Route::get("datesheet/pdf", "GenerateDatesheetPdf")->name("datesheet-pdf");
+        // Exam Held
+        Route::post("exam-held/year-sems", "FetchExamHeldYearSems")->name("exam-held-year-sems");
+        Route::post("exam-held/save", "SaveExamHeld")->name("exam-held-save");
+        Route::get("exam-held/fetch", "FetchExamHeld")->name("exam-held-fetch");
+        Route::delete("exam-held/delete-row", "DeleteExamHeldRow")->name("exam-held-delete-row");
+        Route::post("add-institute", "Addinstitute")->name("add-institute");
+        Route::post("update-institute", "UpdateInstitute")->name("update-institute");
+        Route::post("toggle-institute-status", "ToggleInstituteStatus")->name("toggle-institute-status");
+        Route::get("get-institute/{id}", "GetInstitute")->name("get-institute");
+        Route::post(
+            "fetch-course-details",
+            "fetchByDepartmentwiseCourse",
+        )->name("fetchcourse-by-department");
+        Route::delete("delete-academic-course", "DeleteAcadmicCourse")->name(
+            "delete-academic-course",
+        );
+        Route::get("fetch-academic-details/{enrollmentNo}", "FetchAcademicDetails")->name("fetch-academic-details");
+        Route::patch("update-academic-course", "UpdateAcademicCourse")->name(
+            "update-academic-course",
+        );
+        Route::get("studentidcard/{enrollmentno}", "StudentIdCard")->name(
+            "student-id-card",
+        );
+        Route::get("edit-marksheet/{enrollmentno}", "EditMarksheet")->name(
+            "marksheet-edit",
+        );
+        Route::post("entry-marksheet-data", "MarksheetEntry")->name(
+            "marksheet-submit",
+        );
+        Route::get("marksheet/{enrollmentno}", "marksheet")->name(
+            "marksheet-show",
+        );
+        Route::get("marksheet/{enrollmentno}/2", "marksheetsecond")->name(
+            "marksheet-show-second",
+        );
+        Route::get("marksheet/{enrollmentno}/3", "marksheetthird")->name(
+            "marksheet-show-third",
+        );
+        Route::get("marksheet/{enrollmentno}/4", "marksheetfourth")->name(
+            "marksheet-show-fourth",
+        );
+        Route::post("add-signature", "AddSignature")->name("add-signature");
+        Route::get("admin-password-change", "AdminPasschange")->name(
+            "admin-password-change",
+        );
+        Route::patch("admin-password-save", "AdminPasswordSave")->name(
+            "admin-password-save",
+        );
+        Route::post("old-student-admission", "OldStudentAdmission")->name(
+            "old-student-admission",
+        );
+        Route::get("certificate/{enrollmentno}", "certificate")->name(
+            "certificate-view",
+        );
+        Route::get("migration-card/{enrollmentno}", "MigrationCard")->name(
+            "migration-card",
+        );
+        Route::get("transcript-card/{enrollmentno}", "TranscriptCard")->name(
+            "transcript-card",
+        );
+        Route::get(
+            "edit-old-marksheet/{enrollmentno}",
+            "EditOldMarksheet",
+        )->name("old-marksheet-edit");
+        Route::get("old-marksheet/{enrollmentno}", "Oldmarksheet")->name(
+            "old-marksheet-show",
+        );
+        Route::get(
+            "old-marksheet/{enrollmentno}/2",
+            "Oldmarksheetsecond",
+        )->name("old-marksheet-show-second");
+        Route::get("old-marksheet/{enrollmentno}/3", "Oldmarksheetthird")->name(
+            "old-marksheet-show-third",
+        );
+        Route::get(
+            "old-marksheet/{enrollmentno}/4",
+            "Oldmarksheetfourth",
+        )->name("old-marksheet-show-fourth");
+        Route::get("old-certificate/{enrollmentno}", "OldCertificate")->name(
+            "old-certificate",
+        );
+        Route::post(
+            "approved-center-admission",
+            "ApprovecenterAdmission",
+        )->name("approved-center-admission");
+        Route::post(
+            "reject-institute-admission",
+            "RejectInstituteAdmission",
+        )->name("reject-institute-admission");
+        Route::post(
+            "delete-institute-admission",
+            "DeleteinstituteAdmission",
+        )->name("delete-institute-admission");
+        Route::get(
+            "date-entry-marksheet-institute/{enrollmentno}",
+            "DateentryEditMarksheetInstitute",
+        )->name("date-entry-marksheet-edit-institute");
+        Route::get(
+            "marksheet-institute-view/{enrollmentno}",
+            "Institutemarksheetview",
+        )->name("marksheet-show-institute-view");
+        Route::get(
+            "marksheet-institute-view/{enrollmentno}/2",
+            "Institutemarksheetsecondview",
+        )->name("marksheet-show-second-Institute-view");
+        Route::get(
+            "marksheet-institute-view/{enrollmentno}/3",
+            "Institutemarksheetthirdview",
+        )->name("marksheet-show-third-Institute-view");
+        Route::get(
+            "marksheet-institute-view/{enrollmentno}/4",
+            "Institutemarksheetfourthview",
+        )->name("marksheet-show-fourth-Institute-view");
+        Route::post("approve-centre-old-student", "ApproveOldStudent")->name(
+            "approve-centre-old-student",
+        );
+        Route::post("entry-old-marksheet-data", "OldMarksheetEntry")->name(
+            "old-marksheet-submit",
+        );
+
+        // Passout Students
+        Route::get("passout-students", "PassoutStudents")->name(
+            "passout-students",
+        );
+
+        Route::get("fetch-passout-students", "FetchPassoutStudents")->name(
+            "fetch-passout-students",
+        );
+        Route::get("passout/check/{enrollmentNo}", "EligibilityCheck");
+        Route::post("passout/direct", "AdminDirectPassout")->name("admin-passout-direct");
+        Route::post("passout/approve/{id}", "ApprovePassoutById")->name("admin-passout-approve");
+        Route::post("passout/reject/{id}", "RejectPassoutById")->name("admin-passout-reject");
+        Route::get("passout/consolidated-marksheet/{enrollmentno}", "AdminConsolidatedMarksheet");
+        Route::get("passout/migration-card/{enrollmentno}", "AdminMigrationCard");
+        Route::get("passout/transcript-card/{enrollmentno}", "AdminTranscriptCard");
+        Route::get("passout/search-candidates", "SearchPassoutCandidates")->name("admin-passout-search");
+        Route::get("admin/institutes/list", "InstituteListForDropdown")->name("admin-institutes-list");
+        Route::get("admin/institute/affiliation-certificate/{id}", "InstituteAffiliationCertificate")->name("admin-institute-affiliation-cert");
+
+        Route::get("fetch-landing-statistics", "FetchLandingStatistics")->name("fetch-landing-statistics");
+        Route::post("update-landing-statistics", "UpdateLandingStatistics")->name("update-landing-statistics");
+        // Testimonials
+        Route::post(
+            "create-testimonial-content",
+            "CreateTestimonialContent",
+        )->name("create-testimonial-content");
+        Route::get(
+            "fetch-testimonial-content",
+            "FetchTestimonialContent",
+        )->name("fetch-testimonial-content");
+        Route::delete(
+            "delete-testimonial-content/{id}",
+            "DeleteTestimonialContent",
+        )->name("delete-testimonial-content");
+        Route::post(
+            "update-testimonial-content/{id}",
+            "UpdateTestimonialContent",
+        )->name("update-testimonial-content");
+
+        // Academics - Session
+        Route::post("academics/session", "AddAcademicSession")->name(
+            "academics-add-session",
+        );
+        Route::get("academics/session", "FetchAcademicSessions")->name(
+            "academics-fetch-sessions",
+        );
+        Route::patch("academics/session/{id}/toggle-status", "ToggleAcademicSessionStatus")->name(
+            "academics-toggle-session-status",
+        );
+        Route::patch("academics/session/{id}/set-current", "SetCurrentSession")->name(
+            "academics-set-current-session",
+        );
+        Route::patch("academics/session/{id}", "UpdateAcademicSession")->name(
+            "academics-update-session",
+        );
+
+        // Academics - Occupied
+        Route::get("academics/occupied", "FetchOccupied")->name(
+            "academics-fetch-occupied",
+        );
+        Route::post("academics/occupied", "AddOccupied")->name(
+            "academics-add-occupied",
+        );
+        Route::patch("academics/occupied/{id}", "UpdateOccupied")->name(
+            "academics-update-occupied",
+        );
+        Route::delete("academics/occupied/{id}", "DeleteOccupied")->name(
+            "academics-delete-occupied",
+        );
+        Route::get("academics/occupied/check", "CheckSeatAvailability")->name(
+            "academics-check-seat",
+        );
+        Route::post("academics/occupied/expire-pending", "FreePendingSeatsAfterExpiry")->name(
+            "academics-expire-pending",
+        );
+
+        // Course Batches
+        Route::get("/academics/batches", "GetCourseBatchMonths")->name("academics-get-batches");
+        Route::post("/academics/batches", "AddCourseBatch")->name("academics-add-batch");
+        Route::get("/academics/batches/fetch", "FetchCourseBatches")->name("academics-fetch-batches");
+        Route::delete("/academics/batches/delete-by-course-session", "DeleteCourseBatchByCourseSession")->name("academics-delete-batch-by-course-session");
+        Route::delete("/academics/batches/{id}", "DeleteCourseBatch")->name("academics-delete-batch");
+
+        // Course Details API
+        Route::get('/academics/course-details', 'GetCourseDetails')->name('academics-course-details');
+
+        // Wallet
+        Route::get("admin/wallet", "WalletIndex")->name("admin-wallet-index");
+        Route::post("admin/wallet/topup", "DirectTopUp")->name("admin-wallet-topup");
+        Route::get("admin/wallet/requests", "PendingRequests")->name("admin-wallet-requests");
+        Route::post("admin/wallet/requests/{id}/approve", "ApproveRequest")->name("admin-wallet-approve");
+        Route::post("admin/wallet/requests/{id}/reject", "RejectRequest")->name("admin-wallet-reject");
+        Route::get("admin/wallet/transactions/{instituteId}", "InstituteTransactions")->name("admin-wallet-transactions");
+
+        // Institute Renewal Management
+        Route::get("admin/renewal/plans", "GetRenewalPlans")->name("admin-renewal-plans-fetch");
+        Route::post("admin/renewal/plans", "UpdateRenewalPlans")->name("admin-renewal-plans-update");
+        Route::get("admin/renewal/requests", "GetPendingRenewalRequests")->name("admin-renewal-requests-pending");
+        Route::post("admin/renewal/requests/{id}/approve", "ApproveRenewalRequest")->name("admin-renewal-approve");
+        Route::post("admin/renewal/requests/{id}/reject", "RejectRenewalRequest")->name("admin-renewal-reject");
+
+        // Center Fee Management
+        Route::get("admin/center-fees", "FetchCenterFees")->name("admin-center-fees-fetch");
+        Route::post("admin/center-fees", "SaveCenterFee")->name("admin-center-fees-save");
+        Route::delete("admin/center-fees/{id}", "DeleteCenterFee")->name("admin-center-fees-delete");
+
+        // Institute Marksheet Approval Flow
+        Route::get("admin/institute-admissions", "FetchInstituteAdmissions")->name("admin-institute-admissions");
+        Route::get("admin/institute-marksheet/pending", "FetchPendingMarksheets")->name("admin-marksheet-pending");
+        Route::get("admin/institute-marksheet/approved", "FetchApprovedMarksheets")->name("admin-marksheet-approved");
+        Route::get("admin/institute-marksheet/exam-held-options/{semesterId}", "FetchExamHeldForSemester")->name("admin-marksheet-exam-held-options");
+        Route::post("admin/institute-marksheet/semester/approve", "ApproveSemester")->name("admin-marksheet-semester-approve");
+        // Admin Institute Marksheet Entry (Auto-Approve)
+        Route::get("admin/institute-marksheet/edit/{enrollmentno}", "AdminInstituteMarksheetEdit")->name("admin-institute-marksheet-edit");
+        Route::post("admin/institute-marksheet/save", "AdminInstituteMarksheetSave")->name("admin-institute-marksheet-save");
+        Route::post("admin/institute-marksheet/semester/reject", "RejectSemester")->name("admin-marksheet-semester-reject");
+        Route::post("admin/institute-marksheet/semester/ajax-save", "AdminInstituteMarksheetSemesterSave")->name("admin-institute-marksheet-semester-save");
+        Route::get("admin/institute-marksheet/semester/view/{semesterId}", "ViewSemesterMarksheet")->name("admin-marksheet-semester-view");
+
+        // Admit Cards
+        Route::get("admin/admit-cards", "FetchAdmitCards")->name("admin-admit-cards");
+        Route::post("admin/admit-cards/approve-all", "ApproveAllAdmitCards")->name("admin-admit-cards-approve-all");
+        Route::post("admin/admit-cards/toggle-hold/{id}", "ToggleAdmitCardHold")->name("admin-admit-cards-toggle-hold");
+        Route::get("admin/admit-card/pdf/{studentId}", "GenerateAdmitCardPdf")->name("admin-admit-card-pdf");
+        Route::get("admin/id-card/{enrollmentNo}", "GenerateIdCard")->name("admin-id-card");
+        // Admit Card Cascade Filters
+        Route::get("admin/admit-cards/sessions", "FetchAdmitCardSessions")->name("admin-admit-cards-sessions");
+        Route::get("admin/admit-cards/years-sems", "FetchAdmitCardYearsSems")->name("admin-admit-cards-years-sems");
+        Route::get("admin/admit-cards/batches", "FetchAdmitCardBatches")->name("admin-admit-cards-batches");
+
+    });
+    Route::get('admin/document-verification', [DocumentVerificationController::class, 'scanner'])->name('document-scanner');
+    Route::post('admin/document-verification', [DocumentVerificationController::class, 'scan'])->name('document-scan');
+    Route::get('admin/audit-log/admin', [\App\Http\Controllers\AuditLogController::class, 'adminLogs'])->name('audit-log-admin');
+    Route::get('admin/audit-log/center', [\App\Http\Controllers\AuditLogController::class, 'centerLogs'])->name('audit-log-center');
+});
+
+Route::get('verify/document/{token}', [DocumentVerificationController::class, 'show'])->name('document-verify');
+
+Route::controller(AuthenticationController::class)->group(function () {
+    Route::get("admin-login", "Adminlogin")->name("Adminlogin");
+    Route::get("employee-login", "Employeelogin")->name("Employeelogin");
+    Route::get("center-login", "Centerlogin")->name("Centerlogin");
+    Route::get("student-login", "Studentlogin")->name("Studentlogin");
+    Route::get("member-login", "Memberlogin")->name("Memberlogin");
+
+    Route::post("admin-verify", "AdminCheck")->name("admin-login-form")->middleware('throttle:login');
+    Route::post("employee-verify", "EmployeeCheck")->name(
+        "employee-login-form",
+    );
+    Route::post("center-verify", "CenterCheck")->name("center-login-form")->middleware('throttle:login');
+    Route::post("student-verify", "StudentCheck")->name("student-login-form");
+    Route::post("member-verify", "MemberCheck")->name("member-login-form");
+});
+
+Route::controller(AboutUsController::class)->group(function () {
+    Route::get("who-we-are", "WhoWeAre")->name("who-we-are");
+    Route::get("our-vision-mission", "OurVissionMission");
+    Route::get("director-message", "DirecterMessage");
+    Route::get("why-choose-us", "WhyChooseUs");
+    Route::get("accreditations-affiliations", "AccreditationsAffiliations");
+    Route::get("students-success-story", "StudentSuccessStory");
+    Route::get("our-facilites", "OurFacilites");
+    Route::get("quality-policy", "QualityPolicy");
+    Route::get("social-responsibility", "SocialResponsibility");
+    Route::get("carrier-opportunites", "CarrierOpportunites");
+});
+
+Route::get("blogs", [HomeController::class, "BlogsListing"])->name("blogs-listing");
+Route::get("blog/{id}", [HomeController::class, "BlogDetail"])->name("blog-detail");
+Route::get("courses", [HomeController::class, "AllCourses"])->name("all-courses");
+Route::get("course/{id}", [HomeController::class, "CourseDetail"])->name("course-detail");
+Route::get("partners", [HomeController::class, "AllPartners"])->name("all-partners");
+
+// Public passout document routes
+Route::controller(AdminController::class)->group(function () {
+    Route::get(
+        "consolidated-marksheet/{enrollmentno}",
+        "ConsolidatedMarksheet",
+    )->name("consolidated-marksheet");
+    Route::get(
+        "passout-migration/{enrollmentno}",
+        "PassoutMigrationCard",
+    )->name("passout-migration");
+    Route::get(
+        "passout-transcript/{enrollmentno}",
+        "PassoutTranscriptCard",
+    )->name("passout-transcript");
+    Route::get(
+        "passout-certificate/{enrollmentno}",
+        "PassoutCertificate",
+    )->name("passout-certificate");
+    Route::post("course-fetch", "CourseFetch")->name("course-fetch");
+    Route::get("batch-months", "GetCourseBatchMonths")->name("public-batch-months");
+});
+
+Route::controller(StudentSupportController::class)->group(function () {
+    Route::get("studentmarksheet", "StudentMarkSheet");
+    Route::get("studentcertificate", "StudentCertificate");
+    Route::get("student-portal", "StudentPortal")->name("student-portal");
+    Route::post("student-logout", "StudentLogout")->name("student-logout");
+    Route::get("verify-enrollment", "VerifyEnrollment")->name("verify-enrollment");
+    Route::post("verify-enrollment-check", "VerifyEnrollmentCheck")->name("verify-enrollment-check");
+    Route::get("online-admission", "Onlineapply")->name("online-application");
+    Route::get(
+        "online-admission/academic-details",
+        "OnlineapplyAcademicdetails",
+    )->name("online-application-academic-details");
+    Route::get(
+        "online-admission/status-check",
+        "Onlineapplicationstatuscheck",
+    )->name("online-application-status-check");
+    Route::post(
+        "online-admission/admission-status-check",
+        "AdmissionStatusCheck",
+    )->name("status-check-admission");
+    Route::post("online-application", "onlineApplication")->name(
+        "online-application-data",
+    );
+    Route::post(
+        "online-application/academic-details-upload",
+        "onlineApplicationAcademicdetails",
+    )->name("upload-academic-details");
+    Route::get(
+        "download-admission-pdf/{applicationNo}",
+        "downloadAdmissionPDF",
+    )->name("download-admission-pdf");
+});
+
+Route::middleware("auth:center")->group(function () {
+    Route::controller(InstituteController::class)->group(function () {
+        // ─── Dashboard (always accessible) ───
+        Route::get("institute-dashboard", "index")->name("center-dashboard");
+
+        // ─── Wallet (always accessible when expired) ───
+        Route::get("institute/wallet", "WalletDashboard")->name("institute-wallet-dashboard");
+        Route::post("institute/wallet/request", "SubmitCreditRequest")->name("institute-wallet-request");
+        Route::get("institute/wallet/balance", "FetchWalletBalance")->name("institute-wallet-balance");
+
+        // ─── Renewal (always accessible when expired) ───
+        Route::get("institute/renewal/info", "GetRenewalInfo")->name("institute-renewal-info");
+        Route::post("institute/renewal/request", "RequestRenewal")->name("institute-renewal-request");
+        Route::get("institute/renewal/history", "GetRenewalHistory")->name("institute-renewal-history");
+
+        // ─── All other routes — blocked when expired ───
+        Route::middleware("check.institute.expiry")->group(function () {
+            Route::get("institute/my-students", "FetchMyStudents")->name("institute-my-students");
+            Route::get("institute/fetch-academic-details/{enrollmentNo}", "InstituteFetchAcademicDetails")->name("institute-fetch-academic-details");
+            Route::get("institute/student-details/{id}", "GetStudentDetails")->name("institute-student-details");
+            Route::get("institute/edit-student/{enrollment}", "EditInstituteStudent")->name("institute-edit-student");
+            Route::post("institute/update-student", "UpdateInstituteStudent")->name("institute-update-student");
+            Route::post("institute/update-student-academic-details", "UpdateStudentAcademicDetails")->name("institute-update-student-academic-details");
+            Route::post(
+                "institute-add-student-personal-details",
+                "AddInstituteStudentPersonalDetails",
+            )->name("add-institute-student-personal-details");
+            Route::post("course-fetch-for-institute", "CourseFetchInstitute")->name(
+                "course-fetch-institute",
+            );
+            Route::get(
+                "edit-marksheet-institute/{enrollmentno}",
+                "EditMarksheetInstitute",
+            )->name("marksheet-edit-institute");
+            Route::get(
+                "marksheet-institute/{enrollmentno}",
+                "Institutemarksheet",
+            )->name("marksheet-show-institute");
+            Route::get(
+                "marksheet-institute/{enrollmentno}/2",
+                "Institutemarksheetsecond",
+            )->name("marksheet-show-second-Institute");
+            Route::get(
+                "marksheet-institute/{enrollmentno}/3",
+                "Institutemarksheetthird",
+            )->name("marksheet-show-third-Institute");
+            Route::get(
+                "marksheet-institute/{enrollmentno}/4",
+                "Institutemarksheetfourth",
+            )->name("marksheet-show-fourth-Institute");
+            Route::post(
+                "instituteentry-marksheet-data",
+                "InstituteMarksheetEntry",
+            )->name("marksheet-submit-institute");
+            Route::post(
+                "institute/marksheet/semester/save",
+                "SaveSemesterMarks",
+            )->name("institute-marksheet-semester-save");
+            Route::post(
+                "institute/marksheet/semester/submit",
+                "SubmitSemesterForApproval",
+            )->name("institute-marksheet-semester-submit");
+            Route::get(
+                "institute/marksheet/semester-status/{enrollmentno}",
+                "GetSemesterStatuses",
+            )->name("institute-marksheet-semester-status");
+            Route::get(
+                "marksheet-institute/{enrollmentno}/semester/{syllabus_year}",
+                "ViewSemesterMarksheet",
+            )->name("marksheet-show-institute-semester");
+            Route::post(
+                "institute-old-student-admission",
+                "InstituteOldStudentAdmission",
+            )->name("institute-old-student-admission");
+            Route::get(
+                "edit-institute-old-marksheet/{enrollmentno}",
+                "EditInstituteOldMarksheet",
+            )->name("institute-old-marksheet-edit");
+            Route::post(
+                "institute-entry-old-marksheet-data",
+                "OldMarksheetEntryInstitute",
+            )->name("institute-old-marksheet-submit");
+
+            Route::get("institute/passout", "InstitutePassoutIndex");
+            Route::get("institute/passout/check/{enrollmentNo}", "InstituteEligibilityCheck");
+            Route::post("institute/passout/request", "InstituteSubmitPassout");
+            Route::get("institute/passout/consolidated-marksheet/{enrollmentno}", "InstitutePassoutConsolidatedMarksheet");
+            Route::get("institute/passout/migration-card/{enrollmentno}", "InstitutePassoutMigrationCard");
+            Route::get("institute/passout/transcript-card/{enrollmentno}", "InstitutePassoutTranscriptCard");
+
+            Route::get("institute/student/lookup/{identifier}", "LookupStudent");
+
+            // Syllabus (read-only for institute)
+            Route::get("institute/syllabus", "InstituteSyllabus")->name("institute-syllabus");
+            Route::get("institute/syllabus/pdf", "InstituteSyllabusPdf")->name("institute-syllabus-pdf");
+            Route::get("institute/syllabus/pdf/{id}", "InstituteSubjectSyllabusPdf")->name("institute-subject-syllabus-pdf");
+
+            // Datesheet (read-only for institute)
+            Route::get("institute/datesheet", "InstituteDatesheet")->name("institute-datesheet");
+            Route::get("institute/datesheet/filters", "InstituteDatesheetFilters")->name("institute-datesheet-filters");
+            Route::get("institute/datesheet/pdf", "InstituteDatesheetPdf")->name("institute-datesheet-pdf");
+            Route::get("institute/datesheet/courses", "InstituteDatesheetCourses")->name("institute-datesheet-courses");
+
+            // Center Fee (read-only for institute)
+            Route::get("institute/center-fees", "FetchInstituteCenterFees")->name("institute-center-fees-fetch");
+            Route::get("institute/resolve-fee", "ResolveFee")->name("institute-resolve-fee");
+
+            // Profile Management
+            Route::post("institute/profile/update", "updateProfile")->name("institute-profile-update");
+            Route::post("institute/password/change", "changePassword")->name("institute-password-change");
+            Route::post("institute/logo/update", "updateLogo")->name("institute-logo-update");
+
+            // Admit Cards
+            Route::get("institute/admit-cards", "FetchInstituteAdmitCards")->name("institute-admit-cards");
+            Route::get("institute/admit-card/pdf/{studentId}", "GenerateInstituteAdmitCardPdf")->name("institute-admit-card-pdf");
+            Route::get("institute/id-card/{enrollmentNo}", "GenerateInstituteIdCard")->name("institute-id-card");
+            // Admit Card Cascade Filters
+            Route::get("institute/admit-cards/sessions", "FetchInstAdmitCardSessions")->name("institute-admit-cards-sessions");
+            Route::get("institute/admit-cards/years-sems", "FetchInstAdmitCardYearsSems")->name("institute-admit-cards-years-sems");
+            Route::get("institute/admit-cards/batches", "FetchInstAdmitCardBatches")->name("institute-admit-cards-batches");
+        });
+    });
+});
+
+Route::get("institute-logout", [InstituteController::class, "logout"])->name("center-logout");
+
+Route::fallback(function () {
+    return view("error.notfound");
+});

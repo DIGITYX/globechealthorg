@@ -1,0 +1,66 @@
+<?php
+
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
+
+return Application::configure(basePath: dirname(__DIR__))
+    ->withRouting(
+        web: __DIR__.'/../routes/web.php',
+        commands: __DIR__.'/../routes/console.php',
+        health: '/up',
+    )
+    ->withMiddleware(function (Middleware $middleware) {
+        // Renewal routes removed from CSRF exception because they are normal
+        // browser AJAX calls from the admin dashboard (not external webhooks).
+        // The admin/center is authenticated and should send CSRF tokens.
+        $middleware->validateCsrfTokens(except: [
+            //
+        ]);
+
+        $middleware->alias([
+            'check.institute.expiry' => \App\Http\Middleware\CheckInstituteExpiry::class,
+        ]);
+    })
+    ->withExceptions(function (Exceptions $exceptions) {
+        $exceptions->render(function (TooManyRequestsHttpException $e, Request $request) {
+            if ($request->is('admin-verify')) {
+                if (config('security.audit_log.enabled')) {
+                    \App\Models\AuditLog::create([
+                        'user_type'  => 'admin',
+                        'user_id'    => null,
+                        'email'      => $request->input('admin-email'),
+                        'action'     => 'admin.login.failed',
+                        'ip_address' => $request->ip(),
+                        'user_agent' => $request->userAgent(),
+                        'meta'       => [
+                            'attempted_email' => $request->input('admin-email'),
+                            'reason'          => 'throttled',
+                        ],
+                        'created_at' => now(),
+                    ]);
+                }
+                return redirect()->route('Adminlogin')->with('failed', 'Too many login attempts. Please wait a moment and try again.');
+            }
+            if ($request->is('center-verify')) {
+                if (config('security.audit_log.enabled')) {
+                    \App\Models\AuditLog::create([
+                        'user_type'  => 'center',
+                        'user_id'    => null,
+                        'email'      => $request->input('center-email'),
+                        'action'     => 'center.login.failed',
+                        'ip_address' => $request->ip(),
+                        'user_agent' => $request->userAgent(),
+                        'meta'       => [
+                            'attempted_email' => $request->input('center-email'),
+                            'reason'          => 'throttled',
+                        ],
+                        'created_at' => now(),
+                    ]);
+                }
+                return redirect()->route('Centerlogin')->with('failed', 'Too many login attempts. Please wait a moment and try again.');
+            }
+        });
+    })->create();

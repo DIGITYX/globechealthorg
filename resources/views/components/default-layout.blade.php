@@ -1,0 +1,341 @@
+@props(['subheading' => ''])
+<!DOCTYPE html>
+<html lang="{{ app()->getLocale() }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="Csrf-token" content="{{ csrf_token() }}">
+    <title>@if($subheading){{ $subheading }} |@endif {{ config('app.name') }}</title>
+    <link rel="shortcut icon" href="{{ asset('assets/images/logo.png') }}" type="image/x-icon">
+
+    {{--bootstrap css cdn--}}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    {{--bootstrap css cdn--}}
+
+    {{--remix icon cdn--}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    {{--remix icon cdn--}}
+
+    {{--fontawesome css cdn--}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    {{--fontawesome css cdn--}}
+
+    {{--google font cdn--}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    {{--google font cdn--}}
+
+    {{--google font cdn 2--}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    {{--google font cdn 2--}}
+
+    {{--bootstrap icons cdn--}}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    {{--bootstrap icons cdn--}}
+
+    {{--toastr css cdn--}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    {{--toastr css cdn--}}
+
+    {{--extra css cdns--}}
+    @yield('extracsscdns')
+    {{--extra css cdns--}}
+
+    {{--pagecss--}}
+    <style>
+        * {
+            font-family: "Montserrat", serif;
+            font-optical-sizing: auto;
+            font-style: normal;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .font-s-2 {
+            font-family: "Poppins", serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        p,
+        a,
+        li,
+        ul {
+            margin: 0;
+            list-style: none;
+            text-decoration: none;
+        }
+
+        .row {
+            --bs-gutter-x: 0rem;
+        }
+
+        .no-radius {
+            border-radius: 0px;
+        }
+
+        .font-500 {
+            font-weight: 500;
+        }
+
+        .font-600 {
+            font-weight: 600;
+        }
+
+        .main-font {
+            color: #7A0202 !important;
+        }
+
+        .second-font {
+            color: #FBD13A;
+        }
+
+        .third-font {
+            color: #1B6F1B;
+        }
+
+        .content-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .web-btn {
+            background-color: #7A0202;
+            color: #FBD13A;
+            transition: 0.3s ease-in-out;
+            border: 1px solid transparent;
+        }
+
+        .web-btn:hover {
+            background-color: #7A0202;
+            color: #FBD13A;
+            transition: 0.3s ease-in-out;
+            border: 1px solid transparent;
+        }
+
+        .web-btn-2 {
+            color: #7A0202;
+            background-color: #FBD13A;
+            transition: 0.3s ease-in-out;
+            border: 1px solid transparent;
+        }
+
+        .web-btn-2:hover {
+            color: #FBD13A;
+            background-color: #7A0202;
+            transition: 0.3s ease-in-out;
+            border: 1px solid #FBD13A;
+        }
+
+        .web-btn-3 {
+            color: #FBD13A;
+            background-color: #7A0202;
+            transition: 0.3s ease-in-out;
+            border: 1px solid transparent;
+        }
+
+        .web-btn-3:hover {
+            color: #7A0202;
+            background-color: #FBD13A;
+            transition: 0.3s ease-in-out;
+            border: 1px solid #7A0202;
+        }
+
+        .fze {
+            font-size: 2vh;
+        }
+
+        .fze-1 {
+            font-size: 3vh;
+        }
+
+        .fze-2 {
+            font-size: 2.5vh;
+        }
+
+        .fze-3 {
+            font-size: 3.5vh;
+        }
+
+        .fze-4 {
+            font-size: 4vh;
+        }
+
+        .fze-5 {
+            font-size: 7vh;
+        }
+
+        #functional-area {
+            background-color: #7A0202;
+        }
+
+        #functional-area .web-btn {
+            background-color: #FBD13A;
+            color: #7A0202;
+            transition: 0.3s ease-in-out;
+            border: 1px solid transparent;
+        }
+
+        #functional-area .web-btn:hover {
+            color: #FBD13A;
+            background-color: #7A0202;
+            border: 1px solid #FBD13A;
+        }
+
+        .navbar .web-logo {
+            height: 10vh;
+        }
+
+        .navbar .menu-img {
+            height: 27vh;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        footer .web-font-2 {
+            color: #FBD13A;
+        }
+
+        footer .office-img {
+            height: 4vh;
+            margin-top: -10px;
+        }
+
+        footer .web-btn-3 {
+            background-color: #FBD13A;
+            color: #7A0202;
+            transition: 0.3s ease-in-out;
+        }
+
+        footer ._line {
+            height: .5vh;
+            background-color: #FBD13A;
+            width: 98%;
+        }
+
+        footer ._links {
+            padding-inline: 12px;
+            padding-block: 8px;
+        }
+
+        #all-courses-pannel-area ._all-courses-pannel {
+            background-color: #FBD13A;
+            width: 50%;
+            position: absolute;
+            top: 23.5%;
+            left: 27.5%;
+            z-index: 999999;
+            height: 70vh;
+        }
+
+        /* loginPannel start */
+        #loginPannel .modal-content {
+            background-color: #F9EFC8;
+        }
+
+        #loginPannel .web-logo {
+            height: 20vh;
+        }
+
+        /* loginPannel end */
+    </style>
+    {{--pagecss--}}
+
+    {{--extra css--}}
+    @yield('extracss')
+    {{--extra css--}}
+
+</head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R6V09G7H29"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+
+    gtag('config', 'G-R6V09G7H29');
+</script>
+
+<body>
+
+    {{ $slot }}
+
+    {{--login-pannel modal--}}
+    <x-login-panel />
+    {{--login-pannel modal--}}
+
+    {{--jquery js cdn--}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    {{--jquery js cdn--}}
+
+    {{--toastr js cdn--}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    {{--toastr js cdn--}}
+
+    {{--extra js cdns--}}
+    @yield('extrajscdns')
+    {{--extra js cdns--}}
+
+    {{--bootstrap js cdns--}}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    {{--bootstrap js cdns--}}
+
+    {{--js--}}
+    <script>
+        $(document).ready(function() {
+            $('._all-courses-pannel').hide();
+            $('.navbar-expand-lg').find('#_all-courses-dropdown').on('mouseover', function() {
+                $('._all-courses-pannel').show();
+                $('.navbar-expand-lg').find('._customdropdown-menu').hide();
+            });
+
+            $('._all-courses-pannel').find('._close').on('click', function() {
+                $('._all-courses-pannel').hide();
+            });
+
+            $('.navbar-expand-lg').find('.nav-link[role="button"]').on('mouseover', function() {
+                $('._all-courses-pannel').hide();
+            });
+
+            let WindoValue = $(document).scrollTop();
+
+            $(window).scroll(function() {
+                if (WindoValue <= 20) {
+                    $('._all-courses-pannel').hide();
+                }
+            });
+            $('._customdropdown-menu').hide();
+            $(document).on('click', '._customdropdown', function() {
+                $(this).find('._customdropdown-menu').toggle();
+                $(this).siblings('._customdropdown').find('._customdropdown-menu').hide();
+            });
+
+        });
+    </script>
+    {{--js--}}
+
+    {{--extra js--}}
+    @yield('extrajs')
+    {{--extra js--}}
+
+</body>
+
+</html>

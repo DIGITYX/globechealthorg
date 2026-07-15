@@ -1,0 +1,2602 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\AcademicSession;
+use App\Models\AddInstitute;
+use App\Models\AddSign;
+use App\Models\CreateCourse;
+use App\Models\CreateDepartment;
+use App\Models\InstituteStudentPersonalDetails;
+use App\Models\MarksheetSubmit;
+use App\Models\OldMarksheetSubmit;
+use App\Models\OldStudentfromInstituteNew;
+use App\Models\OldStudents;
+use App\Models\PassoutStudent;
+use App\Models\PassoutDocumentAccessLog;
+use App\Models\StudentPersonalDetails;
+use App\Models\OldStudentfromNew;
+use App\Models\Syllabus;
+use App\Models\Datesheet;
+use App\Models\InstituteWallet;
+use Barryvdh\DomPDF\Facade\Pdf;
+use App\Models\WalletTransaction;
+use App\Models\WalletCreditRequest;
+use App\Models\InstituteRenewalPlan;
+use App\Models\InstituteRenewalRequest;
+use App\Services\WalletService;
+use App\Services\PassoutService;
+use App\Services\StudentDocumentService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use App\Models\MarksheetSemester;
+use App\Models\ExamHeld;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+
+class InstituteController extends Controller
+{
+    protected $walletService;
+
+    public function __construct()
+    {
+        $this->walletService = new WalletService();
+    }
+
+    public function index()
+    {
+        $currentInstitute = Auth::guard('center')->user();
+        $instituteDocuments = $currentInstitute;
+        $allDepartments = CreateDepartment::all();
+        // Get departments where this institute has enrolled students (for datesheet filter)
+        $enrolledDepts = InstituteStudentPersonalDetails::where('institute_name', $currentInstitute->institute_name)
+            ->select('applicant_course_department')
+            ->distinct()
+            ->pluck('applicant_course_department')
+            ->toArray();
+        $instituteDepartments = CreateDepartment::whereIn('academic_department_name', $enrolledDepts)->get();
+        $instituteStudents = $currentInstitute->instituteStudents;
+        try {
+            $oldstudents = $currentInstitute->oldStudents;
+        } catch (\Exception $e) {
+            $oldstudents = collect();
+        }
+        $newoldStudents = $currentInstitute->oldInstituteStudents;
+        $allSessions = \App\Models\AcademicSession::where('status', 'active')->orderBy('session_name')->get();
+        
+        // Calculate days remaining for renewal
+        $renewalDaysRemaining = null;
+        if ($currentInstitute->institute_end_date) {
+            try {
+                $endDate = $currentInstitute->institute_end_date;
+                if (is_string($endDate)) {
+                    $endDate = \Carbon\Carbon::parse($endDate);
+                } elseif ($endDate instanceof \DateTime) {
+                    $endDate = \Carbon\Carbon::instance($endDate);
+                }
+                
+                $today = \Carbon\Carbon::today();
+                // Calculate days: positive if future, negative if past
+                $renewalDaysRemaining = $today->diffInDays($endDate, false);
+            } catch (\Exception $e) {
+                $renewalDaysRemaining = null;
+            }
+        }
+        
+        // Determine if institute is expired
+        $isExpired = false;
+        if ($currentInstitute->institute_end_date) {
+            try {
+                $endDate = $currentInstitute->institute_end_date;
+                if (is_string($endDate)) {
+                    $endDate = \Carbon\Carbon::parse($endDate);
+                } elseif ($endDate instanceof \DateTime) {
+                    $endDate = \Carbon\Carbon::instance($endDate);
+                }
+                $isExpired = \Carbon\Carbon::today()->greaterThan($endDate);
+            } catch (\Exception $e) {
+                $isExpired = false;
+            }
+        }
+
+        // Pending marksheet notifications (uses session start + batch month)
+        $pendingMarksheetWarnings = collect();
+        $now = Carbon::now();
+        foreach ($instituteStudents as $instStudent) {
+            if ($instStudent->status !== 'approved') continue;
+            $course = $instStudent->course;
+            if (!$course) continue;
+            try {
+                $startDate = $this->calculateCourseStartDate($instStudent);
+                if (!$startDate) continue;
+                $totalMonths = $this->parseDurationMonths($course);
+                $courseEndDate = (clone $startDate)->addMonths($totalMonths);
+                if ($now->greaterThanOrEqualTo($courseEndDate)) {
+                    $pendingSems = MarksheetSemester::where('enrollment_no', $instStudent->applicant_enrollment_no)
+                        ->whereIn('marksheet_status', ['pending', 'saved'])
+                        ->get();
+                    if ($pendingSems->isNotEmpty()) {
+                        $pendingMarksheetWarnings->push([
+                            'enrollment_no' => $instStudent->applicant_enrollment_no,
+                            'student_name' => $instStudent->applicant_first_name . ' ' . $instStudent->applicant_last_name,
+                            'pending_semesters' => $pendingSems->pluck('syllabus_year')->implode(', '),
+                        ]);
+                    }
+                }
+            } catch (\Exception $e) {}
+        }
+
+        return view('institute.dashboard', compact(
+            'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'oldstudents',
+            'newoldStudents', 'allSessions', 'renewalDaysRemaining', 'isExpired',
+            'pendingMarksheetWarnings'
+        ));
+    }
+
+    public function FetchMyStudents(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+        $query = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
+            ->select('id', 'application_no', 'applicant_enrollment_no', 'applicant_first_name', 'applicant_last_name',
+                     'applicant_course', 'applicant_course_session', 'applicant_course_month',
+                     'applicant_course_department', 'applicant_mobile_no',
+                     'status', 'rejected_reason', 'marksheet_status', 'marksheet_rejected_reason');
+
+        if ($request->filled('department')) {
+            $query->where('applicant_course_department', $request->department);
+        }
+        if ($request->filled('course')) {
+            $query->where('applicant_course', $request->course);
+        }
+        if ($request->filled('session')) {
+            $query->where('applicant_course_session', $request->session);
+        }
+        if ($request->filled('batch')) {
+            $query->where('applicant_course_month', $request->batch);
+        }
+
+        if ($request->filled('status')) {
+            $status = strtolower($request->status);
+            if ($status === 'rejected') {
+                $query->where(function ($q) use ($status) {
+                    $q->whereRaw('LOWER(status) = ?', [$status])
+                      ->orWhereRaw('LOWER(status) = ?', ['reject']);
+                });
+            } elseif ($status === 'pending') {
+                $query->where(function ($q) use ($status) {
+                    $q->whereNull('status')
+                      ->orWhere('status', '')
+                      ->orWhereRaw('LOWER(status) = ?', [$status]);
+                });
+            } else {
+                $query->whereRaw('LOWER(status) = ?', [$status]);
+            }
+        }
+        return response()->json($query->orderByDesc('id')->get());
+    }
+
+        public function InstituteFetchAcademicDetails($enrollmentNo)
+    {
+        // Try direct lookup by enrollment number (e.g. 'G123456789')
+        $academic = \App\Models\studentacademicdetails::where('student_enrollment_no_one', $enrollmentNo)
+            ->first();
+        
+        // If not found, the student may have been created without an enrollment_no
+        // and academic details were stored under application_no instead.
+        // Look up the student to find the correct application_no.
+        if (!$academic) {
+            $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)
+                ->orWhere('application_no', $enrollmentNo)
+                ->first();
+            if ($student && $student->application_no) {
+                $academic = \App\Models\studentacademicdetails::where('student_enrollment_no_one', $student->application_no)
+                    ->first();
+            }
+        }
+        
+        // Fetch professional/PG details (same fallback logic)
+        $pgDetails = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $enrollmentNo)
+            ->first();
+        if (!$pgDetails && isset($student) && $student && $student->application_no) {
+            $pgDetails = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $student->application_no)
+                ->first();
+        }
+        
+        return response()->json([
+            'status' => 200,
+            'academic' => [
+                'class_ten_school' => $academic ? $academic->class_ten_school_institution : null,
+                'class_ten_board' => $academic ? $academic->class_ten_board_council : null,
+                'class_ten_marks' => $academic ? ($academic->class_ten_marks_obtained . '/' . $academic->class_ten_full_marks) : null,
+                'class_ten_doc' => $academic ? $academic->class_ten_supported_document : null,
+                'class_tw_school' => $academic ? $academic->class_tw_school_institution : null,
+                'class_tw_board' => $academic ? $academic->class_tw_board_council : null,
+                'class_tw_marks' => $academic ? ($academic->class_tw_marks_obtained . '/' . $academic->class_tw_full_marks) : null,
+                'class_tw_doc' => $academic ? $academic->class_tw_supported_document : null,
+                'class_professional_institution' => $pgDetails ? $pgDetails->professionalinstitution : null,
+                'class_professional_board' => $pgDetails ? $pgDetails->professionalboard : null,
+                'class_professional_marks' => $pgDetails ? ($pgDetails->professionalmarksobtained . '/' . $pgDetails->professionalfullmarks) : null,
+                'class_professional_doc' => $pgDetails ? $pgDetails->professionalsupporteddocument : null,
+            ]
+        ]);
+    }
+
+    public function GetStudentDetails($id)
+    {
+        $institute = Auth::guard('center')->user();
+        $student = InstituteStudentPersonalDetails::where('id', $id)
+            ->where('institute_name', $institute->institute_name)
+            ->firstOrFail();
+
+        // Fetch academic details using enrollment_no or application_no
+        $lookupKey = $student->applicant_enrollment_no ?: $student->application_no;
+        $academic = \App\Models\studentacademicdetails::where('student_enrollment_no_one', $lookupKey)->first();
+        $pgDetails = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $lookupKey)->first();
+
+        // Fallback: if enrollment_no didn't match, try application_no
+        if (!$academic && $student->applicant_enrollment_no && $student->application_no) {
+            $academic = \App\Models\studentacademicdetails::where('student_enrollment_no_one', $student->application_no)->first();
+        }
+        if (!$pgDetails && $student->applicant_enrollment_no && $student->application_no) {
+            $pgDetails = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $student->application_no)->first();
+        }
+
+        return response()->json([
+            'status' => 200,
+            'student' => $student,
+            'academic' => $academic,
+            'pg_details' => $pgDetails,
+        ]);
+    }
+
+    public function EditInstituteStudent($enrollment)
+    {
+        $institute = Auth::guard('center')->user();
+        $student = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollment)
+            ->where('institute_name', $institute->institute_name)
+            ->firstOrFail();
+        $allDepartments = CreateDepartment::all();
+        $allSessions = \App\Models\AcademicSession::where('status', 'active')->orderBy('session_name')->get();
+        return view('institute.edit-student', compact('student', 'allDepartments', 'allSessions'));
+    }
+
+    public function UpdateInstituteStudent(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+        $id = $request->input('edit-student-id');
+        
+        $student = InstituteStudentPersonalDetails::where('id', $id)
+            ->where('institute_name', $institute->institute_name)
+            ->firstOrFail();
+        
+        // Only allow editing if status is pending
+        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending') {
+            return response()->json([
+                'status' => 400,
+                'message' => 'Cannot edit an application that has already been processed.',
+            ], 400);
+        }
+
+        $validated = $request->validate([
+            'edit-first-name' => 'required|min:2',
+            'edit-last-name' => 'required|min:2',
+            'edit-father-name' => 'required|min:2',
+            'edit-mother-name' => 'required|min:2',
+            'edit-mobile' => 'required|numeric|digits:10',
+            'edit-email' => 'required|email',
+            'edit-dob' => 'required',
+            'edit-caste' => 'required',
+            'edit-gender' => 'required',
+            'edit-village' => 'required',
+            'edit-post' => 'required',
+            'edit-city' => 'required',
+            'edit-district' => 'required',
+            'edit-state' => 'required',
+            'edit-zip' => 'required|digits:6',
+            'edit-department' => 'required',
+            'edit-course' => 'required',
+            'edit-session' => 'required',
+            'edit-batch' => 'required',
+            'edit-profile-img' => 'nullable|mimes:png,jpg,jpeg|max:300',
+            'edit-aadhaar-img' => 'nullable|mimes:pdf',
+            'edit-signature-img' => 'nullable|mimes:jpg,png,jpeg|max:300',
+        ]);
+
+        $updateData = [
+            'applicant_first_name' => $validated['edit-first-name'],
+            'applicant_last_name' => $validated['edit-last-name'],
+            'applicant_father_name' => $validated['edit-father-name'],
+            'applicant_mother_name' => $validated['edit-mother-name'],
+            'applicant_mobile_no' => $validated['edit-mobile'],
+            'applicant_email_id' => $validated['edit-email'],
+            'applicant_dob' => $validated['edit-dob'],
+            'applicant_caste' => $validated['edit-caste'],
+            'applicant_gender' => $validated['edit-gender'],
+            'applicant_village' => $validated['edit-village'],
+            'applicant_post' => $validated['edit-post'],
+            'applicant_city' => $validated['edit-city'],
+            'applicant_district' => $validated['edit-district'],
+            'applicant_state' => $validated['edit-state'],
+            'applicant_zip' => $validated['edit-zip'],
+            'applicant_course_department' => $validated['edit-department'],
+            'applicant_course' => $validated['edit-course'],
+            'applicant_course_session' => $validated['edit-session'],
+            'applicant_course_month' => $validated['edit-batch'],
+        ];
+
+        if ($request->hasFile('edit-profile-img')) {
+            $updateData['applicant_profile'] = $request->file('edit-profile-img')->store('studentdetails', 'public');
+        }
+        if ($request->hasFile('edit-aadhaar-img')) {
+            $updateData['applicant_aadhaar'] = $request->file('edit-aadhaar-img')->store('studentdetails', 'public');
+        }
+        if ($request->hasFile('edit-signature-img')) {
+            $updateData['applicant_signature'] = $request->file('edit-signature-img')->store('studentdetails', 'public');
+        }
+
+        $student->update($updateData);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Student application updated successfully!',
+        ]);
+    }
+
+    public function UpdateStudentAcademicDetails(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+        $id = $request->input('edit-student-id');
+
+        $student = InstituteStudentPersonalDetails::where('id', $id)
+            ->where('institute_name', $institute->institute_name)
+            ->firstOrFail();
+
+        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending') {
+            return response()->json([
+                'status' => 400,
+                'message' => 'Cannot edit academic details of a processed application.',
+            ], 400);
+        }
+
+        // Use enrollment_no or fallback to application_no for linking academic records
+        $linkKey = $student->applicant_enrollment_no ?: $student->application_no;
+
+        // Upsert basic academic details (class 10 & 12)
+        $academicData = [
+            'class_ten_school_institution'  => $request->input('edit-class-ten-school'),
+            'class_ten_board_council'       => $request->input('edit-class-ten-board'),
+            'class_ten_full_marks'          => $request->input('edit-class-ten-fullmarks'),
+            'class_ten_marks_obtained'      => $request->input('edit-class-ten-marksobtained'),
+            'class_tw_school_institution'   => $request->input('edit-class-twelve-school'),
+            'class_tw_board_council'        => $request->input('edit-class-twelve-board'),
+            'class_tw_full_marks'           => $request->input('edit-class-twelve-fullmarks'),
+            'class_tw_marks_obtained'       => $request->input('edit-class-twelve-marksobtained'),
+        ];
+
+        if ($request->hasFile('edit-class-ten-doc')) {
+            $academicData['class_ten_supported_document'] = $request->file('edit-class-ten-doc')->store('studentdetails', 'public');
+        }
+        if ($request->hasFile('edit-class-twelve-doc')) {
+            $academicData['class_tw_supported_document'] = $request->file('edit-class-twelve-doc')->store('studentdetails', 'public');
+        }
+
+        $existingAcademic = \App\Models\studentacademicdetails::where('student_enrollment_no_one', $linkKey)->first();
+        if ($existingAcademic) {
+            $existingAcademic->update($academicData);
+        } else {
+            $academicData['student_enrollment_no_one'] = $linkKey;
+            \App\Models\studentacademicdetails::create($academicData);
+        }
+
+        // Upsert PG details
+        $pgData = [
+            'professionalinstitution'     => $request->input('edit-professional-institution'),
+            'professionalboard'           => $request->input('edit-professional-board'),
+            'professionalfullmarks'       => $request->input('edit-professional-fullmarks'),
+            'professionalmarksobtained'   => $request->input('edit-professional-marksobtained'),
+        ];
+
+        if ($request->hasFile('edit-professional-doc')) {
+            $pgData['professionalsupporteddocument'] = $request->file('edit-professional-doc')->store('studentdetails', 'public');
+        }
+
+        $existingPg = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $linkKey)->first();
+        // Only save PG if at least one field is filled
+        if ($request->filled('edit-professional-institution') || $request->filled('edit-professional-board') ||
+            $request->filled('edit-professional-fullmarks') || $request->filled('edit-professional-marksobtained') ||
+            $request->hasFile('edit-professional-doc')) {
+            if ($existingPg) {
+                $existingPg->update($pgData);
+            } else {
+                $pgData['student_enrollment_no_two'] = $linkKey;
+                \App\Models\StudentAcademicPgDetails::create($pgData);
+            }
+        }
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Academic details updated successfully!',
+        ]);
+    }
+
+    public function AddInstituteStudentPersonalDetails(Request $request)
+    {
+        $getData = $request->validate(
+            [
+                'applicant-first-name' => 'required|min:2',
+                'applicant-last-name' => 'required|min:2',
+                'applicant-father-name' => 'required|min:2',
+                'applicant-mother-name' => 'required|min:2',
+                'applicant-mobile-no' => 'required|numeric|digits:10',
+                'applicant-email-id' => 'required|email',
+                'applicant-aadhaar-no' => 'required|numeric|digits:12',
+                'applicant-caste' => 'required',
+                'applicant-gender' => 'required',
+                'applicant-religion' => 'required',
+                'applicant-physicallychallenged' => 'required',
+                'applicant-blood-grp' => 'required',
+                'applicant-course-department' => 'required',
+                'applicant-course' => 'required',
+                'applicant-months' => 'required',
+                'applicant-year' => 'required',
+                'applicant-session' => 'required',
+                'applicant-nationality' => 'required',
+                'applicant-village' => 'required',
+                'applicant-post' => 'required',
+                'applicant-district' => 'required',
+                'applicant-state' => 'required',
+                'applicant-city' => 'required',
+                'applicant-zip' => 'required|digits:6',
+                'applicant-dob' => 'required',
+                'applicant-profile-img' => 'required|mimes:png,jpg,jpeg|max:300',
+                'applicant-aadhaar-img' => 'required|mimes:pdf',
+                'applicant-signature' => 'required|mimes:jpg,png,jpeg|max:300',
+                'applicant-centre' => 'required',
+            ],
+            [
+                'applicant-first-name.required' => 'Please enter students first name.',
+                'applicant-first-name.min' => 'First name should be at least 2 characters.',
+                'applicant-last-name.required' => 'Please enter students last name.',
+                'applicant-last-name.min' => 'Last name should be at least 2 characters.',
+                'applicant-father-name.required' => 'Please enter students father name.',
+                'applicant-father-name.min' => 'Father name should be at least 2 characters.',
+                'applicant-mother-name.required' => 'Please enter student mother name.',
+                'applicant-mother-name.min' => 'Mother name should be at least 2 characters.',
+                'applicant-mobile-no.required' => 'Please enter student mobile number.',
+                'applicant-mobile-no.numeric' => 'Mobile number should be numeric.',
+                'applicant-mobile-no.digits' => 'Mobile number should be at least 10 digits.',
+                'applicant-email-id.required' => 'Please enter student email id.',
+                'applicant-email-id.email' => 'Invalid email id.',
+                'applicant-aadhaar-no.required' => 'Please enter student aadhaar number.',
+                'applicant-aadhaar-no.numeric' => 'Aadhaar number should be numeric.',
+                'applicant-aadhaar-no.digits' => 'Aadhaar number should 12 digits long.',
+                'applicant-caste.required' => 'Please select student caste.',
+                'applicant-gender.required' => 'Please select student gender.',
+                'applicant-religion.required' => 'Please select student religion.',
+                'applicant-physicallychallenged.required' => 'Please select student physically challenged status.',
+                'applicant-blood-grp.required' => 'Please select student blood group.',
+                'applicant-course-department.required' => 'Please select student course department.',
+                'applicant-course.required' => 'Please select student course.',
+                'applicant-months.required' => 'Please select student months.',
+                'applicant-year.required' => 'Please select student year.',
+                'applicant-session.required' => 'Please select student session.',
+                'applicant-nationality.required' => 'Please select student nationality.',
+                'applicant-district.required' => 'Please enter student district.',
+                'applicant-village.required' => 'Please enter student village.',
+                'applicant-post.required' => 'Please enter student post.',
+                'applicant-state.required' => 'Please enter student state.',
+                'applicant-city.required' => 'Please enter student city.',
+                'applicant-zip.required' => 'Please enter student zip.',
+                'applicant-zip.digits' => 'Pin code must be 6 digits long.',
+                'applicant-dob.required' => 'Please enter DOB.',
+                'applicant-profile-img.required' => 'Please upload student profile image.',
+                'applicant-profile-img.mimes' => 'Only png, jpg, jpeg file is allowed.',
+                'applicant-profile-img.max' => 'File size should not be greater than 300KB.',
+                'applicant-aadhaar-img.required' => 'Please upload student aadhaar.',
+                'applicant-aadhaar-img.mimes' => 'Only pdf file is allowed.',
+                'applicant-signature.required' => 'Please upload student signature.',
+                'applicant-signature.mimes' => 'Only jpg, png, jpeg files are allowed for signature.',
+                'applicant-signature.max' => 'Signature size should not be greater than 300KB.',
+                'applicant-centre.required' => 'Please select student centre.',
+            ]
+        );
+
+        $matchData = [
+            'application_no' => rand(1000000000, 9999999999),
+            'applicant_first_name' => $getData['applicant-first-name'],
+            'applicant_last_name' => $getData['applicant-last-name'],
+            'applicant_father_name' => $getData['applicant-father-name'],
+            'applicant_mother_name' => $getData['applicant-mother-name'],
+            'applicant_mobile_no' => $getData['applicant-mobile-no'],
+            'applicant_email_id' => $getData['applicant-email-id'],
+            'applicant_aadhaar_no' => $getData['applicant-aadhaar-no'],
+            'applicant_caste' => $getData['applicant-caste'],
+            'applicant_gender' => $getData['applicant-gender'],
+            'applicant_religion' => $getData['applicant-religion'],
+            'applicant_physicallychallenged' => $getData['applicant-physicallychallenged'],
+            'applicant_blood_grp' => $getData['applicant-blood-grp'],
+            'applicant_course_department' => $getData['applicant-course-department'],
+            'applicant_course' => $getData['applicant-course'],
+            'applicant_course_month' => $getData['applicant-months'],
+            'applicant_course_session' => $getData['applicant-session'],
+            'applicant_course_year' => $getData['applicant-year'] ?? null,
+            'applicant_post' => $getData['applicant-post'],
+            'applicant_state' => $getData['applicant-state'],
+            'applicant_nationality' => $getData['applicant-nationality'],
+            'applicant_district' => $getData['applicant-district'],
+            'applicant_village' => $getData['applicant-village'],
+            'applicant_city' => $getData['applicant-city'],
+            'applicant_zip' => $getData['applicant-zip'],
+            'applicant_dob' => $getData['applicant-dob'],
+            'institute_name' => $getData['applicant-centre'],
+        ];
+
+        if ($request->hasFile('applicant-profile-img')) {
+            $matchData['applicant_profile'] = $request->file('applicant-profile-img')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('applicant-aadhaar-img')) {
+            $matchData['applicant_aadhaar'] = $request->file('applicant-aadhaar-img')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('applicant-signature')) {
+            $matchData['applicant_signature'] = $request->file('applicant-signature')->store('studentdetails', 'public');
+        }
+
+        $currentInstitute = Auth::guard('center')->user();
+        // Resolve fee using CenterFee table: current session → center fee tier, past session → old fee
+        $courseFees = \App\Models\CenterFee::resolveForAdmission(
+            $currentInstitute,
+            $getData['applicant-course'],
+            $getData['applicant-session'] ?? null
+        );
+
+        $walletService = new WalletService();
+
+        if ($courseFees > 0) {
+            if (!$walletService->hasSufficientBalance($currentInstitute->id, $courseFees)) {
+                $currentBalance = $walletService->getOrCreateWallet($currentInstitute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Wallet balance \u20B9{$currentBalance} insufficient for this course (\u20B9{$courseFees} required). Please request a top-up.",
+                ], 422);
+            }
+        }
+
+        $student = InstituteStudentPersonalDetails::create($matchData);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Student personal details added successfully!',
+            'enrollment_no' => $student->applicant_enrollment_no,
+            'application_no' => $student->application_no,
+        ]);
+    }
+
+    public function CourseFetchInstitute(Request $request)
+    {
+        $request->validate([
+            'department' => 'required',
+        ]);
+
+        $dept = CreateDepartment::firstWhere('academic_department_name', $request->department);
+        $result = $dept ? $dept->courses : collect();
+
+        if ($result->isNotEmpty()) {
+            return response()->json([
+                'status' => 200,
+                'course' => $result,
+            ]);
+        } else {
+            return response()->json([
+                'status' => 200,
+                'course' => [],
+                'message' => 'No Course Found!'
+            ]);
+        }
+    }
+
+    /**
+     * Fetch courses for a department that have at least 1 enrolled student in this institute
+     */
+    public function InstituteDatesheetCourses(Request $request)
+    {
+        $request->validate(['department' => 'required']);
+        
+        $institute = Auth::guard('center')->user();
+        $department = $request->department;
+        
+        // Get courses where this institute has at least 1 student in this department
+        $enrolledCourses = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
+            ->where('applicant_course_department', $department)
+            ->select('applicant_course')
+            ->distinct()
+            ->pluck('applicant_course')
+            ->values()
+            ->toArray();
+        
+        // Get the full course objects for these courses
+        $courses = CreateCourse::whereIn('academic_course_name', $enrolledCourses)->get();
+        
+        return response()->json([
+            'status' => 200,
+            'course' => $courses,
+        ]);
+    }
+
+    public function EditMarksheetInstitute(string $enrollmentno)
+    {
+        $data          = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->firstOrFail();
+        $previousResult = $data->marksheets;
+        $courses       = $data->course->syllabuses()
+            ->orderBy('year')->orderBy('semester')->get()->groupBy('semester');
+        $semesterStatuses = $data->semesterStatuses->keyBy('syllabus_year');
+        $timelineInfo = $this->getCourseTimeline($data);
+        return view('institute.marksheet-edit-page', compact('data', 'courses', 'previousResult', 'semesterStatuses', 'timelineInfo'));
+    }
+
+    public function Institutemarksheet($enrollmentno)
+    {
+        $studentsprofile = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
+        $students        = $studentsprofile->marksheets;
+        $groupedByYear   = $students->groupBy('syllabus_year');
+        $course          = $studentsprofile->course;
+        $student         = $students->first();
+        $sign            = AddSign::first();
+        return view('institute.marksheet', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+    }
+
+    public function Institutemarksheetsecond($enrollmentno)
+    {
+        $studentsprofile = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
+        $students        = $studentsprofile->marksheets;
+        $groupedByYear   = $students->groupBy('syllabus_year');
+        $course          = $studentsprofile->course;
+        $student         = $students->first();
+        $sign            = AddSign::first();
+        return view('institute.marksheet-second-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+    }
+
+    public function Institutemarksheetthird($enrollmentno)
+    {
+        $studentsprofile = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
+        $students        = $studentsprofile->marksheets;
+        $groupedByYear   = $students->groupBy('syllabus_year');
+        $course          = $studentsprofile->course;
+        $student         = $students->first();
+        $sign            = AddSign::first();
+        return view('institute.marksheet-third-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+    }
+
+    public function Institutemarksheetfourth($enrollmentno)
+    {
+        $studentsprofile = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->first();
+        $students        = $studentsprofile->marksheets;
+        $groupedByYear   = $students->groupBy('syllabus_year');
+        $course          = $studentsprofile->course;
+        $student         = $students->first();
+        $sign            = AddSign::first();
+        return view('institute.marksheet-fourth-year', compact('groupedByYear', 'student', 'studentsprofile', 'course', 'sign'));
+    }
+
+    public function InstituteMarksheetEntry(Request $request)
+    {
+        $studentName     = $request->input('edit-student-name');
+        $fatherName      = $request->input('edit-student-father-name');
+        $enrollmentNo    = $request->input('edit-student-enrollment-no');
+
+        // Guard: prevent editing if marksheet is already approved
+        $student = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->first();
+        if ($student && $student->marksheet_status === 'approved') {
+            return redirect()->back()->with('error', 'Cannot edit marksheet - it has been approved by admin.');
+        }
+
+        $courseName      = $request->input('edit-student-course-name');
+        $generalDate     = $request->input('main-date-of-issue');
+        $generalExamHeld = $request->input('main-exam-held');
+
+        $syllabusYears = $request->input('syllabus_years', []);
+
+        foreach ($syllabusYears as $semester) {
+            $document = app(StudentDocumentService::class)->issue(
+                $enrollmentNo, 'institute', 'marksheet', (string) $semester, 'MS'
+            );
+            $subjects           = $request->input("edit-student-subject.$semester", []);
+            $theoryMaxMarks     = $request->input("edit-student-theory-total-marks.$semester", []);
+            $practicalMaxMarks  = $request->input("edit-student-practical-total-marks.$semester", []);
+            $theoryMarks        = $request->input("edit-student-theory-marks.$semester", []);
+            $practicalMarks     = $request->input("edit-student-practical-marks.$semester", []);
+            $totalMarks         = $request->input("edit-student-total-marks.$semester", []);
+            $results            = $request->input("edit-student-result-marks.$semester", []);
+            $grades             = $request->input("edit-student-grade-marks.$semester", []);
+            $gradePoints        = $request->input("edit-student-grade-points.$semester", []);
+            $dateOfIssueBySem   = $request->input("edit-student-date-of-issue-by-year.$semester");
+            $examHeldBySem      = $request->input("edit-student-exam-held-by-year.$semester");
+
+            foreach ($subjects as $index => $subject) {
+                if (empty($subject)) continue;
+
+                if (
+                    empty($theoryMarks[$index]) &&
+                    empty($practicalMarks[$index]) &&
+                    empty($totalMarks[$index]) &&
+                    empty($results[$index]) &&
+                    empty($grades[$index]) &&
+                    empty($gradePoints[$index])
+                ) {
+                    continue;
+                }
+
+                $existing = MarksheetSubmit::where('enrollment_no', $enrollmentNo)
+                    ->where('syllabus_year', $semester)
+                    ->where('subject_name', $subject)
+                    ->first();
+
+                $serialNo = $document->serial_no;
+                $barCode  = $document->barcode_value;
+
+                MarksheetSubmit::updateOrCreate(
+                    [
+                        'enrollment_no' => $enrollmentNo,
+                        'syllabus_year' => $semester,
+                        'subject_name'  => $subject,
+                    ],
+                    [
+                        'student_name'        => $studentName,
+                        'father_name'         => $fatherName,
+                        'course_name'         => $courseName,
+
+                        'main_dateofissue'    => $generalDate,
+                        'main_examheld'       => $generalExamHeld,
+
+                        'theory_max_marks'    => $theoryMaxMarks[$index] ?? null,
+                        'practical_max_marks' => $practicalMaxMarks[$index] ?? null,
+                        'theory_marks'        => $theoryMarks[$index] ?? null,
+                        'practical_marks'     => $practicalMarks[$index] ?? null,
+                        'total_marks'         => $totalMarks[$index] ?? null,
+                        'result'              => $results[$index] ?? null,
+                        'grade'               => $grades[$index] ?? null,
+                        'grade_point'         => $gradePoints[$index] ?? null,
+
+                        'exam_held_date'      => $examHeldBySem,
+                        'date_of_issue'       => $dateOfIssueBySem,
+                        'serial_no'           => $serialNo,
+                        'bar_code'            => $barCode,
+                    ]
+                );
+            }
+        }
+
+        return redirect()->back()->with('success', 'Marks saved successfully!');
+    }
+
+    /**
+     * AJAX: Save marks for one specific semester
+     */
+    public function SaveSemesterMarks(Request $request)
+    {
+        $enrollmentNo = $request->input('enrollment_no');
+        $syllabusYear = $request->input('syllabus_year');
+
+        $student = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->first();
+        if (!$student) {
+            return response()->json(['status' => 404, 'message' => 'Student not found.'], 404);
+        }
+
+        $semSem = MarksheetSemester::firstOrNew([
+            'enrollment_no' => $enrollmentNo,
+            'syllabus_year' => $syllabusYear,
+        ]);
+        if ($semSem->marksheet_status === 'approved') {
+            return response()->json(['status' => 400, 'message' => 'Cannot edit — semester marksheet is already approved.'], 400);
+        }
+        if ($semSem->marksheet_status === 'submitted') {
+            return response()->json(['status' => 400, 'message' => 'Cannot edit — semester is awaiting admin review.'], 400);
+        }
+
+        $studentName  = $request->input('student_name');
+        $fatherName   = $request->input('father_name');
+        $courseName   = $request->input('course_name');
+        $subjects     = $request->input('subjects', []);
+        $theoryMax    = $request->input('theory_max_marks', []);
+        $practicalMax = $request->input('practical_max_marks', []);
+        $theoryMarks  = $request->input('theory_marks', []);
+        $practicalMks = $request->input('practical_marks', []);
+        $totalMarks   = $request->input('total_marks', []);
+        $results      = $request->input('result', []);
+        $grades       = $request->input('grade', []);
+        $gradePoints  = $request->input('grade_point', []);
+        $document = app(StudentDocumentService::class)->issue(
+            $enrollmentNo, 'institute', 'marksheet', (string) $syllabusYear, 'MS'
+        );
+
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            if (empty($theoryMarks[$idx]) && empty($practicalMks[$idx]) && empty($totalMarks[$idx])) continue;
+
+            $existing = MarksheetSubmit::where('enrollment_no', $enrollmentNo)
+                ->where('syllabus_year', $syllabusYear)
+                ->where('subject_name', $subject)
+                ->first();
+
+            $serialNo = $document->serial_no;
+            $barCode  = $document->barcode_value;
+
+            MarksheetSubmit::updateOrCreate(
+                [
+                    'enrollment_no' => $enrollmentNo,
+                    'syllabus_year' => $syllabusYear,
+                    'subject_name'  => $subject,
+                ],
+                [
+                    'student_name'        => $studentName,
+                    'father_name'         => $fatherName,
+                    'course_name'         => $courseName,
+                    'theory_max_marks'    => $theoryMax[$idx] ?? null,
+                    'practical_max_marks' => $practicalMax[$idx] ?? null,
+                    'theory_marks'        => $theoryMarks[$idx] ?? null,
+                    'practical_marks'     => $practicalMks[$idx] ?? null,
+                    'total_marks'         => $totalMarks[$idx] ?? null,
+                    'result'              => $results[$idx] ?? null,
+                    'grade'               => $grades[$idx] ?? null,
+                    'grade_point'         => $gradePoints[$idx] ?? null,
+                    'serial_no'           => $serialNo,
+                    'bar_code'            => $barCode,
+                ]
+            );
+        }
+
+        $semSem->semester_label = $syllabusYear;
+        $semSem->marksheet_status = 'saved';
+        $semSem->rejected_reason = null;
+        $semSem->save();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Semester marks saved successfully!',
+            'semester_status' => 'saved',
+        ]);
+    }
+
+    /**
+     * AJAX: Submit one specific semester for admin approval with timeline validation
+     */
+    public function SubmitSemesterForApproval(Request $request)
+    {
+        $enrollmentNo = $request->input('enrollment_no');
+        $syllabusYear = $request->input('syllabus_year');
+
+        $student = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->first();
+        if (!$student) {
+            return response()->json(['status' => 404, 'message' => 'Student not found.'], 404);
+        }
+
+        $semSem = MarksheetSemester::where('enrollment_no', $enrollmentNo)
+            ->where('syllabus_year', $syllabusYear)
+            ->first();
+
+        if (!$semSem) {
+            return response()->json(['status' => 400, 'message' => 'No marks saved for this semester. Please save marks first.'], 400);
+        }
+
+        if ($semSem->marksheet_status === 'submitted') {
+            return response()->json(['status' => 400, 'message' => 'Already submitted for admin review.'], 400);
+        }
+        if ($semSem->marksheet_status === 'approved') {
+            return response()->json(['status' => 400, 'message' => 'Already approved.'], 400);
+        }
+
+        // Validate all subjects have marks
+        $marksCount = MarksheetSubmit::where('enrollment_no', $enrollmentNo)
+            ->where('syllabus_year', $syllabusYear)
+            ->count();
+        if ($marksCount === 0) {
+            return response()->json(['status' => 400, 'message' => 'No marks found for this semester.'], 400);
+        }
+
+        // Course timeline validation
+        $timelineCheck = $this->canSubmitSemester($student, $syllabusYear);
+        if (!$timelineCheck['can_submit']) {
+            return response()->json([
+                'status' => 400,
+                'message' => $timelineCheck['message'],
+            ], 400);
+        }
+
+        $semSem->marksheet_status = 'submitted';
+        $semSem->submitted_at = now();
+        $semSem->save();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Semester submitted for admin approval successfully!',
+            'semester_status' => 'submitted',
+        ]);
+    }
+
+    /**
+     * Get semester statuses for a student (JSON)
+     */
+    public function GetSemesterStatuses($enrollmentno)
+    {
+        $statuses = MarksheetSemester::where('enrollment_no', $enrollmentno)
+            ->get(['syllabus_year', 'marksheet_status', 'submitted_at', 'approved_at', 'rejected_at', 'rejected_reason', 'exam_held_date', 'date_of_issue']);
+        return response()->json(['status' => 200, 'semesters' => $statuses]);
+    }
+
+    /**
+     * View marksheet for a specific semester
+     */
+    public function ViewSemesterMarksheet($enrollmentno, $syllabus_year)
+    {
+        $studentsprofile = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->firstOrFail();
+        $students        = $studentsprofile->marksheets->where('syllabus_year', $syllabus_year);
+        $course          = $studentsprofile->course;
+        $student         = $students->first();
+        $semSem          = MarksheetSemester::where('enrollment_no', $enrollmentno)
+            ->where('syllabus_year', $syllabus_year)->first();
+        $sign            = AddSign::first();
+        return view('institute.marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'course', 'sign', 'syllabus_year', 'semSem'));
+    }
+
+    /**
+     * Calculate actual course start date from session + batch month.
+     *
+     * Session "2026-27" starts Jul 2026. If batch is "July", start = Jul 2026.
+     * If batch is "January", start = Jan 2027 (next calendar year within session).
+     */
+    private function calculateCourseStartDate($student)
+    {
+        $monthName = $student->applicant_course_month;
+        $sessionName = $student->applicant_course_session;
+        if (!$monthName || !$sessionName) return null;
+
+        $session = AcademicSession::where('session_name', $sessionName)->first();
+        if (!$session || !$session->start_date) return null;
+
+        $sessionStart = Carbon::parse($session->start_date);
+        $batchMonthNum = date('n', strtotime($monthName));
+        if (!$batchMonthNum || $batchMonthNum < 1 || $batchMonthNum > 12) $batchMonthNum = 1;
+
+        $sessionStartMonth = (int)$sessionStart->format('n');
+
+        if ($batchMonthNum >= $sessionStartMonth) {
+            return Carbon::create($sessionStart->year, $batchMonthNum, 1);
+        } else {
+            return Carbon::create($sessionStart->year + 1, $batchMonthNum, 1);
+        }
+    }
+
+    /**
+     * Parse course duration into total months
+     */
+    private function parseDurationMonths($course)
+    {
+        $durationStr = $course->choose_duration ?? '1 Year';
+        if (preg_match('/(\d+)\s*Year/i', $durationStr, $m)) {
+            return (int)$m[1] * 12;
+        } elseif (preg_match('/(\d+)\s*Month/i', $durationStr, $m)) {
+            return (int)$m[1];
+        }
+        return 12;
+    }
+
+    /**
+     * Course timeline validation: can this semester be submitted?
+     */
+    private function canSubmitSemester($student, $syllabusYear)
+    {
+        $result = ['can_submit' => true, 'message' => ''];
+
+        try {
+            $course = $student->course;
+            if (!$course) return $result;
+
+            $startDate = $this->calculateCourseStartDate($student);
+            if (!$startDate) return $result;
+
+            $totalMonths = $this->parseDurationMonths($course);
+            $semCount = max((int)$course->choose_sem_or_year_count, 1);
+            $monthsPerSem = $totalMonths / $semCount;
+
+            $semIndex = $this->getSemesterIndex($syllabusYear, $course);
+            if ($semIndex === null) return $result;
+
+            $semEndDate = (clone $startDate)->addMonths((int)ceil(($semIndex + 1) * $monthsPerSem));
+
+            if (now()->lessThan($semEndDate)) {
+                $result['can_submit'] = false;
+                $result['message'] = "This semester cannot be submitted yet. Expected completion: " .
+                    $semEndDate->format('M Y') .
+                    ". Please wait until the course timeline allows submission.";
+            }
+        } catch (\Exception $e) {
+            $result['can_submit'] = true;
+        }
+
+        return $result;
+    }
+
+    /**
+     * Get course timeline info for display
+     */
+    private function getCourseTimeline($student)
+    {
+        $info = ['semesters' => [], 'start_date' => null, 'end_date' => null];
+        try {
+            $course = $student->course;
+            if (!$course) return $info;
+
+            $startDate = $this->calculateCourseStartDate($student);
+            if (!$startDate) return $info;
+
+            $info['start_date'] = $startDate->format('M Y');
+
+            $totalMonths = $this->parseDurationMonths($course);
+            $info['end_date'] = (clone $startDate)->addMonths($totalMonths)->format('M Y');
+
+            $semCount = max((int)$course->choose_sem_or_year_count, 1);
+            $monthsPerSem = $totalMonths / $semCount;
+
+            $syllabusSems = $course->syllabuses()
+                ->select('semester', 'year')
+                ->distinct()
+                ->orderBy('year')->orderBy('semester')
+                ->get();
+
+            foreach ($syllabusSems as $idx => $sem) {
+                $label = $sem->semester ?? 'Semester ' . ($idx + 1);
+                $semEnd = (clone $startDate)->addMonths((int)ceil(($idx + 1) * $monthsPerSem));
+                $info['semesters'][$label] = [
+                    'label' => $label,
+                    'start' => $idx === 0 ? $startDate->format('M Y') : (clone $startDate)->addMonths((int)ceil($idx * $monthsPerSem))->format('M Y'),
+                    'end'   => $semEnd->format('M Y'),
+                    'can_submit' => now()->greaterThanOrEqualTo($semEnd),
+                ];
+            }
+        } catch (\Exception $e) {}
+
+        return $info;
+    }
+
+    /**
+     * Extract 0-based semester index from syllabus_year string
+     */
+    private function getSemesterIndex($syllabusYear, $course)
+    {
+        $sems = $course->syllabuses()
+            ->select('semester', 'year')
+            ->distinct()
+            ->orderBy('year')->orderBy('semester')
+            ->pluck('semester')
+            ->values()
+            ->toArray();
+
+        foreach ($sems as $idx => $sem) {
+            if ($sem === $syllabusYear) return $idx;
+        }
+        // Fallback: try matching by position
+        if (preg_match('/(\d+)/', $syllabusYear, $m)) {
+            $num = (int)$m[1];
+            if ($num > 0 && $num <= count($sems)) return $num - 1;
+        }
+        return null;
+    }
+
+    private function generateStrongPassword($length = 8)
+    {
+        $upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $lower = 'abcdefghijklmnopqrstuvwxyz';
+        $numbers = '0123456789';
+        $special = '@$!%*#?&';
+
+        $password = [
+            $upper[random_int(0, strlen($upper) - 1)],
+            $lower[random_int(0, strlen($lower) - 1)],
+            $numbers[random_int(0, strlen($numbers) - 1)],
+            $special[random_int(0, strlen($special) - 1)],
+        ];
+
+        $all = $upper . $lower . $numbers . $special;
+        for ($i = 4; $i < $length; $i++) {
+            $password[] = $all[random_int(0, strlen($all) - 1)];
+        }
+        shuffle($password);
+
+        return implode('', $password);
+    }
+
+    public function InstituteOldStudentAdmission(Request $request)
+    {
+        $request->validate([
+            'old-name' => 'required',
+            'old-fathername' => 'required',
+            'old-mothername' => 'required',
+            'old-email' => 'required|email',
+            'old-mobile-number' => 'required|digits:10',
+            'old-aadhaar-no' => 'required|digits:12',
+            'old-caste' => 'required',
+            'old-gender' => 'required',
+            'old-religion' => 'required',
+            'old-physicallychallenged' => 'required',
+            'old-blood-grp' => 'required',
+            'old-course-department' => 'required',
+            'old-course' => 'required',
+            'old-session' => 'required',
+            'old-months' => 'required',
+            'old-nationality' => 'required',
+            'old-centre' => 'required',
+            'old-dob' => 'required|date',
+            'old-profile-img' => 'required|mimes:jpg,jpeg,png,gif|max:25',
+            'old-aadhaar-img' => 'required|mimes:pdf|max:80',
+            'old-village' => 'required',
+            'old-post' => 'required',
+            'old-city' => 'required',
+            'old-district' => 'required',
+            'old-zip' => 'required',
+            'old-state' => 'required',
+            'old-class-tenschoolorinstitution' => 'nullable',
+            'old-class-tenboardorcouncil' => 'nullable',
+            'old-class-tenfullmarks' => 'nullable',
+            'old-class-tenmarksobtained' => 'nullable',
+            'old-class-tensupporteddocument' => 'nullable|mimes:pdf|max:80',
+            'old-class-professionalinstitution' => 'nullable',
+            'old-class-professionalboard' => 'nullable',
+            'old-class-professionalfullmarks' => 'nullable',
+            'old-class-professionalmarksobtained' => 'nullable',
+            'old-class-professionalsupporteddocument' => 'nullable|mimes:pdf|max:80',
+            'applicant-transaction-id' => 'nullable',
+            'applicant-transaction-supported-document' => 'nullable|mimes:pdf|max:80',
+            'applicant-transaction-supported-document-offline' => 'nullable|mimes:pdf|max:80',
+            'old-class-twschoolinstitution' => 'nullable',
+            'old-class-twboardorcouncil' => 'nullable',
+            'old-class-twfullmarks' => 'nullable',
+            'old-class-twmarksobtained' => 'nullable',
+            'old-class-twsupporteddocument' => 'nullable|mimes:pdf|max:80',
+        ], [
+            'old-name.required' => 'Please Enter Students Name',
+            'old-fathername.required' => 'Please Enter Students Father Name',
+            'old-mothername.required' => 'Please Enter Students Mother Name',
+            'old-email.required' => 'Please Enter Students Email',
+            'old-email.email' => 'Please Enter Valid Email',
+            'old-mobile-number.required' => 'Please Enter Students Mobile Number',
+            'old-mobile-number.digits' => 'Please Enter 10 Digit Mobile Number',
+            'old-aadhaar-no.required' => 'Please Enter Aadhaar Number',
+            'old-aadhaar-no.digits' => 'Please Enter 12 Digit Aadhaar Number',
+            'old-caste.required' => 'Please Select Students Caste',
+            'old-gender.required' => 'Please Select Students Gender',
+            'old-religion.required' => 'Please Select Students Religion',
+            'old-physicallychallenged.required' => 'Please Select Students Physically Challenged',
+            'old-blood-grp.required' => 'Please Select Students Blood Group',
+            'old-course-department.required' => 'Please Select Students Course Department',
+            'old-course.required' => 'Please Select Students Course',
+            'old-session.required' => 'Please Select Students Session',
+            'old-months.required' => 'Please Select Students Months',
+            'old-nationality.required' => 'Please Select Students Nationality',
+            'old-centre.required' => 'Please Select Students Centre',
+            'old-dob.required' => 'Please Enter Students Date of Birth',
+            'old-profile-img.required' => 'Please Upload Students Profile Image',
+            'old-profile-img.mimes' => 'Please Upload Only Image File',
+            'old-profile-img.max' => 'Please Upload Only Image File',
+            'old-aadhaar-img.required' => 'Please Upload Students Aadhaar Image',
+            'old-aadhaar-img.mimes' => 'Please Upload Only PDF File',
+            'old-aadhaar-img.max' => 'PDF must be less than 80KB',
+            'old-village.required' => 'Please Enter Students Village',
+            'old-post.required' => 'Please Enter Students Post',
+            'old-city.required' => 'Please Enter Students City',
+            'old-district.required' => 'Please Enter Students District',
+            'old-zip.required' => 'Please Enter Students Zip',
+            'old-state.required' => 'Please Enter Students State',
+        ]);
+
+        $matchData = [
+            'old_name' => $request['old-name'],
+            'old_fathername' => $request['old-fathername'],
+            'old_mothername' => $request['old-mothername'],
+            'old_email' => $request['old-email'],
+            'old_mobile_number' => $request['old-mobile-number'],
+            'old_aadhaar_no' => $request['old-aadhaar-no'],
+            'old_caste' => $request['old-caste'],
+            'old_gender' => $request['old-gender'],
+            'old_religion' => $request['old-religion'],
+            'old_physicallychallenged' => $request['old-physicallychallenged'],
+            'old_blood_grp' => $request['old-blood-grp'],
+            'old_course_department' => $request['old-course-department'],
+            'old_course' => $request['old-course'],
+            'old_session' => $request['old-session'],
+            'old_months' => $request['old-months'],
+            'old_nationality' => $request['old-nationality'],
+            'old_centre' => $request['old-centre'],
+            'old_dob' => $request['old-dob'],
+            'old_village' => $request['old-village'],
+            'old_post' => $request['old-post'],
+            'old_city' => $request['old-city'],
+            'old_district' => $request['old-district'],
+            'old_zip' => $request['old-zip'],
+            'old_state' => $request['old-state'],
+            'old_class_tenschoolorinstitution' => $request['old-class-tenschoolorinstitution'],
+            'old_class_tenboardorcouncil' => $request['old-class-tenboardorcouncil'],
+            'old_class_tenfullmarks' => $request['old-class-tenfullmarks'],
+            'old_class_tenmarksobtained' => $request['old-class-tenmarksobtained'],
+            'old_class_professionalinstitution' => $request['old-class-professionalinstitution'],
+            'old_class_professionalboard' => $request['old-class-professionalboard'],
+            'old_class_professionalfullmarks' => $request['old-class-professionalfullmarks'],
+            'old_class_professionalmarksobtained' => $request['old-class-professionalmarksobtained'],
+            'applicant_transaction_id' => $request['applicant-transaction-id'],
+            'bar_code' => rand(1000000000, 9999999999),
+            'serial_no' => 'R50' . rand(100, 999),
+            'application_no' => rand(1000000000, 9999999999),
+            'password' => $this->generateStrongPassword(8),
+            'enrollment_no' => 'R1' . rand(10000000, 99999999),
+            'old_class_twschoolinstitution' => $request['old-class-twschoolinstitution'],
+            'old_class_twboardorcouncil' => $request['old-class-twboardorcouncil'],
+            'old_class_twfullmarks' => $request['old-class-twfullmarks'],
+            'old_class_twmarksobtained' => $request['old-class-twmarksobtained'],
+        ];
+
+        if ($request->hasFile('old-profile-img')) {
+            $matchData['old_profile_img'] = $request->file('old-profile-img')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('old-aadhaar-img')) {
+            $matchData['old_aadhaar_img'] = $request->file('old-aadhaar-img')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('old-class-tensupporteddocument')) {
+            $matchData['old_class_tensupporteddocument'] = $request->file('old-class-tensupporteddocument')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('old-class-professionalsupporteddocument')) {
+            $matchData['old_class_professionalsupporteddocument'] = $request->file('old-class-professionalsupporteddocument')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('applicant-transaction-supported-document')) {
+            $matchData['applicant_transaction_supported_document'] = $request->file('applicant-transaction-supported-document')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('applicant-transaction-supported-document-offline')) {
+            $matchData['applicant_transaction_supported_document_offline'] = $request->file('applicant-transaction-supported-document-offline')->store('studentdetails', 'public');
+        }
+
+        if ($request->hasFile('old-class-twsupporteddocument')) {
+            $matchData['old_class_twsupporteddocument'] = $request->file('old-class-twsupporteddocument')->store('studentdetails', 'public');
+        }
+
+        $result = OldStudentfromInstituteNew::create($matchData);
+        if ($result) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Student Data Successfully Added',
+            ]);
+        } else {
+            return response()->json([
+                'status' => 500,
+                'message' => 'Something went wrong!',
+            ]);
+        }
+    }
+
+    public function EditInstituteOldMarksheet(string $enrollmentno)
+    {
+        $data           = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentno)->first();
+        $previousResult = $data->marksheets;
+        $courses        = $data->course->syllabuses()
+            ->orderBy('year')->orderBy('semester')->get()->groupBy('semester');
+        return view('institute.old-marksheet-edit-page', compact('data', 'courses', 'previousResult'));
+    }
+
+    public function OldMarksheetEntryInstitute(Request $request)
+    {
+        $studentName     = $request->input('edit-student-name');
+        $fatherName      = $request->input('edit-student-father-name');
+        $enrollmentNo    = $request->input('edit-student-enrollment-no');
+        $courseName      = $request->input('edit-student-course-name');
+        $generalDate     = $request->input('main-date-of-issue');
+        $generalExamHeld = $request->input('main-exam-held');
+
+        $syllabusYears = $request->input('syllabus_years', []);
+
+        foreach ($syllabusYears as $semester) {
+            $subjects           = $request->input("edit-student-subject.$semester", []);
+            $theoryMaxMarks     = $request->input("edit-student-theory-total-marks.$semester", []);
+            $practicalMaxMarks  = $request->input("edit-student-practical-total-marks.$semester", []);
+            $theoryMarks        = $request->input("edit-student-theory-marks.$semester", []);
+            $practicalMarks     = $request->input("edit-student-practical-marks.$semester", []);
+            $totalMarks         = $request->input("edit-student-total-marks.$semester", []);
+            $results            = $request->input("edit-student-result-marks.$semester", []);
+            $grades             = $request->input("edit-student-grade-marks.$semester", []);
+            $gradePoints        = $request->input("edit-student-grade-points.$semester", []);
+            $dateOfIssueBySem   = $request->input("edit-student-date-of-issue-by-year.$semester");
+            $examHeldBySem      = $request->input("edit-student-exam-held-by-year.$semester");
+
+            foreach ($subjects as $index => $subject) {
+                if (empty($subject)) continue;
+
+                if (
+                    empty($theoryMarks[$index]) &&
+                    empty($practicalMarks[$index]) &&
+                    empty($totalMarks[$index]) &&
+                    empty($results[$index]) &&
+                    empty($grades[$index]) &&
+                    empty($gradePoints[$index])
+                ) {
+                    continue;
+                }
+
+                $existing = OldMarksheetSubmit::where('enrollment_no', $enrollmentNo)
+                    ->where('syllabus_year', $semester)
+                    ->where('subject_name', $subject)
+                    ->first();
+
+                $serialNo = $existing->serial_no ?? rand(10000, 99999);
+                $barCode  = $existing->bar_code ?? rand(100000000000, 999999999999);
+
+                OldMarksheetSubmit::updateOrCreate(
+                    [
+                        'enrollment_no' => $enrollmentNo,
+                        'syllabus_year' => $semester,
+                        'subject_name'  => $subject,
+                    ],
+                    [
+                        'student_name'        => $studentName,
+                        'father_name'         => $fatherName,
+                        'course_name'         => $courseName,
+
+                        'main_dateofissue'    => $generalDate,
+                        'main_examheld'       => $generalExamHeld,
+
+                        'theory_max_marks'    => $theoryMaxMarks[$index] ?? null,
+                        'practical_max_marks' => $practicalMaxMarks[$index] ?? null,
+                        'theory_marks'        => $theoryMarks[$index] ?? null,
+                        'practical_marks'     => $practicalMarks[$index] ?? null,
+                        'total_marks'         => $totalMarks[$index] ?? null,
+                        'result'              => $results[$index] ?? null,
+                        'grade'               => $grades[$index] ?? null,
+                        'grade_point'         => $gradePoints[$index] ?? null,
+
+                        'exam_held_date'      => $examHeldBySem,
+                        'date_of_issue'       => $dateOfIssueBySem,
+                        'serial_no'           => $serialNo,
+                        'bar_code'            => $barCode,
+                    ]
+                );
+            }
+        }
+
+        return redirect()->back()->with('success', 'Marks saved successfully!');
+    }
+
+    // ─── Passout Methods ────────────────────────────────────────
+
+    public function InstitutePassoutIndex()
+    {
+        $institute = Auth::guard('center')->user();
+        $passoutRequests = PassoutStudent::where('institute_id', $institute->id)
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->map(function ($p) {
+                return [
+                    'id' => $p->id,
+                    'enrollment_no' => $p->enrollment_no,
+                    'student_name' => $p->student_name,
+                    'course_name' => $p->course_name,
+                    'status' => $p->status,
+                    'rejected_reason' => $p->rejected_reason,
+                    'requested_at' => $p->created_at ? $p->created_at->format('d-m-Y H:i') : '',
+                    'percentage' => $p->percentage ? (float) $p->percentage : null,
+                    'division' => $p->division,
+                ];
+            });
+
+        return response()->json([
+            'status' => 200,
+            'passout_requests' => $passoutRequests,
+        ]);
+    }
+
+    public function InstituteEligibilityCheck($enrollmentNo)
+    {
+        $institute = Auth::guard('center')->user();
+        $service = new PassoutService();
+        $result = $service->checkEligibility($enrollmentNo);
+
+        if ($result['institute_id'] !== null && $result['institute_id'] !== $institute->id) {
+            return response()->json([
+                'eligible' => false,
+                'student_type' => $result['student_type'] ?? null,
+                'institute_id' => $result['institute_id'] ?? null,
+                'reasons_blocked' => ['This student does not belong to your institute.'],
+            ], 403);
+        }
+
+        return response()->json($result);
+    }
+
+    public function InstituteSubmitPassout(Request $request)
+    {
+        $request->validate([
+            'enrollment_no' => 'required|string',
+        ]);
+
+        $institute = Auth::guard('center')->user();
+        $service = new PassoutService();
+
+        try {
+            $passout = $service->submitRequest(
+                trim($request->enrollment_no),
+                $institute->id,
+                $institute->id
+            );
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Passout request submitted successfully! Awaiting admin approval.',
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 400, 'message' => $e->getMessage()], 400);
+        }
+    }
+
+    public function InstitutePassoutConsolidatedMarksheet($enrollmentno)
+    {
+        $institute = Auth::guard('center')->user();
+        $passout = PassoutStudent::where('enrollment_no', $enrollmentno)
+            ->where('status', 'approved')
+            ->first();
+
+        if (!$passout || $passout->institute_id !== $institute->id) {
+            abort(403);
+        }
+
+        $service = new PassoutService();
+        $service->logDocumentAccess($enrollmentno, 'consolidated_marksheet', 'institute', $institute->id);
+        $data = $service->getConsolidatedMarksheet($enrollmentno);
+
+        $studentsprofile = $this->findStudentByEnrollment($enrollmentno);
+        $groupedByYear = $data['grouped_by_year'];
+        $students = $data['grouped_by_year']->flatten(1)->first();
+        $course = CreateCourse::where('academic_course_name', $passout->course_name)->first();
+        $sign = AddSign::first();
+
+        return view('institute.consolidated-marksheet', compact(
+            'groupedByYear', 'studentsprofile', 'course', 'sign', 'passout', 'students'
+        ));
+    }
+
+    public function InstitutePassoutMigrationCard($enrollmentno)
+    {
+        $institute = Auth::guard('center')->user();
+        $passout = PassoutStudent::where('enrollment_no', $enrollmentno)
+            ->where('status', 'approved')
+            ->first();
+        if (!$passout || $passout->institute_id !== $institute->id) abort(403);
+
+        $service = new PassoutService();
+        $service->logDocumentAccess($enrollmentno, 'migration_card', 'institute', $institute->id);
+
+        return view('institute.migration-card', compact('passout'));
+    }
+
+    public function InstitutePassoutTranscriptCard($enrollmentno)
+    {
+        $institute = Auth::guard('center')->user();
+        $passout = PassoutStudent::where('enrollment_no', $enrollmentno)
+            ->where('status', 'approved')
+            ->first();
+        if (!$passout || $passout->institute_id !== $institute->id) abort(403);
+
+        $service = new PassoutService();
+        $service->logDocumentAccess($enrollmentno, 'transcript_card', 'institute', $institute->id);
+        $data = $service->getConsolidatedMarksheet($enrollmentno);
+
+        $studentsprofile = $this->findStudentByEnrollment($enrollmentno);
+        $groupedByYear = $data['grouped_by_year'];
+        $students = $data['grouped_by_year']->flatten(1)->first();
+        $course = CreateCourse::where('academic_course_name', $passout->course_name)->first();
+        $sign = AddSign::first();
+
+        return view('institute.transcript-card', compact(
+            'groupedByYear', 'studentsprofile', 'course', 'sign', 'passout', 'students'
+        ));
+    }
+
+    private function findStudentByEnrollment(string $enrollmentNo)
+    {
+        return StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->first()
+            ?? InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->first()
+            ?? OldStudentfromNew::where('enrollment_no', $enrollmentNo)->first()
+            ?? OldStudentfromInstituteNew::where('enrollment_no', $enrollmentNo)->first();
+    }
+
+    // ─── Syllabus (Read-Only) ───────────────────────────────────
+
+    public function InstituteSyllabus(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+        $query = Syllabus::query();
+
+        if ($request->filled('department')) {
+            $query->where('department', $request->department);
+        }
+        if ($request->filled('course')) {
+            $query->where('course', $request->course);
+        } elseif ($request->filled('department')) {
+            // When no specific course is selected, restrict to courses this institute has enrolled students in
+            $enrolledCourses = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
+                ->where('applicant_course_department', $request->department)
+                ->select('applicant_course')
+                ->distinct()
+                ->pluck('applicant_course')
+                ->toArray();
+            if (!empty($enrolledCourses)) {
+                $query->whereIn('course', $enrolledCourses);
+            }
+        }
+
+        $data = $query->orderBy('department')->orderBy('course')->orderBy('year')->orderBy('semester')->get();
+
+        if ($data->isEmpty()) {
+            return response()->json(['status' => 404, 'message' => 'No syllabus found for the selected filters.']);
+        }
+
+        return response()->json(['status' => 200, 'data' => $data]);
+    }
+
+    public function InstituteSyllabusPdf(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+        $department = $request->input('department');
+        $course = $request->input('course');
+
+        $query = Syllabus::query();
+        if ($department) {
+            $query->where('department', $department);
+        }
+        if ($course) {
+            $query->where('course', $course);
+        } elseif ($department) {
+            // When no specific course is selected, restrict to courses this institute has enrolled students in
+            $enrolledCourses = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
+                ->where('applicant_course_department', $department)
+                ->select('applicant_course')
+                ->distinct()
+                ->pluck('applicant_course')
+                ->toArray();
+            if (!empty($enrolledCourses)) {
+                $query->whereIn('course', $enrolledCourses);
+            }
+        }
+
+        $syllabuses = $query->orderBy('year')->orderBy('semester')->orderBy('subject_name')->get();
+
+        $subject = null;
+
+        // Use admin logo for syllabus PDF
+        $logoBase64 = null;
+        $adminLogoPath = public_path('assets/images/logo.png');
+        if (file_exists($adminLogoPath)) {
+            $ext = strtolower(pathinfo($adminLogoPath, PATHINFO_EXTENSION));
+            $mime = $ext === 'jpg' ? 'jpeg' : $ext;
+            $logoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($adminLogoPath));
+        }
+
+        $pdf = Pdf::loadView('institute.syllabus-pdf', compact('syllabuses', 'department', 'course', 'subject', 'logoBase64'));
+        $pdf->setPaper('A4', 'portrait');
+
+        $filename = 'syllabus' . ($course ? '-' . str_replace(' ', '-', $course) : '') . '.pdf';
+
+        return $pdf->stream($filename);
+    }
+
+    public function InstituteSubjectSyllabusPdf($id)
+    {
+        $syllabus = Syllabus::findOrFail($id);
+
+        // Only pass the single syllabus item — no other courses/subjects
+        $syllabuses = collect([$syllabus]);
+
+        $department = $syllabus->department;
+        $course = $syllabus->course;
+        $subject = $syllabus->subject_name;
+
+        // Use admin logo for syllabus PDF
+        $logoBase64 = null;
+        $adminLogoPath = public_path('assets/images/logo.png');
+        if (file_exists($adminLogoPath)) {
+            $ext = strtolower(pathinfo($adminLogoPath, PATHINFO_EXTENSION));
+            $mime = $ext === 'jpg' ? 'jpeg' : $ext;
+            $logoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($adminLogoPath));
+        }
+
+        $pdf = Pdf::loadView('institute.syllabus-pdf', compact('syllabuses', 'department', 'course', 'subject', 'logoBase64'));
+        $pdf->setPaper('A4', 'portrait');
+
+        $filename = 'syllabus-' . str_replace(' ', '-', $subject) . '.pdf';
+
+        return $pdf->stream($filename);
+    }
+
+    // ─── Datesheet (Read-Only) ───────────────────────────────────
+
+    /**
+     * Return distinct session names available in the datesheet table
+     * for the given department + course (cascading filter helper).
+     */
+    public function InstituteDatesheetFilters(Request $request)
+    {
+        $field = $request->input('field'); // e.g. 'session', 'batch', 'exam_held', 'year_sem'
+        $institute = Auth::guard('center')->user();
+        $query = Datesheet::query();
+
+        if ($request->filled('department')) {
+            $query->where('department', $request->department);
+        }
+        if ($request->filled('course')) {
+            $query->where('course', $request->course);
+        } elseif ($request->filled('department')) {
+            // When no specific course is selected, restrict to courses this institute has enrolled students in
+            $enrolledCourses = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
+                ->where('applicant_course_department', $request->department)
+                ->select('applicant_course')
+                ->distinct()
+                ->pluck('applicant_course')
+                ->toArray();
+            if (!empty($enrolledCourses)) {
+                $query->whereIn('course', $enrolledCourses);
+            }
+        }
+        if ($request->filled('session')) {
+            $query->where('session', $request->session);
+        }
+        if ($request->filled('batch')) {
+            $query->where('batch', $request->batch);
+        }
+
+        if ($field === 'year_sem') {
+            $rows = $query->select('year', 'semester')->distinct()->orderBy('year')->orderBy('semester')->get();
+            $options = $rows->map(function ($r) {
+                $parts = array_filter([$r->year, $r->semester ? 'Sem ' . $r->semester : null]);
+                return [
+                    'label'    => implode(' — ', $parts) ?: 'General',
+                    'year'     => $r->year,
+                    'semester' => $r->semester,
+                ];
+            })->values();
+            return response()->json(['status' => 200, 'options' => $options]);
+        }
+
+        $values = $query->distinct()->pluck($field)->filter()->sort()->values();
+        return response()->json(['status' => 200, 'data' => $values]);
+    }
+
+    /**
+     * AJAX endpoint — fetch datesheet rows based on filters.
+     */
+    public function InstituteDatesheet(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+        $query = Datesheet::query();
+
+        if ($request->filled('department')) $query->where('department', $request->department);
+        if ($request->filled('course'))     $query->where('course', $request->course);
+        elseif ($request->filled('department')) {
+            // When no specific course is selected, restrict to courses this institute has enrolled students in
+            $enrolledCourses = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
+                ->where('applicant_course_department', $request->department)
+                ->select('applicant_course')
+                ->distinct()
+                ->pluck('applicant_course')
+                ->toArray();
+            if (!empty($enrolledCourses)) {
+                $query->whereIn('course', $enrolledCourses);
+            }
+        }
+        if ($request->filled('session'))    $query->where('session', $request->session);
+        if ($request->filled('batch'))      $query->where('batch', $request->batch);
+        if ($request->filled('exam_held'))  $query->where('exam_held', $request->exam_held);
+        if ($request->filled('year'))       $query->where('year', $request->year);
+        if ($request->filled('semester'))   $query->where('semester', $request->semester);
+
+        $data = $query->orderBy('exam_date')->orderBy('start_time')->get();
+
+        if ($data->isEmpty()) {
+            return response()->json(['status' => 404, 'message' => 'No datesheet found for the selected filters.']);
+        }
+
+        return response()->json(['status' => 200, 'data' => $data]);
+    }
+
+    /**
+     * Download datesheet as PDF with institute logo and watermark.
+     */
+    public function InstituteDatesheetPdf(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+        $query = Datesheet::query();
+
+        if ($request->filled('department')) $query->where('department', $request->department);
+        if ($request->filled('course'))     $query->where('course', $request->course);
+        elseif ($request->filled('department')) {
+            // When no specific course is selected, restrict to courses this institute has enrolled students in
+            $enrolledCourses = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
+                ->where('applicant_course_department', $request->department)
+                ->select('applicant_course')
+                ->distinct()
+                ->pluck('applicant_course')
+                ->toArray();
+            if (!empty($enrolledCourses)) {
+                $query->whereIn('course', $enrolledCourses);
+            }
+        }
+        if ($request->filled('session'))    $query->where('session', $request->session);
+        if ($request->filled('batch'))      $query->where('batch', $request->batch);
+        if ($request->filled('exam_held'))  $query->where('exam_held', $request->exam_held);
+        if ($request->filled('year'))       $query->where('year', $request->year);
+        if ($request->filled('semester'))   $query->where('semester', $request->semester);
+        if ($request->filled('subject_id')) $query->where('id', $request->subject_id);
+
+        $datesheets = $query->orderBy('exam_date')->orderBy('start_time')->get();
+
+        $department = $request->input('department');
+        $course     = $request->input('course');
+        $session    = $request->input('session');
+        $batch      = $request->input('batch');
+        $examHeld   = $request->input('exam_held');
+        $year       = $request->input('year');
+        $semester   = $request->input('semester');
+
+        // Use admin logo for datesheet PDF (same as syllabus PDF)
+        $logoBase64 = null;
+        $adminLogoPath = public_path('assets/images/logo.png');
+        if (file_exists($adminLogoPath)) {
+            $ext = strtolower(pathinfo($adminLogoPath, PATHINFO_EXTENSION));
+            $mime = $ext === 'jpg' ? 'jpeg' : $ext;
+            $logoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($adminLogoPath));
+        }
+        $appName = config('app.name', 'Global Allied Healthcare Skill Council');
+
+        $pdf = Pdf::loadView('institute.datesheet-pdf', compact(
+            'datesheets', 'department', 'course', 'session', 'batch',
+            'examHeld', 'year', 'semester', 'logoBase64', 'appName'
+        ));
+        $pdf->setPaper('A4', 'portrait');
+
+        $filename = 'datesheet' . ($course ? '-' . str_replace(' ', '-', $course) : '') . '.pdf';
+
+        return $pdf->stream($filename);
+    }
+
+    // ─── Wallet Methods ────────────────────────────────────────
+
+    // ─── Wallet Methods ────────────────────────────────────────
+
+    public function WalletDashboard()
+    {
+        $institute = Auth::guard('center')->user();
+        $walletService = new WalletService();
+        $wallet = $walletService->getOrCreateWallet($institute->id);
+
+        $transactions = WalletTransaction::where('institute_id', $institute->id)
+            ->orderBy('created_at', 'desc')
+            ->limit(10)
+            ->get()
+            ->map(function ($txn) {
+                return [
+                    'id' => $txn->id,
+                    'type' => $txn->type,
+                    'amount' => (float) $txn->amount,
+                    'balance_before' => (float) $txn->balance_before,
+                    'balance_after' => (float) $txn->balance_after,
+                    'purpose' => $txn->purpose,
+                    'reference_id' => $txn->reference_id,
+                    'note' => $txn->note,
+                    'created_at' => $txn->created_at ? $txn->created_at->format('d-m-Y H:i') : '',
+                ];
+            });
+
+        $creditRequests = WalletCreditRequest::where('institute_id', $institute->id)
+            ->orderBy('requested_at', 'desc')
+            ->get()
+            ->map(function ($req) {
+                return [
+                    'id' => $req->id,
+                    'requested_amount' => (float) $req->requested_amount,
+                    'status' => $req->status,
+                    'payment_reference' => $req->payment_reference,
+                    'payment_mode' => $req->payment_mode,
+                    'payment_date' => ($req->payment_date instanceof \DateTimeInterface) ? $req->payment_date->format('d-m-Y') : ($req->payment_date ? (string)$req->payment_date : ''),
+                    'payment_screenshot' => $req->payment_screenshot,
+                    'admin_note' => $req->admin_note,
+                    'requested_at' => $req->requested_at ? $req->requested_at->format('d-m-Y H:i') : '',
+                    'actioned_at' => $req->actioned_at ? $req->actioned_at->format('d-m-Y H:i') : '',
+                ];
+            });
+
+        return response()->json([
+            'status' => 200,
+            'wallet' => [
+                'balance' => (float) $wallet->balance,
+                'total_credited' => (float) $wallet->total_credited,
+                'total_debited' => (float) $wallet->total_debited,
+            ],
+            'transactions' => $transactions,
+            'credit_requests' => $creditRequests,
+        ]);
+    }
+
+    public function SubmitCreditRequest(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+
+        $request->validate([
+            'requested_amount' => 'required|numeric|min:1|max:9999999',
+            'payment_reference' => 'required|string|max:100',
+            'payment_mode' => 'required|string|max:50',
+            'payment_date' => 'required|date',
+            'payment_screenshot' => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048',
+        ], [
+            'requested_amount.required' => 'Please enter amount.',
+            'requested_amount.numeric' => 'Amount must be a number.',
+            'requested_amount.min' => 'Amount must be at least 1.',
+            'requested_amount.max' => 'Amount must not exceed 99,99,999.',
+            'payment_reference.required' => 'Please enter payment reference / UTR number.',
+            'payment_mode.required' => 'Please select payment mode.',
+            'payment_date.required' => 'Please select payment date.',
+            'payment_screenshot.required' => 'Please upload payment screenshot.',
+            'payment_screenshot.mimes' => 'Screenshot must be jpg, jpeg, png or pdf.',
+            'payment_screenshot.max' => 'Screenshot must not exceed 2MB.',
+        ]);
+
+        $pendingCount = WalletCreditRequest::where('institute_id', $institute->id)
+            ->where('status', 'pending')
+            ->count();
+
+        if ($pendingCount > 0) {
+            return response()->json([
+                'status' => 400,
+                'message' => 'You already have a pending credit request. Please wait for admin approval before submitting a new one.',
+            ], 400);
+        }
+
+        $data = [
+            'institute_id' => $institute->id,
+            'requested_amount' => (float) $request->requested_amount,
+            'status' => 'pending',
+            'payment_reference' => $request->payment_reference,
+            'payment_mode' => $request->payment_mode,
+            'payment_date' => $request->payment_date,
+            'requested_at' => now(),
+        ];
+
+        if ($request->hasFile('payment_screenshot')) {
+            $data['payment_screenshot'] = $request->file('payment_screenshot')->store('wallet_screenshots', 'public');
+        }
+
+        WalletCreditRequest::create($data);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Credit request submitted successfully! Awaiting admin approval.',
+        ]);
+    }
+
+    public function LookupStudent($identifier)
+    {
+        $institute = Auth::guard('center')->user();
+        $identifier = trim($identifier);
+        $service = new PassoutService();
+        $resolved = $service->resolveStudent($identifier);
+
+        if (!$resolved['type'] || !$resolved['student']) {
+            return response()->json(['status' => 404, 'message' => 'No student found with this enrollment/application number.']);
+        }
+
+        $s = $resolved['student'];
+        $type = $resolved['type'];
+
+        $studentInfo = [
+            'type' => $type,
+            'name' => '',
+            'father_name' => '',
+            'course' => '',
+            'institute' => $resolved['institute_name'] ?? '',
+            'enrollment_no' => '',
+            'status' => '',
+        ];
+
+        if ($type === 'admin_student') {
+            $studentInfo['name'] = ($s->applicant_first_name ?? '') . ' ' . ($s->applicant_last_name ?? '');
+            $studentInfo['father_name'] = $s->applicant_father_name ?? '';
+            $studentInfo['course'] = $s->applicant_course ?? '';
+            $studentInfo['enrollment_no'] = $s->applicant_enrollment_no ?? '';
+            $studentInfo['status'] = $s->status ?? '';
+        } elseif ($type === 'institute_student') {
+            // Must belong to this institute
+            if ($resolved['institute_id'] !== $institute->id) {
+                return response()->json(['status' => 403, 'message' => 'This student does not belong to your institute.']);
+            }
+            $studentInfo['name'] = ($s->applicant_first_name ?? '') . ' ' . ($s->applicant_last_name ?? '');
+            $studentInfo['father_name'] = $s->applicant_father_name ?? '';
+            $studentInfo['course'] = $s->applicant_course ?? '';
+            $studentInfo['enrollment_no'] = $s->applicant_enrollment_no ?? '';
+            $studentInfo['status'] = $s->status ?? '';
+        } elseif ($type === 'old_admin') {
+            $studentInfo['name'] = $s->old_name ?? '';
+            $studentInfo['father_name'] = $s->old_fathername ?? '';
+            $studentInfo['course'] = $s->old_course ?? '';
+            $studentInfo['enrollment_no'] = $s->enrollment_no ?? '';
+            $studentInfo['status'] = $s->status ?? '';
+        } elseif ($type === 'old_institute') {
+            if ($resolved['institute_id'] !== $institute->id) {
+                return response()->json(['status' => 403, 'message' => 'This student does not belong to your institute.']);
+            }
+            $studentInfo['name'] = $s->old_name ?? '';
+            $studentInfo['father_name'] = $s->old_fathername ?? '';
+            $studentInfo['course'] = $s->old_course ?? '';
+            $studentInfo['enrollment_no'] = $s->enrollment_no ?? '';
+            $studentInfo['status'] = $s->status ?? '';
+        } elseif ($type === 'online') {
+            if ($resolved['institute_id'] !== $institute->id) {
+                return response()->json(['status' => 403, 'message' => 'This student does not belong to your institute.']);
+            }
+            $studentInfo['name'] = $s->online_applicant_name ?? '';
+            $studentInfo['father_name'] = $s->online_applicant_father_name ?? '';
+            $studentInfo['course'] = $s->online_applicant_chcourse ?? '';
+            $studentInfo['enrollment_no'] = $s->online_applicant_enrollment_no ?? '';
+            $studentInfo['status'] = $s->status ?? '';
+        }
+
+        return response()->json(['status' => 200, 'student' => $studentInfo]);
+    }
+
+    public function FetchWalletBalance()
+    {
+        $institute = Auth::guard('center')->user();
+        $walletService = new WalletService();
+        $wallet = $walletService->getOrCreateWallet($institute->id);
+
+        return response()->json([
+            'status' => 200,
+            'balance' => (float) $wallet->balance,
+            'formatted' => number_format($wallet->balance, 2),
+        ]);
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+
+        $validated = $request->validate([
+            'institute_phone' => 'nullable|max:20',
+            'institute_address' => 'nullable|max:500',
+        ], [
+            'institute_phone.max' => 'Phone number must not exceed 20 characters.',
+            'institute_address.max' => 'Address must not exceed 500 characters.',
+        ]);
+
+        $institute->update([
+            'institute_phone' => $validated['institute_phone'] ?? null,
+            'institute_address' => $validated['institute_address'] ?? null,
+        ]);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Profile updated successfully.',
+        ]);
+    }
+
+    public function changePassword(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+
+        $validated = $request->validate([
+            'current_password' => 'required',
+            'new_password' => [
+                'required',
+                'string',
+                'min:8',
+                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/',
+            ],
+            'new_password_confirmation' => 'required|string|min:8|same:new_password',
+        ], [
+            'new_password.regex' => 'Password must contain at least one uppercase letter, one lowercase letter, and one digit.',
+            'new_password_confirmation.same' => 'Confirm password does not match new password.',
+        ]);
+
+        if (!Hash::check($validated['current_password'], $institute->password)) {
+            return response()->json([
+                'status' => 400,
+                'message' => 'Current password is incorrect.',
+            ], 400);
+        }
+
+        $institute->update([
+            'password' => Hash::make($validated['new_password']),
+            'password_show' => $validated['new_password'],
+        ]);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Password changed successfully.',
+        ]);
+    }
+
+    public function updateLogo(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+
+        $validated = $request->validate([
+            'logo' => 'required|image|mimes:jpg,jpeg,png|max:1024',
+        ], [
+            'logo.image' => 'The file must be an image.',
+            'logo.mimes' => 'Logo must be a JPG or PNG file.',
+            'logo.max' => 'Logo must not exceed 1MB.',
+        ]);
+
+        if ($institute->institute_logo && Storage::disk('public')->exists($institute->institute_logo)) {
+            Storage::disk('public')->delete($institute->institute_logo);
+        }
+
+        $path = $request->file('logo')->store('institute_logos', 'public');
+        $institute->update(['institute_logo' => $path]);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Logo updated successfully.',
+            'logo_url' => asset('storage/' . $path),
+        ]);
+    }
+
+    public function logout()
+    {
+        // Log audit trail before logout
+        if (config('security.audit_log.enabled')) {
+            $center = Auth::guard('center')->user();
+            $loginTime = session('login_time');
+            \App\Models\AuditLog::create([
+                'user_type'  => 'center',
+                'user_id'    => $center ? $center->id : null,
+                'email'      => $center ? $center->institute_email : null,
+                'action'     => 'center.logout',
+                'ip_address' => request()->ip(),
+                'user_agent' => request()->userAgent(),
+                'meta'       => [
+                    'session_duration_seconds' => $loginTime ? now()->diffInSeconds($loginTime) : null,
+                ],
+                'created_at' => now(),
+            ]);
+        }
+
+        Auth::guard('center')->logout();
+        return redirect('/')->with('centerLogout', 'Logged out successfully!');
+    }
+
+    /**
+     * Live fee preview — called via AJAX from the admission form when the
+     * user selects a course + session. Uses server-side date comparison so
+     * client clock manipulation has no effect.
+     */
+    public function ResolveFee(Request $request)
+    {
+        $request->validate([
+            'course'  => 'required|string',
+            'session' => 'nullable|string',
+        ]);
+
+        $institute = Auth::guard('center')->user();
+        $info = \App\Models\CenterFee::resolveInfo($institute, $request->course, $request->session);
+
+        return response()->json([
+            'status'             => 200,
+            'fee'                => $info['fee'],
+            'fee_label'          => $info['fee_label'],
+            'is_current_session' => $info['is_current_session'],
+            'center_fee_type'    => $info['center_fee_type'],
+            'has_center_fee'     => $info['has_center_fee'],
+        ]);
+    }
+
+    /**
+     * Return center fees for this institute filtered by department.
+     * Resolves the applicable fee column based on the institute's center_fee_type.
+     */
+    public function FetchInstituteCenterFees(Request $request)
+    {
+        $request->validate(['department' => 'required|string']);
+
+        $institute = Auth::guard('center')->user();
+        $feeType   = $institute->center_fee_type;
+
+        $fees = \App\Models\CenterFee::where('department', $request->department)
+            ->orderBy('course')
+            ->get()
+            ->map(function ($row) use ($feeType) {
+                return [
+                    'id'             => $row->id,
+                    'course'         => $row->course,
+                    'center_fee'     => match ($feeType) {
+                        'center1' => (float) $row->center_fee1,
+                        'center2' => (float) $row->center_fee2,
+                        'center3' => (float) $row->center_fee3,
+                        default   => null,
+                    },
+                    'old_fee'        => (float) $row->old_fee,
+                    'consultant_fee' => (float) $row->consultant_fee,
+                    'fee_type_label' => match ($feeType) {
+                        'center1' => 'Center Fee 1',
+                        'center2' => 'Center Fee 2',
+                        'center3' => 'Center Fee 3',
+                        default   => 'N/A',
+                    },
+                ];
+            });
+
+        return response()->json([
+            'status'    => 200,
+            'data'      => $fees,
+            'fee_type'  => $feeType,
+            'fee_label' => match ($feeType) {
+                'center1' => 'Center Fee 1',
+                'center2' => 'Center Fee 2',
+                'center3' => 'Center Fee 3',
+                default   => 'Not Assigned',
+            },
+        ]);
+    }
+
+    // ========== INSTITUTE RENEWAL FLOW ==========
+
+    public function GetRenewalInfo()
+    {
+        $institute = Auth::guard('center')->user();
+        $plans = \App\Models\InstituteRenewalPlan::where('status', 'active')
+            ->orderBy('duration_years', 'asc')
+            ->get()
+            ->map(function ($plan) {
+                return [
+                    'id' => $plan->id,
+                    'duration_years' => $plan->duration_years,
+                    'price' => (float) $plan->price,
+                ];
+            });
+
+        $wallet = $this->walletService->getOrCreateWallet($institute->id);
+
+        // Calculate days remaining until expiry
+        $renewalDaysRemaining = null;
+        if ($institute->institute_end_date) {
+            try {
+                $endDate = $institute->institute_end_date;
+                if (is_string($endDate)) {
+                    $endDate = \Carbon\Carbon::parse($endDate);
+                } elseif ($endDate instanceof \DateTime) {
+                    $endDate = \Carbon\Carbon::instance($endDate);
+                }
+                $renewalDaysRemaining = \Carbon\Carbon::today()->diffInDays($endDate, false);
+            } catch (\Exception $e) {
+                $renewalDaysRemaining = null;
+            }
+        }
+
+        return response()->json([
+            'status' => 200,
+            'institute' => [
+                'id' => $institute->id,
+                'name' => $institute->institute_name,
+                'current_expiry_date' => $institute->institute_end_date ? date('d-m-Y', strtotime($institute->institute_end_date)) : 'N/A',
+                'wallet_balance' => (float) $wallet->balance,
+                'renewal_days_remaining' => $renewalDaysRemaining,
+            ],
+            'plans' => $plans,
+        ]);
+    }
+
+    public function RequestRenewal(Request $request)
+    {
+        $request->validate([
+            'duration_years' => 'required|integer|min:1',
+        ]);
+
+        $institute = Auth::guard('center')->user();
+
+        // Guard: renewal requests only allowed within 30 days of expiry
+        if ($institute->institute_end_date) {
+            try {
+                $endDate = $institute->institute_end_date;
+                if (is_string($endDate)) {
+                    $endDate = \Carbon\Carbon::parse($endDate);
+                } elseif ($endDate instanceof \DateTime) {
+                    $endDate = \Carbon\Carbon::instance($endDate);
+                }
+                $daysRemaining = \Carbon\Carbon::today()->diffInDays($endDate, false);
+                if ($daysRemaining !== null && $daysRemaining > 30) {
+                    return response()->json([
+                        'status' => 400,
+                        'message' => "Renewal requests are only allowed within 30 days of expiry. You still have {$daysRemaining} days remaining.",
+                    ], 400);
+                }
+            } catch (\Exception $e) {
+                // If date parsing fails, allow the request to proceed
+            }
+        }
+
+        $plan = \App\Models\InstituteRenewalPlan::where('duration_years', $request->duration_years)
+            ->where('status', 'active')
+            ->first();
+
+        if (!$plan) {
+            return response()->json([
+                'status' => 400,
+                'message' => 'Invalid renewal plan selected.',
+            ], 400);
+        }
+
+        $existingPending = \App\Models\InstituteRenewalRequest::where('institute_id', $institute->id)
+            ->where('status', 'pending')
+            ->exists();
+
+        if ($existingPending) {
+            return response()->json([
+                'status' => 400,
+                'message' => 'You already have a pending renewal request. Please wait for admin approval.',
+            ], 400);
+        }
+
+        \App\Models\InstituteRenewalRequest::create([
+            'institute_id' => $institute->id,
+            'duration_years' => $request->duration_years,
+            'amount' => $plan->price,
+            'status' => 'pending',
+            'current_expiry_date' => $institute->institute_end_date,
+            'requested_at' => now(),
+        ]);
+
+        return response()->json([
+            'status' => 201,
+            'message' => 'Renewal request submitted successfully. Please wait for admin approval.',
+        ]);
+    }
+
+    public function GetRenewalHistory()
+    {
+        $institute = Auth::guard('center')->user();
+        $history = \App\Models\InstituteRenewalRequest::where('institute_id', $institute->id)
+            ->orderBy('requested_at', 'desc')
+            ->get()
+            ->map(function ($req) {
+                $statusClass = match ($req->status) {
+                    'pending' => 'warning',
+                    'approved' => 'success',
+                    'rejected' => 'danger',
+                    default => 'secondary',
+                };
+
+                return [
+                    'id' => $req->id,
+                    'duration_years' => $req->duration_years,
+                    'amount' => (float) $req->amount,
+                    'status' => $req->status,
+                    'status_class' => $statusClass,
+                    'current_expiry_date' => $req->current_expiry_date ? $req->current_expiry_date->format('d-m-Y') : 'N/A',
+                    'new_expiry_date' => $req->new_expiry_date ? $req->new_expiry_date->format('d-m-Y') : null,
+                    'admin_note' => $req->admin_note,
+                    'requested_at' => $req->requested_at ? $req->requested_at->format('d-m-Y H:i') : '',
+                    'actioned_at' => $req->actioned_at ? $req->actioned_at->format('d-m-Y H:i') : null,
+                ];
+            });
+
+        return response()->json([
+            'status' => 200,
+            'history' => $history,
+        ]);
+    }
+
+    // ===== ADMIT CARD CASCADE FILTERS =====
+
+    public function FetchInstAdmitCardSessions(Request $request)
+    {
+        $course = $request->course;
+
+        $query = \App\Models\Datesheet::select('session')
+            ->distinct()
+            ->orderBy('session');
+
+        if ($course) {
+            $query->where('course', $course);
+        }
+
+        $sessions = $query->pluck('session')->filter()->values();
+        return response()->json(['status' => 200, 'sessions' => $sessions]);
+    }
+
+    public function FetchInstAdmitCardYearsSems(Request $request)
+    {
+        $course = $request->course;
+        $session = $request->session;
+
+        $query = \App\Models\Datesheet::select('year', 'semester')
+            ->distinct()
+            ->orderBy('year')
+            ->orderBy('semester');
+
+        if ($course)  $query->where('course', $course);
+        if ($session) $query->where('session', $session);
+
+        $rows = $query->get();
+        $options = $rows->map(function ($r) {
+            $parts = array_filter([$r->year, $r->semester ? 'Sem ' . $r->semester : null]);
+            return [
+                'label'    => implode(' - ', $parts) ?: '',
+                'year'     => $r->year,
+                'semester' => $r->semester,
+            ];
+        })->filter(fn($o) => $o['label'] !== '')->values();
+
+        return response()->json(['status' => 200, 'options' => $options]);
+    }
+
+    public function FetchInstAdmitCardBatches(Request $request)
+    {
+        $session = $request->session;
+        $course  = $request->course;
+        $year    = $request->year;
+
+        // Query datesheet table (has year column) for available batches
+        $query = \App\Models\Datesheet::select('batch')
+            ->distinct()
+            ->orderBy('batch');
+
+        if ($session) $query->where('session', $session);
+        if ($course)  $query->where('course', $course);
+        if ($year)    $query->where('year', $year);
+
+        $batches = $query->pluck('batch')->filter()->values();
+
+        // Fallback: if no results from datesheet, get batches from admit_cards
+        if ($batches->isEmpty()) {
+            $institute = \App\Models\AddInstitute::where('institute_name', auth()->user()->institute_name)->first();
+            if ($institute) {
+                $query2 = \App\Models\AdmitCard::where('institute_id', $institute->id)
+                    ->where('status', 'approved')
+                    ->select('batch')
+                    ->distinct()
+                    ->orderBy('batch');
+                if ($session) $query2->where('session', $session);
+                if ($course) {
+                    $query2->whereHas('student', function ($q) use ($course) {
+                        $q->where('applicant_course', $course);
+                    });
+                }
+                $batches = $query2->pluck('batch')->filter()->values();
+            }
+        }
+
+        return response()->json(['status' => 200, 'batches' => $batches]);
+    }
+
+    // ===== ADMIT CARDS =====
+
+    public function FetchInstituteAdmitCards(Request $request)
+    {
+        $institute = \App\Models\AddInstitute::where('institute_name', auth()->user()->institute_name)->first();
+        if (!$institute) {
+            return response()->json(['status' => 200, 'data' => []]);
+        }
+
+        $query = \App\Models\AdmitCard::with('student')
+            ->where('institute_id', $institute->id)
+            ->where('status', 'approved');
+
+        if ($request->filled('session'))    $query->where('session', $request->session);
+        if ($request->filled('batch'))      $query->where('batch', $request->batch);
+        if ($request->filled('year'))       $query->where('year', $request->year);
+        if ($request->filled('semester'))   $query->where('semester', $request->semester);
+        if ($request->filled('department')) {
+            $query->whereHas('student', function ($q) use ($request) {
+                $q->where('applicant_course_department', $request->department);
+            });
+        }
+        if ($request->filled('course')) {
+            $query->whereHas('student', function ($q) use ($request) {
+                $q->where('applicant_course', $request->course);
+            });
+        }
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->whereHas('student', function ($q) use ($search) {
+                $q->where('applicant_enrollment_no', 'LIKE', "%{$search}%")
+                  ->orWhere('applicant_first_name', 'LIKE', "%{$search}%")
+                  ->orWhere('applicant_last_name', 'LIKE', "%{$search}%");
+            });
+        }
+
+        $cards = $query->orderBy('created_at', 'desc')->get();
+        return response()->json(['status' => 200, 'data' => $cards]);
+    }
+
+    public function GenerateInstituteAdmitCardPdf($studentId)
+    {
+        try {
+            $institute = \App\Models\AddInstitute::where('institute_name', auth()->user()->institute_name)->first();
+            if (!$institute) {
+                return response()->json(['status' => 'error', 'message' => 'Institute not found.'], 404);
+            }
+
+            $student = \App\Models\InstituteStudentPersonalDetails::where('id', $studentId)
+                ->where('institute_name', $institute->institute_name)
+                ->firstOrFail();
+
+            $admitCard = \App\Models\AdmitCard::where('student_id', $studentId)
+                ->where('institute_id', $institute->id)
+                ->where('status', 'approved')
+                ->when(request('card_id'), fn($query, $cardId) => $query->whereKey($cardId))
+                ->first();
+
+            if (!$admitCard || $admitCard->status === 'hold') {
+                return response()->json(['status' => 'error', 'message' => 'Admit card is on hold or not found.'], 403);
+            }
+
+            // Subjects with derived short codes — filtered by course/department
+            $subjects = \App\Models\Datesheet::where('session', $admitCard->session)
+                ->where('course', $student->applicant_course ?? '')
+                ->where('department', $student->applicant_course_department ?? '')
+                // Older cards did not retain the datesheet batch. Do not turn a
+                // missing legacy value into `WHERE batch IS NULL`.
+                ->when($admitCard->batch, fn($query, $batch) => $query->where('batch', $batch))
+                ->when($admitCard->exam_held, fn($query, $examHeld) => $query->where('exam_held', $examHeld))
+                ->when($admitCard->year, fn($query, $year) => $query->where('year', $year))
+                ->when($admitCard->semester, fn($query, $semester) => $query->where('semester', $semester))
+                ->orderBy('exam_date')
+                ->get()
+                ->map(function ($sub) {
+                    // Use subject_code from datesheet, or derive a short code from the name
+                    if (!empty($sub->subject_code)) {
+                        $sub->code = $sub->subject_code;
+                    } else {
+                        $name = strtoupper(preg_replace('/[^A-Z0-9]/', '', $sub->subject_name));
+                        $sub->code = substr($name, 0, 4) ?: 'SUB';
+                    }
+                    return $sub;
+                });
+
+            // Admin logo — base64 for dompdf reliability
+            $logoPath = public_path('assets/images/logo.png');
+            $logoBase64 = file_exists($logoPath)
+                ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath))
+                : null;
+
+            // Student photo — base64
+            $studentPhotoBase64 = null;
+            if ($student->applicant_profile) {
+                $photoPath = storage_path('app/public/' . $student->applicant_profile);
+                if (file_exists($photoPath)) {
+                    $ext = strtolower(pathinfo($photoPath, PATHINFO_EXTENSION));
+                    $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : $ext;
+                    $studentPhotoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($photoPath));
+                }
+            }
+
+            $studentName = trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? '')) ?: '—';
+            $examTitle = ($admitCard->exam_held ?: 'End-Term Examination') . ' ' . ($admitCard->session ?? '');
+
+            // Stamp from admin panel (AddSign)
+            $stampBase64 = null;
+            $sign = \App\Models\AddSign::first();
+            if ($sign && $sign->stamp_pic) {
+                $stampPath = storage_path('app/public/' . $sign->stamp_pic);
+                if (file_exists($stampPath)) {
+                    $ext = strtolower(pathinfo($stampPath, PATHINFO_EXTENSION));
+                    $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
+                    $stampBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($stampPath));
+                }
+            }
+
+            $appName = config('app.name', 'Globe Allied Healthcare Skill Council (GAHSC)');
+
+            $appName = config('app.name', 'Globe Allied Healthcare Skill Council (GAHSC)');
+
+            $documentService = app(StudentDocumentService::class);
+            $document = $documentService->issue(
+                $student->applicant_enrollment_no, 'institute', 'admit_card', (string) $admitCard->id, null,
+                ['admit_card_id' => $admitCard->id, 'session' => $admitCard->session]
+            );
+            $qrCodeImgBase64 = $documentService->qrImage($document);
+            $barcodeBase64 = $documentService->barcodeImage($document);
+            $barcodeMime = 'image/png';
+
+            $instructions = [
+                'Carry a printed copy of this <strong>Admit Card</strong> to the examination hall.',
+                'Use only <strong>blue ball pens</strong> for writing answers.',
+                '<strong>Mobile phones</strong> and electronic gadgets are strictly prohibited.',
+                'Any <strong>misconduct</strong> will result in disqualification.',
+                'Report to the examination hall <strong>15 minutes</strong> before the scheduled time.',
+                'Students must bring their own <strong>stationery</strong> and <strong>calculator</strong> (if allowed).',
+            ];
+
+            $data = [
+                'student'            => $student,
+                'student_name'       => $studentName,
+                'student_photo'      => $studentPhotoBase64,
+                'admit_card'         => $admitCard,
+                'subjects'           => $subjects,
+                'exam_title'         => $examTitle,
+                'university_logo'    => $logoBase64,
+                'university_address' => 'Registered Office: 248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India',
+                'watermark_text'     => 'GLOBAL HEALTH',
+                'signature_img'      => null,
+                'stamp_img'          => $stampBase64,
+                'roll_number'        => $admitCard->roll_no ?? $student->applicant_enrollment_no,
+                'semester_year'      => $subjects->first() ? ($subjects->first()->semester ?? ($subjects->first()->year ?? '—')) : '—',
+                'instructions'       => $instructions,
+                'app_name'           => $appName,
+                'barcode_text'       => $document->barcode_value,
+                'centre_name'        => $institute ? $institute->institute_name : $student->institute_name,
+                'centre_address'     => $institute ? $institute->institute_address : '',
+                'centre_code'        => $institute ? $institute->institute_code : '',
+                'qr_code'            => $qrCodeImgBase64,
+                'qr_mime'            => 'image/svg+xml',
+                'barcode'            => $barcodeBase64,
+                'barcode_mime'       => $barcodeMime,
+            ];
+
+            $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.admit-card', $data);
+            $pdf->setPaper('A4', 'portrait');
+
+            return $pdf->stream('admit-card-' . $student->applicant_enrollment_no . '.pdf');
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Failed to generate admit card: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    // ===== ID CARD FOR INSTITUTE STUDENTS =====
+
+    public function GenerateInstituteIdCard($enrollmentNo)
+    {
+        $student = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->first();
+        if (!$student) {
+            abort(404, 'Student not found');
+        }
+
+        // Get institute
+        $instituteName = $student->institute_name ?? 'Institute';
+        $institute = AddInstitute::where('institute_name', $instituteName)->first();
+
+        // Get signature data
+        $sign = AddSign::first();
+
+        $data = [
+            'student' => $student,
+            'institute_name' => $instituteName,
+            'institute_logo' => $institute->institute_logo ?? null,
+            'institute_address' => $institute->institute_address ?? ($institute->institute_city ?? '') . ', ' . ($institute->institute_state ?? ''),
+            'institute_code' => $institute->institute_code ?? '',
+            'theme' => [
+                'primary' => '#7A0C12',
+                'secondary' => '#F4B400',
+                'primary_light' => '#A3151E',
+            ],
+            'director_signature' => $sign->director_academics ?? null,
+            'official_stamp' => $sign->stamp_pic ?? null,
+            'batch' => '',
+            'year' => $student->applicant_course_year ?? '—',
+            'session' => $student->applicant_course_session ?? '—',
+            'validity_from' => $student->applicant_course_session ?? 'Issue Date',
+            'validity_to' => date('d/m/Y', strtotime('+1 year')),
+            'blood_group' => $student->applicant_blood_grp ?? '—',
+            'course_code' => $student->applicant_course ?? '—',
+        ];
+
+        $documentService = app(StudentDocumentService::class);
+        $idCardDocument = $documentService->issueIdCard($student->applicant_enrollment_no, 'institute');
+        $data['id_card_qr'] = $documentService->qrImage($idCardDocument);
+
+        return view('idcard.student-id-card', $data);
+    }
+
+}

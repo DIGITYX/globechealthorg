@@ -1,0 +1,664 @@
+@if(session('adminLoginSuccess'))
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="login-toast" class="toast shadow-sm" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: #Fff9f9;">
+    <div class="toast-header" style="background-color: #ffcbc8;">
+      <i class="fa-solid fa-circle-check me-2 main-font"></i>
+      <strong class="me-auto main-font fze">Login</strong>
+      <p class="main-font"><small>0 mins ago</small></p>
+      <button type="button" class="btn-close border-0 shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
+      <p class="main-font text-capitalize font-500">{{ session('adminLoginSuccess') }}</p>
+    </div>
+  </div>
+</div>
+@endif
+
+@if(session('adminLogout'))
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="logout-toast" class="toast shadow-sm" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: #Fff9f9;">
+    <div class="toast-header" style="background-color: #ffcbc8;">
+      <i class="fa-solid fa-circle-check me-2 main-font"></i>
+      <strong class="me-auto main-font fze">Logout</strong>
+      <p class="main-font"><small>0 mins ago</small></p>
+      <button type="button" class="btn-close border-0 shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
+      <p class="main-font text-capitalize font-500">{{ session('adminLogout') }}</p>
+    </div>
+  </div>
+</div>
+@endif
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <strong class="heading-toast me-auto fze main-font text-capitalize"></strong>
+      <small class="fze main-font text-capitalize">0 mins ago</small>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body fze main-font text-capitalize">
+    </div>
+  </div>
+</div>
+
+<x-Adminmodals modalId="update-campus-modal" firstInputlabel="Campus image tagline" secondInputlabel="Campus image" accept=".png,.jpg,.jpeg" />
+<x-Adminmodals modalId="update-notice-modal" firstInputlabel="Notice content" secondInputlabel="notice file" accept=".pdf" thirdInputlabel="New Badge Until (date)" />
+<div class="modal fade" id="update-course-modal" tabindex="-1" aria-labelledby="update-course-modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fze main-font font-500">Update Course</h1>
+                <button type="button" class="btn-close shadow-none fze" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="update-course-modal-form" enctype="multipart/form-data">
+                    @csrf
+                    @method('POST')
+                    <div class="update-course-modal-result"></div>
+                    <div class="mb-3">
+                        <label for="update-course-modal-firstinput" class="form-label main-font fze text-capitalize">about course <small class="text-muted">(Header)</small></label>
+                        <input type="text" class="form-control shadow-none main-font" id="update-course-modal-firstinput" name="update-course-modal-firstinput">
+                    </div>
+                    <div class="mb-3">
+                        <label for="update-course-modal-description" class="form-label main-font fze text-capitalize">course description <small class="text-muted">(Detailed)</small></label>
+                        <div id="update-course-description-editor" style="min-height: 150px;"></div>
+                        <input type="hidden" id="update-course-modal-description" name="update-course-modal-description">
+                    </div>
+                    <div class="mb-3">
+                        <label for="update-course-modal-thirdinput" class="form-label main-font fze text-capitalize">course image tags</label>
+                        <input type="text" class="form-control shadow-none main-font" id="update-course-modal-thirdinput" name="update-course-modal-thirdinput">
+                    </div>
+                    <div class="mb-3">
+                        <label for="update-course-modal-secondinput" class="form-label main-font fze text-capitalize">course image</label>
+                        <input type="file" class="form-control shadow-none main-font" id="update-course-modal-secondinput" name="update-course-modal-secondinput" accept=".png,.jpg,.jpeg">
+                        <small class="text-muted fze">Recommended: 800x400 px | Max size: 2 MB | Formats: PNG, JPG, JPEG</small>
+                    </div>
+                    <button type="submit" class="btn btn-outline-success float-end shadow-none">Save changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<x-Adminmodals modalId="update-youtube-modal" firstInputlabel="Youtube image tags" secondInputlabel="Videos image" thirdInputlabel="videos url" accept=".png,.jpg,.jpeg" />
+<x-Adminmodals modalId="update-placement-modal" firstInputlabel="Partner name" secondInputlabel="partner image" accept=".png,.jpg,.jpeg" />
+<x-Adminmodals modalId="update-member-modal" firstInputlabel="Member name" secondInputlabel="Member image" accept=".png,.jpg,.jpeg" />
+<div class="modal fade" id="update-blog-modal" tabindex="-1" aria-labelledby="update-blog-modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fze main-font font-500">Update Blog</h1>
+                <button type="button" class="btn-close shadow-none fze" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="update-blog-modal-form" enctype="multipart/form-data">
+                    @csrf
+                    <div class="update-blog-modal-result"></div>
+                    <div class="mb-3">
+                        <label for="update-blog-modal-firstinput" class="form-label main-font fze text-capitalize">blog title</label>
+                        <input type="text" class="form-control shadow-none main-font" id="update-blog-modal-firstinput" name="update-blog-modal-firstinput">
+                    </div>
+                    <div class="mb-3">
+                        <label for="update-blog-modal-content-editor" class="form-label main-font fze text-capitalize">blog content</label>
+                        <div id="update-blog-modal-content-editor" style="min-height: 150px;"></div>
+                        <input type="hidden" id="update-blog-modal-thirdinput" name="update-blog-modal-thirdinput">
+                    </div>
+                    <div class="mb-3">
+                        <label for="update-blog-modal-secondinput" class="form-label main-font fze text-capitalize">blog image</label>
+                        <input type="file" class="form-control shadow-none main-font" id="update-blog-modal-secondinput" name="update-blog-modal-secondinput" accept=".png,.jpg,.jpeg">
+                    </div>
+                    <button type="submit" class="btn btn-outline-success float-end shadow-none">Save changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{-- Testimonial update modal --}}
+<div class="modal fade" id="update-testimonial-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fze main-font font-500">Update Testimonial</h1>
+                <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="update-testimonial-modal-form" enctype="multipart/form-data">
+                    @csrf
+                    <div class="update-testimonial-modal-result mb-2"></div>
+                    <div class="mb-3">
+                        <label class="form-label main-font fze text-capitalize">Name</label>
+                        <input type="text" class="form-control shadow-none main-font fze" id="update-testimonial-name" name="update-testimonial-name">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label main-font fze text-capitalize">Designation</label>
+                        <input type="text" class="form-control shadow-none main-font fze" id="update-testimonial-designation" name="update-testimonial-designation">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label main-font fze text-capitalize">Review</label>
+                        <textarea class="form-control shadow-none main-font fze" id="update-testimonial-review" name="update-testimonial-review" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label main-font fze text-capitalize">Rating (1&ndash;5)</label>
+                        <select class="form-select shadow-none main-font fze" id="update-testimonial-rating" name="update-testimonial-rating">
+                            <option value="5">5 &#9733;&#9733;&#9733;&#9733;&#9733;</option>
+                            <option value="4">4 &#9733;&#9733;&#9733;&#9733;&#9734;</option>
+                            <option value="3">3 &#9733;&#9733;&#9733;&#9734;&#9734;</option>
+                            <option value="2">2 &#9733;&#9733;&#9734;&#9734;&#9734;</option>
+                            <option value="1">1 &#9733;&#9734;&#9734;&#9734;&#9734;</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label main-font fze text-capitalize">Photo <small class="text-muted">(optional, PNG/JPG, max 2 MB)</small></label>
+                        <input type="file" class="form-control shadow-none main-font fze" name="update-testimonial-image" accept=".png,.jpg,.jpeg">
+                    </div>
+                    <button type="submit" class="btn btn-outline-success float-end shadow-none">Save changes</button>
+                </form>
+  </div>
+</div>
+
+<div class="modal fade" id="rejectPassoutModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title main-font fze text-capitalize">reject passout</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="reject-passout-result mb-2"></div>
+        <input type="hidden" id="reject-passout-id">
+        <div class="mb-3">
+          <label class="form-label main-font fze text-capitalize">reason (min 10 chars)</label>
+          <textarea class="form-control main-font fze shadow-none" id="reject-passout-reason" rows="3" minlength="10" required></textarea>
+        </div>
+        <button class="btn btn-danger w-100 fze" id="confirm-reject-passout">confirm reject</button>
+      </div>
+    </div>
+  </div>
+</div>
+    </div>
+</div>
+<div class="modal fade" id="reject-online-studentmodal" tabindex="-1" aria-labelledby="rejectmodalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5 text-capitalize main-font" id="rejectmodalLabel">Reject reson</h1>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="show-result-online-application"></div>
+        <input type="hidden" id="student-online-id" name="student-online-id">
+        <div class="form-floating">
+          <textarea class="form-control shadow-none fze main-font" style="height: 100px;" placeholder="Leave a comment here" id="reject-online-studentreason" name="reject-online-studentreason"></textarea>
+          <label for="reject-reason">Write down the reason here</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success fze text-capitalize px-4 py-2 save-online-reject-reason">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="edit-department" tabindex="-1" aria-labelledby="edit-departmentLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="edit-departmentLabel">Edit Department</h1>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-department-form">
+          @csrf
+          <div class="view-result-edit-department"></div>
+          <input type="hidden" name="id" id="id">
+          <div class="mb-3">
+            <label for="department-name" class="form-label text-capitalize main-font">Department name</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="department-name" name="department-name">
+          </div>
+          <div class="mb-3">
+            <label for="department-description" class="form-label text-capitalize main-font">department description</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="department-description" name="department-description">
+          </div>
+          <button type="submit" class="btn btn-success shadow-none border-0 px-4 py-2">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="edit-academic-course-modal" tabindex="-1" aria-labelledby="edit-academic-course-modalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered rounded">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5 main-font" id="edit-academic-course-modal">Edit Course</h1>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="update-academic-course-form">
+          @csrf
+          <div class="result-update-academic-course-form"></div>
+          <input type="hidden" name="id" id="id">
+          <div class="mb-3">
+            <label for="department-name" class="form-label main-font fze text-capitalize">department name</label>
+            <select class="form-select shadow-none fze main-font text-capitalize" id="department-name" name="department-name">
+              <option value="">Choose Department</option>
+              @isset($allDepartments)
+              @forelse($allDepartments as $department)
+              <option value="{{ $department->academic_department_name }}">{{ $department->academic_department_name }}</option>
+              @empty
+              <option value="">No Department Added</option>
+              @endforelse
+              @endisset
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="course-name" class="form-label main-font fze text-capitalize">course name</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="course-name" name="course-name">
+          </div>
+          <div class="mb-3">
+            <label for="short-name" class="form-label main-font fze text-capitalize">Short name</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="short-name" name="short-name">
+          </div>
+          <div class="mb-3">
+            <label for="choose-eligibility" class="form-label main-font fze text-capitalize">eligibility</label>
+            <select class="form-select shadow-none text-capitalize main-font fze" id="choose-eligibility" name="choose-eligibility">
+              <option class="text-capitalize main-font fze">Choose Eligibility</option>
+              <option value="10th Plus or Equivalent" class="text-capitalize main-font fze">10th Plus or Equivalent</option>
+              <option value="12th Plus or Equivalent" class="text-capitalize main-font fze">12th Plus or Equivalent</option>
+              <option value="Diploma in a Relevant Field" class="text-capitalize main-font fze">Diploma in a Relevant Field</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="choose-duration" class="form-label main-font fze text-capitalize">choose duration</label>
+            <select class="form-select shadow-none text-capitalize main-font fze" id="choose-duration" name="choose-duration">
+              <option value="" class="text-capitalize main-font fze">Choose Duration</option>
+              <option value="1 Month" class="text-capitalize fze web-font-2">1 Month</option>
+              <option value="3 Months" class="text-capitalize fze web-font-2">3 Months</option>
+              <option value="6 Months" class="text-capitalize fze web-font-2">6 Months</option>
+              <option value="1 Year" class="text-capitalize fze web-font-2">1 Year</option>
+              <option value="2 Years" class="text-capitalize fze web-font-2">2 Years</option>
+              <option value="3 Years" class="text-capitalize fze web-font-2">3 Years</option>
+              <option value="4 Years" class="text-capitalize fze web-font-2">4 Years</option>
+              <option value="5 Years" class="text-capitalize fze web-font-2">5 Years</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="choose-sem-or-year" class="form-label main-font fze text-capitalize">choose semester/year</label>
+            <select class="form-select shadow-none text-capitalize main-font fze" id="choose-sem-or-year" name="choose-sem-or-year">
+              <option value="" class="text-capitalize main-font fze">Choose Semester or Year</option>
+              <option value="Semester" class="web-font-2 font-500 fze">Semester</option>
+              <option value="Year" class="web-font-2 font-500 fze">Year</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="choose-sem-or-year-count" class="form-label main-font fze text-capitalize">semester/year count</label>
+            <select class="form-select shadow-none text-capitalize main-font fze" id="choose-sem-or-year-count" name="choose-sem-or-year-count">
+              <option value="" class="text-capitalize main-font fze">Semester/Year Count</option>
+              <option value="1" class="web-font-2 font-500 fze">One</option>
+              <option value="2" class="web-font-2 font-500 fze">Two</option>
+              <option value="3" class="web-font-2 font-500 fze">Three</option>
+              <option value="4" class="web-font-2 font-500 fze">Four</option>
+              <option value="5" class="web-font-2 font-500 fze">Five</option>
+              <option value="6" class="web-font-2 font-500 fze">Six</option>
+              <option value="7" class="web-font-2 font-500 fze">Seven</option>
+              <option value="8" class="web-font-2 font-500 fze">Eight</option>
+              <option value="9" class="web-font-2 font-500 fze">Nine</option>
+              <option value="10" class="web-font-2 font-500 fze">Ten</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <label for="academic-admission-fees" class="form-label text-capitalize main-font fze">admission fees</label>
+              <input type="text" class="form-control main-font fze shadow-none" id="academic-admission-fees" name="academic-admission-fees">
+            </div>
+            <div class="col-md-6">
+              <label for="academic-registration-fees" class="form-label text-capitalize main-font fze">registration fees</label>
+              <input type="text" class="form-control main-font fze shadow-none" id="academic-registration-fees" name="academic-registration-fees">
+            </div>
+            <div class="col-md-6">
+              <label for="academic-semoryearly-fees" class="form-label text-capitalize main-font fze">semester/yearly fees</label>
+              <input type="text" class="form-control main-font fze shadow-none" id="academic-semoryearly-fees" name="academic-semoryearly-fees">
+            </div>
+            <div class="col-md-6">
+              <label for="academic-total-fees" class="form-label text-capitalize main-font fze">total fees</label>
+              <input type="text" class="form-control main-font fze shadow-none" id="academic-total-fees" name="academic-total-fees" readonly>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-success fze px-4 py-2 mt-3">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="edit-syllabus" tabindex="-1" aria-labelledby="edit-syllabusLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fze text-capitalize main-font" id="edit-syllabusLabel">edit syllabus</h1>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="result-syllabus-edit mb-2"></div>
+        <form id="syllabus-edit-form">
+          @csrf
+          <input type="hidden" name="syllabus-id" id="syllabus-id">
+          <div class="row">
+            <div class="mb-3 col-md-6 pe-1">
+              <label class="form-label text-capitalize main-font fze">department</label>
+              <select class="form-select shadow-none fze main-font text-capitalize" id="syllabus-department" name="syllabus-department">
+                <option value="">Choose Department</option>
+                @isset($allDepartments)
+                @forelse($allDepartments as $dept)
+                <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+                @empty
+                <option value="">No Department Found</option>
+                @endforelse
+                @endisset
+              </select>
+            </div>
+            <div class="mb-3 col-md-6 ps-1">
+              <label class="form-label text-capitalize main-font fze">course</label>
+              <select class="form-select shadow-none fze main-font text-capitalize" id="syllabus-course" name="syllabus-course">
+                <option value="">Choose Course</option>
+              </select>
+            </div>
+            <div class="mb-3 col-md-6 pe-1">
+              <label class="form-label text-capitalize main-font fze">year</label>
+              <select class="form-select shadow-none fze main-font text-capitalize" id="syllabus-year" name="syllabus-year">
+                <option value="">Choose Year</option>
+              </select>
+            </div>
+            <div class="mb-3 col-md-6 ps-1">
+              <label class="form-label text-capitalize main-font fze">semester</label>
+              <select class="form-select shadow-none fze main-font text-capitalize" id="syllabus-semester" name="syllabus-semester">
+                <option value="">Choose Semester</option>
+              </select>
+            </div>
+            <div class="mb-3 col-md-12">
+              <label class="form-label text-capitalize main-font fze">subject name</label>
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-subject" name="syllabus-subject">
+            </div>
+            <div class="mb-3 col-md-12">
+              <label class="form-label text-capitalize main-font fze">subject code</label>
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-subject-code" name="syllabus-subject-code" placeholder="Auto-generated. Edit if needed.">
+            </div>
+            <div class="mb-3 col-md-6 pe-1">
+              <label class="form-label text-capitalize main-font fze">theory maximum marks</label>
+              <input type="number" class="form-control shadow-none fze main-font" id="syllabus-tmmarks" name="syllabus-tmmarks">
+            </div>
+            <div class="mb-3 col-md-6 ps-1">
+              <label class="form-label text-capitalize main-font fze">theory maximum hours</label>
+              <input type="number" class="form-control shadow-none fze main-font" id="syllabus-tmhours" name="syllabus-tmhours">
+            </div>
+            <div class="mb-3 col-md-6 pe-1">
+              <label class="form-label text-capitalize main-font fze">practical maximum marks</label>
+              <input type="number" class="form-control shadow-none fze main-font" id="syllabus-pmmarks" name="syllabus-pmmarks">
+            </div>
+            <div class="mb-3 col-md-6 ps-1">
+              <label class="form-label text-capitalize main-font fze">practical maximum hours</label>
+              <input type="number" class="form-control shadow-none fze main-font" id="syllabus-pmhours" name="syllabus-pmhours">
+            </div>
+            <div class="mb-3 col-md-12">
+              <label class="form-label text-capitalize main-font fze">topic</label>
+              <div id="syllabus-topic-editor" style="min-height:150px;background:#fff;"></div>
+              <input type="hidden" id="syllabus-topic" name="syllabus-topic">
+            </div>
+          </div>
+          <div class="mt-3">
+            <button type="submit" class="btn btn-success px-4 py-2 fze shadow-none border-0">
+              <i class="bi bi-check-circle me-1"></i> Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="reject-institute-studentmodal" tabindex="-1" aria-labelledby="rejectmodalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5 text-capitalize main-font" id="rejectmodalLabel">Reject reson</h1>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="show-result-institute-application"></div>
+        <input type="hidden" id="student-institute-id" name="student-institute-id">
+        <div class="form-floating">
+          <textarea class="form-control shadow-none fze main-font" style="height: 100px;" placeholder="Leave a comment here" id="reject-institute-studentreason" name="reject-institute-studentreason"></textarea>
+          <label for="reject-reason">Write down the reason here</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success fze text-capitalize px-4 py-2 save-institute-reject-reason">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="reject-institute-old-studentmodal" tabindex="-1" aria-labelledby="rejectmodalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5 text-capitalize main-font" id="rejectmodalLabel">Reject reson</h1>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="show-result-institute-old-application"></div>
+        <input type="hidden" id="student-institute-old-id" name="student-institute-old-id">
+        <div class="form-floating">
+          <textarea class="form-control shadow-none fze main-font" style="height: 100px;" placeholder="Leave a comment here" id="reject-institute-old-studentreason" name="reject-institute-old-studentreason"></textarea>
+          <label for="reject-reason">Write down the reason here</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success fze text-capitalize px-4 py-2 save-institute-old-reject-reason">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{{-- Edit Batch Schedule Modal --}}
+<div class="modal fade" id="edit-session-modal" tabindex="-1" aria-labelledby="edit-session-modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header" style="background-color:#7a0202;">
+                <h5 class="modal-title fze main-font text-white text-capitalize" id="edit-session-modalLabel"><i class="bi bi-pencil-square me-2"></i>Edit Session</h5>
+                <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-session-form">
+                    @csrf
+                    <input type="hidden" id="edit-session-id" name="edit-session-id" value="">
+                    <div class="edit-session-modal-result mb-3"></div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fze main-font text-capitalize">session name</label>
+                            <input type="text" class="form-control shadow-none fze main-font" id="edit-session-name" name="edit-session-name" placeholder="e.g. 2024-25" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fze main-font text-capitalize">status</label>
+                            <select class="form-select shadow-none fze main-font" id="edit-session-status" name="edit-session-status" required>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fze main-font text-capitalize">start date</label>
+                            <input type="text" class="form-control shadow-none fze main-font datepicker" id="edit-session-start-date" name="edit-session-start-date" placeholder="dd/mm/yyyy" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fze main-font text-capitalize">end date</label>
+                            <input type="text" class="form-control shadow-none fze main-font datepicker" id="edit-session-end-date" name="edit-session-end-date" placeholder="dd/mm/yyyy" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn fze text-white px-4" id="edit-session-save-btn" style="background-color:#7a0202;">
+                    <i class="bi bi-save me-2"></i>Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="edit-batch-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header" style="background-color:#7a0202;">
+                <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-calendar2-week me-2"></i>edit batch schedule</h5>
+                <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="edit-batch-modal-result mb-2"></div>
+                <input type="hidden" id="edit-batch-course">
+                <input type="hidden" id="edit-batch-session">
+                <input type="hidden" id="edit-batch-department">
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label fze main-font text-capitalize">department</label>
+                        <input type="text" class="form-control shadow-none fze main-font" id="edit-batch-department-display" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fze main-font text-capitalize">course</label>
+                        <input type="text" class="form-control shadow-none fze main-font" id="edit-batch-course-display" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fze main-font text-capitalize">session</label>
+                        <input type="text" class="form-control shadow-none fze main-font" id="edit-batch-session-display" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fze main-font text-capitalize">batch type</label>
+                        <input type="text" class="form-control shadow-none fze main-font" id="edit-batch-type-display" readonly>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fze main-font text-capitalize">batch months <small class="text-muted">(check to include)</small></label>
+                    <div id="edit-batch-months-selector" class="border rounded p-2" style="background:#f8f9fa;">
+                        <p class="fze main-font text-muted mb-0">Loading allowed batch months...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn fze text-white px-4" id="edit-batch-save-btn" style="background-color:#7a0202;">
+                    <i class="bi bi-save me-2"></i>Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editCenterFeeModal" tabindex="-1" aria-labelledby="editCenterFeeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header" style="background-color:#7a0202;">
+                <h5 class="modal-title fze main-font text-white text-capitalize" id="editCenterFeeModalLabel">
+                    <i class="bi bi-pencil-square me-2"></i>Edit Center Fee
+                </h5>
+                <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="result-cf-edit mb-2"></div>
+                <input type="hidden" id="cf-edit-id">
+                <div class="mb-3">
+                    <label class="form-label fze main-font text-capitalize fw-bold">Course</label>
+                    <p class="fze main-font mb-0 text-capitalize" id="cf-edit-course-name" style="font-size:1rem; color:#7a0202;"></p>
+                </div>
+                <hr>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fze main-font text-capitalize">Center Fee 1 (₹)</label>
+                        <input type="number" class="form-control shadow-none fze main-font" id="cf-edit-fee1" min="0" step="0.01">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fze main-font text-capitalize">Center Fee 2 (₹)</label>
+                        <input type="number" class="form-control shadow-none fze main-font" id="cf-edit-fee2" min="0" step="0.01">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fze main-font text-capitalize">Center Fee 3 (₹)</label>
+                        <input type="number" class="form-control shadow-none fze main-font" id="cf-edit-fee3" min="0" step="0.01">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fze main-font text-capitalize">Old Fee (₹)</label>
+                        <input type="number" class="form-control shadow-none fze main-font" id="cf-edit-old-fee" min="0" step="0.01">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fze main-font text-capitalize">Consultant Fee (₹)</label>
+                        <input type="number" class="form-control shadow-none fze main-font" id="cf-edit-consultant-fee" min="0" step="0.01">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn fze text-white px-4" id="cf-edit-save-btn" style="background-color:#7a0202;">
+                    <i class="bi bi-save me-2"></i>Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{{-- Approve Semester Marksheet Modal (with Exam Held selection) --}}
+<div class="modal fade" id="approveSemesterModal" tabindex="-1" aria-labelledby="approveSemesterModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color:#7a0202;">
+        <h5 class="modal-title fze main-font text-white text-capitalize" id="approveSemesterModalLabel">
+          <i class="bi bi-check-circle me-2"></i>Approve Semester Marksheet
+        </h5>
+        <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="approve-semester-modal-msg" class="mb-3"></div>
+        <input type="hidden" id="approve-semester-id">
+        <div class="alert alert-info fze">
+          <i class="bi bi-info-circle me-2"></i>
+          Select the Exam Held record to apply to this semester's marksheet. The exam held date, publication date, and issue date will be applied to all marks in this semester.
+        </div>
+        <div class="mb-3">
+          <label class="form-label fze main-font text-capitalize fw-bold">Select Exam Held Record</label>
+          <select class="form-select shadow-none fze main-font" id="approve-exam-held-select">
+            <option value="">Loading...</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn fze text-white px-4" id="approve-confirm-btn" style="background-color:#28a745;">
+          <i class="bi bi-check-circle me-2"></i>Confirm Approval
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{-- Reject Semester Marksheet Modal --}}
+<div class="modal fade" id="rejectSemesterModal" tabindex="-1" aria-labelledby="rejectSemesterModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color:#7a0202;">
+        <h5 class="modal-title fze main-font text-white text-capitalize" id="rejectSemesterModalLabel">
+          <i class="bi bi-x-circle me-2"></i>Reject Semester Marksheet
+        </h5>
+        <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="reject-semester-modal-result mb-3"></div>
+        <input type="hidden" id="reject-semester-id">
+        <div class="mb-3">
+          <label class="form-label fze main-font text-capitalize">Rejection Reason <small class="text-muted">(minimum 5 characters)</small></label>
+          <textarea class="form-control shadow-none fze main-font" id="reject-semester-reason" rows="4" placeholder="Enter the reason for rejection..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn fze text-white px-4" id="confirm-reject-sem-btn" style="background-color:#7a0202;">
+          <i class="bi bi-x-circle me-2"></i>Confirm Rejection
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

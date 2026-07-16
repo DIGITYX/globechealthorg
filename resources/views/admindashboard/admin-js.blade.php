@@ -3115,7 +3115,11 @@ $('#landing-content-view-data-form').on('submit', function(e) {
         function initDataTableOnShow(navSelector, tableSelector) {
             $(document).on('click', navSelector, function() {
                 if (!initializedTables[tableSelector]) {
-                    initializedTables[tableSelector] = $(tableSelector).DataTable();
+                    $(tableSelector).each(function() {
+                        if ($(this).find('tbody tr').length && $(this).find('tbody tr:first td').length > 1) {
+                            initializedTables[tableSelector] = $(this).DataTable();
+                        }
+                    });
                 }
             });
         }

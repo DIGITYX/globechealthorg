@@ -879,7 +879,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
 
         $(this).find('.old-application-student-table').DataTable({ ordering: false });
-        $(this).find('.admin-application-table').DataTable({ ordering: false });
+        $(this).find('.admin-application-table').each(function() { if ($(this).find('tbody tr').length && $(this).find('tbody tr:first td').length > 1) { $(this).DataTable({ ordering: false }); } });
 
         $('.old-applicant-payment-mode').hide();
         $('.old-applicant-payment-mode-online').hide();

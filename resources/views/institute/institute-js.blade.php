@@ -878,8 +878,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
         const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
 
-        $(this).find('.old-application-student-table').DataTable();
-        $(this).find('.admin-application-table').DataTable();
+        $(this).find('.old-application-student-table').DataTable({ ordering: false });
+        $(this).find('.admin-application-table').DataTable({ ordering: false });
 
         $('.old-applicant-payment-mode').hide();
         $('.old-applicant-payment-mode-online').hide();

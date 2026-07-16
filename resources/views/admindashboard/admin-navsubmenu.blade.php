@@ -71,6 +71,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-center-fee-view"><i class="bi bi-table me-2"></i>view center fee</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-marksheet-pending"><i class="bi bi-hourglass-split me-2"></i>marksheet pending</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-marksheet-approved"><i class="bi bi-check-circle me-2"></i>marksheet approved</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-certificate"><i class="bi bi-file-earmark-medical me-2"></i>certificate</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-renewal-management"><i class="bi bi-arrow-repeat me-2"></i>renewal management</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-institute-admit-card"><i class="bi bi-person-vcard me-2"></i>admit card</li>
         </ul>

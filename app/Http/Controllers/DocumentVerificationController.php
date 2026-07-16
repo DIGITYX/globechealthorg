@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AddInstitute;
+use App\Models\InstituteDocument;
 use App\Models\InstituteStudentPersonalDetails;
 use App\Models\OnlineApplication;
 use App\Models\StudentDocument;
@@ -14,6 +16,13 @@ class DocumentVerificationController extends Controller
     {
         $document = StudentDocument::where('qr_token', $token)->firstOrFail();
         return view('verification.document', ['document' => $document, 'student' => $this->student($document)]);
+    }
+
+    public function showInstitute(string $token)
+    {
+        $document = InstituteDocument::where('qr_token', $token)->firstOrFail();
+        $institute = AddInstitute::where('institute_code', $document->institute_code)->first();
+        return view('verification.institute-document', compact('document', 'institute'));
     }
 
     public function scanner()

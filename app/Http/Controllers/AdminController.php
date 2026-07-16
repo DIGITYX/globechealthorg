@@ -6337,25 +6337,154 @@ class AdminController extends Controller
         });
     }
 
+    /**
+     * Fetch institute students whose all semesters are approved (ready for certificate)
+     */
+    public function FetchCertificateReadyStudents(Request $request)
+    {
+        try {
+            $query = \App\Models\InstituteStudentPersonalDetails::where('status', 'approved');
+
+            if ($request->filled('institute')) {
+                $query->where('institute_name', $request->institute);
+            }
+
+            if ($request->filled('search')) {
+                $s = $request->search;
+                $query->where(function ($q) use ($s) {
+                    $q->where('applicant_enrollment_no', 'like', "%{$s}%")
+                      ->orWhere('applicant_first_name', 'like', "%{$s}%")
+                      ->orWhere('applicant_last_name', 'like', "%{$s}%");
+                });
+            }
+
+            $students = $query->get();
+            $result = [];
+
+            foreach ($students as $std) {
+                $semStatuses = $std->semesterStatuses;
+                $total = $semStatuses->count();
+                $approved = $semStatuses->where('marksheet_status', 'approved')->count();
+
+                if ($total > 0 && $approved === $total) {
+                    // Check if certificate already issued in student_documents
+                    $certIssued = \App\Models\StudentDocument::where('enrollment_no', $std->applicant_enrollment_no)
+                        ->where('student_type', 'institute')
+                        ->where('document_type', 'certificate')
+                        ->exists();
+
+                    $result[] = [
+                        'enrollment_no'    => $std->applicant_enrollment_no,
+                        'first_name'       => $std->applicant_first_name,
+                        'last_name'        => $std->applicant_last_name,
+                        'institute_name'   => $std->institute_name,
+                        'course'           => $std->applicant_course,
+                        'total_semesters'  => $total,
+                        'approved_count'   => $approved,
+                        'certificate_issued' => $certIssued,
+                    ];
+                }
+            }
+
+            return response()->json(['status' => 200, 'students' => $result]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * View / generate certificate for an institute student (all semesters approved)
+     */
+    public function InstituteStudentCertificate($enrollmentNo)
+    {
+        try {
+            $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->firstOrFail();
+
+            // Verify all semesters are approved
+            $semStatuses = $student->semesterStatuses;
+            $total = $semStatuses->count();
+            $approved = $semStatuses->where('marksheet_status', 'approved')->count();
+
+            if ($total === 0 || $approved !== $total) {
+                abort(403, 'Not all semesters are approved. Cannot generate certificate.');
+            }
+
+            // Issue or get existing StudentDocument for this student
+            $docService = app(\App\Services\StudentDocumentService::class);
+            $document = $docService->issue(
+                $enrollmentNo,
+                'institute',
+                'certificate',
+                null,
+                'CERT',  // truthy prefix triggers serial_no generation
+                [
+                    'student_name' => $student->applicant_first_name . ' ' . $student->applicant_last_name,
+                    'course' => $student->applicant_course,
+                    'institute' => $student->institute_name,
+                ]
+            );
+
+            // Fix: if existing document has no serial_no (from earlier bug), delete and re-issue
+            if (!$document->serial_no) {
+                $document->delete();
+                $document = $docService->issue(
+                    $enrollmentNo,
+                    'institute',
+                    'certificate',
+                    null,
+                    'CERT',
+                    [
+                        'student_name' => $student->applicant_first_name . ' ' . $student->applicant_last_name,
+                        'course' => $student->applicant_course,
+                        'institute' => $student->institute_name,
+                    ]
+                );
+            }
+
+            // Derive certificate number from the document's serial_no (same pattern as institute affiliation cert)
+            $certificateNo = 'CERT/' . date('Y') . '/' . $document->serial_no;
+
+            // Get marksheet data for exam details (use first semester's exam info)
+            $firstSem = $semStatuses->first();
+            $dates = $firstSem;
+
+            $sign = \App\Models\AddSign::first();
+
+            return view('admindashboard.institute-student-certificate', compact('student', 'document', 'sign', 'dates', 'certificateNo'));
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            abort(404, 'Student not found.');
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
     public function InstituteAffiliationCertificate($id)
     {
         try {
             $institute = \App\Models\AddInstitute::findOrFail($id);
 
-            // Use admin logo for watermark
-            $adminLogoPath = public_path('assets/images/logo.png');
-            $watermarkUrl = file_exists($adminLogoPath) ? $adminLogoPath : null;
+            // Issue or get existing institute document (generates barcode, QR, serial, cert no)
+            $documentService = app(\App\Services\InstituteDocumentService::class);
+            $document = $documentService->issue(
+                $institute->institute_code,
+                'affiliation_certificate',
+                null,
+                null,
+                [
+                    'institute_name' => $institute->institute_name,
+                    'institute_id' => $institute->id,
+                ]
+            );
+
+            $sign = \App\Models\AddSign::first();
 
             $data = [
                 'institute' => $institute,
-                'today' => date('d-m-Y'),
-                'watermarkUrl' => $watermarkUrl,
+                'document' => $document,
+                'sign' => $sign,
             ];
 
-            $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.institute-affiliation-certificate', $data);
-            $pdf->setPaper('A4', 'portrait');
-
-            return $pdf->stream('affiliation-certificate-' . $institute->institute_code . '.pdf');
+            return view('admindashboard.institute-affiliation-certificate', $data);
         } catch (\Exception $e) {
             return response()->json([
                 'status' => 'error',

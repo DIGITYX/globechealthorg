@@ -85,7 +85,7 @@
 
     <div style="height:1000px">
         <div style="background-position: center center;background-size: 100% 100%;max-height:inherit;min-height: inherit;max-width: 240mm;min-width:240mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg" id="printableArea">
-            <div style="background-image: url('/public/assets/images/ol-cerificate-body-bg.webp'); background-position: center center;background-size: 100% 100%;max-height:inherit;min-height: inherit;max-width: 240mm;min-width:240mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg">
+            <div style="background-image: url('/assets/images/ol-cerificate-body-bg.webp'); background-position: center center;background-size: 100% 100%;max-height:inherit;min-height: inherit;max-width: 240mm;min-width:240mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg">
 
                 <table style="max-width:100%;min-width: 100%;border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center">
 
@@ -141,7 +141,7 @@
                                                         </tbody>
                                                     </table>
 
-                                                    <table width="95%" style="background-image:url('/public/assets/images/fil-text-img.webp'); margin:30px auto; background-size: 100% 100%;  background-repeat: no-repeat; min-height: 350px; background-position:bottom; padding-bottom: 25px;">
+                                                    <table width="95%" style="background-image:url('/assets/images/fil-text-img.webp'); margin:30px auto; background-size: 100% 100%;  background-repeat: no-repeat; min-height: 350px; background-position:bottom; padding-bottom: 25px;">
                                                         <tbody>
                                                             <tr>
                                                                 <td style="padding: 0; margin: 0;"></td>

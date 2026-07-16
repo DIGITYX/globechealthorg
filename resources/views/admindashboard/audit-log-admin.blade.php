@@ -4,6 +4,32 @@
             <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-clock-history me-2"></i>admin audit log</h5>
         </div>
     </div>
+
+    {{-- Filters --}}
+    <div class="row mb-3" id="audit-log-admin-filters">
+        <div class="col-md-3">
+            <label class="form-label fze main-font text-capitalize">action</label>
+            <select class="form-select shadow-none fze main-font audit-log-filter" data-filter="action">
+                <option value="">-- All Actions --</option>
+                <option value="admin.login.success">Login Success</option>
+                <option value="admin.login.failed">Login Failed</option>
+                <option value="admin.logout">Logout</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label fze main-font text-capitalize">email</label>
+            <input type="text" class="form-control shadow-none fze main-font audit-log-filter" data-filter="email" placeholder="Search email...">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label fze main-font text-capitalize">from date</label>
+            <input type="date" class="form-control shadow-none fze main-font audit-log-filter" data-filter="date_from">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label fze main-font text-capitalize">to date</label>
+            <input type="date" class="form-control shadow-none fze main-font audit-log-filter" data-filter="date_to">
+        </div>
+    </div>
+
     <div class="table-responsive">
         <table class="table table-bordered table-striped table-hover mb-0">
             <thead style="background-color:#ffcbc8;">
@@ -20,7 +46,7 @@
             <tbody>
                 @forelse($logs as $log)
                 <tr>
-                    <td class="text-center fze">{{ $loop->iteration }}</td>
+                    <td class="text-center fze">{{ $logs->firstItem() + $loop->index }}</td>
                     <td class="fze">{{ $log->created_at ? $log->created_at->format('d/m/Y h:i A') : '—' }}</td>
                     <td class="fze">{{ $log->email ?? '—' }}</td>
                     <td class="fze">
@@ -38,7 +64,7 @@
                     </td>
                     <td class="fze">{{ $log->ip_address }}</td>
                     <td class="fze" style="max-width:300px;" title="{{ $log->user_agent ?? '' }}">
-                        {{ $log->user_agent ?? '—' }}
+                        {{ Str::limit($log->user_agent, 50) ?? '—' }}
                     </td>
                 </tr>
                 @empty
@@ -49,7 +75,7 @@
             </tbody>
         </table>
     </div>
-    <div class="mt-3 d-flex justify-content-center">
-        {{ $logs->links() }}
+    <div class="mt-3 d-flex justify-content-center pagination-links">
+        {{ $logs->appends(request()->query())->links('vendor.pagination.admin-audit') }}
     </div>
 </div>

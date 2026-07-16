@@ -429,6 +429,10 @@
                 view: '.nav-institute-marksheet-approved-view'
             },
             {
+                nav: '.nav-institute-certificate',
+                view: '.nav-institute-certificate-view'
+            },
+            {
                 nav: '.nav-admin-renewal-management',
                 view: '.admin-renewal-management-view-data'
             },
@@ -448,22 +452,95 @@
             Viewdashboarddata(item.nav, item.view);
         });
 
-        // Audit log - load data via AJAX when clicked
-        $(document).on('click', '.nav-audit-log-admin', function() {
+        // ── Audit Log: load, filter, pagination ──
+        var auditLogAdminUrl = '/admin/audit-log/admin';
+        var auditLogCenterUrl = '/admin/audit-log/center';
+
+        function loadAuditLogAdmin() {
+            // Save filter state before AJAX so we can restore after pagination
+            var savedFilters = {};
+            $('#audit-log-admin-filters .audit-log-filter').each(function() {
+                savedFilters[$(this).data('filter')] = $(this).val();
+            });
+            var params = {};
+            $.each(savedFilters, function(key, val) {
+                if (val) params[key] = val;
+            });
             $('.audit-log-admin-view-data').html('<p class="text-center fze py-4"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>');
-            $.get('/admin/audit-log/admin', function(data) {
+            $.get(auditLogAdminUrl, params, function(data) {
                 $('.audit-log-admin-view-data').html(data);
+                // Restore filter inputs after content reload (pagination may have reset them)
+                $('#audit-log-admin-filters .audit-log-filter').each(function() {
+                    var key = $(this).data('filter');
+                    if (savedFilters[key] !== undefined) {
+                        $(this).val(savedFilters[key]);
+                    }
+                });
             }).fail(function() {
                 $('.audit-log-admin-view-data').html('<p class="text-center text-danger fze py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load audit logs.</p>');
             });
+        }
+
+        function loadAuditLogCenter() {
+            var savedFilters = {};
+            $('#audit-log-center-filters .audit-log-filter-c').each(function() {
+                savedFilters[$(this).data('filter')] = $(this).val();
+            });
+            var params = {};
+            $.each(savedFilters, function(key, val) {
+                if (val) params[key] = val;
+            });
+            $('.audit-log-center-view-data').html('<p class="text-center fze py-4"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>');
+            $.get(auditLogCenterUrl, params, function(data) {
+                $('.audit-log-center-view-data').html(data);
+                $('#audit-log-center-filters .audit-log-filter-c').each(function() {
+                    var key = $(this).data('filter');
+                    if (savedFilters[key] !== undefined) {
+                        $(this).val(savedFilters[key]);
+                    }
+                });
+            }).fail(function() {
+                $('.audit-log-center-view-data').html('<p class="text-center text-danger fze py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load audit logs.</p>');
+            });
+        }
+
+        // Nav clicks
+        $(document).on('click', '.nav-audit-log-admin', function() {
+            loadAuditLogAdmin();
         });
 
         $(document).on('click', '.nav-audit-log-center', function() {
-            $('.audit-log-center-view-data').html('<p class="text-center fze py-4"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>');
-            $.get('/admin/audit-log/center', function(data) {
-                $('.audit-log-center-view-data').html(data);
+            loadAuditLogCenter();
+        });
+
+        // Filter change → reload
+        $(document).on('change keyup', '.audit-log-filter', function() {
+            loadAuditLogAdmin();
+        });
+        $(document).on('change keyup', '.audit-log-filter-c', function() {
+            loadAuditLogCenter();
+        });
+
+        // Pagination link click → load via AJAX (preserve filter values)
+        $(document).on('click', '.audit-log-admin-view-data .pagination-links a, .audit-log-center-view-data .pagination-links a', function(e) {
+            e.preventDefault();
+            var url = $(this).attr('href');
+            var container = $(this).closest('.audit-log-admin-view-data, .audit-log-center-view-data');
+            // Save current filter values
+            var saved = {};
+            container.find('[class*="audit-log-filter"]').each(function() {
+                saved[$(this).data('filter')] = $(this).val();
+            });
+            container.html('<p class="text-center fze py-4"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>');
+            $.get(url, function(data) {
+                container.html(data);
+                // Restore filter values after content reload
+                container.find('[class*="audit-log-filter"]').each(function() {
+                    var key = $(this).data('filter');
+                    if (saved[key] !== undefined) $(this).val(saved[key]);
+                });
             }).fail(function() {
-                $('.audit-log-center-view-data').html('<p class="text-center text-danger fze py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load audit logs.</p>');
+                container.html('<p class="text-center text-danger fze py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load.</p>');
             });
         });
                                 // ========== ADMIT CARD (Institute Section) ==========
@@ -7764,6 +7841,56 @@ function dsFormatDisplay(dateStr) {
     $(document).on('change keyup', '#marksheet-approved-institute-filter, #marksheet-approved-search-input', function() {
         loadMarksheetApprovedTable();
     });
+
+    // Filter handlers for certificate table
+    $(document).on('change keyup', '#certificate-institute-filter, #certificate-search-input', function() {
+        loadCertificateReadyTable();
+    });
+
+    // Nav click: certificate
+    $(document).on('click', '.nav-institute-certificate', function() {
+        loadCertificateReadyTable();
+    });
+
+    // Load certificate-ready students (all semesters approved)
+    function loadCertificateReadyTable() {
+        const institute = $('#certificate-institute-filter').val();
+        const search = $('#certificate-search-input').val();
+
+        $.ajax({
+            url: '{{ route("admin-institute-certificate-ready") }}',
+            type: 'GET',
+            data: { institute: institute, search: search },
+            success: function(response) {
+                if (response.status === 200 && response.students && response.students.length > 0) {
+                    let html = '';
+                    response.students.forEach(function(std, index) {
+                        const fullName = std.first_name + ' ' + std.last_name;
+                        const certExists = std.certificate_issued ? true : false;
+                        html += '<tr>';
+                        html += '<td class="text-center fze">' + (index + 1) + '</td>';
+                        html += '<td class="fze">' + std.enrollment_no + '</td>';
+                        html += '<td class="fze">' + fullName + '</td>';
+                        html += '<td class="fze">' + std.institute_name + '</td>';
+                        html += '<td class="fze">' + std.course + '</td>';
+                        html += '<td class="fze text-center"><span class="badge bg-success">' + std.approved_count + '/' + std.total_semesters + '</span></td>';
+                        html += '<td class="text-center">';
+                        if (certExists) {
+                            html += '<a href="{{ url("admin/institute-student-certificate") }}/' + std.enrollment_no + '" target="_blank" class="btn btn-sm btn-success fze" title="View Certificate"><i class="bi bi-file-earmark-medical me-1"></i>View</a>';
+                        } else {
+                            html += '<a href="{{ url("admin/institute-student-certificate") }}/' + std.enrollment_no + '" target="_blank" class="btn btn-sm btn-warning fze" title="Generate Certificate"><i class="bi bi-file-earmark-plus me-1"></i>Generate</a>';
+                        }
+                        html += '</td></tr>';
+                    });
+                    $('#certificate-tbody').html(html);
+                    $('#certificate-empty').hide();
+                } else {
+                    $('#certificate-tbody').html('');
+                    $('#certificate-empty').show();
+                }
+            }
+        });
+    }
 
     // Nav click: marksheet pending
     $(document).on('click', '.nav-institute-marksheet-pending', function() {

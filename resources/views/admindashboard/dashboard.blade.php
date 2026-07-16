@@ -1769,6 +1769,52 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                    {{-- Certificate (all semesters approved) --}}
+                                    <div class="nav-institute-certificate-view">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-file-earmark-medical me-2"></i>Certificate</h5>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">filter by institute</label>
+                                                    <select class="form-select shadow-none fze main-font" id="certificate-institute-filter">
+                                                        <option value="">-- All Institutes --</option>
+                                                        @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">search by enrollment/name</label>
+                                                    <input type="text" class="form-control shadow-none fze main-font" id="certificate-search-input" placeholder="Enter enrollment no or name...">
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped table-hover mb-0" id="certificate-table">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Semesters Approved</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Certificate</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="certificate-tbody"></tbody>
+                                                </table>
+                                            </div>
+                                            <div id="certificate-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                <i class="bi bi-info-circle me-2"></i>No students ready for certificate yet. All semester marksheets must be approved first.
+                                            </div>
+                                        </div>
+                                    </div>
+
                                 <x-admin-institute-admit-card :allSessions="$allSessions" :institutesdata="$institutesdata" :allDepartments="$allDepartments" />
                                 </div>
                                                 @include('admindashboard.admin-navsubmenu')

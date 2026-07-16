@@ -305,6 +305,8 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("passout/search-candidates", "SearchPassoutCandidates")->name("admin-passout-search");
         Route::get("admin/institutes/list", "InstituteListForDropdown")->name("admin-institutes-list");
         Route::get("admin/institute/affiliation-certificate/{id}", "InstituteAffiliationCertificate")->name("admin-institute-affiliation-cert");
+        Route::get("admin/institute/certificate-ready", "FetchCertificateReadyStudents")->name("admin-institute-certificate-ready");
+        Route::get("admin/institute-student-certificate/{enrollmentNo}", "InstituteStudentCertificate")->name("admin-institute-student-certificate");
 
         Route::get("fetch-landing-statistics", "FetchLandingStatistics")->name("fetch-landing-statistics");
         Route::post("update-landing-statistics", "UpdateLandingStatistics")->name("update-landing-statistics");
@@ -425,6 +427,7 @@ Route::middleware("auth:admin")->group(function () {
 });
 
 Route::get('verify/document/{token}', [DocumentVerificationController::class, 'show'])->name('document-verify');
+Route::get('verify/institute-document/{token}', [DocumentVerificationController::class, 'showInstitute'])->name('institute-document-verify');
 
 Route::controller(AuthenticationController::class)->group(function () {
     Route::get("admin-login", "Adminlogin")->name("Adminlogin");

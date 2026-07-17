@@ -34,6 +34,7 @@
                     </tr>
                 </tbody>
             </table>
+            <div class="course-pagination-wrapper"></div>
         </div>
     </div>
 </div>

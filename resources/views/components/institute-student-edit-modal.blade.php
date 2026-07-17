@@ -177,9 +177,11 @@
                                 <label class="form-label fze main-font text-capitalize">last qualification</label>
                                 <select class="form-select shadow-none fze main-font" id="inst-edit-last-qualification" name="edit-last-qualification">
                                     <option value="">Choose Your Last Qualification</option>
-                                    <option value="10th Plus or Equivalent">10th Plus or Equivalent</option>
-                                    <option value="12th Plus or Equivalent">12th Plus or Equivalent</option>
-                                    <option value="Diploma in a Relevant Field">Diploma in a Relevant Field</option>
+                                    <option value="10th Pass Or Equivalent">10th Pass Or Equivalent</option>
+                                    <option value="12th Any Stream">12th Any Stream</option>
+                                    <option value="12th (Science)">12th (Science)</option>
+                                    <option value="MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS">MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS</option>
+                                    <option value="All medical graduates and professionals">All medical graduates and professionals</option>
                                 </select>
                             </div>
                             <div class="col-md-6">

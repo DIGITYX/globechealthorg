@@ -861,8 +861,7 @@
                 btn.prop('disabled', false).html(originalHtml);
                 $('#admit-card-loading-overlay').fadeOut(200);
             }
-        });
-$('#landing-content-view-data-form').on('submit', function(e) {
+        });        $('#landing-content-view-data-form').on('submit', function(e) {
             e.preventDefault();
             let formData = new FormData(this);
             const Headline = $(this).find('#website-headline').val();
@@ -891,7 +890,11 @@ $('#landing-content-view-data-form').on('submit', function(e) {
                         `);
                     return;
                 }
-            $.post({
+            // Show loading state
+            const $submitBtn = $(this).find('button[type="submit"]');
+            const originalBtnHtml = $submitBtn.html();
+            $submitBtn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2" role="status"></span>Uploading...');
+            $.ajax({
                 url: "{{ route('update-landing-content') }}",
                 method: 'POST',
                 data: formData,
@@ -913,12 +916,22 @@ $('#landing-content-view-data-form').on('submit', function(e) {
 
                 },
                 error: function(xhr, status, error) {
-                    let errors = xhr.responseJSON.errors;
                     let errorMessages = '';
-                    for (var key in errors) {
-                        if (errors.hasOwnProperty(key)) {
-                            errorMessages += errors[key];
+                    try {
+                        const json = xhr.responseJSON;
+                        if (json && json.errors) {
+                            for (var key in json.errors) {
+                                if (json.errors.hasOwnProperty(key)) {
+                                    errorMessages += json.errors[key];
+                                }
+                            }
+                        } else if (json && json.message) {
+                            errorMessages = json.message;
+                        } else {
+                            errorMessages = 'Upload failed. Please check that the video is under 40 MB and try again.';
                         }
+                    } catch(e) {
+                        errorMessages = 'An unexpected error occurred during upload.';
                     }
                     $('#landing-content-view-data-form').find('.landing-content-view-data-form-result').html(`
 
@@ -928,6 +941,9 @@ $('#landing-content-view-data-form').on('submit', function(e) {
                         </div>
 
                         `);
+                },
+                complete: function() {
+                    $submitBtn.prop('disabled', false).html(originalBtnHtml);
                 }
             });
         });
@@ -2700,12 +2716,12 @@ $('#landing-content-view-data-form').on('submit', function(e) {
             $twelfth.hide().find('input').prop('required', false);
             $diploma.hide().find('input').prop('required', false);
 
-            if (lastQualification === '10th Plus or Equivalent') {
+            if (lastQualification === '10th Pass Or Equivalent') {
                 $tenth.show().find('input').prop('required', true);
-            } else if (lastQualification === '12th Plus or Equivalent') {
+            } else if (lastQualification === '12th Any Stream' || lastQualification === '12th (Science)') {
                 $tenth.show().find('input').prop('required', true);
                 $twelfth.show().find('input').prop('required', true);
-            } else if (lastQualification === 'Diploma in a Relevant Field') {
+            } else if (lastQualification === 'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS' || lastQualification === 'All medical graduates and professionals') {
                 $tenth.show().find('input').prop('required', true);
                 $twelfth.show().find('input').prop('required', true);
                 $diploma.show().find('input').prop('required', true);
@@ -3665,6 +3681,14 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             calcCourseTotal('#update-academic-course-form');
         });
 
+        function fetchDepartmentList() {
+            $.get("{{ route('fetch-departments') }}", function(response) {
+                if (response.status == 200 && response.html) {
+                    $('.department-add-view .card.bg-light .card-body').html(response.html);
+                }
+            });
+        }
+
         $(this).on('submit', '#add-department-admin', function(e) {
             e.preventDefault();
             let form = $(this);
@@ -3683,6 +3707,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
                             `);
                         form.trigger('reset');
+                        fetchDepartmentList();
                     }
                 },
                 error: function(xhr) {
@@ -3742,6 +3767,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
                             `);
                         form.trigger('reset');
+                        fetchDepartmentList();
                     }
                 },
                 error: function(xhr) {
@@ -3774,6 +3800,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         });
 
         $(this).on('click', '.delete-department', function() {
+            if (!confirm('Are you sure you want to delete this department?')) return;
             let id = $(this).data('id');
             $.ajax({
                 url: "{{ route('delete-department') }}",
@@ -3792,7 +3819,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                             </div>
 
                             `);
-                        form.trigger('reset');
+                        fetchDepartmentList();
                     }
                 },
                 error: function(xhr) {
@@ -3938,7 +3965,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             const sem    = parseInt(value.choose_sem_or_year_count || 0, 10);
             const isMo   = dur.toLowerCase().includes('month');
             const yrs    = isMo ? 0 : parseInt((dur.match(/\d+/)||[0])[0], 10);
-            const count  = type==='Semester' ? sem : (type==='Year' ? yrs : 1);
+            const count  = Math.max(1, type==='Semester' ? sem : (type==='Year' ? yrs : 1));
 
             for (let fi=1; fi<=count; fi++) {
                 const edId = `syl-add-ed-${Date.now()}-${fi}`;
@@ -4670,35 +4697,40 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
         // institute-table initialized lazily
 
-        function FetchCourses() {
-            $(document).on('change', '.department-choose-for-course-view', function() {
-                let val = $(this).val();
-                $.ajax({
-                    url: "{{ route('fetchcourse-by-department') }}",
-                    method: 'POST',
-                    data: {
-                        department: val,
-                        _token: "{{ csrf_token() }}"
-                    },
-                    success: function(response) {
-                        if (response.status == 200) {
-                            $('#view-courses-table').empty();
-                            $.each(response.data, function(index, value) {
-                                $('#view-courses-table').append(`
-                                    <tr>
-                                        <th scope="row" class="text-capitalize main-font fze text-start">${index + 1}</th>
-                                        <td class="text-capitalize main-font fze">${value.choose_course}</td>
-                                        <td class="text-capitalize main-font fze">${value.academic_course_name}</td>
-                                        <td class="text-capitalize main-font fze">${value.academic_course_short_name}</td>
-                                        <td class="text-capitalize main-font fze">${value.choose_eligibility}</td>
-                                        <td class="text-capitalize main-font fze">${value.choose_duration}</td>
-                                        <td class="text-capitalize main-font fze">${value.choose_sem_or_year}</td>
-                                        <td class="text-capitalize main-font fze">${value.choose_sem_or_year_count}</td>
-                                        <td class="text-capitalize main-font fze">${value.academic_admission_fees}</td>
-                                        <td class="text-capitalize main-font fze">${value.academic_registration_fees}</td>
-                                        <td class="text-capitalize main-font fze">${value.academic_semoryearly_fees}</td>
-                                        <td class="text-capitalize main-font fze">${value.academic_total_fees}</td>
-                                        <td class="text-capitalize main-font fze">
+        function loadCoursesForPage(department, page) {
+            if (!department) {
+                $('#view-courses-table').html('<tr><td colspan="13" class="text-capitalize main-font fze">please choose the department first</td></tr>');
+                $('.course-pagination-wrapper').empty();
+                return;
+            }
+            $.ajax({
+                url: "{{ route('fetchcourse-by-department') }}",
+                method: 'POST',
+                data: {
+                    department: department,
+                    page: page,
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function(response) {
+                    if (response.status == 200) {
+                        const startFrom = ((response.current_page - 1) * response.per_page) + 1;
+                        let rows = '';
+                        $.each(response.data, function(index, value) {
+                            rows += `
+                                <tr>
+                                    <th scope="row" class="text-capitalize main-font fze text-start">${startFrom + index}</th>
+                                    <td class="text-capitalize main-font fze">${value.choose_course}</td>
+                                    <td class="text-capitalize main-font fze">${value.academic_course_name}</td>
+                                    <td class="text-capitalize main-font fze">${value.academic_course_short_name}</td>
+                                    <td class="text-capitalize main-font fze">${value.choose_eligibility}</td>
+                                    <td class="text-capitalize main-font fze">${value.choose_duration}</td>
+                                    <td class="text-capitalize main-font fze">${value.choose_sem_or_year}</td>
+                                    <td class="text-capitalize main-font fze">${value.choose_sem_or_year_count}</td>
+                                    <td class="text-capitalize main-font fze">${value.academic_admission_fees}</td>
+                                    <td class="text-capitalize main-font fze">${value.academic_registration_fees}</td>
+                                    <td class="text-capitalize main-font fze">${value.academic_semoryearly_fees}</td>
+                                    <td class="text-capitalize main-font fze">${value.academic_total_fees}</td>
+                                    <td class="text-capitalize main-font fze">
                                         <button type="button" class="btn btn-primary shadow-none border-0 fze update-academic-course" data-bs-toggle="modal" data-bs-target="#edit-academic-course-modal"
                                             data-id="${value.id}"
                                             data-department="${value.choose_course}"
@@ -4714,26 +4746,55 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                                             data-totalfee="${value.academic_total_fees}"
                                         ><i class="fa-solid fa-pen-to-square"></i></button>
                                         <button type="button" class="btn btn-danger shadow-none border-0 fze delete-academic-course" data-id="${value.id}"><i class="fa-solid fa-trash"></i></button>
-                                        </td>
-                                    </tr>
-                                `);
-                            });
-                        } else {
-                            $('#view-courses-table').html(`<tr><td colspan="13">No Course Available for choosen department!</td></tr>`);
+                                    </td>
+                                </tr>
+                            `;
+                        });
+                        $('#view-courses-table').html(rows);
+
+                        // Render pagination controls
+                        let paginationHtml = '<nav class="mt-3"><ul class="pagination pagination-sm justify-content-center mb-0">';
+                        const current = response.current_page;
+                        const last = response.last_page;
+                        paginationHtml += `<li class="page-item ${current <= 1 ? 'disabled' : ''}"><a class="page-link course-page-link shadow-none fze" href="#" data-page="${current - 1}">Previous</a></li>`;
+                        for (let p = 1; p <= last; p++) {
+                            paginationHtml += `<li class="page-item ${p === current ? 'active' : ''}"><a class="page-link course-page-link shadow-none fze" href="#" data-page="${p}">${p}</a></li>`;
                         }
-                    },
-                    error: function(xhr) {
-                        let errorMessage = 'An error occurred';
-                        if (xhr.responseJSON && xhr.responseJSON.message) {
-                            errorMessage = xhr.responseJSON.message;
-                        }
-                        $('#view-courses-table').html(`<tr><td colspan="13">${errorMessage}</td></tr>`);
+                        paginationHtml += `<li class="page-item ${current >= last ? 'disabled' : ''}"><a class="page-link course-page-link shadow-none fze" href="#" data-page="${current + 1}">Next</a></li>`;
+                        paginationHtml += '</ul></nav>';
+                        paginationHtml += `<p class="text-center fze text-muted mb-0 mt-1">Showing ${response.from || startFrom} to ${Math.min(startFrom + response.data.length - 1, response.total)} of ${response.total} courses</p>`;
+                        $('.course-pagination-wrapper').html(paginationHtml);
+                    } else {
+                        $('#view-courses-table').html('<tr><td colspan="13" class="text-capitalize main-font fze text-center">No courses available for this department.</td></tr>');
+                        $('.course-pagination-wrapper').empty();
                     }
-                });
+                },
+                error: function(xhr) {
+                    let errorMessage = 'An error occurred';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+                    $('#view-courses-table').html('<tr><td colspan="13" class="text-center fze">' + errorMessage + '</td></tr>');
+                    $('.course-pagination-wrapper').empty();
+                }
             });
         }
 
-        FetchCourses();
+        // Handle department change for course listing
+        let lastSelectedDept = '';
+        $(document).on('change', '.department-choose-for-course-view', function() {
+            lastSelectedDept = $(this).val();
+            loadCoursesForPage(lastSelectedDept, 1);
+        });
+
+        // Handle pagination link clicks
+        $(document).on('click', '.course-page-link', function(e) {
+            e.preventDefault();
+            const page = $(this).data('page');
+            if (page && lastSelectedDept) {
+                loadCoursesForPage(lastSelectedDept, page);
+            }
+        });
 
         // ─── View Syllabus: department filter ────────────────────────────────
         function FetchSyllabuses() {
@@ -5646,7 +5707,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         <td class="fze">${item.session_name}</td>
                         <td class="fze">${formatDateForDisplay(item.start_date)}</td>
                         <td class="fze">${formatDateForDisplay(item.end_date)}</td>
-                        <td class="fze text-center"><span class="badge ${item.status === 'active' ? 'bg-success' : 'bg-secondary'}">${item.status}</span></td>
+                        <td class="fze text-center"><span class="badge ${item.status === 'active' ? 'bg-success' : 'bg-secondary'}">${item.status.charAt(0).toUpperCase() + item.status.slice(1)}</span></td>
                         <td class="fze text-center">
                             <button class="btn btn-sm btn-outline-primary fze me-2 edit-session-btn" type="button"
                                     data-id="${item.id}"
@@ -6966,9 +7027,11 @@ function dsFormatDisplay(dateStr) {
 
         function getQualificationLevel(value) {
             const eligibilityMap = {
-                '10th Plus or Equivalent': 1,
-                '12th Plus or Equivalent': 2,
-                'Diploma in a Relevant Field': 3,
+                '10th Pass Or Equivalent': 1,
+                '12th Any Stream': 2,
+                '12th (Science)': 2,
+                'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS': 3,
+                'All medical graduates and professionals': 3,
             };
             return eligibilityMap[value] || 0;
         }
@@ -6983,12 +7046,12 @@ function dsFormatDisplay(dateStr) {
             $twelfth.hide().find('input').prop('required', false);
             $diploma.hide().find('input').prop('required', false);
 
-            if (lastQualification === '10th Plus or Equivalent') {
+            if (lastQualification === '10th Pass Or Equivalent') {
                 $tenth.show().find('input').prop('required', true);
-            } else if (lastQualification === '12th Plus or Equivalent') {
+            } else if (lastQualification === '12th Any Stream' || lastQualification === '12th (Science)') {
                 $tenth.show().find('input').prop('required', true);
                 $twelfth.show().find('input').prop('required', true);
-            } else if (lastQualification === 'Diploma in a Relevant Field') {
+            } else if (lastQualification === 'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS' || lastQualification === 'All medical graduates and professionals') {
                 $tenth.show().find('input').prop('required', true);
                 $twelfth.show().find('input').prop('required', true);
                 $diploma.show().find('input').prop('required', true);

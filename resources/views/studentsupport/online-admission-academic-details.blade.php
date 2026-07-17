@@ -18,9 +18,11 @@
             <label class="form-label text-capitalize main-font fze">Last Qualification</label>
             <select class="text-capitalize form-select shadow-none fze main-font" id="last-qualification" name="last-qualification">
                 <option class="text-capitalize main-font fze" value="">Choose Your Last Qualification</option>
-                <option value="10th Plus or Equivalent" class="text-capitalize main-font fze" {{ old('last-qualification') === '10th Plus or Equivalent' ? 'selected' : '' }}>10th Plus or Equivalent</option>
-                <option value="12th Plus or Equivalent" class="text-capitalize main-font fze" {{ old('last-qualification') === '12th Plus or Equivalent' ? 'selected' : '' }}>12th Plus or Equivalent</option>
-                <option value="Diploma in a Relevant Field" class="text-capitalize main-font fze" {{ old('last-qualification') === 'Diploma in a Relevant Field' ? 'selected' : '' }}>Diploma in a Relevant Field</option>
+                <option value="10th Pass Or Equivalent" class="text-capitalize main-font fze" {{ old('last-qualification') === '10th Pass Or Equivalent' ? 'selected' : '' }}>10th Pass Or Equivalent</option>
+                <option value="12th Any Stream" class="text-capitalize main-font fze" {{ old('last-qualification') === '12th Any Stream' ? 'selected' : '' }}>12th Any Stream</option>
+                <option value="12th (Science)" class="text-capitalize main-font fze" {{ old('last-qualification') === '12th (Science)' ? 'selected' : '' }}>12th (Science)</option>
+                <option value="MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS" class="text-capitalize main-font fze" {{ old('last-qualification') === 'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS' ? 'selected' : '' }}>MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS</option>
+                <option value="All medical graduates and professionals" class="text-capitalize main-font fze" {{ old('last-qualification') === 'All medical graduates and professionals' ? 'selected' : '' }}>All medical graduates and professionals</option>
             </select>
             @error('last-qualification')
             <span class="text-danger">{{ $message }}</span>
@@ -117,9 +119,11 @@
             var hasError = {{ session('error') ? 'true' : 'false' }};
 
             var eligibilityMap = {
-                '10th Plus or Equivalent': 1,
-                '12th Plus or Equivalent': 2,
-                'Diploma in a Relevant Field': 3,
+                '10th Pass Or Equivalent': 1,
+                '12th Any Stream': 2,
+                '12th (Science)': 2,
+                'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS': 3,
+                'All medical graduates and professionals': 3,
             };
 
             function getQualificationLevel(value) {
@@ -160,12 +164,12 @@
                 $twelfth.hide().find('input').prop('required', false);
                 $diploma.hide().find('input').prop('required', false);
 
-                if (last === '10th Plus or Equivalent') {
+                if (last === '10th Pass Or Equivalent') {
                     $tenth.show().find('input').prop('required', true);
-                } else if (last === '12th Plus or Equivalent') {
+                } else if (last === '12th Any Stream' || last === '12th (Science)') {
                     $tenth.show().find('input').prop('required', true);
                     $twelfth.show().find('input').prop('required', true);
-                } else if (last === 'Diploma in a Relevant Field') {
+                } else if (last === 'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS' || last === 'All medical graduates and professionals') {
                     $tenth.show().find('input').prop('required', true);
                     $twelfth.show().find('input').prop('required', true);
                     $diploma.show().find('input').prop('required', true);

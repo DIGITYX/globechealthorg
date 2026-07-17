@@ -44,6 +44,9 @@
                             <h5 class="main-font fw-bold mb-0">Student Status</h5>
                         </div>
                         <div class="card-body">
+                            @php
+                                $admissionStatus = $student->status ?? 'pending';
+                            @endphp
                             <div class="row">
                                 <div class="col-md-6 mb-3">
                                     <p class="main-font fze mb-1"><strong>Enrollment No:</strong></p>
@@ -55,9 +58,6 @@
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <p class="main-font fze mb-1"><strong>Admission Status:</strong></p>
-                                    @php
-                                        $admissionStatus = $student->status ?? 'pending';
-                                    @endphp
                                     @if($admissionStatus == 'approved')
                                         <span class="badge bg-success">Approved</span>
                                     @elseif($admissionStatus == 'reject')

@@ -328,12 +328,12 @@ public function onlineApplication(Request $request)
                 "class-tenth-board" => "required|string|max:255",
                 "class-tenth-percentage" => "required|numeric|min:0|max:100",
                 "class-tenth-document" => "required|max:300",
-                "class-twelveth-board" => "required_if:last-qualification,12th Plus or Equivalent,Diploma in a Relevant Field|string|max:255",
-                "class-twelveth-percentage" => "nullable|required_if:last-qualification,12th Plus or Equivalent,Diploma in a Relevant Field|numeric|min:0|max:100",
-                "class-twelveth-document" => "nullable|required_if:last-qualification,12th Plus or Equivalent,Diploma in a Relevant Field|max:300",
-                "diploma-board" => "required_if:last-qualification,Diploma in a Relevant Field|string|max:255",
-                "diploma-percentage" => "nullable|required_if:last-qualification,Diploma in a Relevant Field|numeric|min:0|max:100",
-                "diploma-document" => "nullable|required_if:last-qualification,Diploma in a Relevant Field|max:300",
+                "class-twelveth-board" => "required_if:last-qualification,12th Any Stream,12th (Science),MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS,All medical graduates and professionals|string|max:255",
+                "class-twelveth-percentage" => "nullable|required_if:last-qualification,12th Any Stream,12th (Science),MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS,All medical graduates and professionals|numeric|min:0|max:100",
+                "class-twelveth-document" => "nullable|required_if:last-qualification,12th Any Stream,12th (Science),MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS,All medical graduates and professionals|max:300",
+                "diploma-board" => "required_if:last-qualification,MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS,All medical graduates and professionals|string|max:255",
+                "diploma-percentage" => "nullable|required_if:last-qualification,MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS,All medical graduates and professionals|numeric|min:0|max:100",
+                "diploma-document" => "nullable|required_if:last-qualification,MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS,All medical graduates and professionals|max:300",
             ],
             [
                 "last-qualification.required" =>
@@ -402,9 +402,11 @@ public function onlineApplication(Request $request)
 
         if ($course && $course->choose_eligibility) {
             $qualificationHierarchy = [
-                '10th Plus or Equivalent' => 1,
-                '12th Plus or Equivalent' => 2,
-                'Diploma in a Relevant Field' => 3,
+                '10th Pass Or Equivalent' => 1,
+                '12th Any Stream' => 2,
+                '12th (Science)' => 2,
+                'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS' => 3,
+                'All medical graduates and professionals' => 3,
             ];
 
             $studentQualification = $request->input('last-qualification');

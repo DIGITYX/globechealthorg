@@ -916,9 +916,11 @@
                                                                                 <label for="admin-last-qualification" class="form-label fze main-font text-capitalize">Last Qualification</label>
                                                                                 <select id="admin-last-qualification" name="admin-last-qualification" class="form-select shadow-none main-font fze">
                                                                                     <option value="" class="main-font fze text-capitalize">Choose Your Last Qualification</option>
-                                                                                    <option value="10th Plus or Equivalent" class="main-font fze">10th Plus or Equivalent</option>
-                                                                                    <option value="12th Plus or Equivalent" class="main-font fze">12th Plus or Equivalent</option>
-                                                                                    <option value="Diploma in a Relevant Field" class="main-font fze">Diploma in a Relevant Field</option>
+                                                                                    <option value="10th Pass Or Equivalent" class="main-font fze">10th Pass Or Equivalent</option>
+                                                                                    <option value="12th Any Stream" class="main-font fze">12th Any Stream</option>
+                                                                                    <option value="12th (Science)" class="main-font fze">12th (Science)</option>
+                                                                                    <option value="MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS" class="main-font fze">MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS</option>
+                                                                                    <option value="All medical graduates and professionals" class="main-font fze">All medical graduates and professionals</option>
                                                                                 </select>
                                                                             </div>
                                                                             <div class="col-md-6 ps-1">
@@ -1210,10 +1212,10 @@
                                                                                                                                 <th class="fze text-center" style="color:#7a0202">#</th>
                                                                                                                                 <th class="fze text-capitalize" style="color:#7a0202">session name</th>
                                                                                                                                 <th class="fze text-capitalize" style="color:#7a0202">start date</th>
-                                                                                                                                <th class="fze text-center" style="color:#7a0202">end date</th>
-                                                                                                                                <th class="fze text-center" style="color:#7a0202">status</th>
-                                                                                                                                <th class="fze text-center" style="color:#7a0202">action</th>
-                                                                                                                                <th class="fze text-center" style="color:#7a0202">current session</th>
+                                                                                                                                <th class="fze text-center text-capitalize" style="color:#7a0202">End Date</th>
+                                                                                                                                <th class="fze text-center text-capitalize" style="color:#7a0202">Status</th>
+                                                                                                                                <th class="fze text-center text-capitalize" style="color:#7a0202">Action</th>
+                                                                                                                                <th class="fze text-center text-capitalize" style="color:#7a0202">Current Session</th>
                                                                                                                             </tr>
                                                                                                                         </thead>
                                                                                                                         <tbody id="session-index-tbody">

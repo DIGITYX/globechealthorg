@@ -1624,18 +1624,11 @@
 
 
                                                                         <option value="" class="main-font fze text-capitalize">Choose Your Last Qualification</option>
-
-
-
-                                                                        <option value="10th Plus or Equivalent" class="main-font fze">10th Plus or Equivalent</option>
-
-
-
-                                                                        <option value="12th Plus or Equivalent" class="main-font fze">12th Plus or Equivalent</option>
-
-
-
-                                                                        <option value="Diploma in a Relevant Field" class="main-font fze">Diploma in a Relevant Field</option>
+                                                                        <option value="10th Pass Or Equivalent" class="main-font fze">10th Pass Or Equivalent</option>
+                                                                        <option value="12th Any Stream" class="main-font fze">12th Any Stream</option>
+                                                                        <option value="12th (Science)" class="main-font fze">12th (Science)</option>
+                                                                        <option value="MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS" class="main-font fze">MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS</option>
+                                                                        <option value="All medical graduates and professionals" class="main-font fze">All medical graduates and professionals</option>
 
 
 

@@ -1439,7 +1439,7 @@ class AdminController extends Controller
             $student = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)
                 ->orWhere('application_no', $enrollmentNo)
                 ->first();
-            if ($student && $student->course && $student->course->choose_eligibility === '10th Plus or Equivalent') {
+            if ($student && $student->course && $student->course->choose_eligibility === '10th Pass Or Equivalent') {
                 $requireTwelfth = false;
             }
         }
@@ -2084,6 +2084,16 @@ class AdminController extends Controller
                 "message" => "Somthing went wrong.",
             ]);
         }
+    }
+
+    public function FetchDepartments()
+    {
+        $departments = CreateDepartment::all();
+        $html = view('components.department-table', compact('departments'))->render();
+        return response()->json([
+            'status' => 200,
+            'html' => $html,
+        ]);
     }
 
     public function CourseFetch(Request $request)
@@ -2858,10 +2868,13 @@ class AdminController extends Controller
             ],
         );
 
+        $page = $request->input('page', 1);
+        $perPage = 15;
+
         $data = CreateCourse::where(
             "department",
             $validated["department"],
-        )->get();
+        )->paginate($perPage, ['*'], 'page', $page);
 
         if ($data->isEmpty()) {
             return response()->json([
@@ -2872,7 +2885,11 @@ class AdminController extends Controller
 
         return response()->json([
             "status" => 200,
-            "data" => $data,
+            "data" => $data->items(),
+            "current_page" => $data->currentPage(),
+            "last_page" => $data->lastPage(),
+            "per_page" => $data->perPage(),
+            "total" => $data->total(),
         ]);
     }
 

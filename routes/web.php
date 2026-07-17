@@ -154,6 +154,9 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("delete-department", "DeleteDepartment")->name(
             "delete-department",
         );
+        Route::get("fetch-departments", "FetchDepartments")->name(
+            "fetch-departments",
+        );
         // course-fetch moved to public routes below
         Route::post("duration-fetch", "DurationFetch")->name("duration-fetch");
         Route::post("add-syllabus", "AddSyllabus")->name("add-syllabus");

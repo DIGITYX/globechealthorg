@@ -22,9 +22,11 @@
             <div class="col-md-6 mb-2 pe-1">
                 <select class="form-select shadow-none text-capitalize main-font fze" id="choose-eligibility" name="choose-eligibility">
                     <option class="text-capitalize main-font fze">Choose Eligibility</option>
-                    <option value="10th Plus or Equivalent" class="text-capitalize main-font fze">10th Plus or Equivalent</option>
-                    <option value="12th Plus or Equivalent" class="text-capitalize main-font fze">12th Plus or Equivalent</option>
-                    <option value="Diploma in a Relevant Field" class="text-capitalize main-font fze">Diploma in a Relevant Field</option>
+                    <option value="10th Pass Or Equivalent" class="text-capitalize main-font fze">10th Pass Or Equivalent</option>
+                    <option value="12th Any Stream" class="text-capitalize main-font fze">12th Any Stream</option>
+                    <option value="12th (Science)" class="text-capitalize main-font fze">12th (Science)</option>
+                    <option value="MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS" class="text-capitalize main-font fze">MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS</option>
+                    <option value="All medical graduates and professionals" class="text-capitalize main-font fze">All medical graduates and professionals</option>
                 </select>
             </div>
             <div class="col-md-6 mb-2 ps-1">

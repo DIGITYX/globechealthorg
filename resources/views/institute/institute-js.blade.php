@@ -444,11 +444,11 @@
 
         // Determine last qualification based on data presence
         if (hasProfessionalData) {
-            lastQual = 'Diploma in a Relevant Field';
+            lastQual = 'All medical graduates and professionals';
         } else if (hasTwelveData) {
-            lastQual = '12th Plus or Equivalent';
+            lastQual = '12th Any Stream';
         } else if (hasTenData) {
-            lastQual = '10th Plus or Equivalent';
+            lastQual = '10th Pass Or Equivalent';
         }
         $('#inst-edit-last-qualification').val(lastQual);
         updateInstEditAcademicFields();
@@ -1339,7 +1339,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
 
     // ── Eligibility helpers ──────────────────────────────────────────
     function getInstQualificationLevel(value) {
-        const map = { '10th Plus or Equivalent': 1, '12th Plus or Equivalent': 2, 'Diploma in a Relevant Field': 3 };
+        const map = { '10th Pass Or Equivalent': 1, '12th Any Stream': 2, '12th (Science)': 2, 'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS': 3, 'All medical graduates and professionals': 3 };
         return map[value] || 0;
     }
 
@@ -1351,12 +1351,12 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $tenth.hide().find('input').prop('required', false);
         $twelve.hide().find('input').prop('required', false);
         $diplo.hide().find('input').prop('required', false);
-        if (lastQ === '10th Plus or Equivalent') {
+        if (lastQ === '10th Pass Or Equivalent') {
             $tenth.show().find('input').prop('required', true);
-        } else if (lastQ === '12th Plus or Equivalent') {
+        } else if (lastQ === '12th Any Stream' || lastQ === '12th (Science)') {
             $tenth.show().find('input').prop('required', true);
             $twelve.show().find('input').prop('required', true);
-        } else if (lastQ === 'Diploma in a Relevant Field') {
+        } else if (lastQ === 'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS' || lastQ === 'All medical graduates and professionals') {
             $tenth.show().find('input').prop('required', true);
             $twelve.show().find('input').prop('required', true);
             $diplo.show().find('input').prop('required', true);
@@ -1384,12 +1384,12 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $tenth.hide().find('input').prop('required', false);
         $twelve.hide().find('input').prop('required', false);
         $diplo.hide().find('input').prop('required', false);
-        if (lastQ === '10th Plus or Equivalent') {
+        if (lastQ === '10th Pass Or Equivalent') {
             $tenth.show().find('input').prop('required', true);
-        } else if (lastQ === '12th Plus or Equivalent') {
+        } else if (lastQ === '12th Any Stream' || lastQ === '12th (Science)') {
             $tenth.show().find('input').prop('required', true);
             $twelve.show().find('input').prop('required', true);
-        } else if (lastQ === 'Diploma in a Relevant Field') {
+        } else if (lastQ === 'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS' || lastQ === 'All medical graduates and professionals') {
             $tenth.show().find('input').prop('required', true);
             $twelve.show().find('input').prop('required', true);
             $diplo.show().find('input').prop('required', true);

@@ -442,13 +442,21 @@
             }
         }
 
-        // Determine last qualification based on data presence
-        if (hasProfessionalData) {
-            lastQual = 'All medical graduates and professionals';
+        // Determine last qualification based on data presence (dynamic from DB)
+        function findEligName(lvl) {
+            var names = Object.keys(eligibilityLevels);
+            for (var i = 0; i < names.length; i++) { if (eligibilityLevels[names[i]] === lvl) return names[i]; }
+            return '';
+        }
+        if (hasProfessionalData && hasTwelveData) {
+            lastQual = findEligName(3) || findEligName(2);
+        } else if (hasProfessionalData) {
+            // Has professional/diploma but no 12th → Level 4 (Diploma skip 12th)
+            lastQual = findEligName(4) || findEligName(3);
         } else if (hasTwelveData) {
-            lastQual = '12th Any Stream';
+            lastQual = findEligName(2) || findEligName(1);
         } else if (hasTenData) {
-            lastQual = '10th Pass Or Equivalent';
+            lastQual = findEligName(1);
         }
         $('#inst-edit-last-qualification').val(lastQual);
         updateInstEditAcademicFields();
@@ -1338,9 +1346,10 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
     });
 
     // ── Eligibility helpers ──────────────────────────────────────────
+    var eligibilityLevels = @json(\App\Models\Eligibility::pluck('qualification_level', 'name'));
+
     function getInstQualificationLevel(value) {
-        const map = { '10th Pass Or Equivalent': 1, '12th Any Stream': 2, '12th (Science)': 2, 'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS': 3, 'All medical graduates and professionals': 3 };
-        return map[value] || 0;
+        return eligibilityLevels[value] || 0;
     }
 
     function updateInstAcademicFields() {
@@ -1351,16 +1360,10 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $tenth.hide().find('input').prop('required', false);
         $twelve.hide().find('input').prop('required', false);
         $diplo.hide().find('input').prop('required', false);
-        if (lastQ === '10th Pass Or Equivalent') {
-            $tenth.show().find('input').prop('required', true);
-        } else if (lastQ === '12th Any Stream' || lastQ === '12th (Science)') {
-            $tenth.show().find('input').prop('required', true);
-            $twelve.show().find('input').prop('required', true);
-        } else if (lastQ === 'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS' || lastQ === 'All medical graduates and professionals') {
-            $tenth.show().find('input').prop('required', true);
-            $twelve.show().find('input').prop('required', true);
-            $diplo.show().find('input').prop('required', true);
-        }
+        const lvl = eligibilityLevels[lastQ] || 0;
+        if (lvl >= 1) $tenth.show().find('input').prop('required', true);
+        if (lvl === 2 || lvl === 3) $twelve.show().find('input').prop('required', true);
+        if (lvl >= 3) $diplo.show().find('input').prop('required', true);
     }
 
     function validateInstAcademicEligibility(lastQ, courseEligibility) {
@@ -1384,16 +1387,10 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $tenth.hide().find('input').prop('required', false);
         $twelve.hide().find('input').prop('required', false);
         $diplo.hide().find('input').prop('required', false);
-        if (lastQ === '10th Pass Or Equivalent') {
-            $tenth.show().find('input').prop('required', true);
-        } else if (lastQ === '12th Any Stream' || lastQ === '12th (Science)') {
-            $tenth.show().find('input').prop('required', true);
-            $twelve.show().find('input').prop('required', true);
-        } else if (lastQ === 'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS' || lastQ === 'All medical graduates and professionals') {
-            $tenth.show().find('input').prop('required', true);
-            $twelve.show().find('input').prop('required', true);
-            $diplo.show().find('input').prop('required', true);
-        }
+        const lvl = eligibilityLevels[lastQ] || 0;
+        if (lvl >= 1) $tenth.show().find('input').prop('required', true);
+        if (lvl === 2 || lvl === 3) $twelve.show().find('input').prop('required', true);
+        if (lvl >= 3) $diplo.show().find('input').prop('required', true);
     }
 
     // ── Edit version: validate academic eligibility ────────────────────
@@ -1490,7 +1487,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         var course = $('#inst-syllabus-course').val();
 
         if (!dept) {
-            $('#inst-syllabus-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-4"><i class="bi bi-inbox me-2"></i>Select a department to view syllabus</td></tr>');
+            $('#inst-syllabus-tbody').html('<tr><td colspan="5" class="text-center fze text-muted py-4"><i class="bi bi-inbox me-2"></i>Select a department to view syllabus</td></tr>');
             $('#inst-syllabus-pdf-actions').hide();
             return;
         }
@@ -1508,27 +1505,26 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $.each(r.data, function(i, s) {
                         var pdfUrl = "{{ route('institute-subject-syllabus-pdf', '__ID__') }}".replace('__ID__', s.id);
                         html += '<tr>' +
-                            '<th scope="row" class="fze text-center" style="color:#7a0202;">' + (i + 1) + '</th>' +
-                            '<td class="fze text-capitalize fw-medium">' + s.subject_name + '</td>' +
-                        '<td class="fze text-center">' + (s.semester || s.year || '—') + '</td>' +
-                        '<td class="fze text-capitalize">' + (s.course || '—') + '</td>' +
-                        '<td class="fze text-center">' + s.theory_max_marks + '</td>' +
-                        '<td class="fze text-center">' + s.theory_max_hours + '</td>' +
-                        '<td class="fze text-center">' + s.practical_max_marks + '</td>' +
-                        '<td class="fze text-center">' + s.practical_max_hours + '</td>' +
-                            '<td class="fze text-center"><a href="' + pdfUrl + '" target="_blank" class="btn btn-outline-danger shadow-none border-0 fze py-0 px-1" title="Download PDF for ' + s.subject_name + '"><i class="bi bi-file-earmark-pdf fs-6"></i></a></td>' +
+                            '<th scope="row" class="fze text-center" style="color:#7a0202;">' + (i + 1) + '</th>' +'<td class="fze text-capitalize fw-medium">' + s.subject_name + '</td>' +
+'<td class="fze text-center">' + (s.subject_code || '—') + '</td>' +
+'<td class="fze text-capitalize">' + (s.course || '—') + '</td>' +
+                            '<td class="fze text-center"><button class="btn btn-outline-danger shadow-none border-0 fze py-0 px-1 inst-subject-pdf-btn" data-pdf="' + pdfUrl + '" title="Download PDF for ' + s.subject_name + '"><i class="bi bi-file-earmark-pdf fs-6"></i></button></td>' +
                             '</tr>';
                     });
                     $('#inst-syllabus-tbody').html(html);
-                    $('#inst-syllabus-pdf-actions').show();
+                    if (course) {
+                        $('#inst-syllabus-pdf-actions').show();
+                    } else {
+                        $('#inst-syllabus-pdf-actions').hide();
+                    }
                     $('.inst-syllabus-result').html('<div class="alert alert-info fze main-font py-2 mb-3 text-capitalize"><i class="bi bi-info-circle me-2"></i>Showing syllabus for <strong>' + dept + '</strong>' + (course ? ' — <strong>' + course + '</strong>' : ' — <strong>All Courses</strong>') + ' <small class="text-muted">(' + r.data.length + ' subjects)</small></div>');
                 } else {
-                    $('#inst-syllabus-tbody').html('<tr><td colspan="9" class="text-center fze text-warning py-4"><i class="bi bi-info-circle me-2"></i>' + r.message + '</td></tr>');
+                    $('#inst-syllabus-tbody').html('<tr><td colspan="5" class="text-center fze text-warning py-4"><i class="bi bi-info-circle me-2"></i>' + r.message + '</td></tr>');
                     $('#inst-syllabus-pdf-actions').hide();
                 }
             },
             error: function() {
-                $('#inst-syllabus-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load syllabus.</td></tr>');
+                $('#inst-syllabus-tbody').html('<tr><td colspan="5" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load syllabus.</td></tr>');
                 $('#inst-syllabus-pdf-actions').hide();
             }
         });
@@ -1594,6 +1590,32 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     alert('Failed to generate PDF.');
                     btn.prop('disabled', false).html(origHtml);
                 });
+        });
+
+        // Individual subject PDF download — fetch blob first, then open new tab
+        $(document).on('click', '.inst-subject-pdf-btn', function() {
+            var btn = $(this);
+            var pdfUrl = btn.data('pdf');
+            var origHtml = btn.html();
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+
+            fetch(pdfUrl, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(function(response) {
+                if (!response.ok) throw new Error('Failed to generate PDF');
+                return response.blob();
+            })
+            .then(function(blob) {
+                var blobUrl = URL.createObjectURL(blob);
+                window.open(blobUrl, '_blank');
+                setTimeout(function() { URL.revokeObjectURL(blobUrl); }, 10000);
+                btn.prop('disabled', false).html(origHtml);
+            })
+            .catch(function(err) {
+                alert('Error: ' + err.message);
+                btn.prop('disabled', false).html(origHtml);
+            });
         });
 
 

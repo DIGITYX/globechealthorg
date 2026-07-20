@@ -96,6 +96,28 @@
             }
         });
 
+        // Add Course — Programme Details Quill editors
+        var addProgrammeOverviewQuill = new Quill('#add-programme-overview-editor', {
+            theme: 'snow', placeholder: 'Enter programme overview...',
+            modules: { toolbar: [ [{ 'header': [1, 2, 3, false] }], ['bold', 'italic', 'underline', 'strike'], [{ 'color': [] }, { 'background': [] }], [{ 'align': [] }], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['link', 'clean'] ] }
+        });
+        var addProgrammeObjectivesQuill = new Quill('#add-programme-objectives-editor', {
+            theme: 'snow', placeholder: 'Enter programme objectives...',
+            modules: { toolbar: [ [{ 'header': [1, 2, 3, false] }], ['bold', 'italic', 'underline', 'strike'], [{ 'color': [] }, { 'background': [] }], [{ 'align': [] }], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['link', 'clean'] ] }
+        });
+        var addLearningOutcomesQuill = new Quill('#add-learning-outcomes-editor', {
+            theme: 'snow', placeholder: 'Enter learning outcomes...',
+            modules: { toolbar: [ [{ 'header': [1, 2, 3, false] }], ['bold', 'italic', 'underline', 'strike'], [{ 'color': [] }, { 'background': [] }], [{ 'align': [] }], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['link', 'clean'] ] }
+        });
+        var addCareerOpportunitiesQuill = new Quill('#add-career-opportunities-editor', {
+            theme: 'snow', placeholder: 'Enter career opportunities...',
+            modules: { toolbar: [ [{ 'header': [1, 2, 3, false] }], ['bold', 'italic', 'underline', 'strike'], [{ 'color': [] }, { 'background': [] }], [{ 'align': [] }], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['link', 'clean'] ] }
+        });
+        var addEmploymentSectorsQuill = new Quill('#add-employment-sectors-editor', {
+            theme: 'snow', placeholder: 'Enter employment sectors...',
+            modules: { toolbar: [ [{ 'header': [1, 2, 3, false] }], ['bold', 'italic', 'underline', 'strike'], [{ 'color': [] }, { 'background': [] }], [{ 'align': [] }], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['link', 'clean'] ] }
+        });
+
         var blogContentQuill = new Quill('#website-blog-content-editor', {
             theme: 'snow',
             placeholder: 'Enter blog content...',
@@ -200,6 +222,107 @@
             });
         }
 
+        // ─── ELIGIBILITY CRUD ──────────────────────────────────────────
+        // ADD eligibility
+        $(document).off('submit', '#add-eligibility-admin').on('submit', '#add-eligibility-admin', function(e) {
+            e.preventDefault();
+            var $form = $(this);
+            var btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: "{{ route('add-eligibility') }}", method: 'POST', data: $form.serialize(),
+                success: function(r) {
+                    $form.find('.result-eligibility-add').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    $form[0].reset();
+                    loadEligibilityTable();
+                    setTimeout(function(){ $form.find('.alert').alert('close'); }, 3000);
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.errors) msg = Object.values(xhr.responseJSON.errors).flat().join('<br>');
+                    else if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $form.find('.result-eligibility-add').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                },
+                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-plus-circle me-1"></i> Add Eligibility'); }
+            });
+        });
+
+        // ── Dynamic eligibility levels (populated from DB) ────────────
+        var eligibilityLevels = @json(\App\Models\Eligibility::pluck('qualification_level', 'name'));
+
+        // VIEW eligibility table
+        function loadEligibilityTable() {
+            $.ajax({
+                url: "{{ route('fetch-eligibility') }}", method: 'POST', data: { _token: '{{ csrf_token() }}' },
+                success: function(r) {
+                    $('#view-eligibility-table').empty();
+                    if (r.status == 200 && r.data.length) {
+                        $.each(r.data, function(i, v) {
+                            $('#view-eligibility-table').append(`
+                                <tr>
+                                    <th scope="row" class="text-capitalize main-font fze text-start">${i+1}</th>
+                                    <td class="text-capitalize main-font fze text-center">${v.name}</td>
+                                    <td class="text-capitalize main-font fze text-center">${v.duration || '—'}</td>
+                                    <td class="text-capitalize main-font fze text-center">Level ${v.qualification_level || 1}</td>
+                                    <td class="text-capitalize main-font fze text-center">
+                                        <button class="btn btn-primary shadow-none border-0 fze edit-eligibility-btn me-1" data-bs-toggle="modal" data-bs-target="#edit-eligibility" data-id="${v.id}" data-name="${v.name}" data-duration="${v.duration || ''}" data-level="${v.qualification_level || 1}"><i class="fa-solid fa-pen-to-square"></i></button>
+                                        <button class="btn btn-danger shadow-none border-0 fze delete-eligibility-btn" data-id="${v.id}"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>`);
+                        });
+                    } else {
+                        $('#view-eligibility-table').html('<tr><td colspan="5" class="text-capitalize main-font fze text-center">No eligibility records found.</td></tr>');
+                    }
+                }
+            });
+        }
+        $(document).off('click', '.nav-academics-view-eligibility').on('click', '.nav-academics-view-eligibility', function() {
+            loadEligibilityTable();
+        });
+
+        // EDIT eligibility: open modal
+        $(document).off('click', '.edit-eligibility-btn').on('click', '.edit-eligibility-btn', function() {
+            var btn = $(this);
+            $('#eligibility-id').val(btn.data('id'));
+            $('#eligibility-edit-name').val(btn.data('name'));
+            $('#eligibility-edit-duration').val(btn.data('duration'));
+            $('#eligibility-edit-level').val(btn.data('level'));
+        });
+
+        // EDIT eligibility: submit
+        $(document).off('submit', '#edit-eligibility-form').on('submit', '#edit-eligibility-form', function(e) {
+            e.preventDefault();
+            var $form = $(this);
+            $.ajax({
+                url: "{{ route('update-eligibility') }}", method: 'PATCH', data: $form.serialize(),
+                success: function(r) {
+                    if (r.status == 200) {
+                        $('#edit-eligibility').modal('hide');
+                        loadEligibilityTable();
+                    }
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.errors) msg = Object.values(xhr.responseJSON.errors).flat().join('<br>');
+                    else if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $form.find('.result-eligibility-edit').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                }
+            });
+        });
+
+        // DELETE eligibility
+        $(document).off('click', '.delete-eligibility-btn').on('click', '.delete-eligibility-btn', function() {
+            if (!confirm('Delete this eligibility record?')) return;
+            var id = $(this).data('id');
+            $.ajax({
+                url: "{{ route('delete-eligibility') }}", method: 'DELETE',
+                data: { id: id, _token: '{{ csrf_token() }}' },
+                success: function(r) {
+                    if (r.status == 200) loadEligibilityTable();
+                }
+            });
+        });
+
         const navItems = [{
                 nav: '#dasboard-nav',
                 view: '.dashboard-view-data'
@@ -283,6 +406,14 @@
             {
                 nav: '.nav-academics-view-syllabus',
                 view: '.view-admin-syllabus'
+            },
+            {
+                nav: '.nav-academics-add-eligibility',
+                view: '.add-eligibility-view'
+            },
+            {
+                nav: '.nav-academics-view-eligibility',
+                view: '.view-eligibility-view'
             },
             {
                 nav: '.nav-academics-timetable',
@@ -693,14 +824,14 @@
                     tbody.empty();
 
                     if (!res.has_datesheets) {
-                        tbody.html('<tr><td colspan="10" class="text-center fze text-warning py-4"><i class="bi bi-exclamation-triangle me-2"></i>' + (res.message || 'No datesheets found.') + '</td></tr>');
+                        tbody.html('<tr><td colspan="6" class="text-center fze text-warning py-4"><i class="bi bi-exclamation-triangle me-2"></i>' + (res.message || 'No datesheets found.') + '</td></tr>');
                         $('#admit-card-approve-all-btn').prop('disabled', true);
                         return;
                     }
 
                     const students = res.data && res.data.data ? res.data.data : [];
                     if (students.length === 0) {
-                        tbody.html('<tr><td colspan="10" class="text-center fze text-muted py-4"><i class="bi bi-info-circle me-2"></i>No approved students found for the selected criteria.</td></tr>');
+                        tbody.html('<tr><td colspan="6" class="text-center fze text-muted py-4"><i class="bi bi-info-circle me-2"></i>No approved students found for the selected criteria.</td></tr>');
                         $('#admit-card-approve-all-btn').prop('disabled', true);
                         return;
                     }
@@ -2716,16 +2847,10 @@
             $twelfth.hide().find('input').prop('required', false);
             $diploma.hide().find('input').prop('required', false);
 
-            if (lastQualification === '10th Pass Or Equivalent') {
-                $tenth.show().find('input').prop('required', true);
-            } else if (lastQualification === '12th Any Stream' || lastQualification === '12th (Science)') {
-                $tenth.show().find('input').prop('required', true);
-                $twelfth.show().find('input').prop('required', true);
-            } else if (lastQualification === 'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS' || lastQualification === 'All medical graduates and professionals') {
-                $tenth.show().find('input').prop('required', true);
-                $twelfth.show().find('input').prop('required', true);
-                $diploma.show().find('input').prop('required', true);
-            }
+            const level = (typeof eligibilityLevels !== 'undefined' && eligibilityLevels[lastQualification]) ? eligibilityLevels[lastQualification] : 0;
+            if (level >= 1) $tenth.show().find('input').prop('required', true);
+            if (level >= 2) $twelfth.show().find('input').prop('required', true);
+            if (level >= 3) $diploma.show().find('input').prop('required', true);
         }
 
         $('.online-application-view-data .payment-details-form .applicant-payment-mode').hide();
@@ -3609,6 +3734,13 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
         $(this).on('submit', '#add-course-admin', function(e) {
             e.preventDefault();
+            // Sync Quill editors to hidden fields before serializing
+            $('#add-programme-overview').val(addProgrammeOverviewQuill.root.innerHTML);
+            $('#add-programme-objectives').val(addProgrammeObjectivesQuill.root.innerHTML);
+            $('#add-learning-outcomes').val(addLearningOutcomesQuill.root.innerHTML);
+            $('#add-career-opportunities').val(addCareerOpportunitiesQuill.root.innerHTML);
+            $('#add-employment-sectors').val(addEmploymentSectorsQuill.root.innerHTML);
+
             $.ajax({
                 url: "{{ route('add-course-admin') }}",
                 method: "POST",
@@ -3623,6 +3755,12 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         `);
                         $('#add-course-admin')[0].reset();
                         $('#academic-total-fees').val('');
+                        // Clear Quill editors
+                        addProgrammeOverviewQuill.root.innerHTML = '';
+                        addProgrammeObjectivesQuill.root.innerHTML = '';
+                        addLearningOutcomesQuill.root.innerHTML = '';
+                        addCareerOpportunitiesQuill.root.innerHTML = '';
+                        addEmploymentSectorsQuill.root.innerHTML = '';
                         setTimeout(function() {
                             $('.course-add-view .result-course-add .alert').alert('close');
                         }, 3000);
@@ -3917,13 +4055,18 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             if (type === 'Semester') $semSel.closest('.mb-3').show(); else $semSel.closest('.mb-3').hide();
         }
 
-        function fetchSyllabusCourses(dept, $sel, cb) {
+        function fetchSyllabusCourses(dept, $sel, cb, forEdit) {
+            var url = forEdit ? "{{ route('course-fetch') }}" : "{{ route('courses-for-syllabus') }}";
             $.ajax({
-                url: "{{ route('course-fetch') }}", method: 'POST',
+                url: url, method: 'POST',
                 data: { _token: '{{ csrf_token() }}', department: dept },
                 success: function(r) {
-                    $sel.html('<option value="">Choose Course</option>');
-                    if (r.status==200) $.each(r.course, function(_,v){ $sel.append(`<option value="${v.academic_course_name}">${v.academic_course_name}</option>`); });
+                    if (!forEdit && r.all_added) {
+                        $sel.html('<option value="">All courses added</option>');
+                    } else {
+                        $sel.html('<option value="">Choose Course</option>');
+                        if (r.status==200) $.each(r.course, function(_,v){ $sel.append(`<option value="${v.academic_course_name}">${v.academic_course_name}</option>`); });
+                    }
                     if (typeof cb==='function') cb(r.course||[]);
                 }
             });
@@ -3967,6 +4110,24 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             const yrs    = isMo ? 0 : parseInt((dur.match(/\d+/)||[0])[0], 10);
             const count  = Math.max(1, type==='Semester' ? sem : (type==='Year' ? yrs : 1));
 
+            // Set course short name for subject code generation
+            syllabusCourseShortName = value.academic_course_short_name || '';
+            resetSubjectCounter();
+            // Fetch max existing subject code from DB synchronously so counter is ready before forms are built
+            if (syllabusCourseShortName && value.academic_course_name) {
+                $.ajax({
+                    url: '{{ route("syllabus-max-subject-code") }}',
+                    data: { course: value.academic_course_name, short_name: syllabusCourseShortName },
+                    async: false,
+                    success: function(r) {
+                        // generateSubjectCode(index) does String(index+1).padStart(2,'0')
+                        // updateSubjectCodeForForm increments counter then calls generate(counter)
+                        // So to get next code after max, set counter to (max - 1)
+                        syllabusSubjectCounter = r.max - 1;
+                    }
+                });
+            }
+
             for (let fi=1; fi<=count; fi++) {
                 const edId = `syl-add-ed-${Date.now()}-${fi}`;
                 const $f = $(`
@@ -3989,29 +4150,26 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                           <input type="text" class="form-control main-font fze shadow-none syllabus-subject-name-input" name="syllabus-subject-name[]" placeholder="Enter Subject Name">
                         </div>
                         <div class="col-md-12 mb-2">
-                          <label class="form-label text-capitalize main-font fze">Subject Code</label>
-                          <div class="input-group">
-                            <input type="text" class="form-control main-font fze shadow-none" name="syllabus-subject-code[]" placeholder="Auto-generated from department & subject" style="background:#fff;">
-                            <button type="button" class="btn btn-outline-secondary shadow-none fze generate-subject-code-btn" title="Regenerate code"><i class="bi bi-arrow-repeat"></i></button>
-                          </div>
-                          <small class="text-muted fze">Auto-generated from department prefix + subject name.</small>
+                          <label class="form-label text-capitalize main-font fze">Subject Code <small class="text-muted">(Auto-generated)</small></label>
+                          <input type="text" class="form-control main-font fze shadow-none bg-light" name="syllabus-subject-code[]" placeholder="Auto-generated" readonly style="background:#f0f0f0;">
+                          <small class="text-muted fze">Auto-generated from course short name + number.</small>
                         </div>
                         
                         <div class="col-md-6 mb-2 pe-1">
                           <label class="form-label text-capitalize main-font fze">Theory Max Marks</label>
-                          <input type="number" class="form-control main-font fze shadow-none" name="syllabus-theory-max-marks[]">
+                          <input type="text" class="form-control main-font fze shadow-none" name="syllabus-theory-max-marks[]" placeholder="e.g. 100 or Pass/Fail">
                         </div>
                         <div class="col-md-6 mb-2 ps-1">
                           <label class="form-label text-capitalize main-font fze">Theory Max Hours</label>
-                          <input type="number" class="form-control main-font fze shadow-none" name="syllabus-theory-max-hours[]">
+                          <input type="text" class="form-control main-font fze shadow-none" name="syllabus-theory-max-hours[]" placeholder="e.g. 100 or As per norms">
                         </div>
                         <div class="col-md-6 mb-2 pe-1">
                           <label class="form-label text-capitalize main-font fze">Practical Max Marks</label>
-                          <input type="number" class="form-control main-font fze shadow-none" name="syllabus-practical-max-marks[]">
+                          <input type="text" class="form-control main-font fze shadow-none" name="syllabus-practical-max-marks[]" placeholder="e.g. 100 or Pass/Fail">
                         </div>
                         <div class="col-md-6 mb-2 ps-1">
                           <label class="form-label text-capitalize main-font fze">Practical Max Hours</label>
-                          <input type="number" class="form-control main-font fze shadow-none" name="syllabus-practical-max-hours[]">
+                          <input type="text" class="form-control main-font fze shadow-none" name="syllabus-practical-max-hours[]" placeholder="e.g. 100 or As per norms">
                         </div>
                         <div class="col-md-12 mb-3">
                           <label class="form-label text-capitalize main-font fze">Topic</label>
@@ -4068,34 +4226,44 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             }
         }
 
-        // Auto-generate subject code from department prefix + subject name
-        function generateSubjectCode(subjectName, departmentName) {
-            if (!subjectName || !subjectName.trim()) return '';
-            var deptWords = (departmentName || '').replace(/[^a-zA-Z\s]/g, '').split(/\s+/).filter(function(w) { return w.length > 0; });
-            var deptAbbr = deptWords.map(function(w) { return w.substring(0, 3).toUpperCase(); }).join('').substring(0, 4);
-            var subjWords = subjectName.replace(/[^a-zA-Z\s]/g, '').split(/\s+/).filter(function(w) { return w.length > 0; });
-            var subjAbbr = subjWords.map(function(w) { return w.substring(0, 3).toUpperCase(); }).join('').substring(0, 5);
-            if (!deptAbbr && !subjAbbr) return '';
-            return (deptAbbr ? deptAbbr + '-' : '') + subjAbbr;
+        // Auto-generate subject code from course short name + increment
+        var syllabusSubjectCounter = 0;
+        var syllabusCourseShortName = '';
+
+        function generateSubjectCode(index) {
+            if (!syllabusCourseShortName) return '';
+            var num = String(index + 1).padStart(2, '0');
+            return syllabusCourseShortName.toUpperCase() + '-' + num;
+        }
+
+        function resetSubjectCounter() {
+            syllabusSubjectCounter = 0;
         }
 
         function updateSubjectCodeForForm($form) {
-            var dept = $('#choose-syllabus-department').val() || '';
-            var subjName = $form.find('.syllabus-subject-name-input').val() || '';
-            var code = generateSubjectCode(subjName, dept);
-            $form.find('input[name="syllabus-subject-code[]"]').val(function(i, old) { return old || code; });
+            syllabusSubjectCounter++;
+            var code = generateSubjectCode(syllabusSubjectCounter);
+            $form.find('input[name="syllabus-subject-code[]"]').val(code);
         }
 
         $(document).on('input', '.syllabus-subject-name-input', function() {
-            updateSubjectCodeForForm($(this).closest('.subject-form'));
+            // Don't auto-regenerate code on input; code stays as course short name + increment
         });
 
         $(document).on('click', '.generate-subject-code-btn', function() {
+            // Re-generate with current counter value
             var $form = $(this).closest('.subject-form');
-            var subjName = $form.find('.syllabus-subject-name-input').val() || '';
-            if (!subjName.trim()) { alert('Please enter subject name first.'); return; }
-            var dept = $('#choose-syllabus-department').val() || '';
-            $form.find('input[name="syllabus-subject-code[]"]').val(generateSubjectCode(subjName, dept));
+            var curVal = $form.find('input[name="syllabus-subject-code[]"]').val();
+            if (curVal && syllabusCourseShortName) {
+                // Increment counter past current number to avoid duplicates
+                var match = curVal.match(/-(\d+)$/);
+                if (match) {
+                    var num = parseInt(match[1], 10);
+                    if (num > syllabusSubjectCounter) syllabusSubjectCounter = num;
+                }
+            }
+            var code = generateSubjectCode(++syllabusSubjectCounter);
+            $form.find('input[name="syllabus-subject-code[]"]').val(code);
         });
 
         $(document).off('click.sadd').on('click.sadd', '.add-subject-btn', function() {
@@ -4116,6 +4284,9 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             }
 
             $clone.find('.syl-topic-hidden').val('');
+            // Auto-generate subject code for cloned form
+            syllabusSubjectCounter++;
+            $clone.find('input[name="syllabus-subject-code[]"]').val(generateSubjectCode(syllabusSubjectCounter));
             $cur.after($clone);
             new Quill('#' + edId, {
                 theme: 'snow',
@@ -4186,7 +4357,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $f.find('#syllabus-year').html(`<option value="${yr}">${yr||'N/A'}</option>`);
                     $f.find('#syllabus-semester').html(`<option value="${sem}">${sem||'N/A'}</option>`);
                 }
-            });
+            }, true);
             $('#edit-syllabus').one('shown.bs.modal', function() {
                 setTimeout(()=>{ if(syllabusEditQuill) syllabusEditQuill.root.innerHTML=topic; }, 100);
             });
@@ -4197,7 +4368,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             fetchSyllabusCourses($(this).val(), $('#syllabus-course'), function() {
                 $('#syllabus-year').html('<option value="">Choose Year</option>');
                 $('#syllabus-semester').html('<option value="">Choose Semester</option>');
-            });
+            }, true);
         });
         $(document).on('change', '#syllabus-course', function() {
             const n=$(this).val(); if(!n) return;
@@ -4208,6 +4379,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         $(document).on('submit', '#syllabus-edit-form', function(e) {
             e.preventDefault();
             if (syllabusEditQuill) $('#syllabus-topic').val(syllabusEditQuill.root.innerHTML);
+            // Enable disabled fields so their values are included in serialization
+            $('#syllabus-edit-form').find('select:disabled').prop('disabled', false);
             $.ajax({
                 url: "{{ route('update-syllabus') }}", method: 'PATCH', data: $(this).serialize(),
                 success: function(r) {
@@ -4222,6 +4395,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('.result-syllabus-edit').html(`<div class="alert alert-danger fze alert-dismissible fade show"><strong>${msg}</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>`);
                 }
             });
+            // Re-disable after submit
+            $('#syllabus-edit-form').find('select').prop('disabled', true);
         });
 
         // DELETE syllabus
@@ -4232,7 +4407,10 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 url: "{{ route('delete-syllabus') }}", method: 'DELETE',
                 data: { id: id, _token: '{{ csrf_token() }}' },
                 success: function(r) {
-                    if(r.status==200) $row.fadeOut(300, function(){ $(this).remove(); });
+                    if(r.status==200) {
+                        $row.fadeOut(300, function(){ $(this).remove(); });
+                        syllabusCache = null; // invalidate cache to force fresh load
+                    }
                 },
                 error: function() { alert('Failed to delete. Please try again.'); }
             });
@@ -4265,11 +4443,11 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
             $el.html(
                 // Header
-                '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
-                  '<img src="' + logoUrl + '" style="height:70px;" crossorigin="anonymous">' +
-                  '<div style="text-align:right;">' +
-                    '<div style="color:#7a0202;font-weight:800;font-size:18px;">GLOBE ALLIED</div>' +
-                    '<div style="background:#f59b29;color:#7a0202;font-weight:800;font-size:12px;padding:3px 14px;border-radius:20px;display:inline-block;margin-top:4px;">HEALTHCARE SKILL COUNCIL</div>' +
+                '<div style="text-align:center;margin-bottom:14px;">' +
+                  '<img src="' + logoUrl + '" style="height:70px;margin-bottom:8px;" crossorigin="anonymous">' +
+                  '<div>' +
+                    '<h5 style="color:#7a0202;font-weight:800;font-size:18px;text-transform:uppercase;margin:0 0 4px 0;letter-spacing:1px;">GLOBE ALLIED</h5>' +
+                    '<p style="background:#f59b29;color:#7a0202;font-weight:800;font-size:14px;padding:4px 18px;border-radius:20px;display:inline-block;margin:0;text-transform:uppercase;letter-spacing:0.5px;">HEALTHCARE SKILL COUNCIL</p>' +
                   '</div>' +
                 '</div>' +
                 // Title
@@ -4305,21 +4483,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     '<div class="syl-tc">' + topicHtml + '</div>' +
                   '</div>' +
                 '</div>' +
-                // Signatures
-                '<div style="display:flex;justify-content:space-between;margin-top:36px;padding-top:16px;border-top:1px dashed #7a0202;">' +
-                  '<div style="text-align:center;">' +
-                    '<div style="border-top:1px solid #7a0202;width:130px;margin:0 auto 6px;"></div>' +
-                    '<div style="font-size:11px;font-weight:700;color:#7a0202;text-transform:uppercase;">Examination Controller</div>' +
-                  '</div>' +
-                  '<div style="text-align:center;">' +
-                    '<div style="border-top:1px solid #7a0202;width:130px;margin:0 auto 6px;"></div>' +
-                    '<div style="font-size:11px;font-weight:700;color:#7a0202;text-transform:uppercase;">Verified By</div>' +
-                  '</div>' +
-                  '<div style="text-align:center;">' +
-                    '<div style="border-top:1px solid #7a0202;width:130px;margin:0 auto 6px;"></div>' +
-                    '<div style="font-size:11px;font-weight:700;color:#7a0202;text-transform:uppercase;">Director (Academics)</div>' +
-                  '</div>' +
-                '</div>' +
+
                 // Footer
                 '<div style="background:#7a0202;color:#fff;text-align:center;padding:8px;font-size:11px;margin-top:20px;">' +
                   'Globe Allied Healthcare Skill Council &bull; Ground Floor, 4 Debinibas Road, Dumdum, Kolkata-700074' +
@@ -4533,6 +4697,42 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#edit-institute-date').val(editDate);
                     $('#edit-institute-years').val(inst.institute_years || '');
                     $('#edit-center-fee-type').val(inst.center_fee_type || '');
+                    $('#edit-head-name').val(inst.head_name || '');
+                    $('#edit-head-position').val(inst.head_position || '');
+
+                    if (inst.head_aadhaar) {
+                        var aadhaarPath = inst.head_aadhaar.indexOf('institute_head_docs/') === -1 ? 'institute_head_docs/' + inst.head_aadhaar : inst.head_aadhaar;
+                        $('#edit-current-head-aadhaar-link').attr('href', '/storage/' + aadhaarPath).show();
+                        $('#edit-no-head-aadhaar').hide();
+                    } else {
+                        $('#edit-current-head-aadhaar-link').hide();
+                        $('#edit-no-head-aadhaar').show();
+                    }
+                    if (inst.head_pan) {
+                        var panPath = inst.head_pan.indexOf('institute_head_docs/') === -1 ? 'institute_head_docs/' + inst.head_pan : inst.head_pan;
+                        $('#edit-current-head-pan-link').attr('href', '/storage/' + panPath).show();
+                        $('#edit-no-head-pan').hide();
+                    } else {
+                        $('#edit-current-head-pan-link').hide();
+                        $('#edit-no-head-pan').show();
+                    }
+
+                    if (inst.head_document) {
+                        var docPath = inst.head_document.indexOf('institute_head_docs/') === -1 ? 'institute_head_docs/' + inst.head_document : inst.head_document;
+                        $('#edit-current-head-doc-link').attr('href', '/storage/' + docPath).show();
+                        $('#edit-no-head-doc').hide();
+                    } else {
+                        $('#edit-current-head-doc-link').hide();
+                        $('#edit-no-head-doc').show();
+                    }
+                    if (inst.head_pic) {
+                        var picPath = inst.head_pic.indexOf('institute_head_pics/') === -1 ? 'institute_head_pics/' + inst.head_pic : inst.head_pic;
+                        $('#edit-current-head-pic').attr('src', '/storage/' + picPath).show();
+                        $('#edit-no-head-pic').hide();
+                    } else {
+                        $('#edit-current-head-pic').hide();
+                        $('#edit-no-head-pic').show();
+                    }
 
                     if (inst.institute_logo) {
                         var logoPath = inst.institute_logo.indexOf('institute_logos/') === -1 ? 'institute_logos/' + inst.institute_logo : inst.institute_logo;
@@ -4742,9 +4942,13 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                                             data-semyearcount="${value.choose_sem_or_year_count}"
                                             data-admissionfee="${value.academic_admission_fees}"
                                             data-registrationfee="${value.academic_registration_fees}"
-                                            data-semyearlyfee="${value.academic_semoryearly_fees}"
-                                            data-totalfee="${value.academic_total_fees}"
-                                        ><i class="fa-solid fa-pen-to-square"></i></button>
+                                            data-semyearlyfee="${value.academic_semoryearly_fees}"    data-totalfee="${value.academic_total_fees}"
+    data-programme-overview="${encodeURIComponent(value.programme_overview || '')}"
+    data-programme-objectives="${encodeURIComponent(value.programme_objectives || '')}"
+    data-learning-outcomes="${encodeURIComponent(value.learning_outcomes || '')}"
+    data-career-opportunities="${encodeURIComponent(value.career_opportunities || '')}"
+    data-employment-sectors="${encodeURIComponent(value.employment_sectors || '')}"
+><i class="fa-solid fa-pen-to-square"></i></button>
                                         <button type="button" class="btn btn-danger shadow-none border-0 fze delete-academic-course" data-id="${value.id}"><i class="fa-solid fa-trash"></i></button>
                                     </td>
                                 </tr>
@@ -4784,6 +4988,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         let lastSelectedDept = '';
         $(document).on('change', '.department-choose-for-course-view', function() {
             lastSelectedDept = $(this).val();
+            currentCoursePage = 1;
             loadCoursesForPage(lastSelectedDept, 1);
         });
 
@@ -4792,44 +4997,100 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             e.preventDefault();
             const page = $(this).data('page');
             if (page && lastSelectedDept) {
+                currentCoursePage = page;
                 loadCoursesForPage(lastSelectedDept, page);
             }
         });
 
-        // ─── View Syllabus: department filter ────────────────────────────────
+        // ─── View Syllabus: department + course filter ───────────────────────
+        var syllabusCache = null;
+
         function FetchSyllabuses() {
+            // Load courses when department changes
             $(document).on('change', '.department-choose-for-syllabus-view', function() {
                 const dept = $(this).val();
+                const $courseSelect = $('#syllabus-course-filter');
                 if (!dept) {
-                    $('#view-syllabus-table').html('<tr><td colspan="10" class="text-capitalize main-font fze">please choose the department first</td></tr>');
+                    $courseSelect.html('<option value="">Select Department First</option>').prop('disabled', true);
+                    $('#view-syllabus-table').html('<tr><td colspan="6" class="text-capitalize main-font fze">please choose the department first</td></tr>');
+                    $('#syllabus-download-all-btn').hide().prop('disabled', true);
+                    syllabusCache = null;
                     return;
                 }
+                $courseSelect.html('<option value="">Loading courses...</option>').prop('disabled', true);
+                // Fetch available courses from the syllabus data or from API
                 $.ajax({
                     url: "{{ route('fetch-syllabus-by-department') }}",
                     method: 'POST',
                     data: { department: dept, _token: '{{ csrf_token() }}' },
                     success: function(r) {
-                        $('#view-syllabus-table').empty();
+                        let courses = [];
                         if (r.status == 200) {
-                            $.each(r.data, function(i, s) {
-                                const safeT = s.topic ? s.topic.replace(/"/g,'&quot;') : '';
-                                $('#view-syllabus-table').append(`
-                                    <tr>
+                            courses = [...new Set(r.data.map(function(s) { return s.course; }))];
+                            syllabusCache = r.data;
+                        }
+                        let opts = '<option value="">-- All Courses --</option>';
+                        courses.sort().forEach(function(c) {
+                            opts += '<option value="' + c.replace(/'/g, '\\\'') + '">' + c + '</option>';
+                        });
+                        if (courses.length === 0) {
+                            opts = '<option value="">No courses found</option>';
+                        }
+                        $courseSelect.html(opts).prop('disabled', false);
+                        // Render table using cached data, avoiding a second AJAX call
+                        loadSyllabusTable(dept, '', syllabusCache);
+                    },
+                    error: function() {
+                        $courseSelect.html('<option value="">Failed to load courses</option>').prop('disabled', false);
+                    }
+                });
+            });
+
+            // Load syllabus when course changes (use cached data)
+            $(document).on('change', '#syllabus-course-filter', function() {
+                const dept = $('.department-choose-for-syllabus-view').val();
+                const course = $(this).val();
+                if (syllabusCache) {
+                    loadSyllabusTable(dept, course, syllabusCache);
+                } else {
+                    loadSyllabusTable(dept, course);
+                }
+            });
+
+            function loadSyllabusTable(dept, course, cachedData) {
+                if (!dept) {
+                    $('#view-syllabus-table').html('<tr><td colspan="6" class="text-capitalize main-font fze">please choose the department first</td></tr>');
+                    $('#syllabus-download-all-btn').hide().prop('disabled', true);
+                    return;
+                }
+
+                function renderTable(data) {
+                    $('#view-syllabus-table').empty();
+                    let filteredData = data;
+                    if (course) {
+                        filteredData = data.filter(function(s) { return s.course === course; });
+                    }
+                    if (filteredData.length === 0) {
+                        $('#view-syllabus-table').html('<tr><td colspan="6" class="text-capitalize main-font fze text-center">No syllabuses found.</td></tr>');
+                        $('#syllabus-download-all-btn').hide().prop('disabled', true);
+                        return;
+                    }
+                    $.each(filteredData, function(i, s) {
+                        const safeT = s.topic ? s.topic.replace(/"/g,'&quot;') : '';
+                        const subCode = s.subject_code || '—';
+                        $('#view-syllabus-table').append(`                                    <tr>
                                         <th scope="row" class="text-capitalize main-font fze text-start">${i+1}</th>
                                         <td class="text-capitalize main-font fze">${s.department}</td>
                                         <td class="text-capitalize main-font fze">${s.course}</td>
-                                        <td class="text-capitalize main-font fze">${s.semester || s.year || '—'}</td>
+                                        <td class="text-capitalize main-font fze text-center">${subCode}</td>
                                         <td class="text-capitalize main-font fze">${s.subject_name}</td>
-                                        <td class="text-capitalize main-font fze text-center">${s.theory_max_marks}</td>
-                                        <td class="text-capitalize main-font fze text-center">${s.theory_max_hours}</td>
-                                        <td class="text-capitalize main-font fze text-center">${s.practical_max_marks}</td>
-                                        <td class="text-capitalize main-font fze text-center">${s.practical_max_hours}</td>
                                         <td class="text-capitalize main-font fze">
                                             <button class="btn btn-primary shadow-none border-0 fze edit-syllabus-content me-1"
                                                 data-bs-toggle="modal" data-bs-target="#edit-syllabus"
                                                 data-id="${s.id}" data-department="${s.department}"
                                                 data-course="${s.course}" data-year="${s.year||''}"
                                                 data-semester="${s.semester||''}" data-subject="${s.subject_name}"
+                                                data-subject-code="${subCode}"
                                                 data-tmmarks="${s.theory_max_marks}" data-tmhours="${s.theory_max_hours}"
                                                 data-pmmarks="${s.practical_max_marks}" data-pmhours="${s.practical_max_hours}"
                                                 data-topic="${safeT}">
@@ -4847,19 +5108,83 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                                                 <i class="fa-solid fa-file-pdf"></i></button>
                                         </td>
                                     </tr>`);
-                            });
-                        } else {
-                            $('#view-syllabus-table').html(`<tr><td colspan="10" class="text-capitalize main-font fze">${r.message}</td></tr>`);
+                    });                // Show download all button only when a course is selected
+                if (course) {
+                    $('#syllabus-download-all-btn').show().prop('disabled', false);
+                } else {
+                    $('#syllabus-download-all-btn').hide().prop('disabled', true);
+                }
+            }
+
+            // Use cached data if available, otherwise fetch via AJAX
+                if (cachedData) {
+                    renderTable(cachedData);
+                } else {
+                    $.ajax({
+                        url: "{{ route('fetch-syllabus-by-department') }}",
+                        method: 'POST',
+                        data: { department: dept, course: course, _token: '{{ csrf_token() }}' },
+                        success: function(r) {
+                            if (r.status == 200) {
+                                renderTable(r.data);
+                            } else {
+                                $('#view-syllabus-table').html('<tr><td colspan="6" class="text-capitalize main-font fze">' + r.message + '</td></tr>');
+                                $('#syllabus-download-all-btn').hide().prop('disabled', true);
+                            }
+                        },
+                        error: function() {
+                            $('#view-syllabus-table').html('<tr><td colspan="6" class="text-capitalize main-font fze text-danger">Failed to load syllabuses.</td></tr>');
+                            $('#syllabus-download-all-btn').hide().prop('disabled', true);
                         }
-                    },
-                    error: function() {
-                        $('#view-syllabus-table').html('<tr><td colspan="10" class="text-capitalize main-font fze text-danger">Failed to load syllabuses.</td></tr>');
-                    }
-                });
-            });
+                    });
+                }
+            }
         }
 
         FetchSyllabuses();
+
+        // ─── Download All Syllabus PDF (full course) ─────────────────────────
+        $(document).on('click', '#syllabus-download-all-btn', function() {
+            const dept = $('.department-choose-for-syllabus-view').val();
+            const course = $('#syllabus-course-filter').val();
+            if (!dept || !course) {
+                alert('Please select both department and course.');
+                return;
+            }
+            const btn = $(this);
+            btn.prop('disabled', true).html('<i class="fa-solid fa-spinner fa-spin me-1"></i> Generating...');
+
+            // Use fetch API to get PDF blob — only open new tab when blob is ready
+            const url = "{{ route('admin-syllabus-pdf') }}" + '?department=' + encodeURIComponent(dept) + '&course=' + encodeURIComponent(course);
+
+            fetch(url, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(function(response) {
+                if (!response.ok) throw new Error('Failed to generate PDF');
+                return response.blob();
+            })
+            .then(function(blob) {
+                const blobUrl = URL.createObjectURL(blob);
+                // Only open new tab now that PDF blob is ready
+                const pdfWindow = window.open(blobUrl, '_blank');
+                if (!pdfWindow) {
+                    // Fallback: if popup blocked, create a download link
+                    const a = document.createElement('a');
+                    a.href = blobUrl;
+                    a.download = 'syllabus-' + dept + '-' + course + '.pdf';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                }
+                setTimeout(function() { URL.revokeObjectURL(blobUrl); }, 60000);
+                btn.prop('disabled', false).html('<i class="fa-solid fa-file-pdf me-1"></i> Download All Syllabus');
+            })
+            .catch(function(err) {
+                alert('Error generating PDF: ' + err.message);
+                btn.prop('disabled', false).html('<i class="fa-solid fa-file-pdf me-1"></i> Download All Syllabus');
+            });
+        });
 
         $(document).on('click', '.delete-academic-course', function() {
             let id = $(this).data('id');
@@ -4916,6 +5241,48 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 }
             });
         });
+        // ─── Programme Details Quill editors (lazy init, AFTER modal shown) ───
+        var editProgrammeOverviewQuill, editProgrammeObjectivesQuill, editLearningOutcomesQuill, editCareerOpportunitiesQuill, editEmploymentSectorsQuill;
+
+        $('#edit-academic-course-modal').on('shown.bs.modal', function() {
+            if (!editProgrammeOverviewQuill) {
+                editProgrammeOverviewQuill = new Quill('#edit-programme-overview-editor', {
+                    theme: 'snow',
+                    placeholder: 'Enter programme overview...',
+                    modules: { toolbar: [ [{ 'header': [1, 2, 3, false] }], ['bold', 'italic', 'underline', 'strike'], [{ 'color': [] }, { 'background': [] }], [{ 'align': [] }], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['link', 'clean'] ] }
+                });
+                editProgrammeObjectivesQuill = new Quill('#edit-programme-objectives-editor', {
+                    theme: 'snow',
+                    placeholder: 'Enter programme objectives...',
+                    modules: { toolbar: [ [{ 'header': [1, 2, 3, false] }], ['bold', 'italic', 'underline', 'strike'], [{ 'color': [] }, { 'background': [] }], [{ 'align': [] }], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['link', 'clean'] ] }
+                });
+                editLearningOutcomesQuill = new Quill('#edit-learning-outcomes-editor', {
+                    theme: 'snow',
+                    placeholder: 'Enter learning outcomes...',
+                    modules: { toolbar: [ [{ 'header': [1, 2, 3, false] }], ['bold', 'italic', 'underline', 'strike'], [{ 'color': [] }, { 'background': [] }], [{ 'align': [] }], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['link', 'clean'] ] }
+                });
+                editCareerOpportunitiesQuill = new Quill('#edit-career-opportunities-editor', {
+                    theme: 'snow',
+                    placeholder: 'Enter career opportunities...',
+                    modules: { toolbar: [ [{ 'header': [1, 2, 3, false] }], ['bold', 'italic', 'underline', 'strike'], [{ 'color': [] }, { 'background': [] }], [{ 'align': [] }], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['link', 'clean'] ] }
+                });
+                editEmploymentSectorsQuill = new Quill('#edit-employment-sectors-editor', {
+                    theme: 'snow',
+                    placeholder: 'Enter employment sectors...',
+                    modules: { toolbar: [ [{ 'header': [1, 2, 3, false] }], ['bold', 'italic', 'underline', 'strike'], [{ 'color': [] }, { 'background': [] }], [{ 'align': [] }], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['link', 'clean'] ] }
+                });
+            }
+            // Populate Quill editors from stored button data
+            var storedBtn = $(this).data('currentCourseBtn');
+            if (storedBtn) {
+                editProgrammeOverviewQuill.root.innerHTML = decodeURIComponent(storedBtn.data('programme-overview') || '');
+                editProgrammeObjectivesQuill.root.innerHTML = decodeURIComponent(storedBtn.data('programme-objectives') || '');
+                editLearningOutcomesQuill.root.innerHTML = decodeURIComponent(storedBtn.data('learning-outcomes') || '');
+                editCareerOpportunitiesQuill.root.innerHTML = decodeURIComponent(storedBtn.data('career-opportunities') || '');
+                editEmploymentSectorsQuill.root.innerHTML = decodeURIComponent(storedBtn.data('employment-sectors') || '');
+            }
+        });
+
         $(document).on('click', '.update-academic-course', function() {
             let btn = $(this);
             let id            = btn.data('id');
@@ -4944,10 +5311,25 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             form.find('#academic-registration-fees').val(registrationfee);
             form.find('#academic-semoryearly-fees').val(semyearlyfee);
             form.find('#academic-total-fees').val(totalfee);
+
+            // Store the button reference for use after modal is shown
+            $('#edit-academic-course-modal').data('currentCourseBtn', btn);
         });
+
+        // Track current page for course view pagination
+        let currentCoursePage = 1;
 
         $(document).on('submit', '#update-academic-course-form', function(e) {
             e.preventDefault();
+            // Sync Quill editors to hidden fields before serializing
+            if (editProgrammeOverviewQuill) {
+                $('#edit-programme-overview').val(editProgrammeOverviewQuill.root.innerHTML);
+                $('#edit-programme-objectives').val(editProgrammeObjectivesQuill.root.innerHTML);
+                $('#edit-learning-outcomes').val(editLearningOutcomesQuill.root.innerHTML);
+                $('#edit-career-opportunities').val(editCareerOpportunitiesQuill.root.innerHTML);
+                $('#edit-employment-sectors').val(editEmploymentSectorsQuill.root.innerHTML);
+            }
+
             $.ajax({
                 url: "{{ route('update-academic-course') }}",
                 method: 'PATCH',
@@ -4955,7 +5337,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 success: function(response) {
                     if (response.status == 200) {
                         $('#edit-academic-course-modal').modal('hide');
-                        $('.department-choose-for-course-view').trigger('change');
+                        // Stay on same page instead of resetting to page 1
+                        loadCoursesForPage(lastSelectedDept, currentCoursePage);
                     }
                 },
                 error: function(xhr) {
@@ -4995,6 +5378,11 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             var fee = btn.data('fee');
             var logo = btn.data('logo');
             var instId = btn.data('id');
+            var headName = btn.data('head-name');
+            var headPosition = btn.data('head-position');
+            var headAadhaar = btn.data('head-aadhaar');
+            var headPan = btn.data('head-pan');
+            var headPic = btn.data('head-pic');
 
             $('#view-inst-name').text(name || '—');
             $('#view-inst-code').text(code || '—');
@@ -5007,6 +5395,31 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $('#view-inst-end').text(toDDMMYYYY(end));
             $('#view-inst-years').text(years !== '—' ? years + ' Year(s)' : '—');
             $('#view-inst-fee').text(fee || '—');
+
+            // Head details
+            $('#view-head-name').text(headName !== '—' ? headName : '—');
+            $('#view-head-position').text(headPosition !== '—' ? headPosition : '—');
+            if (headAadhaar && headAadhaar !== '—') {
+                $('#view-head-aadhaar-link').attr('href', headAadhaar).show();
+                $('#view-no-head-aadhaar').hide();
+            } else {
+                $('#view-head-aadhaar-link').hide();
+                $('#view-no-head-aadhaar').show();
+            }
+            if (headPan && headPan !== '—') {
+                $('#view-head-pan-link').attr('href', headPan).show();
+                $('#view-no-head-pan').hide();
+            } else {
+                $('#view-head-pan-link').hide();
+                $('#view-no-head-pan').show();
+            }
+            if (headPic && headPic !== '—') {
+                $('#view-head-pic').attr('src', headPic).show();
+                $('#view-no-head-pic').hide();
+            } else {
+                $('#view-head-pic').hide();
+                $('#view-no-head-pic').css('display', 'flex').show();
+            }
 
             // Status badge
             var badge = $('#view-inst-status-badge');
@@ -5546,8 +5959,9 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         });
 
         window.refreshBatchSessionOptions = function() {
+            const course = $('#batch-course').val();
             $('#batch-session').html('<option value="">Loading sessions...</option>');
-            $.get("{{ route('academics-fetch-sessions') }}", function(data) {
+            $.get("{{ route('academics-fetch-sessions') }}", { course: course }, function(data) {
                 if (!Array.isArray(data)) {
                     $('#batch-session').html('<option value="">No sessions available</option>');
                     return;
@@ -5559,7 +5973,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 });
 
                 if (options === '<option value="">Choose Session</option>') {
-                    options = '<option value="">No active sessions available</option>';
+                    options = '<option value="">All sessions added for this course</option>';
                 }
                 $('#batch-session').html(options);
             }).fail(function() {
@@ -5643,16 +6057,17 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             });
         });
 
-        $(document).on('click', '.edit-session-btn', function() {
-            const $btn = $(this);
-            $('#edit-session-id').val($btn.data('id'));
-            $('#edit-session-name').val($btn.data('name'));
-            $('#edit-session-start-date').val(formatDateForDisplay($btn.data('start')));
-            $('#edit-session-end-date').val(formatDateForDisplay($btn.data('end')));
-            $('#edit-session-status').val($btn.data('status'));
-            $('.edit-session-modal-result').html('');
-            new bootstrap.Modal(document.getElementById('edit-session-modal')).show();
-        });
+$(document).on('click', '.edit-session-btn', function() {
+    const $btn = $(this);
+    $('#edit-session-id').val($btn.data('id'));
+    $('#edit-session-name').val($btn.data('name'));
+    $('#edit-session-start-date').val(formatDateForDisplay($btn.data('start')));
+    $('#edit-session-end-date').val(formatDateForDisplay($btn.data('end')));
+    $('#edit-session-status').val($btn.data('status'));
+    $('#edit-session-student-type').val($btn.data('student-type') || 'new_student');
+    $('.edit-session-modal-result').html('');
+    new bootstrap.Modal(document.getElementById('edit-session-modal')).show();
+});
 
         $(document).on('click', '#edit-session-save-btn', function() {
             const id = $('#edit-session-id').val();
@@ -5669,6 +6084,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-2"></i>Saving...');
 
+            const studentType = $('#edit-session-student-type').val();
             $.ajax({
                 url: "{{ route('academics-update-session', ['id' => '__ID__']) }}".replace('__ID__', id),
                 method: 'PATCH',
@@ -5677,7 +6093,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     'session-name': name,
                     'session-start-date': startDate,
                     'session-end-date': endDate,
-                    'session-status': status
+                    'session-status': status,
+                    'session-student-type': studentType
                 },
                 success: function(response) {
                     btn.prop('disabled', false).html('<i class="bi bi-save me-2"></i>Save Changes');
@@ -5700,11 +6117,12 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         // Index fetch functions
         function fetchSessionIndex() {
             $.get("{{ route('academics-fetch-sessions') }}", function(data) {
-                if (!data.length) { $('#session-index-tbody').html('<tr><td colspan="7" class="text-center fze main-font">No records found</td></tr>'); return; }
+                if (!data.length) { $('#session-index-tbody').html('<tr><td colspan="8" class="text-center fze main-font">No records found</td></tr>'); return; }
                 $('#session-index-tbody').html(data.map((item, i) => `
                     <tr id="session-row-${item.id}">
                         <td class="text-center fze">${i+1}</td>
                         <td class="fze">${item.session_name}</td>
+                        <td class="fze text-capitalize">${item.student_type === 'old_student' ? 'Old Student' : 'New Student'}</td>
                         <td class="fze">${formatDateForDisplay(item.start_date)}</td>
                         <td class="fze">${formatDateForDisplay(item.end_date)}</td>
                         <td class="fze text-center"><span class="badge ${item.status === 'active' ? 'bg-success' : 'bg-secondary'}">${item.status.charAt(0).toUpperCase() + item.status.slice(1)}</span></td>
@@ -5712,6 +6130,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                             <button class="btn btn-sm btn-outline-primary fze me-2 edit-session-btn" type="button"
                                     data-id="${item.id}"
                                     data-name="${item.session_name}"
+                                    data-student-type="${item.student_type || 'new_student'}"
                                     data-start="${item.start_date}"
                                     data-end="${item.end_date}"
                                     data-status="${item.status}">
@@ -5801,28 +6220,80 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         // ─── OCCUPIED / SEAT MANAGEMENT ──────────────────────────────────────
 
         // Department → load courses
-        $(document).on('change', '#occupied-department', function() {
-            const dept = $(this).val();
-            const $c = $('#occupied-course');
-            $c.html('<option value="">Choose Course</option>');
-            $('.seat-availability-msg').text('');
-            if (!dept) return;
-            $.ajax({
-                url: "{{ route('fetchcourse-by-department') }}",
-                method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept },
-                success: function(r) {
-                    if (r.status == 200) {
-                        $.each(r.data, function(_, v) {
-                            $c.append(`<option value="${v.academic_course_name}">${v.academic_course_name}</option>`);
-                        });
-                    }
-                }
-            });
+$(document).on('change', '#occupied-department', function() {
+    const dept = $(this).val();
+    const $c = $('#occupied-course');
+    $c.html('<option value="">Choose Course</option>');
+    $('#occupied-session').html('<option value="">Choose Department & Course First</option>');
+    $('#occupied-year').html('<option value="">Select Session First</option>');
+    $('.seat-availability-msg').text('');
+    if (!dept) return;
+    $.ajax({
+        url: "{{ route('fetchcourse-by-department') }}",
+        method: 'POST',
+        data: { _token: '{{ csrf_token() }}', department: dept },
+        success: function(r) {
+            if (r.status == 200) {
+                $.each(r.data, function(_, v) {
+                    $c.append(`<option value="${v.academic_course_name}">${v.academic_course_name}</option>`);
+                });
+            }
+}
+});
+});
+
+// When course changes, load available sessions (filtering out already-configured ones)
+$(document).on('change', '#occupied-course', function() {
+    const course = $(this).val();
+    const $s = $('#occupied-session');
+    $s.html('<option value="">Loading sessions...</option>');
+    $('#occupied-year').html('<option value="">Select Session First</option>');
+    $('.seat-availability-msg').text('');
+    if (!course) {
+        $s.html('<option value="">Choose Department & Course First</option>');
+        return;
+    }
+    $.get("{{ route('academics-fetch-sessions') }}", { course: course, source: 'occupied' }, function(data) {
+        if (!Array.isArray(data) || data.length === 0) {
+            $s.html('<option value="">All sessions added for this course</option>');
+            return;
+        }
+        var opts = '<option value="">Choose Session</option>';
+        data.forEach(function(s) {
+            if (s.status === 'active') {
+                opts += '<option value="' + s.session_name + '">' + s.session_name + '</option>';
+            }
         });
+        if (opts === '<option value="">Choose Session</option>') {
+            opts = '<option value="">All sessions added for this course</option>';
+        }
+        $s.html(opts);
+    }).fail(function() {
+        $s.html('<option value="">Unable to load sessions</option>');
+    });
+});
 
         // Course/session/month change → show live seat availability
-        $(document).on('change', '#occupied-course, #occupied-session, #occupied-month', function() {
+        // Populate year dropdown when session changes
+$(document).on('change', '#occupied-session', function() {
+    const session = $(this).val();
+    var yrHtml = '<option value="">Choose Year</option>';
+    if (session) {
+        var parts = session.split('-');
+        parts.forEach(function(p) {
+            p = p.trim();
+            if (/^\d{4}$/.test(p)) {
+                yrHtml += '<option value="' + p + '">' + p + '</option>';
+            }
+        });
+    }
+    if (yrHtml === '<option value="">Choose Year</option>') {
+        yrHtml = '<option value="">Select Session First</option>';
+    }
+    $('#occupied-year').html(yrHtml);
+});
+
+$(document).on('change', '#occupied-course, #occupied-session, #occupied-month', function() {
             const course   = $('#occupied-course').val();
             const session  = $('#occupied-session').val();
             const month    = $('#occupied-month').val();
@@ -5853,7 +6324,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     if (r.status === 'success') {
                         $result.html(`<div class="alert alert-success alert-dismissible fade show fze"><strong>${r.message}</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>`);
                         $('#academics-occupied-form')[0].reset();
-                        $('#occupied-course').html('<option value="">Choose Department First</option>');
+                $('#occupied-course').html('<option value="">Choose Department First</option>');
+                $('#occupied-year').html('<option value="">Select Session First</option>');
                         $('.seat-availability-msg').text('');
                         loadOccupiedTable();
                         setTimeout(() => $result.find('.alert').alert('close'), 3000);
@@ -5878,22 +6350,22 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         function loadOccupiedTable() {
             const dept    = $('#occupied-department-filter').val();
             const session = $('#occupied-session-filter').val();
-            $('#occupied-table-body').html('<tr><td colspan="10" class="text-center fze py-3">Loading...</td></tr>');
+            $('#occupied-table-body').html('<tr><td colspan="6" class="text-center fze py-3">Loading...</td></tr>');
             $.get("{{ route('academics-fetch-occupied') }}", { department: dept, session: session }, function(r) {
-                if (r.status == 200 && r.data.length) {
-                    const rows = r.data.map((item, i) => {
-                        const statusBadge = item.is_full
+                if (r.status == 200 && r.data.length) {function occupiedCap(str) { return str ? str.charAt(0).toUpperCase() + str.slice(1) : '-'; }
+const rows = r.data.map((item, i) => {
+    const statusBadge = item.is_full
                             ? '<span class="badge bg-danger fze">Full</span>'
                             : (item.available <= Math.ceil(item.total_seats * 0.1)
                                 ? '<span class="badge bg-warning text-dark fze">Almost Full</span>'
                                 : '<span class="badge bg-success fze">Available</span>');
                         return `
                             <tr>
-                                <td class="text-center fze">${i + 1}</td>
-                                <td class="text-capitalize fze">${item.department}</td>
-                                <td class="text-capitalize fze">${item.course}</td>
-                                <td class="text-center fze">${item.session}</td>
-                                <td class="text-center fze">${item.month}</td>
+                                <td class="text-center fze">${i + 1}</td>            <td class="text-capitalize fze">${occupiedCap(item.department)}</td>
+            <td class="text-capitalize fze">${occupiedCap(item.course)}</td>
+            <td class="text-center fze">${item.session}</td>
+            <td class="text-center fze">${item.year || '-'}</td>
+            <td class="text-center fze">${item.month}</td>
                                 <td class="text-center fze fw-bold">${item.total_seats}</td>
                                 <td class="text-center fze">${item.occupied}</td>
                                 <td class="text-center fze fw-bold ${item.is_full ? 'text-danger' : 'text-success'}">${item.available}</td>
@@ -5912,10 +6384,10 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     }).join('');
                     $('#occupied-table-body').html(rows);
                 } else {
-                    $('#occupied-table-body').html('<tr><td colspan="10" class="text-center fze main-font py-3">No seat configurations found.</td></tr>');
+                    $('#occupied-table-body').html('<tr><td colspan="6" class="text-center fze main-font py-3">No seat configurations found.</td></tr>');
                 }
             }).fail(function() {
-                $('#occupied-table-body').html('<tr><td colspan="10" class="text-center fze text-danger py-3">Failed to load data.</td></tr>');
+                $('#occupied-table-body').html('<tr><td colspan="6" class="text-center fze text-danger py-3">Failed to load data.</td></tr>');
             });
         }
 
@@ -6540,7 +7012,7 @@ function dsFormatDisplay(dateStr) {
         function ehLoadAllRecords() {
             $.get("{{ route('exam-held-fetch') }}", { all: true }, function(r) {
                 if (r.status !== 200 || !r.records || !r.records.length) {
-                    $('#eh-saved-tbody').html('<tr><td colspan="10" class="text-center fze text-muted py-3">No saved records.</td></tr>');
+                    $('#eh-saved-tbody').html('<tr><td colspan="6" class="text-center fze text-muted py-3">No saved records.</td></tr>');
                     return;
                 }
                 let rows = '';
@@ -6563,7 +7035,7 @@ function dsFormatDisplay(dateStr) {
                 });
                 $('#eh-saved-tbody').html(rows);
             }).fail(function() {
-                $('#eh-saved-tbody').html('<tr><td colspan="10" class="text-center fze text-danger py-3">Failed to load records.</td></tr>');
+                $('#eh-saved-tbody').html('<tr><td colspan="6" class="text-center fze text-danger py-3">Failed to load records.</td></tr>');
             });
         }
 
@@ -6663,7 +7135,7 @@ function dsFormatDisplay(dateStr) {
             const fp = { department: dept, course: course, session: session };
             $.get("{{ route('exam-held-fetch') }}", fp, function(r) {
                 if (r.status !== 200 || !r.records || !r.records.length) {
-                    $('#eh-view-tbody').html('<tr><td colspan="10" class="text-center fze text-muted py-4">No saved records found.</td></tr>');
+                    $('#eh-view-tbody').html('<tr><td colspan="6" class="text-center fze text-muted py-4">No saved records found.</td></tr>');
                     $('#eh-view-section').show(); return;
                 }
                 let rows = '';
@@ -6684,7 +7156,7 @@ function dsFormatDisplay(dateStr) {
                 $('#eh-view-section').show();
                 document.getElementById('eh-view-section').scrollIntoView({ behavior: 'smooth' });
             }).fail(function() {
-                $('#eh-view-tbody').html('<tr><td colspan="10" class="text-center fze text-danger py-4">Failed to load records.</td></tr>');
+                $('#eh-view-tbody').html('<tr><td colspan="6" class="text-center fze text-danger py-4">Failed to load records.</td></tr>');
                 $('#eh-view-section').show();
             });
         });
@@ -7026,18 +7498,12 @@ function dsFormatDisplay(dateStr) {
         }
 
         function getQualificationLevel(value) {
-            const eligibilityMap = {
-                '10th Pass Or Equivalent': 1,
-                '12th Any Stream': 2,
-                '12th (Science)': 2,
-                'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS': 3,
-                'All medical graduates and professionals': 3,
-            };
-            return eligibilityMap[value] || 0;
+            return (typeof eligibilityLevels !== 'undefined' && eligibilityLevels[value]) ? eligibilityLevels[value] : 0;
         }
 
         function updateAdminAcademicFields() {
             const lastQualification = $('#admin-last-qualification').val();
+            const level = (typeof eligibilityLevels !== 'undefined' && eligibilityLevels[lastQualification]) ? eligibilityLevels[lastQualification] : 0;
             const $tenth = $('.class-tenthdetails-form');
             const $twelfth = $('.class-twelvethdetails-form');
             const $diploma = $('.professional-course-form');
@@ -7046,16 +7512,9 @@ function dsFormatDisplay(dateStr) {
             $twelfth.hide().find('input').prop('required', false);
             $diploma.hide().find('input').prop('required', false);
 
-            if (lastQualification === '10th Pass Or Equivalent') {
-                $tenth.show().find('input').prop('required', true);
-            } else if (lastQualification === '12th Any Stream' || lastQualification === '12th (Science)') {
-                $tenth.show().find('input').prop('required', true);
-                $twelfth.show().find('input').prop('required', true);
-            } else if (lastQualification === 'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS' || lastQualification === 'All medical graduates and professionals') {
-                $tenth.show().find('input').prop('required', true);
-                $twelfth.show().find('input').prop('required', true);
-                $diploma.show().find('input').prop('required', true);
-            }
+            if (level >= 1) $tenth.show().find('input').prop('required', true);
+            if (level === 2 || level === 3) $twelfth.show().find('input').prop('required', true);
+            if (level >= 3) $diploma.show().find('input').prop('required', true);
         }
 
         function validateAdminAcademicEligibility(lastQualification, courseEligibility) {
@@ -7219,8 +7678,14 @@ function dsFormatDisplay(dateStr) {
                             html += `<td class="fze">${batch.session}</td>`;
                             html += `<td class="fze">${batch.batch_type || '-'}</td>`;
                             html += `<td class="fze">${batch.batch_months}</td>`;
-                            html += `<td class="text-center"><span class="badge bg-success">${batch.status}</span></td>`;
+                            const statusLabel = batch.status === 'active' ? 'Active' : 'Inactive';
+                            const statusBadgeClass = batch.status === 'active' ? 'bg-success' : 'bg-danger';
+                            const toggleBtnClass = batch.status === 'active' ? 'btn-success' : 'btn-danger';
+                            html += `<td class="text-center"><span class="badge ${statusBadgeClass}">${statusLabel}</span></td>`;
                             html += `<td class="text-center">
+                                <button class="btn btn-sm ${toggleBtnClass} me-1 shadow-none fze batch-toggle-status" data-course="${batch.course}" data-session="${batch.session}" title="Click to toggle status">
+                                    <i class="bi bi-toggle-on"></i>
+                                </button>
                                 <button class="btn btn-sm btn-primary me-1 edit-batch-btn" data-course="${batch.course}" data-session="${batch.session}" data-department="${batch.department}" data-months="${batch.batch_months}">
                                     <i class="bi bi-pencil-square"></i>
                                 </button>
@@ -7249,6 +7714,32 @@ function dsFormatDisplay(dateStr) {
                                     }
                                 });
                             }
+                        });
+
+                        $('.batch-toggle-status').on('click', function() {
+                            const course = $(this).data('course');
+                            const session = $(this).data('session');
+                            const btn = $(this);
+                            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+                            $.ajax({
+                                url: '/academics/batches/toggle-status',
+                                type: 'PATCH',
+                                data: {
+                                    _token: '{{ csrf_token() }}',
+                                    course: course,
+                                    session: session
+                                },
+                                success: function(response) {
+                                    if (response.success) {
+                                        loadBatchScheduleTable();
+                                    }
+                                },
+                                error: function(xhr) {
+                                    btn.prop('disabled', false);
+                                    const msg = xhr.responseJSON?.message || 'Error toggling status';
+                                    alert(msg);
+                                }
+                            });
                         });
                     } else {
                         $('#batch-schedule-tbody').html('<tr><td colspan="8" class="text-center fze main-font">No records found</td></tr>');

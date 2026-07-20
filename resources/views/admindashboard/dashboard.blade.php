@@ -916,11 +916,11 @@
                                                                                 <label for="admin-last-qualification" class="form-label fze main-font text-capitalize">Last Qualification</label>
                                                                                 <select id="admin-last-qualification" name="admin-last-qualification" class="form-select shadow-none main-font fze">
                                                                                     <option value="" class="main-font fze text-capitalize">Choose Your Last Qualification</option>
-                                                                                    <option value="10th Pass Or Equivalent" class="main-font fze">10th Pass Or Equivalent</option>
-                                                                                    <option value="12th Any Stream" class="main-font fze">12th Any Stream</option>
-                                                                                    <option value="12th (Science)" class="main-font fze">12th (Science)</option>
-                                                                                    <option value="MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS" class="main-font fze">MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS</option>
-                                                                                    <option value="All medical graduates and professionals" class="main-font fze">All medical graduates and professionals</option>
+                                                                                    @forelse(\App\Models\Eligibility::orderBy('name')->get() as $eligibility)
+                                                                                    <option value="{{ $eligibility->name }}" class="main-font fze">{{ $eligibility->name }}</option>
+                                                                                    @empty
+                                                                                    <option value="" class="main-font fze">No eligibility found</option>
+                                                                                    @endforelse
                                                                                 </select>
                                                                             </div>
                                                                             <div class="col-md-6 ps-1">
@@ -1195,13 +1195,19 @@
                                                             <input type="text" class="form-control shadow-none fze main-font datepicker" name="session-end-date" placeholder="dd/mm/yyyy">
                                                         </div>
                                                         <div class="col-md-6 mb-3">
-                                                            <label class="form-label fze main-font text-capitalize">status</label>
-                                                            <select class="form-select shadow-none fze main-font" name="session-status">
-                                                                <option value="active">Active</option>
-                                                                <option value="inactive">Inactive</option>
-                                                            </select>
-                                                        </div>
-                                                    </div>
+                                                            <label class="form-label fze main-font text-capitalize">status</label>            <select class="form-select shadow-none fze main-font" name="session-status">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label fze main-font text-capitalize">student type</label>
+            <select class="form-select shadow-none fze main-font" name="session-student-type">
+                <option value="new_student">New Student</option>
+                <option value="old_student">Old Student</option>
+            </select>
+        </div>
+    </div>
                                                     <button type="submit" class="btn web-btn-2 px-3 py-2 fze" id="session-form-submit">Save Session</button>
                                                     <button type="button" class="btn btn-outline-secondary px-3 py-2 fze d-none" id="session-form-cancel">Cancel</button>
                                                 </form>
@@ -1251,26 +1257,28 @@
                                                                 <option value="">Choose Department First</option>
                                                             </select>
                                                             <small class="seat-availability-msg fze mt-1 d-block fw-bold"></small>
-                                                        </div>
-                                                        <div class="col-md-4 mb-3">
-                                                            <label class="form-label fze main-font text-capitalize">session</label>
-                                                            <select class="form-select shadow-none fze main-font" id="occupied-session" name="session">
-                                                                <option value="">Choose Session</option>
-                                                                @foreach(\App\Models\AcademicSession::where('status','active')->get() as $session)
-                                                                <option value="{{ $session->session_name }}">{{ $session->session_name }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                        </div>
-                                                        <div class="col-md-4 mb-3">
-                                                            <label class="form-label fze main-font text-capitalize">month</label>
-                                                            <select class="form-select shadow-none fze main-font" name="month" id="occupied-month">
-                                                                <option value="">Choose Month</option>
-                                                            </select>
-                                                        </div>
-                                                        <div class="col-md-4 mb-3">
-                                                            <label class="form-label fze main-font text-capitalize">total seats</label>
-                                                            <input type="number" class="form-control shadow-none fze main-font" name="total_seat" id="occupied-total-seat" placeholder="e.g. 60" min="1">
-                                                        </div>
+                                                        </div>    <div class="col-md-4 mb-3">
+        <label class="form-label fze main-font text-capitalize">session</label>
+        <select class="form-select shadow-none fze main-font" id="occupied-session" name="session">
+            <option value="">Choose Department & Course First</option>
+        </select>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label class="form-label fze main-font text-capitalize">year</label>
+        <select class="form-select shadow-none fze main-font" id="occupied-year" name="year">
+            <option value="">Select Session First</option>
+        </select>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label class="form-label fze main-font text-capitalize">month</label>
+        <select class="form-select shadow-none fze main-font" name="month" id="occupied-month">
+            <option value="">Choose Month</option>
+        </select>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label class="form-label fze main-font text-capitalize">total seats</label>
+        <input type="number" class="form-control shadow-none fze main-font" name="total_seat" id="occupied-total-seat" placeholder="e.g. 60" min="1">
+    </div>
                                                     </div>
                                                     <button type="submit" class="btn btn-success px-4 py-2 fze shadow-none border-0">
                                                         <i class="bi bi-save me-1"></i> Save Seat Config
@@ -1309,18 +1317,18 @@
                                                             <tr>
                                                                 <th class="fze text-center" style="color:#7a0202">#</th>
                                                                 <th class="fze text-capitalize" style="color:#7a0202">department</th>
-                                                                <th class="fze text-capitalize" style="color:#7a0202">course</th>
-                                                                <th class="fze text-capitalize" style="color:#7a0202">session</th>
-                                                                <th class="fze text-capitalize" style="color:#7a0202">month</th>
-                                                                <th class="fze text-center" style="color:#7a0202">total seats</th>
-                                                                <th class="fze text-center" style="color:#7a0202">occupied</th>
-                                                                <th class="fze text-center" style="color:#7a0202">available</th>
-                                                                <th class="fze text-center" style="color:#7a0202">status</th>
-                                                                <th class="fze text-center" style="color:#7a0202">action</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody id="occupied-table-body">
-                                                            <tr><td colspan="10" class="text-center fze main-font py-3">Select filters to view data</td></tr>
+                                                                <th class="fze text-capitalize" style="color:#7a0202">course</th>        <th class="fze text-capitalize" style="color:#7a0202">session</th>
+        <th class="fze text-capitalize" style="color:#7a0202">year</th>
+        <th class="fze text-capitalize" style="color:#7a0202">month</th>
+        <th class="fze text-center" style="color:#7a0202">total seats</th>
+        <th class="fze text-center" style="color:#7a0202">occupied</th>
+        <th class="fze text-center" style="color:#7a0202">available</th>
+        <th class="fze text-center" style="color:#7a0202">status</th>
+        <th class="fze text-center" style="color:#7a0202">action</th>
+    </tr>
+</thead>
+<tbody id="occupied-table-body">
+    <tr><td colspan="11" class="text-center fze main-font py-3">Select filters to view data</td></tr>
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -1432,6 +1440,8 @@
                                     <x-online-application :online-application="$onlineApplications" />
                                     <x-courses-add :department-view="$allDepartments" :course-view="$courseView" />
                                     <x-department-add :department-view="$allDepartments" />
+                                    <x-add-eligibility />
+                                    <x-view-eligibility />
                                     <x-add-syllabus :department-view="$allDepartments" />
                                     <x-datesheet :department-view="$allDepartments" />
                                     <x-exam-held :department-view="$allDepartments" />

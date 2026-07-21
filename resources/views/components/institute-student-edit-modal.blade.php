@@ -177,11 +177,11 @@
                                 <label class="form-label fze main-font text-capitalize">last qualification</label>
                                 <select class="form-select shadow-none fze main-font" id="inst-edit-last-qualification" name="edit-last-qualification">
                                     <option value="">Choose Your Last Qualification</option>
-                                    <option value="10th Pass Or Equivalent">10th Pass Or Equivalent</option>
-                                    <option value="12th Any Stream">12th Any Stream</option>
-                                    <option value="12th (Science)">12th (Science)</option>
-                                    <option value="MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS">MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS</option>
-                                    <option value="All medical graduates and professionals">All medical graduates and professionals</option>
+                                    @forelse(\App\Models\Eligibility::orderBy('name')->get() as $eligibility)
+                                    <option value="{{ $eligibility->name }}">{{ $eligibility->name }}</option>
+                                    @empty
+                                    <option value="">No eligibility found</option>
+                                    @endforelse
                                 </select>
                             </div>
                             <div class="col-md-6">

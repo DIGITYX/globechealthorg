@@ -198,6 +198,44 @@
     </div>
   </div>
 </div>
+<div class="modal fade" id="edit-eligibility" tabindex="-1" aria-labelledby="edit-eligibilityLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5 text-capitalize main-font" id="edit-eligibilityLabel">edit eligibility</h1>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-eligibility-form">
+          @csrf
+          <div class="result-eligibility-edit mb-2"></div>
+          <input type="hidden" name="id" id="eligibility-id">
+          <div class="mb-3">
+            <label for="eligibility-edit-name" class="form-label text-capitalize main-font fze">eligibility name</label>
+            <input type="text" class="form-control shadow-none fze main-font" id="eligibility-edit-name" name="name">
+          </div>
+          <div class="mb-3">
+            <label for="eligibility-edit-duration" class="form-label text-capitalize main-font fze">duration <small class="text-muted">(optional)</small></label>
+            <input type="text" class="form-control shadow-none fze main-font" id="eligibility-edit-duration" name="duration" placeholder="e.g. 2 Years">
+          </div>
+          <div class="mb-3">
+            <label for="eligibility-edit-level" class="form-label text-capitalize main-font fze">qualification level <small class="text-danger">*</small></label>
+            <select class="form-select shadow-none main-font fze" id="eligibility-edit-level" name="qualification_level" required>
+              <option value="">Choose Level</option>
+              <option value="1">Level 1 — 10th Only</option>
+              <option value="2">Level 2 — 10th + 12th</option>
+              <option value="3">Level 3 — 10th + 12th + Diploma/Graduate</option>
+              <option value="4">Level 4 — 10th + Diploma (skip 12th)</option>
+            </select>
+            <small class="text-muted fze">Determines which academic fields appear in admission forms.</small>
+          </div>
+          <button type="submit" class="btn btn-success shadow-none border-0 px-4 py-2 fze">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal fade" id="edit-department" tabindex="-1" aria-labelledby="edit-departmentLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
@@ -225,7 +263,7 @@
   </div>
 </div>
 <div class="modal fade" id="edit-academic-course-modal" tabindex="-1" aria-labelledby="edit-academic-course-modalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-centered rounded">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable rounded">
     <div class="modal-content">
       <div class="modal-header">
         <h1 class="modal-title fs-5 main-font" id="edit-academic-course-modal">Edit Course</h1>
@@ -260,12 +298,12 @@
           <div class="mb-3">
             <label for="choose-eligibility" class="form-label main-font fze text-capitalize">eligibility</label>
             <select class="form-select shadow-none text-capitalize main-font fze" id="choose-eligibility" name="choose-eligibility">
-              <option class="text-capitalize main-font fze">Choose Eligibility</option>
-              <option value="10th Pass Or Equivalent" class="text-capitalize main-font fze">10th Pass Or Equivalent</option>
-              <option value="12th Any Stream" class="text-capitalize main-font fze">12th Any Stream</option>
-              <option value="12th (Science)" class="text-capitalize main-font fze">12th (Science)</option>
-              <option value="MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS" class="text-capitalize main-font fze">MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS</option>
-              <option value="All medical graduates and professionals" class="text-capitalize main-font fze">All medical graduates and professionals</option>
+              <option class="text-capitalize main-font fze" value="">Choose Eligibility</option>
+              @forelse(\App\Models\Eligibility::orderBy('name')->get() as $eligibility)
+              <option value="{{ $eligibility->name }}" class="text-capitalize main-font fze">{{ $eligibility->name }}</option>
+              @empty
+              <option value="" class="text-capitalize main-font fze">No eligibility added</option>
+              @endforelse
             </select>
           </div>
           <div class="mb-3">
@@ -324,6 +362,35 @@
               <input type="text" class="form-control main-font fze shadow-none" id="academic-total-fees" name="academic-total-fees" readonly>
             </div>
           </div>
+
+          {{-- Programme Details --}}
+          <hr class="my-4">
+          <h5 class="main-font fw-bold mb-3" style="color:#7a0202;">Programme Details</h5>
+          <div class="mb-3">
+            <label class="form-label main-font fze text-capitalize">Programme Overview</label>
+            <div id="edit-programme-overview-editor" style="min-height:120px;background:#fff;"></div>
+            <input type="hidden" id="edit-programme-overview" name="programme_overview">
+          </div>
+          <div class="mb-3">
+            <label class="form-label main-font fze text-capitalize">Programme Objectives</label>
+            <div id="edit-programme-objectives-editor" style="min-height:120px;background:#fff;"></div>
+            <input type="hidden" id="edit-programme-objectives" name="programme_objectives">
+          </div>
+          <div class="mb-3">
+            <label class="form-label main-font fze text-capitalize">Learning Outcomes</label>
+            <div id="edit-learning-outcomes-editor" style="min-height:120px;background:#fff;"></div>
+            <input type="hidden" id="edit-learning-outcomes" name="learning_outcomes">
+          </div>
+          <div class="mb-3">
+            <label class="form-label main-font fze text-capitalize">Career Opportunities</label>
+            <div id="edit-career-opportunities-editor" style="min-height:120px;background:#fff;"></div>
+            <input type="hidden" id="edit-career-opportunities" name="career_opportunities">
+          </div>
+          <div class="mb-3">
+            <label class="form-label main-font fze text-capitalize">Employment Sectors</label>
+            <div id="edit-employment-sectors-editor" style="min-height:120px;background:#fff;"></div>
+            <input type="hidden" id="edit-employment-sectors" name="employment_sectors">
+          </div>
           <button type="submit" class="btn btn-success fze px-4 py-2 mt-3">Submit</button>
         </form>
       </div>
@@ -331,7 +398,7 @@
   </div>
 </div>
 <div class="modal fade" id="edit-syllabus" tabindex="-1" aria-labelledby="edit-syllabusLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
     <div class="modal-content">
       <div class="modal-header">
         <h1 class="modal-title fze text-capitalize main-font" id="edit-syllabusLabel">edit syllabus</h1>
@@ -342,10 +409,11 @@
         <form id="syllabus-edit-form">
           @csrf
           <input type="hidden" name="syllabus-id" id="syllabus-id">
+          <button type="submit" hidden></button>
           <div class="row">
             <div class="mb-3 col-md-6 pe-1">
               <label class="form-label text-capitalize main-font fze">department</label>
-              <select class="form-select shadow-none fze main-font text-capitalize" id="syllabus-department" name="syllabus-department">
+              <select class="form-select shadow-none fze main-font text-capitalize" id="syllabus-department" name="syllabus-department" disabled>
                 <option value="">Choose Department</option>
                 @isset($allDepartments)
                 @forelse($allDepartments as $dept)
@@ -358,45 +426,45 @@
             </div>
             <div class="mb-3 col-md-6 ps-1">
               <label class="form-label text-capitalize main-font fze">course</label>
-              <select class="form-select shadow-none fze main-font text-capitalize" id="syllabus-course" name="syllabus-course">
+              <select class="form-select shadow-none fze main-font text-capitalize bg-light" id="syllabus-course" name="syllabus-course" disabled>
                 <option value="">Choose Course</option>
               </select>
             </div>
             <div class="mb-3 col-md-6 pe-1">
               <label class="form-label text-capitalize main-font fze">year</label>
-              <select class="form-select shadow-none fze main-font text-capitalize" id="syllabus-year" name="syllabus-year">
+              <select class="form-select shadow-none fze main-font text-capitalize bg-light" id="syllabus-year" name="syllabus-year" disabled>
                 <option value="">Choose Year</option>
               </select>
             </div>
             <div class="mb-3 col-md-6 ps-1">
               <label class="form-label text-capitalize main-font fze">semester</label>
-              <select class="form-select shadow-none fze main-font text-capitalize" id="syllabus-semester" name="syllabus-semester">
+              <select class="form-select shadow-none fze main-font text-capitalize bg-light" id="syllabus-semester" name="syllabus-semester" disabled>
                 <option value="">Choose Semester</option>
               </select>
             </div>
             <div class="mb-3 col-md-12">
               <label class="form-label text-capitalize main-font fze">subject name</label>
-              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-subject" name="syllabus-subject">
+              <input type="text" class="form-control shadow-none fze main-font bg-light" id="syllabus-subject" name="syllabus-subject" readonly>
             </div>
             <div class="mb-3 col-md-12">
               <label class="form-label text-capitalize main-font fze">subject code</label>
-              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-subject-code" name="syllabus-subject-code" placeholder="Auto-generated. Edit if needed.">
+              <input type="text" class="form-control shadow-none fze main-font bg-light" id="syllabus-subject-code" name="syllabus-subject-code" placeholder="Auto-generated" readonly>
             </div>
             <div class="mb-3 col-md-6 pe-1">
               <label class="form-label text-capitalize main-font fze">theory maximum marks</label>
-              <input type="number" class="form-control shadow-none fze main-font" id="syllabus-tmmarks" name="syllabus-tmmarks">
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-tmmarks" name="syllabus-tmmarks" placeholder="e.g. 100 or Pass/Fail">
             </div>
             <div class="mb-3 col-md-6 ps-1">
               <label class="form-label text-capitalize main-font fze">theory maximum hours</label>
-              <input type="number" class="form-control shadow-none fze main-font" id="syllabus-tmhours" name="syllabus-tmhours">
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-tmhours" name="syllabus-tmhours" placeholder="e.g. 100 or As per norms">
             </div>
             <div class="mb-3 col-md-6 pe-1">
               <label class="form-label text-capitalize main-font fze">practical maximum marks</label>
-              <input type="number" class="form-control shadow-none fze main-font" id="syllabus-pmmarks" name="syllabus-pmmarks">
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-pmmarks" name="syllabus-pmmarks" placeholder="e.g. 100 or Pass/Fail">
             </div>
             <div class="mb-3 col-md-6 ps-1">
               <label class="form-label text-capitalize main-font fze">practical maximum hours</label>
-              <input type="number" class="form-control shadow-none fze main-font" id="syllabus-pmhours" name="syllabus-pmhours">
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-pmhours" name="syllabus-pmhours" placeholder="e.g. 100 or As per norms">
             </div>
             <div class="mb-3 col-md-12">
               <label class="form-label text-capitalize main-font fze">topic</label>
@@ -404,12 +472,13 @@
               <input type="hidden" id="syllabus-topic" name="syllabus-topic">
             </div>
           </div>
-          <div class="mt-3">
-            <button type="submit" class="btn btn-success px-4 py-2 fze shadow-none border-0">
-              <i class="bi bi-check-circle me-1"></i> Save Changes
-            </button>
-          </div>
         </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" form="syllabus-edit-form" class="btn btn-success px-4 py-2 fze shadow-none border-0">
+          <i class="bi bi-check-circle me-1"></i> Save Changes
+        </button>
       </div>
     </div>
   </div>
@@ -482,6 +551,13 @@
                             <select class="form-select shadow-none fze main-font" id="edit-session-status" name="edit-session-status" required>
                                 <option value="active">Active</option>
                                 <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fze main-font text-capitalize">student type</label>
+                            <select class="form-select shadow-none fze main-font" id="edit-session-student-type" name="edit-session-student-type" required>
+                                <option value="new_student">New Student</option>
+                                <option value="old_student">Old Student</option>
                             </select>
                         </div>
                         <div class="col-md-6 mb-3">

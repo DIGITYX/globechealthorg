@@ -18,11 +18,11 @@
             <label class="form-label text-capitalize main-font fze">Last Qualification</label>
             <select class="text-capitalize form-select shadow-none fze main-font" id="last-qualification" name="last-qualification">
                 <option class="text-capitalize main-font fze" value="">Choose Your Last Qualification</option>
-                <option value="10th Pass Or Equivalent" class="text-capitalize main-font fze" {{ old('last-qualification') === '10th Pass Or Equivalent' ? 'selected' : '' }}>10th Pass Or Equivalent</option>
-                <option value="12th Any Stream" class="text-capitalize main-font fze" {{ old('last-qualification') === '12th Any Stream' ? 'selected' : '' }}>12th Any Stream</option>
-                <option value="12th (Science)" class="text-capitalize main-font fze" {{ old('last-qualification') === '12th (Science)' ? 'selected' : '' }}>12th (Science)</option>
-                <option value="MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS" class="text-capitalize main-font fze" {{ old('last-qualification') === 'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS' ? 'selected' : '' }}>MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS</option>
-                <option value="All medical graduates and professionals" class="text-capitalize main-font fze" {{ old('last-qualification') === 'All medical graduates and professionals' ? 'selected' : '' }}>All medical graduates and professionals</option>
+                @forelse(\App\Models\Eligibility::orderBy('name')->get() as $eligibility)
+                <option value="{{ $eligibility->name }}" class="text-capitalize main-font fze" {{ old('last-qualification') === $eligibility->name ? 'selected' : '' }}>{{ $eligibility->name }}</option>
+                @empty
+                <option value="" class="text-capitalize main-font fze">No eligibility found</option>
+                @endforelse
             </select>
             @error('last-qualification')
             <span class="text-danger">{{ $message }}</span>
@@ -118,16 +118,10 @@
             var hasSuccess = {{ session('success') ? 'true' : 'false' }};
             var hasError = {{ session('error') ? 'true' : 'false' }};
 
-            var eligibilityMap = {
-                '10th Pass Or Equivalent': 1,
-                '12th Any Stream': 2,
-                '12th (Science)': 2,
-                'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS': 3,
-                'All medical graduates and professionals': 3,
-            };
+            var eligibilityLevels = @json(\App\Models\Eligibility::pluck('qualification_level', 'name'));
 
             function getQualificationLevel(value) {
-                return eligibilityMap[value] || 0;
+                return eligibilityLevels[value] || 0;
             }
 
             function validateAcademicEligibility() {
@@ -156,6 +150,7 @@
 
             function updateAcademicDetailsFields() {
                 var last = $('#last-qualification').val();
+                var level = eligibilityLevels[last] || 0;
                 var $tenth = $('.tenth-block');
                 var $twelfth = $('.twelfth-block');
                 var $diploma = $('.diploma-block');
@@ -164,16 +159,9 @@
                 $twelfth.hide().find('input').prop('required', false);
                 $diploma.hide().find('input').prop('required', false);
 
-                if (last === '10th Pass Or Equivalent') {
-                    $tenth.show().find('input').prop('required', true);
-                } else if (last === '12th Any Stream' || last === '12th (Science)') {
-                    $tenth.show().find('input').prop('required', true);
-                    $twelfth.show().find('input').prop('required', true);
-                } else if (last === 'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS' || last === 'All medical graduates and professionals') {
-                    $tenth.show().find('input').prop('required', true);
-                    $twelfth.show().find('input').prop('required', true);
-                    $diploma.show().find('input').prop('required', true);
-                }
+                if (level >= 1) $tenth.show().find('input').prop('required', true);
+                if (level === 2 || level === 3) $twelfth.show().find('input').prop('required', true);
+                if (level >= 3) $diploma.show().find('input').prop('required', true);
 
                 validateAcademicEligibility();
             }

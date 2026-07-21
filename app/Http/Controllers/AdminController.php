@@ -114,14 +114,14 @@ class AdminController extends Controller
         $courseView = CreateCourse::all();
         $allSessions = AcademicSession::where('status', 'active')->orderBy('session_name')->get();
 
-        // Calculate next auto-generated institute code
-        $nextInstituteCode = 'S10001';
-        $lastInst = AddInstitute::where('institute_code', 'LIKE', 'S%')
+        // Calculate next auto-generated institute code (SDI10101 format)
+        $nextInstituteCode = 'SDI10101';
+        $lastInst = AddInstitute::where('institute_code', 'LIKE', 'SDI%')
             ->orderByRaw('LENGTH(institute_code) DESC, institute_code DESC')
             ->first();
         if ($lastInst) {
-            $lastNum = (int) substr($lastInst->institute_code, 1);
-            $nextInstituteCode = sprintf('S%05d', $lastNum + 1);
+            $lastNum = (int) substr($lastInst->institute_code, 3);
+            $nextInstituteCode = sprintf('SDI%05d', $lastNum + 1);
         }
 
         return view(
@@ -1982,6 +1982,11 @@ class AdminController extends Controller
             "academic_semoryearly_fees" =>
                 $request["academic-semoryearly-fees"],
             "academic_total_fees" => $request["academic-total-fees"],
+            "programme_overview" => $request["programme_overview"],
+            "programme_objectives" => $request["programme_objectives"],
+            "learning_outcomes" => $request["learning_outcomes"],
+            "career_opportunities" => $request["career_opportunities"],
+            "employment_sectors" => $request["employment_sectors"],
         ];
 
         $result = CreateCourse::create($matchData);
@@ -2121,6 +2126,63 @@ class AdminController extends Controller
         }
     }
 
+    public function AddEligibility(Request $request)
+    {
+        $validated = $request->validate([
+            'name'     => 'required|string|unique:eligibility,name',
+            'duration' => 'nullable|string',
+            'qualification_level' => 'required|integer|in:1,2,3,4',
+        ]);
+
+        \App\Models\Eligibility::create($validated);
+
+        return response()->json([
+            'status'  => 200,
+            'message' => 'Eligibility added successfully.',
+        ]);
+    }
+
+    public function FetchEligibility()
+    {
+        $data = \App\Models\Eligibility::orderBy('name')->get();
+        return response()->json([
+            'status' => 200,
+            'data'   => $data,
+        ]);
+    }
+
+    public function UpdateEligibility(Request $request)
+    {
+        $validated = $request->validate([
+            'id'       => 'required|integer|exists:eligibility,id',
+            'name'     => 'required|string|unique:eligibility,name,' . $request->id,
+            'duration' => 'nullable|string',
+            'qualification_level' => 'required|integer|in:1,2,3,4',
+        ]);
+
+        $eligibility = \App\Models\Eligibility::findOrFail($validated['id']);
+        $eligibility->update([
+            'name'     => $validated['name'],
+            'duration' => $validated['duration'] ?? null,
+            'qualification_level' => $validated['qualification_level'],
+        ]);
+
+        return response()->json([
+            'status'  => 200,
+            'message' => 'Eligibility updated successfully.',
+        ]);
+    }
+
+    public function DeleteEligibility(Request $request)
+    {
+        $eligibility = \App\Models\Eligibility::findOrFail($request->input('id'));
+        $eligibility->delete();
+        return response()->json([
+            'status'  => 200,
+            'message' => 'Eligibility deleted successfully.',
+        ]);
+    }
+
     public function DurationFetch(Request $request)
     {
         $request->validate([
@@ -2146,6 +2208,43 @@ class AdminController extends Controller
         }
     }
 
+    public function FetchCoursesForSyllabus(Request $request)
+    {
+        $request->validate([
+            "department" => "required|string",
+        ]);
+
+        // Get all course names that already have syllabuses for this department
+        $coursesWithSyllabus = Syllabus::where('department', $request->department)
+            ->select('course')
+            ->distinct()
+            ->pluck('course')
+            ->toArray();
+
+        // Get courses that don't have syllabuses yet
+        $availableCourses = CreateCourse::where('department', $request->department)
+            ->whereNotIn('academic_course_name', $coursesWithSyllabus)
+            ->get();
+
+        $allCoursesCount = CreateCourse::where('department', $request->department)->count();
+        $allAdded = !empty($coursesWithSyllabus) && $allCoursesCount > 0 && $availableCourses->isEmpty();
+
+        if ($availableCourses->isNotEmpty()) {
+            return response()->json([
+                "status" => 200,
+                "course" => $availableCourses,
+                "all_added" => false,
+            ]);
+        } else {
+            return response()->json([
+                "status" => 200,
+                "course" => [],
+                "all_added" => $allAdded,
+                "message" => $allAdded ? "All courses have been added to syllabus." : "No Course Found!",
+            ]);
+        }
+    }
+
     public function AddSyllabus(Request $request)
     {
         $validated = $request->validate([
@@ -2158,13 +2257,13 @@ class AdminController extends Controller
             "syllabus-subject-name" => "required|array",
             "syllabus-subject-name.*" => "required|string",
             "syllabus-theory-max-marks" => "required|array",
-            "syllabus-theory-max-marks.*" => "required|numeric",
+            "syllabus-theory-max-marks.*" => "required|string",
             "syllabus-theory-max-hours" => "required|array",
-            "syllabus-theory-max-hours.*" => "required|numeric",
+            "syllabus-theory-max-hours.*" => "required|string",
             "syllabus-practical-max-marks" => "required|array",
-            "syllabus-practical-max-marks.*" => "required|numeric",
+            "syllabus-practical-max-marks.*" => "required|string",
             "syllabus-practical-max-hours" => "required|array",
-            "syllabus-practical-max-hours.*" => "required|numeric",
+            "syllabus-practical-max-hours.*" => "required|string",
             "syllabus-topic" => "required|array",
             "syllabus-topic.*" => "nullable|string",
             "syllabus-subject-code" => "nullable|array",
@@ -2202,11 +2301,74 @@ class AdminController extends Controller
     public function FetchSyllabusByDepartment(Request $request)
     {
         $request->validate(['department' => 'required|string']);
-        $data = Syllabus::where('department', $request->department)->get();
+        $query = Syllabus::where('department', $request->department);
+        if ($request->course) {
+            $query->where('course', $request->course);
+        }
+        $data = $query->get();
         if ($data->isEmpty()) {
             return response()->json(['status' => 404, 'message' => 'No syllabus found for this department.']);
         }
         return response()->json(['status' => 200, 'data' => $data]);
+    }
+
+    public function GetMaxSubjectCode(Request $request)
+    {
+        $request->validate(['course' => 'required|string']);
+        $shortName = $request->short_name;
+        if (!$shortName) {
+            return response()->json(['max' => 0]);
+        }
+        $safeShort = str_replace(['%', '_'], ['\\%', '\\_'], strtoupper($shortName));
+        $pattern = $safeShort . '-%';
+        $existing = \App\Models\Syllabus::where('course', $request->course)
+            ->where('subject_code', 'like', $pattern)
+            ->get();
+        $maxNum = 0;
+        foreach ($existing as $s) {
+            if (preg_match('/-(\d+)$/', $s->subject_code, $m)) {
+                $num = (int)$m[1];
+                if ($num > $maxNum) $maxNum = $num;
+            }
+        }
+        return response()->json(['max' => $maxNum]);
+    }
+
+    public function GenerateSyllabusPdf(Request $request)
+    {
+        $department = $request->input('department');
+        $course = $request->input('course');
+
+        if (!$department || !$course) {
+            return response()->json(['error' => 'Department and course are required'], 400);
+        }
+
+        $syllabuses = Syllabus::where('department', $department)
+            ->where('course', $course)
+            ->orderBy('semester')
+            ->orderBy('subject_name')
+            ->get();
+
+        if ($syllabuses->isEmpty()) {
+            return response()->json(['error' => 'No syllabus found'], 404);
+        }
+
+        $logoPath = public_path('assets/images/logo.png');
+        $logoBase64 = null;
+        if (file_exists($logoPath)) {
+            $logoBase64 = 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath));
+        }
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('institute.syllabus-pdf', [
+            'syllabuses' => $syllabuses,
+            'department' => $department,
+            'course' => $course,
+            'subject' => null,
+            'logoBase64' => $logoBase64,
+        ]);
+
+        $filename = 'syllabus-' . str_replace(['/', ' '], '-', $course) . '.pdf';
+        return $pdf->stream($filename);
     }
 
     public function UpdateSyllabus(Request $request)
@@ -2218,10 +2380,10 @@ class AdminController extends Controller
             'syllabus-year'       => 'nullable|string',
             'syllabus-semester'   => 'nullable|string',
             'syllabus-subject'    => 'required|string',
-            'syllabus-tmmarks'    => 'required|numeric',
-            'syllabus-tmhours'    => 'required|numeric',
-            'syllabus-pmmarks'    => 'required|numeric',
-            'syllabus-pmhours'    => 'required|numeric',
+            'syllabus-tmmarks'    => 'required|string',
+            'syllabus-tmhours'    => 'required|string',
+            'syllabus-pmmarks'    => 'required|string',
+            'syllabus-pmhours'    => 'required|string',
             'syllabus-topic'      => 'nullable|string',
             'syllabus-subject-code' => 'nullable|string',
         ]);
@@ -2617,22 +2779,22 @@ class AdminController extends Controller
     }
 
     /**
-     * Generate the next institute code in S10001, S10002, ... format.
+     * Generate the next institute code in SDI10101, SDI10102, ... format (8 digits).
      */
     private function generateInstituteCode(): string
     {
-        $lastInstitute = AddInstitute::where('institute_code', 'LIKE', 'S%')
+        $lastInstitute = AddInstitute::where('institute_code', 'LIKE', 'SDI%')
             ->orderByRaw('LENGTH(institute_code) DESC, institute_code DESC')
             ->first();
 
         if ($lastInstitute) {
-            $lastNumber = (int) substr($lastInstitute->institute_code, 1);
+            $lastNumber = (int) substr($lastInstitute->institute_code, 3);
             $nextNumber = $lastNumber + 1;
         } else {
-            $nextNumber = 10001;
+            $nextNumber = 10101;
         }
 
-        return sprintf('S%05d', $nextNumber);
+        return sprintf('SDI%05d', $nextNumber);
     }
 
     public function Addinstitute(Request $request)
@@ -2648,6 +2810,11 @@ class AdminController extends Controller
                 "institute-years" => "nullable|integer|in:1,2,3,5,10",
                 "institute-password" => "required|min:8|regex:/[a-z]/|regex:/[A-Z]/|regex:/[0-9]/",
                 "center-fee-type" => "nullable|in:center1,center2,center3",
+                "head-name" => "nullable|string|max:255",
+                "head-aadhaar" => "nullable|mimes:pdf,jpg,jpeg,png|max:512",
+                "head-pan" => "nullable|mimes:pdf,jpg,jpeg,png|max:512",
+                "head-pic" => "nullable|mimes:jpg,jpeg,png|max:300",
+                "head-position" => "nullable|string|max:255",
             ],
             [
                 "institute-name.required" => "Please enter institute name",
@@ -2679,6 +2846,19 @@ class AdminController extends Controller
             $logoPath = $request->file('institute-logo')->store('institute_logos', 'public');
         }
 
+        $headAadhaarPath = null;
+        if ($request->hasFile('head-aadhaar')) {
+            $headAadhaarPath = $request->file('head-aadhaar')->store('institute_head_docs', 'public');
+        }
+        $headPanPath = null;
+        if ($request->hasFile('head-pan')) {
+            $headPanPath = $request->file('head-pan')->store('institute_head_docs', 'public');
+        }
+        $headPicPath = null;
+        if ($request->hasFile('head-pic')) {
+            $headPicPath = $request->file('head-pic')->store('institute_head_pics', 'public');
+        }
+
         $matchData = [
             "institute_name" => $request["institute-name"],
             "institute_email" => $request["institute-email"],
@@ -2693,6 +2873,11 @@ class AdminController extends Controller
             "institute_years" => $request["institute-years"] ?? null,
             "institute_status" => 'active',
             "center_fee_type" => $request["center-fee-type"] ?? null,
+            "head_name" => $request["head-name"] ?? null,
+            "head_aadhaar" => $headAadhaarPath,
+            "head_pan" => $headPanPath,
+            "head_pic" => $headPicPath,
+            "head_position" => $request["head-position"] ?? null,
         ];
 
         $result = AddInstitute::create($matchData);
@@ -2729,6 +2914,11 @@ class AdminController extends Controller
             "password" => "nullable|min:8|regex:/[a-z]/|regex:/[A-Z]/|regex:/[0-9]/",
             "institute-logo" => "nullable|mimes:jpg,png,jpeg|max:1024",
             "center-fee-type" => "nullable|in:center1,center2,center3",
+            "head-name" => "nullable|string|max:255",
+            "head-aadhaar" => "nullable|mimes:pdf,jpg,jpeg,png|max:512",
+            "head-pan" => "nullable|mimes:pdf,jpg,jpeg,png|max:512",
+            "head-pic" => "nullable|mimes:jpg,jpeg,png|max:300",
+            "head-position" => "nullable|string|max:255",
         ]);
 
         $endDate = null;
@@ -2744,6 +2934,28 @@ class AdminController extends Controller
             $logoPath = $request->file('institute-logo')->store('institute_logos', 'public');
         }
 
+        $headAadhaarPath = $institute->head_aadhaar;
+        if ($request->hasFile('head-aadhaar')) {
+            if ($headAadhaarPath) {
+                \Storage::disk('public')->delete($headAadhaarPath);
+            }
+            $headAadhaarPath = $request->file('head-aadhaar')->store('institute_head_docs', 'public');
+        }
+        $headPanPath = $institute->head_pan;
+        if ($request->hasFile('head-pan')) {
+            if ($headPanPath) {
+                \Storage::disk('public')->delete($headPanPath);
+            }
+            $headPanPath = $request->file('head-pan')->store('institute_head_docs', 'public');
+        }
+        $headPicPath = $institute->head_pic;
+        if ($request->hasFile('head-pic')) {
+            if ($headPicPath) {
+                \Storage::disk('public')->delete($headPicPath);
+            }
+            $headPicPath = $request->file('head-pic')->store('institute_head_pics', 'public');
+        }
+
         $matchData = [
             "institute_name" => $request["institute-name"],
             "institute_email" => $request["institute-email"],
@@ -2755,6 +2967,11 @@ class AdminController extends Controller
             "institute_address" => $request["institute-address"] ?? null,
             "institute_years" => $request["institute-years"] ?? null,
             "center_fee_type" => $request["center-fee-type"] ?? null,
+            "head_name" => $request["head-name"] ?? null,
+            "head_aadhaar" => $headAadhaarPath,
+            "head_pan" => $headPanPath,
+            "head_pic" => $headPicPath,
+            "head_position" => $request["head-position"] ?? null,
         ];
 
         if ($request->filled('password')) {
@@ -3015,6 +3232,11 @@ class AdminController extends Controller
                 "academic_semoryearly_fees" =>
                     $validated["academic-semoryearly-fees"],
                 "academic_total_fees" => $validated["academic-total-fees"],
+                "programme_overview" => $request->input("programme_overview"),
+                "programme_objectives" => $request->input("programme_objectives"),
+                "learning_outcomes" => $request->input("learning_outcomes"),
+                "career_opportunities" => $request->input("career_opportunities"),
+                "employment_sectors" => $request->input("employment_sectors"),
             ]);
 
             return response()->json([
@@ -4608,6 +4830,7 @@ class AdminController extends Controller
                 "session-start-date" => "required|date",
                 "session-end-date" => "required|date|after:session-start-date",
                 "session-status" => "required|in:active,inactive",
+                "session-student-type" => "required|in:new_student,old_student",
             ],
             [
                 "session-name.required" => "Please enter session name.",
@@ -4616,6 +4839,7 @@ class AdminController extends Controller
                 "session-end-date.after" =>
                     "End date must be after start date.",
                 "session-status.required" => "Please select status.",
+                "session-student-type.required" => "Please select student type.",
             ],
         );
 
@@ -4624,6 +4848,7 @@ class AdminController extends Controller
             "start_date" => $request["session-start-date"],
             "end_date" => $request["session-end-date"],
             "status" => $request["session-status"],
+            "student_type" => $request["session-student-type"],
         ]);
 
         return response()->json([
@@ -4632,9 +4857,36 @@ class AdminController extends Controller
         ]);
     }
 
-    public function FetchAcademicSessions()
+    public function FetchAcademicSessions(Request $request)
     {
-        return response()->json(AcademicSession::latest()->get());
+        $course = $request->query('course');
+        $source = $request->query('source', 'batch'); // 'batch' or 'occupied'
+
+        $query = AcademicSession::latest();
+
+        if ($course) {
+            if ($source === 'occupied') {
+                // Get session names that already have seat configurations for this course
+                $configuredSessions = \App\Models\CourseSeat::where('course', $course)
+                    ->pluck('session')
+                    ->unique()
+                    ->toArray();
+            } else {
+                // Get session names that already have batch configurations for this course
+                $configuredSessions = \App\Models\CourseBatch::where('course', $course)
+                    ->pluck('session')
+                    ->unique()
+                    ->toArray();
+            }
+
+            // Return only sessions NOT already configured for this course
+            if (count($configuredSessions) > 0) {
+                $query->whereNotIn('session_name', $configuredSessions);
+            }
+        }
+
+        $sessions = $query->get();
+        return response()->json($sessions);
     }
 
     public function UpdateAcademicSession(Request $request, $id)
@@ -4645,6 +4897,7 @@ class AdminController extends Controller
                 "session-start-date" => "required|date",
                 "session-end-date" => "required|date|after:session-start-date",
                 "session-status" => "required|in:active,inactive",
+                "session-student-type" => "required|in:new_student,old_student",
             ],
             [
                 "session-name.required" => "Please enter session name.",
@@ -4653,6 +4906,7 @@ class AdminController extends Controller
                 "session-end-date.after" =>
                     "End date must be after start date.",
                 "session-status.required" => "Please select status.",
+                "session-student-type.required" => "Please select student type.",
             ],
         );
 
@@ -4669,6 +4923,7 @@ class AdminController extends Controller
             "start_date" => $request["session-start-date"],
             "end_date" => $request["session-end-date"],
             "status" => $request["session-status"],
+            "student_type" => $request["session-student-type"],
         ]);
 
         return response()->json([
@@ -4731,6 +4986,7 @@ class AdminController extends Controller
             'department' => 'required|string',
             'course'     => 'required|string',
             'session'    => 'required|string',
+            'year'       => 'nullable|string',
             'month'      => 'required|string',
             'total_seat' => 'required|integer|min:1',
         ]);
@@ -4742,7 +4998,10 @@ class AdminController extends Controller
                 'session'    => $request->session,
                 'month'      => $request->month,
             ],
-            ['total_seat' => $request->total_seat]
+            [
+                'total_seat' => $request->total_seat,
+                'year'       => $request->year,
+            ]
         );
 
         return response()->json([
@@ -5042,6 +5301,38 @@ class AdminController extends Controller
         }
     }
 
+    public function ToggleCourseBatchStatus(Request $request)
+    {
+        try {
+            $request->validate([
+                'course' => 'required|string',
+                'session' => 'required|string',
+            ]);
+
+            $batch = \App\Models\CourseBatch::where('course', $request->course)
+                ->where('session', $request->session)
+                ->first();
+
+            if (!$batch) {
+                return response()->json(['success' => false, 'message' => 'Batch not found'], 404);
+            }
+
+            $newStatus = $batch->status === 'active' ? 'inactive' : 'active';
+
+            \App\Models\CourseBatch::where('course', $request->course)
+                ->where('session', $request->session)
+                ->update(['status' => $newStatus]);
+
+            return response()->json([
+                'success' => true,
+                'new_status' => $newStatus,
+                'message' => 'Batch status changed to ' . ($newStatus === 'active' ? 'Active' : 'Inactive')
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
+
     public function GetCourseDetails(Request $request)
     {
         $courseName = $request->input('course');
@@ -5121,6 +5412,7 @@ class AdminController extends Controller
                 'department'  => $seat->department,
                 'course'      => $seat->course,
                 'session'     => $seat->session,
+                'year'        => $seat->year,
                 'month'       => $seat->month,
                 'total_seats' => $seat->total_seat,
                 'occupied'    => $occupied,
@@ -5687,7 +5979,6 @@ class AdminController extends Controller
             $adminUser = Auth::guard('admin')->user();
 
             $creditRequest->status = 'approved';
-            $creditRequest->approved_amount = $creditRequest->requested_amount;
             $creditRequest->admin_note = $request->admin_note;
             $creditRequest->actioned_at = now();
             $creditRequest->actioned_by = $adminUser ? $adminUser->id : null;

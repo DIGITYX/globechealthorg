@@ -42,12 +42,26 @@
             width: auto;
         }
         .header .org-name {
+            text-align: center;
             color: #7a0202;
             font-size: 16px;
-            font-weight: 700;
-            margin: 0 0 2px 0;
+            font-weight: 800;
+            margin: 0 0 4px 0;
             text-transform: uppercase;
             letter-spacing: 1px;
+            width: 100%;
+        }
+        .header .council-badge {
+            background: #f59b29;
+            color: #7a0202;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 4px 18px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
         .header .doc-title {
             font-size: 14px;
@@ -205,14 +219,7 @@
         }
 
         /* ── Footer ── */
-        .footer {
-            text-align: center;
-            font-size: 7px;
-            color: #aaa;
-            border-top: 1px solid #ddd;
-            padding-top: 6px;
-            margin-top: 16px;
-        }
+        /* Footer removed as per requirement */
 
         .page-break {
             page-break-before: always;
@@ -232,7 +239,8 @@
             <img src="{{ $logoBase64 }}" alt="Institute Logo">
         </div>
         @endif
-        <p class="org-name">Global Health &amp; Education</p>
+        <h5 class="org-name">GLOBE ALLIED</h5>
+        <p class="council-badge">HEALTHCARE SKILL COUNCIL</p>
         <p class="doc-title">
             @if($subject)
                 Syllabus — {{ $subject }}

@@ -1624,11 +1624,11 @@
 
 
                                                                         <option value="" class="main-font fze text-capitalize">Choose Your Last Qualification</option>
-                                                                        <option value="10th Pass Or Equivalent" class="main-font fze">10th Pass Or Equivalent</option>
-                                                                        <option value="12th Any Stream" class="main-font fze">12th Any Stream</option>
-                                                                        <option value="12th (Science)" class="main-font fze">12th (Science)</option>
-                                                                        <option value="MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS" class="main-font fze">MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS</option>
-                                                                        <option value="All medical graduates and professionals" class="main-font fze">All medical graduates and professionals</option>
+                                                                        @forelse(\App\Models\Eligibility::orderBy('name')->get() as $eligibility)
+                                                                        <option value="{{ $eligibility->name }}" class="main-font fze">{{ $eligibility->name }}</option>
+                                                                        @empty
+                                                                        <option value="" class="main-font fze">No eligibility found</option>
+                                                                        @endforelse
 
 
 
@@ -3594,51 +3594,18 @@
 
 
 
-                                    <div class="table-responsive">
+                                    <div class="table-responsive"><table class="table table-bordered table-hover table-striped mb-0 table-sm">
+    <thead style="background-color:#ffcbc8;">
+        <tr>
 
 
 
-                                        <table class="table table-bordered table-hover table-striped mb-0">
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:4%;">#</th><th class="fze text-capitalize text-start" style="color:#7a0202; width:14%;">subject</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:9%;">subject code</th>
 
 
 
-                                            <thead style="background-color:#ffcbc8;">
-
-
-
-                                                <tr>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:4%;">#</th>
-
-
-
-                                                    <th class="fze text-capitalize text-start" style="color:#7a0202; width:16%;">subject</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:7%;">semester</th>
-
-
-
-                                                    <th class="fze text-capitalize" style="color:#7a0202; width:12%;">course</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">theory marks</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">theory hrs</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">practical marks</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">practical hrs</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202; width:20%;">course</th>
 
 
 
@@ -3662,7 +3629,7 @@
 
 
 
-                                                    <td colspan="9" class="text-center fze text-muted py-4">
+                                                    <td colspan="5" class="text-center fze text-muted py-4">
 
 
 
@@ -4098,19 +4065,9 @@
 
 
 
-                                    <div class="table-responsive">
-
-
-
-                                        <table class="table table-bordered table-hover table-striped mb-0">
-
-
-
-                                            <thead style="background-color:#ffcbc8;">
-
-
-
-                                                <tr>
+                                    <div class="table-responsive"><table class="table table-bordered table-hover table-striped mb-0 table-sm">
+    <thead style="background-color:#ffcbc8;">
+        <tr>
 
 
 
@@ -4426,19 +4383,9 @@
 
 
 
-                                    <div class="table-responsive">
-
-
-
-                                        <table class="table table-bordered table-hover table-striped mb-0">
-
-
-
-                                            <thead style="background-color:#ffcbc8;">
-
-
-
-                                                <tr>
+                                    <div class="table-responsive"><table class="table table-bordered table-hover table-striped mb-0 table-sm">
+    <thead style="background-color:#ffcbc8;">
+        <tr>
 
 
 

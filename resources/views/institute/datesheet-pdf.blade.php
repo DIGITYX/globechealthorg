@@ -41,14 +41,31 @@
             max-height: 60px;
             width: auto;
         }
-        .header .org-name {
-            color: #7a0202;
-            font-size: 16px;
-            font-weight: 700;
-            margin: 0 0 2px 0;
+
+        /* ── Globe Allied Title ── */
+        .org-title {
+            font-size: 18px;
+            font-weight: 800 !important;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            text-align: center;
+            margin: 6px 0 2px 0;
+            color: #2d2d2d;
         }
+        .org-subtitle {
+            background-color: #F59B29;
+            font-size: 18px;
+            font-weight: 800 !important;
+            text-transform: uppercase;
+            display: inline-block;
+            border-radius: 50px;
+            padding: 4px 12px;
+            margin: 0 auto 6px auto;
+            color: #2d2d2d;
+        }
+        .org-subtitle-wrap {
+            text-align: center;
+        }
+
         .header .doc-title {
             font-size: 14px;
             color: #444;
@@ -131,14 +148,50 @@
             font-weight: 500;
         }
 
-        /* ── Footer ── */
-        .footer {
+        /* ── Sign & Stamp Container ── */
+        .signature-area {
+            float: right;
+            margin-top: 20px;
             text-align: center;
-            font-size: 7px;
-            color: #aaa;
-            border-top: 1px solid #ddd;
-            padding-top: 6px;
-            margin-top: 16px;
+            width: 200px;
+        }
+        .signature-stack {
+            position: relative;
+            display: inline-block;
+            width: 160px;
+            height: 130px;
+        }
+        .signature-stack .stamp-img {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 120px;
+            height: auto;
+            z-index: 1;
+            opacity: 0.85;
+        }
+        .signature-stack .sign-img {
+            position: absolute;
+            bottom: 34px;
+            right: 0px;
+            width: 100px;
+            height: auto;
+            z-index: 2;
+        }
+        .signature-label {
+            font-size: 8px;
+            color: #555;
+            margin-top: -8px;
+            padding-left: 41px;
+            font-weight: 600;
+            clear: both;
+        }
+
+        /* ── Clearfix ── */
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
         }
 
         .page-break {
@@ -159,7 +212,13 @@
             <img src="{{ $logoBase64 }}" alt="Logo">
         </div>
         @endif
-        <p class="org-name">{{ $appName ?? config('app.name', 'Global Allied Healthcare Skill Council') }}</p>
+
+        {{-- Globe Allied Title --}}
+        <div class="org-title">GLOBE ALLIED</div>
+        <div class="org-subtitle-wrap">
+            <span class="org-subtitle">HEALTHCARE SKILL COUNCIL</span>
+        </div>
+
         <p class="doc-title">Exam Datesheet</p>
         <p class="doc-ref">Examination Schedule &amp; Timetable</p>
         <p class="sub-info">
@@ -187,11 +246,10 @@
                 <tr>
                     <th style="width:4%;">#</th>
                     <th style="width:22%;">Subject</th>
-                    <th style="width:6%;">Year/Sem</th>
+                    <th style="width:12%;">Year/Sem</th>
                     <th style="width:12%;">Exam Date</th>
                     <th style="width:12%;">Start Time</th>
                     <th style="width:12%;">End Time</th>
-                    <th style="width:8%;">Max Hrs</th>
                 </tr>
             </thead>
             <tbody>
@@ -199,29 +257,41 @@
                 <tr>
                     <td>{{ $index + 1 }}</td>
                     <td class="col-subject">{{ $d->subject_name }}</td>
-                    <td>
-                        @if($d->year || $d->semester)
-                            {{ $d->year ?: '' }}{{ $d->year && $d->semester ? ' / ' : '' }}{{ $d->semester ? 'Sem ' . $d->semester : '' }}
-                        @else
-                            <span style="color:#bbb;">—</span>
-                        @endif
+                    <td>    @if($d->year || $d->semester)
+        {{ $d->year ?: '' }}{{ $d->year && $d->semester ? ' / ' : '' }}{{ $d->semester ? 'Sem ' . $d->semester : '' }}
+    @else
+        Final
+    @endif
                     </td>
                     <td class="col-date">{{ $d->exam_date ? date('d-m-Y', strtotime($d->exam_date)) : '—' }}</td>
                     <td class="col-time">{{ $d->start_time ? date('h:i A', strtotime($d->start_time)) : '—' }}</td>
                     <td class="col-time">{{ $d->end_time ? date('h:i A', strtotime($d->end_time)) : '—' }}</td>
-                    <td>{{ $d->max_hours ?: '—' }}</td>
                 </tr>
                 @endforeach
             </tbody>
         </table>
+
+        {{-- Sign & Stamp Section --}}
+        <div class="clearfix">
+            <div class="signature-area">
+                <div class="signature-stack">
+                    @if(!empty($stampBase64))
+                        <img src="{{ $stampBase64 }}" class="stamp-img" alt="Stamp">
+                    @endif
+                    @if(!empty($signBase64))
+                        <img src="{{ $signBase64 }}" class="sign-img" alt="Signature">
+                    @endif
+                </div>
+                @if(!empty($signName))
+                    <div class="signature-label">{{ $signName }}</div>
+                @endif
+            </div>
+        </div>
     @else
         <p style="text-align:center; color:#999; padding:30px 0;">
             <em>No datesheet data found.</em>
         </p>
     @endif
 
-    <div class="footer">
-        Generated on {{ now()->format('d-m-Y H:i:s') }} &nbsp;|&nbsp; {{ $appName ?? config('app.name', 'Global Allied Healthcare Skill Council') }} &nbsp;|&nbsp; Datesheet Document
-    </div>
 </body>
 </html>

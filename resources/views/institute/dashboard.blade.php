@@ -4067,47 +4067,25 @@
 
                                     <div class="table-responsive"><table class="table table-bordered table-hover table-striped mb-0 table-sm">
     <thead style="background-color:#ffcbc8;">
-        <tr>
+        <tr>                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:4%;">#</th>
 
+                                                    <th class="fze text-capitalize text-start" style="color:#7a0202; width:12%;">Department</th>
 
+                                                    <th class="fze text-capitalize text-start" style="color:#7a0202; width:12%;">Course</th>
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:4%;">#</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">Year/Sem</th>
 
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">Session</th>
 
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">Batch</th>
 
-                                                    <th class="fze text-capitalize text-start" style="color:#7a0202; width:20%;">subject</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">Exam Held</th>
 
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">Subjects</th>
 
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:15%;" colspan="2">Exam Period</th>
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">year/sem</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:12%;">exam date</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">start time</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">end time</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:7%;">max hrs</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">batch</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">exam held</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">session</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:12%;">Action</th>
 
 
 

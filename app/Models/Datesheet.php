@@ -13,6 +13,7 @@ class Datesheet extends Model
         'course',
         'session',
         'batch',
+        'cal_year',
         'exam_held',
         'year',
         'semester',

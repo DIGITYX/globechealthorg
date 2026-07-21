@@ -2430,8 +2430,13 @@ class AdminController extends Controller
         // Build a clean list of { label, year, semester } options
         $options = $rows->map(function ($r) {
             $parts = array_filter([$r->year, $r->semester ? 'Sem ' . $r->semester : null]);
+            $label = implode(' — ', $parts);
+            // For short courses (3/6 month) with no year/semester, show 'Final'
+            if (empty($label)) {
+                $label = 'Final';
+            }
             return [
-                'label'    => implode(' — ', $parts) ?: 'General',
+                'label'    => $label,
                 'year'     => $r->year,
                 'semester' => $r->semester,
             ];
@@ -2446,7 +2451,7 @@ class AdminController extends Controller
 
         $query = \App\Models\Syllabus::where('department', $request->department)
             ->where('course', $request->course)
-            ->select('id', 'subject_name', 'subject_code', 'year', 'semester')
+            ->select('id', 'subject_name', 'subject_code', 'year', 'semester', 'theory_max_hours', 'practical_max_hours')
             ->orderBy('year')
             ->orderBy('semester')
             ->orderBy('subject_name');
@@ -2478,6 +2483,7 @@ class AdminController extends Controller
         $course     = $request->course;
         $session    = $request->session;
         $batch      = $request->batch ?? null;
+        $calYear    = $request->cal_year ?? null;
         $examHeld   = $request->exam_held;
         $year       = $request->year ?? null;
         $semester   = $request->semester ?? null;
@@ -2486,7 +2492,8 @@ class AdminController extends Controller
         $deleteQuery = \App\Models\Datesheet::where('department', $department)
             ->where('course', $course)
             ->where('session', $session)
-            ->where('exam_held', $examHeld);
+            ->where('exam_held', $examHeld)
+            ->where('batch', $batch);
 
         if ($year !== null) {
             $deleteQuery->where('year', $year);
@@ -2503,15 +2510,16 @@ class AdminController extends Controller
                 'course'       => $course,
                 'session'      => $session,
                 'batch'        => $batch,
+                'cal_year'     => $calYear,
                 'exam_held'    => $examHeld,
                 'year'         => $year,
                 'semester'     => $semester,
                 'subject_name' => $sub['subject_name'],
                 'subject_code' => $sub['subject_code'] ?? null,
                 'exam_date'    => !empty($sub['exam_date']) ? $sub['exam_date'] : null,
-                'start_time'   => $sub['start_time'] ?? null,
-                'end_time'     => $sub['end_time'] ?? null,
-                'max_hours'    => !empty($sub['max_hours']) ? $sub['max_hours'] : null,
+                'start_time'   => !empty($sub['start_time']) ? $sub['start_time'] : null,
+                'end_time'     => !empty($sub['end_time']) ? $sub['end_time'] : null,
+                'max_hours'    => $sub['max_hours'] ?? null,
             ]);
         }
 
@@ -2543,6 +2551,12 @@ class AdminController extends Controller
         }
         if ($request->filled('semester')) {
             $query->where('semester', $request->semester);
+        }
+        if ($request->filled('cal_year')) {
+            $query->where('cal_year', $request->cal_year);
+        }
+        if ($request->filled('batch')) {
+            $query->where('batch', $request->batch);
         }
 
         $rows = $query->orderBy('exam_date')->get();
@@ -2591,6 +2605,26 @@ class AdminController extends Controller
         }
         $appName = config('app.name', 'Global Allied Healthcare Skill Council');
 
+        // Load sign & stamp from admin panel
+        $signBase64 = null;
+        $stampBase64 = null;
+        $signName = 'Director (Academics)';
+        $sign = \App\Models\AddSign::first();
+        if ($sign) {
+            if ($sign->director_academics && Storage::disk('public')->exists($sign->director_academics)) {
+                $fileContent = Storage::disk('public')->get($sign->director_academics);
+                $ext = strtolower(pathinfo($sign->director_academics, PATHINFO_EXTENSION));
+                $mime = $ext === 'jpg' ? 'jpeg' : $ext;
+                $signBase64 = 'data:image/' . $mime . ';base64,' . base64_encode($fileContent);
+            }
+            if ($sign->stamp_pic && Storage::disk('public')->exists($sign->stamp_pic)) {
+                $fileContent = Storage::disk('public')->get($sign->stamp_pic);
+                $ext = strtolower(pathinfo($sign->stamp_pic, PATHINFO_EXTENSION));
+                $mime = $ext === 'jpg' ? 'jpeg' : $ext;
+                $stampBase64 = 'data:image/' . $mime . ';base64,' . base64_encode($fileContent);
+            }
+        }
+
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('institute.datesheet-pdf', [
             'datesheets' => $datesheets,
             'department' => $department,
@@ -2602,10 +2636,47 @@ class AdminController extends Controller
             'semester' => $semester,
             'logoBase64' => $logoBase64,
             'appName' => $appName,
+            'signBase64' => $signBase64,
+            'stampBase64' => $stampBase64,
+            'signName' => $signName,
         ]);
 
         $filename = 'datesheet_' . str_replace(['/', ' '], '-', $examHeld) . '_' . str_replace(' ', '-', $course) . '.pdf';
         return $pdf->stream($filename);
+    }
+
+    /**
+     * Delete all datesheets matching a group key.
+     */
+    public function DeleteDatesheetGroup(Request $request)
+    {
+        $key = $request->input('key');
+        if (!$key) {
+            return response()->json(['status' => 400, 'message' => 'Missing group key.']);
+        }
+        $parts = explode('|', $key);
+        if (count($parts) < 5) {
+            return response()->json(['status' => 400, 'message' => 'Invalid group key.']);
+        }
+        // key = department|course|session|batch|exam_held|year|semester
+        $department = $parts[0];
+        $course     = $parts[1];
+        $session    = $parts[2];
+        $batch      = $parts[3];
+        $examHeld   = $parts[4];
+        $year       = $parts[5] ?? '';
+        $semester   = $parts[6] ?? '';
+
+        $query = \App\Models\Datesheet::where('department', $department)
+            ->where('course', $course)
+            ->where('session', $session)
+            ->where('batch', $batch)
+            ->where('exam_held', $examHeld);
+        if ($year)   $query->where('year', $year);
+        if ($semester) $query->where('semester', $semester);
+
+        $deleted = $query->delete();
+        return response()->json(['status' => 200, 'message' => "{$deleted} datesheet entries deleted."]);
     }
 
     // ===== EXAM HELD =====
@@ -2624,8 +2695,12 @@ class AdminController extends Controller
 
         $options = $rows->map(function ($r) {
             $parts = array_filter([$r->year, $r->semester ? 'Sem ' . $r->semester : null]);
+            $label = implode(' — ', $parts);
+            if (empty($label)) {
+                $label = 'Final';
+            }
             return [
-                'label'    => implode(' — ', $parts) ?: 'General',
+                'label'    => $label,
                 'year'     => $r->year,
                 'semester' => $r->semester,
             ];
@@ -3546,48 +3621,38 @@ class AdminController extends Controller
             $request->validate(
                 [
                     "examination-controller" =>
-                        "required|image|mimes:png|max:200",
-                    "prepared-by" => "required|image|mimes:png|max:200",
-                    "checked-by" => "required|image|mimes:png|max:200",
-                    "verified-by" => "required|image|mimes:png|max:200",
-                    "director-academics" => "required|image|mimes:png|max:200",
+                        "nullable|image|mimes:png|max:200",
+                    "prepared-by" => "nullable|image|mimes:png|max:200",
+                    "checked-by" => "nullable|image|mimes:png|max:200",
+                    "verified-by" => "nullable|image|mimes:png|max:200",
+                    "director-academics" => "nullable|image|mimes:png|max:200",
                     "stamp-pic" => "nullable|image|mimes:png|max:500",
                 ],
                 [
-                    "examination-controller.required" =>
-                        "Please upload the Examination Controller signature.",
                     "examination-controller.image" =>
                         "The Examination Controller signature must be a valid image file.",
                     "examination-controller.mimes" =>
                         "The Examination Controller signature must be a PNG file.",
                     "examination-controller.max" =>
                         "The Examination Controller signature must be 200KB or smaller.",
-                    "prepared-by.required" =>
-                        "Please upload the Prepared By signature.",
                     "prepared-by.image" =>
                         "The Prepared By signature must be a valid image file.",
                     "prepared-by.mimes" =>
                         "The Prepared By signature must be a PNG file.",
                     "prepared-by.max" =>
                         "The Prepared By signature must be 200KB or smaller.",
-                    "checked-by.required" =>
-                        "Please upload the Checked By signature.",
                     "checked-by.image" =>
                         "The Checked By signature must be a valid image file.",
                     "checked-by.mimes" =>
                         "The Checked By signature must be a PNG file.",
                     "checked-by.max" =>
                         "The Checked By signature must be 200KB or smaller.",
-                    "verified-by.required" =>
-                        "Please upload the Verified By signature.",
                     "verified-by.image" =>
                         "The Verified By signature must be a valid image file.",
                     "verified-by.mimes" =>
                         "The Verified By signature must be a PNG file.",
                     "verified-by.max" =>
                         "The Verified By signature must be 200KB or smaller.",
-                    "director-academics.required" =>
-                        "Please upload the Director (Academics) signature.",
                     "director-academics.image" =>
                         "The Director (Academics) signature must be a valid image file.",
                     "director-academics.mimes" =>
@@ -3648,9 +3713,12 @@ class AdminController extends Controller
         $result = AddSign::updateOrCreate(["id" => 1], $matchData);
 
         if ($result) {
+            // Return fresh sign data so the frontend can update the table without page reload
+            $fresh = AddSign::first();
             return response()->json([
                 "status" => 200,
                 "message" => "Signature Stored Successfully",
+                "data" => $fresh ? $fresh->toArray() : null,
             ]);
         } else {
             return response()->json(
@@ -5134,6 +5202,9 @@ class AdminController extends Controller
     {
         $course = $request->input('course');
         $session = $request->input('session');
+        $department = $request->input('department');
+        $year = $request->input('year');
+        $semester = $request->input('semester');
 
         if (!$course || !$session) {
             return response()->json([
@@ -5176,6 +5247,35 @@ class AdminController extends Controller
                 usort($batches, function($a, $b) use ($monthOrder) {
                     return ($monthOrder[$a] ?? 99) - ($monthOrder[$b] ?? 99);
                 });
+            }
+
+            // Filter out batches that already have datesheets for this combination
+            $usedQuery = \App\Models\Datesheet::where('department', $department)
+                ->where('course', $course)
+                ->where('session', $session);
+
+            if ($year) {
+                $usedQuery->where('year', $year);
+            }
+            if ($semester) {
+                $usedQuery->where('semester', $semester);
+            }
+
+            $usedBatches = $usedQuery->whereNotNull('batch')
+                ->distinct()
+                ->pluck('batch')
+                ->toArray();
+
+            if (!empty($usedBatches)) {
+                $filtered = array_values(array_diff($batches, $usedBatches));
+                if (empty($filtered)) {
+                    return response()->json([
+                        'success' => true,
+                        'batches' => [],
+                        'all_used' => true
+                    ]);
+                }
+                $batches = $filtered;
             }
 
             return response()->json([

@@ -177,6 +177,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("datesheet/fetch", "FetchDatesheet")->name("datesheet-fetch");
         Route::delete("datesheet/delete-row", "DeleteDatesheetRow")->name("datesheet-delete-row");
         Route::get("datesheet/pdf", "GenerateDatesheetPdf")->name("datesheet-pdf");
+        Route::delete("datesheet/delete-group", "DeleteDatesheetGroup")->name("datesheet-delete-group");
         // Exam Held
         Route::post("exam-held/year-sems", "FetchExamHeldYearSems")->name("exam-held-year-sems");
         Route::post("exam-held/save", "SaveExamHeld")->name("exam-held-save");

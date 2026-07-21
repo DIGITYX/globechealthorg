@@ -74,6 +74,16 @@
                     </select>
                 </div>
 
+                {{-- Year (parsed from session) --}}
+                <div class="col-md-2">
+                    <label class="form-label fze main-font fw-semibold text-capitalize">
+                        Year <span class="text-danger">*</span>
+                    </label>
+                    <select id="ds-cal-year" class="form-select shadow-none fze main-font" disabled>
+                        <option value="">Choose Year</option>
+                    </select>
+                </div>
+
                 {{-- Exam Held (mm/yyyy) --}}
                 <div class="col-md-2">
                     <label class="form-label fze main-font fw-semibold text-capitalize">
@@ -85,18 +95,6 @@
 
             </div>
             <div id="ds-filter-msg" class="mt-2"></div>
-        </div>
-    </div>
-
-    {{-- Save Button (always visible) --}}
-    <div class="card border-0 shadow-sm mb-3">
-        <div class="card-body" style="background-color:#FFF9F9;">
-            <div class="d-flex align-items-center gap-2 flex-wrap mb-3">
-                <button id="ds-save-btn" class="btn web-btn-3 fze shadow-none px-4 text-capitalize">
-                    <i class="bi bi-save me-1"></i>Save Datesheet
-                </button>
-            </div>
-            <div id="ds-save-msg" class="mb-3"></div>
         </div>
     </div>
 
@@ -115,16 +113,27 @@
                         <tr>
                             <th class="fze fw-bold main-font py-2 text-center" style="border-bottom:2px solid #7a0202; width:4%;">#</th>
                             <th class="fze fw-bold main-font py-2" style="border-bottom:2px solid #7a0202;">Subject</th>
-                            <th class="fze fw-bold main-font py-2 text-center" style="border-bottom:2px solid #7a0202; width:10%;">Year / Sem</th>
-                            <th class="fze fw-bold main-font py-2" style="border-bottom:2px solid #7a0202;">Exam Date <span class="text-danger">*</span></th>
-                            <th class="fze fw-bold main-font py-2" style="border-bottom:2px solid #7a0202;">Start Time <span class="text-danger">*</span></th>
-                            <th class="fze fw-bold main-font py-2" style="border-bottom:2px solid #7a0202;">End Time <span class="text-danger">*</span></th>
-                            <th class="fze fw-bold main-font py-2 text-center" style="border-bottom:2px solid #7a0202; width:9%;">Max Hrs <span class="text-danger">*</span></th>
+                            <th class="fze fw-bold main-font py-2 text-center" style="border-bottom:2px solid #7a0202; width:10%;">Year / Sem</th>            <th class="fze fw-bold main-font py-2" style="border-bottom:2px solid #7a0202;">Exam Date <span class="text-danger">*</span></th>
+            <th class="fze fw-bold main-font py-2" style="border-bottom:2px solid #7a0202;">Start Time <span class="text-danger">*</span></th>
+            <th class="fze fw-bold main-font py-2" style="border-bottom:2px solid #7a0202;">End Time <span class="text-danger">*</span></th>
+            <th class="fze fw-bold main-font py-2 text-center" style="border-bottom:2px solid #7a0202; width:8%;">Max Hours</th>
                         </tr>
                     </thead>
                     <tbody id="ds-entry-tbody"></tbody>
                 </table>
             </div>
+        </div>
+    </div>
+
+    {{-- Save Button (always visible) --}}
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body" style="background-color:#FFF9F9;">
+            <div class="d-flex align-items-center gap-2 flex-wrap mb-3">
+                <button id="ds-save-btn" class="btn web-btn-3 fze shadow-none px-4 text-capitalize">
+                    <i class="bi bi-save me-1"></i>Save Datesheet
+                </button>
+            </div>
+            <div id="ds-save-msg" class="mb-3"></div>
         </div>
     </div>
 
@@ -147,16 +156,13 @@
                             <th class="fze fw-bold main-font py-2">Session</th>
                             <th class="fze fw-bold main-font py-2">Batch</th>
                             <th class="fze fw-bold main-font py-2 text-center">Exam Held</th>
-                            <th class="fze fw-bold main-font py-2 text-center">Subject</th>
-                            <th class="fze fw-bold main-font py-2 text-center">Exam Date</th>
-                            <th class="fze fw-bold main-font py-2 text-center">Start</th>
-                            <th class="fze fw-bold main-font py-2 text-center">End</th>
-                            <th class="fze fw-bold main-font py-2 text-center">Hours</th>
+                            <th class="fze fw-bold main-font py-2 text-center">Subjects</th>
+                            <th class="fze fw-bold main-font py-2 text-center" colspan="2">Exam Period</th>
                             <th class="fze fw-bold main-font py-2 text-center">Action</th>
                         </tr>
                     </thead>
                     <tbody id="ds-saved-tbody">
-                        <tr><td colspan="13" class="text-center fze text-muted py-3">Loading...</td></tr>
+                        <tr><td colspan="12" class="text-center fze text-muted py-3">Loading...</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -198,10 +204,6 @@
                         <div class="col-md-6">
                             <label class="form-label fze main-font fw-semibold">End Time</label>
                             <input type="time" id="ds-edit-end-time" class="form-control fze main-font">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label fze main-font fw-semibold">Max Hours</label>
-                            <input type="number" id="ds-edit-max-hours" class="form-control fze main-font" min="1" max="24" step="0.5">
                         </div>
                     </div>
                 </div>

@@ -1659,8 +1659,12 @@ class InstituteController extends Controller
             $rows = $query->select('year', 'semester')->distinct()->orderBy('year')->orderBy('semester')->get();
             $options = $rows->map(function ($r) {
                 $parts = array_filter([$r->year, $r->semester ? 'Sem ' . $r->semester : null]);
+                $label = implode(' — ', $parts);
+                if (empty($label)) {
+                    $label = 'Final';
+                }
                 return [
-                    'label'    => implode(' — ', $parts) ?: 'General',
+                    'label'    => $label,
                     'year'     => $r->year,
                     'semester' => $r->semester,
                 ];
@@ -1758,9 +1762,30 @@ class InstituteController extends Controller
         }
         $appName = config('app.name', 'Global Allied Healthcare Skill Council');
 
+        // Load sign & stamp from admin panel
+        $signBase64 = null;
+        $stampBase64 = null;
+        $signName = 'Director (Academics)';
+        $sign = \App\Models\AddSign::first();
+        if ($sign) {
+            if ($sign->director_academics && \Illuminate\Support\Facades\Storage::disk('public')->exists($sign->director_academics)) {
+                $fileContent = \Illuminate\Support\Facades\Storage::disk('public')->get($sign->director_academics);
+                $ext = strtolower(pathinfo($sign->director_academics, PATHINFO_EXTENSION));
+                $mime = $ext === 'jpg' ? 'jpeg' : $ext;
+                $signBase64 = 'data:image/' . $mime . ';base64,' . base64_encode($fileContent);
+            }
+            if ($sign->stamp_pic && \Illuminate\Support\Facades\Storage::disk('public')->exists($sign->stamp_pic)) {
+                $fileContent = \Illuminate\Support\Facades\Storage::disk('public')->get($sign->stamp_pic);
+                $ext = strtolower(pathinfo($sign->stamp_pic, PATHINFO_EXTENSION));
+                $mime = $ext === 'jpg' ? 'jpeg' : $ext;
+                $stampBase64 = 'data:image/' . $mime . ';base64,' . base64_encode($fileContent);
+            }
+        }
+
         $pdf = Pdf::loadView('institute.datesheet-pdf', compact(
             'datesheets', 'department', 'course', 'session', 'batch',
-            'examHeld', 'year', 'semester', 'logoBase64', 'appName'
+            'examHeld', 'year', 'semester', 'logoBase64', 'appName',
+            'signBase64', 'stampBase64', 'signName'
         ));
         $pdf->setPaper('A4', 'portrait');
 

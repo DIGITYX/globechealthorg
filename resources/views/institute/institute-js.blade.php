@@ -1756,6 +1756,19 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + ' ' + ampm;
         }
 
+        function dsFmtDate(d) {
+            if (!d) return '—';
+            var p = d.substring(0, 10).split('-');
+            if (p.length < 3) return d;
+            var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            var m = parseInt(p[1], 10) - 1;
+            return parseInt(p[2], 10) + ' ' + (months[m] || p[1]) + ' ' + p[0];
+        }
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
         function loadInstituteDatesheet() {
         var dept = $('#inst-ds-department').val();
         var course = $('#inst-ds-course').val();
@@ -1767,7 +1780,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
 
         if (!dept) {
             $('#inst-ds-tbody').html('<tr><td colspan="11" class="text-center fze text-muted py-4"><i class="bi bi-inbox me-2"></i>Select a department to view datesheet</td></tr>');
-                        return;
+            return;
         }
 
         $.ajax({
@@ -1782,39 +1795,50 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 semester: semester
             },
             success: function(r) {
-                if (r.status == 200) {
-                    var html = '';
+                if (r.status == 200 && r.data && r.data.length) {
+                    // Group by course — same as admin panel view
+                    var groups = {};
                     $.each(r.data, function(i, d) {
-                        var yrSemLabel = '';
-                        if (d.year || d.semester) {
-                            yrSemLabel = (d.year || '') + (d.year && d.semester ? ' / ' : '') + (d.semester ? 'Sem ' + d.semester : '');
-                        } else {
-                            yrSemLabel = '—';
-                        }
-                        var examDate = d.exam_date ? d.exam_date : '—';
-                        var downloadBtn = '<button class="btn btn-sm shadow-none fze ms-1 inst-ds-download-btn" style="background-color:#F59B29;color:white;" title="Download Datesheet PDF" data-department="' + dept + '" data-course="' + (d.course || '') + '" data-session="' + (d.session || '') + '" data-batch="' + (d.batch || '') + '" data-year="' + (d.year || '') + '" data-semester="' + (d.semester || '') + '" data-exam-held="' + (d.exam_held || '') + '" data-subject-id="' + d.id + '"><i class="bi bi-download"></i></button>';
+                        var key = d.course || 'Unknown';
+                        if (!groups[key]) groups[key] = { dept: d.department || dept, course: d.course, session: d.session, batch: d.batch, exam_held: d.exam_held, year: d.year, semester: d.semester, items: [] };
+                        groups[key].items.push(d);
+                    });
+                    var html = '';
+                    var globalIndex = 0;
+                    $.each(groups, function(courseName, g) {
+                        globalIndex++;
+                        var yearSem = (g.year ? g.year : '') + (g.semester ? ' - Sem ' + g.semester : '');
+                        var subjectCount = g.items.length;
+                        // Calculate exam date range
+                        var dates = [];
+                        $.each(g.items, function(idx, item) { if (item.exam_date) dates.push(item.exam_date); });
+                        dates.sort();
+                        var dateRange = dates.length > 0 ? dsFmtDate(dates[0]) + (dates.length > 1 ? ' — ' + dsFmtDate(dates[dates.length-1]) : '') : '—';
+                        var downloadBtn = '<button class="btn btn-sm shadow-none fze me-1 inst-ds-download-btn" style="background-color:#F59B29;color:white;" title="Download Datesheet PDF" data-department="' + escapeHtml(g.dept) + '" data-course="' + escapeHtml(g.course || '') + '" data-session="' + escapeHtml(g.session || '') + '" data-batch="' + escapeHtml(g.batch || '') + '" data-year="' + (g.year || '') + '" data-semester="' + (g.semester || '') + '" data-exam-held="' + escapeHtml(g.exam_held || '') + '"><i class="bi bi-download"></i></button>';
+                        // Flat row per course — matching admin panel columns
                         html += '<tr>' +
-                            '<td class="fze text-center" style="color:#7a0202;">' + (i + 1) + '</td>' +
-                            '<td class="fze text-capitalize fw-medium">' + d.subject_name + '</td>' +
-                            '<td class="fze text-center">' + yrSemLabel + '</td>' +
-                            '<td class="fze text-center fw-semibold" style="color:#5a0101;">' + examDate + '</td>' +
-                            '<td class="fze text-center">' + (d.start_time ? dsFmtTime(d.start_time) : '—') + '</td>' +
-                            '<td class="fze text-center">' + (d.end_time ? dsFmtTime(d.end_time) : '—') + '</td>' +
-                            '<td class="fze text-center">' + (d.max_hours || '—') + '</td>' +
-                            '<td class="fze text-center">' + (d.batch || '—') + '</td>' +
-                            '<td class="fze text-center">' + (d.exam_held || '—') + '</td>' +
-                            '<td class="fze text-center">' + (d.session || '') + '</td>' +
-                            '<td class="fze text-center">' + downloadBtn + '</td>' +
+                            '<td class="fze main-font text-center fw-bold" style="color:#7a0202;">' + globalIndex + '</td>' +
+                            '<td class="fze main-font">' + escapeHtml(g.dept) + '</td>' +
+                            '<td class="fze main-font">' + escapeHtml(courseName) + '</td>' +
+                            '<td class="fze main-font text-center">' + (yearSem || '—') + '</td>' +
+                            '<td class="fze main-font text-center">' + escapeHtml(g.session) + '</td>' +
+                            '<td class="fze main-font text-center">' + escapeHtml(g.batch || '—') + '</td>' +
+                            '<td class="fze main-font text-center">' + escapeHtml(g.exam_held || '—') + '</td>' +
+                            '<td class="fze main-font text-center fw-bold">' + subjectCount + ' subjects</td>' +
+                            '<td class="fze main-font text-center" colspan="2">' + dateRange + '</td>' +
+                            '<td class="text-center" style="white-space:nowrap;">' + downloadBtn + '</td>' +
                             '</tr>';
                     });
                     $('#inst-ds-tbody').html(html);
+
                     var msg = '<i class="bi bi-info-circle me-2"></i>Showing datesheet for <strong>' + dept + '</strong>';
                     if (course) msg += ' — <strong>' + course + '</strong>';
                     if (session) msg += ' — Session: <strong>' + session + '</strong>';
-                    msg += ' <small class="text-muted">(' + r.data.length + ' entries)</small>';
+                    msg += ' <small class="text-muted">(' + r.data.length + ' subjects in ' + Object.keys(groups).length + ' courses)</small>';
                     $('.inst-datesheet-result').html('<div class="alert alert-info fze main-font py-2 mb-3">' + msg + '</div>');
                 } else {
-                    $('#inst-ds-tbody').html('<tr><td colspan="11" class="text-center fze text-warning py-4"><i class="bi bi-info-circle me-2"></i>' + r.message + '</td></tr>');
+                    var msg = (r && r.message) ? r.message : 'No datesheet data found.';
+                    $('#inst-ds-tbody').html('<tr><td colspan="11" class="text-center fze text-warning py-4"><i class="bi bi-info-circle me-2"></i>' + msg + '</td></tr>');
                 }
             },
             error: function() {
@@ -2303,41 +2327,15 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             var semester = btn.data('semester') || '';
             var examHeld = btn.data('examHeld') || '';
             if (!dept) {
-                alert('Incomplete datesheet data. Cannot download.');
+                alert('Incomplete datesheet data.');
                 return;
             }
-            var origHtml = btn.html();
-            // Show spinner immediately — PDF generation is happening server-side
-            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Generating...');
-            // Fetch the PDF first — waits for full server-side generation before opening new tab
             var subjectId = btn.data('subject-id') || '';
             var params = $.param({
-                department: dept,
-                course: course,
-                session: session,
-                batch: batch,
-                year: year,
-                semester: semester,
-                exam_held: examHeld,
-                subject_id: subjectId
+                department: dept, course: course, session: session,
+                batch: batch, year: year, semester: semester,
+                exam_held: examHeld, subject_id: subjectId
             });
-            fetch('{{ route("institute-datesheet-pdf") }}?' + params)
-                .then(function(res) {
-                    if (!res.ok) throw new Error('Server error');
-                    return res.blob();
-                })
-                .then(function(blob) {
-                    var url = URL.createObjectURL(blob);
-                    var win = window.open(url, '_blank');
-                    setTimeout(function() { URL.revokeObjectURL(url); }, 5000);
-                    if (!win || win.closed) {
-                        alert('Popup blocked! Please allow popups for this site.');
-                    }
-                    btn.prop('disabled', false).html(origHtml);
-                })
-                .catch(function() {
-                    alert('Failed to generate PDF.');
-                    btn.prop('disabled', false).html(origHtml);
-                });
+            window.open('{{ route("institute-datesheet-pdf") }}?' + params, '_blank');
         });
 </script>

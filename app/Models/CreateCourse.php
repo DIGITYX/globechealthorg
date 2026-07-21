@@ -15,6 +15,8 @@ class CreateCourse extends Model
         'choose_eligibility', 'choose_duration', 'choose_sem_or_year', 'choose_sem_or_year_count',
         'academic_admission_fees', 'academic_registration_fees', 'academic_semoryearly_fees',
         'academic_total_fees',
+        'programme_overview', 'programme_objectives', 'learning_outcomes',
+        'career_opportunities', 'employment_sectors',
     ];
 
     public function departmentInfo()

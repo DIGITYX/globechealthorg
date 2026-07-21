@@ -9,5 +9,5 @@ class CourseSeat extends Model
 {
     use HasFactory;
     protected $table = 'course_seats';
-    protected $fillable = ['department', 'course', 'session', 'month', 'total_seat'];
+        protected $fillable = ['department', 'course', 'session', 'year', 'month', 'total_seat'];
 }

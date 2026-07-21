@@ -159,10 +159,17 @@ Route::middleware("auth:admin")->group(function () {
         );
         // course-fetch moved to public routes below
         Route::post("duration-fetch", "DurationFetch")->name("duration-fetch");
+        Route::post("courses-for-syllabus", "FetchCoursesForSyllabus")->name("courses-for-syllabus");
+        Route::post("add-eligibility", "AddEligibility")->name("add-eligibility");
+        Route::post("fetch-eligibility", "FetchEligibility")->name("fetch-eligibility");
+        Route::patch("update-eligibility", "UpdateEligibility")->name("update-eligibility");
+        Route::delete("delete-eligibility", "DeleteEligibility")->name("delete-eligibility");
         Route::post("add-syllabus", "AddSyllabus")->name("add-syllabus");
         Route::patch("update-syllabus", "UpdateSyllabus")->name("update-syllabus");
         Route::delete("delete-syllabus", "DeleteSyllabus")->name("delete-syllabus");
         Route::post("fetch-syllabus-by-department", "FetchSyllabusByDepartment")->name("fetch-syllabus-by-department");
+        Route::get("syllabus/max-subject-code", "GetMaxSubjectCode")->name("syllabus-max-subject-code");
+        Route::get("syllabus/pdf", "GenerateSyllabusPdf")->name("admin-syllabus-pdf");
         // Datesheet
         Route::post("datesheet/year-sems", "FetchDatesheetYearSems")->name("datesheet-year-sems");
         Route::post("datesheet/subjects", "FetchDatesheetSubjects")->name("datesheet-subjects");
@@ -374,6 +381,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("/academics/batches/fetch", "FetchCourseBatches")->name("academics-fetch-batches");
         Route::delete("/academics/batches/delete-by-course-session", "DeleteCourseBatchByCourseSession")->name("academics-delete-batch-by-course-session");
         Route::delete("/academics/batches/{id}", "DeleteCourseBatch")->name("academics-delete-batch");
+        Route::patch("/academics/batches/toggle-status", "ToggleCourseBatchStatus")->name("academics-toggle-batch-status");
 
         // Course Details API
         Route::get('/academics/course-details', 'GetCourseDetails')->name('academics-course-details');

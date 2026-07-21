@@ -23,6 +23,8 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-add-department">add department</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-add-course">add course</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-view-course">view course</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-add-eligibility"><i class="bi bi-check2-square me-2"></i>add eligibility</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-view-eligibility"><i class="bi bi-list-check me-2"></i>view eligibility</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-add-syllabus">add syllabus</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-view-syllabus">view syllabus</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-timetable"><i class="bi bi-collection me-2"></i>batch schedule</li>

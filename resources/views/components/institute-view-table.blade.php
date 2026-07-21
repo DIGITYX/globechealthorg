@@ -11,17 +11,20 @@
                 <table class="table table-hover table-striped table-bordered institute-view-table mb-0 w-100">
                     <thead class="text-white" style="background-color: #7a0202;">
                         <tr>
-                            <th class="text-center fze text-capitalize" style="width:4%;">#</th>
-                            <th class="text-center fze text-capitalize" style="width:6%;">logo</th>
-                            <th class="fze text-capitalize" style="width:15%;">institute name</th>
-                            <th class="fze text-capitalize" style="width:15%;">email</th>
-                            <th class="fze text-capitalize" style="width:10%;">phone</th>
-                            <th class="fze text-capitalize text-center" style="width:10%;">center fee</th>
-                            <th class="fze text-capitalize" style="width:9%;">start date</th>
-                            <th class="fze text-capitalize" style="width:9%;">end date</th>
-                            <th class="fze text-capitalize text-center" style="width:5%;">years</th>
-                            <th class="text-center fze text-capitalize" style="width:7%;">status</th>
-                            <th class="text-center fze text-capitalize" style="width:10%;">action</th>
+                            <th class="text-center fze text-capitalize" style="width:3%;">#</th>
+                            <th class="text-center fze text-capitalize" style="width:4%;">logo</th>
+                            <th class="fze text-capitalize" style="width:10%;">institute name</th>
+                            <th class="fze text-capitalize" style="width:8%;">code</th>
+                            <th class="fze text-capitalize" style="width:10%;">email</th>
+                            <th class="fze text-capitalize" style="width:7%;">phone</th>
+                            <th class="fze text-capitalize text-center" style="width:6%;">center fee</th>
+                            <th class="fze text-capitalize" style="width:7%;">start date</th>
+                            <th class="fze text-capitalize" style="width:7%;">end date</th>
+                            <th class="text-center fze text-capitalize" style="width:4%;">years</th>
+                            <th class="text-center fze text-capitalize" style="width:5%;">head name</th>
+                            <th class="text-center fze text-capitalize" style="width:5%;">head position</th>
+                            <th class="text-center fze text-capitalize" style="width:5%;">status</th>
+                            <th class="text-center fze text-capitalize" style="width:8%;">action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -36,6 +39,7 @@
                                 @endif
                             </td>
                             <td class="fze main-font text-capitalize fw-semibold">{{ $institute->institute_name }}</td>
+                            <td class="fze main-font fw-bold" style="color:#7a0202;">{{ $institute->institute_code }}</td>
                             <td class="fze main-font">{{ $institute->institute_email }}</td>
                             <td class="fze main-font">{{ $institute->institute_phone ?? '—' }}</td>
                             <td class="fze main-font text-center">
@@ -60,6 +64,8 @@
                                     <span class="fze main-font text-muted">—</span>
                                 @endif
                             </td>
+                            <td class="fze main-font text-capitalize text-center">{{ $institute->head_name ?? '—' }}</td>
+                            <td class="fze main-font text-capitalize text-center">{{ $institute->head_position ?? '—' }}</td>
                             <td class="text-center">
                                 @if(($institute->institute_status ?? 'active') === 'active')
                                     <span class="badge bg-success fze text-capitalize status-badge">active</span>
@@ -83,6 +89,12 @@
                                         data-status="{{ $institute->institute_status ?? 'active' }}"
                                         data-fee="{{ $feeLabel }}"
                                         data-logo="{{ $institute->institute_logo ? '/storage/' . $institute->institute_logo : '' }}"
+                                        data-head-name="{{ $institute->head_name ?? '—' }}"
+                                        data-head-position="{{ $institute->head_position ?? '—' }}"
+                                        data-head-aadhaar="{{ $institute->head_aadhaar ? '/storage/' . $institute->head_aadhaar : '' }}"
+                                        data-head-pan="{{ $institute->head_pan ? '/storage/' . $institute->head_pan : '' }}"
+                                        data-head-doc="{{ $institute->head_document ? '/storage/' . $institute->head_document : '' }}"
+                                        data-head-pic="{{ $institute->head_pic ? '/storage/' . $institute->head_pic : '' }}"
                                         title="View Details"
                                         style="background-color:#7a0202; color:white;"
                                         onmouseover="this.style.backgroundColor='#5a0101'"
@@ -119,7 +131,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td class="text-center fze main-font py-4" colspan="11">
+                            <td class="text-center fze main-font py-4" colspan="14">
                                 <i class="bi bi-inbox me-2" style="font-size:1.5rem;"></i><br>
                                 No institutes found
                             </td>

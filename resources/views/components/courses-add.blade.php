@@ -21,12 +21,12 @@
             </div>
             <div class="col-md-6 mb-2 pe-1">
                 <select class="form-select shadow-none text-capitalize main-font fze" id="choose-eligibility" name="choose-eligibility">
-                    <option class="text-capitalize main-font fze">Choose Eligibility</option>
-                    <option value="10th Pass Or Equivalent" class="text-capitalize main-font fze">10th Pass Or Equivalent</option>
-                    <option value="12th Any Stream" class="text-capitalize main-font fze">12th Any Stream</option>
-                    <option value="12th (Science)" class="text-capitalize main-font fze">12th (Science)</option>
-                    <option value="MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS" class="text-capitalize main-font fze">MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS</option>
-                    <option value="All medical graduates and professionals" class="text-capitalize main-font fze">All medical graduates and professionals</option>
+                    <option class="text-capitalize main-font fze" value="">Choose Eligibility</option>
+                    @forelse(\App\Models\Eligibility::orderBy('name')->get() as $eligibility)
+                    <option value="{{ $eligibility->name }}" class="text-capitalize main-font fze">{{ $eligibility->name }}</option>
+                    @empty
+                    <option value="" class="text-capitalize main-font fze">No eligibility added</option>
+                    @endforelse
                 </select>
             </div>
             <div class="col-md-6 mb-2 ps-1">
@@ -80,6 +80,34 @@
                 <label for="academic-total-fees" class="form-label text-capitalize main-font fze">total fees</label>
                 <input type="text" class="form-control main-font fze shadow-none" id="academic-total-fees" name="academic-total-fees">
             </div>
+</div>
+<div class="mt-3">
+    <h6 class="main-font fw-bold mb-3" style="color:#7a0202;">Programme Details <small class="text-muted fw-normal">(optional)</small></h6>
+    <div class="mb-2">
+        <label class="form-label main-font fze text-capitalize">Programme Overview</label>
+        <div id="add-programme-overview-editor" style="min-height:120px;background:#fff;"></div>
+        <input type="hidden" id="add-programme-overview" name="programme_overview">
+    </div>
+    <div class="mb-2">
+        <label class="form-label main-font fze text-capitalize">Programme Objectives</label>
+        <div id="add-programme-objectives-editor" style="min-height:120px;background:#fff;"></div>
+        <input type="hidden" id="add-programme-objectives" name="programme_objectives">
+    </div>
+    <div class="mb-2">
+        <label class="form-label main-font fze text-capitalize">Learning Outcomes</label>
+        <div id="add-learning-outcomes-editor" style="min-height:120px;background:#fff;"></div>
+        <input type="hidden" id="add-learning-outcomes" name="learning_outcomes">
+    </div>
+    <div class="mb-2">
+        <label class="form-label main-font fze text-capitalize">Career Opportunities</label>
+        <div id="add-career-opportunities-editor" style="min-height:120px;background:#fff;"></div>
+        <input type="hidden" id="add-career-opportunities" name="career_opportunities">
+    </div>
+    <div class="mb-2">
+        <label class="form-label main-font fze text-capitalize">Employment Sectors</label>
+        <div id="add-employment-sectors-editor" style="min-height:120px;background:#fff;"></div>
+        <input type="hidden" id="add-employment-sectors" name="employment_sectors">
+    </div>
 </div>
         <button type="submit" class="btn btn-success fze px-4 py-2 mt-3">Submit</button>
     </form>

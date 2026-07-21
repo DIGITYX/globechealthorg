@@ -124,6 +124,44 @@
                                 </div>
                             </div>
                         </div>
+                    <!-- Head Details Card -->
+                    <div class="card border-0 shadow-sm mt-3" style="background-color: white; border-radius: 10px; overflow: hidden;">
+                        <div class="card-header py-2" style="background-color: #ffcbc8; border-bottom: none;">
+                            <h6 class="main-font fze mb-0 fw-semibold" style="color: #7a0202;">
+                                <i class="bi bi-person-badge me-2"></i>Institute Head Details
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center">
+                                        <div id="view-head-pic-container" class="me-3">
+                                            <img id="view-head-pic" src="" alt="Head Photo" 
+                                                class="rounded-circle shadow-sm" 
+                                                style="width: 80px; height: 80px; object-fit: cover; border: 3px solid #ffcbc8; display: none;">
+                                            <div id="view-no-head-pic" class="rounded-circle bg-light" 
+                                                style="width: 80px; height: 80px; display: none; align-items: center; justify-content: center;">
+                                                <i class="bi bi-person" style="font-size: 2rem; color: #ccc;"></i>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <p class="fze main-font fw-bold mb-0 text-capitalize" id="view-head-name" style="color: #7a0202;">—</p>
+                                            <small class="fze main-font text-muted text-capitalize" id="view-head-position">—</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <small class="text-muted fze main-font d-block mb-1"><i class="bi bi-credit-card me-1" style="color: #7a0202;"></i>Aadhaar</small>
+                                    <a id="view-head-aadhaar-link" href="#" target="_blank" class="fze main-font" style="display:none;"><i class="bi bi-file-earmark me-1"></i>View Document</a>
+                                    <span id="view-no-head-aadhaar" class="fze main-font text-muted">Not uploaded</span>
+                                </div>
+                                <div class="col-md-3">
+                                    <small class="text-muted fze main-font d-block mb-1"><i class="bi bi-credit-card-2-front me-1" style="color: #F59B29;"></i>PAN</small>
+                                    <a id="view-head-pan-link" href="#" target="_blank" class="fze main-font" style="display:none;"><i class="bi bi-file-earmark me-1"></i>View Document</a>
+                                    <span id="view-no-head-pan" class="fze main-font text-muted">Not uploaded</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

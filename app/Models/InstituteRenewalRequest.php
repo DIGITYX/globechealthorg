@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 class InstituteRenewalRequest extends Model
 {
     public $table = 'institute_renewal_requests';
-    public $timestamps = false;
     protected $fillable = [
         'institute_id',
         'duration_years',

@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Model;
 class MarksheetSubmit extends Model
 {
     use HasFactory;
-    public $timestamps = false;
     public $table = 'marksheet_submits';
     protected $fillable = [
         'student_name', 'father_name', 'enrollment_no', 'course_name', 'syllabus_year',

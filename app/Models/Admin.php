@@ -11,8 +11,6 @@ class Admin extends Authenticatable
 {
     use HasFactory;
     public $table = 'admins_credentials';
-    public $timestamps = false;
-
     protected $fillable = [
         'adminemail',
         'password',

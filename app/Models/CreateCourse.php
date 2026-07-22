@@ -9,7 +9,6 @@ class CreateCourse extends Model
 {
     use HasFactory;
     public $table = 'create_courses';
-    public $timestamps = false;
     protected $fillable = [
         'department', 'choose_course', 'academic_course_name', 'academic_course_short_name',
         'choose_eligibility', 'choose_duration', 'choose_sem_or_year', 'choose_sem_or_year_count',

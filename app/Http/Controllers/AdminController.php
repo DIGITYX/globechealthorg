@@ -1817,6 +1817,7 @@ class AdminController extends Controller
                 }
             DB::transaction(function () use ($status, $institute, $courseFees, $walletService, $request) {
                 $status->status = "approved";
+                $status->updated_at = now();
                 $status->save();
 
                 if ($institute && $courseFees > 0) {
@@ -4380,6 +4381,7 @@ class AdminController extends Controller
         }
 
         $status->status = "approved";
+        $status->updated_at = now();
         if (!$status->applicant_enrollment_no) {
             $status->applicant_enrollment_no = "G" . rand(100000000, 999999999);
         }
@@ -4844,6 +4846,7 @@ class AdminController extends Controller
         }
 
         $data->status = "approved";
+        $data->updated_at = now();
         $data->save();
 
         return response()->json([
@@ -6273,6 +6276,19 @@ class AdminController extends Controller
             }
         }
 
+        // Month filter (by updated_at — reflects when admin approved)
+        if ($request->filled('month') && $request->month !== 'all') {
+            $monthParts = explode('-', $request->month);
+            if (count($monthParts) === 2) {
+                $query->whereYear('updated_at', $monthParts[0])
+                      ->whereMonth('updated_at', $monthParts[1]);
+            }
+        } elseif (!$request->filled('month') || $request->month === '') {
+            // Default: show current month only
+            $query->whereYear('updated_at', now()->year)
+                  ->whereMonth('updated_at', now()->month);
+        }
+
         return response()->json($query->orderByDesc('id')->get());
     }
 
@@ -6433,9 +6449,72 @@ class AdminController extends Controller
             });
         }
 
+        // Month filter (by approved_at)
+        if ($request->filled('month') && $request->month !== 'all') {
+            $monthParts = explode('-', $request->month);
+            if (count($monthParts) === 2) {
+                $query->whereYear('marksheet_semesters.approved_at', $monthParts[0])
+                      ->whereMonth('marksheet_semesters.approved_at', $monthParts[1]);
+            }
+        } elseif (!$request->filled('month') || $request->month === '') {
+            // Default: show current month only
+            $query->whereYear('marksheet_semesters.approved_at', now()->year)
+                  ->whereMonth('marksheet_semesters.approved_at', now()->month);
+        }
+
         $semesters = $query->orderBy('marksheet_semesters.approved_at', 'desc')->get();
 
         return response()->json(['status' => 200, 'semesters' => $semesters]);
+    }
+
+    /**
+     * Fetch distinct months (YYYY-MM) that have approved admission records.
+     * Used to populate the month filter dropdown dynamically.
+     */
+    public function FetchApprovedAdmissionMonths(Request $request)
+    {
+        $query = InstituteStudentPersonalDetails::where('status', 'approved')
+            ->selectRaw('DISTINCT YEAR(updated_at) as yr, MONTH(updated_at) as mo')
+            ->whereNotNull('updated_at')
+            ->orderBy('yr', 'desc')
+            ->orderBy('mo', 'desc');
+
+        if ($request->filled('institute')) {
+            $query->where('institute_name', $request->institute);
+        }
+
+        $months = $query->get()->map(function ($row) {
+            $date = \Carbon\Carbon::create($row->yr, $row->mo, 1);
+            return [
+                'value' => sprintf('%04d-%02d', $row->yr, $row->mo),
+                'label' => $date->format('F Y'),
+            ];
+        });
+
+        return response()->json(['status' => 200, 'months' => $months]);
+    }
+
+    /**
+     * Fetch distinct months (YYYY-MM) that have approved marksheet records.
+     * Used to populate the month filter dropdown dynamically.
+     */
+    public function FetchApprovedMarksheetMonths(Request $request)
+    {
+        $query = MarksheetSemester::where('marksheet_status', 'approved')
+            ->selectRaw('DISTINCT YEAR(approved_at) as yr, MONTH(approved_at) as mo')
+            ->whereNotNull('approved_at')
+            ->orderBy('yr', 'desc')
+            ->orderBy('mo', 'desc');
+
+        $months = $query->get()->map(function ($row) {
+            $date = \Carbon\Carbon::create($row->yr, $row->mo, 1);
+            return [
+                'value' => sprintf('%04d-%02d', $row->yr, $row->mo),
+                'label' => $date->format('F Y'),
+            ];
+        });
+
+        return response()->json(['status' => 200, 'months' => $months]);
     }
 
     /**

@@ -409,8 +409,10 @@ Route::middleware("auth:admin")->group(function () {
 
         // Institute Marksheet Approval Flow
         Route::get("admin/institute-admissions", "FetchInstituteAdmissions")->name("admin-institute-admissions");
+        Route::get("admin/institute-admissions/months", "FetchApprovedAdmissionMonths")->name("admin-institute-admissions-months");
         Route::get("admin/institute-marksheet/pending", "FetchPendingMarksheets")->name("admin-marksheet-pending");
         Route::get("admin/institute-marksheet/approved", "FetchApprovedMarksheets")->name("admin-marksheet-approved");
+        Route::get("admin/institute-marksheet/approved/months", "FetchApprovedMarksheetMonths")->name("admin-marksheet-approved-months");
         Route::get("admin/institute-marksheet/exam-held-options/{semesterId}", "FetchExamHeldForSemester")->name("admin-marksheet-exam-held-options");
         Route::post("admin/institute-marksheet/semester/approve", "ApproveSemester")->name("admin-marksheet-semester-approve");
         // Admin Institute Marksheet Entry (Auto-Approve)

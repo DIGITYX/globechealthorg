@@ -1522,6 +1522,10 @@
                                                 <div class="d-flex justify-content-between align-items-center mb-3">
                                                     <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-check-circle me-2"></i>Admission Approved</h5>
                                                     <div class="d-flex gap-2">
+                                                        <select id="admin-inst-approved-month-filter" class="form-select shadow-none fze main-font" style="width:160px;">
+                                                            <option value="">-- Current Month --</option>
+                                                            <option value="all">-- All Months --</option>
+                                                        </select>
                                                         <select id="admin-inst-approved-filter" class="form-select shadow-none fze main-font" style="width:200px;">
                                                             <option value="">-- All Institutes --</option>
                                                             @foreach($institutesdata as $inst)
@@ -1745,7 +1749,14 @@
                                                 </div>
                                             </div>
                                             <div class="row mb-3">
-                                                <div class="col-md-4">
+                                                <div class="col-md-3">
+                                                    <label class="form-label fze main-font text-capitalize">filter by month</label>
+                                                    <select class="form-select shadow-none fze main-font" id="marksheet-approved-month-filter">
+                                                        <option value="">-- Current Month --</option>
+                                                        <option value="all">-- All Months --</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-3">
                                                     <label class="form-label fze main-font text-capitalize">filter by institute</label>
                                                     <select class="form-select shadow-none fze main-font" id="marksheet-approved-institute-filter">
                                                         <option value="">-- All Institutes --</option>

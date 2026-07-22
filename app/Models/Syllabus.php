@@ -9,7 +9,6 @@ class Syllabus extends Model
 {
     use HasFactory;
     public $table = 'syllabus';
-    public $timestamps = false;
     protected $fillable = [
         'department', 'course', 'year', 'semester', 'subject_name',
         'subject_code',

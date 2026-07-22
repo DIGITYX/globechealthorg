@@ -3383,17 +3383,20 @@
         };
 
         window.loadAdminInstApproved = function() {
+            loadAdmissionApprovedMonths();
             const institute = $('#admin-inst-approved-filter').val();
             const session = $('#admin-inst-approved-session').val();
             const batch = $('#admin-inst-approved-batch').val();
             const search = $('#admin-inst-approved-search').val();
+            const month = $('#admin-inst-approved-month-filter').val();
             
             $.get('{{ route("admin-institute-admissions") }}', { 
                 institute: institute, 
                 search: search, 
                 status: 'approved',
                 session: session,
-                batch: batch
+                batch: batch,
+                month: month
             }, function(data) {
                 if (!data.length) { $('#admin-inst-approved-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No approved applications.</td></tr>'); return; }
                 let html = '';
@@ -3440,7 +3443,7 @@ html += '<button class="btn btn-sm btn-info fze view-inst-approved-btn" data-app
         }
 
 $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-batch, #admin-inst-pending-search').on('input change', window.loadAdminInstPending);
-        $('#admin-inst-approved-filter, #admin-inst-approved-session, #admin-inst-approved-batch, #admin-inst-approved-search').on('input change', window.loadAdminInstApproved);
+        $('#admin-inst-approved-filter, #admin-inst-approved-session, #admin-inst-approved-batch, #admin-inst-approved-search, #admin-inst-approved-month-filter').on('input change', window.loadAdminInstApproved);
         $('#admin-inst-rejected-filter, #admin-inst-rejected-search').on('input change', window.loadAdminInstRejected);
 
         // View Institute Pending Student Details
@@ -8277,11 +8280,12 @@ function dsFormatDisplay(dateStr) {
     function loadMarksheetApprovedTable() {
         const institute = $('#marksheet-approved-institute-filter').val();
         const search = $('#marksheet-approved-search-input').val();
+        const month = $('#marksheet-approved-month-filter').val();
 
         $.ajax({
             url: '{{ route("admin-marksheet-approved") }}',
             type: 'GET',
-            data: { institute: institute, search: search },
+            data: { institute: institute, search: search, month: month },
             success: function(response) {
                 if (response.status === 200 && response.semesters && response.semesters.length > 0) {
                     let html = '';
@@ -8434,7 +8438,7 @@ function dsFormatDisplay(dateStr) {
     });
 
     // Filter handlers for approved marksheets
-    $(document).on('change keyup', '#marksheet-approved-institute-filter, #marksheet-approved-search-input', function() {
+    $(document).on('change keyup', '#marksheet-approved-institute-filter, #marksheet-approved-search-input, #marksheet-approved-month-filter', function() {
         loadMarksheetApprovedTable();
     });
 
@@ -8493,8 +8497,40 @@ function dsFormatDisplay(dateStr) {
         loadMarksheetPendingTable();
     });
 
-    // Nav click: marksheet approved
+    // Load distinct months for admission approved filter
+    function loadAdmissionApprovedMonths() {
+        const institute = $('#admin-inst-approved-filter').val();
+        $.get('{{ route("admin-institute-admissions-months") }}', { institute: institute }, function(resp) {
+            if (resp.status === 200 && resp.months) {
+                const $sel = $('#admin-inst-approved-month-filter');
+                const currentVal = $sel.val();
+                $sel.find('option[value!=""][value!="all"]').remove();
+                resp.months.forEach(function(m) {
+                    $sel.append('<option value="' + m.value + '">' + m.label + '</option>');
+                });
+                $sel.val(currentVal);
+            }
+        });
+    }
+
+    // Load distinct months for marksheet approved filter
+    function loadMarksheetApprovedMonths() {
+        $.get('{{ route("admin-marksheet-approved-months") }}', function(resp) {
+            if (resp.status === 200 && resp.months) {
+                const $sel = $('#marksheet-approved-month-filter');
+                const currentVal = $sel.val();
+                $sel.find('option[value!=""][value!="all"]').remove();
+                resp.months.forEach(function(m) {
+                    $sel.append('<option value="' + m.value + '">' + m.label + '</option>');
+                });
+                $sel.val(currentVal);
+            }
+        });
+    }
+
+    // Nav click: marksheet approved — also load month options
     $(document).on('click', '.nav-institute-marksheet-approved', function() {
+        loadMarksheetApprovedMonths();
         loadMarksheetApprovedTable();
     });
 
@@ -8504,6 +8540,7 @@ function dsFormatDisplay(dateStr) {
     });
 
     $(document).on('click', '.nav-institute-admission-approved', function() {
+        loadAdmissionApprovedMonths();
         window.loadAdminInstApproved();
     });
 

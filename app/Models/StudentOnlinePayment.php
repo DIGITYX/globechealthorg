@@ -9,7 +9,6 @@ class StudentOnlinePayment extends Model
 {
     use HasFactory;
     public $table = 'student_online_payments';
-    public $timestamps = false;
     protected $fillable = [
         'student_enrollment_no_three',
         'online_tr_id',

@@ -10,7 +10,6 @@ class StudentPersonalDetails extends Model
 {
     use HasFactory;
     public $table = 'studentpersonaldetails';
-    public $timestamps = false;
     protected $fillable = [
         'application_no', 'applicant_enrollment_no', 'roll_no', 'applicant_first_name', 'applicant_last_name',
         'applicant_father_name', 'applicant_mother_name', 'applicant_mobile_no', 'applicant_email_id',

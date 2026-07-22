@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class WalletTransaction extends Model
 {
-    public $timestamps = false;
     protected $table = 'wallet_transactions';
     protected $fillable = [
         'institute_id',
@@ -19,7 +18,6 @@ class WalletTransaction extends Model
         'note',
         'performed_by_type',
         'performed_by_id',
-        'created_at',
     ];
 
     protected function casts(): array

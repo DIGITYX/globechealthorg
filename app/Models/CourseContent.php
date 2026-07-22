@@ -9,7 +9,6 @@ class CourseContent extends Model
 {
     use HasFactory;
     public $table = 'course_contents';
-    public $timestamps = false;
     protected $fillable = [
         'about_course',
         'course_description',

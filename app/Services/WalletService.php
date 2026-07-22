@@ -77,7 +77,6 @@ class WalletService
                 'note' => $note,
                 'performed_by_type' => $performedByType,
                 'performed_by_id' => $performedById,
-                'created_at' => now(),
             ]);
 
             return $transaction;
@@ -145,7 +144,6 @@ class WalletService
                 'note' => $note,
                 'performed_by_type' => $performedByType,
                 'performed_by_id' => $performedById,
-                'created_at' => now(),
             ]);
 
             return $transaction;

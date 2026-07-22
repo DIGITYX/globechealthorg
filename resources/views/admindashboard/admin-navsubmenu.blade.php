@@ -4,6 +4,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-landing-content">landing content</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-campus-images-content">campus images</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-notices-content">notices</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-latest-news-content"><i class="bi bi-megaphone me-2"></i>latest notifications</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-courses-content">courses</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-youtube-videos-content">youtube videos</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-placement-partners-content">placement partners</li>

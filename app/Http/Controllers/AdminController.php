@@ -41,6 +41,7 @@ use App\Models\WalletTransaction;
 use App\Models\WalletCreditRequest;
 use App\Models\InstituteRenewalPlan;
 use App\Models\InstituteRenewalRequest;
+use App\Models\LatestNews;
 use App\Exceptions\InsufficientWalletBalanceException;
 use App\Services\WalletService;
 use App\Services\PassoutService;
@@ -437,6 +438,94 @@ class AdminController extends Controller
         } catch (\Exception $e) {
             return response()->json([
                 "message" => "An error occurred while updating the notice.",
+            ]);
+        }
+    }
+
+    // ─── LATEST NEWS CRUD ──────────────────────────────────────────
+
+    public function AddLatestNews(Request $request)
+    {
+        $request->validate([
+            'news-content' => 'required|min:2',
+            'news-new-until' => 'nullable|date',
+        ], [
+            'news-content.required' => 'Please enter news content.',
+            'news-content.min' => 'News content must be at least 2 characters.',
+        ]);
+
+        $matchData = [
+            'news_content' => $request['news-content'],
+            'new_until' => $request['news-new-until'] ?? null,
+            'is_active' => 1,
+        ];
+
+        $result = LatestNews::create($matchData);
+
+        if ($result) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Latest news added successfully!',
+            ]);
+        }
+    }
+
+    public function FetchLatestNews()
+    {
+        $news = LatestNews::orderBy('id', 'desc')->get()->map(function ($item) {
+            $item->is_new = $item->is_new;
+            return $item;
+        });
+        return response()->json($news);
+    }
+
+    public function UpdateLatestNews($id)
+    {
+        $news = LatestNews::find($id);
+        if (!$news) {
+            return response()->json(['status' => 404, 'message' => 'News not found.']);
+        }
+
+        $getData = request()->validate([
+            'update-news-content' => 'nullable|min:2',
+            'update-news-new-until' => 'nullable|date',
+            'update-news-is-active' => 'nullable|boolean',
+        ]);
+
+        $matchData = [];
+        if (isset($getData['update-news-content'])) {
+            $matchData['news_content'] = $getData['update-news-content'];
+        }
+        if (array_key_exists('update-news-new-until', $getData)) {
+            $matchData['new_until'] = $getData['update-news-new-until'];
+        }
+        if (request()->has('update-news-is-active')) {
+            $matchData['is_active'] = request('update-news-is-active');
+        }
+
+        $news->update($matchData);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Latest news updated successfully!',
+        ]);
+    }
+
+    public function DeleteLatestNews($id)
+    {
+        try {
+            $news = LatestNews::find($id);
+            if (!$news) {
+                return response()->json(['message' => 'News not found.']);
+            }
+            $news->delete();
+            return response()->json([
+                'status' => 200,
+                'message' => 'Latest news deleted successfully.',
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'An error occurred while deleting.',
             ]);
         }
     }
@@ -2018,6 +2107,7 @@ class AdminController extends Controller
             "academic_department_name" => $request["academic-department-name"],
             "academic_department_content" =>
                 $request["academic-department-content"],
+            "is_visible" => $request->has('academic-department-visibility') ? 1 : 0,
         ];
 
         $result = CreateDepartment::create($matchData);
@@ -2052,6 +2142,7 @@ class AdminController extends Controller
                 "academic_department_name" => $validated["department-name"],
                 "academic_department_content" =>
                     $validated["department-description"],
+                "is_visible" => $request->has('department-is-visible') ? 1 : 0,
             ],
         );
         if ($department) {
@@ -6498,6 +6589,26 @@ class AdminController extends Controller
      * Fetch distinct months (YYYY-MM) that have approved marksheet records.
      * Used to populate the month filter dropdown dynamically.
      */
+    public function MarksheetBack()
+    {
+        // Convert background image to base64 (Dompdf cannot load external CSS background URLs)
+        $bgBase64 = null;
+        $bgPath = public_path('assets/images/marksheetback.png');
+        if (file_exists($bgPath)) {
+            $ext = strtolower(pathinfo($bgPath, PATHINFO_EXTENSION));
+            $mime = $ext === 'jpg' ? 'jpeg' : $ext;
+            $bgBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($bgPath));
+        }
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.marksheet-back', compact('bgBase64'));
+        $pdf->setPaper('A4', 'portrait');
+        return $pdf->stream('marksheet-back.pdf');
+    }
+
+    /**
+     * Fetch distinct months (YYYY-MM) that have approved marksheet records.
+     * Used to populate the month filter dropdown dynamically.
+     */
     public function FetchApprovedMarksheetMonths(Request $request)
     {
         $query = MarksheetSemester::where('marksheet_status', 'approved')
@@ -7311,6 +7422,7 @@ class AdminController extends Controller
 
             // Stamp from admin panel (AddSign)
             $stampBase64 = null;
+            $controllerSignature = null;
             $sign = \App\Models\AddSign::first();
             if ($sign && $sign->stamp_pic) {
                 $stampPath = storage_path('app/public/' . $sign->stamp_pic);
@@ -7318,6 +7430,14 @@ class AdminController extends Controller
                     $ext = strtolower(pathinfo($stampPath, PATHINFO_EXTENSION));
                     $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
                     $stampBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($stampPath));
+                }
+            }
+            if ($sign && $sign->examination_controller) {
+                $sigPath = storage_path('app/public/' . $sign->examination_controller);
+                if (file_exists($sigPath)) {
+                    $ext = strtolower(pathinfo($sigPath, PATHINFO_EXTENSION));
+                    $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
+                    $controllerSignature = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($sigPath));
                 }
             }
 
@@ -7355,7 +7475,7 @@ class AdminController extends Controller
                 'university_logo'    => $logoBase64,
                 'university_address' => 'Registered Office: 248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India',
                 'watermark_text'     => 'GLOBAL HEALTH',
-                'signature_img'      => null,
+                'controller_signature' => $controllerSignature,
                 'stamp_img'          => $stampBase64,
                 'roll_number'        => $admitCard->roll_no ?? $student->applicant_enrollment_no,
                 'semester_year'      => $subjects->first() ? ($subjects->first()->semester ?? ($subjects->first()->year ?? '')) : '',

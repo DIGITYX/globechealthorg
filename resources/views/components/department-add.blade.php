@@ -10,6 +10,12 @@
             <label for="academic-department-content" class="form-label text-capitalize main-font fze">department description</label>
             <textarea class="form-control main-font fze shadow-none" id="academic-department-content" name="academic-department-content" style="height: 150px;"></textarea>
         </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input shadow-none" id="academic-department-visibility" name="academic-department-visibility" value="1" checked>
+            <label class="form-check-label main-font fze text-capitalize" for="academic-department-visibility">
+                <i class="bi bi-eye me-1"></i> Show to Institutes
+            </label>
+        </div>
         <button type="submit" class="btn btn-success px-4 py-2 shadow-none border-0">Submit</button>
     </form>
     <div class="card border-0 bg-light shadow-sm mt-2">

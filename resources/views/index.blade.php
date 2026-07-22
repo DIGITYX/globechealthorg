@@ -211,6 +211,18 @@
         }
 
         /* latest-blogs end */
+
+        /* latest-notifications start */
+        #latest-notifications .latest-news-item {
+            transition: background-color 0.3s ease;
+        }
+        #latest-notifications .latest-news-item:hover {
+            background-color: #fbd13a33;
+        }
+        #latest-notifications .latest-news-item:last-child {
+            border-bottom: none !important;
+        }
+        /* latest-notifications end */
     </style>
     @endsection
     {{--main content start--}}
@@ -552,72 +564,304 @@
     </section>
     {{--testimonials end--}}
 
-    {{--get in touch--}}
-    <section id="getintouch">
-        <div class="container-fluid p-5 pt-2">
-            <h2 class="fw-bold fze-4 main-font text-center text-capitalize mb-3">register now</h2>
-            <div class="d-flex justify-content-center align-items-center">
-                <p class="font-500 fze main-font w-50 text-center">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ut cumque dignissimos maiores iure aspernatur fugit nihil. consectetur adipisicing elit. Ut cumque dignissimos maiores iure aspernatur fugit nihil.</p>
+    {{-- The AHA Edge --}}
+    <section id="aha-edge" style="background-color: #F9EFC8;">
+        <div class="container-fluid p-5 pt-3">
+            <style>
+                #aha-edge .aha-header {
+                    text-align: center;
+                    margin-bottom: 35px;
+                }
+                #aha-edge .aha-main-title {
+                    font-size: 42px;
+                    font-weight: bold;
+                    color: #7a0202;
+                    letter-spacing: 2px;
+                    margin-bottom: 10px;
+                    text-transform: uppercase;
+                }
+                #aha-edge .aha-subtitle {
+                    font-size: 18px;
+                    color: #7a0202;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                }
+                #aha-edge .aha-row-1 {
+                    display: flex;
+                    gap: 15px;
+                    margin-bottom: 15px;
+                }
+                #aha-edge .aha-row-2 {
+                    display: flex;
+                    gap: 15px;
+                }
+                #aha-edge .aha-card {
+                    padding: 30px 25px;
+                    border: 3px solid transparent;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    min-height: 200px;
+                    transition: transform 0.2s ease, box-shadow 0.2s ease;
+                }
+                #aha-edge .aha-card:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+                }
+                #aha-edge .aha-card-primary {
+                    background-color: #7a0202;
+                    color: #ffffff;
+                }
+                #aha-edge .aha-card-secondary {
+                    background-color: #fbd13a;
+                    color: #2c3e50;
+                }
+                #aha-edge .aha-card-light {
+                    background-color: #ffffff;
+                    color: #2c3e50;
+                    border-color: #fbd13a;
+                }
+                #aha-edge .aha-card-title {
+                    font-size: 24px;
+                    font-weight: bold;
+                    line-height: 1.3;
+                    margin-bottom: 12px;
+                }
+                #aha-edge .aha-card-desc {
+                    font-size: 14px;
+                    line-height: 1.5;
+                    opacity: 0.95;
+                }
+                #aha-edge .aha-row-1 .aha-card-left {
+                    flex: 1.2;
+                    position: relative;
+                }
+                #aha-edge .aha-row-1 .aha-card-right {
+                    flex: 1;
+                    position: relative;
+                }
+                #aha-edge .aha-doctor-img {
+                    position: absolute;
+                    right: 15px;
+                    bottom: 10px;
+                    width: 150px;
+                    height: 180px;
+                    object-fit: cover;
+                    object-position: top center;
+                    border-radius: 8px;
+                    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+                }
+                #aha-edge .aha-card-right .aha-card-title,
+                #aha-edge .aha-card-right .aha-card-desc {
+                    padding-right: 160px;
+                }
+                #aha-edge .aha-badge-container {
+                    position: absolute;
+                    right: 20px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    width: 110px;
+                    height: 140px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                }
+                #aha-edge .aha-badge-img {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    object-fit: contain;
+                    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2));
+                }
+                #aha-edge .aha-badge-text {
+                    position: relative;
+                    z-index: 2;
+                    font-size: 22px;
+                    font-weight: bold;
+                    color: #ffffff;
+                    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+                    text-align: center;
+                    line-height: 1.2;
+                    margin-top: -8px;
+                }
+                #aha-edge .aha-badge-excellence {
+                    font-size: 9px;
+                    letter-spacing: 0.5px;
+                }
+                #aha-edge .aha-card-left .aha-card-title,
+                #aha-edge .aha-card-left .aha-card-desc {
+                    padding-right: 130px;
+                }
+                #aha-edge .aha-row-2 .aha-card {
+                    flex: 1;
+                }
+                @media (max-width: 700px) {
+                    #aha-edge .aha-row-1,
+                    #aha-edge .aha-row-2 {
+                        flex-direction: column;
+                    }
+                    #aha-edge .aha-badge-container {
+                        display: none;
+                    }
+                    #aha-edge .aha-main-title {
+                        font-size: 28px;
+                    }
+                }
+            </style>
+
+            <div class="aha-header">
+                <h1 class="aha-main-title">The AHA Edge</h1>
+                <p class="aha-subtitle">Why We Are The Gold Standard In Allied Health</p>
             </div>
-            <div class="card border-0 shadow-sm mt-5 mx-5" style="background-color: #7a02021c;">
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6 h-100 pe-2">
-                            <div class="card border-0 shadow-sm h-100" style="background-color: #fbd13aa1;">
-                                <div class="card-body h-100 py-3">
-                                    <h5 class="text-capitalize fze-1 mb-4 third-font font-500 mt-3">let's get started!</h5>
-                                    <h3 class="text-capitalize fze-3 mb-4 main-font fw-bold font-s-2">globe allied healthcare skill council</h3>
-                                    <p class="text-capitalize fze mb-4 main-font font-500">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Tenetur laborum earum voluptatum veritatis eveniet facilis maxime harum. Eligendi esse eaque voluptatibus facere distinctio? Mollitia natus tenetur ducimus, at impedit nostrum.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6 ps-1">
-                            <div class="card border-0">
-                                <div class="card-body">
-                                    <form>
-                                        <div class="form-floating mb-3">
-                                            <input type="text" class="form-control shadow-none" id="register-user-name" name="register-user-name" placeholder="John Doe">
-                                            <label for="register-user-name">Full Name</label>
-                                        </div>
-                                        <div class="form-floating mb-3">
-                                            <input type="email" class="form-control shadow-none" id="register-user-email" name="register-user-email" placeholder="John@gmail.com">
-                                            <label for="register-user-email">Email Address</label>
-                                        </div>
-                                        <div class="form-floating mb-3">
-                                            <input type="number" class="form-control shadow-none" id="register-user-contact-number" name="register-user-contact-number" placeholder="+919163715179">
-                                            <label for="register-user-contact-number">Contact Number</label>
-                                        </div>
-                                        <div class="form-floating mb-3">
-                                            <select class="form-select pt-0 shadow-none" id="register-user-department">
-                                                <option selected>Choose Your Interested Department</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
-                                            </select>
-                                        </div>
-                                        <div class="form-floating mb-3">
-                                            <select class="form-select pt-0 shadow-none" id="register-user-course">
-                                                <option selected>Choose Your Interested Course</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
-                                            </select>
-                                        </div>
-                                        <div class="form-floating mb-4">
-                                            <textarea class="form-control shadow-none" id="register-user-message" style="height: 100px" placeholder="Leave some comments here."></textarea>
-                                            <label for="register-user-message">Message</label>
-                                        </div>
-                                        <button type="submit" class="btn shadow-none web-btn-2 px-4 py-2 fze font-500">Submit<i class="bi bi-send-plus ms-2"></i></button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+
+            <div class="aha-row-1">
+                <div class="aha-card aha-card-primary aha-card-left">
+                    <div class="aha-card-title">40+ Years of<br>Apollo Legacy</div>
+                    <div class="aha-card-desc">Backed by Asia's largest integrated healthcare group.</div>
+                </div>
+                <div class="aha-card aha-card-light aha-card-right">
+                    <div class="aha-card-title">Industry-aligned<br>Curriculum</div>
+                    <div class="aha-card-desc">Designed around hospital practices, protocols and medical technologies.</div>
+                    <img src="{{ asset('assets/images/ai-generative-portrait-of-confident-male-doctor-in-white-coat-and-stethoscope-standing-with-arms-crossed-and-looking-at-camera-photo.jpg.jpeg') }}" alt="Healthcare Professional" class="aha-doctor-img">
+                </div>
+            </div>
+
+            <div class="aha-row-2">
+                <div class="aha-card aha-card-primary">
+                    <div class="aha-card-title">60% Hospital-based<br>Clinical Training</div>
+                    <div class="aha-card-desc">Get real-world clinical exposure from day one</div>
+                </div>
+                <div class="aha-card aha-card-secondary">
+                    <div class="aha-card-title">100% Placement<br>Support</div>
+                    <div class="aha-card-desc">Dedicated placement cell with connections to leading healthcare providers.</div>
+                </div>
+                <div class="aha-card aha-card-primary">
+                    <div class="aha-card-title">Earn While You<br>Learn</div>
+                    <div class="aha-card-desc">Paid final-year internship within Apollo & other corporate hospitals</div>
                 </div>
             </div>
         </div>
     </section>
-    {{--get in touch--}}
+
+    {{-- Careers After Allied Health --}}
+    <section id="careers-allied-health" style="background-color: #F9EFC8;">
+        <div class="container-fluid p-5 pt-3">
+            <style>
+                #careers-allied-health .cah-header {
+                    text-align: center;
+                    margin-bottom: 30px;
+                }
+                #careers-allied-health .cah-main-title {
+                    font-size: 42px;
+                    font-weight: bold;
+                    color: #7a0202;
+                    letter-spacing: 1px;
+                    margin-bottom: 15px;
+                    text-transform: uppercase;
+                }
+                #careers-allied-health .cah-subtitle {
+                    font-size: 18px;
+                    color: #2c3e50;
+                    font-weight: 400;
+                }
+                #careers-allied-health .cah-row {
+                    display: flex;
+                    gap: 12px;
+                    margin-bottom: 12px;
+                }
+                #careers-allied-health .cah-row-3-inner {
+                    display: flex;
+                    gap: 12px;
+                    width: 70%;
+                    margin: 0 auto;
+                }
+                #careers-allied-health .cah-card {
+                    padding: 18px 15px;
+                    border: 2px solid transparent;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    text-align: center;
+                    min-height: 80px;
+                    font-weight: 600;
+                    font-size: 14px;
+                    line-height: 1.4;
+                    transition: transform 0.2s ease, box-shadow 0.2s ease;
+                }
+                #careers-allied-health .cah-card:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                }
+                #careers-allied-health .cah-primary {
+                    background-color: #7a0202;
+                    color: #ffffff;
+                }
+                #careers-allied-health .cah-secondary {
+                    background-color: #fbd13a;
+                    color: #2c3e50;
+                }
+                #careers-allied-health .cah-light {
+                    background-color: #ffffff;
+                    color: #2c3e50;
+                    border-color: #7a0202;
+                }
+                #careers-allied-health .cah-big {
+                    flex: 3.5;
+                }
+                #careers-allied-health .cah-normal {
+                    flex: 2.16;
+                }
+                #careers-allied-health .cah-row-3-card {
+                    flex: 1;
+                }
+                @media (max-width: 700px) {
+                    #careers-allied-health .cah-row {
+                        flex-wrap: wrap;
+                    }
+                    #careers-allied-health .cah-big,
+                    #careers-allied-health .cah-normal {
+                        flex: 1 1 calc(50% - 8px);
+                        min-width: 150px;
+                    }
+                    #careers-allied-health .cah-row-3-inner {
+                        flex-direction: column;
+                        width: 90%;
+                    }
+                    #careers-allied-health .cah-main-title {
+                        font-size: 26px;
+                    }
+                }
+            </style>
+
+            <div class="cah-header">
+                <h1 class="cah-main-title">Careers After Allied Health</h1>
+                <p class="cah-subtitle">Explore diverse career opportunities across the healthcare ecosystem.</p>
+            </div>
+
+            <div class="cah-row">
+                <div class="cah-card cah-light cah-big">MEDICAL LABORATORY<br>TECHNOLOGIST</div>
+                <div class="cah-card cah-secondary cah-normal">CARDIAC CARE<br>TECHNICIAN</div>
+                <div class="cah-card cah-primary cah-normal">RESPIRATORY<br>THERAPIST</div>
+                <div class="cah-card cah-secondary cah-normal">OPTOMETRIST</div>
+            </div>
+
+            <div class="cah-row">
+                <div class="cah-card cah-secondary cah-normal">CRITICAL CARE<br>TECHNOLOGIST</div>
+                <div class="cah-card cah-primary cah-big">RADIOLOGY & IMAGING<br>TECHNOLOGIST</div>
+                <div class="cah-card cah-light cah-normal">DIALYSIS<br>TECHNICIAN</div>
+                <div class="cah-card cah-primary cah-normal">ANAESTHESIA<br>TECHNICIAN</div>
+            </div>
+
+            <div class="cah-row" style="justify-content: center;">
+                <div class="cah-row-3-inner">
+                    <div class="cah-card cah-light cah-row-3-card">OPERATION THEATRE<br>(OT) TECHNICIAN</div>
+                    <div class="cah-card cah-secondary cah-row-3-card">EMERGENCY MEDICAL<br>TECHNICIAN (EMT)</div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     {{--latest-blogs--}}
     <section id="latest-blogs">
@@ -879,6 +1123,33 @@
 
                 $('.notice-body').html(content);
             }).fail(() => alert('An error occurred while fetching data.'));
+
+            // Fetch and display latest notifications section (from latest_news table)
+            // The header marquee ticker is populated by navbar.blade.php itself
+            $.get('{{ route("fetch-landing-latest-news") }}', (response) => {
+                const sectionContent = response.length ?
+                    response.map((item) => {
+                        const today = new Date(); today.setHours(0, 0, 0, 0);
+                        const dateStr = item.new_until ? item.new_until.split('T')[0] : null;
+                        const newUntil = dateStr ? new Date(dateStr.replace(/-/g, '/')) : null;
+                        const showBadge = newUntil && newUntil >= today;
+                        const badgeHtml = showBadge ? '<span class="badge bg-danger ms-2" style="font-size: 0.6rem;">NEW</span>' : '';
+                        return `
+                            <div class="d-flex align-items-center py-3 border-bottom latest-news-item">
+                                <div class="me-3">
+                                    <i class="fa-regular fa-bell fze-2" style="color: #7a0202;"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <p class="mb-0 fze main-font">${badgeHtml}${item.news_content}</p>
+                                    <small class="text-muted fze">${item.created_at ? new Date(item.created_at).toLocaleDateString('en-GB') : ''}</small>
+                                </div>
+                            </div>
+                        `;
+                    }).join('') :
+                    '<p class="text-center text-muted fze py-3 mb-0"><i class="bi bi-info-circle me-2"></i>No notifications at this time.</p>';
+
+                $('#latest-notifications-body').html(sectionContent);
+            }).fail(() => alert('An error occurred while fetching notifications.'));
 
         });
     </script>

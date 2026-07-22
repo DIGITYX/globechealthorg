@@ -12,6 +12,7 @@ class CreateDepartment extends Model
     protected $fillable = [
         'academic_department_name',
         'academic_department_content',
+        'is_visible',
     ];
 
     public function courses()

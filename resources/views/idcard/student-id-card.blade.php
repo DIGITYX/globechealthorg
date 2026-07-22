@@ -236,50 +236,68 @@
     display:flex;
     align-items:flex-end;
     justify-content:space-between;
-    margin-top:14px;
-    padding-right:10px;
+    margin-top:-26px;
+    padding-right:71px;
   }
-  .sign{
-    text-align:center;
-    position:relative;
-  }
-  .sign .script{
-    font-family:'Dancing Script',cursive;
-    font-size:30px;
-    color:#222;
-    min-height:40px;
-  }
-  .sign .script img{
-    max-height:38px;max-width:140px;object-fit:contain;
-  }
-  .sign .line{
-    width:150px;
-    border-top:1px solid #333;
-    margin:2px auto 4px;
-  }
-  .sign .caption{font-size:11px;font-weight:600;color:#444;}
 
-  .seal{
+  /* ── Signature + Stamp Stack (like datesheet) ── */
+  .signature-stack{
+    position:relative;
+    display:inline-block;
+    text-align:center;
+    min-height:100px;
+    margin-left:auto;
+  }
+  .signature-stack .stamp-img{
+    display:block;
+    margin:0 auto;
+    width:100px;
+    height:auto;
+    opacity:0.85;
+  }
+  .signature-stack .stamp-placeholder{
     width:80px;height:80px;
     border-radius:50%;
     border:2px dashed var(--maroon);
     display:flex;align-items:center;justify-content:center;
+    margin:0 auto;
     text-align:center;
     font-size:7.5px;
     font-weight:700;
     color:var(--maroon);
     line-height:1.2;
     padding:4px;
-    position:relative;
-    overflow:hidden;
   }
-  .seal img{
+  .signature-stack .sign-img{
     position:absolute;
-    top:50%;left:50%;
-    transform:translate(-50%,-50%);
-    max-width:100%;max-height:100%;
+    bottom:40px;
+    left:50%;
+    transform:translateX(-50%);
+    max-height:38px;
+    max-width:120px;
     object-fit:contain;
-    opacity:0.7;
+    z-index:2;
+  }
+  .signature-stack .sign-placeholder{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:2;
+  }
+  .signature-stack .sign-line{
+    width:130px;
+    border-top:1px solid #333;
+    margin:-4px auto 2px;
+    position:relative;
+    z-index:1;
+  }
+  .signature-stack .sign-caption{
+    font-size:11px;
+    font-weight:600;
+    color:#444;
+    position:relative;
+    z-index:1;
   }
 
   .right-col{
@@ -352,15 +370,20 @@
       margin: 0;
     }
     html, body{
-      margin:0; padding:0; background:#fff;
+      margin:0; padding:0;
       width:91.6mm; height:59.98mm;
       display:block;
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
     }
     .print-page{
       width:91.6mm;
       height:59.98mm;
       overflow:hidden;
       position:relative;
+      background:var(--cream);
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
     }
     .card{
       position:absolute;
@@ -368,8 +391,11 @@
       transform: scale(0.3234);
       transform-origin: top left;
       box-shadow:none;
-      border:1px solid #ccc;
-      border-radius:0;
+      border:none;
+      border-radius:22px;
+      background:var(--cream);
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
     }
     .btn-ctrl{ display:none !important; }
   }
@@ -480,8 +506,8 @@ $qrCodeBase64 = $id_card_qr ?? null;
       <div class="accred-label">RECOGNISED &amp; AFFILIATED</div>
       <div class="badges">
         <div class="badge"><img src="{{ asset('assets/images/skill.png') }}" alt="Skill India"></div>
-        <div class="badge"><img src="{{ asset('assets/images/ncvet.jpg') }}" alt="NCVET"></div>
-        <div class="badge"><img src="{{ asset('assets/images/iso.webp') }}" alt="ISO 9001:2015"></div>
+        <div class="badge"><img src="{{ asset('assets/images/ncvet.png') }}" alt="NCVET"></div>
+        <div class="badge"><img src="{{ asset('assets/images/iso.png') }}" alt="ISO 9001:2015"></div>
       </div>
       <div class="website">🌐 www.globechealth.ac.in</div>
     </div>
@@ -516,12 +542,12 @@ $qrCodeBase64 = $id_card_qr ?? null;
 
     <div class="details-col">
       <div class="field">
-        <div class="k">Institute</div><div>:</div>
-        <div class="v">{{ $institute_name ?? '—' }}@if(!empty($institute_code)) ({{ $institute_code }})@endif</div>
-      </div>
-      <div class="field">
         <div class="k">Student Name</div><div>:</div>
         <div class="v">{{ $studentName }}</div>
+      </div>
+      <div class="field">
+        <div class="k">Institute</div><div>:</div>
+        <div class="v">{{ $institute_name ?? '—' }}@if(!empty($institute_code)) ({{ $institute_code }})@endif</div>
       </div>
       <div class="field">
         <div class="k">Father's Name</div><div>:</div>
@@ -553,31 +579,31 @@ $qrCodeBase64 = $id_card_qr ?? null;
       </div>
 
       <div class="sign-row">
-        <div class="sign">
-          <div class="script">
-            @if($directorSigBase64)
-              <img src="{{ $directorSigBase64 }}" alt="Director Signature">
-            @else
+        <div class="signature-stack">
+          @if($stampBase64)
+            <img src="{{ $stampBase64 }}" class="stamp-img" alt="Stamp">
+          @else
+            <div class="stamp-placeholder">
+              @if(!empty($official_stamp))
+              <span style="font-size:9px;color:#999;">Stamp not found</span>
+              @else
+              GLOBE ALLIED<br>HEALTHCARE<br>SKILL COUNCIL
+              @endif
+            </div>
+          @endif
+          @if($directorSigBase64)
+            <img src="{{ $directorSigBase64 }}" class="sign-img" alt="Signature">
+          @else
+            <div class="sign-placeholder">
               @if(!empty($director_signature))
               <span style="font-size:12px;color:#999;">Sig. not found</span>
               @else
               <span style="font-size:12px;color:#999;">No signature</span>
               @endif
-            @endif
-          </div>
-          <div class="line"></div>
-          <div class="caption">Authorised Signatory</div>
-        </div>
-        <div class="seal">
-          @if($stampBase64)
-            <img src="{{ $stampBase64 }}" alt="Stamp">
-          @else
-            @if(!empty($official_stamp))
-            <span style="font-size:9px;color:#999;">Stamp not found</span>
-            @else
-            GLOBE ALLIED<br>HEALTHCARE<br>SKILL COUNCIL
-            @endif
+            </div>
           @endif
+          <div class="sign-line"></div>
+          <div class="sign-caption">Authorised Signatory</div>
         </div>
       </div>
     </div>
@@ -647,7 +673,7 @@ $qrCodeBase64 = $id_card_qr ?? null;
         var orig = btn.innerHTML;
         btn.innerHTML = 'Generating...';
         btn.disabled = true;
-        html2canvas(card, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff', logging: false })
+        html2canvas(card, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#FFFBF3', logging: false })
             .then(function(c) {
                 var a = document.createElement('a');
                 a.download = 'idcard-{{ $student->applicant_enrollment_no ?? 'student' }}.jpg';

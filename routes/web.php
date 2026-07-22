@@ -15,6 +15,7 @@ Route::controller(HomeController::class)->group(function () {
         "fetch-landing-content",
     );
     Route::get("landingnotice", "LandingNotice")->name("fetch-landing-notice");
+    Route::get("landinglatestnews", "LandingLatestNews")->name("fetch-landing-latest-news");
 });
 
 Route::middleware("auth:admin")->group(function () {
@@ -49,6 +50,19 @@ Route::middleware("auth:admin")->group(function () {
         );
         Route::get("fetch-notice-content", "FetchNoticeContent")->name(
             "fetch-notice-content",
+        );
+        // Latest News
+        Route::post("add-latest-news", "AddLatestNews")->name(
+            "add-latest-news",
+        );
+        Route::get("fetch-latest-news", "FetchLatestNews")->name(
+            "fetch-latest-news",
+        );
+        Route::post("update-latest-news/{id}", "UpdateLatestNews")->name(
+            "update-latest-news",
+        );
+        Route::delete("delete-latest-news/{id}", "DeleteLatestNews")->name(
+            "delete-latest-news",
         );
         Route::post("create-course-content", "CreatecourseContent")->name(
             "create-course-content",
@@ -415,6 +429,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/institute-marksheet/approved/months", "FetchApprovedMarksheetMonths")->name("admin-marksheet-approved-months");
         Route::get("admin/institute-marksheet/exam-held-options/{semesterId}", "FetchExamHeldForSemester")->name("admin-marksheet-exam-held-options");
         Route::post("admin/institute-marksheet/semester/approve", "ApproveSemester")->name("admin-marksheet-semester-approve");
+        Route::get("admin/marksheet-back", "MarksheetBack")->name("admin-marksheet-back");
         // Admin Institute Marksheet Entry (Auto-Approve)
         Route::get("admin/institute-marksheet/edit/{enrollmentno}", "AdminInstituteMarksheetEdit")->name("admin-institute-marksheet-edit");
         Route::post("admin/institute-marksheet/save", "AdminInstituteMarksheetSave")->name("admin-institute-marksheet-save");

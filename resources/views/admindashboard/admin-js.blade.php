@@ -340,6 +340,10 @@
                 view: '.notices-content-view-data'
             },
             {
+                nav: '.nav-latest-news-content',
+                view: '.latest-news-view-data'
+            },
+            {
                 nav: '.nav-courses-content',
                 view: '.courses-content-view-data'
             },
@@ -1933,6 +1937,180 @@
             }).fail(() => alert('An error occurred while fetching data.'));
         }
 
+        // ── LATEST NEWS CRUD ──
+        $('#latest-news-view-data-form').on('submit', function(e) {
+            e.preventDefault();
+            const $form = $(this);
+            const content = $form.find('#news-content').val();
+            const newUntilRaw = $form.find('#news-new-until').val().trim();
+            if (content == '') {
+                $form.find('.latest-news-view-data-form-result').html(`<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-exclamation-triangle me-3"></i><strong>Notification content is required!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`);
+                return;
+            }
+            // Convert date to ISO format before submitting (like notices does)
+            if (newUntilRaw) {
+                const ddmmyyyy = /^(\d{2})\/(\d{2})\/(\d{4})$/;
+                const iso = /^(\d{4})-(\d{2})-(\d{2})$/;
+                const m = newUntilRaw.match(ddmmyyyy);
+                const i = newUntilRaw.match(iso);
+                if (!m && !i) {
+                    $form.find('.latest-news-view-data-form-result').html(`<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-exclamation-triangle me-3"></i><strong>Date must be in dd/mm/yyyy or YYYY-MM-DD format!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`);
+                    return;
+                }
+                if (m) {
+                    // Override the field value with ISO format so the server can validate it as a date
+                    $form.find('#news-new-until').val(m[3] + '-' + m[2] + '-' + m[1]);
+                }
+            }
+            $.ajax({
+                url: "{{ route('add-latest-news') }}",
+                method: 'POST',
+                data: $form.serialize(),
+                success: function(response) {
+                    if (response.status == 200) {
+                        $form.find('.latest-news-view-data-form-result').html(`<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`);
+                        fetchLatestNewsContent();
+                        $form[0].reset();
+                    }
+                },
+                error: function(xhr) {
+                    let msg = 'An error occurred.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    else if (xhr.responseJSON && xhr.responseJSON.errors) msg = Object.values(xhr.responseJSON.errors).flat().join('<br>');
+                    $form.find('.latest-news-view-data-form-result').html(`<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><strong>${msg}</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`);
+                }
+            });
+        });
+
+        function fetchLatestNewsContent() {
+            $.get('{{ route("fetch-latest-news") }}', (response) => {
+                const content = response.length ?
+                    response.map((item, index) => {
+                        const today = new Date(); today.setHours(0, 0, 0, 0);
+                        const dateStr = item.new_until ? item.new_until.split('T')[0] : null;
+                        const newUntil = dateStr ? new Date(dateStr.replace(/-/g, '/')) : null;
+                        const showBadge = newUntil && newUntil >= today;
+                        const badgeHtml = showBadge ? '<span class="badge bg-danger ms-2" style="font-size:0.6rem;">NEW</span>' : '';
+                        const newUntilDisplay = dateStr ? dateStr.split('-').reverse().join('/') : '&mdash;';
+                        const statusHtml = item.is_active ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>';
+                        const deleteUrl = '{{ route("delete-latest-news", ":id") }}'.replace(':id', item.id);
+                        return `<tr>
+                            <th scope="row" class="text-center fze">${index + 1}</th>                             <td class="fze">${badgeHtml}${item.news_content}</td>
+                            <td class="text-center fze">${newUntilDisplay}</td>
+                            <td class="text-center fze">${statusHtml}</td>
+                            <td class="text-center fze">                                 <button class="btn btn-info shadow-none border-0 fze me-1 update-latest-news-btn" data-id="${item.id}" data-content="${item.news_content.replace(/"/g, '&quot;')}" data-new-until="${item.new_until ? item.new_until.split('T')[0] : ''}" data-active="${item.is_active}"><i class="fa-solid fa-pen-to-square"></i></button>
+                                <form action="${deleteUrl}" method="POST" class="latest-news-delete d-inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-danger shadow-none border-0 fze" type="submit"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>`;
+                    }).join('') :
+                    '<tr><td colspan="5" class="text-center fze text-muted py-3">No notifications found.</td></tr>';
+                $('#latest-news-view-data-table tbody').html(content);
+            }).fail(() => alert('An error occurred while fetching data.'));
+        }
+
+        // Delete latest news via AJAX
+        $(document).on('submit', '.latest-news-delete', function(e) {
+            e.preventDefault();
+            if (!confirm('Delete this notification?')) return;
+            const form = $(this);
+            $.ajax({
+                url: form.attr('action'),
+                method: 'POST',
+                data: form.serialize(),
+                success: function(response) {
+                    if (response.status == 200) {
+                        fetchLatestNewsContent();
+                    }
+                },
+                error: function() { alert('Failed to delete notification.'); }
+            });
+        });
+
+        // Open update modal and populate fields
+        $(document).on('click', '.update-latest-news-btn', function() {
+            const btn = $(this);
+            const id = btn.data('id');
+            const content = btn.data('content');
+            const newUntil = btn.data('new-until');  // YYYY-MM-DD from server
+            const isActive = btn.data('active');
+
+            $('#update-news-id').val(id);
+            $('#update-news-content').val(content);
+            $('#update-news-is-active').val(isActive ? '1' : '0');
+
+            // Convert YYYY-MM-DD to dd/mm/yyyy for the datepicker
+            if (newUntil) {
+                const parts = newUntil.split('-');
+                $('#update-news-new-until').val(parts[2] + '/' + parts[1] + '/' + parts[0]);
+            } else {
+                $('#update-news-new-until').val('');
+            }
+
+            $('#update-latest-news-modal-form').find('.update-latest-news-modal-result').html('');
+            $('#update-latest-news-modal').modal('show');
+        });
+
+        // Update latest news submit
+        $(document).on('submit', '#update-latest-news-modal-form', function(e) {
+            e.preventDefault();
+            const $form = $(this);
+            const id = $('#update-news-id').val();
+            const content = $('#update-news-content').val();
+            const dateRaw = $('#update-news-new-until').val().trim();
+            const isActive = $('#update-news-is-active').val();
+
+            if (content == '') {
+                $form.find('.update-latest-news-modal-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-exclamation-triangle me-3"></i><strong>Notification content is required!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                return;
+            }
+
+            // Convert dd/mm/yyyy to YYYY-MM-DD for server
+            let dateVal = '';
+            if (dateRaw) {
+                const m = dateRaw.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+                const i = dateRaw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                if (m) {
+                    dateVal = m[3] + '-' + m[2] + '-' + m[1];
+                } else if (i) {
+                    dateVal = dateRaw;
+                } else {
+                    $form.find('.update-latest-news-modal-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-exclamation-triangle me-3"></i><strong>Date must be in dd/mm/yyyy or YYYY-MM-DD format!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    return;
+                }
+            }
+
+            $.ajax({
+                url: '{{ route("update-latest-news", "") }}/' + id,
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    'update-news-content': content,
+                    'update-news-new-until': dateVal,
+                    'update-news-is-active': isActive
+                },
+                success: function(response) {
+                    if (response.status == 200) {
+                        $form.find('.update-latest-news-modal-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-emoji-smile me-3"></i><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        fetchLatestNewsContent();
+                        setTimeout(function() {
+                            $('#update-latest-news-modal').modal('hide');
+                            $form[0].reset();
+                        }, 1500);
+                    }
+                },
+                error: function(xhr) {
+                    let msg = 'An error occurred.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    else if (xhr.responseJSON && xhr.responseJSON.errors) msg = Object.values(xhr.responseJSON.errors).flat().join('<br>');
+                    $form.find('.update-latest-news-modal-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><strong>' + msg + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                }
+            });
+        });
+
         function fetchBlogsContent() {
             $.get('{{ route("fetch-blog-content") }}', (response) => {
                 const content = response.length ?
@@ -2023,6 +2201,7 @@
             fetchPlacementPartnerContent();
             fetchMemberContent();
             fetchBlogsContent();
+            fetchLatestNewsContent();
             fetchLandingStatistics();
         }, 1000);
 
@@ -3884,10 +4063,12 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             let departmentName = $(this).closest('tr').find('td').eq(0).text();
             let departmentDes = $(this).closest('tr').find('td').eq(1).text();
             let id = $(this).data('id');
+            let isVisible = $(this).data('visible');
 
             $(document).find('#edit-department-form #department-name').val(departmentName);
             $(document).find('#edit-department-form #department-description').val(departmentDes);
             $(document).find('#edit-department-form #id').val(id);
+            $(document).find('#edit-department-form #department-is-visible').prop('checked', isVisible == 1);
         });
 
         $(this).on('submit', '#edit-department-form', function(e) {
@@ -3899,14 +4080,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 data: $(this).serialize(),
                 success: function(response) {
                     if (response.status == 200) {
-                        $('#edit-department-form .view-result-edit-department').html(`
-
-                            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
-                                <strong>${response.message}</strong>
-                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-
-                            `);
+                        $('#edit-department').modal('hide');
                         form.trigger('reset');
                         fetchDepartmentList();
                     }
@@ -7874,11 +8048,12 @@ function dsFormatDisplay(dateStr) {
                         }
 
                         let rows = '';
-                        courses.forEach(function (c) {
+                        courses.forEach(function (c, index) {
                             const courseName = c.academic_course_name;
                             const existing = existingFees[courseName] || {};
                             rows += `
                                 <tr data-course="${courseName}" data-department="${dept}">
+                                    <td class="fze text-center align-middle">${index + 1}</td>
                                     <td class="fze main-font text-capitalize align-middle">${courseName}</td>
                                     <td><input type="number" class="form-control shadow-none fze main-font cf-fee1 text-center" min="0" step="0.01" value="${existing.center_fee1 ?? 0}" placeholder="0"></td>
                                     <td><input type="number" class="form-control shadow-none fze main-font cf-fee2 text-center" min="0" step="0.01" value="${existing.center_fee2 ?? 0}" placeholder="0"></td>
@@ -7992,9 +8167,10 @@ function dsFormatDisplay(dateStr) {
                 }
 
                 let rows = '';
-                res.data.forEach(function (f) {
+                res.data.forEach(function (f, index) {
                     rows += `
                         <tr data-id="${f.id}">
+                            <td class="fze text-center align-middle">${index + 1}</td>
                             <td class="fze main-font text-capitalize align-middle">${f.course}</td>
                             <td class="fze main-font text-center align-middle">₹${parseFloat(f.center_fee1).toFixed(2)}</td>
                             <td class="fze main-font text-center align-middle">₹${parseFloat(f.center_fee2).toFixed(2)}</td>

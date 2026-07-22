@@ -256,6 +256,12 @@
             <label for="department-description" class="form-label text-capitalize main-font">department description</label>
             <input type="text" class="form-control shadow-none fze main-font" id="department-description" name="department-description">
           </div>
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input shadow-none" id="department-is-visible" name="department-is-visible" value="1" checked>
+            <label class="form-check-label main-font fze text-capitalize" for="department-is-visible">
+              <i class="bi bi-eye me-1"></i> Show to Institutes
+            </label>
+          </div>
           <button type="submit" class="btn btn-success shadow-none border-0 px-4 py-2">Submit</button>
         </form>
       </div>

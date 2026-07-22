@@ -333,6 +333,80 @@
                                             </div>
                                         </div>
                                     </div>
+                                    {{-- Latest News Section --}}
+                                    <div class="latest-news-view-data">
+                                        <div class="container-fluid">
+                                            <form id="latest-news-view-data-form" class="w-100 p-3 border shadow-sm rounded-2">
+                                                @csrf
+                                                <div class="latest-news-view-data-form-result"></div>
+                                                <div class="mb-3">
+                                                    <label for="news-content" class="form-label fze main-font font-500">Latest Notification</label>
+                                                    <textarea class="form-control shadow-none fze main-font" id="news-content" rows="3" name="news-content" placeholder="Enter notification text..."></textarea>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="news-new-until" class="form-label fze main-font font-500">Show "New" Badge Until</label>
+                                                    <input class="form-control shadow-none fze main-font datepicker" type="text" placeholder="dd/mm/yyyy" maxlength="10" id="news-new-until" name="news-new-until">
+                                                    <small class="text-muted fze">Badge shows until this date. Removed automatically the next day.</small>
+                                                </div>
+                                                <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
+                                            </form>
+                                            <div class="card shadow-sm bg-transparent mt-3">
+                                                <div class="card-body p-0">
+                                                    <div class="show-result-latest-news-view-data px-2"></div>
+                                                    <div class="table-responsive">
+                                                        <table id="latest-news-view-data-table" class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="text-capitalize fze col-md-1 text-center" style="color:#7a0202;">Sr. No.</th>
+                                                                    <th class="text-capitalize fze text-center col-md-4" style="color:#7a0202;">Notification</th>
+                                                                    <th class="text-capitalize fze text-center col-md-2" style="color:#7a0202;">New Badge Until</th>
+                                                                    <th class="text-capitalize fze text-center col-md-2" style="color:#7a0202;">Status</th>
+                                                                    <th class="text-capitalize fze text-center col-md-3" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Update Latest News Modal --}}
+                                    <div class="modal fade" id="update-latest-news-modal" tabindex="-1" aria-labelledby="updateLatestNewsModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content">
+                                                <div class="modal-header" style="background-color:#ffcbc8;">
+                                                    <h5 class="modal-title main-font fw-bold fze" id="updateLatestNewsModalLabel"><i class="bi bi-pencil-square me-2"></i>Update Notification</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <form id="update-latest-news-modal-form">
+                                                        @csrf
+                                                        <input type="hidden" id="update-news-id" name="update-news-id">
+                                                        <div class="update-latest-news-modal-result mb-3"></div>
+                                                        <div class="mb-3">
+                                                            <label for="update-news-content" class="form-label fze main-font font-500">Notification Content</label>
+                                                            <textarea class="form-control shadow-none fze main-font" id="update-news-content" name="update-news-content" rows="3" placeholder="Enter notification text..."></textarea>
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label for="update-news-new-until" class="form-label fze main-font font-500">Show "New" Badge Until</label>
+                                                            <input class="form-control shadow-none fze main-font datepicker" type="text" placeholder="dd/mm/yyyy" maxlength="10" id="update-news-new-until" name="update-news-new-until">
+                                                            <small class="text-muted fze">Badge shows until this date. Removed automatically the next day.</small>
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label class="form-label fze main-font font-500">Status</label>
+                                                            <select class="form-select shadow-none fze main-font" id="update-news-is-active" name="update-news-is-active">
+                                                                <option value="1">Active</option>
+                                                                <option value="0">Inactive</option>
+                                                            </select>
+                                                        </div>
+                                                        <button type="submit" class="btn web-btn-2 px-3 py-2 fze"><i class="bi bi-save me-2"></i>Update</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="courses-content-view-data">
                                         <div class="container-fluid">
                                             <form id="courses-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2" enctype="multipart/form-data">
@@ -1628,6 +1702,7 @@
                                                             <table class="table table-bordered table-hover mb-0" id="cf-add-table">
                                                                 <thead style="background-color:#ffcbc8;">
                                                                     <tr>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">Sr. No.</th>
                                                                         <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 1</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 2</th>
@@ -1673,6 +1748,7 @@
                                                             <table class="table table-bordered table-striped table-hover mb-0">
                                                                 <thead style="background-color:#ffcbc8;">
                                                                     <tr>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">Sr. No.</th>
                                                                         <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 1</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 2</th>
@@ -1746,6 +1822,7 @@
                                             <div class="card border-0 shadow-sm mb-3">
                                                 <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
                                                     <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-check-circle me-2"></i>Marksheet Approved</h5>
+                                                    <a href="{{ route('admin-marksheet-back') }}" target="_blank" class="btn btn-sm btn-secondary fze shadow-none"><i class="bi bi-file-earmark me-1"></i>Back Side</a>
                                                 </div>
                                             </div>
                                             <div class="row mb-3">

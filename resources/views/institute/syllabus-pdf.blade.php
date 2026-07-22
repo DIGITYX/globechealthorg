@@ -11,11 +11,12 @@
             font-size: 9px;
             color: #2d2d2d;
             line-height: 1.5;
+            position: relative;
         }
 
         /* ── Watermark ── */
         .watermark {
-            position: fixed;
+            position: absolute;
             top: 180px;
             left: 120px;
             opacity: 0.15;

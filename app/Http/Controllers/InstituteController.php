@@ -50,7 +50,7 @@ class InstituteController extends Controller
     {
         $currentInstitute = Auth::guard('center')->user();
         $instituteDocuments = $currentInstitute;
-        $allDepartments = CreateDepartment::all();
+        $allDepartments = CreateDepartment::where('is_visible', true)->get();
         // Get departments where this institute has enrolled students (for datesheet filter)
         $enrolledDepts = InstituteStudentPersonalDetails::where('institute_name', $currentInstitute->institute_name)
             ->select('applicant_course_department')
@@ -258,7 +258,7 @@ class InstituteController extends Controller
         $student = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollment)
             ->where('institute_name', $institute->institute_name)
             ->firstOrFail();
-        $allDepartments = CreateDepartment::all();
+        $allDepartments = CreateDepartment::where('is_visible', true)->get();
         $allSessions = \App\Models\AcademicSession::where('status', 'active')->orderBy('session_name')->get();
         return view('institute.edit-student', compact('student', 'allDepartments', 'allSessions'));
     }
@@ -2509,6 +2509,7 @@ class InstituteController extends Controller
 
             // Stamp from admin panel (AddSign)
             $stampBase64 = null;
+            $controllerSignature = null;
             $sign = \App\Models\AddSign::first();
             if ($sign && $sign->stamp_pic) {
                 $stampPath = storage_path('app/public/' . $sign->stamp_pic);
@@ -2516,6 +2517,14 @@ class InstituteController extends Controller
                     $ext = strtolower(pathinfo($stampPath, PATHINFO_EXTENSION));
                     $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
                     $stampBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($stampPath));
+                }
+            }
+            if ($sign && $sign->examination_controller) {
+                $sigPath = storage_path('app/public/' . $sign->examination_controller);
+                if (file_exists($sigPath)) {
+                    $ext = strtolower(pathinfo($sigPath, PATHINFO_EXTENSION));
+                    $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
+                    $controllerSignature = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($sigPath));
                 }
             }
 
@@ -2551,7 +2560,7 @@ class InstituteController extends Controller
                 'university_logo'    => $logoBase64,
                 'university_address' => 'Registered Office: 248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India',
                 'watermark_text'     => 'GLOBAL HEALTH',
-                'signature_img'      => null,
+                'controller_signature' => $controllerSignature,
                 'stamp_img'          => $stampBase64,
                 'roll_number'        => $admitCard->roll_no ?? $student->applicant_enrollment_no,
                 'semester_year'      => $subjects->first() ? ($subjects->first()->semester ?? ($subjects->first()->year ?? '—')) : '—',

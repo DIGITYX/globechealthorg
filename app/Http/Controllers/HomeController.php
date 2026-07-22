@@ -15,6 +15,7 @@ use App\Models\StudentPersonalDetails;
 use App\Models\LandingStatistic;
 use App\Models\AddInstitute;
 use App\Models\YoutubeContent;
+use App\Models\LatestNews;
 
 class HomeController extends Controller
 {
@@ -100,6 +101,18 @@ class HomeController extends Controller
             return $notice;
         });
         return response()->json($landingNotice);
+    }
+
+    public function LandingLatestNews()
+    {
+        $latestNews = LatestNews::where('is_active', true)
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->map(function ($news) {
+                $news->is_new = $news->is_new;
+                return $news;
+            });
+        return response()->json($latestNews);
     }
 
     public function BlogsListing()

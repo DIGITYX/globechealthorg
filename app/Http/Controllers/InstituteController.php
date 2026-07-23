@@ -1574,14 +1574,8 @@ class InstituteController extends Controller
 
         $subject = null;
 
-        // Use admin logo for syllabus PDF
-        $logoBase64 = null;
-        $adminLogoPath = public_path('assets/images/logo.png');
-        if (file_exists($adminLogoPath)) {
-            $ext = strtolower(pathinfo($adminLogoPath, PATHINFO_EXTENSION));
-            $mime = $ext === 'jpg' ? 'jpeg' : $ext;
-            $logoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($adminLogoPath));
-        }
+        // Use admin logo for syllabus PDF — downscaled (full size makes Dompdf extremely slow)
+        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo.png'), 400);
 
         $pdf = Pdf::loadView('institute.syllabus-pdf', compact('syllabuses', 'department', 'course', 'subject', 'logoBase64'));
         $pdf->setPaper('A4', 'portrait');
@@ -1602,14 +1596,8 @@ class InstituteController extends Controller
         $course = $syllabus->course;
         $subject = $syllabus->subject_name;
 
-        // Use admin logo for syllabus PDF
-        $logoBase64 = null;
-        $adminLogoPath = public_path('assets/images/logo.png');
-        if (file_exists($adminLogoPath)) {
-            $ext = strtolower(pathinfo($adminLogoPath, PATHINFO_EXTENSION));
-            $mime = $ext === 'jpg' ? 'jpeg' : $ext;
-            $logoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($adminLogoPath));
-        }
+        // Use admin logo for syllabus PDF — downscaled (full size makes Dompdf extremely slow)
+        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo.png'), 400);
 
         $pdf = Pdf::loadView('institute.syllabus-pdf', compact('syllabuses', 'department', 'course', 'subject', 'logoBase64'));
         $pdf->setPaper('A4', 'portrait');
@@ -1752,33 +1740,21 @@ class InstituteController extends Controller
         $year       = $request->input('year');
         $semester   = $request->input('semester');
 
-        // Use admin logo for datesheet PDF (same as syllabus PDF)
-        $logoBase64 = null;
-        $adminLogoPath = public_path('assets/images/logo.png');
-        if (file_exists($adminLogoPath)) {
-            $ext = strtolower(pathinfo($adminLogoPath, PATHINFO_EXTENSION));
-            $mime = $ext === 'jpg' ? 'jpeg' : $ext;
-            $logoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($adminLogoPath));
-        }
+        // Use admin logo for datesheet PDF — downscaled (full size makes Dompdf extremely slow)
+        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo.png'), 400);
         $appName = config('app.name', 'Global Allied Healthcare Skill Council');
 
-        // Load sign & stamp from admin panel
+        // Load sign & stamp from admin panel — downscaled
         $signBase64 = null;
         $stampBase64 = null;
         $signName = 'Director (Academics)';
         $sign = \App\Models\AddSign::first();
         if ($sign) {
-            if ($sign->director_academics && \Illuminate\Support\Facades\Storage::disk('public')->exists($sign->director_academics)) {
-                $fileContent = \Illuminate\Support\Facades\Storage::disk('public')->get($sign->director_academics);
-                $ext = strtolower(pathinfo($sign->director_academics, PATHINFO_EXTENSION));
-                $mime = $ext === 'jpg' ? 'jpeg' : $ext;
-                $signBase64 = 'data:image/' . $mime . ';base64,' . base64_encode($fileContent);
+            if ($sign->director_academics) {
+                $signBase64 = \App\Support\PdfImage::dataUri(storage_path('app/public/' . $sign->director_academics), 400);
             }
-            if ($sign->stamp_pic && \Illuminate\Support\Facades\Storage::disk('public')->exists($sign->stamp_pic)) {
-                $fileContent = \Illuminate\Support\Facades\Storage::disk('public')->get($sign->stamp_pic);
-                $ext = strtolower(pathinfo($sign->stamp_pic, PATHINFO_EXTENSION));
-                $mime = $ext === 'jpg' ? 'jpeg' : $ext;
-                $stampBase64 = 'data:image/' . $mime . ';base64,' . base64_encode($fileContent);
+            if ($sign->stamp_pic) {
+                $stampBase64 = \App\Support\PdfImage::dataUri(storage_path('app/public/' . $sign->stamp_pic), 400);
             }
         }
 
@@ -2487,21 +2463,13 @@ class InstituteController extends Controller
                     return $sub;
                 });
 
-            // Admin logo — base64 for dompdf reliability
-            $logoPath = public_path('assets/images/logo.png');
-            $logoBase64 = file_exists($logoPath)
-                ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath))
-                : null;
+            // Admin logo — downscaled base64 (source is multi-megapixel; full size makes Dompdf extremely slow)
+            $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo.png'), 400);
 
-            // Student photo — base64
+            // Student photo — downscaled base64
             $studentPhotoBase64 = null;
             if ($student->applicant_profile) {
-                $photoPath = storage_path('app/public/' . $student->applicant_profile);
-                if (file_exists($photoPath)) {
-                    $ext = strtolower(pathinfo($photoPath, PATHINFO_EXTENSION));
-                    $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : $ext;
-                    $studentPhotoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($photoPath));
-                }
+                $studentPhotoBase64 = \App\Support\PdfImage::dataUri(storage_path('app/public/' . $student->applicant_profile), 400);
             }
 
             $studentName = trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? '')) ?: '—';
@@ -2512,20 +2480,10 @@ class InstituteController extends Controller
             $controllerSignature = null;
             $sign = \App\Models\AddSign::first();
             if ($sign && $sign->stamp_pic) {
-                $stampPath = storage_path('app/public/' . $sign->stamp_pic);
-                if (file_exists($stampPath)) {
-                    $ext = strtolower(pathinfo($stampPath, PATHINFO_EXTENSION));
-                    $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
-                    $stampBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($stampPath));
-                }
+                $stampBase64 = \App\Support\PdfImage::dataUri(storage_path('app/public/' . $sign->stamp_pic), 400);
             }
             if ($sign && $sign->examination_controller) {
-                $sigPath = storage_path('app/public/' . $sign->examination_controller);
-                if (file_exists($sigPath)) {
-                    $ext = strtolower(pathinfo($sigPath, PATHINFO_EXTENSION));
-                    $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
-                    $controllerSignature = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($sigPath));
-                }
+                $controllerSignature = \App\Support\PdfImage::dataUri(storage_path('app/public/' . $sign->examination_controller), 400);
             }
 
             $appName = config('app.name', 'Globe Allied Healthcare Skill Council (GAHSC)');
@@ -2628,7 +2586,8 @@ class InstituteController extends Controller
 
         $documentService = app(StudentDocumentService::class);
         $idCardDocument = $documentService->issueIdCard($student->applicant_enrollment_no, 'institute');
-        $data['id_card_qr'] = $documentService->qrImage($idCardDocument);
+        // PNG (raster) QR so it survives html2canvas export to image (SVG-in-<img> does not).
+        $data['id_card_qr'] = $documentService->qrImagePng($idCardDocument);
 
         return view('idcard.student-id-card', $data);
     }

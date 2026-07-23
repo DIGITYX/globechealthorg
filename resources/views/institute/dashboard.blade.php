@@ -232,11 +232,11 @@
 
 
 
-            <div class="col-md-10 p-0">
+            <div class="col-md-10 p-0" style="display:flex; flex-direction:column; height:100vh; overflow:hidden;">
 
 
 
-                <nav class="navbar navbar-expand-lg bg-white shadow sticky-top">
+                <nav class="navbar navbar-expand-lg bg-white shadow sticky-top" style="flex-shrink:0;">
 
 
 
@@ -364,7 +364,7 @@
 
 
 
-                <div class="tab-content p-3" style="min-height:92vh;">
+                <div class="tab-content p-3" style="flex:1; overflow-y:auto;">
 
 
 
@@ -5479,23 +5479,20 @@
 
 
                 </div>
-
-
+            <!-- Footer Nav -->
+            <nav class="navbar navbar-expand-lg bg-white shadow" style="flex-shrink:0; margin-top:auto;">
+                <div class="container-fluid">
+                    <span class="navbar-text w-100 text-center fze main-font">
+                        Developed &amp; Designed by 
+                        <a href="https://digityxindiaa.in/" target="_blank" class="fw-bold text-decoration-none" style="color:#7a0202;">DIGITYX</a>
+                    </span>
+                </div>
+            </nav>
 
             </div>
 
 
-
         </div>
-
-
-
-            </div>
-
-
-
-        </div>
-
 
 
     </main>
@@ -5904,8 +5901,6 @@
 
 
     @endsection
-
-
 
 </x-DefaultLayout>
 

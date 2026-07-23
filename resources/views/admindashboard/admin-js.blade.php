@@ -4663,7 +4663,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
                 // Footer
                 '<div style="background:#7a0202;color:#fff;text-align:center;padding:8px;font-size:11px;margin-top:20px;">' +
-                  'Globe Allied Healthcare Skill Council &bull; Ground Floor, 4 Debinibas Road, Dumdum, Kolkata-700074' +
+                  'Globe Allied Healthcare Skill Council &bull; Ground Floor, 4 Debinibas Road, Dumdum, Kolkata-700074<br>' +
+                  '<span style="font-weight:600;color:#fbd13a;">Developed &amp; Designed by <a href="https://digityxindiaa.in/" target="_blank" style="color:#fbd13a;font-weight:700;">DIGITYX</a></span>' +
                 '</div>'
             );
 

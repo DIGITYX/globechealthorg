@@ -366,28 +366,30 @@
 
   @media print {
     @page{
-      size: 91.6mm 59.98mm;
+      /* page sized to exactly the scaled card (1000x630 * 0.3234) so it prints full-bleed */
+      size: 85.6mm 53.9mm;
       margin: 0;
     }
     html, body{
       margin:0; padding:0;
-      width:91.6mm; height:59.98mm;
+      width:85.6mm; height:53.9mm;
       display:block;
+      background:transparent;
       -webkit-print-color-adjust:exact;
       print-color-adjust:exact;
     }
     .print-page{
-      width:91.6mm;
-      height:59.98mm;
+      width:85.6mm;
+      height:53.9mm;
       overflow:hidden;
       position:relative;
-      background:var(--cream);
+      background:transparent;
       -webkit-print-color-adjust:exact;
       print-color-adjust:exact;
     }
     .card{
       position:absolute;
-      top:3mm; left:3mm;
+      top:0; left:0;
       transform: scale(0.3234);
       transform-origin: top left;
       box-shadow:none;
@@ -467,7 +469,7 @@ if (!empty($official_stamp)) {
 $barcodeBase64 = null;
 try {
     $bcodeText = $student->applicant_enrollment_no ?? 'N/A';
-    $generator = new \Picqer\Barcode\BarcodeGeneratorSVG();
+    $generator = new \Picqer\Barcode\BarcodeGeneratorPNG();
     $barcodeBase64 = base64_encode($generator->getBarcode($bcodeText, $generator::TYPE_CODE_39));
 } catch (\Exception $e) {
     $barcodeBase64 = null;
@@ -535,7 +537,7 @@ $qrCodeBase64 = $id_card_qr ?? null;
       </div>
       @if($barcodeBase64)
       <div class="barcode">
-        <img src="data:image/svg+xml;base64,{{ $barcodeBase64 }}" alt="Barcode">
+        <img src="data:image/png;base64,{{ $barcodeBase64 }}" alt="Barcode">
       </div>
       @endif
     </div>
@@ -611,7 +613,7 @@ $qrCodeBase64 = $id_card_qr ?? null;
     <div class="right-col">
       <div class="qr">
         @if($qrCodeBase64)
-          <img src="data:image/svg+xml;base64,{{ $qrCodeBase64 }}" alt="QR Code">
+          <img src="data:image/png;base64,{{ $qrCodeBase64 }}" alt="QR Code">
         @else
           <svg viewBox="0 0 100 100" width="100%" height="100%">
             <rect width="100" height="100" fill="#f5f5f5"/>
@@ -662,29 +664,31 @@ $qrCodeBase64 = $id_card_qr ?? null;
 {{-- Controls --}}
 <div class="btn-ctrl">
     <button onclick="window.print()" style="background:#1B3A5C;">🖨️ Print</button>
-    <button onclick="saveJPEG(this)" style="background:#28a745;">💾 Save JPEG</button>
+    <button onclick="saveImage(this)" style="background:#28a745;">💾 Save Image</button>
     <button onclick="window.close()" style="background:#6c757d;">Close</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script>
-    function saveJPEG(btn) {
+    function saveImage(btn) {
         var card = document.querySelector('.card');
         var orig = btn.innerHTML;
         btn.innerHTML = 'Generating...';
         btn.disabled = true;
-        html2canvas(card, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#FFFBF3', logging: false })
+        // backgroundColor:null keeps the area outside the card's rounded corners transparent,
+        // so the exported PNG is just the rounded ID card (no square background box).
+        html2canvas(card, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: null, logging: false })
             .then(function(c) {
                 var a = document.createElement('a');
-                a.download = 'idcard-{{ $student->applicant_enrollment_no ?? 'student' }}.jpg';
-                a.href = c.toDataURL('image/jpeg', 0.92);
+                a.download = 'idcard-{{ $student->applicant_enrollment_no ?? 'student' }}.png';
+                a.href = c.toDataURL('image/png');
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
                 btn.innerHTML = orig;
                 btn.disabled = false;
             }).catch(function() {
-                alert('Could not generate JPEG. Use Print -> Save as JPEG.');
+                alert('Could not generate image. Use Print instead.');
                 btn.innerHTML = orig;
                 btn.disabled = false;
             });

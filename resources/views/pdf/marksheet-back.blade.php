@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Marksheet Back</title>
     <style>
+        @page {
+            margin: 0;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -17,21 +21,21 @@
             padding: 0;
             margin: 0;
             position: relative;
-            min-height: 100vh;
         }
 
         .container {
-            max-width: 900px;
-            margin: 0 auto;
+            width: auto;
+            height: 287mm;
+            margin: 0;
             @if($bgBase64)
             background-image: url('{{ $bgBase64 }}');
             @endif
             background-size: 100% 100%;
             background-position: center;
             background-repeat: no-repeat;
-            padding: 30px 40px;
+            padding: 16px 40px;
             position: relative;
-            min-height: 1200px;
+            overflow: hidden;
         }
 
         .content {
@@ -45,7 +49,7 @@
             color: #8B0000;
             font-size: 18px;
             font-weight: bold;
-            margin: 20px 0 10px 0;
+            margin: 8px 0 4px 0;
             letter-spacing: 3px;
         }
 
@@ -54,21 +58,21 @@
             text-align: justify;
             color: #8B0000;
             font-size: 13px;
-            line-height: 1.5;
-            margin-bottom: 15px;
+            line-height: 1.4;
+            margin-bottom: 10px;
         }
 
         /* Table Styles */
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 15px 0;
+            margin: 10px 0;
             border: 2px solid #8B0000;
         }
 
         th, td {
             border: 1px solid #8B0000;
-            padding: 8px 12px;
+            padding: 3px 10px;
             text-align: center;
             font-size: 13px;
             color: #8B0000;
@@ -165,7 +169,7 @@
             <table class="grade-table">
                 <thead>
                     <tr>
-                        <th colspan="5" style="font-size: 16px; padding: 12px;">GRADE SYSTEM</th>
+                        <th colspan="5" style="font-size: 16px; padding: 6px;">GRADE SYSTEM</th>
                     </tr>
                     <tr>
                         <th>SUBJECT Marks (%)</th>
@@ -235,7 +239,7 @@
                         <table class="abbr-table">
                             <thead>
                                 <tr>
-                                    <th colspan="2" style="font-size: 14px; padding: 10px;">ABBREVIATIONS</th>
+                                    <th colspan="2" style="font-size: 14px; padding: 6px;">ABBREVIATIONS</th>
                                 </tr>
                             </thead>
                             <tbody>

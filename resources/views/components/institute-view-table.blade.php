@@ -126,6 +126,14 @@
                                         onmouseout="this.style.backgroundColor='#F59B29'">
                                         <i class="bi bi-award"></i>
                                     </button>
+                                    <!-- Institute ID Card Button -->
+                                    <a href="{{ route('admin-institute-id-card', $institute->id) }}" target="_blank" class="btn btn-sm fze"
+                                        title="Institute ID Card"
+                                        style="background-color:#2E8B57; color:white;"
+                                        onmouseover="this.style.backgroundColor='#1f6e3d'"
+                                        onmouseout="this.style.backgroundColor='#2E8B57'">
+                                        <i class="bi bi-person-vcard"></i>
+                                    </a>
                                 </div>
                             </td>
                         </tr>

@@ -443,6 +443,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("admin/admit-cards/toggle-hold/{id}", "ToggleAdmitCardHold")->name("admin-admit-cards-toggle-hold");
         Route::get("admin/admit-card/pdf/{studentId}", "GenerateAdmitCardPdf")->name("admin-admit-card-pdf");
         Route::get("admin/id-card/{enrollmentNo}", "GenerateIdCard")->name("admin-id-card");
+        Route::get("admin/institute/id-card/{id}", "GenerateInstituteIdCard")->name("admin-institute-id-card");
         // Admit Card Cascade Filters
         Route::get("admin/admit-cards/sessions", "FetchAdmitCardSessions")->name("admin-admit-cards-sessions");
         Route::get("admin/admit-cards/years-sems", "FetchAdmitCardYearsSems")->name("admin-admit-cards-years-sems");

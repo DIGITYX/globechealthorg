@@ -2,7 +2,7 @@
     <section id="dashboard">
         <div class="row h-100">
             <div class="col-md-2">
-                <nav class="navbar navbar-expand-lg bg-white shadow flex-column h-100 position-fixed" style="width: 16.6%;">
+                <nav class="navbar navbar-expand-lg bg-white shadow flex-column h-100 position-fixed" style="width: 16.6%; overflow-y:auto;">
                     <div class="container-fluid flex-column">
                         <a class="navbar-brand me-0" href="{{ route('admindashboard') }}">
                             <div class="d-flex justify-content-center align-items-center">
@@ -159,7 +159,7 @@
                     </div>
                 </nav>
             </div>
-            <div class="col-md-10 position-relative">
+            <div class="col-md-10 position-relative" style="display:flex; flex-direction:column; height:100vh; overflow:hidden;">
                 <nav class="navbar navbar-expand-lg bg-white shadow sticky-top">
                     <div class="container-fluid">
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -211,7 +211,7 @@
                         </div>
                     </div>
                 </nav>
-                <div class="p-3">
+                <div class="p-3" style="flex:1; overflow-y:auto;">
                     <div class="card border-0 no-radius h-100">
                         <div class="card-body">
                             <div class="card border-0 h-100" style="background-color: #FFF9F9;">
@@ -1922,7 +1922,17 @@
                         </div>
                     </div>
                 </div>
-                          <!-- </div> -->
+
+                <!-- Footer Nav -->
+                <nav class="navbar navbar-expand-lg bg-white shadow" style="flex-shrink:0; margin-top:auto;">
+                    <div class="container-fluid">
+                        <span class="navbar-text w-100 text-center fze main-font">
+                            Developed &amp; Designed by
+                            <a href="https://digityxindiaa.in/" target="_blank" class="fw-bold text-decoration-none" style="color:#7a0202;">DIGITYX</a>
+                        </span>
+                    </div>
+                </nav>
+            </div>
         </div>
     </section>
     @include('admindashboard.admin-popups')
@@ -2146,7 +2156,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>

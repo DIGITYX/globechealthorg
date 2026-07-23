@@ -275,15 +275,9 @@
                         </div>
                         <div class="candidate-sign-area">
                             @php
-                                $studentSigBase64 = null;
-                                if (!empty($student->applicant_signature)) {
-                                    $sigPath = storage_path('app/public/' . $student->applicant_signature);
-                                    if (file_exists($sigPath)) {
-                                        $ext = strtolower(pathinfo($sigPath, PATHINFO_EXTENSION));
-                                        $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
-                                        $studentSigBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($sigPath));
-                                    }
-                                }
+                                $studentSigBase64 = !empty($student->applicant_signature)
+                                    ? \App\Support\PdfImage::dataUri(storage_path('app/public/' . $student->applicant_signature), 400)
+                                    : null;
                             @endphp
                             @if($studentSigBase64)
                             <img src="{{ $studentSigBase64 }}" class="sig-img" alt="Student Signature">

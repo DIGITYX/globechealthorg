@@ -16,6 +16,11 @@ Route::controller(HomeController::class)->group(function () {
     );
     Route::get("landingnotice", "LandingNotice")->name("fetch-landing-notice");
     Route::get("landinglatestnews", "LandingLatestNews")->name("fetch-landing-latest-news");
+    Route::get("career-paths", "CareerPaths")->name("fetch-career-paths");
+    Route::get("career-path/{id}", "CareerPathDetail")->name("career-path-detail");
+    Route::get("aha-edge-paths", "AhaEdgePaths")->name("fetch-aha-edge-paths");
+    Route::get("aha-edge-path/{id}", "AhaEdgePathDetail")->name("aha-edge-path-detail");
+    Route::get("track-visitor", "TrackVisitor")->name("track-visitor");
 });
 
 Route::middleware("auth:admin")->group(function () {
@@ -333,7 +338,28 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/institute/certificate-ready", "FetchCertificateReadyStudents")->name("admin-institute-certificate-ready");
         Route::get("admin/institute-student-certificate/{enrollmentNo}", "InstituteStudentCertificate")->name("admin-institute-student-certificate");
 
+        // Clg Admission - Old Students View
+        Route::get("admin/clg-admissions", "FetchClgAdmissions")->name("admin-clg-admissions");
+        Route::get("admin/clg-certificates", "FetchClgCertificates")->name("admin-clg-certificates");
+
         Route::get("fetch-landing-statistics", "FetchLandingStatistics")->name("fetch-landing-statistics");
+        // Career Path
+        Route::post("create-career-path-content", "CreateCareerPathContent")->name("create-career-path-content");
+        Route::get("fetch-career-path-content", "FetchCareerPathContent")->name("fetch-career-path-content");
+        Route::delete("delete-career-path-content/{id}", "DeleteCareerPathContent")->name("delete-career-path-content");
+        Route::post("update-career-path-content/{id}", "UpdateCareerPathContent")->name("update-career-path-content");
+        Route::post("toggle-career-path-visibility", "ToggleCareerPathVisibility")->name("toggle-career-path-visibility");
+        // AHA Edge
+        Route::post("create-aha-edge-content", "CreateAhaEdgeContent")->name("create-aha-edge-content");
+        Route::get("fetch-aha-edge-content", "FetchAhaEdgeContent")->name("fetch-aha-edge-content");
+        Route::delete("delete-aha-edge-content/{id}", "DeleteAhaEdgeContent")->name("delete-aha-edge-content");
+        Route::post("update-aha-edge-content/{id}", "UpdateAhaEdgeContent")->name("update-aha-edge-content");
+        Route::post("toggle-aha-edge-visibility", "ToggleAhaEdgeVisibility")->name("toggle-aha-edge-visibility");
+        Route::post("update-aha-edge-image", "UpdateAhaEdgeImage")->name("update-aha-edge-image");
+        // Admin Info
+        Route::post("save-admin-info", "SaveAdminInfo")->name("save-admin-info");
+        Route::get("fetch-admin-info", "FetchAdminInfo")->name("fetch-admin-info");
+        Route::post("toggle-admin-info", "ToggleAdminInfo")->name("toggle-admin-info");
         Route::post("update-landing-statistics", "UpdateLandingStatistics")->name("update-landing-statistics");
         // Testimonials
         Route::post(
@@ -415,6 +441,8 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/renewal/requests", "GetPendingRenewalRequests")->name("admin-renewal-requests-pending");
         Route::post("admin/renewal/requests/{id}/approve", "ApproveRenewalRequest")->name("admin-renewal-approve");
         Route::post("admin/renewal/requests/{id}/reject", "RejectRenewalRequest")->name("admin-renewal-reject");
+        Route::get("admin/renewal/certificates", "GetRenewalCertificates")->name("admin-renewal-certificates");
+        Route::get("admin/renewal/certificate/{id}", "InstituteRenewalCertificate")->name("admin-institute-renewal-cert");
 
         // Center Fee Management
         Route::get("admin/center-fees", "FetchCenterFees")->name("admin-center-fees-fetch");
@@ -669,6 +697,7 @@ Route::middleware("auth:center")->group(function () {
             Route::get("institute/admit-cards/sessions", "FetchInstAdmitCardSessions")->name("institute-admit-cards-sessions");
             Route::get("institute/admit-cards/years-sems", "FetchInstAdmitCardYearsSems")->name("institute-admit-cards-years-sems");
             Route::get("institute/admit-cards/batches", "FetchInstAdmitCardBatches")->name("institute-admit-cards-batches");
+
         });
     });
 });

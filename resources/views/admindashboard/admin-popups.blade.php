@@ -83,6 +83,64 @@
 <x-Adminmodals modalId="update-youtube-modal" firstInputlabel="Youtube image tags" secondInputlabel="Videos image" thirdInputlabel="videos url" accept=".png,.jpg,.jpeg" />
 <x-Adminmodals modalId="update-placement-modal" firstInputlabel="Partner name" secondInputlabel="partner image" accept=".png,.jpg,.jpeg" />
 <x-Adminmodals modalId="update-member-modal" firstInputlabel="Member name" secondInputlabel="Member image" accept=".png,.jpg,.jpeg" />
+{{-- Career Path Update Modal --}}
+<div class="modal fade" id="update-career-path-modal" tabindex="-1" aria-labelledby="update-career-path-modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fze main-font font-500">Update Career Path</h1>
+                <button type="button" class="btn-close shadow-none fze" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="update-career-path-modal-form" enctype="multipart/form-data">
+                    @csrf
+                    <div class="update-career-path-modal-result"></div>
+                    <div class="mb-3">
+                        <label for="update-career-path-title" class="form-label main-font fze text-capitalize">career path title</label>
+                        <input type="text" class="form-control shadow-none main-font" id="update-career-path-title" name="update-career-path-title">
+                    </div>
+                    <div class="mb-3">
+                        <label for="update-career-path-content-editor" class="form-label main-font fze text-capitalize">full content</label>
+                        <div id="update-career-path-content-editor" style="min-height: 150px;"></div>
+                        <input type="hidden" id="update-career-path-content" name="update-career-path-content">
+                    </div>
+                    <button type="submit" class="btn btn-outline-success float-end shadow-none">Save changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{-- AHA Edge Update Modal --}}
+<div class="modal fade" id="update-aha-edge-modal" tabindex="-1" aria-labelledby="update-aha-edge-modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fze main-font font-500">Update AHA Edge</h1>
+                <button type="button" class="btn-close shadow-none fze" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="update-aha-edge-modal-form">
+                    @csrf
+                    <div class="update-aha-edge-modal-result"></div>
+                    <div class="mb-3">
+                        <label for="update-aha-edge-title" class="form-label main-font fze text-capitalize">aha edge title</label>
+                        <input type="text" class="form-control shadow-none main-font" id="update-aha-edge-title" name="update-aha-edge-title">
+                    </div>
+                    <div class="mb-3">
+                        <label for="update-aha-edge-short-desc" class="form-label main-font fze text-capitalize">short description</label>
+                        <textarea class="form-control shadow-none main-font fze" id="update-aha-edge-short-desc" name="update-aha-edge-short-desc" rows="2"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="update-aha-edge-content-editor" class="form-label main-font fze text-capitalize">full content</label>
+                        <div id="update-aha-edge-content-editor" style="min-height: 150px;"></div>
+                        <input type="hidden" id="update-aha-edge-content" name="update-aha-edge-content">
+                    </div>
+                    <button type="submit" class="btn btn-outline-success float-end shadow-none">Save changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 <div class="modal fade" id="update-blog-modal" tabindex="-1" aria-labelledby="update-blog-modalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">

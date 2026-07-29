@@ -41,15 +41,15 @@
         .header-table { width: 100%; border-collapse: collapse; margin-bottom: 0; }
         .header-table td { border: none; vertical-align: middle; padding: 2px; }
         .logo-box {
-            width: 70px; height: 70px; text-align: center; vertical-align: middle;
+            width: 120px; height: 120px; text-align: center; vertical-align: middle;
             border: 1px solid #173d1f; border-radius: 50%;
         }
-        .logo-box img { width: 60px; height: 60px; object-fit: contain; border-radius: 50%; }
+        .logo-box img { width: 110px; height: 110px; object-fit: contain; border-radius: 50%; }
         .org-name {
-            font-family: 'DejaVu Serif', serif; font-size: 16px; font-weight: 800;
+            font-family: 'DejaVu Serif', serif; font-size: 19px; font-weight: 800;
             color: #5a0a11; letter-spacing: 0.3px;
         }
-        .org-tag { font-size: 8px; color: #173d1f; font-style: italic; font-weight: 600; }
+        .org-tag { font-size: 10px; color: #173d1f; font-style: italic; font-weight: 600; }
         .org-addr { font-size: 7px; color: #555; margin-top: 2px; }
         .qr-box { width: 68px; text-align: center; vertical-align: middle; }
         .qr-placeholder {
@@ -94,7 +94,7 @@
         /* Barcode row - above subject table, right aligned, vertical */
         .barcode-row {
             text-align: right;
-            margin-bottom: 2px;
+            margin-bottom: 12px;
         }
         .barcode-image {
             width: 170px;
@@ -102,22 +102,22 @@
             object-fit: contain;
             display: inline-block;
             transform: rotate(90deg);
-            margin: 64px 0;
+            margin: 28px 0;
         }
 
         /* Subject table - full width */
         .subj-section { margin-top: 0; }
         .subj-head {
             background-color: #173d1f; color: #fff;
-            font-size: 9px; font-weight: 700; text-align: center; padding: 3px;
+            font-size: 11px; font-weight: 700; text-align: center; padding: 5px;
         }
-        .subj-table { width: 100%; border-collapse: collapse; font-size: 7.5px; }
+        .subj-table { width: 100%; border-collapse: collapse; font-size: 9px; }
         .subj-table th {
             background-color: #f1efe4; border: 0.5px solid #cfcfcf;
-            padding: 2px 3px; font-weight: 700; text-align: center;
+            padding: 4px 5px; font-weight: 700; text-align: center;
         }
         .subj-table td {
-            border: 0.5px solid #cfcfcf; padding: 2px 3px; text-align: center;
+            border: 0.5px solid #cfcfcf; padding: 4px 5px; text-align: center;
         }
 
         /* Instructions + Sign section */
@@ -231,7 +231,7 @@
             {{-- ===== HEADER ===== --}}
             <table class="header-table">
                 <tr>
-                    <td class="logo-box" style="width:70px;">
+                    <td class="logo-box" style="width:120px;">
                         @if($university_logo)
                         <img src="{{ $university_logo }}" alt="Logo">
                         @else
@@ -242,7 +242,14 @@
                         <div class="org-name">Globe Allied Healthcare Skill Council</div>
                         <div class="org-tag">(A Global Autonomous Body for Healthcare Education &amp; Skills Development)</div>
                         <div class="org-addr">
-                            {{ $university_address ?? 'Registered Office: 248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India' }}
+@php
+$useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
+$univAddr = $useInfo && $useInfo->address ? $useInfo->address : 'Registered Office: 248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India';
+$helplinePhone = $useInfo && $useInfo->phone ? $useInfo->phone : '+91 844 844 0444';
+$helplineEmail = $useInfo && $useInfo->email ? $useInfo->email : 'exam@gahsc.org';
+$helplineWeb = $useInfo && $useInfo->website ? $useInfo->website : 'www.gahsc.org';
+@endphp
+                            {{ $university_address ?? $univAddr }}
                         </div>
                     </td>
                     <td class="qr-box" style="width:68px;">
@@ -433,7 +440,7 @@
                                 <div class="sign-line"></div>
                                 <div class="sign-caption">Controller of Examinations</div>
                             </div>
-                            <div style="font-size:7px; color:#555; margin-top:2px;">(Globe Allied Healthcare Skill Council)</div>
+                            <div style="font-size:7px; color:#555; margin-top:2px;">Globe Allied Healthcare Skill Council</div>
                         </td>
                     </tr>
                 </table>
@@ -446,9 +453,9 @@
                         <div class="fbox">
                             <div class="fbox-head">CANDIDATE HELPLINE</div>
                             <div class="fbox-body">
-                                <div>📞 +91 844 844 0444</div>
-                                <div>✉️ exam@gahsc.org</div>
-                                <div>🌐 www.gahsc.org</div>
+                                <div>📞 {{ $helplinePhone }}</div>
+                                <div>✉️ {{ $helplineEmail }}</div>
+                                <div>🌐 {{ $helplineWeb }}</div>
                             </div>
                         </div>
                     </td>

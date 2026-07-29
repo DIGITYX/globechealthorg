@@ -2,6 +2,7 @@
     <div id="home-navsubmenu" class="position-absolute top-0 start-0 shadow-sm px-2" style="width: 25%; padding-top: 5vh; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-landing-content">landing content</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-info"><i class="bi bi-info-circle me-2"></i>admin info</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-campus-images-content">campus images</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-notices-content">notices</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-latest-news-content"><i class="bi bi-megaphone me-2"></i>latest notifications</li>
@@ -11,6 +12,8 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-membership-images-content">membership images</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-testimonials-content">testimonials</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-blogs-content">blogs</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-career-path-content"><i class="bi bi-signpost-2 me-2"></i>career path</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-aha-edge-content"><i class="bi bi-stars me-2"></i>aha edge</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-landing-statistics"><i class="bi bi-bar-chart me-2"></i>landing statistics</li>
         </ul>
     </div>
@@ -76,6 +79,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-marksheet-approved"><i class="bi bi-check-circle me-2"></i>marksheet approved</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-certificate"><i class="bi bi-file-earmark-medical me-2"></i>certificate</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-renewal-management"><i class="bi bi-arrow-repeat me-2"></i>renewal management</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-renewal-certificates"><i class="bi bi-file-earmark-check me-2"></i>renewal certificates</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-institute-admit-card"><i class="bi bi-person-vcard me-2"></i>admit card</li>
         </ul>
     </div>

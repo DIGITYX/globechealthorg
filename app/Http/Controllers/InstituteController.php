@@ -1747,7 +1747,7 @@ class InstituteController extends Controller
         // Load sign & stamp from admin panel — downscaled
         $signBase64 = null;
         $stampBase64 = null;
-        $signName = 'Director (Academics)';
+        $signName = 'Globe Allied Healthcare Skill Council';
         $sign = \App\Models\AddSign::first();
         if ($sign) {
             if ($sign->director_academics) {
@@ -2516,7 +2516,7 @@ class InstituteController extends Controller
                 'subjects'           => $subjects,
                 'exam_title'         => $examTitle,
                 'university_logo'    => $logoBase64,
-                'university_address' => 'Registered Office: 248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India',
+                'university_address' => (($adminInfo = \App\Models\AdminInfo::first()) && $adminInfo->is_active && $adminInfo->address) ? $adminInfo->address : 'Registered Office: 248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India',
                 'watermark_text'     => 'GLOBAL HEALTH',
                 'controller_signature' => $controllerSignature,
                 'stamp_img'          => $stampBase64,

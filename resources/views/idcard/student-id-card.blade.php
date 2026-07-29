@@ -40,12 +40,18 @@
   /* watermark */
   .watermark{
     position:absolute;
-    right:60px;
-    top:170px;
-    width:260px;
-    height:260px;
-    opacity:.05;
+    top:50%;left:50%;
+    width:320px;
+    height:320px;
+    transform:translate(-50%,-50%);
+    opacity:.06;
     z-index:0;
+    pointer-events:none;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .watermark img{
+    width:100%;height:100%;
+    object-fit:contain;
   }
 
   /* left gold/maroon strip */
@@ -218,8 +224,8 @@
   }
   .id-badge .l{font-size:11px;font-weight:600;letter-spacing:1px;}
   .id-badge .v{font-size:15px;font-weight:800;letter-spacing:1px;}
-  .barcode{margin-top:6px;height:20px;width:185px;overflow:hidden;}
-  .barcode img{width:100%;height:100%;object-fit:contain;}
+.barcode{margin-top:8px;width:185px;overflow:hidden;}
+.barcode img{width:100%;height:auto;display:block;}
 
   .details-col{flex:1; padding-top:6px;}
   .field{
@@ -470,7 +476,7 @@ $barcodeBase64 = null;
 try {
     $bcodeText = $student->applicant_enrollment_no ?? 'N/A';
     $generator = new \Picqer\Barcode\BarcodeGeneratorPNG();
-    $barcodeBase64 = base64_encode($generator->getBarcode($bcodeText, $generator::TYPE_CODE_39));
+    $barcodeBase64 = base64_encode($generator->getBarcode($bcodeText, $generator::TYPE_CODE_39, 2, 55));
 } catch (\Exception $e) {
     $barcodeBase64 = null;
 }
@@ -482,12 +488,10 @@ $qrCodeBase64 = $id_card_qr ?? null;
 <div class="print-page">
 <div class="card">
 
-  <!-- watermark -->
-  <svg class="watermark" viewBox="0 0 100 100">
-    <path d="M50 10 L50 90 M35 25 Q50 35 65 25 M32 40 Q50 52 68 40 M30 55 Q50 68 70 55"
-      stroke="#7A0C12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <circle cx="50" cy="14" r="5" fill="#7A0C12"/>
-  </svg>
+  <!-- watermark - admin logo -->
+  <div class="watermark">
+    <img src="{{ asset('assets/images/logo.png') }}" alt="GAHSC Logo Watermark">
+  </div>
 
   <div class="side-strip"><span>STUDENT ID CARD</span></div>
 
@@ -511,7 +515,8 @@ $qrCodeBase64 = $id_card_qr ?? null;
         <div class="badge"><img src="{{ asset('assets/images/ncvet.png') }}" alt="NCVET"></div>
         <div class="badge"><img src="{{ asset('assets/images/iso.png') }}" alt="ISO 9001:2015"></div>
       </div>
-      <div class="website">🌐 www.globechealth.ac.in</div>
+@php $hdrWebsite = (isset($adminInfo) && $adminInfo && $adminInfo->is_active && $adminInfo->website) ? $adminInfo->website : 'www.globechealth.ac.in'; @endphp
+      <div class="website"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--maroon)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>{{ $hdrWebsite }}</div>
     </div>
   </div>
 
@@ -638,23 +643,35 @@ $qrCodeBase64 = $id_card_qr ?? null;
     </div>
   </div>
 
+@php
+$useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
+$addr = $useInfo && $useInfo->address ? $useInfo->address : 'Registered Office: 248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India';
+$email = $useInfo && $useInfo->email ? $useInfo->email : 'info@globechealth.ac.in';
+$phone = $useInfo && $useInfo->phone ? $useInfo->phone : '+91 12345 67890';
+$website = $useInfo && $useInfo->website ? $useInfo->website : 'www.globechealth.ac.in';
+$emergency = $useInfo && $useInfo->emergency_contact ? $useInfo->emergency_contact : '+91 98765 43210';
+@endphp
   <!-- footer -->
   <div class="footer">
     <div class="footer-item">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.4 8 12 8 12s8-6.6 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
-      <span>Registered Office: 248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India</span>
+      <span>{{ $addr }}</span>
     </div>
     <div class="footer-item">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--gold)"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-      <span>info@globechealth.ac.in</span>
+      <span>{{ $email }}</span>
     </div>
     <div class="footer-item">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--gold)"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.4 0 .8-.2 1z"/></svg>
-      <span>+91 12345 67890</span>
+      <span>{{ $phone }}</span>
+    </div>
+    <div class="footer-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--gold)"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <span>{{ $website }}</span>
     </div>
     <div class="emergency">
       <div class="l">Emergency Contact</div>
-      <div class="v">+91 98765 43210</div>
+      <div class="v">{{ $emergency }}</div>
     </div>
   </div>
 

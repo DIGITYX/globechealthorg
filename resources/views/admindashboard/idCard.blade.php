@@ -85,8 +85,12 @@
                         <div style="width: 5%;">
                             <p class="main-font">:</p>
                         </div>
+@php
+$useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
+$idCardAddr = $useInfo && $useInfo->address ? $useInfo->address : 'Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074';
+@endphp
                         <div style="width: 65%;">
-                            <p class="main-font text-center">Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074</p>
+                            <p class="main-font text-center">{{ $idCardAddr }}</p>
                         </div>
                     </div>
                 </div>

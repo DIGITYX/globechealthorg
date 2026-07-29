@@ -71,7 +71,7 @@
                 @if($sign && $sign->director_academics)
                 <img src="{{ url('storage') . '/' . $sign->director_academics }}" alt="sign">
                 @endif
-                <div class="sign-label">Director (Academics)</div>
+                <div class="sign-label">Globe Allied Healthcare Skill Council</div>
             </div>
         </div>
 

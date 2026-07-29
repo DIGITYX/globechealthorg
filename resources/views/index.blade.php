@@ -604,6 +604,7 @@
                     justify-content: center;
                     min-height: 200px;
                     transition: transform 0.2s ease, box-shadow 0.2s ease;
+                    cursor: pointer;
                 }
                 #aha-edge .aha-card:hover {
                     transform: translateY(-5px);
@@ -716,30 +717,39 @@
                 <p class="aha-subtitle">Why We Are The Gold Standard In Allied Health</p>
             </div>
 
+            @php
+                $ahaItems = $ahaEdgeItems ?? collect();
+                $ahaImg = $ahaEdgeImage ?? '';
+            @endphp
+
             <div class="aha-row-1">
-                <div class="aha-card aha-card-primary aha-card-left">
-                    <div class="aha-card-title">40+ Years of<br>Apollo Legacy</div>
-                    <div class="aha-card-desc">Backed by Asia's largest integrated healthcare group.</div>
+                <div class="aha-card aha-card-primary aha-card-left" onclick="{{ $ahaItems->get(0) ? 'viewAhaEdge('.$ahaItems->get(0)->id.')' : '' }}" title="{{ $ahaItems->get(0) ? 'Click to view details' : '' }}">
+                    <div class="aha-card-title">{!! $ahaItems->get(0) ? nl2br(e($ahaItems->get(0)->title)) : '40+ Years of<br>Apollo Legacy' !!}</div>
+                    <div class="aha-card-desc">{{ $ahaItems->get(0) ? $ahaItems->get(0)->short_desc : 'Backed by Asia\'s largest integrated healthcare group.' }}</div>
                 </div>
-                <div class="aha-card aha-card-light aha-card-right">
-                    <div class="aha-card-title">Industry-aligned<br>Curriculum</div>
-                    <div class="aha-card-desc">Designed around hospital practices, protocols and medical technologies.</div>
+                <div class="aha-card aha-card-light aha-card-right" onclick="{{ $ahaItems->get(1) ? 'viewAhaEdge('.$ahaItems->get(1)->id.')' : '' }}" title="{{ $ahaItems->get(1) ? 'Click to view details' : '' }}">
+                    <div class="aha-card-title">{!! $ahaItems->get(1) ? nl2br(e($ahaItems->get(1)->title)) : 'Industry-aligned<br>Curriculum' !!}</div>
+                    <div class="aha-card-desc">{{ $ahaItems->get(1) ? $ahaItems->get(1)->short_desc : 'Designed around hospital practices, protocols and medical technologies.' }}</div>
+                    @if($ahaImg)
+                    <img src="{{ asset('storage/' . $ahaImg) }}" alt="Healthcare Professional" class="aha-doctor-img" onerror="this.style.display='none'">
+                    @else
                     <img src="{{ asset('assets/images/ai-generative-portrait-of-confident-male-doctor-in-white-coat-and-stethoscope-standing-with-arms-crossed-and-looking-at-camera-photo.jpg.jpeg') }}" alt="Healthcare Professional" class="aha-doctor-img">
+                    @endif
                 </div>
             </div>
 
             <div class="aha-row-2">
-                <div class="aha-card aha-card-primary">
-                    <div class="aha-card-title">60% Hospital-based<br>Clinical Training</div>
-                    <div class="aha-card-desc">Get real-world clinical exposure from day one</div>
+                <div class="aha-card aha-card-primary" onclick="{{ $ahaItems->get(2) ? 'viewAhaEdge('.$ahaItems->get(2)->id.')' : '' }}" title="{{ $ahaItems->get(2) ? 'Click to view details' : '' }}">
+                    <div class="aha-card-title">{!! $ahaItems->get(2) ? nl2br(e($ahaItems->get(2)->title)) : '60% Hospital-based<br>Clinical Training' !!}</div>
+                    <div class="aha-card-desc">{{ $ahaItems->get(2) ? $ahaItems->get(2)->short_desc : 'Get real-world clinical exposure from day one' }}</div>
                 </div>
-                <div class="aha-card aha-card-secondary">
-                    <div class="aha-card-title">100% Placement<br>Support</div>
-                    <div class="aha-card-desc">Dedicated placement cell with connections to leading healthcare providers.</div>
+                <div class="aha-card aha-card-secondary" onclick="{{ $ahaItems->get(3) ? 'viewAhaEdge('.$ahaItems->get(3)->id.')' : '' }}" title="{{ $ahaItems->get(3) ? 'Click to view details' : '' }}">
+                    <div class="aha-card-title">{!! $ahaItems->get(3) ? nl2br(e($ahaItems->get(3)->title)) : '100% Placement<br>Support' !!}</div>
+                    <div class="aha-card-desc">{{ $ahaItems->get(3) ? $ahaItems->get(3)->short_desc : 'Dedicated placement cell with connections to leading healthcare providers.' }}</div>
                 </div>
-                <div class="aha-card aha-card-primary">
-                    <div class="aha-card-title">Earn While You<br>Learn</div>
-                    <div class="aha-card-desc">Paid final-year internship within Apollo & other corporate hospitals</div>
+                <div class="aha-card aha-card-primary" onclick="{{ $ahaItems->get(4) ? 'viewAhaEdge('.$ahaItems->get(4)->id.')' : '' }}" title="{{ $ahaItems->get(4) ? 'Click to view details' : '' }}">
+                    <div class="aha-card-title">{!! $ahaItems->get(4) ? nl2br(e($ahaItems->get(4)->title)) : 'Earn While You<br>Learn' !!}</div>
+                    <div class="aha-card-desc">{{ $ahaItems->get(4) ? $ahaItems->get(4)->short_desc : 'Paid final-year internship within Apollo & other corporate hospitals' }}</div>
                 </div>
             </div>
         </div>
@@ -771,12 +781,6 @@
                     gap: 12px;
                     margin-bottom: 12px;
                 }
-                #careers-allied-health .cah-row-3-inner {
-                    display: flex;
-                    gap: 12px;
-                    width: 70%;
-                    margin: 0 auto;
-                }
                 #careers-allied-health .cah-card {
                     padding: 18px 15px;
                     border: 2px solid transparent;
@@ -789,6 +793,7 @@
                     font-size: 14px;
                     line-height: 1.4;
                     transition: transform 0.2s ease, box-shadow 0.2s ease;
+                    cursor: pointer;
                 }
                 #careers-allied-health .cah-card:hover {
                     transform: translateY(-3px);
@@ -813,8 +818,16 @@
                 #careers-allied-health .cah-normal {
                     flex: 2.16;
                 }
-                #careers-allied-health .cah-row-3-card {
-                    flex: 1;
+                #careers-allied-health .cah-row-3-inner {
+                    display: flex;
+                    gap: 12px;
+                    width: 70%;
+                    margin: 0 auto;
+                }
+                #careers-allied-health .cah-loading {
+                    text-align: center;
+                    padding: 40px 0;
+                    color: #7a0202;
                 }
                 @media (max-width: 700px) {
                     #careers-allied-health .cah-row {
@@ -840,28 +853,13 @@
                 <p class="cah-subtitle">Explore diverse career opportunities across the healthcare ecosystem.</p>
             </div>
 
-            <div class="cah-row">
-                <div class="cah-card cah-light cah-big">MEDICAL LABORATORY<br>TECHNOLOGIST</div>
-                <div class="cah-card cah-secondary cah-normal">CARDIAC CARE<br>TECHNICIAN</div>
-                <div class="cah-card cah-primary cah-normal">RESPIRATORY<br>THERAPIST</div>
-                <div class="cah-card cah-secondary cah-normal">OPTOMETRIST</div>
-            </div>
-
-            <div class="cah-row">
-                <div class="cah-card cah-secondary cah-normal">CRITICAL CARE<br>TECHNOLOGIST</div>
-                <div class="cah-card cah-primary cah-big">RADIOLOGY & IMAGING<br>TECHNOLOGIST</div>
-                <div class="cah-card cah-light cah-normal">DIALYSIS<br>TECHNICIAN</div>
-                <div class="cah-card cah-primary cah-normal">ANAESTHESIA<br>TECHNICIAN</div>
-            </div>
-
-            <div class="cah-row" style="justify-content: center;">
-                <div class="cah-row-3-inner">
-                    <div class="cah-card cah-light cah-row-3-card">OPERATION THEATRE<br>(OT) TECHNICIAN</div>
-                    <div class="cah-card cah-secondary cah-row-3-card">EMERGENCY MEDICAL<br>TECHNICIAN (EMT)</div>
-                </div>
+            <div id="career-paths-container">
+                <div class="cah-loading"><i class="bi bi-hourglass-split me-2"></i>Loading career paths...</div>
             </div>
         </div>
     </section>
+
+
 
     {{--latest-blogs--}}
     <section id="latest-blogs">
@@ -909,6 +907,13 @@
     @endsection
     @section('extrajs')
     <script>
+        function viewCareerPath(id) {
+            window.location.href = '{{ route("career-path-detail", ["id" => "__ID__"]) }}'.replace('__ID__', id);
+        }
+        function viewAhaEdge(id) {
+            window.location.href = '{{ route("aha-edge-path-detail", ["id" => "__ID__"]) }}'.replace('__ID__', id);
+        }
+
         $(document).ready(function() {
             $('.gallery').slick({
                 dots: false,
@@ -1126,6 +1131,39 @@
 
             // Fetch and display latest notifications section (from latest_news table)
             // The header marquee ticker is populated by navbar.blade.php itself
+            // Fetch and display career paths
+            $.get('{{ route("fetch-career-paths") }}', (response) => {
+                const container = $('#career-paths-container');
+                if (response.length) {
+                    const colors = ['cah-light', 'cah-secondary', 'cah-primary', 'cah-secondary', 'cah-secondary', 'cah-primary', 'cah-light', 'cah-primary', 'cah-light', 'cah-secondary'];
+                    const sizes = ['cah-big', 'cah-normal', 'cah-normal', 'cah-normal', 'cah-normal', 'cah-big', 'cah-normal', 'cah-normal', 'cah-normal', 'cah-normal'];
+                    let html = '';
+                    let rowCards = [];
+                    response.forEach((item, index) => {
+                        const colorClass = colors[index % colors.length];
+                        const sizeClass = sizes[index % sizes.length];
+                        rowCards.push(`<div class="cah-card ${colorClass} ${sizeClass}" onclick="viewCareerPath(${item.id})" title="Click to view details">${item.title}</div>`);
+                        if (rowCards.length === 4 || index === response.length - 1) {
+                            const isLastRow = (index === response.length - 1);
+                            const isShortRow = isLastRow && rowCards.length < 4;
+                            const rowStyle = isShortRow ? ' style="justify-content: center;"' : '';
+                            const innerWrapper = isShortRow
+                                ? `<div class="cah-row-3-inner">${rowCards.join('')}</div>`
+                                : rowCards.join('');
+                            html += `<div class="cah-row"${rowStyle}>${innerWrapper}</div>`;
+                            rowCards = [];
+                        }
+                    });
+                    container.html(html);
+                } else {
+                    container.html('<p class="text-center text-muted fze py-4">No career paths available at this time.</p>');
+                }
+            }).fail(() => {
+                $('#career-paths-container').html('<p class="text-center text-danger fze py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load career paths.</p>');
+            });
+
+
+
             $.get('{{ route("fetch-landing-latest-news") }}', (response) => {
                 const sectionContent = response.length ?
                     response.map((item) => {
@@ -1150,6 +1188,44 @@
 
                 $('#latest-notifications-body').html(sectionContent);
             }).fail(() => alert('An error occurred while fetching notifications.'));
+
+            // ── Unique Visitor Tracking ──
+            if (!getCookie('gahsc_visitor')) {
+                $.get('{{ route("track-visitor") }}', function(response) {
+                    if (response.status === 'success') {
+                        setCookie('gahsc_visitor', '1', 1); // 1 day expiry
+                        // Update the visitor counter in the footer
+                        var count = response.count;
+                        var digits = String(count).padStart(5, '0').split('');
+                        $('#visitor-counter .visitor-digit').each(function(i) {
+                            $(this).text(digits[i] || '0');
+                        });
+                    }
+                }).fail(function() {
+                    // Silently fail
+                });
+            }
+
+            function setCookie(name, value, days) {
+                var expires = '';
+                if (days) {
+                    var date = new Date();
+                    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                    expires = '; expires=' + date.toUTCString();
+                }
+                document.cookie = name + '=' + (value || '') + expires + '; path=/; SameSite=Lax';
+            }
+
+            function getCookie(name) {
+                var nameEQ = name + '=';
+                var ca = document.cookie.split(';');
+                for (var i = 0; i < ca.length; i++) {
+                    var c = ca[i];
+                    while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+                }
+                return null;
+            }
 
         });
     </script>

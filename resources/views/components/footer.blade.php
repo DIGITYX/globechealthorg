@@ -1,3 +1,11 @@
+@php
+    // Self-contained so the counter is correct on every page that renders the
+    // footer, honouring the static/dynamic toggle from landing_statistics.
+    $__visitorStat = \App\Models\LandingStatistic::where('stat_key', 'unique_visitors')->first();
+    $uniqueVisitors = $__visitorStat
+        ? ($__visitorStat->use_dynamic ? \App\Models\VisitorLog::count() : $__visitorStat->stat_value)
+        : \App\Models\VisitorLog::count();
+@endphp
 <section id="all-courses-pannel-area">
     <div class="container-fluid">
         <div class="_all-courses-pannel rounded-2 p-1">
@@ -27,7 +35,11 @@
                                 Dumdum, Kolkata-700074</span>
                         </h6>
                         <a href="tel:+919432719713">
-                            <h6 class="fze text-capitalize web-font-2 mb-4"><i class="bi bi-telephone-plus-fill me-2"></i><span class="text-light">+91 9432 719 713</span></h6>
+@php
+$useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
+$footPhone = $useInfo && $useInfo->phone ? $useInfo->phone : '+91 9432 719 713';
+@endphp
+                            <h6 class="fze text-capitalize web-font-2 mb-4"><i class="bi bi-telephone-plus-fill me-2"></i><span class="text-light">{{ $footPhone }}</span></h6>
                         </a>
                         <a href="mailto:globechealth@gmail.com">
                             <h6 class="fze web-font-2 mb-5"><i class="bi bi-envelope-at-fill me-2"></i><span class="text-light">globechealth@gmail.com</span></h6>
@@ -43,11 +55,14 @@
                         </div>
                         <div class="d-flex align-items-center" style="margin-top: 4vh;">
                             <h4 class="text-light text-capitalize fze-1 font-500 me-2">website visitors</h4>
-                            <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">1</button>
-                            <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">2</button>
-                            <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">3</button>
-                            <button class="btn web-btn-3 border-0 shadow-none me-1 font-500" type="button">4</button>
-                            <button class="btn web-btn-3 border-0 shadow-none font-500" type="button">5</button>
+                            <div id="visitor-counter" class="d-flex align-items-center">
+                                @php
+                                    $visitorDigits = str_pad($uniqueVisitors ?? 0, 5, '0', STR_PAD_LEFT);
+                                @endphp
+                                @foreach(str_split($visitorDigits) as $digit)
+                                <button class="btn web-btn-3 border-0 shadow-none me-1 font-500 visitor-digit" type="button">{{ $digit }}</button>
+                                @endforeach
+                            </div>
                         </div>
                     </div>
                 </div>

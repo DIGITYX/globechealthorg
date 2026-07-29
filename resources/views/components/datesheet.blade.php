@@ -64,16 +64,6 @@
                     </select>
                 </div>
 
-                {{-- Batch --}}
-                <div class="col-md-2">
-                    <label class="form-label fze main-font fw-semibold text-capitalize">
-                        Batch <span class="text-danger">*</span>
-                    </label>
-                    <select id="ds-batch" class="form-select shadow-none fze main-font" required>
-                        <option value="">Choose Batch</option>
-                    </select>
-                </div>
-
                 {{-- Year (parsed from session) --}}
                 <div class="col-md-2">
                     <label class="form-label fze main-font fw-semibold text-capitalize">
@@ -81,6 +71,16 @@
                     </label>
                     <select id="ds-cal-year" class="form-select shadow-none fze main-font" disabled>
                         <option value="">Choose Year</option>
+                    </select>
+                </div>
+
+                {{-- Batch --}}
+                <div class="col-md-2">
+                    <label class="form-label fze main-font fw-semibold text-capitalize">
+                        Batch <span class="text-danger">*</span>
+                    </label>
+                    <select id="ds-batch" class="form-select shadow-none fze main-font" required>
+                        <option value="">Choose Batch</option>
                     </select>
                 </div>
 

@@ -1,223 +1,350 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="icon" href="{{ asset('assets/images/logo.png') }}" type="image/x-icon">
-    <title>Affiliation Certificate - {{ $institute->institute_name }}</title>
+<meta charset="UTF-8">
+<title>Affiliation Certificate - {{ $institute->institute_name }}</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body { background:#ddd; display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:100vh; font-family:'Montserrat',sans-serif; padding:20px; }
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  /* A4 landscape true-size page wrapper: 297mm x 210mm, fits any screen without stretch */
+  .cert-page {
+    width: min(90vw, 1123px);   /* 1123px = 297mm at 96dpi, real A4-landscape px */
+    aspect-ratio: 297 / 210;
+    overflow: hidden;
+    position: relative;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+  }
+  .cert {
+    position:absolute; top:0; left:0;
+    width:1492px; height:1054px;
+    background-image:url('{{ asset("assets/images/afflication.png") }}'); background-size:cover;
+    color:#111;
+    transform-origin: top left;
+    transform: scale(var(--s, 0.7527));
+  }
+  .abs { position:absolute; }
+  .maroon { color:#7a0e0e; }
+  .green { color:#155724; }
+  .gold { color:#b8860b; }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <style type="text/css">
-        @media print {
-            @page {
-                size: A4 landscape;
-                margin-left: 0px;
-                margin-right: 0px;
-                margin-top: 0px;
-                margin-bottom: 0px;
-                margin: 0;
-                -webkit-print-color-adjust: exact;
-            }
+  .watermark {
+    position:absolute;
+    top:50%;left:50%;
+    width:520px;height:520px;
+    transform:translate(-50%,-50%);
+    opacity:.07;
+    z-index:0;
+    pointer-events:none;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .watermark img { width:100%; height:100%; object-fit:contain; }
 
-            .bg {
-                visibility: visible;
-                height: 100%;
-                background-position: center;
-                background-repeat: no-repeat;
-                background-size: cover;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
+  .logo-badge { top:89px; left:63px; width:230px; height:230px; border-radius:50%; background:#fff;
+    border:5px solid #b8860b; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(0,0,0,.15); }
+  .logo-badge img { width:253px; height:237px; object-fit:contain; border-radius:50%; }
 
-            .font {
-                font-family: "Montserrat", sans-serif;
-                font-optical-sizing: auto;
-                font-style: normal;
-            }
+  .head-center { top:92px; left:300px; width:850px; text-align:center;padding-left:90px }
+  .head-center h1 { font-size:33px; font-weight:800; letter-spacing:.3px; }
+  .head-center h2 { font-size:16px; font-weight:600; margin-top:6px; }
+  .head-center .reg { font-size:14.5px; font-weight:600; margin-top:14px; line-height:1.5; color:#111; }
+  .head-center .contactline { font-size:14px; font-weight:600; margin-top:6px; }
+  .head-center .contactline i { margin:0 6px 0 14px; color:#7a0e0e; }
+  .head-center .contactline i:first-child { margin-left:0; }
 
-            .no-print {
-                display: none !important;
-            }
-        }
+  .head-right { top:180px; right:60px; width:230px; text-align:center; }
+  .head-right .meta { font-size:14.5px; font-weight:700; }
+  .head-right .meta .lbl { color:#111; }
+  .head-right .meta .val { color:#7a0e0e; text-decoration:underline dotted; }
+  .head-right .qr-wrap { margin-top:px; display:flex; flex-direction:column; align-items:center; }
+  .head-right .qr-wrap img { width:130px; height:130px; border:2px solid #7a0e0e; padding:3px; background:#fff; border-radius:6px; }
+  .head-right .qr-wrap span { margin-top:6px; font-size:13px; font-weight:700; color:#111; }
 
-        .no-print {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 15px;
-        }
+  .banner-wrap { top:303px; left:0; width:100%; text-align:center;padding-left:50px }
+  .banner {
+    display:inline-block; position:relative; background:linear-gradient(#8a1010,#5c0a0a); color:#fff;
+    border:3px solid #b8860b; border-radius:26px; padding:14px 60px; box-shadow:0 4px 10px rgba(0,0,0,.25);
+  }
+  .banner h3 { font-size:32px; font-weight:800; letter-spacing:3px; }
+  .banner .flourish { position:absolute; top:50%; transform:translateY(-50%); font-size:22px; color:#e8c15a; }
+  .banner .flourish.l { left:16px; } .banner .flourish.r { right:16px; }
 
-        .no-print button {
-            padding: 10px 30px;
-            font-size: 16px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            background-color: #7A0202;
-            color: white;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
+  .certify-wrap { top:400px; left:0; width:100%; text-align:center;padding-left:50px }
+  .certify-line { font-size:30px; color:#155724; font-family:'Poppins',sans-serif; font-weight:600; font-style:italic; }
+  .recipient-name { font-size:42px; font-weight:800; color:#7a0e0e; margin-top:10px; letter-spacing:.5px; font-family:'Montserrat',sans-serif; }
+  .ornament { margin:12px auto 0; width:380px; height:16px; position:relative; }
+  .ornament:before, .ornament:after { content:""; position:absolute; top:50%; width:150px; height:2px; background:#b8860b; }
+  .ornament:before { left:0; } .ornament:after { right:0; }
+  .ornament .dot { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:9px; height:9px; border-radius:50%; background:#b8860b; }
+  .affil-detail { margin-top:12px; font-size:19px; line-height:1.7; font-family:'Montserrat',sans-serif; }
+  .affil-detail strong { color:#7a0e0e; }
 
-        .no-print button:hover {
-            background-color: #a00202;
-            transform: scale(1.05);
-        }
+  .details { top:700px; left:235px; width:940px; display:grid; grid-template-columns:1fr 1fr; column-gap:60px; font-size:15px; color:#14532d; font-weight:600;padding-left:50px }
+  .details .col p { margin-bottom:9px; white-space: nowrap; }
+  .details .col .lbl { display:inline-block; width:190px; color:#14532d; }
+  .details .col .val { color:#111; font-weight:600; }
+  .details-divider { top:695px; left:823px; width:1px; height:160px; background:#c9a86a; }
 
-        .no-print button.btn-download {
-            background-color: #f59b29;
-        }
+  .barcode-wrap { position:absolute; bottom:90px; left:150px; width:340px; text-align:center; z-index:3; }
+  .barcode-wrap img { height:40px; width:100%; }
+  .barcode-wrap .barcode-label { font-size:10px; font-weight:600; color:#7a0e0e; margin-bottom:4px; }
 
-        .no-print button.btn-download:hover {
-            background-color: #d4851e;
-        }
-    </style>
+  .sig-wrapper { position:absolute; bottom:90px; right:120px; width:260px; text-align:center; z-index:3; }
+  .sig-item { padding:0 10px; }
+  .sig-stamp-wrap {
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-height:80px;
+    width:100%;
+  }
+  .sig-stamp-wrap .stamp-display{
+    max-width:150px;
+    max-height:140px;
+    object-fit:contain;
+    opacity:.85;
+  }
+  .sig-stamp-wrap .stamp-placeholder{
+    width:80px;height:80px;
+    border-radius:50%;
+    border:2px dashed #7a0e0e;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto;
+    text-align:center;
+    font-size:7.5px;
+    font-weight:700;
+    color:#7a0e0e;
+    line-height:1.2;
+    padding:4px;
+  }
+  .sig-stamp-wrap .sign-display{
+    position:absolute;
+    bottom:34px;
+    max-height:64px;
+    max-width:142px;
+    object-fit:contain;
+    z-index:2;
+  }
+  .sig-stamp-wrap .sign-placeholder{
+    position:absolute;
+    bottom:30px;
+    z-index:2;
+  }
+  .sig-line { border-top:1.5px solid #999; margin:-5px auto 6px; width:80%; }
+  .sig-name { font-size:13.5px; font-weight:800; color:#7a0e0e; font-family:'Montserrat',sans-serif; }
+  .sig-title { font-size:11.5px; font-weight:600; color:#333; margin-top:2px; line-height:1.3; font-family:'Montserrat',sans-serif; }
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
-    </script>
-    <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
+  .no-print { display: flex; justify-content: center; gap: 10px; margin: 15px 0; z-index: 100; position: relative; }
+  .no-print button { padding: 10px 30px; font-size: 16px; border: none; border-radius: 5px; cursor: pointer; background-color: #7A0202; color: white; font-weight: 600; transition: all 0.3s ease; }
+  .no-print button:hover { background-color: #a00202; transform: scale(1.05); }
+  .no-print button.btn-download { background-color: #f59b29; }
+  .no-print button.btn-download:hover { background-color: #d4851e; }
 
-    <script>
-        function downloadImage() {
-            var container = document.querySelector("#printabledownloadArea");
-            var instituteName = "{{ $institute->institute_name }}";
-            var a4Height = 793;
-            var a4Width = 1122;
-            html2canvas(container, {
-                useCORS: true,
-                width: a4Width,
-                height: a4Height,
-                x: 0,
-                y: 0,
-                scale: 3
-            }).then(function(canvas) {
-                var link = document.createElement("a");
-                link.download = instituteName + "-Affiliation-Certificate.jpg";
-                link.href = canvas.toDataURL('image/jpeg', 1.0);
-                link.click();
-            }).catch(function(error) {
-                console.error("Error capturing the image: ", error);
-            });
-        }
-    </script>
+  @media print {
+    @page { size: 297mm 210mm; margin: 0; }
+    body { background: none; padding: 0; }
+    .cert-page { width: 297mm; height: 210mm; aspect-ratio: unset; box-shadow: none; }
+    .cert { transform: scale(0.7527); }
+    .no-print { display: none !important; }
+  }
+</style>
 
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
+<script>
+function downloadImage() {
+    var container = document.querySelector("#certificate-download");
+    var instituteName = "{{ $institute->institute_name }}";
+    var liveScale = container.style.getPropertyValue('--s');
+    container.style.setProperty('--s', 1);
+    html2canvas(container, {
+        useCORS: true,
+        width: 1492,
+        height: 1054,
+        x: 0,
+        y: 0,
+        scale: 2
+    }).then(function(canvas) {
+        container.style.setProperty('--s', liveScale || '');
+        var link = document.createElement("a");
+        link.download = instituteName + "-Affiliation-Certificate.jpg";
+        link.href = canvas.toDataURL('image/jpeg', 1.0);
+        link.click();
+    }).catch(function(error) {
+        container.style.setProperty('--s', liveScale || '');
+        console.error("Error capturing the image: ", error);
+    });
+}
+function printCertificate() {
+    var pageContents = document.querySelector("#cert-page").outerHTML;
+    var originalContents = document.body.innerHTML;
+    document.body.innerHTML = pageContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+    location.reload();
+}
+</script>
 </head>
-
 <body>
 
-    <div style="height: 800px;">
-        <div style="background-position: center;max-width: 297mm;min-width:297mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg" id="printabledownloadArea">
-            <div style="background-image: url('/assets/images/certificate.jpg'); background-position: center;background-size: 100% 100%;max-height:790px;min-height: 790px;max-width: 297mm;min-width:297mm; border-collapse:collapse;margin: 0px auto;font-weight:400; padding: 45px;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg">
-                <div style="display: flex; justify-content: space-between;">
+<div class="cert-page" id="cert-page">
+<div class="cert" id="certificate-download">
 
-                </div>
-                <div style="display: flex;justify-content: space-between; align-items: center; padding: 0px 90px; margin-top: 40px;">
-                    <div>
-                        <img src="{{ asset('assets/images/logo.png') }}" alt="logo" class="" style="max-height: 100px;">
-                    </div>
-                    <div style="margin-left: 40px; margin-top: -35px;">
-                        <h1 class="font fs-3 fw-bold" style="margin-bottom: 0px; color: #7A0202;">GLOBE ALLIED</h1>
-                        <div>
-                            <h1 class="font fs-3 fw-bold" style="background-color: #f59b29; color: #7A0202; padding: 5px 15px; border-radius: 25px;">HEALTHCARE SKILL
-                                COUNCIL</h1>
+  <div class="abs watermark">
+    <img src="{{ asset('assets/images/logo.png') }}" alt="GAHSC Logo Watermark">
+  </div>
+
+  <div class="abs logo-badge">
+    <img src="{{ asset('assets/images/logo.png') }}" alt="GAHSC Logo">
+  </div>
+
+  <div class="abs head-center maroon">
+    <div>
+                            <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 45px; font-weight: 800 !important;">GLOBE ALLIED</h5>
+                            <p style="background-color: #F59B29; font-size: 38px; font-weight: 800 !important;border-radius: 25px;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
                         </div>
-                    </div>
-                    <div style="margin-right: 15px;">
-                        <p class="col fw-bold mb-1" style="margin-top: 20px; color: #7A0202; font-family: serif;">SL NO. {{ $document->serial_no ?? '' }}</p>
-                        <img src="https://quickchart.io/qr?text=INSTITUTE: {{ $institute->institute_name }}, CODE: {{ $institute->institute_code }}, CERT NO: {{ $document->certificate_no ?? '' }}" alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
-                    </div>
-                </div>
-                <div>
-                    <h2 style="color: #7A0202; font-size: 55px; margin-top: -61px; font-family: serif; margin-bottom: 0px;">AFFILIATION</h2>
-                    <h1 style="color: #7A0202; font-size: 25px; margin-top: -10px; margin-bottom: -1px; font-family: serif;">CERTIFICATE</h1>
-
-                    <img src="{{ asset('assets/images/logo2.webp') }}" alt="name" style="max-height: 30px;">
-                </div>
-                <div style="display: flex; justify-content: space-between; padding: 0px 100px;">
-                    <div>
-                        <div class="fw-bold" style="color: #7A0202;">CERTIFICATE NO : {{ $document->certificate_no ?? '' }}</div>
-                    </div>
-                    <div>
-                        <div class="fw-bold" style="color: #7A0202;">INSTITUTE CODE : {{ $institute->institute_code }}</div>
-                    </div>
-                </div>
-                <div class="pt-2 fs-5" style="line-height: normal; font-family: serif;">
-                    <p class="mb-0" style="color: #7A0202;">This is to certify that <strong class="text-uppercase">{{ $institute->institute_name }}</strong><br>
-                        (Institute Code: <strong>{{ $institute->institute_code }}</strong>)<br>
-                        having its registered address at <strong class="text-uppercase">{{ $institute->institute_address ?? '—' }}</strong><br>
-                        is hereby affiliated with <strong>Globe Allied Healthcare Skill Council</strong><br>
-                        for the purpose of conducting academic programs as per the approved curriculum<br>
-                        and standards set by the Council.<br>
-                        This affiliation is valid from <strong>{{ date('d-m-Y', strtotime($institute->institute_date)) }}</strong>
-                        @if($institute->institute_end_date)
-                            to <strong>{{ date('d-m-Y', strtotime($institute->institute_end_date)) }}</strong>
-                        @endif
-                        .
-                    </p>
-                </div>
-                <div style="display: flex; justify-content: space-between; padding: 0px 100px;">
-                    <div>
-                        <div class="fw-bold" style="color: #7A0202;">NOTE :</div>
-                    </div>
-                    <div>
-
-                    </div>
-                </div>
-                <div class="font" style="font-family: serif; line-height: normal; width: 70%;">
-                    <div>
-                        <p style="color: #7A0202; margin: 0px;">1. This Affiliation Certificate is only valid if presented with the original supporting documents.
-                        </p>
-                        <p style="color: #7A0202; margin: 0px;">2. Employers and stakeholders are advised to verify the authenticity of this certificate through the Council's official verification portal or by scanning the QR code.
-                        </p>
-                        <p style="color: #7A0202; margin: 0px;">3. This certificate is subject to periodic review and renewal as per Council policies.
-                        </p>
-                    </div>
-
-                </div>
-                <div style="display: flex; justify-content: space-between; padding: 0px 150px 0px 120px; margin-top: 15px;">
-                    <div>
-                        <img src="https://quickchart.io/barcode?type=code39&text={{ $document->barcode_value ?? $institute->institute_code }}" alt="barcode" style="height: 40px; width: 100%;">
-                    </div>
-                    <div>
-                        @if($sign && $sign->examination_controller)
-                            <img src="{{ url('storage') . '/' . $sign->examination_controller }}" alt="signature" style="height: 30px; text-align: center; margin-right: 100px;">
-                        @endif
-                    </div>
-                </div>
-                <div style="display: flex; justify-content: space-between; padding: 0px 140px; margin-top: 0px; align-items: center;">
-                    <div>
-                        <div class="fw-bold" style="color: #7A0202;">DATE : {{ date('d-m-Y') }}</div>
-                    </div>
-                    <div>
-                        <div class="col fw-bold" style="color: #7A0202;">Director (Academic)<br>Globe Allied Healthcare Skill Council</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <h2 class="green">(A Global Autonomous Body for Healthcare Education & Skills Development)</h2>
+    @php
+        $adminInfo = \App\Models\AdminInfo::first();
+        $regAddress = ($adminInfo && $adminInfo->is_active && $adminInfo->address) ? $adminInfo->address : '248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India';
+        $website = ($adminInfo && $adminInfo->is_active && $adminInfo->website) ? $adminInfo->website : 'www.gahsc.org';
+        $email = ($adminInfo && $adminInfo->is_active && $adminInfo->email) ? $adminInfo->email : 'info@gahsc.org';
+        $phone = ($adminInfo && $adminInfo->is_active && $adminInfo->phone) ? $adminInfo->phone : '+91 844 844 0444';
+    @endphp
+    <div class="reg" style="color:#111;">Registered Office : {{ $regAddress }}</div>
+    <div class="contactline" style="color:#111;">
+      <i class="fa-solid fa-globe"></i>{{ $website }}
+      <i class="fa-regular fa-envelope"></i>{{ $email }}
+      <i class="fa-solid fa-phone"></i>{{ $phone }}
     </div>
+  </div>
 
-    <div class="no-print">
-        <form>
-            <button type="button" onclick="printDiv('printabledownloadArea')">🖨️ Print</button>
-        </form>
-        <button type="button" class="btn-download" onclick="downloadImage();">⬇️ Download</button>
+  <div class="abs head-right">
+    @php
+        $qrText = url('verify/institute-document/' . ($document->qr_token ?? $institute->institute_code));
+    @endphp
+    <div class="qr-wrap">
+      <img src="https://quickchart.io/qr?text={{ urlencode($qrText) }}&size=150" alt="QR">
+      <span>Scan to Verify</span>
     </div>
+  </div>
 
-    <script type="text/javascript">
-        function printDiv(divName) {
-            var printContents = document.getElementById(divName).innerHTML;
-            var originalContents = document.body.innerHTML;
-            document.body.innerHTML = printContents;
-            window.print();
-            document.body.innerHTML = originalContents;
+  <div class="abs banner-wrap">
+    <div class="banner">
+      <span class="flourish l">❖</span>
+      <h3>AFFILIATION CERTIFICATE</h3>
+      <span class="flourish r">❖</span>
+    </div>
+  </div>
+
+  <div class="abs certify-wrap">
+    <div class="certify-line">This is to Certify that</div>
+    <div class="recipient-name">{{ strtoupper($institute->institute_name) }}</div>
+    <div class="ornament"><div class="dot"></div></div>
+    <div class="affil-detail">
+      is hereby granted affiliation by<br>
+      <strong>GLOBE ALLIED HEALTHCARE SKILL COUNCIL</strong><br>
+      to conduct the approved Healthcare &amp; Paramedical Courses<br>
+      as per the rules, regulations and norms of the Council.
+    </div>
+  </div>
+
+  @php
+    $affiliationDate = $institute->institute_date ? \Carbon\Carbon::parse($institute->institute_date)->format('d-m-Y') : '—';
+    $validFrom = $institute->institute_date ? \Carbon\Carbon::parse($institute->institute_date)->format('d-m-Y') : '—';
+    $validTo = $institute->institute_end_date ? \Carbon\Carbon::parse($institute->institute_end_date)->format('d-m-Y') : '—';
+    $certNo = $document->certificate_no ?? 'GAHSC/AF/' . date('Y') . '/' . ($institute->institute_code ?? '000000');
+  @endphp
+  <div class="abs details">
+    <div class="col">
+      <p><span class="lbl">Centre Code</span> : <span class="val">{{ $institute->institute_code ?? '—' }}</span></p>
+      <p><span class="lbl">Affiliation Type</span> : <span class="val">Regular</span></p>
+      <p><span class="lbl">Scope of Affiliation</span> : <span class="val">Paramedical &amp; Allied Healthcare Courses</span></p>
+      <p><span class="lbl">Level of Courses</span> : <span class="val">Certificate / Diploma / Advanced Diploma</span></p>
+      <p><span class="lbl">Medium of Instruction</span> : <span class="val">English</span></p>
+    </div>
+    <div class="col">
+      <p><span class="lbl">Validity</span> : <span class="val">{{ $validFrom }} to {{ $validTo }}</span></p>
+      <p><span class="lbl">Date of Issue</span> : <span class="val">{{ date('d-m-Y') }}</span></p>
+      <p><span class="lbl">Certificate No.</span> : <span class="val">{{ $certNo }}</span></p>
+      <p><span class="lbl">Serial No.</span> : <span class="val">{{ $document->serial_no ?? '—' }}</span></p>
+      <p><span class="lbl">Affiliation Granted On</span> : <span class="val">{{ $affiliationDate }}</span></p>
+    </div>
+  </div>
+  <div class="abs details-divider"></div>
+
+  <div class="abs barcode-wrap">
+    <img src="https://quickchart.io/barcode?type=code39&text={{ $document->barcode_value ?? $institute->institute_code }}" alt="barcode">
+  </div>
+
+  @php
+    // ===== Director signature base64 =====
+    $directorSigBase64 = null;
+    if ($sign && $sign->director_academics) {
+        $sigPath = storage_path('app/public/' . $sign->director_academics);
+        if (file_exists($sigPath)) {
+            $ext = strtolower(pathinfo($sigPath, PATHINFO_EXTENSION));
+            $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
+            $directorSigBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($sigPath));
         }
-    </script>
+    }
+    // ===== Stamp base64 =====
+    $stampBase64 = null;
+    if ($sign && $sign->stamp_pic) {
+        $stampPath = storage_path('app/public/' . $sign->stamp_pic);
+        if (file_exists($stampPath)) {
+            $ext = strtolower(pathinfo($stampPath, PATHINFO_EXTENSION));
+            $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
+            $stampBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($stampPath));
+        }
+    }
+  @endphp
+  <div class="abs sig-wrapper">
+    <div class="sig-item">
+      <div class="sig-stamp-wrap">
+        @if($stampBase64)
+          <img src="{{ $stampBase64 }}" class="stamp-display" alt="Stamp">
+        @else
+          <div class="stamp-placeholder">GLOBE ALLIED<br>HEALTHCARE<br>SKILL COUNCIL</div>
+        @endif
+        @if($directorSigBase64)
+          <img src="{{ $directorSigBase64 }}" class="sign-display" alt="Signature">
+        @else
+          <div class="sign-placeholder">
+            <span style="font-size:12px;color:#999;">No signature</span>
+          </div>
+        @endif
+      </div>
+      <div class="sig-line"></div>
+      <div class="sig-name">AUTHORISED SIGNATORY</div>
+      <div class="sig-title">Globe Allied Healthcare Skill Council</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+  (function() {
+    var page = document.getElementById('cert-page');
+    var cert = document.getElementById('certificate-download');
+    function resize() {
+      var s = page.getBoundingClientRect().width / 1492;
+      cert.style.setProperty('--s', s);
+    }
+    new ResizeObserver(resize).observe(page);
+    window.addEventListener('load', resize);
+  })();
+</script>
+
+<div class="no-print">
+    <button type="button" onclick="printCertificate()">🖨️ Print</button>
+    <button type="button" class="btn-download" onclick="downloadImage()">⬇️ Download</button>
+</div>
 
 </body>
-
 </html>

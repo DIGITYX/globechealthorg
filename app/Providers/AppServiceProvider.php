@@ -2,9 +2,11 @@
 
 namespace App\Providers;
 
+use App\Models\AdminInfo;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 
@@ -30,5 +32,13 @@ class AppServiceProvider extends ServiceProvider
                 config('security.login_rate_limit.max_attempts', 5)
             )->by($key);
         });
+
+        // Share admin info globally so all document views can use it
+        try {
+            $adminInfo = AdminInfo::first();
+        } catch (\Exception $e) {
+            $adminInfo = null;
+        }
+        View::share('adminInfo', $adminInfo);
     }
 }

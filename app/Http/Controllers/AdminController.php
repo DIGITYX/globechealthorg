@@ -8,6 +8,8 @@ use App\Models\AddSign;
 use App\Models\Admin;
 
 use App\Models\BlogsContent;
+use App\Models\CareerPathContent;
+use App\Models\AhaEdgeContent;
 use App\Models\CampusContents;
 use App\Models\CourseContent;
 use App\Models\CreateCourse;
@@ -23,6 +25,8 @@ use App\Models\OldMarksheetSubmit;
 use App\Models\OldStudentfromInstituteNew;
 use App\Models\OldStudentfromNew;
 use App\Models\OldStudents;
+use App\Models\ClgAdmission;
+use App\Models\ClgCertificate;
 use App\Models\OnlineApplication;
 use App\Models\PassoutStudent;
 use App\Models\PassoutDocumentAccessLog;
@@ -100,6 +104,7 @@ class AdminController extends Controller
             $oldStudentsConnectionError = true;
         }
         $newoldStudents = OldStudentfromNew::all();
+        $clgAdmissions = ClgAdmission::paginate(15);
         $signdata = AddSign::all();
         $institutestudents = InstituteStudentPersonalDetails::all();
         $instituteOldStudents = OldStudentfromInstituteNew::all();
@@ -136,6 +141,7 @@ class AdminController extends Controller
                 "oldstudents",
                 "oldStudentsConnectionError",
                 "newoldStudents",
+                "clgAdmissions",
                 "signdata",
                 "institutestudents",
                 "instituteOldStudents",
@@ -1167,6 +1173,337 @@ class AdminController extends Controller
         }
     }
 
+    // ─── CAREER PATH CRUD ──────────────────────────────────────────
+
+    public function CreateCareerPathContent(Request $request)
+    {
+        $getData = $request->validate(
+            [
+                "career-path-title" => "required|min:2",
+                "career-path-content" => "required",
+                "career-path-short-desc" => "nullable",
+            ],
+            [
+                "career-path-title.required" => "The career path title is required!",
+                "career-path-title.min" =>
+                    "The career path title must be at least 2 characters long!",
+                "career-path-content.required" =>
+                    "The career path content is required!",
+            ],
+        );
+
+        $matchData = [
+            "title" => $getData["career-path-title"],
+            "short_desc" => $getData["career-path-short-desc"] ?? null,
+            "content" => $getData["career-path-content"],
+        ];
+
+        CareerPathContent::create($matchData);
+
+        return response()->json([
+            "status" => "success",
+            "message" => "Career path added successfully!",
+        ]);
+    }
+
+    public function FetchCareerPathContent()
+    {
+        $fetchCareerPath = CareerPathContent::all();
+        return response()->json($fetchCareerPath);
+    }
+
+    public function DeleteCareerPathContent($id)
+    {
+        try {
+            $deleteCareerPath = CareerPathContent::find($id);
+            if (!$deleteCareerPath) {
+                return response()->json([
+                    "message" => "Career path content not found.",
+                ]);
+            }
+            $deleteCareerPath->delete();
+            return response()->json([
+                "status" => "success",
+                "message" => "Career path content deleted successfully.",
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                "message" => "An error occurred while deleting the content.",
+            ]);
+        }
+    }
+
+    public function ToggleCareerPathVisibility(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer|exists:career_path_contents,id',
+            'is_visible' => 'required|boolean',
+        ]);
+
+        $careerPath = CareerPathContent::findOrFail($request->id);
+        $careerPath->is_visible = $request->is_visible;
+        $careerPath->save();
+
+        $status = $request->is_visible ? 'visible' : 'hidden';
+        return response()->json([
+            'status' => 'success',
+            'message' => "Career path is now {$status} on the frontend.",
+        ]);
+    }
+
+    public function UpdateCareerPathContent($id)
+    {
+        try {
+            $updateCareerPath = CareerPathContent::find($id);
+
+            if (!$updateCareerPath) {
+                return response()->json(["message" => "Career path not found."]);
+            } else {
+                $getData = request()->validate(
+                    [
+                        "update-career-path-title" => "nullable|min:2",
+                        "update-career-path-content" => "nullable",
+                        "update-career-path-short-desc" => "nullable",
+                    ],
+                    [
+                        "update-career-path-title.min" =>
+                            "Career path title must be at least 2 characters long!",
+                    ],
+                );
+                $matchData = [
+                    "title" => $getData["update-career-path-title"],
+                    "content" => $getData["update-career-path-content"],
+                    "short_desc" => $getData["update-career-path-short-desc"] ?? null,
+                ];
+
+                $updateCareerPath->update($matchData);
+                return response()->json([
+                    "status" => "success",
+                    "message" => "Career path updated successfully!",
+                ]);
+            }
+        } catch (\Exception $e) {
+            return response()->json([
+                "message" => "An error occurred while updating the career path.",
+            ]);
+        }
+    }
+
+    // ─── AHA EDGE CRUD ──────────────────────────────────────────
+
+    public function CreateAhaEdgeContent(Request $request)
+    {
+        $getData = $request->validate(
+            [
+                "aha-edge-title" => "required|min:2",
+                "aha-edge-content" => "required",
+                "aha-edge-short-desc" => "nullable",
+            ],
+            [
+                "aha-edge-title.required" => "The AHA Edge title is required!",
+                "aha-edge-title.min" =>
+                    "The AHA Edge title must be at least 2 characters long!",
+                "aha-edge-content.required" =>
+                    "The AHA Edge content is required!",
+            ],
+        );
+
+        $matchData = [
+            "title" => $getData["aha-edge-title"],
+            "short_desc" => $getData["aha-edge-short-desc"] ?? null,
+            "content" => $getData["aha-edge-content"],
+        ];
+
+        AhaEdgeContent::create($matchData);
+
+        return response()->json([
+            "status" => "success",
+            "message" => "AHA Edge content added successfully!",
+        ]);
+    }
+
+    public function FetchAhaEdgeContent()
+    {
+        $fetchAhaEdge = AhaEdgeContent::all();
+        return response()->json($fetchAhaEdge);
+    }
+
+    public function DeleteAhaEdgeContent($id)
+    {
+        try {
+            $deleteAhaEdge = AhaEdgeContent::find($id);
+            if (!$deleteAhaEdge) {
+                return response()->json([
+                    "message" => "AHA Edge content not found.",
+                ]);
+            }
+            $deleteAhaEdge->delete();
+            return response()->json([
+                "status" => "success",
+                "message" => "AHA Edge content deleted successfully.",
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                "message" => "An error occurred while deleting the content.",
+            ]);
+        }
+    }
+
+    public function ToggleAhaEdgeVisibility(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer|exists:aha_edge_contents,id',
+            'is_visible' => 'required|boolean',
+        ]);
+
+        $ahaEdge = AhaEdgeContent::findOrFail($request->id);
+        $ahaEdge->is_visible = $request->is_visible;
+        $ahaEdge->save();
+
+        $status = $request->is_visible ? 'visible' : 'hidden';
+        return response()->json([
+            'status' => 'success',
+            'message' => "AHA Edge is now {$status} on the frontend.",
+        ]);
+    }
+
+    public function UpdateAhaEdgeContent($id)
+    {
+        try {
+            $updateAhaEdge = AhaEdgeContent::find($id);
+
+            if (!$updateAhaEdge) {
+                return response()->json(["message" => "AHA Edge content not found."]);
+            } else {
+                $getData = request()->validate(
+                    [
+                        "update-aha-edge-title" => "nullable|min:2",
+                        "update-aha-edge-content" => "nullable",
+                        "update-aha-edge-short-desc" => "nullable",
+                    ],
+                    [
+                        "update-aha-edge-title.min" =>
+                            "AHA Edge title must be at least 2 characters long!",
+                    ],
+                );
+                $matchData = [
+                    "title" => $getData["update-aha-edge-title"],
+                    "content" => $getData["update-aha-edge-content"],
+                    "short_desc" => $getData["update-aha-edge-short-desc"] ?? null,
+                ];
+
+                $updateAhaEdge->update($matchData);
+                return response()->json([
+                    "status" => "success",
+                    "message" => "AHA Edge content updated successfully!",
+                ]);
+            }
+        } catch (\Exception $e) {
+            return response()->json([
+                "message" => "An error occurred while updating the AHA Edge content.",
+            ]);
+        }
+    }
+
+    // ─── ADMIN INFO CRUD ──────────────────────────────────────────
+
+    public function SaveAdminInfo(Request $request)
+    {
+        $request->validate([
+            "address" => "nullable",
+            "phone" => "nullable",
+            "email" => "nullable|email",
+            "website" => "nullable|url",
+            "emergency_contact" => "nullable",
+            "facebook" => "nullable|url",
+            "twitter" => "nullable|url",
+            "instagram" => "nullable|url",
+            "linkedin" => "nullable|url",
+        ]);
+
+        $adminInfo = \App\Models\AdminInfo::first();
+        if (!$adminInfo) {
+            $adminInfo = new \App\Models\AdminInfo();
+        }
+
+        $adminInfo->address = $request->address;
+        $adminInfo->phone = $request->phone;
+        $adminInfo->email = $request->email;
+        $adminInfo->website = $request->website;
+        $adminInfo->emergency_contact = $request->emergency_contact;
+        $adminInfo->facebook = $request->facebook;
+        $adminInfo->twitter = $request->twitter;
+        $adminInfo->instagram = $request->instagram;
+        $adminInfo->linkedin = $request->linkedin;
+        $adminInfo->save();
+
+        return response()->json([
+            "status" => "success",
+            "message" => "Admin info saved successfully!",
+        ]);
+    }
+
+    public function FetchAdminInfo()
+    {
+        $adminInfo = \App\Models\AdminInfo::first();
+        return response()->json($adminInfo ?: []);
+    }
+
+    public function ToggleAdminInfo(Request $request)
+    {
+        $request->validate([
+            'is_active' => 'required|boolean',
+        ]);
+
+        $adminInfo = \App\Models\AdminInfo::first();
+        if (!$adminInfo) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'No admin info found. Save info first.',
+            ]);
+        }
+
+        $adminInfo->is_active = $request->is_active;
+        $adminInfo->save();
+
+        $status = $request->is_active ? 'enabled' : 'disabled';
+        return response()->json([
+            'status' => 'success',
+            'message' => "Admin info is now {$status}. Dynamic data will " . ($request->is_active ? 'be used' : 'NOT be used') . " on documents.",
+        ]);
+    }
+
+    public function UpdateAhaEdgeImage(Request $request)
+    {
+        $request->validate([
+            "aha-edge-image-input" => "required|mimes:png,jpg,jpeg|max:2048|dimensions:max_width=150,max_height=180",
+        ], [
+            "aha-edge-image-input.required" => "Please select an image!",
+            "aha-edge-image-input.mimes" => "The image must be a PNG, JPG, or JPEG file!",
+            "aha-edge-image-input.max" => "The image file size must not exceed 2 MB!",
+            "aha-edge-image-input.dimensions" => "The image must be 150px wide or smaller, and 180px tall or smaller!",
+        ]);
+
+        $landing = \App\Models\LandingContents::first();
+        if (!$landing) {
+            $landing = \App\Models\LandingContents::create([]);
+        }
+
+        if ($landing->aha_edge_image) {
+            \Illuminate\Support\Facades\Storage::disk("public")->delete($landing->aha_edge_image);
+        }
+
+        $path = $request->file("aha-edge-image-input")->store("ahaedge", "public");
+        $landing->aha_edge_image = $path;
+        $landing->save();
+
+        return response()->json([
+            "status" => "success",
+            "message" => "AHA Edge image updated successfully!",
+            "image_url" => asset("storage/" . $path),
+        ]);
+    }
+
     public function CreateTestimonialContent(Request $request)
     {
         $getData = $request->validate(
@@ -1336,7 +1673,18 @@ class AdminController extends Controller
                     "required|mimes:png,jpg,jpeg|max:300",
                 "applicant-aadhaar-img" => "required|mimes:pdf",
                 "applicant-signature" => "required|mimes:jpg,png,jpeg|max:300",
-                "applicant-centre" => "required",
+                "applicant-centre" => [
+                    'required_without:applicant-course-department',
+                    function ($attribute, $value, $fail) use ($request) {
+                        $department = $request->input('applicant-course-department');
+                        if ($department) {
+                            $dept = \App\Models\CreateDepartment::where('academic_department_name', $department)->first();
+                            if ($dept && $dept->is_visible && empty($value)) {
+                                $fail('Please select student centre.');
+                            }
+                        }
+                    },
+                ],
             ],
             [
                 "applicant-first-name.required" =>
@@ -2691,7 +3039,7 @@ class AdminController extends Controller
         // Load sign & stamp from admin panel
         $signBase64 = null;
         $stampBase64 = null;
-        $signName = 'Director (Academics)';
+        $signName = 'Globe Allied Healthcare Skill Council';
         $sign = \App\Models\AddSign::first();
         if ($sign) {
             if ($sign->director_academics) {
@@ -2905,6 +3253,22 @@ class AdminController extends Controller
                 'class_professional_doc' => $pgDetails ? $pgDetails->professionalsupporteddocument : null,
             ]
         ]);
+    }
+
+    public function FetchClgAdmissions(Request $request)
+    {
+        $perPage = $request->get('per_page', 15);
+        $admissions = ClgAdmission::orderBy('id', 'desc')->paginate($perPage);
+        return response()->json($admissions);
+    }
+
+    public function FetchClgCertificates(Request $request)
+    {
+        $perPage = $request->get('per_page', 15);
+        $certificates = ClgCertificate::where('deleted', 0)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+        return response()->json($certificates);
     }
 
     private function generateStrongPassword($length = 8)
@@ -6257,10 +6621,11 @@ class AdminController extends Controller
             'placements' => PlacementpartnerContent::count(),
             'members' => MemberContent::count(),
             'study_centers' => AddInstitute::count(),
+            'unique_visitors' => \App\Models\VisitorLog::count(), // real DB count from visitor_logs
         ];
 
         $result = [];
-        foreach (['courses', 'students', 'placements', 'members', 'study_centers'] as $key) {
+        foreach (['courses', 'students', 'placements', 'members', 'study_centers', 'unique_visitors'] as $key) {
             $stat = $stats->get($key);
             $result[] = [
                 'id' => $stat ? $stat->id : null,
@@ -7077,7 +7442,100 @@ class AdminController extends Controller
         }
     }
 
-    
+    // ─── RENEWAL CERTIFICATES ──────────────────────────────────────
+
+    public function GetRenewalCertificates(Request $request)
+    {
+        $year = $request->get('year');
+
+        $query = \App\Models\InstituteRenewalRequest::with('institute')
+            ->where('status', 'approved')
+            ->orderBy('actioned_at', 'desc');
+
+        if ($year) {
+            $query->whereYear('actioned_at', $year);
+        }
+
+        $requests = $query->get()->map(function ($req) {
+            return [
+                'id' => $req->id,
+                'institute_id' => $req->institute_id,
+                'institute_name' => $req->institute->institute_name ?? 'N/A',
+                'institute_code' => $req->institute->institute_code ?? '—',
+                'duration_years' => $req->duration_years,
+                'amount' => (float) $req->amount,
+                'renewal_year' => $req->actioned_at ? $req->actioned_at->format('Y') : '—',
+                'actioned_at' => $req->actioned_at ? $req->actioned_at->format('d-m-Y') : '—',
+                'new_expiry_date' => $req->new_expiry_date ? \Carbon\Carbon::parse($req->new_expiry_date)->format('d-m-Y') : '—',
+            ];
+        });
+
+        // Available years for filter
+        $availableYears = \App\Models\InstituteRenewalRequest::where('status', 'approved')
+            ->whereNotNull('actioned_at')
+            ->selectRaw('YEAR(actioned_at) as year')
+            ->distinct()
+            ->orderBy('year', 'desc')
+            ->pluck('year');
+
+        return response()->json([
+            'status' => 200,
+            'requests' => $requests,
+            'available_years' => $availableYears,
+        ]);
+    }
+
+    public function InstituteRenewalCertificate($id)
+    {
+        try {
+            $renewalRequest = \App\Models\InstituteRenewalRequest::with('institute')->findOrFail($id);
+
+            if ($renewalRequest->status !== 'approved') {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Renewal request is not approved yet.',
+                ], 400);
+            }
+
+            $institute = $renewalRequest->institute;
+            $renewalYear = $renewalRequest->actioned_at ? $renewalRequest->actioned_at->format('Y') : date('Y');
+            $renewalDate = $renewalRequest->actioned_at ? $renewalRequest->actioned_at->format('Y-m-d') : date('Y-m-d');
+
+            // Issue or get existing renewal certificate document
+            $documentService = app(\App\Services\InstituteDocumentService::class);
+            $document = $documentService->issue(
+                $institute->institute_code,
+                'renewal_certificate',
+                (string) $renewalYear,
+                null,
+                [
+                    'institute_name' => $institute->institute_name,
+                    'institute_id' => $institute->id,
+                    'renewal_request_id' => $renewalRequest->id,
+                    'renewal_year' => $renewalYear,
+                ]
+            );
+
+            $sign = \App\Models\AddSign::first();
+
+            $data = [
+                'institute' => $institute,
+                'document' => $document,
+                'sign' => $sign,
+                'renewalRequest' => $renewalRequest,
+                'renewalYear' => $renewalYear,
+                'renewalDate' => $renewalDate,
+            ];
+
+            return view('admindashboard.institute-renewal-certificate', $data);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Failed to generate renewal certificate: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
     // ===== ADMIT CARD CASCADE FILTERS =====
 
     public function FetchAdmitCardSessions(Request $request)
@@ -7441,7 +7899,7 @@ class AdminController extends Controller
                 'subjects'           => $subjects,
                 'exam_title'         => $examTitle,
                 'university_logo'    => $logoBase64,
-                'university_address' => 'Registered Office: 248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India',
+                'university_address' => (($adminInfo = \App\Models\AdminInfo::first()) && $adminInfo->is_active && $adminInfo->address) ? $adminInfo->address : 'Registered Office: 248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India',
                 'watermark_text'     => 'GLOBAL HEALTH',
                 'controller_signature' => $controllerSignature,
                 'stamp_img'          => $stampBase64,

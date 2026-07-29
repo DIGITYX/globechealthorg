@@ -38,7 +38,7 @@
             margin-bottom: 6px;
         }
         .header-logo img {
-            max-height: 60px;
+            max-height: 100px;
             width: auto;
         }
 

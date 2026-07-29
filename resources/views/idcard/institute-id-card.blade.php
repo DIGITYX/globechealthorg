@@ -188,7 +188,7 @@
     padding-right:8px;
   }
   .contact-table table{width:100%;border-collapse:separate;border-spacing:0 7px;}
-  .contact-table td{font-size:12.5px;font-weight:500;color:#1a1a1a;vertical-align:top;}
+  .contact-table td{font-size:12.5px;font-weight:500;color:#1a1a1a;}
   .icon-badge{
     background-color:#7b0000;
     color:white;
@@ -293,7 +293,7 @@
     margin-bottom:10px;
   }
   .details-table{width:100%;border-collapse:separate;border-spacing:0 7px;}
-  .details-table td{font-size:13px;font-weight:500;color:#1a1a1a;vertical-align:top;}
+  .details-table td{font-size:13px;font-weight:500;color:#1a1a1a;}
   .details-table td.label-col{width:130px;font-weight:600;}
   .details-table td.sep-col{width:18px;text-align:center;}
   .details-table td.val-maroon{color:#7b0000;font-weight:900;font-size:14px;}
@@ -399,12 +399,29 @@
     z-index:3;
   }
   .footer-left{
-    width:190px;
+    width:225px;
     height:130px;
     position:relative;
     flex-shrink:0;
     overflow:hidden;
     align-self:flex-end;
+  }
+  .footer-logos{
+    position:absolute;
+    bottom:8px;
+    left:0px;
+    right:8px;
+    display:flex;
+    align-items:flex-end;
+    z-index:5;
+    gap:0px;
+  }
+  .footer-logos img{
+    height:57px;
+    width:auto;
+    max-width:100%;
+    max-height:57px;
+    object-fit:contain;
   }
   .footer-left-arc{
     position:absolute;bottom:0;left:0;
@@ -433,7 +450,7 @@
     border-left:6px solid #c59b27;
     border-right:6px solid #c59b27;
     display:flex;align-items:center;
-    padding:0 20px;
+    padding:0 90px;
     gap:14px;
   }
   .shield-badge{
@@ -612,7 +629,6 @@ if (!empty($institute_logo)) {
     <div class="title-area">
       <div class="org-name-1">Globe Allied</div>
       <div class="org-name-1">Healthcare Skill Council</div>
-      <div class="org-abbr">(GAHSC)</div>
       <p class="org-tagline">(A Global Autonomous Body for Healthcare<br>Education &amp; Skills Development)</p>
     </div>
 
@@ -621,21 +637,28 @@ if (!empty($institute_logo)) {
       <div class="top-ribbon-bar"><span class="top-ribbon-label">AFFILIATION CENTRE ID CARD</span></div>
       <div class="contact-table">
         <table>
+@php
+$useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
+$instAddr = $useInfo && $useInfo->address ? str_replace(', ', ',<br>', $useInfo->address) : '248, Global Education House, 2nd Floor,<br>Sector-12, Dwarka, New Delhi - 110075, India';
+$instWeb = $useInfo && $useInfo->website ? $useInfo->website : 'www.gahsc.org';
+$instEmail = $useInfo && $useInfo->email ? $useInfo->email : 'info@gahsc.org';
+$instPhone = $useInfo && $useInfo->phone ? $useInfo->phone : '+91 844 844 0444';
+@endphp
           <tr>
             <td class="contact-td-icon"><div class="icon-badge"><i class="fa-solid fa-location-dot"></i></div></td>
-            <td class="contact-td-text">248, Global Education House, 2nd Floor,<br>Sector-12, Dwarka, New Delhi - 110075, India</td>
+            <td class="contact-td-text">{!! $instAddr !!}</td>
           </tr>
           <tr>
             <td class="contact-td-icon"><div class="icon-badge"><i class="fa-solid fa-globe"></i></div></td>
-            <td class="contact-td-text">www.gahsc.org</td>
+            <td class="contact-td-text">{{ $instWeb }}</td>
           </tr>
           <tr>
             <td class="contact-td-icon"><div class="icon-badge"><i class="fa-regular fa-envelope"></i></div></td>
-            <td class="contact-td-text">info@gahsc.org</td>
+            <td class="contact-td-text">{{ $instEmail }}</td>
           </tr>
           <tr>
             <td class="contact-td-icon"><div class="icon-badge"><i class="fa-solid fa-phone"></i></div></td>
-            <td class="contact-td-text">+91 844 844 0444</td>
+            <td class="contact-td-text">{{ $instPhone }}</td>
           </tr>
         </table>
       </div>
@@ -671,7 +694,7 @@ if (!empty($institute_logo)) {
       <div class="centre-name">{{ $centre_name }}</div>
       <table class="details-table">
         <tr>
-          <td style="padding-top:2px;">
+          <td style="padding-right:8px;">
             @if($instLogoBase64)
               <img src="{{ $instLogoBase64 }}" alt="Institute Logo" style="width:28px;height:28px;object-fit:contain;border-radius:6px;">
             @else
@@ -683,7 +706,7 @@ if (!empty($institute_logo)) {
           <td class="val-maroon">{{ $centre_code }}</td>
         </tr>
         <tr>
-          <td style="vertical-align:top;padding-top:2px;"><div class="icon-badge"><i class="fa-solid fa-user-tie"></i></div></td>
+          <td style=""><div class="icon-badge"><i class="fa-solid fa-user-tie"></i></div></td>
           <td class="label-col" style="vertical-align:top;padding-top:2px;">Head</td>
           <td class="sep-col" style="vertical-align:top;padding-top:2px;">:</td>
           <td style="line-height:1.4;">{{ $head_name }}@if($head_position && $head_position !== '—') ({{ $head_position }})@endif</td>
@@ -758,7 +781,7 @@ if (!empty($institute_logo)) {
         </div>
         <div class="sig-line"></div>
         <div class="sig-label">Authorised Signatory</div>
-        <div class="sig-org">GLOBE ALLIED HEALTHCARE<br>SKILL COUNCIL (GAHSC)</div>
+        <div class="sig-org">GLOBE ALLIED HEALTHCARE<br>SKILL COUNCIL </div>
       </div>
     </div>
   </div>
@@ -767,7 +790,11 @@ if (!empty($institute_logo)) {
   <div class="footer-section">
     <div class="footer-left">
       <div class="footer-left-arc"></div>
-      <img src="{{ asset('assets/images/skill.png') }}" alt="Skill India" style="position:absolute;bottom:10px;left:30px;width:75px;height:auto;z-index:4;">
+      <div class="footer-logos">
+        <img src="{{ asset('assets/images/isobg.png') }}" alt="ISO">
+        <img src="{{ asset('assets/images/skillbg.png') }}" alt="Skill India">
+        <img src="{{ asset('assets/images/ncvetbg.png') }}" alt="NCVET">
+      </div>
     </div>
 
     <div class="footer-center">

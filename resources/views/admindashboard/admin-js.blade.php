@@ -118,6 +118,86 @@
             modules: { toolbar: [ [{ 'header': [1, 2, 3, false] }], ['bold', 'italic', 'underline', 'strike'], [{ 'color': [] }, { 'background': [] }], [{ 'align': [] }], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['link', 'clean'] ] }
         });
 
+        window.careerPathQuill = new Quill('#career-path-content-editor', {
+            theme: 'snow',
+            placeholder: 'Enter career path content...',
+            modules: {
+                toolbar: [
+                    [{ 'header': [1, 2, 3, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    [{ 'color': [] }, { 'background': [] }],
+                    [{ 'align': [] }],
+                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                    [{ 'indent': '-1'}, { 'indent': '+1' }],
+                    ['link', 'image'],
+                    ['clean']
+                ]
+            }
+        });
+
+        window.updateCareerPathQuill;
+
+        $('#update-career-path-modal').on('shown.bs.modal', function() {
+            if (!window.updateCareerPathQuill) {
+                window.updateCareerPathQuill = new Quill('#update-career-path-content-editor', {
+                    theme: 'snow',
+                    placeholder: 'Enter career path content...',
+                    modules: {
+                        toolbar: [
+                            [{ 'header': [1, 2, 3, false] }],
+                            ['bold', 'italic', 'underline', 'strike'],
+                            [{ 'color': [] }, { 'background': [] }],
+                            [{ 'align': [] }],
+                            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                            [{ 'indent': '-1'}, { 'indent': '+1' }],
+                            ['link', 'image'],
+                            ['clean']
+                        ]
+                    }
+                });
+            }
+        });
+
+        window.ahaEdgeQuill = new Quill('#aha-edge-content-editor', {
+            theme: 'snow',
+            placeholder: 'Enter AHA Edge content...',
+            modules: {
+                toolbar: [
+                    [{ 'header': [1, 2, 3, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    [{ 'color': [] }, { 'background': [] }],
+                    [{ 'align': [] }],
+                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                    [{ 'indent': '-1'}, { 'indent': '+1' }],
+                    ['link', 'image'],
+                    ['clean']
+                ]
+            }
+        });
+
+        window.updateAhaEdgeQuill;
+
+        $('#update-aha-edge-modal').on('shown.bs.modal', function() {
+            if (!window.updateAhaEdgeQuill) {
+                window.updateAhaEdgeQuill = new Quill('#update-aha-edge-content-editor', {
+                    theme: 'snow',
+                    placeholder: 'Enter AHA Edge content...',
+                    modules: {
+                        toolbar: [
+                            [{ 'header': [1, 2, 3, false] }],
+                            ['bold', 'italic', 'underline', 'strike'],
+                            [{ 'color': [] }, { 'background': [] }],
+                            [{ 'align': [] }],
+                            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                            [{ 'indent': '-1'}, { 'indent': '+1' }],
+                            ['link', 'image'],
+                            ['clean']
+                        ]
+                    }
+                });
+            }
+        });
+
         var blogContentQuill = new Quill('#website-blog-content-editor', {
             theme: 'snow',
             placeholder: 'Enter blog content...',
@@ -364,6 +444,18 @@
                 view: '.testimonials-content-view-data'
             },
             {
+                nav: '.nav-career-path-content',
+                view: '.career-path-content-view-data'
+            },
+            {
+                nav: '.nav-admin-info',
+                view: '.admin-info-view-data'
+            },
+            {
+                nav: '.nav-aha-edge-content',
+                view: '.aha-edge-content-view-data'
+            },
+            {
                 nav: '.nav-blogs-content',
                 view: '.blogs-content-view-data'
             },
@@ -570,6 +662,10 @@
             {
                 nav: '.nav-admin-renewal-management',
                 view: '.admin-renewal-management-view-data'
+            },
+            {
+                nav: '.nav-admin-renewal-certificates',
+                view: '.admin-renewal-certificates-view-data'
             },
             {
                 nav: '.nav-admin-institute-admit-card',
@@ -1633,17 +1729,14 @@
                             <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
                                 <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-
-                            `);
-                        fetchBlogsContent();
-                        $('#blogs-content-view-data-form')[0].reset();
-                        blogContentQuill.root.innerHTML = '';
-                    }
-
-                },
-                error: function(xhr, status, error) {
-                    let errors = xhr.responseJSON.errors;
+                            </div>                     `);                     fetchBlogsContent();
+                          $('#blogs-content-view-data-form')[0].reset();
+                          blogContentQuill.root.innerHTML = '';
+                      }
+  
+                  },
+                  error: function(xhr, status, error) {
+                      let errors = xhr.responseJSON.errors;
                     let errorMessages = '';
                     for (var key in errors) {
                         if (errors.hasOwnProperty(key)) {
@@ -2151,14 +2244,16 @@
                     'students': 'Students',
                     'placements': 'Placements',
                     'members': 'Members',
-                    'study_centers': 'Study Centers'
+                    'study_centers': 'Study Centers',
+                    'unique_visitors': 'Unique Visitors'
                 };
                 const iconMap = {
                     'courses': 'bi-book-open-reader',
                     'students': 'bi-person-fill',
                     'placements': 'bi-award',
                     'members': 'bi-people-fill',
-                    'study_centers': 'bi-building'
+                    'study_centers': 'bi-building',
+                    'unique_visitors': 'bi-eye-fill'
                 };
                 const content = response.length ?
                     response.map((item) => {
@@ -2201,6 +2296,8 @@
             fetchPlacementPartnerContent();
             fetchMemberContent();
             fetchBlogsContent();
+            fetchCareerPathsContent();
+            fetchAhaEdgeContent();
             fetchLatestNewsContent();
             fetchLandingStatistics();
         }, 1000);
@@ -3524,15 +3621,13 @@
         window.loadAdminInstPending = function() {
             const institute = $('#admin-inst-pending-filter').val();
             const session = $('#admin-inst-pending-session').val();
-            const batch = $('#admin-inst-pending-batch').val();
             const search = $('#admin-inst-pending-search').val();
             
             $.get('{{ route("admin-institute-admissions") }}', { 
                 institute: institute, 
                 search: search, 
                 status: 'pending',
-                session: session,
-                batch: batch
+                session: session
             }, function(data) {
                 if (!data.length) { 
                     $('#admin-inst-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); 
@@ -3621,7 +3716,7 @@ html += '<button class="btn btn-sm btn-info fze view-inst-approved-btn" data-app
             }).fail(function() { $('#admin-inst-rejected-tbody').html('<tr><td colspan="7" class="text-center text-danger fze">Failed to load.</td></tr>'); });
         }
 
-$('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-batch, #admin-inst-pending-search').on('input change', window.loadAdminInstPending);
+$('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-search').on('input change', window.loadAdminInstPending);
         $('#admin-inst-approved-filter, #admin-inst-approved-session, #admin-inst-approved-batch, #admin-inst-approved-search, #admin-inst-approved-month-filter').on('input change', window.loadAdminInstApproved);
         $('#admin-inst-rejected-filter, #admin-inst-rejected-search').on('input change', window.loadAdminInstRejected);
 
@@ -6587,10 +6682,9 @@ const rows = r.data.map((item, i) => {
                         return `
                             <tr>
                                 <td class="text-center fze">${i + 1}</td>            <td class="text-capitalize fze">${occupiedCap(item.department)}</td>
-            <td class="text-capitalize fze">${occupiedCap(item.course)}</td>
-            <td class="text-center fze">${item.session}</td>
-            <td class="text-center fze">${item.year || '-'}</td>
-            <td class="text-center fze">${item.month}</td>
+            <td class="text-capitalize fze">${occupiedCap(item.course)}</td>                        <td class="text-capitalize fze">${occupiedCap(item.session)}</td>
+                        <td class="text-center fze">${item.year || '-'}</td>
+                        <td class="text-capitalize fze">${occupiedCap(item.month)}</td>
                                 <td class="text-center fze fw-bold">${item.total_seats}</td>
                                 <td class="text-center fze">${item.occupied}</td>
                                 <td class="text-center fze fw-bold ${item.is_full ? 'text-danger' : 'text-success'}">${item.available}</td>
@@ -6758,6 +6852,7 @@ function dsFormatDisplay(dateStr) {
                                 'data-year': opt.year || '', 'data-sem': opt.semester || ''
                             }));
                         });
+
                     } else {
                         $('#ds-filter-msg').html('<div class="alert alert-warning fze py-2 mb-0"><i class="bi bi-exclamation-triangle me-2"></i>No syllabus found for this course. Please add syllabus first.</div>');
                     }
@@ -8725,4 +8820,446 @@ function dsFormatDisplay(dateStr) {
         window.loadAdminInstRejected();
     });
 
+        // ─── CAREER PATH CRUD ──────────────────────────────────────────
+        $('#career-path-content-view-data-form').on('submit', function(e) {
+            e.preventDefault();
+            $('#career-path-content').val(careerPathQuill.root.innerHTML);
+            let formData = new FormData(this);
+            const Title = $(this).find('#career-path-title').val();
+            const Content = $(this).find('#career-path-content').val();
+            if (Title == '' || Content == '') {
+                $(this).find('.career-path-content-view-data-form-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-exclamation-triangle me-3"></i><strong>Title and content are required!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                return;
+            }
+            $.post({
+                url: "{{ route('create-career-path-content') }}",
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('#career-path-content-view-data-form').find('.career-path-content-view-data-form-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        fetchCareerPathsContent();
+                        $('#career-path-content-view-data-form')[0].reset();
+                        careerPathQuill.root.innerHTML = '';
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $('#career-path-content-view-data-form').find('.career-path-content-view-data-form-result').html('<div class="alert alert-info alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-frown me-3"></i>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                }
+            });
+        });
+
+        // Toggle visibility on frontend
+        $(document).on('change', '.career-path-toggle-visibility', function() {
+            const id = $(this).data('id');
+            const isChecked = $(this).is(':checked');
+            $.ajax({
+                url: '{{ route("toggle-career-path-visibility") }}',
+                type: 'POST',
+                data: { _token: '{{ csrf_token() }}', id: id, is_visible: isChecked ? 1 : 0 },
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('.show-career-path-content-view-data').html('<div class="alert alert-success fze text-center alert-dismissible fade show" role="alert"><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        fetchCareerPathsContent();
+                    }
+                },
+                error: function() {
+                    alert('Failed to update visibility.');
+                    fetchCareerPathsContent();
+                }
+            });
+        });
+
+        function fetchCareerPathsContent() {
+            $.get('{{ route("fetch-career-path-content") }}', (response) => {
+                const content = response.length ? response.map((item, index) => {
+                    const deleteUrl = '{{ route("delete-career-path-content", ":id") }}'.replace(':id', item.id);
+                    const checked = item.is_visible ? 'checked' : '';
+                    return '<tr><th scope="row" class="text-capitalize fze col-md-1 text-center" style="color: #7a0202 !important;">' + (index+1) + '</th><td class="text-capitalize fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">' + item.title + '</td><td class="fze col-md-2 text-truncate" style="color: #7a0202 !important; max-width: 100px;">' + (item.content ? '✓ has content' : '—') + '</td><td class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;"><div class="form-check form-switch d-flex justify-content-center"><input class="form-check-input career-path-toggle-visibility" type="checkbox" data-id="' + item.id + '" ' + checked + '></div></td><td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;"><div class="d-flex justify-content-center align-items-center"><button class="btn web-btn-2 fze me-2 update-career-path-tr" data-id="' + item.id + '" type="button" data-bs-toggle="modal" data-bs-target="#update-career-path-modal"><i class="bi bi-pencil-square"></i></button><form action="' + deleteUrl + '" method="POST" class="career-path-delete me-2">@csrf @method('DELETE')<button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button></form></div></td></tr>';
+                }).join('') : '<p>No content found.</p>';
+                $('#career-path-content-view-data-table tbody').html(content);
+            }).fail(function() { alert('An error occurred while fetching career path data.'); });
+        }
+
+        $(document).on('submit', '.career-path-delete', function(e) {
+            e.preventDefault();
+            let form = $(this);
+            let url = form.attr('action');
+            $.ajax({
+                url: url, type: "DELETE", data: form.serialize(),
+                success: function(response) {
+                    $('.show-career-path-content-view-data').html('<div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert"><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    fetchCareerPathsContent();
+                },
+                error: function(response) { $('.show-career-path-content-view-data').html('<div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert"><strong>Error deleting.</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>'); }
+            });
+        });
+
+        $(document).on('click', '.update-career-path-tr', function() {
+            const id = $(this).data('id');
+            $('#update-career-path-modal').data('id', id);
+            $.get('{{ route("fetch-career-path-content") }}', function(response) {
+                const item = response.find(function(c) { return c.id == id; });
+                if (item) {
+                    $('#update-career-path-title').val(item.title || '');
+                    if (updateCareerPathQuill) { updateCareerPathQuill.root.innerHTML = item.content || ''; }
+                }
+            });
+        });
+
+        $('#update-career-path-modal-form').on('submit', function(e) {
+            e.preventDefault();
+            $('#update-career-path-content').val(updateCareerPathQuill.root.innerHTML);
+            let formData = new FormData(this);
+            const itemId = $('#update-career-path-modal').data('id');
+            $.ajax({
+                url: "{{ route('update-career-path-content', ['id' => '__ID__']) }}".replace('__ID__', itemId),
+                method: 'POST', data: formData, processData: false, contentType: false,
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('#update-career-path-modal').find('.update-career-path-modal-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        fetchCareerPathsContent();
+                        $('#update-career-path-modal-form')[0].reset();
+                        setTimeout(function() { $('#update-career-path-modal .btn-close').click(); }, 2000);
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $('#update-career-path-modal').find('.update-career-path-modal-result').html('<div class="alert alert-info alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-frown me-3"></i>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    setTimeout(function() { $('#update-career-path-modal .btn-close').click(); }, 2000);
+                }
+            });
+        });
+
+        // ─── AHA EDGE IMAGE UPLOAD ──────────────────────────────────
+        $('#aha-edge-image-form').on('submit', function(e) {
+            e.preventDefault();
+            let formData = new FormData(this);
+            const imgFile = $(this).find('#aha-edge-image-input')[0].files[0];
+            if (!imgFile) {
+                $(this).find('.aha-edge-image-form-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-exclamation-triangle me-3"></i><strong>Please select an image!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                return;
+            }
+            // Validate image dimensions (must be <= 150x180 px as displayed on frontend)
+            const ahaImg = new Image();
+            ahaImg.onload = function() {
+                if (ahaImg.width > 150 || ahaImg.height > 180) {
+                    $('#aha-edge-image-form').find('.aha-edge-image-form-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-dash-circle me-3"></i><strong>Image dimensions must be 150x180 px or smaller! Selected image is ' + ahaImg.width + 'x' + ahaImg.height + ' px.</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    return;
+                }
+                submitAhaEdgeImage(formData);
+            };
+            ahaImg.onerror = function() {
+                $('#aha-edge-image-form').find('.aha-edge-image-form-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-dash-circle me-3"></i><strong>Invalid image file!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+            };
+            ahaImg.src = URL.createObjectURL(imgFile);
+        });
+
+        function submitAhaEdgeImage(formData) {
+            $.post({
+                url: "{{ route('update-aha-edge-image') }}",
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('#aha-edge-image-form').find('.aha-edge-image-form-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        $('#aha-edge-image-preview').html('<img src="' + response.image_url + '" style="max-height:150px;" class="rounded shadow-sm">');
+                        $('#aha-edge-image-form')[0].reset();
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $('#aha-edge-image-form').find('.aha-edge-image-form-result').html('<div class="alert alert-info alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-frown me-3"></i>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                }
+            });
+        }
+
+        // Load existing AHA Edge image preview on nav click
+        $(document).on('click', '.nav-aha-edge-content', function() {
+            $.get('{{ route("fetch-landing-content") }}', function(response) {
+                if (response.length && response[0].aha_edge_image) {
+                    $('#aha-edge-image-preview').html('<img src="{{ asset("storage") }}/' + response[0].aha_edge_image + '" style="max-height:150px;" class="rounded shadow-sm">');
+                }
+            });
+        });
+
+        // ─── AHA EDGE CRUD ──────────────────────────────────────────
+        $('#aha-edge-content-view-data-form').on('submit', function(e) {
+            e.preventDefault();
+            $('#aha-edge-content').val(ahaEdgeQuill.root.innerHTML);
+            let formData = new FormData(this);
+            const Title = $(this).find('#aha-edge-title').val();
+            const Content = $(this).find('#aha-edge-content').val();
+            if (Title == '' || Content == '') {
+                $(this).find('.aha-edge-content-view-data-form-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-exclamation-triangle me-3"></i><strong>Title and content are required!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                return;
+            }
+            $.post({
+                url: "{{ route('create-aha-edge-content') }}",
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('#aha-edge-content-view-data-form').find('.aha-edge-content-view-data-form-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        fetchAhaEdgeContent();
+                        $('#aha-edge-content-view-data-form')[0].reset();
+                        ahaEdgeQuill.root.innerHTML = '';
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $('#aha-edge-content-view-data-form').find('.aha-edge-content-view-data-form-result').html('<div class="alert alert-info alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-frown me-3"></i>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                }
+            });
+        });
+
+        // Toggle visibility on frontend
+        $(document).on('change', '.aha-edge-toggle-visibility', function() {
+            const id = $(this).data('id');
+            const isChecked = $(this).is(':checked');
+            $.ajax({
+                url: '{{ route("toggle-aha-edge-visibility") }}',
+                type: 'POST',
+                data: { _token: '{{ csrf_token() }}', id: id, is_visible: isChecked ? 1 : 0 },
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('.show-aha-edge-content-view-data').html('<div class="alert alert-success fze text-center alert-dismissible fade show" role="alert"><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        fetchAhaEdgeContent();
+                    }
+                },
+                error: function() {
+                    alert('Failed to update visibility.');
+                    fetchAhaEdgeContent();
+                }
+            });
+        });
+
+        function fetchAhaEdgeContent() {
+            $.get('{{ route("fetch-aha-edge-content") }}', (response) => {
+                const content = response.length ? response.map((item, index) => {
+                    const deleteUrl = '{{ route("delete-aha-edge-content", ":id") }}'.replace(':id', item.id);
+                    const checked = item.is_visible ? 'checked' : '';
+                    return '<tr><th scope="row" class="text-capitalize fze col-md-1 text-center" style="color: #7a0202 !important;">' + (index+1) + '</th><td class="text-capitalize fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">' + item.title + '</td><td class="fze col-md-2 text-truncate" style="color: #7a0202 !important; max-width: 100px;">' + (item.content ? '✓ has content' : '—') + '</td><td class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;"><div class="form-check form-switch d-flex justify-content-center"><input class="form-check-input aha-edge-toggle-visibility" type="checkbox" data-id="' + item.id + '" ' + checked + '></div></td><td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;"><div class="d-flex justify-content-center align-items-center"><button class="btn web-btn-2 fze me-2 update-aha-edge-tr" data-id="' + item.id + '" type="button" data-bs-toggle="modal" data-bs-target="#update-aha-edge-modal"><i class="bi bi-pencil-square"></i></button><form action="' + deleteUrl + '" method="POST" class="aha-edge-delete me-2">@csrf @method('DELETE')<button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button></form></div></td></tr>';
+                }).join('') : '<p>No content found.</p>';
+                $('#aha-edge-content-view-data-table tbody').html(content);
+            }).fail(function() { alert('An error occurred while fetching AHA Edge data.'); });
+        }
+
+        // ─── ADMIN INFO CRUD ──────────────────────────────────────────
+
+        // Load admin info data into form
+        function loadAdminInfo() {
+            $.get('{{ route("fetch-admin-info") }}', (response) => {
+                if (response && response.id) {
+                    $('#admin-info-address').val(response.address || '');
+                    $('#admin-info-phone').val(response.phone || '');
+                    $('#admin-info-email').val(response.email || '');
+                    $('#admin-info-website').val(response.website || '');
+                    $('#admin-info-emergency').val(response.emergency_contact || '');
+                    $('#admin-info-facebook').val(response.facebook || '');
+                    $('#admin-info-twitter').val(response.twitter || '');
+                    $('#admin-info-instagram').val(response.instagram || '');
+                    $('#admin-info-linkedin').val(response.linkedin || '');
+                    $('#admin-info-toggle').prop('checked', response.is_active == 1);
+                    // Show preview
+                    let previewHtml = '<div class="row">';
+                    previewHtml += '<div class="col-md-6"><strong class="fze">Address:</strong><p class="fze text-muted mb-2">' + (response.address || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-3"><strong class="fze">Phone:</strong><p class="fze text-muted mb-2">' + (response.phone || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-3"><strong class="fze">Email:</strong><p class="fze text-muted mb-2">' + (response.email || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-3"><strong class="fze">Website:</strong><p class="fze text-muted mb-2">' + (response.website || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-3"><strong class="fze">Emergency:</strong><p class="fze text-muted mb-2">' + (response.emergency_contact || '—') + '</p></div>';
+                    previewHtml += '<div class="col-12"><strong class="fze">Social:</strong><p class="fze text-muted mb-0">';
+                    const socials = [];
+                    if (response.facebook) socials.push('<a href="' + response.facebook + '" target="_blank"><i class="bi bi-facebook me-2"></i>Facebook</a>');
+                    if (response.twitter) socials.push('<a href="' + response.twitter + '" target="_blank"><i class="bi bi-twitter-x me-2"></i>Twitter</a>');
+                    if (response.instagram) socials.push('<a href="' + response.instagram + '" target="_blank"><i class="bi bi-instagram me-2"></i>Instagram</a>');
+                    if (response.linkedin) socials.push('<a href="' + response.linkedin + '" target="_blank"><i class="bi bi-linkedin me-2"></i>LinkedIn</a>');
+                    previewHtml += socials.length ? socials.join(' &nbsp;|&nbsp; ') : '—';
+                    previewHtml += '</p></div>';
+                    previewHtml += '<div class="col-12 mt-2"><span class="badge ' + (response.is_active ? 'bg-success' : 'bg-secondary') + ' fze">' + (response.is_active ? '✓ Dynamic data active' : '✗ Using static defaults') + '</span></div>';
+                    previewHtml += '</div>';
+                    $('#admin-info-preview-body').html(previewHtml);
+                } else {
+                    $('#admin-info-toggle').prop('checked', false);
+                    $('#admin-info-preview-body').html('<p class="text-muted fze text-center mb-0"><i class="bi bi-info-circle me-2"></i>No admin info saved yet. Fill the form and save.</p>');
+                }
+            }).fail(function() {
+                $('#admin-info-preview-body').html('<p class="text-danger fze text-center mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load admin info.</p>');
+            });
+        }
+
+        // Load when nav is clicked
+        $(document).on('click', '.nav-admin-info', function() {
+            loadAdminInfo();
+        });
+
+        // Save admin info form
+        $('#admin-info-form').on('submit', function(e) {
+            e.preventDefault();
+            let formData = new FormData(this);
+            $.ajax({
+                url: '{{ route("save-admin-info") }}',
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('#admin-info-form').find('.admin-info-form-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        loadAdminInfo();
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $('#admin-info-form').find('.admin-info-form-result').html('<div class="alert alert-info alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-frown me-3"></i>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                }
+            });
+        });
+
+        // Toggle admin info active/inactive
+        $(document).on('change', '#admin-info-toggle', function() {
+            const isChecked = $(this).is(':checked');
+            $.ajax({
+                url: '{{ route("toggle-admin-info") }}',
+                type: 'POST',
+                data: { _token: '{{ csrf_token() }}', is_active: isChecked ? 1 : 0 },
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('#admin-info-form').find('.admin-info-form-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        loadAdminInfo();
+                    }
+                },
+                error: function() {
+                    $('#admin-info-toggle').prop('checked', !isChecked);
+                    alert('Failed to toggle admin info status.');
+                }
+            });
+        });
+
+        $(document).on('submit', '.aha-edge-delete', function(e) {
+            e.preventDefault();
+            let form = $(this);
+            let url = form.attr('action');
+            $.ajax({
+                url: url, type: "DELETE", data: form.serialize(),
+                success: function(response) {
+                    $('.show-aha-edge-content-view-data').html('<div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert"><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    fetchAhaEdgeContent();
+                },
+                error: function(response) { $('.show-aha-edge-content-view-data').html('<div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert"><strong>Error deleting.</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>'); }
+            });
+        });
+
+        $(document).on('click', '.update-aha-edge-tr', function() {
+            const id = $(this).data('id');
+            $('#update-aha-edge-modal').data('id', id);
+            $.get('{{ route("fetch-aha-edge-content") }}', function(response) {
+                const item = response.find(function(c) { return c.id == id; });
+                if (item) {
+                    $('#update-aha-edge-title').val(item.title || '');
+                    $('#update-aha-edge-short-desc').val(item.short_desc || '');
+                    if (updateAhaEdgeQuill) { updateAhaEdgeQuill.root.innerHTML = item.content || ''; }
+                }
+            });
+        });
+
+        $('#update-aha-edge-modal-form').on('submit', function(e) {
+            e.preventDefault();
+            $('#update-aha-edge-content').val(updateAhaEdgeQuill.root.innerHTML);
+            let formData = new FormData(this);
+            const itemId = $('#update-aha-edge-modal').data('id');
+            $.ajax({
+                url: "{{ route('update-aha-edge-content', ['id' => '__ID__']) }}".replace('__ID__', itemId),
+                method: 'POST', data: formData, processData: false, contentType: false,
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('#update-aha-edge-modal').find('.update-aha-edge-modal-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        fetchAhaEdgeContent();
+                        $('#update-aha-edge-modal-form')[0].reset();
+                        setTimeout(function() { $('#update-aha-edge-modal .btn-close').click(); }, 2000);
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $('#update-aha-edge-modal').find('.update-aha-edge-modal-result').html('<div class="alert alert-info alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-frown me-3"></i>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    setTimeout(function() { $('#update-aha-edge-modal .btn-close').click(); }, 2000);
+                }
+            });
+        });
+
+        // ═══════════════ RENEWAL CERTIFICATES ═══════════════
+
+        // Load year filter and certificates on nav click
+        $(document).on('click', '.nav-admin-renewal-certificates', function() {
+            loadRenewalCertYearFilter();
+        });
+
+        window.loadRenewalCertYearFilter = function() {
+            $.get('{{ route("admin-renewal-certificates") }}', function(res) {
+                if (res.status === 200 && res.available_years) {
+                    var select = $('#renewal-cert-year-filter');
+                    select.html('<option value="">-- All Years --</option>');
+                    res.available_years.forEach(function(year) {
+                        select.append('<option value="' + year + '">' + year + '</option>');
+                    });
+                    // Auto-load data when opening
+                    loadRenewalCertificates();
+                }
+            });
+        };
+
+        window.loadRenewalCertificates = function() {
+            var year = $('#renewal-cert-year-filter').val();
+            var container = $('#renewal-certificates-container');
+            container.html('<p class="text-center fze py-4"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>');
+
+            $.get('{{ route("admin-renewal-certificates") }}', { year: year }, function(res) {
+                if (res.status === 200) {
+                    if (res.requests.length === 0) {
+                        container.html('<p class="text-muted fze text-center py-4"><i class="bi bi-info-circle me-2"></i>No approved renewals found' + (year ? ' for year ' + year : '') + '.</p>');
+                        return;
+                    }
+                    var html = '<table class="table table-bordered table-striped table-hover mb-0">' +
+                        '<thead style="background-color:#ffcbc8;">' +
+                            '<tr>' +
+                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">#</th>' +
+                                '<th class="text-capitalize fze" style="color:#7a0202;">Institute Name</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">Centre Code</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">Renewal Year</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">Duration</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">Approved On</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">New Expiry</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">Actions</th>' +
+                            '</tr>' +
+                        '</thead><tbody>';
+                    res.requests.forEach(function(req, i) {
+                        html += '<tr>' +
+                            '<td class="fze text-center">' + (i + 1) + '</td>' +
+                            '<td class="fze text-capitalize"><strong>' + req.institute_name + '</strong></td>' +
+                            '<td class="fze text-center">' + req.institute_code + '</td>' +
+                            '<td class="fze text-center"><span class="badge" style="background-color:#7a0202;">' + req.renewal_year + '</span></td>' +
+                            '<td class="fze text-center">' + req.duration_years + ' yr</td>' +
+                            '<td class="fze text-center">' + req.actioned_at + '</td>' +
+                            '<td class="fze text-center">' + req.new_expiry_date + '</td>' +
+                            '<td class="fze text-center">' +
+                                '<button class="btn btn-sm me-1 fze" style="background-color:#7a0202;color:white;" onclick="window.open(\'{{ url("admin/renewal/certificate") }}/' + req.id + '\', \'_blank\')"><i class="bi bi-file-earmark-pdf me-1"></i>Certificate</button>' +
+                            '</td>' +
+                            '</tr>';
+                    });
+                    html += '</tbody></table>';
+                    container.html(html);
+                } else {
+                    container.html('<p class="text-danger fze text-center py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</p>');
+                }
+            }).fail(function() {
+                container.html('<p class="text-danger fze text-center py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</p>');
+            });
+        };
 </script>

@@ -3300,11 +3300,14 @@ class AdminController extends Controller
                   ->orWhere('course', 'LIKE', "%{$search}%");
             });
         }
+        if ($request->filled('department')) {
+            $query->where('department', $request->get('department'));
+        }
         if ($request->filled('certification_body')) {
             $query->where('certification_body', $request->get('certification_body'));
         }
 
-        $courses = $query->orderBy('id', 'desc')->paginate($perPage);
+        $courses = $query->orderBy('id', 'asc')->paginate($perPage);
         return response()->json($courses);
     }
 
@@ -8341,15 +8344,44 @@ class AdminController extends Controller
 
         ClgSkillDevelopment::create([
             'short_name' => $request->short_name,
+            'department' => $request->department,
             'course' => $request->course,
             'duration' => $request->duration,
             'eligibility' => $request->eligibility,
             'certification_body' => $request->certification_body,
             'student_fees' => $request->student_fees,
+            'center_new_student_fees' => $request->center_new_student_fees,
+            'center_old_student_fees' => $request->center_old_student_fees,
+            'consultant_fees' => $request->consultant_fees,
             'deleted' => 0,
         ]);
 
         return response()->json(['status' => 'success', 'message' => 'Course added successfully!']);
+    }
+
+    public function UpdateOldClgCourse(Request $request)
+    {
+        $course = ClgSkillDevelopment::findOrFail($request->id);
+        $course->update([
+            'short_name' => $request->short_name,
+            'department' => $request->department,
+            'course' => $request->course,
+            'duration' => $request->duration,
+            'eligibility' => $request->eligibility,
+            'certification_body' => $request->certification_body,
+            'student_fees' => $request->student_fees,
+            'center_new_student_fees' => $request->center_new_student_fees,
+            'center_old_student_fees' => $request->center_old_student_fees,
+            'consultant_fees' => $request->consultant_fees,
+        ]);
+        return response()->json(['status' => 'success', 'message' => 'Course updated successfully!']);
+    }
+
+    public function DeleteOldClgCourse(Request $request)
+    {
+        $course = ClgSkillDevelopment::findOrFail($request->id);
+        $course->update(['deleted' => 1]);
+        return response()->json(['status' => 'success', 'message' => 'Course deleted!']);
     }
 
     public function FetchOldCoursesByDepartment(Request $request)

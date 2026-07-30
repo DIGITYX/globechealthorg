@@ -9,7 +9,7 @@ class ClgSkillDevelopment extends Model
     protected $table = "clg_skill_development";
 
     protected $fillable = [
-        'short_name', 'course', 'duration', 'eligibility', 'certification_body',
+        'short_name', 'department', 'course', 'duration', 'eligibility', 'certification_body',
         'deleted', 'student_fees', 'center_new_student_fees',
         'center_old_student_fees', 'consultant_fees',
     ];

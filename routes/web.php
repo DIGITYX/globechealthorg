@@ -469,6 +469,8 @@ Route::middleware("auth:admin")->group(function () {
 
         // Academics Old - Add Course (using clg_skill_development)
         Route::post("academics-old/add-course", "AddOldClgCourse")->name("academics-old-add-course");
+        Route::post("academics-old/update-course", "UpdateOldClgCourse")->name("academics-old-update-course");
+        Route::post("academics-old/delete-course", "DeleteOldClgCourse")->name("academics-old-delete-course");
         Route::post("academics-old/fetch-course-details", "FetchOldCoursesByDepartment")->name("academics-old-fetch-courses-by-dept");
 
         // Wallet

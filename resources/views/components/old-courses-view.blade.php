@@ -12,6 +12,12 @@
                     <input id="old-course-search" type="text" class="form-control shadow-none fze main-font" placeholder="Search course name or short code...">
                 </div>
                 <div class="col-md-4">
+                    <label class="form-label fze main-font text-capitalize">filter by department</label>
+                    <select id="old-course-dept-filter" class="form-select shadow-none fze main-font">
+                        <option value="">-- All Departments --</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
                     <label class="form-label fze main-font text-capitalize">filter by certification body</label>
                     <select id="old-course-cert-filter" class="form-select shadow-none fze main-font">
                         <option value="">-- All Bodies --</option>
@@ -26,6 +32,7 @@
                             <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">ID</th>
                             <th class="fze text-capitalize" style="color:#7a0202;">Short Name</th>
                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                            <th class="fze text-capitalize" style="color:#7a0202;">Department</th>
                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Eligibility</th>
                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Cert. Body</th>
@@ -33,7 +40,7 @@
                         </tr>
                     </thead>
                     <tbody id="old-courses-tbody">
-                        <tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>
+                        <tr><td colspan="8" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>
                     </tbody>
                 </table>
             </div>

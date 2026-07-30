@@ -9460,15 +9460,16 @@ function dsFormatDisplay(dateStr) {
         function loadOldCourses(page) {
             page = page || 1;
             var search = $('#old-course-search').val() || '';
+            var dept = $('#old-course-dept-filter').val() || '';
             var cert = $('#old-course-cert-filter').val() || '';
             var tbody = $('#old-courses-tbody');
             var empty = $('#old-courses-empty');
-            tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            tbody.html('<tr><td colspan="8" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
             empty.hide();
             $.ajax({
                 url: '{{ route("admin-old-courses") }}',
                 type: 'GET',
-                data: { page: page, per_page: 20, search: search, certification_body: cert },
+                data: { page: page, per_page: 20, search: search, department: dept, certification_body: cert },
                 success: function(res) {
                     tbody.empty();
                     if (res.data && res.data.length > 0) {
@@ -9478,6 +9479,7 @@ function dsFormatDisplay(dateStr) {
                                 '<td class="fze main-font text-center">' + item.id + '</td>' +
                                 '<td class="fze main-font">' + (item.short_name || 'N/A') + '</td>' +
                                 '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.duration || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.eligibility || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.certification_body || 'N/A') + '</td>' +
@@ -9504,13 +9506,41 @@ function dsFormatDisplay(dateStr) {
                     }
                 },
                 error: function() {
-                    tbody.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                    tbody.html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        }
+
+        function loadOldCourseFilters() {
+            // Populate department filter from clg_department_old
+            $.get('{{ route("academics-old-fetch-departments") }}', function(res) {
+                if (res && res.length > 0) {
+                    var html = '<option value="">-- All Departments --</option>';
+                    $.each(res, function(i, item) {
+                        if (item.department) {
+                            html += '<option value="' + item.department + '">' + item.department + '</option>';
+                        }
+                    });
+                    $('#old-course-dept-filter').html(html);
+                    // Also populate the add course form department dropdown
+                    var formHtml = '<option value="">-- Select Department --</option>';
+                    $.each(res, function(i, item) {
+                        if (item.department) {
+                            formHtml += '<option value="' + item.department + '">' + item.department + '</option>';
+                        }
+                    });
+                    $('#academics-old-course-department').html(formHtml);
                 }
             });
         }
 
         $(document).on('click', '.nav-old-courses', function() { loadOldCourses(1); });
+        $(document).on('click', '.nav-academics-old-add-course', function() {
+            loadOldCourseFilters();
+            loadOldCourses(1);
+        });
         $(document).on('change', '#old-course-cert-filter', function() { loadOldCourses(1); });
+        $(document).on('change', '#old-course-dept-filter', function() { loadOldCourses(1); });
         var oldCourseSearchTimer;
         $(document).on('keyup', '#old-course-search', function() {
             clearTimeout(oldCourseSearchTimer);
@@ -9668,14 +9698,17 @@ function dsFormatDisplay(dateStr) {
         // ── Academics Old: View Course (load on nav click) ──
         function loadAcademicsOldViewCourses(page) {
             page = page || 1;
+            var search = $('#old-view-course-search').val() || '';
+            var dept = $('#old-view-course-dept-filter').val() || '';
+            var cert = $('#old-view-course-cert-filter').val() || '';
             var tbody = $('#academics-old-view-course-tbody');
             var empty = $('#academics-old-view-course-empty');
-            tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            tbody.html('<tr><td colspan="9" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
             empty.hide();
             $.ajax({
                 url: '{{ route("admin-old-courses") }}',
                 type: 'GET',
-                data: { page: page, per_page: 20 },
+                data: { page: page, per_page: 20, search: search, department: dept, certification_body: cert },
                 success: function(res) {
                     tbody.empty();
                     if (res.data && res.data.length > 0) {
@@ -9685,10 +9718,26 @@ function dsFormatDisplay(dateStr) {
                                 '<td class="fze main-font text-center">' + item.id + '</td>' +
                                 '<td class="fze main-font">' + (item.short_name || 'N/A') + '</td>' +
                                 '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.duration || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.eligibility || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.certification_body || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.student_fees ? 'Rs. ' + item.student_fees : 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.student_fees ? 'Rs. ' + item.student_fees : '—') + '</td>' +
+                                '<td class="fze main-font text-center">' +
+                                    '<button class="btn btn-info shadow-none border-0 view-old-course-btn" data-bs-toggle="modal" data-bs-target="#view-old-course-modal"' +
+                                        ' data-id="' + item.id + '"' +
+                                        ' data-short="' + (item.short_name || '') + '"' +
+                                        ' data-name="' + (item.course || '') + '"' +
+                                        ' data-dept="' + (item.department || '') + '"' +
+                                        ' data-duration="' + (item.duration || '') + '"' +
+                                        ' data-eligibility="' + (item.eligibility || '') + '"' +
+                                        ' data-cert="' + (item.certification_body || '') + '"' +
+                                        ' data-sfees="' + (item.student_fees || '') + '"' +
+                                        ' data-cnfees="' + (item.center_new_student_fees || '') + '"' +
+                                        ' data-cofees="' + (item.center_old_student_fees || '') + '"' +
+                                        ' data-consfees="' + (item.consultant_fees || '') + '">' +
+                                    '<i class="bi bi-eye"></i></button>' +
+                                '</td>' +
                                 '</tr>'
                             );
                         });
@@ -9711,14 +9760,54 @@ function dsFormatDisplay(dateStr) {
                     }
                 },
                 error: function() {
-                    tbody.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                    tbody.html('<tr><td colspan="9" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        }
+
+        function loadViewCourseFilters() {
+            $.get('{{ route("academics-old-fetch-departments") }}', function(res) {
+                if (res && res.length > 0) {
+                    var filterHtml = '<option value="">-- All Departments --</option>';
+                    $.each(res, function(i, item) {
+                        if (item.department) {
+                            filterHtml += '<option value="' + item.department + '">' + item.department + '</option>';
+                        }
+                    });
+                    $('#old-view-course-dept-filter').html(filterHtml);
                 }
             });
         }
 
         $(document).on('click', '.nav-academics-old-view-course', function() {
+            loadViewCourseFilters();
             loadAcademicsOldViewCourses(1);
         });
+        $(document).on('change', '#old-view-course-dept-filter', function() { loadAcademicsOldViewCourses(1); });
+        // ── Old Course View (read-only modal) ──
+        $(document).on('click', '.view-old-course-btn', function() {
+            var btn = $(this);
+            $('#view-course-id').text(btn.data('id'));
+            $('#view-course-short').text(btn.data('short') || 'N/A');
+            $('#view-course-name').text(btn.data('name') || 'N/A');
+            $('#view-course-dept').text(btn.data('dept') || 'N/A');
+            $('#view-course-duration').text(btn.data('duration') || 'N/A');
+            $('#view-course-eligibility').text(btn.data('eligibility') || 'N/A');
+            $('#view-course-cert').text(btn.data('cert') || 'N/A');
+            $('#view-course-sfees').text(btn.data('sfees') ? 'Rs. ' + btn.data('sfees') : 'N/A');
+            $('#view-course-cnfees').text(btn.data('cnfees') ? 'Rs. ' + btn.data('cnfees') : 'N/A');
+            $('#view-course-cofees').text(btn.data('cofees') ? 'Rs. ' + btn.data('cofees') : 'N/A');
+            $('#view-course-consfees').text(btn.data('consfees') ? 'Rs. ' + btn.data('consfees') : 'N/A');
+        });
+
+        $(document).on('change', '#old-view-course-cert-filter', function() { loadAcademicsOldViewCourses(1); });
+        var oldViewCourseSearchTimer;
+        $(document).on('keyup', '#old-view-course-search', function() {
+            clearTimeout(oldViewCourseSearchTimer);
+            oldViewCourseSearchTimer = setTimeout(function() { loadAcademicsOldViewCourses(1); }, 500);
+        });
+
+
 
         // ── Academics Old: Session ──
         function loadAcademicsOldSessions() {

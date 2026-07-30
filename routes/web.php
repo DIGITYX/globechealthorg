@@ -434,6 +434,43 @@ Route::middleware("auth:admin")->group(function () {
         // Course Details API
         Route::get('/academics/course-details', 'GetCourseDetails')->name('academics-course-details');
 
+        // Academics Old - Session (using session_old table)
+        Route::post("academics-old/session", "AddOldAcademicSession")->name("academics-old-add-session");
+        Route::get("academics-old/session", "FetchOldAcademicSessions")->name("academics-old-fetch-sessions");
+        Route::patch("academics-old/session/{id}/toggle-status", "ToggleOldAcademicSessionStatus")->name("academics-old-toggle-session-status");
+        Route::patch("academics-old/session/{id}/set-current", "SetOldCurrentSession")->name("academics-old-set-current-session");
+        Route::patch("academics-old/session/{id}", "UpdateOldAcademicSession")->name("academics-old-update-session");
+        Route::delete("academics-old/session/{id}", "DeleteOldAcademicSession")->name("academics-old-delete-session");
+
+        // Academics Old - Occupied (using occupied_old table)
+        Route::get("academics-old/occupied", "FetchOldOccupied")->name("academics-old-fetch-occupied");
+        Route::post("academics-old/occupied", "AddOldOccupied")->name("academics-old-add-occupied");
+        Route::patch("academics-old/occupied/{id}", "UpdateOldOccupied")->name("academics-old-update-occupied");
+        Route::delete("academics-old/occupied/{id}", "DeleteOldOccupied")->name("academics-old-delete-occupied");
+
+        // Academics Old - Batch Schedule (using batch_schedule_old table)
+        Route::post("/academics-old/batches", "AddOldBatchSchedule")->name("academics-old-add-batch");
+        Route::get("/academics-old/batches/fetch", "FetchOldBatchSchedules")->name("academics-old-fetch-batches");
+        Route::delete("/academics-old/batches/{id}", "DeleteOldBatchSchedule")->name("academics-old-delete-batch");
+        Route::patch("/academics-old/batches/toggle-status", "ToggleOldBatchScheduleStatus")->name("academics-old-toggle-batch-status");
+        Route::patch("/academics-old/batches/{id}", "UpdateOldBatchSchedule")->name("academics-old-update-batch");
+
+        // Academics Old - Exam Held (using exam_held_old table)
+        Route::post("academics-old/exam-held", "AddOldExamHeld")->name("academics-old-add-exam-held");
+        Route::get("academics-old/exam-held", "FetchOldExamHeld")->name("academics-old-fetch-exam-held");
+        Route::delete("academics-old/exam-held/{id}", "DeleteOldExamHeld")->name("academics-old-delete-exam-held");
+        Route::patch("academics-old/exam-held/{id}", "UpdateOldExamHeld")->name("academics-old-update-exam-held");
+
+        // Academics Old - Add Department (using clg_department_old)
+        Route::post("academics-old/add-department", "AddOldClgDepartment")->name("academics-old-add-department");
+        Route::post("academics-old/update-department", "UpdateOldClgDepartment")->name("academics-old-update-department");
+        Route::post("academics-old/delete-department", "DeleteOldClgDepartment")->name("academics-old-delete-department");
+        Route::get("academics-old/fetch-departments", "FetchOldClgDepartments")->name("academics-old-fetch-departments");
+
+        // Academics Old - Add Course (using clg_skill_development)
+        Route::post("academics-old/add-course", "AddOldClgCourse")->name("academics-old-add-course");
+        Route::post("academics-old/fetch-course-details", "FetchOldCoursesByDepartment")->name("academics-old-fetch-courses-by-dept");
+
         // Wallet
         Route::get("admin/wallet", "WalletIndex")->name("admin-wallet-index");
         Route::post("admin/wallet/topup", "DirectTopUp")->name("admin-wallet-topup");

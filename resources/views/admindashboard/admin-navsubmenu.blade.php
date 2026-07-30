@@ -39,6 +39,18 @@
         </ul>
     </div>
 
+    <div id="academics-old-navsubmenu" class="position-absolute top-0 start-0 shadow-sm px-2" style="width: 25%; padding-top: 5vh; background-color: #ffcbc8;">
+        <ul class="list-group border-0">
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-add-department"><i class="bi bi-building me-2"></i>add department</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-add-course"><i class="bi bi-book me-2"></i>add course</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-view-course"><i class="bi bi-eye me-2"></i>view course</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-timetable"><i class="bi bi-collection me-2"></i>batch schedule</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-session"><i class="bi bi-calendar-range me-2"></i>session</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-occupied"><i class="bi bi-people me-2"></i>occupied</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-exam-held"><i class="bi bi-calendar-check me-2"></i>exam held</li>
+        </ul>
+    </div>
+
     <div id="students-navsubmenu" class="position-absolute top-0 start-0 shadow-sm px-2" style="width: 25%; padding-top: 5vh; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-add-sign">add sign</li>

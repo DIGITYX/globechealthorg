@@ -249,7 +249,7 @@
             $(this).siblings().removeClass('admin-nav-item-active').addClass('admin-nav-item');
         });
 
-        $('#home-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu').hide();
+        $('#home-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu').hide();
 
         function Shownavsubmenubar(navMenu, navsubmenuBar) {
             $(navMenu).on('click', function() {
@@ -262,6 +262,7 @@
         Shownavsubmenubar('#home-nav', '#home-navsubmenu');
         Shownavsubmenubar('#about-nav', '#about-navsubmenu');
         Shownavsubmenubar('#academics-nav', '#academics-navsubmenu');
+        Shownavsubmenubar('#academics-old-nav', '#academics-old-navsubmenu');
         Shownavsubmenubar('#students-nav', '#students-navsubmenu');
         Shownavsubmenubar('#old-students-nav', '#old-students-navsubmenu');
         Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
@@ -279,6 +280,7 @@
         Hideonclick('#passout-students-navsubmenu');
         Hideonclick('#wallet-navsubmenu');
         Hideonclick('#audit-log-navsubmenu');
+        Hideonclick('#academics-old-navsubmenu');
 
         $('#dashboard #admin-submenus .list-group-item').on('mouseover', function() {
             $(this).css({
@@ -530,6 +532,34 @@
             {
                 nav: '.nav-academics-exam-held',
                 view: '.academics-examheld-view-data'
+            },
+            {
+                nav: '.nav-academics-old-add-department',
+                view: '.academics-old-department-add-view'
+            },
+            {
+                nav: '.nav-academics-old-add-course',
+                view: '.academics-old-course-add-view'
+            },
+            {
+                nav: '.nav-academics-old-view-course',
+                view: '.academics-old-view-course-view'
+            },
+            {
+                nav: '.nav-academics-old-timetable',
+                view: '.academics-old-batch-schedule-view'
+            },
+            {
+                nav: '.nav-academics-old-session',
+                view: '.academics-old-session-view'
+            },
+            {
+                nav: '.nav-academics-old-occupied',
+                view: '.academics-old-occupied-view'
+            },
+            {
+                nav: '.nav-academics-old-exam-held',
+                view: '.academics-old-exam-held-view'
             },
             {
                 nav: '.nav-admin-marksentry',
@@ -9276,15 +9306,18 @@ function dsFormatDisplay(dateStr) {
         };
 
         // ── Old Department / Course / Subject Views ──
-        let oldDepartmentsPage = 1;
         function loadOldDepartments(page) {
-            oldDepartmentsPage = page || 1;
+            page = page || 1;
+            var search = $('#old-dept-search').val() || '';
+            var status = $('#old-dept-status-filter').val() || '';
             var tbody = $('#old-departments-tbody');
+            var empty = $('#old-departments-empty');
             tbody.html('<tr><td colspan="4" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            empty.hide();
             $.ajax({
                 url: '{{ route("admin-old-departments") }}',
                 type: 'GET',
-                data: { page: oldDepartmentsPage, per_page: 20 },
+                data: { page: page, per_page: 20, search: search, status: status },
                 success: function(res) {
                     tbody.empty();
                     if (res.data && res.data.length > 0) {
@@ -9292,7 +9325,7 @@ function dsFormatDisplay(dateStr) {
                             tbody.append(
                                 '<tr>' +
                                 '<td class="fze main-font text-center">' + item.id + '</td>' +
-                                '<td class="fze main-font text-center text-capitalize">' + (item.department || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.status == 1 ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.created_at || 'N/A') + '</td>' +
                                 '</tr>'
@@ -9311,7 +9344,8 @@ function dsFormatDisplay(dateStr) {
                         pagination += '</ul></nav>';
                         $('#old-departments-pagination').html(pagination);
                     } else {
-                        tbody.html('<tr><td colspan="4" class="text-center fze text-muted py-4"><i class="bi bi-info-circle me-2"></i>No departments found.</td></tr>');
+                        tbody.html('');
+                        empty.show();
                         $('#old-departments-pagination').empty();
                     }
                 },
@@ -9321,19 +9355,26 @@ function dsFormatDisplay(dateStr) {
             });
         }
 
-        $(document).on('click', '.nav-old-departments', function() {
-            loadOldDepartments(1);
+        $(document).on('click', '.nav-old-departments', function() { loadOldDepartments(1); });
+        $(document).on('change', '#old-dept-status-filter', function() { loadOldDepartments(1); });
+        var oldDeptSearchTimer;
+        $(document).on('keyup', '#old-dept-search', function() {
+            clearTimeout(oldDeptSearchTimer);
+            oldDeptSearchTimer = setTimeout(function() { loadOldDepartments(1); }, 500);
         });
 
-        let oldCoursesPage = 1;
         function loadOldCourses(page) {
-            oldCoursesPage = page || 1;
+            page = page || 1;
+            var search = $('#old-course-search').val() || '';
+            var cert = $('#old-course-cert-filter').val() || '';
             var tbody = $('#old-courses-tbody');
+            var empty = $('#old-courses-empty');
             tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            empty.hide();
             $.ajax({
                 url: '{{ route("admin-old-courses") }}',
                 type: 'GET',
-                data: { page: oldCoursesPage, per_page: 20 },
+                data: { page: page, per_page: 20, search: search, certification_body: cert },
                 success: function(res) {
                     tbody.empty();
                     if (res.data && res.data.length > 0) {
@@ -9341,8 +9382,8 @@ function dsFormatDisplay(dateStr) {
                             tbody.append(
                                 '<tr>' +
                                 '<td class="fze main-font text-center">' + item.id + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.short_name || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.course || 'N/A') + '</td>' +
+                                '<td class="fze main-font">' + (item.short_name || 'N/A') + '</td>' +
+                                '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.duration || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.eligibility || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.certification_body || 'N/A') + '</td>' +
@@ -9363,7 +9404,8 @@ function dsFormatDisplay(dateStr) {
                         pagination += '</ul></nav>';
                         $('#old-courses-pagination').html(pagination);
                     } else {
-                        tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-info-circle me-2"></i>No courses found.</td></tr>');
+                        tbody.html('');
+                        empty.show();
                         $('#old-courses-pagination').empty();
                     }
                 },
@@ -9373,19 +9415,27 @@ function dsFormatDisplay(dateStr) {
             });
         }
 
-        $(document).on('click', '.nav-old-courses', function() {
-            loadOldCourses(1);
+        $(document).on('click', '.nav-old-courses', function() { loadOldCourses(1); });
+        $(document).on('change', '#old-course-cert-filter', function() { loadOldCourses(1); });
+        var oldCourseSearchTimer;
+        $(document).on('keyup', '#old-course-search', function() {
+            clearTimeout(oldCourseSearchTimer);
+            oldCourseSearchTimer = setTimeout(function() { loadOldCourses(1); }, 500);
         });
 
-        let oldSubjectsPage = 1;
         function loadOldSubjects(page) {
-            oldSubjectsPage = page || 1;
+            page = page || 1;
+            var search = $('#old-subject-search').val() || '';
+            var dept = $('#old-subject-dept-filter').val() || '';
+            var term = $('#old-subject-term-filter').val() || '';
             var tbody = $('#old-subjects-tbody');
+            var empty = $('#old-subjects-empty');
             tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            empty.hide();
             $.ajax({
                 url: '{{ route("admin-old-subjects") }}',
                 type: 'GET',
-                data: { page: oldSubjectsPage, per_page: 20 },
+                data: { page: page, per_page: 20, search: search, department: dept, term: term },
                 success: function(res) {
                     tbody.empty();
                     if (res.data && res.data.length > 0) {
@@ -9393,10 +9443,10 @@ function dsFormatDisplay(dateStr) {
                             tbody.append(
                                 '<tr>' +
                                 '<td class="fze main-font text-center">' + item.id + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.subject || 'N/A') + '</td>' +
+                                '<td class="fze main-font">' + (item.subject || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.subject_code || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center text-capitalize">' + (item.department || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.courseName || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
+                                '<td class="fze main-font">' + (item.courseName || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.duration || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.term || 'N/A') + '</td>' +
                                 '</tr>'
@@ -9415,7 +9465,8 @@ function dsFormatDisplay(dateStr) {
                         pagination += '</ul></nav>';
                         $('#old-subjects-pagination').html(pagination);
                     } else {
-                        tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-info-circle me-2"></i>No subjects found.</td></tr>');
+                        tbody.html('');
+                        empty.show();
                         $('#old-subjects-pagination').empty();
                     }
                 },
@@ -9425,7 +9476,893 @@ function dsFormatDisplay(dateStr) {
             });
         }
 
+        function loadOldSubjectFilters() {
+            // Populate department filter from clg_department_old
+            $.get('{{ route("admin-old-departments") }}', { per_page: 100 }, function(res) {
+                if (res.data && res.data.length > 0) {
+                    var html = '<option value="">-- All Departments --</option>';
+                    $.each(res.data, function(i, item) {
+                        if (item.department) {
+                            html += '<option value="' + item.department + '">' + item.department + '</option>';
+                        }
+                    });
+                    $('#old-subject-dept-filter').html(html);
+                }
+            });
+            // Populate term filter from distinct terms in clg_subject_old
+            $.get('{{ route("admin-old-subjects") }}', { per_page: 200 }, function(res) {
+                var terms = {};
+                if (res.data && res.data.length > 0) {
+                    $.each(res.data, function(i, item) {
+                        if (item.term) terms[item.term] = true;
+                    });
+                    var html = '<option value="">-- All Terms --</option>';
+                    $.each(Object.keys(terms).sort(), function(i, t) {
+                        html += '<option value="' + t + '">' + t + '</option>';
+                    });
+                    $('#old-subject-term-filter').html(html);
+                }
+            });
+        }
+
         $(document).on('click', '.nav-old-subjects', function() {
+            loadOldSubjectFilters();
             loadOldSubjects(1);
         });
+        $(document).on('change', '#old-subject-dept-filter', function() { loadOldSubjects(1); });
+        $(document).on('change', '#old-subject-term-filter', function() { loadOldSubjects(1); });
+        var oldSubjectSearchTimer;
+        $(document).on('keyup', '#old-subject-search', function() {
+            clearTimeout(oldSubjectSearchTimer);
+            oldSubjectSearchTimer = setTimeout(function() { loadOldSubjects(1); }, 500);
+        });
+
+        // ═══════════════════════════════════════════════════════════════
+        // ACADEMICS OLD - DEPARTMENT, COURSE, BATCH, SESSION, OCCUPIED, EXAM HELD
+        // ═══════════════════════════════════════════════════════════════
+
+        // ── Academics Old: Add Department ──
+        $(document).on('submit', '#academics-old-add-department-form', function(e) {
+            e.preventDefault();
+            var $form = $(this);
+            var btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ route("academics-old-add-department") }}',
+                method: 'POST',
+                data: $form.serialize(),
+                success: function(r) {
+                    $form.find('.academics-old-add-department-result').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    $form[0].reset();
+                    if (typeof loadOldDepartments === 'function') loadOldDepartments(1);
+                    setTimeout(function(){ $form.find('.alert').alert('close'); }, 3000);
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $form.find('.academics-old-add-department-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                },
+                complete: function() { btn.prop('disabled', false).html('Submit'); }
+            });
+        });
+
+        // ── Academics Old: Add Course ──
+        $(document).on('submit', '#academics-old-add-course-form', function(e) {
+            e.preventDefault();
+            var $form = $(this);
+            var btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ route("academics-old-add-course") }}',
+                method: 'POST',
+                data: $form.serialize(),
+                success: function(r) {
+                    $form.find('.academics-old-add-course-result').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    $form[0].reset();
+                    if (typeof loadOldCourses === 'function') loadOldCourses(1);
+                    setTimeout(function(){ $form.find('.alert').alert('close'); }, 3000);
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $form.find('.academics-old-add-course-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                },
+                complete: function() { btn.prop('disabled', false).html('Submit'); }
+            });
+        });
+
+        // ── Academics Old: View Course (load on nav click) ──
+        function loadAcademicsOldViewCourses(page) {
+            page = page || 1;
+            var tbody = $('#academics-old-view-course-tbody');
+            var empty = $('#academics-old-view-course-empty');
+            tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            empty.hide();
+            $.ajax({
+                url: '{{ route("admin-old-courses") }}',
+                type: 'GET',
+                data: { page: page, per_page: 20 },
+                success: function(res) {
+                    tbody.empty();
+                    if (res.data && res.data.length > 0) {
+                        $.each(res.data, function(i, item) {
+                            tbody.append(
+                                '<tr>' +
+                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font">' + (item.short_name || 'N/A') + '</td>' +
+                                '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.duration || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.eligibility || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.certification_body || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.student_fees ? 'Rs. ' + item.student_fees : 'N/A') + '</td>' +
+                                '</tr>'
+                            );
+                        });
+                        var pagination = '<nav><ul class="pagination pagination-sm">';
+                        if (res.prev_page_url) {
+                            pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadAcademicsOldViewCourses(' + (res.current_page - 1) + ')">Previous</a></li>';
+                        }
+                        for (var p = 1; p <= res.last_page; p++) {
+                            pagination += '<li class="page-item ' + (p === res.current_page ? 'active' : '') + '"><a class="page-link fze" href="javascript:void(0)" onclick="loadAcademicsOldViewCourses(' + p + ')">' + p + '</a></li>';
+                        }
+                        if (res.next_page_url) {
+                            pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadAcademicsOldViewCourses(' + (res.current_page + 1) + ')">Next</a></li>';
+                        }
+                        pagination += '</ul></nav>';
+                        $('#academics-old-view-course-pagination').html(pagination);
+                    } else {
+                        tbody.html('');
+                        empty.show();
+                        $('#academics-old-view-course-pagination').empty();
+                    }
+                },
+                error: function() {
+                    tbody.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        }
+
+        $(document).on('click', '.nav-academics-old-view-course', function() {
+            loadAcademicsOldViewCourses(1);
+        });
+
+        // ── Academics Old: Session ──
+        function loadAcademicsOldSessions() {
+            var tbody = $('#academics-old-session-tbody');
+            var empty = $('#academics-old-session-empty');
+            tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            empty.hide();
+            $.ajax({
+                url: '{{ route("academics-old-fetch-sessions") }}',
+                type: 'GET',
+                success: function(res) {
+                    tbody.empty();
+                    if (res.data && res.data.length > 0) {
+                        $.each(res.data, function(i, item) {
+                            var statusBadge = item.status == 'active' ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>';
+                            var currentBadge = item.is_current ? '<span class="badge bg-primary">Current</span>' : '<span class="badge bg-light text-muted">No</span>';
+                            var toggleCurrentBtn = item.is_current ? '' : '<button class="btn btn-sm btn-outline-primary shadow-none fze set-old-current-session-btn" data-id="' + item.id + '"><i class="bi bi-check-circle me-1"></i>Set Current</button>';
+                            var toggleStatusBtn = item.status == 'active'
+                                ? '<button class="btn btn-sm btn-outline-warning shadow-none fze toggle-old-session-status-btn" data-id="' + item.id + '"><i class="bi bi-pause-circle me-1"></i>Deactivate</button>'
+                                : '<button class="btn btn-sm btn-outline-success shadow-none fze toggle-old-session-status-btn" data-id="' + item.id + '"><i class="bi bi-play-circle me-1"></i>Activate</button>';
+                            tbody.append(
+                                '<tr>' +
+                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font">' + (item.session_name || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.start_date || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.end_date || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + statusBadge + '</td>' +
+                                '<td class="fze main-font text-center">' + currentBadge + '</td>' +
+                                '<td class="fze main-font text-center">' + toggleCurrentBtn + ' ' + toggleStatusBtn + '</td>' +
+                                '</tr>'
+                            );
+                        });
+                    } else {
+                        tbody.html('');
+                        empty.show();
+                    }
+                },
+                error: function() {
+                    tbody.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        }
+
+        $(document).on('click', '.nav-academics-old-session', function() { loadAcademicsOldSessions(); });
+
+        // Add Session
+        $(document).on('submit', '#academics-old-add-session-form', function(e) {
+            e.preventDefault();
+            var $form = $(this);
+            var btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ route("academics-old-add-session") }}',
+                method: 'POST',
+                data: $form.serialize(),
+                success: function(r) {
+                    $form.find('.academics-old-add-session-result').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    $form[0].reset();
+                    loadAcademicsOldSessions();
+                    setTimeout(function(){ $form.find('.alert').alert('close'); }, 3000);
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $form.find('.academics-old-add-session-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                },
+                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-plus-circle me-1"></i>Add Session'); }
+            });
+        });
+
+        // Toggle Session Status
+        $(document).on('click', '.toggle-old-session-status-btn', function() {
+            var id = $(this).data('id');
+            $.ajax({
+                url: '{{ url("academics-old/session") }}/' + id + '/toggle-status',
+                method: 'PATCH',
+                data: { _token: '{{ csrf_token() }}' },
+                success: function() { loadAcademicsOldSessions(); }
+            });
+        });
+
+        // Set Current Session
+        $(document).on('click', '.set-old-current-session-btn', function() {
+            var id = $(this).data('id');
+            $.ajax({
+                url: '{{ url("academics-old/session") }}/' + id + '/set-current',
+                method: 'PATCH',
+                data: { _token: '{{ csrf_token() }}' },
+                success: function() { loadAcademicsOldSessions(); }
+            });
+        });
+
+        // ── Academics Old: Occupied ──
+        function loadAcademicsOldOccupied() {
+            var tbody = $('#academics-old-occ-tbody');
+            var empty = $('#academics-old-occ-empty');
+            tbody.html('<tr><td colspan="8" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            empty.hide();
+            $.ajax({
+                url: '{{ route("academics-old-fetch-occupied") }}',
+                type: 'GET',
+                success: function(res) {
+                    tbody.empty();
+                    if (res.data && res.data.length > 0) {
+                        $.each(res.data, function(i, item) {
+                            var available = (item.total_seats || 0) - (item.filled_seats || 0);
+                            tbody.append(
+                                '<tr>' +
+                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
+                                '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.session || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.month || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center fw-bold">' + (item.total_seats || 0) + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.filled_seats || 0) + '</td>' +
+                                '<td class="fze main-font text-center">' + (available < 0 ? 0 : available) + '</td>' +
+                                '</tr>'
+                            );
+                        });
+                    } else {
+                        tbody.html('');
+                        empty.show();
+                    }
+                },
+                error: function() {
+                    tbody.html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        }
+
+        $(document).on('click', '.nav-academics-old-occupied', function() { loadAcademicsOldOccupied(); });
+
+        // Add Occupied
+        $(document).on('submit', '#academics-old-add-occupied-form', function(e) {
+            e.preventDefault();
+            var $form = $(this);
+            var btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ route("academics-old-add-occupied") }}',
+                method: 'POST',
+                data: $form.serialize(),
+                success: function(r) {
+                    $form.find('.academics-old-add-occupied-result').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    $form[0].reset();
+                    loadAcademicsOldOccupied();
+                    setTimeout(function(){ $form.find('.alert').alert('close'); }, 3000);
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $form.find('.academics-old-add-occupied-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                },
+                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-plus-circle me-1"></i>Add Occupied'); }
+            });
+        });
+
+        // ── Academics Old: Batch Schedule ──
+        // Load courses by department for batch schedule
+        $(document).on('change', '#academics-old-batch-dept', function() {
+            var dept = $(this).val();
+            var courseSelect = $('#academics-old-batch-course');
+            if (!dept) {
+                courseSelect.html('<option value="">-- Select Department First --</option>');
+                return;
+            }
+            courseSelect.html('<option value="">Loading...</option>');
+            $.ajax({
+                url: '{{ route("academics-old-fetch-courses-by-dept") }}',
+                method: 'POST',
+                data: { _token: '{{ csrf_token() }}', department: dept },
+                success: function(res) {
+                    var html = '<option value="">-- Select Course --</option>';
+                    if (res.courses && res.courses.length > 0) {
+                        $.each(res.courses, function(i, c) {
+                            html += '<option value="' + c.id + '">' + (c.short_name || c.course) + '</option>';
+                        });
+                    } else {
+                        html = '<option value="">-- No Courses Found --</option>';
+                    }
+                    courseSelect.html(html);
+                },
+                error: function() {
+                    courseSelect.html('<option value="">-- Error Loading --</option>');
+                }
+            });
+        });
+
+        function loadAcademicsOldBatchSchedules() {
+            var tbody = $('#academics-old-batch-tbody');
+            var empty = $('#academics-old-batch-empty');
+            tbody.html('<tr><td colspan="6" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            empty.hide();
+            $.ajax({
+                url: '{{ route("academics-old-fetch-batches") }}',
+                type: 'GET',
+                success: function(res) {
+                    tbody.empty();
+                    if (res.data && res.data.length > 0) {
+                        $.each(res.data, function(i, item) {
+                            var statusBadge = item.status == 1 || item.status == 'active' ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>';
+                            tbody.append(
+                                '<tr>' +
+                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
+                                '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
+                                '<td class="fze main-font">' + (item.session || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.batch_month || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + statusBadge + '</td>' +
+                                '</tr>'
+                            );
+                        });
+                    } else {
+                        tbody.html('');
+                        empty.show();
+                    }
+                },
+                error: function() {
+                    tbody.html('<tr><td colspan="6" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        }
+
+        $(document).on('click', '.nav-academics-old-timetable', function() { loadAcademicsOldBatchSchedules(); });
+
+        // Add Batch
+        $(document).on('submit', '#academics-old-add-batch-form', function(e) {
+            e.preventDefault();
+            var $form = $(this);
+            var btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ route("academics-old-add-batch") }}',
+                method: 'POST',
+                data: $form.serialize(),
+                success: function(r) {
+                    $form.find('.academics-old-add-batch-result').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    $form[0].reset();
+                    loadAcademicsOldBatchSchedules();
+                    setTimeout(function(){ $form.find('.alert').alert('close'); }, 3000);
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $form.find('.academics-old-add-batch-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                },
+                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-plus-circle me-1"></i>Add Batch'); }
+            });
+        });
+
+        // ── Academics Old: Exam Held ──
+        // Load courses by department for exam held
+        $(document).on('change', '#academics-old-exam-dept', function() {
+            var dept = $(this).val();
+            var courseSelect = $('#academics-old-exam-course');
+            if (!dept) {
+                courseSelect.html('<option value="">-- Select Department First --</option>');
+                return;
+            }
+            courseSelect.html('<option value="">Loading...</option>');
+            $.ajax({
+                url: '{{ route("academics-old-fetch-courses-by-dept") }}',
+                method: 'POST',
+                data: { _token: '{{ csrf_token() }}', department: dept },
+                success: function(res) {
+                    var html = '<option value="">-- Select Course --</option>';
+                    if (res.courses && res.courses.length > 0) {
+                        $.each(res.courses, function(i, c) {
+                            html += '<option value="' + c.id + '">' + (c.short_name || c.course) + '</option>';
+                        });
+                    } else {
+                        html = '<option value="">-- No Courses Found --</option>';
+                    }
+                    courseSelect.html(html);
+                },
+                error: function() {
+                    courseSelect.html('<option value="">-- Error Loading --</option>');
+                }
+            });
+        });
+
+        // Load courses by department for occupied
+        $(document).on('change', '#academics-old-occ-dept', function() {
+            var dept = $(this).val();
+            var courseSelect = $('#academics-old-occ-course');
+            if (!dept) {
+                courseSelect.html('<option value="">-- Select Department First --</option>');
+                return;
+            }
+            courseSelect.html('<option value="">Loading...</option>');
+            $.ajax({
+                url: '{{ route("academics-old-fetch-courses-by-dept") }}',
+                method: 'POST',
+                data: { _token: '{{ csrf_token() }}', department: dept },
+                success: function(res) {
+                    var html = '<option value="">-- Select Course --</option>';
+                    if (res.courses && res.courses.length > 0) {
+                        $.each(res.courses, function(i, c) {
+                            html += '<option value="' + c.id + '">' + (c.short_name || c.course) + '</option>';
+                        });
+                    } else {
+                        html = '<option value="">-- No Courses Found --</option>';
+                    }
+                    courseSelect.html(html);
+                },
+                error: function() {
+                    courseSelect.html('<option value="">-- Error Loading --</option>');
+                }
+            });
+        });
+
+        function loadAcademicsOldExamHeld() {
+            var tbody = $('#academics-old-exam-tbody');
+            var empty = $('#academics-old-exam-empty');
+            tbody.html('<tr><td colspan="8" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            empty.hide();
+            $.ajax({
+                url: '{{ route("academics-old-fetch-exam-held") }}',
+                type: 'GET',
+                success: function(res) {
+                    tbody.empty();
+                    if (res.data && res.data.length > 0) {
+                        $.each(res.data, function(i, item) {
+                            tbody.append(
+                                '<tr>' +
+                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
+                                '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.session || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.batch || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.exam_held || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.date_of_publication || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.date_of_issue || 'N/A') + '</td>' +
+                                '</tr>'
+                            );
+                        });
+                    } else {
+                        tbody.html('');
+                        empty.show();
+                    }
+                },
+                error: function() {
+                    tbody.html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        }
+
+        $(document).on('click', '.nav-academics-old-exam-held', function() { loadAcademicsOldExamHeld(); });
+
+        // Add Exam Held
+        $(document).on('submit', '#academics-old-add-exam-held-form', function(e) {
+            e.preventDefault();
+            var $form = $(this);
+            var btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ route("academics-old-add-exam-held") }}',
+                method: 'POST',
+                data: $form.serialize(),
+                success: function(r) {
+                    $form.find('.academics-old-add-exam-held-result').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    $form[0].reset();
+                    loadAcademicsOldExamHeld();
+                    setTimeout(function(){ $form.find('.alert').alert('close'); }, 3000);
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $form.find('.academics-old-add-exam-held-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                },
+                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-plus-circle me-1"></i>Add Exam Held'); }
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════
+        // ACADEMICS OLD - EDIT / DELETE HANDLERS
+        // ═══════════════════════════════════════════════════════════════
+
+        // ── SESSION: Edit ──
+        $(document).on('click', '.academics-old-session-edit-btn', function() {
+            var btn = $(this);
+            $('#edit-session-old-id').val(btn.data('id'));
+            $('#edit-session-old-name').val(btn.data('name'));
+            $('#edit-session-old-start').val(btn.data('start'));
+            $('#edit-session-old-end').val(btn.data('end'));
+            $('.edit-session-old-result').empty();
+            $('#edit-session-old-modal').modal('show');
+        });
+
+        $(document).on('submit', '#edit-session-old-form', function(e) {
+            e.preventDefault();
+            var id = $('#edit-session-old-id').val();
+            var $form = $(this);
+            var btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ url("academics-old/session") }}/' + id,
+                method: 'PATCH',
+                data: $form.serialize(),
+                success: function(r) {
+                    $form.find('.edit-session-old-result').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    $('#edit-session-old-modal').modal('hide');
+                    loadAcademicsOldSessions();
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $form.find('.edit-session-old-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                },
+                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Update'); }
+            });
+        });
+
+        // ── SESSION: Delete ──
+        $(document).on('click', '.academics-old-session-delete-btn', function() {
+            if (!confirm('Delete this session? This cannot be undone.')) return;
+            var id = $(this).data('id');
+            $.ajax({
+                url: '{{ url("academics-old/session") }}/' + id,
+                method: 'DELETE',
+                data: { _token: '{{ csrf_token() }}' },
+                success: function() { loadAcademicsOldSessions(); },
+                error: function() { alert('Failed to delete session.'); }
+            });
+        });
+
+        // ── BATCH SCHEDULE: Edit ──
+        $(document).on('click', '.academics-old-batch-edit-btn', function() {
+            var btn = $(this);
+            $('#edit-batch-old-id').val(btn.data('id'));
+            $('#edit-batch-old-dept').val(btn.data('dept'));
+            $('#edit-batch-old-course').val(btn.data('course'));
+            $('#edit-batch-old-session').val(btn.data('session'));
+            $('#edit-batch-old-month').val(btn.data('month'));
+            $('#edit-batch-old-status').val(btn.data('status'));
+            $('.edit-batch-old-result').empty();
+            $('#edit-batch-old-modal').modal('show');
+        });
+
+        $(document).on('submit', '#edit-batch-old-form', function(e) {
+            e.preventDefault();
+            var id = $('#edit-batch-old-id').val();
+            var $form = $(this);
+            var btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ url("academics-old/batches") }}/' + id,
+                method: 'PATCH',
+                data: $form.serialize(),
+                success: function(r) {
+                    $('#edit-batch-old-modal').modal('hide');
+                    loadAcademicsOldBatchSchedules();
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $form.find('.edit-batch-old-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                },
+                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Update'); }
+            });
+        });
+
+        // ── BATCH SCHEDULE: Delete ──
+        $(document).on('click', '.academics-old-batch-delete-btn', function() {
+            if (!confirm('Delete this batch schedule?')) return;
+            var id = $(this).data('id');
+            $.ajax({
+                url: '{{ url("academics-old/batches") }}/' + id,
+                method: 'DELETE',
+                data: { _token: '{{ csrf_token() }}' },
+                success: function() { loadAcademicsOldBatchSchedules(); },
+                error: function() { alert('Failed to delete.'); }
+            });
+        });
+
+        // ── OCCUPIED: Edit ──
+        $(document).on('click', '.academics-old-occ-edit-btn', function() {
+            var btn = $(this);
+            $('#edit-occupied-old-id').val(btn.data('id'));
+            $('#edit-occupied-old-dept').val(btn.data('dept'));
+            $('#edit-occupied-old-course').val(btn.data('course'));
+            $('#edit-occupied-old-session').val(btn.data('session'));
+            $('#edit-occupied-old-month').val(btn.data('month'));
+            $('#edit-occupied-old-total').val(btn.data('total'));
+            $('.edit-occupied-old-result').empty();
+            $('#edit-occupied-old-modal').modal('show');
+        });
+
+        $(document).on('submit', '#edit-occupied-old-form', function(e) {
+            e.preventDefault();
+            var id = $('#edit-occupied-old-id').val();
+            var $form = $(this);
+            var btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ url("academics-old/occupied") }}/' + id,
+                method: 'PATCH',
+                data: $form.serialize(),
+                success: function(r) {
+                    $('#edit-occupied-old-modal').modal('hide');
+                    loadAcademicsOldOccupied();
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $form.find('.edit-occupied-old-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                },
+                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Update'); }
+            });
+        });
+
+        // ── OCCUPIED: Delete ──
+        $(document).on('click', '.academics-old-occ-delete-btn', function() {
+            if (!confirm('Delete this occupied record?')) return;
+            var id = $(this).data('id');
+            $.ajax({
+                url: '{{ url("academics-old/occupied") }}/' + id,
+                method: 'DELETE',
+                data: { _token: '{{ csrf_token() }}' },
+                success: function() { loadAcademicsOldOccupied(); },
+                error: function() { alert('Failed to delete.'); }
+            });
+        });
+
+        // ── EXAM HELD: Edit ──
+        $(document).on('click', '.academics-old-exam-edit-btn', function() {
+            var btn = $(this);
+            $('#edit-exam-old-id').val(btn.data('id'));
+            $('#edit-exam-old-dept').val(btn.data('dept'));
+            $('#edit-exam-old-course').val(btn.data('course'));
+            $('#edit-exam-old-session').val(btn.data('session'));
+            $('#edit-exam-old-year').val(btn.data('year'));
+            $('#edit-exam-old-semester').val(btn.data('semester'));
+            $('#edit-exam-old-batch').val(btn.data('batch'));
+            $('#edit-exam-old-held').val(btn.data('exam'));
+            $('#edit-exam-old-pub').val(btn.data('pub'));
+            $('#edit-exam-old-issue').val(btn.data('issue'));
+            $('.edit-exam-old-result').empty();
+            $('#edit-exam-old-modal').modal('show');
+        });
+
+        $(document).on('submit', '#edit-exam-old-form', function(e) {
+            e.preventDefault();
+            var id = $('#edit-exam-old-id').val();
+            var $form = $(this);
+            var btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ url("academics-old/exam-held") }}/' + id,
+                method: 'PATCH',
+                data: $form.serialize(),
+                success: function(r) {
+                    $('#edit-exam-old-modal').modal('hide');
+                    loadAcademicsOldExamHeld();
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $form.find('.edit-exam-old-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                },
+                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Update'); }
+            });
+        });
+
+        // ── EXAM HELD: Delete ──
+        $(document).on('click', '.academics-old-exam-delete-btn', function() {
+            if (!confirm('Delete this exam held record?')) return;
+            var id = $(this).data('id');
+            $.ajax({
+                url: '{{ url("academics-old/exam-held") }}/' + id,
+                method: 'DELETE',
+                data: { _token: '{{ csrf_token() }}' },
+                success: function() { loadAcademicsOldExamHeld(); },
+                error: function() { alert('Failed to delete.'); }
+            });
+        });
+
+        // ── Session loader with edit/delete buttons ──
+        loadAcademicsOldSessions = function() {
+            var tbody = $('#academics-old-session-tbody');
+            var empty = $('#academics-old-session-empty');
+            tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            empty.hide();
+            $.ajax({
+                url: '{{ route("academics-old-fetch-sessions") }}',
+                type: 'GET',
+                success: function(res) {
+                    tbody.empty();
+                    if (res.data && res.data.length > 0) {
+                        $.each(res.data, function(i, item) {
+                            var statusBadge = item.status == 'active' ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>';
+                            var currentBadge = item.is_current ? '<span class="badge bg-primary">Current</span>' : '<span class="badge bg-light text-muted">No</span>';
+                            var toggleCurrentBtn = item.is_current ? '' : '<button class="btn btn-sm btn-outline-primary shadow-none fze set-old-current-session-btn" data-id="' + item.id + '"><i class="bi bi-check-circle me-1"></i></button>';
+                            var toggleStatusBtn = item.status == 'active'
+                                ? '<button class="btn btn-sm btn-outline-warning shadow-none fze toggle-old-session-status-btn" data-id="' + item.id + '"><i class="bi bi-pause-circle me-1"></i></button>'
+                                : '<button class="btn btn-sm btn-outline-success shadow-none fze toggle-old-session-status-btn" data-id="' + item.id + '"><i class="bi bi-play-circle me-1"></i></button>';
+                            var editBtn = '<button class="btn btn-sm btn-outline-primary shadow-none fze academics-old-session-edit-btn me-1" data-id="' + item.id + '" data-name="' + (item.session_name || '') + '" data-start="' + (item.start_date || '') + '" data-end="' + (item.end_date || '') + '"><i class="bi bi-pencil"></i></button>';
+                            var deleteBtn = '<button class="btn btn-sm btn-outline-danger shadow-none fze academics-old-session-delete-btn" data-id="' + item.id + '"><i class="bi bi-trash"></i></button>';
+                            tbody.append(
+                                '<tr>' +
+                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font">' + (item.session_name || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.start_date || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.end_date || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + statusBadge + '</td>' +
+                                '<td class="fze main-font text-center">' + currentBadge + '</td>' +
+                                '<td class="fze main-font text-center">' + toggleCurrentBtn + ' ' + toggleStatusBtn + ' ' + editBtn + ' ' + deleteBtn + '</td>' +
+                                '</tr>'
+                            );
+                        });
+                    } else {
+                        tbody.html('');
+                        empty.show();
+                    }
+                },
+                error: function() {
+                    tbody.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        };
+
+        // ── Batch loader with edit/delete buttons ──
+        loadAcademicsOldBatchSchedules = function() {
+            var tbody = $('#academics-old-batch-tbody');
+            var empty = $('#academics-old-batch-empty');
+            tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            empty.hide();
+            $.ajax({
+                url: '{{ route("academics-old-fetch-batches") }}',
+                type: 'GET',
+                success: function(res) {
+                    tbody.empty();
+                    if (res.data && res.data.length > 0) {
+                        $.each(res.data, function(i, item) {
+                            var statusBadge = item.status == 1 || item.status == 'active' ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>';
+                            var editBtn = '<button class="btn btn-sm btn-outline-primary shadow-none fze academics-old-batch-edit-btn me-1" data-id="' + item.id + '" data-dept="' + (item.department || '') + '" data-course="' + (item.course || '') + '" data-session="' + (item.session || '') + '" data-month="' + (item.batch_month || '') + '" data-status="' + (item.status == 1 || item.status == 'active' ? 'active' : 'inactive') + '"><i class="bi bi-pencil"></i></button>';
+                            var deleteBtn = '<button class="btn btn-sm btn-outline-danger shadow-none fze academics-old-batch-delete-btn" data-id="' + item.id + '"><i class="bi bi-trash"></i></button>';
+                            tbody.append(
+                                '<tr>' +
+                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
+                                '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
+                                '<td class="fze main-font">' + (item.session || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.batch_month || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + statusBadge + '</td>' +
+                                '<td class="fze main-font text-center">' + editBtn + deleteBtn + '</td>' +
+                                '</tr>'
+                            );
+                        });
+                    } else {
+                        tbody.html('');
+                        empty.show();
+                    }
+                },
+                error: function() {
+                    tbody.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        };
+
+        // ── Occupied loader with edit/delete buttons ──
+        loadAcademicsOldOccupied = function() {
+            var tbody = $('#academics-old-occ-tbody');
+            var empty = $('#academics-old-occ-empty');
+            tbody.html('<tr><td colspan="9" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            empty.hide();
+            $.ajax({
+                url: '{{ route("academics-old-fetch-occupied") }}',
+                type: 'GET',
+                success: function(res) {
+                    tbody.empty();
+                    if (res.data && res.data.length > 0) {
+                        $.each(res.data, function(i, item) {
+                            var available = (item.total_seats || 0) - (item.filled_seats || 0);
+                            var editBtn = '<button class="btn btn-sm btn-outline-primary shadow-none fze academics-old-occ-edit-btn me-1" data-id="' + item.id + '" data-dept="' + (item.department || '') + '" data-course="' + (item.course || '') + '" data-session="' + (item.session || '') + '" data-month="' + (item.month || '') + '" data-total="' + (item.total_seats || 0) + '"><i class="bi bi-pencil"></i></button>';
+                            var deleteBtn = '<button class="btn btn-sm btn-outline-danger shadow-none fze academics-old-occ-delete-btn" data-id="' + item.id + '"><i class="bi bi-trash"></i></button>';
+                            tbody.append(
+                                '<tr>' +
+                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
+                                '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.session || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.month || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center fw-bold">' + (item.total_seats || 0) + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.filled_seats || 0) + '</td>' +
+                                '<td class="fze main-font text-center">' + (available < 0 ? 0 : available) + '</td>' +
+                                '<td class="fze main-font text-center">' + editBtn + deleteBtn + '</td>' +
+                                '</tr>'
+                            );
+                        });
+                    } else {
+                        tbody.html('');
+                        empty.show();
+                    }
+                },
+                error: function() {
+                    tbody.html('<tr><td colspan="9" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        };
+
+        // ── Exam held loader with edit/delete buttons ──
+        loadAcademicsOldExamHeld = function() {
+            var tbody = $('#academics-old-exam-tbody');
+            var empty = $('#academics-old-exam-empty');
+            tbody.html('<tr><td colspan="9" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            empty.hide();
+            $.ajax({
+                url: '{{ route("academics-old-fetch-exam-held") }}',
+                type: 'GET',
+                success: function(res) {
+                    tbody.empty();
+                    if (res.data && res.data.length > 0) {
+                        $.each(res.data, function(i, item) {
+                            var editBtn = '<button class="btn btn-sm btn-outline-primary shadow-none fze academics-old-exam-edit-btn me-1" data-id="' + item.id + '" data-dept="' + (item.department || '') + '" data-course="' + (item.course || '') + '" data-session="' + (item.session || '') + '" data-year="' + (item.year || '') + '" data-semester="' + (item.semester || '') + '" data-batch="' + (item.batch || '') + '" data-exam="' + (item.exam_held || '') + '" data-pub="' + (item.date_of_publication || '') + '" data-issue="' + (item.date_of_issue || '') + '"><i class="bi bi-pencil"></i></button>';
+                            var deleteBtn = '<button class="btn btn-sm btn-outline-danger shadow-none fze academics-old-exam-delete-btn" data-id="' + item.id + '"><i class="bi bi-trash"></i></button>';
+                            tbody.append(
+                                '<tr>' +
+                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
+                                '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.session || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.batch || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.exam_held || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.date_of_publication || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.date_of_issue || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + editBtn + deleteBtn + '</td>' +
+                                '</tr>'
+                            );
+                        });
+                    } else {
+                        tbody.html('');
+                        empty.show();
+                    }
+                },
+                error: function() {
+                    tbody.html('<tr><td colspan="9" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        };
 </script>

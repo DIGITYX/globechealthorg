@@ -59,6 +59,17 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="academics-old-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-journal-code me-2"></i>
+                                                academics old
+                                            </div>
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="students-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
@@ -662,6 +673,27 @@
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>
+                                    <div class="academics-old-department-add-view" style="display:none;">
+                                        @include('components.academics-old-department-add')
+                                    </div>
+                                    <div class="academics-old-course-add-view" style="display:none;">
+                                        @include('components.academics-old-course-add')
+                                    </div>
+                                    <div class="academics-old-view-course-view" style="display:none;">
+                                        @include('components.academics-old-view-course')
+                                    </div>
+                                    <div class="academics-old-batch-schedule-view" style="display:none;">
+                                        @include('components.academics-old-batch-schedule')
+                                    </div>
+                                    <div class="academics-old-session-view" style="display:none;">
+                                        @include('components.academics-old-session')
+                                    </div>
+                                    <div class="academics-old-occupied-view" style="display:none;">
+                                        @include('components.academics-old-occupied')
+                                    </div>
+                                    <div class="academics-old-exam-held-view" style="display:none;">
+                                        @include('components.academics-old-exam-held')
                                     </div>
                                     <div class="career-path-content-view-data">
                                         <div class="container-fluid">

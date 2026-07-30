@@ -31,6 +31,10 @@ use App\Models\ClgAdmissionOld;
 use App\Models\ClgDepartmentOld;
 use App\Models\ClgSkillDevelopment;
 use App\Models\ClgSubjectOld;
+use App\Models\ClgSessionOld;
+use App\Models\ClgBatchScheduleOld;
+use App\Models\ClgOccupiedOld;
+use App\Models\ClgExamHeldOld;
 use App\Models\OnlineApplication;
 use App\Models\PassoutStudent;
 use App\Models\PassoutDocumentAccessLog;
@@ -3269,27 +3273,60 @@ class AdminController extends Controller
     public function FetchOldDepartments(Request $request)
     {
         $perPage = $request->get('per_page', 20);
-        $departments = ClgDepartmentOld::where('deleted', 0)
-            ->orderBy('id', 'desc')
-            ->paginate($perPage);
+        $query = ClgDepartmentOld::where('deleted', 0);
+
+        if ($request->filled('search')) {
+            $search = $request->get('search');
+            $query->where('department', 'LIKE', "%{$search}%");
+        }
+        if ($request->filled('status')) {
+            $query->where('status', $request->get('status'));
+        }
+
+        $departments = $query->orderBy('id', 'desc')->paginate($perPage);
         return response()->json($departments);
     }
 
     public function FetchOldCourses(Request $request)
     {
         $perPage = $request->get('per_page', 20);
-        $courses = ClgSkillDevelopment::where('deleted', 0)
-            ->orderBy('id', 'desc')
-            ->paginate($perPage);
+        $query = ClgSkillDevelopment::where('deleted', 0);
+
+        if ($request->filled('search')) {
+            $search = $request->get('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('short_name', 'LIKE', "%{$search}%")
+                  ->orWhere('course', 'LIKE', "%{$search}%");
+            });
+        }
+        if ($request->filled('certification_body')) {
+            $query->where('certification_body', $request->get('certification_body'));
+        }
+
+        $courses = $query->orderBy('id', 'desc')->paginate($perPage);
         return response()->json($courses);
     }
 
     public function FetchOldSubjects(Request $request)
     {
         $perPage = $request->get('per_page', 20);
-        $subjects = ClgSubjectOld::where('deleted', 0)
-            ->orderBy('id', 'desc')
-            ->paginate($perPage);
+        $query = ClgSubjectOld::where('deleted', 0);
+
+        if ($request->filled('search')) {
+            $search = $request->get('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('subject', 'LIKE', "%{$search}%")
+                  ->orWhere('subject_code', 'LIKE', "%{$search}%");
+            });
+        }
+        if ($request->filled('department')) {
+            $query->where('department', $request->get('department'));
+        }
+        if ($request->filled('term')) {
+            $query->where('term', $request->get('term'));
+        }
+
+        $subjects = $query->orderBy('id', 'desc')->paginate($perPage);
         return response()->json($subjects);
     }
 
@@ -8054,5 +8091,275 @@ class AdminController extends Controller
         ];
 
         return view('idcard.institute-id-card', $data);
+    }
+
+    // ═══════════════════════════════════════════════════════════════════
+    // ACADEMICS OLD - CRUD Methods using old tables
+    // ═══════════════════════════════════════════════════════════════════
+
+    // ── Academics Old: Session ──
+    public function AddOldAcademicSession(Request $request)
+    {
+        $request->validate([
+            'session_name' => 'required|unique:session_old,session_name',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after:start_date',
+        ]);
+
+        ClgSessionOld::create([
+            'session_name' => $request->session_name,
+            'start_date' => $request->start_date,
+            'end_date' => $request->end_date,
+            'status' => 'active',
+            'is_current' => false,
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Session added successfully!']);
+    }
+
+    public function FetchOldAcademicSessions()
+    {
+        $sessions = ClgSessionOld::orderBy('id', 'desc')->paginate(50);
+        return response()->json($sessions);
+    }
+
+    public function ToggleOldAcademicSessionStatus($id)
+    {
+        $session = ClgSessionOld::findOrFail($id);
+        $session->status = $session->status === 'active' ? 'inactive' : 'active';
+        $session->save();
+        return response()->json(['status' => 'success', 'message' => 'Status updated!']);
+    }
+
+    public function SetOldCurrentSession($id)
+    {
+        // Unset all current sessions
+        ClgSessionOld::where('is_current', true)->update(['is_current' => false]);
+        // Set the selected one
+        $session = ClgSessionOld::findOrFail($id);
+        $session->is_current = true;
+        $session->save();
+        return response()->json(['status' => 'success', 'message' => 'Current session updated!']);
+    }
+
+    public function UpdateOldAcademicSession($id, Request $request)
+    {
+        $session = ClgSessionOld::findOrFail($id);
+        $session->update($request->only(['session_name', 'start_date', 'end_date', 'status', 'is_current']));
+        return response()->json(['status' => 'success', 'message' => 'Session updated!']);
+    }
+
+    public function DeleteOldAcademicSession($id)
+    {
+        ClgSessionOld::findOrFail($id)->delete();
+        return response()->json(['status' => 'success', 'message' => 'Session deleted!']);
+    }
+
+    // ── Academics Old: Occupied ──
+    public function FetchOldOccupied()
+    {
+        $occupied = ClgOccupiedOld::orderBy('id', 'desc')->paginate(20);
+        return response()->json($occupied);
+    }
+
+    public function AddOldOccupied(Request $request)
+    {
+        $request->validate([
+            'department' => 'required',
+            'course' => 'required',
+            'session' => 'required',
+            'month' => 'required',
+            'total_seats' => 'required|integer|min:1',
+        ]);
+
+        ClgOccupiedOld::create([
+            'department' => $request->department,
+            'course' => $request->course,
+            'session' => $request->session,
+            'month' => $request->month,
+            'total_seats' => $request->total_seats,
+            'filled_seats' => 0,
+            'status' => 'active',
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Occupied record added successfully!']);
+    }
+
+    public function UpdateOldOccupied($id, Request $request)
+    {
+        $occupied = ClgOccupiedOld::findOrFail($id);
+        $occupied->update($request->only(['department', 'course', 'session', 'month', 'total_seats', 'filled_seats', 'status']));
+        return response()->json(['status' => 'success', 'message' => 'Updated successfully!']);
+    }
+
+    public function DeleteOldOccupied($id)
+    {
+        ClgOccupiedOld::findOrFail($id)->delete();
+        return response()->json(['status' => 'success', 'message' => 'Deleted successfully!']);
+    }
+
+    // ── Academics Old: Batch Schedule ──
+    public function AddOldBatchSchedule(Request $request)
+    {
+        $request->validate([
+            'department' => 'required',
+            'course' => 'required',
+            'session' => 'required',
+            'batch_month' => 'required',
+        ]);
+
+        ClgBatchScheduleOld::create([
+            'department' => $request->department,
+            'course' => $request->course,
+            'session' => $request->session,
+            'batch_month' => $request->batch_month,
+            'status' => 'active',
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Batch schedule added successfully!']);
+    }
+
+    public function FetchOldBatchSchedules()
+    {
+        $batches = ClgBatchScheduleOld::orderBy('id', 'desc')->paginate(20);
+        return response()->json($batches);
+    }
+
+    public function DeleteOldBatchSchedule($id)
+    {
+        ClgBatchScheduleOld::findOrFail($id)->delete();
+        return response()->json(['status' => 'success', 'message' => 'Deleted successfully!']);
+    }
+
+    public function ToggleOldBatchScheduleStatus(Request $request)
+    {
+        $request->validate(['id' => 'required|integer']);
+        $batch = ClgBatchScheduleOld::findOrFail($request->id);
+        $batch->status = $batch->status === 'active' ? 'inactive' : 'active';
+        $batch->save();
+        return response()->json(['status' => 'success', 'message' => 'Status updated!']);
+    }
+
+    public function UpdateOldBatchSchedule($id, Request $request)
+    {
+        $batch = ClgBatchScheduleOld::findOrFail($id);
+        $batch->update($request->only(['department', 'course', 'session', 'batch_month', 'status']));
+        return response()->json(['status' => 'success', 'message' => 'Batch schedule updated!']);
+    }
+
+    // ── Academics Old: Exam Held ──
+    public function AddOldExamHeld(Request $request)
+    {
+        $request->validate([
+            'department' => 'required',
+            'course' => 'required',
+            'session' => 'required',
+        ]);
+
+        ClgExamHeldOld::create($request->only([
+            'department', 'course', 'session', 'year', 'semester',
+            'batch', 'exam_held', 'date_of_publication', 'date_of_issue'
+        ]));
+
+        return response()->json(['status' => 'success', 'message' => 'Exam held record added successfully!']);
+    }
+
+    public function FetchOldExamHeld()
+    {
+        $exams = ClgExamHeldOld::orderBy('id', 'desc')->paginate(20);
+        return response()->json($exams);
+    }
+
+    public function DeleteOldExamHeld($id)
+    {
+        ClgExamHeldOld::findOrFail($id)->delete();
+        return response()->json(['status' => 'success', 'message' => 'Deleted successfully!']);
+    }
+
+    public function UpdateOldExamHeld($id, Request $request)
+    {
+        $exam = ClgExamHeldOld::findOrFail($id);
+        $exam->update($request->only([
+            'department', 'course', 'session', 'year', 'semester',
+            'batch', 'exam_held', 'date_of_publication', 'date_of_issue'
+        ]));
+        return response()->json(['status' => 'success', 'message' => 'Exam held updated!']);
+    }
+
+    // ── Academics Old: Add Department (clg_department_old) ──
+    public function AddOldClgDepartment(Request $request)
+    {
+        $request->validate([
+            'department' => 'required|unique:clg_department_old,department',
+        ]);
+
+        ClgDepartmentOld::create([
+            'department' => $request->department,
+            'status' => $request->status ? 1 : 0,
+            'deleted' => 0,
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Department added successfully!']);
+    }
+
+    public function UpdateOldClgDepartment(Request $request)
+    {
+        $dept = ClgDepartmentOld::findOrFail($request->id);
+        $dept->update($request->only(['department', 'status']));
+        return response()->json(['status' => 'success', 'message' => 'Department updated!']);
+    }
+
+    public function DeleteOldClgDepartment(Request $request)
+    {
+        $dept = ClgDepartmentOld::findOrFail($request->id);
+        $dept->update(['deleted' => 1]);
+        return response()->json(['status' => 'success', 'message' => 'Department deleted!']);
+    }
+
+    public function FetchOldClgDepartments()
+    {
+        $depts = ClgDepartmentOld::where('deleted', 0)->orderBy('id', 'desc')->get();
+        return response()->json($depts);
+    }
+
+    // ── Academics Old: Add Course (clg_skill_development) ──
+    public function AddOldClgCourse(Request $request)
+    {
+        $request->validate([
+            'short_name' => 'required',
+            'course' => 'required',
+            'certification_body' => 'nullable',
+            'student_fees' => 'nullable|numeric',
+        ]);
+
+        ClgSkillDevelopment::create([
+            'short_name' => $request->short_name,
+            'course' => $request->course,
+            'duration' => $request->duration,
+            'eligibility' => $request->eligibility,
+            'certification_body' => $request->certification_body,
+            'student_fees' => $request->student_fees,
+            'deleted' => 0,
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Course added successfully!']);
+    }
+
+    public function FetchOldCoursesByDepartment(Request $request)
+    {
+        $department = $request->get('department');
+        $courses = ClgSkillDevelopment::where('deleted', 0);
+        if ($department) {
+            // Get course IDs that belong to this department via clg_subject_old
+            $courseIds = ClgSubjectOld::where('department', $department)
+                ->where('deleted', 0)
+                ->pluck('course')
+                ->unique()
+                ->toArray();
+            if (!empty($courseIds)) {
+                $courses->whereIn('id', $courseIds);
+            }
+        }
+        return response()->json(['courses' => $courses->orderBy('id', 'desc')->get()]);
     }
 }

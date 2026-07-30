@@ -27,6 +27,10 @@ use App\Models\OldStudentfromNew;
 use App\Models\OldStudents;
 use App\Models\ClgAdmission;
 use App\Models\ClgCertificate;
+use App\Models\ClgAdmissionOld;
+use App\Models\ClgDepartmentOld;
+use App\Models\ClgSkillDevelopment;
+use App\Models\ClgSubjectOld;
 use App\Models\OnlineApplication;
 use App\Models\PassoutStudent;
 use App\Models\PassoutDocumentAccessLog;
@@ -3262,6 +3266,33 @@ class AdminController extends Controller
         return response()->json($admissions);
     }
 
+    public function FetchOldDepartments(Request $request)
+    {
+        $perPage = $request->get('per_page', 20);
+        $departments = ClgDepartmentOld::where('deleted', 0)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+        return response()->json($departments);
+    }
+
+    public function FetchOldCourses(Request $request)
+    {
+        $perPage = $request->get('per_page', 20);
+        $courses = ClgSkillDevelopment::where('deleted', 0)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+        return response()->json($courses);
+    }
+
+    public function FetchOldSubjects(Request $request)
+    {
+        $perPage = $request->get('per_page', 20);
+        $subjects = ClgSubjectOld::where('deleted', 0)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+        return response()->json($subjects);
+    }
+
     public function FetchClgCertificates(Request $request)
     {
         $perPage = $request->get('per_page', 15);
@@ -3269,6 +3300,23 @@ class AdminController extends Controller
             ->orderBy('id', 'desc')
             ->paginate($perPage);
         return response()->json($certificates);
+    }
+
+    public function FetchClgAdmissionOld(Request $request)
+    {
+        $perPage = $request->get('per_page', 15);
+        $admissions = ClgAdmissionOld::whereNotNull('enrollment_number')
+            ->where('enrollment_number', '!=', '')
+            ->where('deleted', 0)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+        return response()->json($admissions);
+    }
+
+    public function RahscCertificate($id)
+    {
+        $studentData = ClgCertificate::where('id', $id)->where('deleted', 0)->firstOrFail();
+        return view("admindashboard.rahsc-certificate", compact("studentData"));
     }
 
     private function generateStrongPassword($length = 8)

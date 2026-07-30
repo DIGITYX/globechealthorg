@@ -592,6 +592,18 @@
                 view: '.nav-new-old-students-old-download-view'
             },
             {
+                nav: '.nav-old-departments',
+                view: '.nav-old-departments-view'
+            },
+            {
+                nav: '.nav-old-courses',
+                view: '.nav-old-courses-view'
+            },
+            {
+                nav: '.nav-old-subjects',
+                view: '.nav-old-subjects-view'
+            },
+            {
                 nav: '.nav-institute-admission-pending',
                 view: '.nav-institute-admission-pending-view'
             },
@@ -9262,4 +9274,158 @@ function dsFormatDisplay(dateStr) {
                 container.html('<p class="text-danger fze text-center py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</p>');
             });
         };
+
+        // ── Old Department / Course / Subject Views ──
+        let oldDepartmentsPage = 1;
+        function loadOldDepartments(page) {
+            oldDepartmentsPage = page || 1;
+            var tbody = $('#old-departments-tbody');
+            tbody.html('<tr><td colspan="4" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            $.ajax({
+                url: '{{ route("admin-old-departments") }}',
+                type: 'GET',
+                data: { page: oldDepartmentsPage, per_page: 20 },
+                success: function(res) {
+                    tbody.empty();
+                    if (res.data && res.data.length > 0) {
+                        $.each(res.data, function(i, item) {
+                            tbody.append(
+                                '<tr>' +
+                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font text-center text-capitalize">' + (item.department || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.status == 1 ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.created_at || 'N/A') + '</td>' +
+                                '</tr>'
+                            );
+                        });
+                        var pagination = '<nav><ul class="pagination pagination-sm">';
+                        if (res.prev_page_url) {
+                            pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldDepartments(' + (res.current_page - 1) + ')">Previous</a></li>';
+                        }
+                        for (var p = 1; p <= res.last_page; p++) {
+                            pagination += '<li class="page-item ' + (p === res.current_page ? 'active' : '') + '"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldDepartments(' + p + ')">' + p + '</a></li>';
+                        }
+                        if (res.next_page_url) {
+                            pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldDepartments(' + (res.current_page + 1) + ')">Next</a></li>';
+                        }
+                        pagination += '</ul></nav>';
+                        $('#old-departments-pagination').html(pagination);
+                    } else {
+                        tbody.html('<tr><td colspan="4" class="text-center fze text-muted py-4"><i class="bi bi-info-circle me-2"></i>No departments found.</td></tr>');
+                        $('#old-departments-pagination').empty();
+                    }
+                },
+                error: function() {
+                    tbody.html('<tr><td colspan="4" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        }
+
+        $(document).on('click', '.nav-old-departments', function() {
+            loadOldDepartments(1);
+        });
+
+        let oldCoursesPage = 1;
+        function loadOldCourses(page) {
+            oldCoursesPage = page || 1;
+            var tbody = $('#old-courses-tbody');
+            tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            $.ajax({
+                url: '{{ route("admin-old-courses") }}',
+                type: 'GET',
+                data: { page: oldCoursesPage, per_page: 20 },
+                success: function(res) {
+                    tbody.empty();
+                    if (res.data && res.data.length > 0) {
+                        $.each(res.data, function(i, item) {
+                            tbody.append(
+                                '<tr>' +
+                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.short_name || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.course || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.duration || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.eligibility || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.certification_body || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.student_fees ? 'Rs. ' + item.student_fees : 'N/A') + '</td>' +
+                                '</tr>'
+                            );
+                        });
+                        var pagination = '<nav><ul class="pagination pagination-sm">';
+                        if (res.prev_page_url) {
+                            pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldCourses(' + (res.current_page - 1) + ')">Previous</a></li>';
+                        }
+                        for (var p = 1; p <= res.last_page; p++) {
+                            pagination += '<li class="page-item ' + (p === res.current_page ? 'active' : '') + '"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldCourses(' + p + ')">' + p + '</a></li>';
+                        }
+                        if (res.next_page_url) {
+                            pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldCourses(' + (res.current_page + 1) + ')">Next</a></li>';
+                        }
+                        pagination += '</ul></nav>';
+                        $('#old-courses-pagination').html(pagination);
+                    } else {
+                        tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-info-circle me-2"></i>No courses found.</td></tr>');
+                        $('#old-courses-pagination').empty();
+                    }
+                },
+                error: function() {
+                    tbody.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        }
+
+        $(document).on('click', '.nav-old-courses', function() {
+            loadOldCourses(1);
+        });
+
+        let oldSubjectsPage = 1;
+        function loadOldSubjects(page) {
+            oldSubjectsPage = page || 1;
+            var tbody = $('#old-subjects-tbody');
+            tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            $.ajax({
+                url: '{{ route("admin-old-subjects") }}',
+                type: 'GET',
+                data: { page: oldSubjectsPage, per_page: 20 },
+                success: function(res) {
+                    tbody.empty();
+                    if (res.data && res.data.length > 0) {
+                        $.each(res.data, function(i, item) {
+                            tbody.append(
+                                '<tr>' +
+                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.subject || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.subject_code || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center text-capitalize">' + (item.department || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.courseName || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.duration || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.term || 'N/A') + '</td>' +
+                                '</tr>'
+                            );
+                        });
+                        var pagination = '<nav><ul class="pagination pagination-sm">';
+                        if (res.prev_page_url) {
+                            pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldSubjects(' + (res.current_page - 1) + ')">Previous</a></li>';
+                        }
+                        for (var p = 1; p <= res.last_page; p++) {
+                            pagination += '<li class="page-item ' + (p === res.current_page ? 'active' : '') + '"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldSubjects(' + p + ')">' + p + '</a></li>';
+                        }
+                        if (res.next_page_url) {
+                            pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldSubjects(' + (res.current_page + 1) + ')">Next</a></li>';
+                        }
+                        pagination += '</ul></nav>';
+                        $('#old-subjects-pagination').html(pagination);
+                    } else {
+                        tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-info-circle me-2"></i>No subjects found.</td></tr>');
+                        $('#old-subjects-pagination').empty();
+                    }
+                },
+                error: function() {
+                    tbody.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        }
+
+        $(document).on('click', '.nav-old-subjects', function() {
+            loadOldSubjects(1);
+        });
 </script>

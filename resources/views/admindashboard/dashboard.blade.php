@@ -1742,6 +1742,16 @@
                                     <x-new-old-students-view :newold-studentsview="$newoldStudents" />
                                     <x-new-old-students-marks-entry :newold-studentsview="$newoldStudents" />
                                     <x-new-old-students-all-download :newold-studentsview="$newoldStudents" />
+                                    {{-- Old Department / Course / Subject views --}}
+                                    <div class="nav-old-departments-view" style="display:none;">
+                                        <x-old-departments-view />
+                                    </div>
+                                    <div class="nav-old-courses-view" style="display:none;">
+                                        <x-old-courses-view />
+                                    </div>
+                                    <div class="nav-old-subjects-view" style="display:none;">
+                                        <x-old-subjects-view />
+                                    </div>
                                     {{-- Institute Admission: Pending --}}
                                     <div class="nav-institute-admission-pending-view h-100">
                                         <div class="card border-0 bg-light shadow w-100">

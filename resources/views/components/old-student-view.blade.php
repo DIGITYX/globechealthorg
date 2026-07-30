@@ -85,6 +85,8 @@
             var dataLoaded = false;
             var apiUrl = '{{ route("admin-clg-certificates") }}';
             var baseUrl = '{{ asset("storage") }}/old_student/';
+            var baseUrlNew = '{{ asset("storage") }}/old_student_new/';
+            var certBaseUrl = '{{ url("rahsc-certificate") }}/';
 
             // ── Load data when "old students view" nav is clicked ──
             $(document).on('click', '.nav-old-students', function() {
@@ -151,7 +153,7 @@
                     $.each(students, function(i, s) {
                         var serial = from + i;
                         var profileHtml = s.profile_image
-                            ? '<img src="' + baseUrl + s.profile_image + '" alt="Profile" class="border" style="width:90px;height:90px;object-fit:fill;" onerror="this.style.display=\'none\';$(this).next().show()"><i class="bi bi-person-circle text-secondary" style="font-size:3rem;display:none;"></i>'
+                            ? '<img src="' + baseUrl + s.profile_image + '" alt="Profile" class="border" style="width:90px;height:90px;object-fit:fill;" onerror="fallbackImage(this, \'' + baseUrlNew + s.profile_image + '\')"><i class="bi bi-person-circle text-secondary" style="font-size:3rem;display:none;"></i>'
                             : '<i class="bi bi-person-circle text-secondary" style="font-size:3rem;"></i>';
 
                         html += '<tr>';
@@ -183,6 +185,7 @@
                         html += ' data-profile-image="' + escAttr(s.profile_image || '') + '"';
                         html += ' title="View Details">';
                         html += '<i class="bi bi-eye"></i></button>';
+                        html += '<a href="' + certBaseUrl + escAttr(s.id) + '" target="_blank" class="btn btn-sm btn-success fze ms-1" title="Generate Certificate"><i class="bi bi-file-earmark-medical"></i></a>';
                         html += '</td></tr>';
                     });
                 }
@@ -253,11 +256,18 @@
                 var profile = btn.data('profile-image');
                 if (profile) {
                     var profileUrl = baseUrl + profile;
+                    var fallbackUrl = baseUrlNew + profile;
                     $('#clg-cert-view-photo').attr('src', profileUrl).show();
                     $('#clg-cert-view-photo-placeholder').hide();
                     $('#clg-cert-view-photo').off('error').on('error', function() {
-                        $(this).hide();
-                        $('#clg-cert-view-photo-placeholder').show();
+                        // Try fallback path
+                        var currentSrc = $(this).attr('src');
+                        if (currentSrc.indexOf('old_student_new') === -1 && fallbackUrl) {
+                            $(this).attr('src', fallbackUrl);
+                        } else {
+                            $(this).hide();
+                            $('#clg-cert-view-photo-placeholder').show();
+                        }
                     });
                 } else {
                     $('#clg-cert-view-photo').hide();
@@ -272,6 +282,17 @@
                     modal.show();
                 }
             });
+
+            // Helper: fallback image - try old_student_new, then show placeholder
+            function fallbackImage(img, fallbackSrc) {
+                var currentSrc = $(img).attr('src');
+                if (currentSrc.indexOf('old_student_new') === -1 && fallbackSrc) {
+                    $(img).attr('src', fallbackSrc);
+                } else {
+                    $(img).hide();
+                    $(img).next().show();
+                }
+            }
 
             // Helper: escape HTML attribute values
             function escAttr(str) {

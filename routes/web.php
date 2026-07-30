@@ -341,6 +341,13 @@ Route::middleware("auth:admin")->group(function () {
         // Clg Admission - Old Students View
         Route::get("admin/clg-admissions", "FetchClgAdmissions")->name("admin-clg-admissions");
         Route::get("admin/clg-certificates", "FetchClgCertificates")->name("admin-clg-certificates");
+        Route::get("admin/clg-admission-old", "FetchClgAdmissionOld")->name("admin-clg-admission-old");
+        Route::get("rahsc-certificate/{id}", "RahscCertificate")->name("rahsc-certificate");
+
+        // Old Department / Course / Subject views
+        Route::get("admin/old-departments", "FetchOldDepartments")->name("admin-old-departments");
+        Route::get("admin/old-courses", "FetchOldCourses")->name("admin-old-courses");
+        Route::get("admin/old-subjects", "FetchOldSubjects")->name("admin-old-subjects");
 
         Route::get("fetch-landing-statistics", "FetchLandingStatistics")->name("fetch-landing-statistics");
         // Career Path

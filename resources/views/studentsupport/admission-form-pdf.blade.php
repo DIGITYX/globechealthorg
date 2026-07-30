@@ -254,7 +254,12 @@
     <div class="footer">
         <p><strong>Globe Allied Healthcare Skill Council</strong></p>
         <p>Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum, Kolkata-700074</p>
-        <p>Phone: +91 9432 719 713 | Email: globechealth@gmail.com</p>
+@php
+$useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
+$pdfPhone = $useInfo && $useInfo->phone ? $useInfo->phone : '+91 9432 719 713';
+$pdfEmail = $useInfo && $useInfo->email ? $useInfo->email : 'globechealth@gmail.com';
+@endphp
+        <p>Phone: {{ $pdfPhone }} | Email: {{ $pdfEmail }}</p>
         <p style="font-size: 9px; margin-top: 10px;">This is a computer-generated document and does not require a physical signature.</p>
     </div>
 </body>

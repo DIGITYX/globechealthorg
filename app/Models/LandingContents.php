@@ -9,7 +9,6 @@ class LandingContents extends Model
 {
     use HasFactory;
     public $table = 'landing_contents';
-    public $timestamps = false;
     protected $fillable = [
         'landing_headline',
         'landing_videotagline',

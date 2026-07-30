@@ -126,7 +126,6 @@
                 <th style="width:18%;">Exam Date</th>
                 <th style="width:12%;">Start Time</th>
                 <th style="width:12%;">End Time</th>
-                <th style="width:11%;">Max Hrs</th>
             </tr>
         </thead>
         <tbody>
@@ -146,20 +145,15 @@
                 <td>{{ $record->exam_date ? date('d/m/Y', strtotime($record->exam_date)) : '—' }}</td>
                 <td>{{ $record->start_time ? date('h:i A', strtotime($record->start_time)) : '—' }}</td>
                 <td>{{ $record->end_time ? date('h:i A', strtotime($record->end_time)) : '—' }}</td>
-                <td>{{ $record->max_hours ?? '—' }}</td>
             </tr>
             @empty
             <tr>
-                <td colspan="7" style="text-align:center; color:#999; padding:20px;">
+                <td colspan="6" style="text-align:center; color:#999; padding:20px;">
                     No datesheet records found for the selected criteria.
                 </td>
             </tr>
             @endforelse
         </tbody>
     </table>
-
-    <div class="footer">
-        Generated on {{ date('d/m/Y h:i A') }} | {{ config('app.name', 'Global Health Education') }}
-    </div>
 </body>
 </html>

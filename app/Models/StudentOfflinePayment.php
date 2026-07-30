@@ -9,7 +9,6 @@ class StudentOfflinePayment extends Model
 {
     use HasFactory;
     public $table = 'student_offline_payments';
-    public $timestamps = false;
     protected $fillable = [
         'student_enrollment_no_four',
         'supported_document',

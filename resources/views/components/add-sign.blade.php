@@ -10,26 +10,32 @@
                 <div class="mb-3">
                     <label for="examination-controller" class="form-label text-capitalize main-font fze">examination controller</label>
                     <input type="file" accept=".png" class="form-control shadow-none fze" id="examination-controller" name="examination-controller">
+                    <small class="text-muted fze mt-1 d-block"><i class="bi bi-info-circle me-1"></i>PNG only, max 200KB</small>
                 </div>
                 <div class="mb-3">
                     <label for="prepared-by" class="form-label text-capitalize main-font fze">prepared by</label>
                     <input type="file" accept=".png" class="form-control shadow-none fze" id="prepared-by" name="prepared-by">
+                    <small class="text-muted fze mt-1 d-block"><i class="bi bi-info-circle me-1"></i>PNG only, max 200KB</small>
                 </div>
                 <div class="mb-3">
                     <label for="checked-by" class="form-label text-capitalize main-font fze">checked by</label>
                     <input type="file" accept=".png" class="form-control shadow-none fze" id="checked-by" name="checked-by">
+                    <small class="text-muted fze mt-1 d-block"><i class="bi bi-info-circle me-1"></i>PNG only, max 200KB</small>
                 </div>
                 <div class="mb-3">
                     <label for="verified-by" class="form-label text-capitalize main-font fze">verified by</label>
                     <input type="file" accept=".png" class="form-control shadow-none fze" id="verified-by" name="verified-by">
+                    <small class="text-muted fze mt-1 d-block"><i class="bi bi-info-circle me-1"></i>PNG only, max 200KB</small>
                 </div>
                 <div class="mb-3">
                     <label for="director-academics" class="form-label text-capitalize main-font fze">director (academics)</label>
                     <input type="file" accept=".png" class="form-control shadow-none fze" id="director-academics" name="director-academics">
+                    <small class="text-muted fze mt-1 d-block"><i class="bi bi-info-circle me-1"></i>PNG only, max 200KB</small>
                 </div>
                 <div class="mb-3">
                     <label for="stamp-pic" class="form-label text-capitalize main-font fze">stamp pic</label>
                     <input type="file" accept=".png" class="form-control shadow-none fze" id="stamp-pic" name="stamp-pic">
+                    <small class="text-muted fze mt-1 d-block"><i class="bi bi-info-circle me-1"></i>PNG only, max 500KB</small>
                 </div>
                 <button type="submit" class="btn btn-success px-4 py-2 fze">Submit</button>
             </form>

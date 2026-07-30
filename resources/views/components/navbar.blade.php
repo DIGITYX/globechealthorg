@@ -6,11 +6,47 @@
             </div>
             <div class="col-md-10">
                 <marquee behavior="scroll" direction="left" onmouseover="this.stop()" onmouseleave="this.start()">
-                    <ul class="mb-0">
-                        <li class="font-500" style="color: #1B6F1B;">example</li>
+                    <ul class="mb-0" id="notification-marquee-list">
+                        <li class="font-500" style="color: #1B6F1B;">Loading...</li>
                     </ul>
                 </marquee>
             </div>
+
+<script>
+// Wait for jQuery to be ready before running (navbar loads before jQuery CDN)
+(function() {
+    var retries = 0;
+    function initMarquee() {
+        if (typeof jQuery === 'undefined') {
+            if (++retries < 50) { setTimeout(initMarquee, 100); return; }
+            document.getElementById('notification-marquee-list').innerHTML = '<li class="font-500" style="color: #1B6F1B;">Failed to load notifications.</li>';
+            return;
+        }
+        jQuery(document).ready(function($) {
+            $.get('{{ route("fetch-landing-latest-news") }}', function(response) {
+                var $list = $('#notification-marquee-list');
+                if (response && response.length) {
+                    var items = response.map(function(item) {
+                        var today = new Date(); today.setHours(0, 0, 0, 0);
+                        var dateStr = item.new_until ? item.new_until.split('T')[0] : null;
+                        var newUntil = dateStr ? new Date(dateStr.replace(/-/g, '/')) : null;
+                        var badge = (newUntil && newUntil >= today)
+                            ? ' <span class="badge bg-danger" style="font-size:0.6rem;">NEW</span>'
+                            : '';
+                        return '<li class="font-500 d-inline me-4" style="color: #1B6F1B;">' + badge + item.news_content + '</li>';
+                    }).join('');
+                    $list.html(items);
+                } else {
+                    $list.html('<li class="font-500" style="color: #1B6F1B;">No notifications at this time.</li>');
+                }
+            }).fail(function() {
+                $('#notification-marquee-list').html('<li class="font-500" style="color: #1B6F1B;">Failed to load notifications.</li>');
+            });
+        });
+    }
+    initMarquee();
+})();
+</script>
         </div>
     </div>
     <div id="functional-area">
@@ -25,7 +61,7 @@
             <div class="col-md-6">
                 <div class="d-flex justify-content-end align-items-center">
                     <a href="javascript:void(0)" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-hand-holding-heart me-2 fa-flip"></i>donate</a>
-                    <a href="javascript:void(0)" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-regular fa-money-bill-1 me-2 fa-shake"></i>pay now</a>
+                    <a href="javascript:void(0)" class="text-capitalize fze btn shadow-none web-btn font-500 px-3 py-2 me-2 shadow no-radius"><i class="fa-solid fa-certificate me-2 fa-shake"></i>pledge</a>
                     <a href="javascript:void(0)" class="text-capitalize fze btn shadow-none web-btn font-500 no-radius" type="button" data-bs-toggle="modal" data-bs-target="#loginPannel"><i class="fa-solid fa-circle-user fa-fade"></i></a>
                 </div>
             </div>

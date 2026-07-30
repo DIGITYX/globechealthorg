@@ -9,7 +9,6 @@ class YoutubeContent extends Model
 {
     use HasFactory;
     public $table = 'youtube_contents';
-    public $timestamps = false;
     protected $fillable = [
         'video_img_tag',
         'video_img',

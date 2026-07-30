@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class WalletCreditRequest extends Model
 {
-    public $timestamps = false;
     protected $table = 'wallet_credit_requests';
     protected $fillable = [
         'institute_id',

@@ -9,7 +9,6 @@ class AddInstitute extends Authenticatable
 {
     use HasFactory;
     public $table = 'add_institute';
-    public $timestamps = false;
     protected $fillable = [
         'institute_name', 'institute_email', 'institute_date',
         'institute_end_date', 'password', 'password_show', 'institute_code',

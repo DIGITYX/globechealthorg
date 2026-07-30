@@ -171,27 +171,39 @@ class AuthenticationController extends Controller
 
     public function StudentCheck(Request $request)
     {
+        $rules = [
+            'student-enrollment' => 'required|string',
+            'student-email' => 'required|email',
+            'student-dob' => 'required|date',
+            'student-mobile' => 'required|digits:10',
+        ];
+
+        if (config('security.turnstile.enabled')) {
+            $rules['cf-turnstile-response'] = ['required', new ValidTurnstile];
+        }
+
         $validated = $request->validate(
-            [
-                'student-enrollment' => 'required|string',
-                'student-dob' => 'required|date',
-                'student-mobile' => 'required|digits:10',
-            ],
+            $rules,
             [
                 'student-enrollment.required' => 'Enrollment number is required!',
+                'student-email.required' => 'Email address is required!',
+                'student-email.email' => 'Please enter a valid email address.',
                 'student-dob.required' => 'Date of birth is required!',
                 'student-dob.date' => 'Please enter a valid date of birth.',
                 'student-mobile.required' => 'Mobile number is required!',
                 'student-mobile.digits' => 'Mobile number must be 10 digits.',
+                'cf-turnstile-response.required' => 'Please complete the security verification.',
             ]
         );
 
         $enrollment = $validated['student-enrollment'];
+        $email = $validated['student-email'];
         $dob = $validated['student-dob'];
         $mobile = $validated['student-mobile'];
 
         // Try to find student in all three tables
         $student = \App\Models\StudentPersonalDetails::where('applicant_enrollment_no', $enrollment)
+            ->where('applicant_email_id', $email)
             ->where('applicant_dob', $dob)
             ->where('applicant_mobile_no', $mobile)
             ->first();
@@ -199,6 +211,7 @@ class AuthenticationController extends Controller
         $studentType = 'admin';
         if (!$student) {
             $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollment)
+                ->where('applicant_email_id', $email)
                 ->where('applicant_dob', $dob)
                 ->where('applicant_mobile_no', $mobile)
                 ->first();
@@ -206,6 +219,7 @@ class AuthenticationController extends Controller
         }
         if (!$student) {
             $student = \App\Models\OnlineApplication::where('online_applicant_enrollment_no', $enrollment)
+                ->where('online_applicant_email_id', $email)
                 ->where('online_applicant_dob', $dob)
                 ->where('online_applicant_mobile_no', $mobile)
                 ->first();

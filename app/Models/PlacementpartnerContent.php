@@ -9,7 +9,6 @@ class PlacementpartnerContent extends Model
 {
     use HasFactory;
     public $table = 'placementpartner_contents';
-    public $timestamps = false;
     protected $fillable = [
         'partner_name',
         'partner_img',

@@ -9,7 +9,6 @@ class CampusContents extends Model
 {
     use HasFactory;
     public $table = 'campus_contents';
-    public $timestamps = false;
     protected $fillable = [
         'img_tag',
         'campus_img'

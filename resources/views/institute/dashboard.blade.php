@@ -206,8 +206,6 @@
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-admit-card-tab" data-bs-toggle="pill" data-bs-target="#v-pills-admit-card-view" type="button" role="tab" aria-controls="v-pills-admit-card-view" aria-selected="false"><i class="bi bi-person-vcard me-1"></i>admit card</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-id-card-tab" data-bs-toggle="pill" data-bs-target="#v-pills-id-card-view" type="button" role="tab" aria-controls="v-pills-id-card-view" aria-selected="false"><i class="bi bi-person-badge me-1"></i>id card</button>
 
-
-
                     <button class="nav-link d-none" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile-view" type="button" role="tab" aria-controls="v-pills-profile-view"></button>
 
 
@@ -232,11 +230,11 @@
 
 
 
-            <div class="col-md-10 p-0">
+            <div class="col-md-10 p-0" style="display:flex; flex-direction:column; height:100vh; overflow:hidden;">
 
 
 
-                <nav class="navbar navbar-expand-lg bg-white shadow sticky-top">
+                <nav class="navbar navbar-expand-lg bg-white shadow sticky-top" style="flex-shrink:0;">
 
 
 
@@ -364,7 +362,7 @@
 
 
 
-                <div class="tab-content p-3" style="min-height:92vh;">
+                <div class="tab-content p-3" style="flex:1; overflow-y:auto;">
 
 
 
@@ -4067,47 +4065,25 @@
 
                                     <div class="table-responsive"><table class="table table-bordered table-hover table-striped mb-0 table-sm">
     <thead style="background-color:#ffcbc8;">
-        <tr>
+        <tr>                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:4%;">#</th>
 
+                                                    <th class="fze text-capitalize text-start" style="color:#7a0202; width:12%;">Department</th>
 
+                                                    <th class="fze text-capitalize text-start" style="color:#7a0202; width:12%;">Course</th>
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:4%;">#</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">Year/Sem</th>
 
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">Session</th>
 
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">Batch</th>
 
-                                                    <th class="fze text-capitalize text-start" style="color:#7a0202; width:20%;">subject</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">Exam Held</th>
 
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">Subjects</th>
 
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:15%;" colspan="2">Exam Period</th>
 
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">year/sem</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:12%;">exam date</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">start time</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">end time</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:7%;">max hrs</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:10%;">batch</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">exam held</th>
-
-
-
-                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:8%;">session</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202; width:12%;">Action</th>
 
 
 
@@ -5501,23 +5477,20 @@
 
 
                 </div>
-
-
+            <!-- Footer Nav -->
+            <nav class="navbar navbar-expand-lg bg-white shadow" style="flex-shrink:0; margin-top:auto;">
+                <div class="container-fluid">
+                    <span class="navbar-text w-100 text-center fze main-font">
+                        Developed &amp; Designed by 
+                        <a href="https://digityxindiaa.in/" target="_blank" class="fw-bold text-decoration-none" style="color:#7a0202;">DIGITYX</a>
+                    </span>
+                </div>
+            </nav>
 
             </div>
 
 
-
         </div>
-
-
-
-            </div>
-
-
-
-        </div>
-
 
 
     </main>
@@ -5926,8 +5899,6 @@
 
 
     @endsection
-
-
 
 </x-DefaultLayout>
 

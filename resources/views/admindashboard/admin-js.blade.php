@@ -118,6 +118,86 @@
             modules: { toolbar: [ [{ 'header': [1, 2, 3, false] }], ['bold', 'italic', 'underline', 'strike'], [{ 'color': [] }, { 'background': [] }], [{ 'align': [] }], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['link', 'clean'] ] }
         });
 
+        window.careerPathQuill = new Quill('#career-path-content-editor', {
+            theme: 'snow',
+            placeholder: 'Enter career path content...',
+            modules: {
+                toolbar: [
+                    [{ 'header': [1, 2, 3, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    [{ 'color': [] }, { 'background': [] }],
+                    [{ 'align': [] }],
+                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                    [{ 'indent': '-1'}, { 'indent': '+1' }],
+                    ['link', 'image'],
+                    ['clean']
+                ]
+            }
+        });
+
+        window.updateCareerPathQuill;
+
+        $('#update-career-path-modal').on('shown.bs.modal', function() {
+            if (!window.updateCareerPathQuill) {
+                window.updateCareerPathQuill = new Quill('#update-career-path-content-editor', {
+                    theme: 'snow',
+                    placeholder: 'Enter career path content...',
+                    modules: {
+                        toolbar: [
+                            [{ 'header': [1, 2, 3, false] }],
+                            ['bold', 'italic', 'underline', 'strike'],
+                            [{ 'color': [] }, { 'background': [] }],
+                            [{ 'align': [] }],
+                            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                            [{ 'indent': '-1'}, { 'indent': '+1' }],
+                            ['link', 'image'],
+                            ['clean']
+                        ]
+                    }
+                });
+            }
+        });
+
+        window.ahaEdgeQuill = new Quill('#aha-edge-content-editor', {
+            theme: 'snow',
+            placeholder: 'Enter AHA Edge content...',
+            modules: {
+                toolbar: [
+                    [{ 'header': [1, 2, 3, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    [{ 'color': [] }, { 'background': [] }],
+                    [{ 'align': [] }],
+                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                    [{ 'indent': '-1'}, { 'indent': '+1' }],
+                    ['link', 'image'],
+                    ['clean']
+                ]
+            }
+        });
+
+        window.updateAhaEdgeQuill;
+
+        $('#update-aha-edge-modal').on('shown.bs.modal', function() {
+            if (!window.updateAhaEdgeQuill) {
+                window.updateAhaEdgeQuill = new Quill('#update-aha-edge-content-editor', {
+                    theme: 'snow',
+                    placeholder: 'Enter AHA Edge content...',
+                    modules: {
+                        toolbar: [
+                            [{ 'header': [1, 2, 3, false] }],
+                            ['bold', 'italic', 'underline', 'strike'],
+                            [{ 'color': [] }, { 'background': [] }],
+                            [{ 'align': [] }],
+                            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                            [{ 'indent': '-1'}, { 'indent': '+1' }],
+                            ['link', 'image'],
+                            ['clean']
+                        ]
+                    }
+                });
+            }
+        });
+
         var blogContentQuill = new Quill('#website-blog-content-editor', {
             theme: 'snow',
             placeholder: 'Enter blog content...',
@@ -340,6 +420,10 @@
                 view: '.notices-content-view-data'
             },
             {
+                nav: '.nav-latest-news-content',
+                view: '.latest-news-view-data'
+            },
+            {
                 nav: '.nav-courses-content',
                 view: '.courses-content-view-data'
             },
@@ -358,6 +442,18 @@
             {
                 nav: '.nav-testimonials-content',
                 view: '.testimonials-content-view-data'
+            },
+            {
+                nav: '.nav-career-path-content',
+                view: '.career-path-content-view-data'
+            },
+            {
+                nav: '.nav-admin-info',
+                view: '.admin-info-view-data'
+            },
+            {
+                nav: '.nav-aha-edge-content',
+                view: '.aha-edge-content-view-data'
             },
             {
                 nav: '.nav-blogs-content',
@@ -496,6 +592,18 @@
                 view: '.nav-new-old-students-old-download-view'
             },
             {
+                nav: '.nav-old-departments',
+                view: '.nav-old-departments-view'
+            },
+            {
+                nav: '.nav-old-courses',
+                view: '.nav-old-courses-view'
+            },
+            {
+                nav: '.nav-old-subjects',
+                view: '.nav-old-subjects-view'
+            },
+            {
                 nav: '.nav-institute-admission-pending',
                 view: '.nav-institute-admission-pending-view'
             },
@@ -566,6 +674,10 @@
             {
                 nav: '.nav-admin-renewal-management',
                 view: '.admin-renewal-management-view-data'
+            },
+            {
+                nav: '.nav-admin-renewal-certificates',
+                view: '.admin-renewal-certificates-view-data'
             },
             {
                 nav: '.nav-admin-institute-admit-card',
@@ -1629,17 +1741,14 @@
                             <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
                                 <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-
-                            `);
-                        fetchBlogsContent();
-                        $('#blogs-content-view-data-form')[0].reset();
-                        blogContentQuill.root.innerHTML = '';
-                    }
-
-                },
-                error: function(xhr, status, error) {
-                    let errors = xhr.responseJSON.errors;
+                            </div>                     `);                     fetchBlogsContent();
+                          $('#blogs-content-view-data-form')[0].reset();
+                          blogContentQuill.root.innerHTML = '';
+                      }
+  
+                  },
+                  error: function(xhr, status, error) {
+                      let errors = xhr.responseJSON.errors;
                     let errorMessages = '';
                     for (var key in errors) {
                         if (errors.hasOwnProperty(key)) {
@@ -1933,6 +2042,180 @@
             }).fail(() => alert('An error occurred while fetching data.'));
         }
 
+        // ── LATEST NEWS CRUD ──
+        $('#latest-news-view-data-form').on('submit', function(e) {
+            e.preventDefault();
+            const $form = $(this);
+            const content = $form.find('#news-content').val();
+            const newUntilRaw = $form.find('#news-new-until').val().trim();
+            if (content == '') {
+                $form.find('.latest-news-view-data-form-result').html(`<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-exclamation-triangle me-3"></i><strong>Notification content is required!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`);
+                return;
+            }
+            // Convert date to ISO format before submitting (like notices does)
+            if (newUntilRaw) {
+                const ddmmyyyy = /^(\d{2})\/(\d{2})\/(\d{4})$/;
+                const iso = /^(\d{4})-(\d{2})-(\d{2})$/;
+                const m = newUntilRaw.match(ddmmyyyy);
+                const i = newUntilRaw.match(iso);
+                if (!m && !i) {
+                    $form.find('.latest-news-view-data-form-result').html(`<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-exclamation-triangle me-3"></i><strong>Date must be in dd/mm/yyyy or YYYY-MM-DD format!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`);
+                    return;
+                }
+                if (m) {
+                    // Override the field value with ISO format so the server can validate it as a date
+                    $form.find('#news-new-until').val(m[3] + '-' + m[2] + '-' + m[1]);
+                }
+            }
+            $.ajax({
+                url: "{{ route('add-latest-news') }}",
+                method: 'POST',
+                data: $form.serialize(),
+                success: function(response) {
+                    if (response.status == 200) {
+                        $form.find('.latest-news-view-data-form-result').html(`<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`);
+                        fetchLatestNewsContent();
+                        $form[0].reset();
+                    }
+                },
+                error: function(xhr) {
+                    let msg = 'An error occurred.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    else if (xhr.responseJSON && xhr.responseJSON.errors) msg = Object.values(xhr.responseJSON.errors).flat().join('<br>');
+                    $form.find('.latest-news-view-data-form-result').html(`<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><strong>${msg}</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`);
+                }
+            });
+        });
+
+        function fetchLatestNewsContent() {
+            $.get('{{ route("fetch-latest-news") }}', (response) => {
+                const content = response.length ?
+                    response.map((item, index) => {
+                        const today = new Date(); today.setHours(0, 0, 0, 0);
+                        const dateStr = item.new_until ? item.new_until.split('T')[0] : null;
+                        const newUntil = dateStr ? new Date(dateStr.replace(/-/g, '/')) : null;
+                        const showBadge = newUntil && newUntil >= today;
+                        const badgeHtml = showBadge ? '<span class="badge bg-danger ms-2" style="font-size:0.6rem;">NEW</span>' : '';
+                        const newUntilDisplay = dateStr ? dateStr.split('-').reverse().join('/') : '&mdash;';
+                        const statusHtml = item.is_active ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>';
+                        const deleteUrl = '{{ route("delete-latest-news", ":id") }}'.replace(':id', item.id);
+                        return `<tr>
+                            <th scope="row" class="text-center fze">${index + 1}</th>                             <td class="fze">${badgeHtml}${item.news_content}</td>
+                            <td class="text-center fze">${newUntilDisplay}</td>
+                            <td class="text-center fze">${statusHtml}</td>
+                            <td class="text-center fze">                                 <button class="btn btn-info shadow-none border-0 fze me-1 update-latest-news-btn" data-id="${item.id}" data-content="${item.news_content.replace(/"/g, '&quot;')}" data-new-until="${item.new_until ? item.new_until.split('T')[0] : ''}" data-active="${item.is_active}"><i class="fa-solid fa-pen-to-square"></i></button>
+                                <form action="${deleteUrl}" method="POST" class="latest-news-delete d-inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-danger shadow-none border-0 fze" type="submit"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>`;
+                    }).join('') :
+                    '<tr><td colspan="5" class="text-center fze text-muted py-3">No notifications found.</td></tr>';
+                $('#latest-news-view-data-table tbody').html(content);
+            }).fail(() => alert('An error occurred while fetching data.'));
+        }
+
+        // Delete latest news via AJAX
+        $(document).on('submit', '.latest-news-delete', function(e) {
+            e.preventDefault();
+            if (!confirm('Delete this notification?')) return;
+            const form = $(this);
+            $.ajax({
+                url: form.attr('action'),
+                method: 'POST',
+                data: form.serialize(),
+                success: function(response) {
+                    if (response.status == 200) {
+                        fetchLatestNewsContent();
+                    }
+                },
+                error: function() { alert('Failed to delete notification.'); }
+            });
+        });
+
+        // Open update modal and populate fields
+        $(document).on('click', '.update-latest-news-btn', function() {
+            const btn = $(this);
+            const id = btn.data('id');
+            const content = btn.data('content');
+            const newUntil = btn.data('new-until');  // YYYY-MM-DD from server
+            const isActive = btn.data('active');
+
+            $('#update-news-id').val(id);
+            $('#update-news-content').val(content);
+            $('#update-news-is-active').val(isActive ? '1' : '0');
+
+            // Convert YYYY-MM-DD to dd/mm/yyyy for the datepicker
+            if (newUntil) {
+                const parts = newUntil.split('-');
+                $('#update-news-new-until').val(parts[2] + '/' + parts[1] + '/' + parts[0]);
+            } else {
+                $('#update-news-new-until').val('');
+            }
+
+            $('#update-latest-news-modal-form').find('.update-latest-news-modal-result').html('');
+            $('#update-latest-news-modal').modal('show');
+        });
+
+        // Update latest news submit
+        $(document).on('submit', '#update-latest-news-modal-form', function(e) {
+            e.preventDefault();
+            const $form = $(this);
+            const id = $('#update-news-id').val();
+            const content = $('#update-news-content').val();
+            const dateRaw = $('#update-news-new-until').val().trim();
+            const isActive = $('#update-news-is-active').val();
+
+            if (content == '') {
+                $form.find('.update-latest-news-modal-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-exclamation-triangle me-3"></i><strong>Notification content is required!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                return;
+            }
+
+            // Convert dd/mm/yyyy to YYYY-MM-DD for server
+            let dateVal = '';
+            if (dateRaw) {
+                const m = dateRaw.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+                const i = dateRaw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                if (m) {
+                    dateVal = m[3] + '-' + m[2] + '-' + m[1];
+                } else if (i) {
+                    dateVal = dateRaw;
+                } else {
+                    $form.find('.update-latest-news-modal-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-exclamation-triangle me-3"></i><strong>Date must be in dd/mm/yyyy or YYYY-MM-DD format!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    return;
+                }
+            }
+
+            $.ajax({
+                url: '{{ route("update-latest-news", "") }}/' + id,
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    'update-news-content': content,
+                    'update-news-new-until': dateVal,
+                    'update-news-is-active': isActive
+                },
+                success: function(response) {
+                    if (response.status == 200) {
+                        $form.find('.update-latest-news-modal-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-emoji-smile me-3"></i><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        fetchLatestNewsContent();
+                        setTimeout(function() {
+                            $('#update-latest-news-modal').modal('hide');
+                            $form[0].reset();
+                        }, 1500);
+                    }
+                },
+                error: function(xhr) {
+                    let msg = 'An error occurred.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    else if (xhr.responseJSON && xhr.responseJSON.errors) msg = Object.values(xhr.responseJSON.errors).flat().join('<br>');
+                    $form.find('.update-latest-news-modal-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><strong>' + msg + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                }
+            });
+        });
+
         function fetchBlogsContent() {
             $.get('{{ route("fetch-blog-content") }}', (response) => {
                 const content = response.length ?
@@ -1973,14 +2256,16 @@
                     'students': 'Students',
                     'placements': 'Placements',
                     'members': 'Members',
-                    'study_centers': 'Study Centers'
+                    'study_centers': 'Study Centers',
+                    'unique_visitors': 'Unique Visitors'
                 };
                 const iconMap = {
                     'courses': 'bi-book-open-reader',
                     'students': 'bi-person-fill',
                     'placements': 'bi-award',
                     'members': 'bi-people-fill',
-                    'study_centers': 'bi-building'
+                    'study_centers': 'bi-building',
+                    'unique_visitors': 'bi-eye-fill'
                 };
                 const content = response.length ?
                     response.map((item) => {
@@ -2023,6 +2308,9 @@
             fetchPlacementPartnerContent();
             fetchMemberContent();
             fetchBlogsContent();
+            fetchCareerPathsContent();
+            fetchAhaEdgeContent();
+            fetchLatestNewsContent();
             fetchLandingStatistics();
         }, 1000);
 
@@ -3345,15 +3633,13 @@
         window.loadAdminInstPending = function() {
             const institute = $('#admin-inst-pending-filter').val();
             const session = $('#admin-inst-pending-session').val();
-            const batch = $('#admin-inst-pending-batch').val();
             const search = $('#admin-inst-pending-search').val();
             
             $.get('{{ route("admin-institute-admissions") }}', { 
                 institute: institute, 
                 search: search, 
                 status: 'pending',
-                session: session,
-                batch: batch
+                session: session
             }, function(data) {
                 if (!data.length) { 
                     $('#admin-inst-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); 
@@ -3383,17 +3669,20 @@
         };
 
         window.loadAdminInstApproved = function() {
+            loadAdmissionApprovedMonths();
             const institute = $('#admin-inst-approved-filter').val();
             const session = $('#admin-inst-approved-session').val();
             const batch = $('#admin-inst-approved-batch').val();
             const search = $('#admin-inst-approved-search').val();
+            const month = $('#admin-inst-approved-month-filter').val();
             
             $.get('{{ route("admin-institute-admissions") }}', { 
                 institute: institute, 
                 search: search, 
                 status: 'approved',
                 session: session,
-                batch: batch
+                batch: batch,
+                month: month
             }, function(data) {
                 if (!data.length) { $('#admin-inst-approved-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No approved applications.</td></tr>'); return; }
                 let html = '';
@@ -3439,8 +3728,8 @@ html += '<button class="btn btn-sm btn-info fze view-inst-approved-btn" data-app
             }).fail(function() { $('#admin-inst-rejected-tbody').html('<tr><td colspan="7" class="text-center text-danger fze">Failed to load.</td></tr>'); });
         }
 
-$('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-batch, #admin-inst-pending-search').on('input change', window.loadAdminInstPending);
-        $('#admin-inst-approved-filter, #admin-inst-approved-session, #admin-inst-approved-batch, #admin-inst-approved-search').on('input change', window.loadAdminInstApproved);
+$('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-search').on('input change', window.loadAdminInstPending);
+        $('#admin-inst-approved-filter, #admin-inst-approved-session, #admin-inst-approved-batch, #admin-inst-approved-search, #admin-inst-approved-month-filter').on('input change', window.loadAdminInstApproved);
         $('#admin-inst-rejected-filter, #admin-inst-rejected-search').on('input change', window.loadAdminInstRejected);
 
         // View Institute Pending Student Details
@@ -3881,10 +4170,12 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             let departmentName = $(this).closest('tr').find('td').eq(0).text();
             let departmentDes = $(this).closest('tr').find('td').eq(1).text();
             let id = $(this).data('id');
+            let isVisible = $(this).data('visible');
 
             $(document).find('#edit-department-form #department-name').val(departmentName);
             $(document).find('#edit-department-form #department-description').val(departmentDes);
             $(document).find('#edit-department-form #id').val(id);
+            $(document).find('#edit-department-form #department-is-visible').prop('checked', isVisible == 1);
         });
 
         $(this).on('submit', '#edit-department-form', function(e) {
@@ -3896,14 +4187,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 data: $(this).serialize(),
                 success: function(response) {
                     if (response.status == 200) {
-                        $('#edit-department-form .view-result-edit-department').html(`
-
-                            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
-                                <strong>${response.message}</strong>
-                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-
-                            `);
+                        $('#edit-department').modal('hide');
                         form.trigger('reset');
                         fetchDepartmentList();
                     }
@@ -4486,7 +4770,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
                 // Footer
                 '<div style="background:#7a0202;color:#fff;text-align:center;padding:8px;font-size:11px;margin-top:20px;">' +
-                  'Globe Allied Healthcare Skill Council &bull; Ground Floor, 4 Debinibas Road, Dumdum, Kolkata-700074' +
+                  'Globe Allied Healthcare Skill Council &bull; Ground Floor, 4 Debinibas Road, Dumdum, Kolkata-700074<br>' +
+                  '<span style="font-weight:600;color:#fbd13a;">Developed &amp; Designed by <a href="https://digityxindiaa.in/" target="_blank" style="color:#fbd13a;font-weight:700;">DIGITYX</a></span>' +
                 '</div>'
             );
 
@@ -5704,6 +5989,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         $(this).on('submit', '#controller-signature', function(e) {
             e.preventDefault();
             let form = $(this);
+            let btn = form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
             $.ajax({
                 url: "{{ route('add-signature') }}",
                 method: 'POST',
@@ -5719,9 +6006,51 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                         `);
+                        // Update helper text on the form fields
+                        if (response.data) {
+                            var sign = response.data;
+                            var fields = [
+                                'examination_controller',
+                                'prepared_by',
+                                'checked_by',
+                                'verified_by',
+                                'director_academics',
+                                'stamp_pic'
+                            ];
+                            fields.forEach(function(f) {
+                                var inputName = f.replace(/_/g, '-');
+                                var input = form.find('input[name="' + inputName + '"]');
+                                var parent = input.closest('.mb-3');
+                                parent.find('small').remove();
+                                if (sign[f]) {
+                                    parent.append('<small class="text-success fze mt-1 d-block"><i class="bi bi-check-circle-fill me-1"></i>Already uploaded</small>');
+                                } else {
+                                    parent.append('<small class="text-muted fze mt-1 d-block"><i class="bi bi-dash-circle me-1"></i>Not uploaded yet</small>');
+                                }
+                            });
+                            // Rebuild the sign data table below
+                            var baseUrl = '{{ url('storage') }}';
+                            var tableBody = $('.nav-add-sign-view .table tbody');
+                            if (tableBody.length) {
+                                tableBody.empty();
+                                var tr = $('<tr>');
+                                fields.forEach(function(f) {
+                                    var td = $('<td class="text-center">');
+                                    if (sign[f]) {
+                                        var imgH = f === 'stamp_pic' ? 60 : 45;
+                                        td.html('<a href="' + baseUrl + '/' + sign[f] + '" target="_blank"><img src="' + baseUrl + '/' + sign[f] + '" alt="' + f + '" style="height:' + imgH + 'px;max-width:120px;"></a>');
+                                    } else {
+                                        td.html('<span class="text-muted main-font fze">Not uploaded</span>');
+                                    }
+                                    tr.append(td);
+                                });
+                                tableBody.append(tr);
+                            }
+                        }
+                        // Auto-dismiss success alert after 4 seconds
                         setTimeout(function() {
-                            window.location.reload();
-                        }, 1200);
+                            form.find('.alert').alert('close');
+                        }, 4000);
                     }
                 },
                 error: function(xhr) {
@@ -5739,6 +6068,9 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                     `);
+                },
+                complete: function() {
+                    btn.prop('disabled', false).html('Submit');
                 }
             });
         });
@@ -6362,10 +6694,9 @@ const rows = r.data.map((item, i) => {
                         return `
                             <tr>
                                 <td class="text-center fze">${i + 1}</td>            <td class="text-capitalize fze">${occupiedCap(item.department)}</td>
-            <td class="text-capitalize fze">${occupiedCap(item.course)}</td>
-            <td class="text-center fze">${item.session}</td>
-            <td class="text-center fze">${item.year || '-'}</td>
-            <td class="text-center fze">${item.month}</td>
+            <td class="text-capitalize fze">${occupiedCap(item.course)}</td>                        <td class="text-capitalize fze">${occupiedCap(item.session)}</td>
+                        <td class="text-center fze">${item.year || '-'}</td>
+                        <td class="text-capitalize fze">${occupiedCap(item.month)}</td>
                                 <td class="text-center fze fw-bold">${item.total_seats}</td>
                                 <td class="text-center fze">${item.occupied}</td>
                                 <td class="text-center fze fw-bold ${item.is_full ? 'text-danger' : 'text-success'}">${item.available}</td>
@@ -6432,61 +6763,6 @@ const rows = r.data.map((item, i) => {
         // DATESHEET JS
         // ===================================================================
 
-        // Auto-load all saved datesheets when Datesheet section opens
-        function dsLoadAllRecords() {
-            $.get("{{ route('datesheet-fetch') }}", { all: true }, function(r) {
-                if (r.status !== 200 || !r.datesheet || !r.datesheet.length) {
-                    $('#ds-saved-tbody').html('<tr><td colspan="14" class="text-center fze text-muted py-3">No saved datesheets.</td></tr>');
-                    return;
-                }
-                // Group records by unique datesheet combination
-                let groups = {};
-                r.datesheet.forEach(function(row) {
-                    var key = row.department + '|' + row.course + '|' + row.session + '|' + (row.batch || '') + '|' + row.exam_held + '|' + (row.year || '') + '|' + (row.semester || '');
-                    if (!groups[key]) {
-                        groups[key] = { dept: row.department, course: row.course, session: row.session, batch: row.batch, exam_held: row.exam_held, year: row.year, semester: row.semester, items: [] };
-                    }
-                    groups[key].items.push(row);
-                });
-                let rows = '';
-                var globalIndex = 0;
-                Object.keys(groups).forEach(function(key) {
-                    var g = groups[key];
-                    var yearSem = (g.year ? g.year : '') + (g.semester ? ' - Sem ' + g.semester : '');
-                    g.items.forEach(function(row, idx) {
-                        globalIndex++;
-                        var downloadBtn = '';
-                        if (idx === 0) {
-                            downloadBtn = '<button class="btn btn-sm shadow-none fze me-1 ds-download-group-btn" style="background-color:#F59B29;color:white;" title="Download Datesheet PDF" data-department="' + escapeHtml(g.dept) + '" data-course="' + escapeHtml(g.course) + '" data-session="' + escapeHtml(g.session) + '" data-batch="' + escapeHtml(g.batch || '') + '" data-exam-held="' + escapeHtml(g.exam_held) + '" data-year="' + (g.year || '') + '" data-semester="' + (g.semester || '') + '"><i class="bi bi-download"></i></button>';
-                        }
-                    rows += '<tr>' +
-                        '<td class="fze main-font text-center">' + globalIndex + '</td>' +
-                        '<td class="fze main-font">' + row.department + '</td>' +
-                        '<td class="fze main-font">' + row.course + '</td>' +
-                        '<td class="fze main-font">' + (yearSem || '—') + '</td>' +
-                        '<td class="fze main-font">' + row.session + '</td>' +
-                        '<td class="fze main-font">' + (row.batch || '—') + '</td>' +
-                        '<td class="fze main-font text-center">' + row.exam_held + '</td>' +
-                        '<td class="fze main-font text-capitalize">' + row.subject_name + '</td>' +
-                        '<td class="fze main-font text-center">' + dsFmtDate(row.exam_date) + '</td>' +
-                        '<td class="fze main-font text-center">' + dsFmtTime(row.start_time) + '</td>' +
-                        '<td class="fze main-font text-center">' + dsFmtTime(row.end_time) + '</td>' +
-                        '<td class="fze main-font text-center">' + (row.max_hours || '—') + '</td>' +
-                        '<td class="text-center" style="white-space:nowrap;">' +
-                            downloadBtn +
-                            '<button class="btn btn-sm btn-primary shadow-none fze me-1 ds-edit-btn" data-id="' + row.id + '" data-subject="' + row.subject_name + '" data-exam-held="' + row.exam_held + '" data-date="' + (row.exam_date || '') + '" data-start="' + (row.start_time || '') + '" data-end="' + (row.end_time || '') + '" data-hours="' + (row.max_hours || '') + '" title="Edit"><i class="bi bi-pencil"></i></button>' +
-                            '<button class="btn btn-sm btn-danger shadow-none fze ds-delete-btn" data-id="' + row.id + '" title="Delete"><i class="bi bi-trash"></i></button>' +
-                        '</td></tr>';
-                        }); // end g.items.forEach
-                    }); // end Object.keys forEach
-                    $('#ds-saved-tbody').html(rows);
-            }).fail(function() {
-                $('#ds-saved-tbody').html('<tr><td colspan="14" class="text-center fze text-danger py-3">Failed to load datesheets.</td></tr>');
-            });
-        }
-
-        $(document).on('click', '.nav-academics-datesheet', function() { $('#ds-view-section').hide(); $('#ds-filter-msg').html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-info-circle me-2"></i>Select a department to begin.</div>'); });
-
         function dsFormatToMMYYYY(dateStr) {
             if (!dateStr) return '';
             const d = new Date(dateStr);
@@ -6510,40 +6786,14 @@ const rows = r.data.map((item, i) => {
             var batch = btn.data('batch');
             var examHeld = btn.data('exam-held');
             if (!dept || !course || !session || !examHeld) {
-                alert('Incomplete datesheet data. Cannot download.');
+                alert('Incomplete datesheet data.');
                 return;
             }
-            var origHtml = btn.html();
-            // Show spinner immediately — PDF generation is happening server-side
-            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Generating...');
-            // Fetch the PDF first — waits for full server-side generation before opening new tab
             var params = $.param({
-                department: dept,
-                course: course,
-                year: year,
-                semester: semester,
-                session: session,
-                batch: batch,
-                exam_held: examHeld
+                department: dept, course: course, year: year,
+                semester: semester, session: session, batch: batch, exam_held: examHeld
             });
-            fetch('{{ route("datesheet-pdf") }}?' + params)
-                .then(function(res) {
-                    if (!res.ok) throw new Error('Server error');
-                    return res.blob();
-                })
-                .then(function(blob) {
-                    var url = URL.createObjectURL(blob);
-                    var win = window.open(url, '_blank');
-                    setTimeout(function() { URL.revokeObjectURL(url); }, 5000);
-                    if (!win || win.closed) {
-                        alert('Popup blocked! Please allow popups for this site.');
-                    }
-                    btn.prop('disabled', false).html(origHtml);
-                })
-                .catch(function() {
-                    alert('Failed to generate PDF.');
-                    btn.prop('disabled', false).html(origHtml);
-                });
+            window.open('{{ route("datesheet-pdf") }}?' + params, '_blank');
         });
 function dsFormatDisplay(dateStr) {
             if (!dateStr) return '--';
@@ -6567,7 +6817,11 @@ function dsFormatDisplay(dateStr) {
         function dsResetFrom(step) {
             if (step <= 1) $('#ds-course').html('<option value="">Choose Course</option>');
             if (step <= 2) $('#ds-year-sem').html('<option value="">Choose Year / Sem</option>').prop('disabled', true);
-            if (step <= 3) { $('#ds-batch').html('<option value="">Choose Batch</option>'); $('#ds-exam-held').val(''); }
+            if (step <= 3) {
+                $('#ds-batch').html('<option value="">Choose Batch</option>');
+                $('#ds-cal-year').html('<option value="">Choose Year</option>').prop('disabled', true);
+                $('#ds-exam-held').val('');
+            }
             if (step <= 4) { $('#ds-entry-section, #ds-view-section').hide(); $('#ds-filter-msg').html(''); }
         }
 
@@ -6581,6 +6835,7 @@ function dsFormatDisplay(dateStr) {
                 data: { _token: '{{ csrf_token() }}', department: dept },
                 success: function(r) {
                     if (r.status === 200 && r.course && r.course.length) {
+                        $('#ds-course').prop('disabled', false);
                         $.each(r.course, function(_, c) {
                             $('#ds-course').append($('<option>', { value: c.academic_course_name, text: c.academic_course_name }));
                         });
@@ -6609,6 +6864,7 @@ function dsFormatDisplay(dateStr) {
                                 'data-year': opt.year || '', 'data-sem': opt.semester || ''
                             }));
                         });
+
                     } else {
                         $('#ds-filter-msg').html('<div class="alert alert-warning fze py-2 mb-0"><i class="bi bi-exclamation-triangle me-2"></i>No syllabus found for this course. Please add syllabus first.</div>');
                     }
@@ -6617,16 +6873,34 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
-        // Step 3 — Year/Sem + Session → batches
+        // Step 3 — Year/Sem + Session → Year dropdown + batches
         $(document).on('change', '#ds-year-sem, #ds-session', function() {
             const course = $('#ds-course').val(), session = $('#ds-session').val(), yearSem = $('#ds-year-sem').val();
             dsResetFrom(3);
             if (!course || !session || !yearSem) return;
+
+            // Populate year dropdown from session (e.g., "2025-2026" or "2025-26" → "2025", "2026")
+            $('#ds-cal-year').prop('disabled', false);
+            const yearParts = session.split('-').filter(Boolean);
+            $.each(yearParts, function(_, y) {
+                let yr = String(y).trim();
+                // Support both full (2026) and abbreviated (26) year formats
+                if (/^\d{2}$/.test(yr)) yr = '20' + yr;
+                if (/^\d{4}$/.test(yr)) {
+                    $('#ds-cal-year').append($('<option>', { value: yr, text: yr }));
+                }
+            });
+
+            const dept = $('#ds-department').val();
+            const sel = $('#ds-year-sem option:selected');
             $.ajax({
                 url: "{{ route('academics-get-batches') }}", method: 'GET',
-                data: { course: course, session: session },
+                data: { course: course, session: session, department: dept, year: sel.data('year') || '', semester: sel.data('sem') || '' },
                 success: function(r) {
-                    if (r.success && r.batches && r.batches.length) {
+                    if (r.all_used) {
+                        $('#ds-batch').prop('disabled', true).html('<option value="">All batch added</option>');
+                    } else if (r.success && r.batches && r.batches.length) {
+                        $('#ds-batch').prop('disabled', false);
                         $.each(r.batches, function(_, b) { $('#ds-batch').append($('<option>', { value: b, text: b })); });
                     } else {
                         $('#ds-filter-msg').html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-info-circle me-2"></i>No batches found. Please configure batches first.</div>');
@@ -6636,19 +6910,19 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
-        // Step 4 — Batch + Exam Held → load subjects
-        $(document).on('change', '#ds-batch, #ds-exam-held', function() { dsAutoLoadSubjects(); });
+        // Step 4 — Batch + Year + Exam Held → load subjects
+        $(document).on('change', '#ds-batch, #ds-cal-year, #ds-exam-held', function() { dsAutoLoadSubjects(); });
 
         function dsAutoLoadSubjects() {
             const dept = $('#ds-department').val(), course = $('#ds-course').val(),
                   yearSem = $('#ds-year-sem').val(), session = $('#ds-session').val(),
-                  batch = $('#ds-batch').val(), examHeld = $('#ds-exam-held').val();
-            if (!dept || !course || !yearSem || !session || !batch || !examHeld) { $('#ds-entry-section, #ds-view-section').hide(); return; }
+                  batch = $('#ds-batch').val(), calYear = $('#ds-cal-year').val(), examHeld = $('#ds-exam-held').val();
+            if (!dept || !course || !yearSem || !session || !batch || !calYear || !examHeld) { $('#ds-entry-section, #ds-view-section').hide(); return; }
             const sel = $('#ds-year-sem option:selected');
-            dsLoadSubjects(dept, course, sel.data('year') || '', sel.data('sem') || '', session, batch, examHeld);
+            dsLoadSubjects(dept, course, sel.data('year') || '', sel.data('sem') || '', session, batch, calYear, examHeld);
         }
 
-        function dsLoadSubjects(dept, course, year, semester, session, batch, examHeld) {
+        function dsLoadSubjects(dept, course, year, semester, session, batch, calYear, examHeld) {
             $('#ds-filter-msg').html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-hourglass-split me-2"></i>Loading subjects...</div>');
             $('#ds-entry-section, #ds-view-section').hide();
             const sp = { _token: '{{ csrf_token() }}', department: dept, course: course };
@@ -6665,24 +6939,26 @@ function dsFormatDisplay(dateStr) {
                     const fp = { department: dept, course: course, session: session, exam_held: dsFormatToMMYYYY(examHeld) };
                     if (year)     fp.year     = year;
                     if (semester) fp.semester = semester;
+                    if (calYear)  fp.cal_year = calYear;
+                    if (batch)    fp.batch    = batch;
                     $.get("{{ route('datesheet-fetch') }}", fp, function(saved) {
                         const sm = {};
                         if (saved.status === 200 && saved.datesheet) saved.datesheet.forEach(function(row) { sm[row.subject_name] = row; });
-                        dsBuildEntryTable(r.subjects, sm, dept, course, year, semester, session, batch, examHeld);
-                    }).fail(function() { dsBuildEntryTable(r.subjects, {}, dept, course, year, semester, session, batch, examHeld); });
+                        dsBuildEntryTable(r.subjects, sm, dept, course, year, semester, session, batch, calYear, examHeld);
+                    }).fail(function() { dsBuildEntryTable(r.subjects, {}, dept, course, year, semester, session, batch, calYear, examHeld); });
                 },
                 error: function() { $('#ds-filter-msg').html('<div class="alert alert-danger fze py-2 mb-0"><i class="bi bi-exclamation-circle me-2"></i>Failed to load subjects.</div>'); }
             });
         }
 
-        function dsBuildEntryTable(subjects, savedMap, dept, course, year, semester, session, batch, examHeld) {
+        function dsBuildEntryTable(subjects, savedMap, dept, course, year, semester, session, batch, calYear, examHeld) {
             const ysLabel = $('#ds-year-sem option:selected').text();
-            $('#ds-entry-label').text(dept + ' › ' + course + ' › ' + ysLabel + ' › ' + session + ' › ' + batch + ' › ' + dsFormatDisplay(examHeld));
+            $('#ds-entry-label').text(dept + ' › ' + course + ' › ' + ysLabel + ' › ' + session + ' › ' + batch + ' › ' + calYear + ' › ' + dsFormatDisplay(examHeld));
             const tbody = document.getElementById('ds-entry-tbody');
             tbody.innerHTML = '';
             subjects.forEach(function(sub, i) {
                 const saved = savedMap[sub.subject_name] || {};
-                const ys    = [sub.year, sub.semester ? 'Sem ' + sub.semester : ''].filter(Boolean).join(' / ') || '—';
+                const ys    = [sub.year, sub.semester ? 'Sem ' + sub.semester : ''].filter(Boolean).join(' / ') || 'Final';
                 let dateVal = '';
                 if (saved.exam_date) {
                     if (/^\d{4}-\d{2}-\d{2}$/.test(saved.exam_date)) dateVal = saved.exam_date;
@@ -6690,7 +6966,6 @@ function dsFormatDisplay(dateStr) {
                 }
                 const startVal = saved.start_time ? saved.start_time.substring(0,5) : '';
                 const endVal   = saved.end_time   ? saved.end_time.substring(0,5)   : '';
-                const hoursVal = (saved.max_hours && !isNaN(saved.max_hours)) ? saved.max_hours : '';
                 const row = document.createElement('tr');
                 row.innerHTML =
                     '<td class="text-center fze py-2 align-middle">' + (i+1) + '</td>' +
@@ -6699,29 +6974,56 @@ function dsFormatDisplay(dateStr) {
                     '<td class="fze py-2"><input type="date" class="form-control form-control-sm ds-exam-date shadow-none fze main-font"></td>' +
                     '<td class="fze py-2"><input type="time" class="form-control form-control-sm ds-start-time shadow-none fze main-font"></td>' +
                     '<td class="fze py-2"><input type="time" class="form-control form-control-sm ds-end-time shadow-none fze main-font"></td>' +
-                    '<td class="text-center fze py-2"><input type="number" class="form-control form-control-sm ds-max-hours shadow-none fze main-font text-center" min="1" max="24" step="0.5"></td>';
+                    '<td class="text-center fze py-2 align-middle fw-semibold ds-calc-hours"><span class="ds-calc-hours-text">—</span><input type="hidden" class="ds-max-hours" value=""></td>';
                 if (dateVal)  row.querySelector('.ds-exam-date').value  = dateVal;
                 if (startVal) row.querySelector('.ds-start-time').value = startVal;
                 if (endVal)   row.querySelector('.ds-end-time').value   = endVal;
-                if (hoursVal) row.querySelector('.ds-max-hours').value  = hoursVal;
+                // Attach direct event listeners for max hours calculation
+                row.querySelector('.ds-start-time').addEventListener('input', function() { dsCalcMaxHours(row); });
+                row.querySelector('.ds-end-time').addEventListener('input', function() { dsCalcMaxHours(row); });
+                // Trigger hours calc on load
+                if (startVal && endVal) {
+                    dsCalcMaxHours(row);
+                }
                 tbody.appendChild(row);
-                // Auto-calculate max hours when start or end time changes
-                row.querySelector('.ds-start-time').addEventListener('change', function() { dsCalcMaxHours(row); });
-                row.querySelector('.ds-end-time').addEventListener('change', function() { dsCalcMaxHours(row); });
             });
             $('#ds-entry-section').show();
             document.getElementById('ds-entry-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Calculate max hours from start/end time inputs (direct DOM version)
+        function dsCalcMaxHours(row) {
+            var startInput = row.querySelector('.ds-start-time');
+            var endInput = row.querySelector('.ds-end-time');
+            var hoursText = row.querySelector('.ds-calc-hours-text');
+            var hoursInput = row.querySelector('.ds-max-hours');
+            if (startInput && endInput && startInput.value && endInput.value) {
+                var sp = startInput.value.split(':');
+                var ep = endInput.value.split(':');
+                var diff = ((parseInt(ep[0],10)||0)*60 + (parseInt(ep[1],10)||0)) - ((parseInt(sp[0],10)||0)*60 + (parseInt(sp[1],10)||0));
+                if (diff >= 0) {
+                    var hrs = (diff / 60).toFixed(1);
+                    if (hoursText) hoursText.textContent = hrs + ' hrs';
+                    if (hoursInput) hoursInput.value = hrs;
+                } else {
+                    if (hoursText) hoursText.textContent = '—';
+                    if (hoursInput) hoursInput.value = '';
+                }
+            } else {
+                if (hoursText) hoursText.textContent = '—';
+                if (hoursInput) hoursInput.value = '';
+            }
         }
 
         // Save Datesheet
         $(document).on('click', '#ds-save-btn', function() {
             const dept = $('#ds-department').val(), course = $('#ds-course').val(),
                   yearSem = $('#ds-year-sem').val(), session = $('#ds-session').val(),
-                  batch = $('#ds-batch').val(), examHeld = $('#ds-exam-held').val();
+                  batch = $('#ds-batch').val(), calYear = $('#ds-cal-year').val(), examHeld = $('#ds-exam-held').val();
             const sel = $('#ds-year-sem option:selected');
             const year = sel.data('year') || '', semester = sel.data('sem') || '';
 
-            if (!dept || !course || !yearSem || !session || !batch || !examHeld) {
+            if (!dept || !course || !yearSem || !session || !batch || !calYear || !examHeld) {
                 $('#ds-save-msg').html('<div class="alert alert-warning fze py-2 mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Please fill all filter fields.</div>');
                 return;
             }
@@ -6729,12 +7031,19 @@ function dsFormatDisplay(dateStr) {
             let valid = true;
             $('#ds-entry-tbody tr').each(function() {
                 const date = $(this).find('.ds-exam-date').val(), start = $(this).find('.ds-start-time').val(),
-                      end  = $(this).find('.ds-end-time').val(),  hours = $(this).find('.ds-max-hours').val();
-                if (!date || !start || !end || !hours) {
+                      end  = $(this).find('.ds-end-time').val();
+                if (!date || !start || !end) {
                     valid = false; $(this).css('background-color', '#ffe0e0');
                 } else {
                     $(this).css('background-color', '');
-                    subjects.push({ subject_name: $(this).find('.ds-subject-name').val(), subject_code: $(this).find('.ds-subject-code').val(), exam_date: date, start_time: start, end_time: end, max_hours: hours });
+                    subjects.push({
+                        subject_name: $(this).find('.ds-subject-name').val(),
+                        subject_code: $(this).find('.ds-subject-code').val(),
+                        exam_date: date,
+                        start_time: start,
+                        end_time: end,
+                        max_hours: $(this).find('.ds-max-hours').val()
+                    });
                 }
             });
             if (!valid) { $('#ds-save-msg').html('<div class="alert alert-danger fze py-2 mb-0"><i class="bi bi-exclamation-circle me-2"></i>All fields are required. Incomplete rows are highlighted.</div>'); return; }
@@ -6747,12 +7056,24 @@ function dsFormatDisplay(dateStr) {
                 url: "{{ route('datesheet-save') }}", method: 'POST', contentType: 'application/json',
                 data: JSON.stringify({ _token: '{{ csrf_token() }}', department: dept, course: course,
                     year: year, semester: semester, session: session, batch: batch,
-                    exam_held: dsFormatToMMYYYY(examHeld), subjects: subjects }),
+                    cal_year: calYear, exam_held: dsFormatToMMYYYY(examHeld), subjects: subjects }),
                 success: function(r) {
                     btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Save Datesheet');
                     if (r.status === 200) {
                         $('#ds-save-msg').html('<div class="alert alert-success fze py-2 mb-0"><i class="bi bi-check-circle me-2"></i>' + (r.message || 'Saved successfully!') + '</div>');
                         setTimeout(function() { $('#ds-save-msg').html(''); }, 3500);
+                        // Reset ALL filter dropdowns and entry form for next entry
+                        $('#ds-entry-tbody').empty();
+                        $('#ds-entry-section').hide();
+                        $('#ds-filter-msg').html('');
+                        $('#ds-department').val('');
+                        $('#ds-course').html('<option value="">Choose Course</option>').prop('disabled', true);
+                        $('#ds-session').val('');
+                        $('#ds-year-sem').html('<option value="">Choose Year / Sem</option>').prop('disabled', true);
+                        $('#ds-batch').html('<option value="">Choose Batch</option>').prop('disabled', true);
+                        $('#ds-cal-year').html('<option value="">Choose Year</option>').prop('disabled', true);
+                        $('#ds-exam-held').val('');
+                        dsLoadAllRecords();
                     }
                 },
                 error: function(xhr) {
@@ -6764,22 +7085,6 @@ function dsFormatDisplay(dateStr) {
         });
 
         // ===================================================================
-        // Auto-calculate max hours when start or end time changes
-        function dsCalcMaxHours(row) {
-            var startInput = row.querySelector('.ds-start-time');
-            var endInput = row.querySelector('.ds-end-time');
-            var hoursInput = row.querySelector('.ds-max-hours');
-            if (startInput && endInput && hoursInput && startInput.value && endInput.value) {
-                var startParts = startInput.value.split(':');
-                var endParts = endInput.value.split(':');
-                var startMin = parseInt(startParts[0]) * 60 + parseInt(startParts[1]);
-                var endMin = parseInt(endParts[0]) * 60 + parseInt(endParts[1]);
-                if (endMin > startMin) {
-                    var diffMin = endMin - startMin;
-                    hoursInput.value = (diffMin / 60).toFixed(1);
-                }
-            }
-        }
 
         // DATESHEET JS - Auto-load all records
         // ===================================================================
@@ -6788,7 +7093,7 @@ function dsFormatDisplay(dateStr) {
         function dsLoadAllRecords() {
             $.get("{{ route('datesheet-fetch') }}", { all: true }, function(r) {
                 if (r.status !== 200 || !r.datesheet || !r.datesheet.length) {
-                    $('#ds-saved-tbody').html('<tr><td colspan="14" class="text-center fze text-muted py-3">No saved datesheets.</td></tr>');
+                    $('#ds-saved-tbody').html('<tr><td colspan="13" class="text-center fze text-muted py-3">No saved datesheets.</td></tr>');
                     return;
                 }
                 // Group records by unique datesheet combination
@@ -6804,53 +7109,53 @@ function dsFormatDisplay(dateStr) {
                 var globalIndex = 0;
                 Object.keys(groups).forEach(function(key) {
                     var g = groups[key];
+                    globalIndex++;
                     var yearSem = (g.year ? g.year : '') + (g.semester ? ' - Sem ' + g.semester : '');
-                    g.items.forEach(function(row, idx) {
-                        globalIndex++;
-                        var downloadBtn = '';
-                        if (idx === 0) {
-                            downloadBtn = '<button class="btn btn-sm shadow-none fze me-1 ds-download-group-btn" style="background-color:#F59B29;color:white;" title="Download Datesheet PDF" data-department="' + escapeHtml(g.dept) + '" data-course="' + escapeHtml(g.course) + '" data-session="' + escapeHtml(g.session) + '" data-batch="' + escapeHtml(g.batch || '') + '" data-exam-held="' + escapeHtml(g.exam_held) + '" data-year="' + (g.year || '') + '" data-semester="' + (g.semester || '') + '"><i class="bi bi-download"></i></button>';
-                        }
+                    if (!yearSem) yearSem = 'Final';
+                    var subjectCount = g.items.length;
+                    // Calculate exam date range
+                    var dates = g.items.map(function(item) { return item.exam_date; }).filter(Boolean).sort();
+                    var dateRange = dates.length > 0 ? dsFmtDate(dates[0]) + (dates.length > 1 ? ' — ' + dsFmtDate(dates[dates.length-1]) : '') : '—';
+                    var downloadBtn = '<button class="btn btn-sm shadow-none fze me-1 ds-download-group-btn" style="background-color:#F59B29;color:white;" title="Download Datesheet PDF" data-department="' + escapeHtml(g.dept) + '" data-course="' + escapeHtml(g.course) + '" data-session="' + escapeHtml(g.session) + '" data-batch="' + escapeHtml(g.batch || '') + '" data-exam-held="' + escapeHtml(g.exam_held) + '" data-year="' + (g.year || '') + '" data-semester="' + (g.semester || '') + '"><i class="bi bi-download"></i></button>';
+                    var deleteAllBtn = '<button class="btn btn-sm btn-danger shadow-none fze ds-delete-group-btn" title="Delete All" data-key="' + escapeHtml(key) + '"><i class="bi bi-trash"></i></button>';
                     rows += '<tr>' +
                         '<td class="fze main-font text-center">' + globalIndex + '</td>' +
-                        '<td class="fze main-font">' + row.department + '</td>' +
-                        '<td class="fze main-font">' + row.course + '</td>' +
-                        '<td class="fze main-font">' + (yearSem || '—') + '</td>' +
-                        '<td class="fze main-font">' + row.session + '</td>' +
-                        '<td class="fze main-font">' + (row.batch || '—') + '</td>' +
-                        '<td class="fze main-font text-center">' + row.exam_held + '</td>' +
-                        '<td class="fze main-font text-capitalize">' + row.subject_name + '</td>' +
-                        '<td class="fze main-font text-center">' + dsFmtDate(row.exam_date) + '</td>' +
-                        '<td class="fze main-font text-center">' + dsFmtTime(row.start_time) + '</td>' +
-                        '<td class="fze main-font text-center">' + dsFmtTime(row.end_time) + '</td>' +
-                        '<td class="fze main-font text-center">' + (row.max_hours || '—') + '</td>' +
+                        '<td class="fze main-font">' + escapeHtml(g.dept) + '</td>' +
+                        '<td class="fze main-font">' + escapeHtml(g.course) + '</td>' +
+                        '<td class="fze main-font">' + yearSem + '</td>' +
+                        '<td class="fze main-font">' + escapeHtml(g.session) + '</td>' +
+                        '<td class="fze main-font">' + escapeHtml(g.batch || '—') + '</td>' +
+                        '<td class="fze main-font text-center">' + escapeHtml(g.exam_held) + '</td>' +
+                        '<td class="fze main-font text-center fw-bold">' + subjectCount + ' subjects</td>' +
+                        '<td class="fze main-font text-center" colspan="2">' + dateRange + '</td>' +
                         '<td class="text-center" style="white-space:nowrap;">' +
-                            downloadBtn +
-                            '<button class="btn btn-sm btn-primary shadow-none fze me-1 ds-edit-btn" data-id="' + row.id + '" data-subject="' + row.subject_name + '" data-exam-held="' + row.exam_held + '" data-date="' + (row.exam_date || '') + '" data-start="' + (row.start_time || '') + '" data-end="' + (row.end_time || '') + '" data-hours="' + (row.max_hours || '') + '" title="Edit"><i class="bi bi-pencil"></i></button>' +
-                            '<button class="btn btn-sm btn-danger shadow-none fze ds-delete-btn" data-id="' + row.id + '" title="Delete"><i class="bi bi-trash"></i></button>' +
+                            downloadBtn + deleteAllBtn +
                         '</td></tr>';
-                        }); // end g.items.forEach
                     }); // end Object.keys forEach
                     $('#ds-saved-tbody').html(rows);
             }).fail(function() {
-                $('#ds-saved-tbody').html('<tr><td colspan="14" class="text-center fze text-danger py-3">Failed to load datesheets.</td></tr>');
+                $('#ds-saved-tbody').html('<tr><td colspan="13" class="text-center fze text-danger py-3">Failed to load datesheets.</td></tr>');
             });
         }
 
-        $(document).on('click', '.nav-academics-datesheet', function() { $('#ds-view-section').hide(); $('#ds-filter-msg').html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-info-circle me-2"></i>Select a department to begin.</div>'); });
+        $(document).on('click', '.nav-academics-datesheet', function() {
+            $('#ds-view-section').hide();
+            $('#ds-filter-msg').html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-info-circle me-2"></i>Select a department to begin.</div>');
+            // Load all saved datesheets when the section opens
+            dsLoadAllRecords();
+        });
 
         // Edit Datesheet Modal
         $(document).on('click', '.ds-edit-btn', function() {
             const id = $(this).data('id'), subject = $(this).data('subject'),
                   examHeld = $(this).data('exam-held'), date = $(this).data('date'),
-                  start = $(this).data('start'), end = $(this).data('end'), hours = $(this).data('hours');
+                  start = $(this).data('start'), end = $(this).data('end');
             $('#ds-edit-id').val(id);
             $('#ds-edit-subject').val(subject);
             $('#ds-edit-exam-held').val(examHeld);
             $('#ds-edit-exam-date').val(date);
             $('#ds-edit-start-time').val(start);
             $('#ds-edit-end-time').val(end);
-            $('#ds-edit-max-hours').val(hours);
             const modal = new bootstrap.Modal(document.getElementById('edit-datesheet-modal'));
             modal.show();
         });
@@ -6873,8 +7178,7 @@ function dsFormatDisplay(dateStr) {
                         subject_name: $('#ds-edit-subject').val(),
                         exam_date: $('#ds-edit-exam-date').val(),
                         start_time: $('#ds-edit-start-time').val(),
-                        end_time: $('#ds-edit-end-time').val(),
-                        max_hours: $('#ds-edit-max-hours').val()
+                        end_time: $('#ds-edit-end-time').val()
                     }] }),
                 success: function(r) {
                     btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Update');
@@ -6904,8 +7208,26 @@ function dsFormatDisplay(dateStr) {
                 data: { _token: '{{ csrf_token() }}', id: id },
                 success: function(r) {
                     if (r.status === 200) {
-                        btn.closest('tr').fadeOut(300, function() { $(this).remove(); });
                         dsLoadAllRecords();
+                    }
+                },
+                error: function() { btn.prop('disabled', false); alert('Delete failed.'); }
+            });
+        });
+
+        // Delete all datesheets in a group
+        $(document).on('click', '.ds-delete-group-btn', function() {
+            if (!confirm('Delete this entire datesheet group (all subjects)?')) return;
+            const key = $(this).data('key'), btn = $(this);
+            btn.prop('disabled', true);
+            $.ajax({
+                url: "{{ route('datesheet-delete-group') }}", method: 'DELETE',
+                data: { _token: '{{ csrf_token() }}', key: key },
+                success: function(r) {
+                    if (r.status === 200) {
+                        dsLoadAllRecords();
+                    } else {
+                        alert(r.message || 'Delete failed.');
                     }
                 },
                 error: function() { btn.prop('disabled', false); alert('Delete failed.'); }
@@ -7017,12 +7339,17 @@ function dsFormatDisplay(dateStr) {
                 }
                 let rows = '';
                 r.records.forEach(function(row, i) {
-                    const yearSem = (row.year ? row.year : '') + (row.semester ? ' - Sem ' + row.semester : '');
+                    var yearSem = '';
+                    if (row.year || row.semester) {
+                        yearSem = (row.year || '') + (row.semester ? ' - Sem ' + row.semester : '');
+                    } else {
+                        yearSem = 'Final';
+                    }
                     rows += '<tr>' +
                         '<td class="fze main-font text-center">' + (i+1) + '</td>' +
                         '<td class="fze main-font">' + row.department + '</td>' +
                         '<td class="fze main-font">' + row.course + '</td>' +
-                        '<td class="fze main-font">' + (yearSem || '—') + '</td>' +
+                        '<td class="fze main-font">' + yearSem + '</td>' +
                         '<td class="fze main-font">' + row.session + '</td>' +
                         '<td class="fze main-font">' + (row.batch || '—') + '</td>' +
                         '<td class="fze main-font text-center">' + row.exam_held + '</td>' +
@@ -7829,11 +8156,12 @@ function dsFormatDisplay(dateStr) {
                         }
 
                         let rows = '';
-                        courses.forEach(function (c) {
+                        courses.forEach(function (c, index) {
                             const courseName = c.academic_course_name;
                             const existing = existingFees[courseName] || {};
                             rows += `
                                 <tr data-course="${courseName}" data-department="${dept}">
+                                    <td class="fze text-center align-middle">${index + 1}</td>
                                     <td class="fze main-font text-capitalize align-middle">${courseName}</td>
                                     <td><input type="number" class="form-control shadow-none fze main-font cf-fee1 text-center" min="0" step="0.01" value="${existing.center_fee1 ?? 0}" placeholder="0"></td>
                                     <td><input type="number" class="form-control shadow-none fze main-font cf-fee2 text-center" min="0" step="0.01" value="${existing.center_fee2 ?? 0}" placeholder="0"></td>
@@ -7947,9 +8275,10 @@ function dsFormatDisplay(dateStr) {
                 }
 
                 let rows = '';
-                res.data.forEach(function (f) {
+                res.data.forEach(function (f, index) {
                     rows += `
                         <tr data-id="${f.id}">
+                            <td class="fze text-center align-middle">${index + 1}</td>
                             <td class="fze main-font text-capitalize align-middle">${f.course}</td>
                             <td class="fze main-font text-center align-middle">₹${parseFloat(f.center_fee1).toFixed(2)}</td>
                             <td class="fze main-font text-center align-middle">₹${parseFloat(f.center_fee2).toFixed(2)}</td>
@@ -8235,11 +8564,12 @@ function dsFormatDisplay(dateStr) {
     function loadMarksheetApprovedTable() {
         const institute = $('#marksheet-approved-institute-filter').val();
         const search = $('#marksheet-approved-search-input').val();
+        const month = $('#marksheet-approved-month-filter').val();
 
         $.ajax({
             url: '{{ route("admin-marksheet-approved") }}',
             type: 'GET',
-            data: { institute: institute, search: search },
+            data: { institute: institute, search: search, month: month },
             success: function(response) {
                 if (response.status === 200 && response.semesters && response.semesters.length > 0) {
                     let html = '';
@@ -8392,7 +8722,7 @@ function dsFormatDisplay(dateStr) {
     });
 
     // Filter handlers for approved marksheets
-    $(document).on('change keyup', '#marksheet-approved-institute-filter, #marksheet-approved-search-input', function() {
+    $(document).on('change keyup', '#marksheet-approved-institute-filter, #marksheet-approved-search-input, #marksheet-approved-month-filter', function() {
         loadMarksheetApprovedTable();
     });
 
@@ -8451,8 +8781,40 @@ function dsFormatDisplay(dateStr) {
         loadMarksheetPendingTable();
     });
 
-    // Nav click: marksheet approved
+    // Load distinct months for admission approved filter
+    function loadAdmissionApprovedMonths() {
+        const institute = $('#admin-inst-approved-filter').val();
+        $.get('{{ route("admin-institute-admissions-months") }}', { institute: institute }, function(resp) {
+            if (resp.status === 200 && resp.months) {
+                const $sel = $('#admin-inst-approved-month-filter');
+                const currentVal = $sel.val();
+                $sel.find('option[value!=""][value!="all"]').remove();
+                resp.months.forEach(function(m) {
+                    $sel.append('<option value="' + m.value + '">' + m.label + '</option>');
+                });
+                $sel.val(currentVal);
+            }
+        });
+    }
+
+    // Load distinct months for marksheet approved filter
+    function loadMarksheetApprovedMonths() {
+        $.get('{{ route("admin-marksheet-approved-months") }}', function(resp) {
+            if (resp.status === 200 && resp.months) {
+                const $sel = $('#marksheet-approved-month-filter');
+                const currentVal = $sel.val();
+                $sel.find('option[value!=""][value!="all"]').remove();
+                resp.months.forEach(function(m) {
+                    $sel.append('<option value="' + m.value + '">' + m.label + '</option>');
+                });
+                $sel.val(currentVal);
+            }
+        });
+    }
+
+    // Nav click: marksheet approved — also load month options
     $(document).on('click', '.nav-institute-marksheet-approved', function() {
+        loadMarksheetApprovedMonths();
         loadMarksheetApprovedTable();
     });
 
@@ -8462,6 +8824,7 @@ function dsFormatDisplay(dateStr) {
     });
 
     $(document).on('click', '.nav-institute-admission-approved', function() {
+        loadAdmissionApprovedMonths();
         window.loadAdminInstApproved();
     });
 
@@ -8469,4 +8832,600 @@ function dsFormatDisplay(dateStr) {
         window.loadAdminInstRejected();
     });
 
+        // ─── CAREER PATH CRUD ──────────────────────────────────────────
+        $('#career-path-content-view-data-form').on('submit', function(e) {
+            e.preventDefault();
+            $('#career-path-content').val(careerPathQuill.root.innerHTML);
+            let formData = new FormData(this);
+            const Title = $(this).find('#career-path-title').val();
+            const Content = $(this).find('#career-path-content').val();
+            if (Title == '' || Content == '') {
+                $(this).find('.career-path-content-view-data-form-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-exclamation-triangle me-3"></i><strong>Title and content are required!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                return;
+            }
+            $.post({
+                url: "{{ route('create-career-path-content') }}",
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('#career-path-content-view-data-form').find('.career-path-content-view-data-form-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        fetchCareerPathsContent();
+                        $('#career-path-content-view-data-form')[0].reset();
+                        careerPathQuill.root.innerHTML = '';
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $('#career-path-content-view-data-form').find('.career-path-content-view-data-form-result').html('<div class="alert alert-info alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-frown me-3"></i>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                }
+            });
+        });
+
+        // Toggle visibility on frontend
+        $(document).on('change', '.career-path-toggle-visibility', function() {
+            const id = $(this).data('id');
+            const isChecked = $(this).is(':checked');
+            $.ajax({
+                url: '{{ route("toggle-career-path-visibility") }}',
+                type: 'POST',
+                data: { _token: '{{ csrf_token() }}', id: id, is_visible: isChecked ? 1 : 0 },
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('.show-career-path-content-view-data').html('<div class="alert alert-success fze text-center alert-dismissible fade show" role="alert"><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        fetchCareerPathsContent();
+                    }
+                },
+                error: function() {
+                    alert('Failed to update visibility.');
+                    fetchCareerPathsContent();
+                }
+            });
+        });
+
+        function fetchCareerPathsContent() {
+            $.get('{{ route("fetch-career-path-content") }}', (response) => {
+                const content = response.length ? response.map((item, index) => {
+                    const deleteUrl = '{{ route("delete-career-path-content", ":id") }}'.replace(':id', item.id);
+                    const checked = item.is_visible ? 'checked' : '';
+                    return '<tr><th scope="row" class="text-capitalize fze col-md-1 text-center" style="color: #7a0202 !important;">' + (index+1) + '</th><td class="text-capitalize fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">' + item.title + '</td><td class="fze col-md-2 text-truncate" style="color: #7a0202 !important; max-width: 100px;">' + (item.content ? '✓ has content' : '—') + '</td><td class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;"><div class="form-check form-switch d-flex justify-content-center"><input class="form-check-input career-path-toggle-visibility" type="checkbox" data-id="' + item.id + '" ' + checked + '></div></td><td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;"><div class="d-flex justify-content-center align-items-center"><button class="btn web-btn-2 fze me-2 update-career-path-tr" data-id="' + item.id + '" type="button" data-bs-toggle="modal" data-bs-target="#update-career-path-modal"><i class="bi bi-pencil-square"></i></button><form action="' + deleteUrl + '" method="POST" class="career-path-delete me-2">@csrf @method('DELETE')<button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button></form></div></td></tr>';
+                }).join('') : '<p>No content found.</p>';
+                $('#career-path-content-view-data-table tbody').html(content);
+            }).fail(function() { alert('An error occurred while fetching career path data.'); });
+        }
+
+        $(document).on('submit', '.career-path-delete', function(e) {
+            e.preventDefault();
+            let form = $(this);
+            let url = form.attr('action');
+            $.ajax({
+                url: url, type: "DELETE", data: form.serialize(),
+                success: function(response) {
+                    $('.show-career-path-content-view-data').html('<div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert"><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    fetchCareerPathsContent();
+                },
+                error: function(response) { $('.show-career-path-content-view-data').html('<div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert"><strong>Error deleting.</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>'); }
+            });
+        });
+
+        $(document).on('click', '.update-career-path-tr', function() {
+            const id = $(this).data('id');
+            $('#update-career-path-modal').data('id', id);
+            $.get('{{ route("fetch-career-path-content") }}', function(response) {
+                const item = response.find(function(c) { return c.id == id; });
+                if (item) {
+                    $('#update-career-path-title').val(item.title || '');
+                    if (updateCareerPathQuill) { updateCareerPathQuill.root.innerHTML = item.content || ''; }
+                }
+            });
+        });
+
+        $('#update-career-path-modal-form').on('submit', function(e) {
+            e.preventDefault();
+            $('#update-career-path-content').val(updateCareerPathQuill.root.innerHTML);
+            let formData = new FormData(this);
+            const itemId = $('#update-career-path-modal').data('id');
+            $.ajax({
+                url: "{{ route('update-career-path-content', ['id' => '__ID__']) }}".replace('__ID__', itemId),
+                method: 'POST', data: formData, processData: false, contentType: false,
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('#update-career-path-modal').find('.update-career-path-modal-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        fetchCareerPathsContent();
+                        $('#update-career-path-modal-form')[0].reset();
+                        setTimeout(function() { $('#update-career-path-modal .btn-close').click(); }, 2000);
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $('#update-career-path-modal').find('.update-career-path-modal-result').html('<div class="alert alert-info alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-frown me-3"></i>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    setTimeout(function() { $('#update-career-path-modal .btn-close').click(); }, 2000);
+                }
+            });
+        });
+
+        // ─── AHA EDGE IMAGE UPLOAD ──────────────────────────────────
+        $('#aha-edge-image-form').on('submit', function(e) {
+            e.preventDefault();
+            let formData = new FormData(this);
+            const imgFile = $(this).find('#aha-edge-image-input')[0].files[0];
+            if (!imgFile) {
+                $(this).find('.aha-edge-image-form-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-exclamation-triangle me-3"></i><strong>Please select an image!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                return;
+            }
+            // Validate image dimensions (must be <= 150x180 px as displayed on frontend)
+            const ahaImg = new Image();
+            ahaImg.onload = function() {
+                if (ahaImg.width > 150 || ahaImg.height > 180) {
+                    $('#aha-edge-image-form').find('.aha-edge-image-form-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-dash-circle me-3"></i><strong>Image dimensions must be 150x180 px or smaller! Selected image is ' + ahaImg.width + 'x' + ahaImg.height + ' px.</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    return;
+                }
+                submitAhaEdgeImage(formData);
+            };
+            ahaImg.onerror = function() {
+                $('#aha-edge-image-form').find('.aha-edge-image-form-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-dash-circle me-3"></i><strong>Invalid image file!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+            };
+            ahaImg.src = URL.createObjectURL(imgFile);
+        });
+
+        function submitAhaEdgeImage(formData) {
+            $.post({
+                url: "{{ route('update-aha-edge-image') }}",
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('#aha-edge-image-form').find('.aha-edge-image-form-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        $('#aha-edge-image-preview').html('<img src="' + response.image_url + '" style="max-height:150px;" class="rounded shadow-sm">');
+                        $('#aha-edge-image-form')[0].reset();
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $('#aha-edge-image-form').find('.aha-edge-image-form-result').html('<div class="alert alert-info alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-frown me-3"></i>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                }
+            });
+        }
+
+        // Load existing AHA Edge image preview on nav click
+        $(document).on('click', '.nav-aha-edge-content', function() {
+            $.get('{{ route("fetch-landing-content") }}', function(response) {
+                if (response.length && response[0].aha_edge_image) {
+                    $('#aha-edge-image-preview').html('<img src="{{ asset("storage") }}/' + response[0].aha_edge_image + '" style="max-height:150px;" class="rounded shadow-sm">');
+                }
+            });
+        });
+
+        // ─── AHA EDGE CRUD ──────────────────────────────────────────
+        $('#aha-edge-content-view-data-form').on('submit', function(e) {
+            e.preventDefault();
+            $('#aha-edge-content').val(ahaEdgeQuill.root.innerHTML);
+            let formData = new FormData(this);
+            const Title = $(this).find('#aha-edge-title').val();
+            const Content = $(this).find('#aha-edge-content').val();
+            if (Title == '' || Content == '') {
+                $(this).find('.aha-edge-content-view-data-form-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><i class="bi bi-exclamation-triangle me-3"></i><strong>Title and content are required!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                return;
+            }
+            $.post({
+                url: "{{ route('create-aha-edge-content') }}",
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('#aha-edge-content-view-data-form').find('.aha-edge-content-view-data-form-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        fetchAhaEdgeContent();
+                        $('#aha-edge-content-view-data-form')[0].reset();
+                        ahaEdgeQuill.root.innerHTML = '';
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $('#aha-edge-content-view-data-form').find('.aha-edge-content-view-data-form-result').html('<div class="alert alert-info alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-frown me-3"></i>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                }
+            });
+        });
+
+        // Toggle visibility on frontend
+        $(document).on('change', '.aha-edge-toggle-visibility', function() {
+            const id = $(this).data('id');
+            const isChecked = $(this).is(':checked');
+            $.ajax({
+                url: '{{ route("toggle-aha-edge-visibility") }}',
+                type: 'POST',
+                data: { _token: '{{ csrf_token() }}', id: id, is_visible: isChecked ? 1 : 0 },
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('.show-aha-edge-content-view-data').html('<div class="alert alert-success fze text-center alert-dismissible fade show" role="alert"><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        fetchAhaEdgeContent();
+                    }
+                },
+                error: function() {
+                    alert('Failed to update visibility.');
+                    fetchAhaEdgeContent();
+                }
+            });
+        });
+
+        function fetchAhaEdgeContent() {
+            $.get('{{ route("fetch-aha-edge-content") }}', (response) => {
+                const content = response.length ? response.map((item, index) => {
+                    const deleteUrl = '{{ route("delete-aha-edge-content", ":id") }}'.replace(':id', item.id);
+                    const checked = item.is_visible ? 'checked' : '';
+                    return '<tr><th scope="row" class="text-capitalize fze col-md-1 text-center" style="color: #7a0202 !important;">' + (index+1) + '</th><td class="text-capitalize fze col-md-3 text-truncate" style="color: #7a0202 !important; max-width: 100px;">' + item.title + '</td><td class="fze col-md-2 text-truncate" style="color: #7a0202 !important; max-width: 100px;">' + (item.content ? '✓ has content' : '—') + '</td><td class="text-capitalize fze col-md-2 text-center" style="color: #7a0202 !important;"><div class="form-check form-switch d-flex justify-content-center"><input class="form-check-input aha-edge-toggle-visibility" type="checkbox" data-id="' + item.id + '" ' + checked + '></div></td><td class="text-capitalize fze col-md-2" style="color: #7a0202 !important;"><div class="d-flex justify-content-center align-items-center"><button class="btn web-btn-2 fze me-2 update-aha-edge-tr" data-id="' + item.id + '" type="button" data-bs-toggle="modal" data-bs-target="#update-aha-edge-modal"><i class="bi bi-pencil-square"></i></button><form action="' + deleteUrl + '" method="POST" class="aha-edge-delete me-2">@csrf @method('DELETE')<button class="btn web-btn-3 fze" type="submit"><i class="bi bi-trash"></i></button></form></div></td></tr>';
+                }).join('') : '<p>No content found.</p>';
+                $('#aha-edge-content-view-data-table tbody').html(content);
+            }).fail(function() { alert('An error occurred while fetching AHA Edge data.'); });
+        }
+
+        // ─── ADMIN INFO CRUD ──────────────────────────────────────────
+
+        // Load admin info data into form
+        function loadAdminInfo() {
+            $.get('{{ route("fetch-admin-info") }}', (response) => {
+                if (response && response.id) {
+                    $('#admin-info-address').val(response.address || '');
+                    $('#admin-info-phone').val(response.phone || '');
+                    $('#admin-info-email').val(response.email || '');
+                    $('#admin-info-website').val(response.website || '');
+                    $('#admin-info-emergency').val(response.emergency_contact || '');
+                    $('#admin-info-facebook').val(response.facebook || '');
+                    $('#admin-info-twitter').val(response.twitter || '');
+                    $('#admin-info-instagram').val(response.instagram || '');
+                    $('#admin-info-linkedin').val(response.linkedin || '');
+                    $('#admin-info-toggle').prop('checked', response.is_active == 1);
+                    // Show preview
+                    let previewHtml = '<div class="row">';
+                    previewHtml += '<div class="col-md-6"><strong class="fze">Address:</strong><p class="fze text-muted mb-2">' + (response.address || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-3"><strong class="fze">Phone:</strong><p class="fze text-muted mb-2">' + (response.phone || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-3"><strong class="fze">Email:</strong><p class="fze text-muted mb-2">' + (response.email || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-3"><strong class="fze">Website:</strong><p class="fze text-muted mb-2">' + (response.website || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-3"><strong class="fze">Emergency:</strong><p class="fze text-muted mb-2">' + (response.emergency_contact || '—') + '</p></div>';
+                    previewHtml += '<div class="col-12"><strong class="fze">Social:</strong><p class="fze text-muted mb-0">';
+                    const socials = [];
+                    if (response.facebook) socials.push('<a href="' + response.facebook + '" target="_blank"><i class="bi bi-facebook me-2"></i>Facebook</a>');
+                    if (response.twitter) socials.push('<a href="' + response.twitter + '" target="_blank"><i class="bi bi-twitter-x me-2"></i>Twitter</a>');
+                    if (response.instagram) socials.push('<a href="' + response.instagram + '" target="_blank"><i class="bi bi-instagram me-2"></i>Instagram</a>');
+                    if (response.linkedin) socials.push('<a href="' + response.linkedin + '" target="_blank"><i class="bi bi-linkedin me-2"></i>LinkedIn</a>');
+                    previewHtml += socials.length ? socials.join(' &nbsp;|&nbsp; ') : '—';
+                    previewHtml += '</p></div>';
+                    previewHtml += '<div class="col-12 mt-2"><span class="badge ' + (response.is_active ? 'bg-success' : 'bg-secondary') + ' fze">' + (response.is_active ? '✓ Dynamic data active' : '✗ Using static defaults') + '</span></div>';
+                    previewHtml += '</div>';
+                    $('#admin-info-preview-body').html(previewHtml);
+                } else {
+                    $('#admin-info-toggle').prop('checked', false);
+                    $('#admin-info-preview-body').html('<p class="text-muted fze text-center mb-0"><i class="bi bi-info-circle me-2"></i>No admin info saved yet. Fill the form and save.</p>');
+                }
+            }).fail(function() {
+                $('#admin-info-preview-body').html('<p class="text-danger fze text-center mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load admin info.</p>');
+            });
+        }
+
+        // Load when nav is clicked
+        $(document).on('click', '.nav-admin-info', function() {
+            loadAdminInfo();
+        });
+
+        // Save admin info form
+        $('#admin-info-form').on('submit', function(e) {
+            e.preventDefault();
+            let formData = new FormData(this);
+            $.ajax({
+                url: '{{ route("save-admin-info") }}',
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('#admin-info-form').find('.admin-info-form-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        loadAdminInfo();
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $('#admin-info-form').find('.admin-info-form-result').html('<div class="alert alert-info alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-frown me-3"></i>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                }
+            });
+        });
+
+        // Toggle admin info active/inactive
+        $(document).on('change', '#admin-info-toggle', function() {
+            const isChecked = $(this).is(':checked');
+            $.ajax({
+                url: '{{ route("toggle-admin-info") }}',
+                type: 'POST',
+                data: { _token: '{{ csrf_token() }}', is_active: isChecked ? 1 : 0 },
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('#admin-info-form').find('.admin-info-form-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        loadAdminInfo();
+                    }
+                },
+                error: function() {
+                    $('#admin-info-toggle').prop('checked', !isChecked);
+                    alert('Failed to toggle admin info status.');
+                }
+            });
+        });
+
+        $(document).on('submit', '.aha-edge-delete', function(e) {
+            e.preventDefault();
+            let form = $(this);
+            let url = form.attr('action');
+            $.ajax({
+                url: url, type: "DELETE", data: form.serialize(),
+                success: function(response) {
+                    $('.show-aha-edge-content-view-data').html('<div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert"><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    fetchAhaEdgeContent();
+                },
+                error: function(response) { $('.show-aha-edge-content-view-data').html('<div class="alert alert-danger fze text-center alert-dismissible fade show" role="alert"><strong>Error deleting.</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>'); }
+            });
+        });
+
+        $(document).on('click', '.update-aha-edge-tr', function() {
+            const id = $(this).data('id');
+            $('#update-aha-edge-modal').data('id', id);
+            $.get('{{ route("fetch-aha-edge-content") }}', function(response) {
+                const item = response.find(function(c) { return c.id == id; });
+                if (item) {
+                    $('#update-aha-edge-title').val(item.title || '');
+                    $('#update-aha-edge-short-desc').val(item.short_desc || '');
+                    if (updateAhaEdgeQuill) { updateAhaEdgeQuill.root.innerHTML = item.content || ''; }
+                }
+            });
+        });
+
+        $('#update-aha-edge-modal-form').on('submit', function(e) {
+            e.preventDefault();
+            $('#update-aha-edge-content').val(updateAhaEdgeQuill.root.innerHTML);
+            let formData = new FormData(this);
+            const itemId = $('#update-aha-edge-modal').data('id');
+            $.ajax({
+                url: "{{ route('update-aha-edge-content', ['id' => '__ID__']) }}".replace('__ID__', itemId),
+                method: 'POST', data: formData, processData: false, contentType: false,
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $('#update-aha-edge-modal').find('.update-aha-edge-modal-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        fetchAhaEdgeContent();
+                        $('#update-aha-edge-modal-form')[0].reset();
+                        setTimeout(function() { $('#update-aha-edge-modal .btn-close').click(); }, 2000);
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $('#update-aha-edge-modal').find('.update-aha-edge-modal-result').html('<div class="alert alert-info alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-frown me-3"></i>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    setTimeout(function() { $('#update-aha-edge-modal .btn-close').click(); }, 2000);
+                }
+            });
+        });
+
+        // ═══════════════ RENEWAL CERTIFICATES ═══════════════
+
+        // Load year filter and certificates on nav click
+        $(document).on('click', '.nav-admin-renewal-certificates', function() {
+            loadRenewalCertYearFilter();
+        });
+
+        window.loadRenewalCertYearFilter = function() {
+            $.get('{{ route("admin-renewal-certificates") }}', function(res) {
+                if (res.status === 200 && res.available_years) {
+                    var select = $('#renewal-cert-year-filter');
+                    select.html('<option value="">-- All Years --</option>');
+                    res.available_years.forEach(function(year) {
+                        select.append('<option value="' + year + '">' + year + '</option>');
+                    });
+                    // Auto-load data when opening
+                    loadRenewalCertificates();
+                }
+            });
+        };
+
+        window.loadRenewalCertificates = function() {
+            var year = $('#renewal-cert-year-filter').val();
+            var container = $('#renewal-certificates-container');
+            container.html('<p class="text-center fze py-4"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>');
+
+            $.get('{{ route("admin-renewal-certificates") }}', { year: year }, function(res) {
+                if (res.status === 200) {
+                    if (res.requests.length === 0) {
+                        container.html('<p class="text-muted fze text-center py-4"><i class="bi bi-info-circle me-2"></i>No approved renewals found' + (year ? ' for year ' + year : '') + '.</p>');
+                        return;
+                    }
+                    var html = '<table class="table table-bordered table-striped table-hover mb-0">' +
+                        '<thead style="background-color:#ffcbc8;">' +
+                            '<tr>' +
+                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">#</th>' +
+                                '<th class="text-capitalize fze" style="color:#7a0202;">Institute Name</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">Centre Code</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">Renewal Year</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">Duration</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">Approved On</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">New Expiry</th>' +
+                                '<th class="text-capitalize fze text-center" style="color:#7a0202;">Actions</th>' +
+                            '</tr>' +
+                        '</thead><tbody>';
+                    res.requests.forEach(function(req, i) {
+                        html += '<tr>' +
+                            '<td class="fze text-center">' + (i + 1) + '</td>' +
+                            '<td class="fze text-capitalize"><strong>' + req.institute_name + '</strong></td>' +
+                            '<td class="fze text-center">' + req.institute_code + '</td>' +
+                            '<td class="fze text-center"><span class="badge" style="background-color:#7a0202;">' + req.renewal_year + '</span></td>' +
+                            '<td class="fze text-center">' + req.duration_years + ' yr</td>' +
+                            '<td class="fze text-center">' + req.actioned_at + '</td>' +
+                            '<td class="fze text-center">' + req.new_expiry_date + '</td>' +
+                            '<td class="fze text-center">' +
+                                '<button class="btn btn-sm me-1 fze" style="background-color:#7a0202;color:white;" onclick="window.open(\'{{ url("admin/renewal/certificate") }}/' + req.id + '\', \'_blank\')"><i class="bi bi-file-earmark-pdf me-1"></i>Certificate</button>' +
+                            '</td>' +
+                            '</tr>';
+                    });
+                    html += '</tbody></table>';
+                    container.html(html);
+                } else {
+                    container.html('<p class="text-danger fze text-center py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</p>');
+                }
+            }).fail(function() {
+                container.html('<p class="text-danger fze text-center py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</p>');
+            });
+        };
+
+        // ── Old Department / Course / Subject Views ──
+        let oldDepartmentsPage = 1;
+        function loadOldDepartments(page) {
+            oldDepartmentsPage = page || 1;
+            var tbody = $('#old-departments-tbody');
+            tbody.html('<tr><td colspan="4" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            $.ajax({
+                url: '{{ route("admin-old-departments") }}',
+                type: 'GET',
+                data: { page: oldDepartmentsPage, per_page: 20 },
+                success: function(res) {
+                    tbody.empty();
+                    if (res.data && res.data.length > 0) {
+                        $.each(res.data, function(i, item) {
+                            tbody.append(
+                                '<tr>' +
+                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font text-center text-capitalize">' + (item.department || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.status == 1 ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.created_at || 'N/A') + '</td>' +
+                                '</tr>'
+                            );
+                        });
+                        var pagination = '<nav><ul class="pagination pagination-sm">';
+                        if (res.prev_page_url) {
+                            pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldDepartments(' + (res.current_page - 1) + ')">Previous</a></li>';
+                        }
+                        for (var p = 1; p <= res.last_page; p++) {
+                            pagination += '<li class="page-item ' + (p === res.current_page ? 'active' : '') + '"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldDepartments(' + p + ')">' + p + '</a></li>';
+                        }
+                        if (res.next_page_url) {
+                            pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldDepartments(' + (res.current_page + 1) + ')">Next</a></li>';
+                        }
+                        pagination += '</ul></nav>';
+                        $('#old-departments-pagination').html(pagination);
+                    } else {
+                        tbody.html('<tr><td colspan="4" class="text-center fze text-muted py-4"><i class="bi bi-info-circle me-2"></i>No departments found.</td></tr>');
+                        $('#old-departments-pagination').empty();
+                    }
+                },
+                error: function() {
+                    tbody.html('<tr><td colspan="4" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        }
+
+        $(document).on('click', '.nav-old-departments', function() {
+            loadOldDepartments(1);
+        });
+
+        let oldCoursesPage = 1;
+        function loadOldCourses(page) {
+            oldCoursesPage = page || 1;
+            var tbody = $('#old-courses-tbody');
+            tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            $.ajax({
+                url: '{{ route("admin-old-courses") }}',
+                type: 'GET',
+                data: { page: oldCoursesPage, per_page: 20 },
+                success: function(res) {
+                    tbody.empty();
+                    if (res.data && res.data.length > 0) {
+                        $.each(res.data, function(i, item) {
+                            tbody.append(
+                                '<tr>' +
+                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.short_name || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.course || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.duration || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.eligibility || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.certification_body || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.student_fees ? 'Rs. ' + item.student_fees : 'N/A') + '</td>' +
+                                '</tr>'
+                            );
+                        });
+                        var pagination = '<nav><ul class="pagination pagination-sm">';
+                        if (res.prev_page_url) {
+                            pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldCourses(' + (res.current_page - 1) + ')">Previous</a></li>';
+                        }
+                        for (var p = 1; p <= res.last_page; p++) {
+                            pagination += '<li class="page-item ' + (p === res.current_page ? 'active' : '') + '"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldCourses(' + p + ')">' + p + '</a></li>';
+                        }
+                        if (res.next_page_url) {
+                            pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldCourses(' + (res.current_page + 1) + ')">Next</a></li>';
+                        }
+                        pagination += '</ul></nav>';
+                        $('#old-courses-pagination').html(pagination);
+                    } else {
+                        tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-info-circle me-2"></i>No courses found.</td></tr>');
+                        $('#old-courses-pagination').empty();
+                    }
+                },
+                error: function() {
+                    tbody.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        }
+
+        $(document).on('click', '.nav-old-courses', function() {
+            loadOldCourses(1);
+        });
+
+        let oldSubjectsPage = 1;
+        function loadOldSubjects(page) {
+            oldSubjectsPage = page || 1;
+            var tbody = $('#old-subjects-tbody');
+            tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            $.ajax({
+                url: '{{ route("admin-old-subjects") }}',
+                type: 'GET',
+                data: { page: oldSubjectsPage, per_page: 20 },
+                success: function(res) {
+                    tbody.empty();
+                    if (res.data && res.data.length > 0) {
+                        $.each(res.data, function(i, item) {
+                            tbody.append(
+                                '<tr>' +
+                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.subject || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.subject_code || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center text-capitalize">' + (item.department || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.courseName || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.duration || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.term || 'N/A') + '</td>' +
+                                '</tr>'
+                            );
+                        });
+                        var pagination = '<nav><ul class="pagination pagination-sm">';
+                        if (res.prev_page_url) {
+                            pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldSubjects(' + (res.current_page - 1) + ')">Previous</a></li>';
+                        }
+                        for (var p = 1; p <= res.last_page; p++) {
+                            pagination += '<li class="page-item ' + (p === res.current_page ? 'active' : '') + '"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldSubjects(' + p + ')">' + p + '</a></li>';
+                        }
+                        if (res.next_page_url) {
+                            pagination += '<li class="page-item"><a class="page-link fze" href="javascript:void(0)" onclick="loadOldSubjects(' + (res.current_page + 1) + ')">Next</a></li>';
+                        }
+                        pagination += '</ul></nav>';
+                        $('#old-subjects-pagination').html(pagination);
+                    } else {
+                        tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-info-circle me-2"></i>No subjects found.</td></tr>');
+                        $('#old-subjects-pagination').empty();
+                    }
+                },
+                error: function() {
+                    tbody.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                }
+            });
+        }
+
+        $(document).on('click', '.nav-old-subjects', function() {
+            loadOldSubjects(1);
+        });
 </script>

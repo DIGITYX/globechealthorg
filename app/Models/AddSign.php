@@ -9,7 +9,6 @@ class AddSign extends Model
 {
     use HasFactory;
     public $table = 'add_sign';
-    public $timestamps = false;
     protected $fillable = [
         'examination_controller',
         'prepared_by',

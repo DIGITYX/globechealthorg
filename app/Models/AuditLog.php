@@ -6,12 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class AuditLog extends Model
 {
-    public $timestamps = false; // only created_at used
-
+    protected $table = 'audit_logs';
     protected $guarded = [];
 
     protected $casts = [
         'meta' => 'array',
         'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 }

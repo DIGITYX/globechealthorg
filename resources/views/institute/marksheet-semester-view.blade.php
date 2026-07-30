@@ -13,7 +13,7 @@
                     @endphp
                     <div class="d-flex align-items-center">
 
-                        <div class="mx-auto" style="text-align: center; padding-right: 136px;">
+                        <div class="mx-auto" style="text-align: center; padding-right: 54px; margin-top: 14px;">
                             <h5 class="card-title text-uppercase main-font mb-0" style="font-size: 18px; font-weight: 800 !important;">GLOBE ALLIED</h5>
                             <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important; display: inline-block;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
                         </div>

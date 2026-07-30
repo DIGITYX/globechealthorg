@@ -53,6 +53,11 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('passout_students', function (Blueprint $table) {
+            // Drop foreign keys first (required before dropping the columns)
+            $table->dropForeign(['institute_id']);
+            $table->dropForeign(['approved_by']);
+
+            // Then drop all columns
             $columns = [
                 'passout_year', 'result', 'division', 'percentage',
                 'obtained_marks', 'total_marks', 'rejected_at', 'approved_at',
@@ -60,7 +65,6 @@ return new class extends Migration
             ];
             foreach ($columns as $col) {
                 if (Schema::hasColumn('passout_students', $col)) {
-                    $table->dropForeignIfExists([$col]);
                     $table->dropColumn($col);
                 }
             }

@@ -2,7 +2,7 @@
     <section id="dashboard">
         <div class="row h-100">
             <div class="col-md-2">
-                <nav class="navbar navbar-expand-lg bg-white shadow flex-column h-100 position-fixed" style="width: 16.6%;">
+                <nav class="navbar navbar-expand-lg bg-white shadow flex-column h-100 position-fixed" style="width: 16.6%; overflow-y:auto;">
                     <div class="container-fluid flex-column">
                         <a class="navbar-brand me-0" href="{{ route('admindashboard') }}">
                             <div class="d-flex justify-content-center align-items-center">
@@ -159,7 +159,7 @@
                     </div>
                 </nav>
             </div>
-            <div class="col-md-10 position-relative">
+            <div class="col-md-10 position-relative" style="display:flex; flex-direction:column; height:100vh; overflow:hidden;">
                 <nav class="navbar navbar-expand-lg bg-white shadow sticky-top">
                     <div class="container-fluid">
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -211,7 +211,7 @@
                         </div>
                     </div>
                 </nav>
-                <div class="p-3">
+                <div class="p-3" style="flex:1; overflow-y:auto;">
                     <div class="card border-0 no-radius h-100">
                         <div class="card-body">
                             <div class="card border-0 h-100" style="background-color: #FFF9F9;">
@@ -329,6 +329,80 @@
                                                             <tbody></tbody>
                                                         </table>
                                                     </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {{-- Latest News Section --}}
+                                    <div class="latest-news-view-data">
+                                        <div class="container-fluid">
+                                            <form id="latest-news-view-data-form" class="w-100 p-3 border shadow-sm rounded-2">
+                                                @csrf
+                                                <div class="latest-news-view-data-form-result"></div>
+                                                <div class="mb-3">
+                                                    <label for="news-content" class="form-label fze main-font font-500">Latest Notification</label>
+                                                    <textarea class="form-control shadow-none fze main-font" id="news-content" rows="3" name="news-content" placeholder="Enter notification text..."></textarea>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="news-new-until" class="form-label fze main-font font-500">Show "New" Badge Until</label>
+                                                    <input class="form-control shadow-none fze main-font datepicker" type="text" placeholder="dd/mm/yyyy" maxlength="10" id="news-new-until" name="news-new-until">
+                                                    <small class="text-muted fze">Badge shows until this date. Removed automatically the next day.</small>
+                                                </div>
+                                                <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
+                                            </form>
+                                            <div class="card shadow-sm bg-transparent mt-3">
+                                                <div class="card-body p-0">
+                                                    <div class="show-result-latest-news-view-data px-2"></div>
+                                                    <div class="table-responsive">
+                                                        <table id="latest-news-view-data-table" class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="text-capitalize fze col-md-1 text-center" style="color:#7a0202;">Sr. No.</th>
+                                                                    <th class="text-capitalize fze text-center col-md-4" style="color:#7a0202;">Notification</th>
+                                                                    <th class="text-capitalize fze text-center col-md-2" style="color:#7a0202;">New Badge Until</th>
+                                                                    <th class="text-capitalize fze text-center col-md-2" style="color:#7a0202;">Status</th>
+                                                                    <th class="text-capitalize fze text-center col-md-3" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Update Latest News Modal --}}
+                                    <div class="modal fade" id="update-latest-news-modal" tabindex="-1" aria-labelledby="updateLatestNewsModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content">
+                                                <div class="modal-header" style="background-color:#ffcbc8;">
+                                                    <h5 class="modal-title main-font fw-bold fze" id="updateLatestNewsModalLabel"><i class="bi bi-pencil-square me-2"></i>Update Notification</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <form id="update-latest-news-modal-form">
+                                                        @csrf
+                                                        <input type="hidden" id="update-news-id" name="update-news-id">
+                                                        <div class="update-latest-news-modal-result mb-3"></div>
+                                                        <div class="mb-3">
+                                                            <label for="update-news-content" class="form-label fze main-font font-500">Notification Content</label>
+                                                            <textarea class="form-control shadow-none fze main-font" id="update-news-content" name="update-news-content" rows="3" placeholder="Enter notification text..."></textarea>
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label for="update-news-new-until" class="form-label fze main-font font-500">Show "New" Badge Until</label>
+                                                            <input class="form-control shadow-none fze main-font datepicker" type="text" placeholder="dd/mm/yyyy" maxlength="10" id="update-news-new-until" name="update-news-new-until">
+                                                            <small class="text-muted fze">Badge shows until this date. Removed automatically the next day.</small>
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label class="form-label fze main-font font-500">Status</label>
+                                                            <select class="form-select shadow-none fze main-font" id="update-news-is-active" name="update-news-is-active">
+                                                                <option value="1">Active</option>
+                                                                <option value="0">Inactive</option>
+                                                            </select>
+                                                        </div>
+                                                        <button type="submit" class="btn web-btn-2 px-3 py-2 fze"><i class="bi bi-save me-2"></i>Update</button>
+                                                    </form>
                                                 </div>
                                             </div>
                                         </div>
@@ -589,6 +663,182 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="career-path-content-view-data">
+                                        <div class="container-fluid">
+                                            <form id="career-path-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2">
+                                                @csrf
+                                                <div class="career-path-content-view-data-form-result"></div>
+                                                <div class="mb-3">
+                                                    <label for="career-path-title" class="form-label fze main-font font-500">Career Path Title</label>
+                                                    <textarea class="form-control shadow-none fze main-font" id="career-path-title" rows="2" name="career-path-title" placeholder="e.g. MEDICAL LABORATORY TECHNOLOGIST"></textarea>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="career-path-content" class="form-label fze main-font font-500">Full Content <small class="text-muted">(shown when clicked)</small></label>
+                                                    <div id="career-path-content-editor" style="min-height: 150px;"></div>
+                                                    <input type="hidden" id="career-path-content" name="career-path-content">
+                                                </div>
+                                                <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
+                                            </form>
+                                            <div class="card shadow-sm bg-transparent mt-3">
+                                                <div class="card-body p-0">
+                                                    <div class="show-career-path-content-view-data px-2"></div>
+                                                    <div class="table-responsive">
+                                                        <table id="career-path-content-view-data-table" class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="text-capitalize fze col-md-1 text-center" style="color:#7a0202;">Sr. No.</th>
+                                                                    <th class="text-capitalize fze text-center col-md-3" style="color:#7a0202;">title</th>
+                                                                    <th class="text-capitalize fze text-center col-md-2" style="color:#7a0202;">content</th>
+                                                                    <th class="text-capitalize fze text-center col-md-2" style="color:#7a0202;">Show on Site</th>
+                                                                    <th class="text-capitalize fze text-center col-md-2" style="color:#7a0202;">action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="aha-edge-content-view-data">
+                                        <div class="container-fluid">
+                                            {{-- Separate AHA Edge Section Image Upload --}}
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-image me-2"></i>AHA Edge Section Image</h5>
+                                                    <small class="text-muted fze">This image appears only on the 2nd box of row 1 on the landing page.</small>
+                                                </div>
+                                            </div>
+                                            <form id="aha-edge-image-form" class="w-100 p-3 border shadow-sm rounded-2 mb-4" enctype="multipart/form-data">
+                                                @csrf
+                                                <div class="aha-edge-image-form-result"></div>
+                                                <div class="mb-3">
+                                                    <label for="aha-edge-image-input" class="form-label fze main-font font-500">Upload AHA Edge Image <small class="text-muted">(PNG/JPG, max 2 MB, max 150x180 px)</small></label>
+                                                    <input class="form-control shadow-none fze main-font" type="file" id="aha-edge-image-input" name="aha-edge-image-input" accept=".png,.jpg,.jpeg">
+                                                </div>
+                                                <div id="aha-edge-image-preview" class="mb-3"></div>
+                                                <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Upload Image</button>
+                                            </form>
+
+                                            {{-- AHA Edge Entries (Title + Sub Text + Content) --}}
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-card-text me-2"></i>AHA Edge Entries</h5>
+                                                    <small class="text-muted fze">Each entry has a title, short description, and full content (shown when clicked).</small>
+                                                </div>
+                                            </div>
+                                            <form id="aha-edge-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2">
+                                                @csrf
+                                                <div class="aha-edge-content-view-data-form-result"></div>
+                                                <div class="mb-3">
+                                                    <label for="aha-edge-title" class="form-label fze main-font font-500">AHA Edge Title</label>
+                                                    <textarea class="form-control shadow-none fze main-font" id="aha-edge-title" rows="2" name="aha-edge-title" placeholder="e.g. 40+ Years of Apollo Legacy"></textarea>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="aha-edge-short-desc" class="form-label fze main-font font-500">Short Description <small class="text-muted">(sub text)</small></label>
+                                                    <textarea class="form-control shadow-none fze main-font" id="aha-edge-short-desc" rows="2" name="aha-edge-short-desc" placeholder="e.g. Backed by Asia's largest integrated healthcare group."></textarea>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="aha-edge-content" class="form-label fze main-font font-500">Full Content <small class="text-muted">(shown when clicked)</small></label>
+                                                    <div id="aha-edge-content-editor" style="min-height: 150px;"></div>
+                                                    <input type="hidden" id="aha-edge-content" name="aha-edge-content">
+                                                </div>
+                                                <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
+                                            </form>
+                                            <div class="card shadow-sm bg-transparent mt-3">
+                                                <div class="card-body p-0">
+                                                    <div class="show-aha-edge-content-view-data px-2"></div>
+                                                    <div class="table-responsive">
+                                                        <table id="aha-edge-content-view-data-table" class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="text-capitalize fze col-md-1 text-center" style="color:#7a0202;">Sr. No.</th>
+                                                                    <th class="text-capitalize fze text-center col-md-3" style="color:#7a0202;">title</th>
+                                                                    <th class="text-capitalize fze text-center col-md-2" style="color:#7a0202;">content</th>
+                                                                    <th class="text-capitalize fze text-center col-md-2" style="color:#7a0202;">Show on Site</th>
+                                                                    <th class="text-capitalize fze text-center col-md-2" style="color:#7a0202;">action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="admin-info-view-data">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-info-circle me-2"></i>Admin Info</h5>
+                                                    <small class="text-muted fze">Manage contact details, address, social links used across ID cards, admit cards, syllabus, datesheet, certificates and other documents.</small>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center mb-3">
+                                                <div class="form-check form-switch mb-0 me-3">
+                                                    <input class="form-check-input" type="checkbox" id="admin-info-toggle" role="switch" style="width:3rem;height:1.5rem;cursor:pointer;">
+                                                    <label class="form-check-label fze main-font ms-2 fw-bold" for="admin-info-toggle">Use dynamic data on documents</label>
+                                                </div>
+                                                <small class="text-muted fze">When ON, documents will use the data below. When OFF, static/hardcoded defaults will be shown.</small>
+                                            </div>
+                                            <form id="admin-info-form" class="w-100 p-3 border shadow-sm rounded-2 mb-4">
+                                                @csrf
+                                                <div class="admin-info-form-result mb-3"></div>
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <label for="admin-info-address" class="form-label fze main-font font-500">Address <small class="text-muted">(Registered Office)</small></label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="admin-info-address" name="address" rows="2" placeholder="Full office address..."></textarea>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="admin-info-phone" class="form-label fze main-font font-500">Phone No.</label>
+                                                        <input type="text" class="form-control shadow-none fze main-font" id="admin-info-phone" name="phone" placeholder="+91 12345 67890">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="admin-info-email" class="form-label fze main-font font-500">Email</label>
+                                                        <input type="email" class="form-control shadow-none fze main-font" id="admin-info-email" name="email" placeholder="info@example.com">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="admin-info-website" class="form-label fze main-font font-500">Website</label>
+                                                        <input type="url" class="form-control shadow-none fze main-font" id="admin-info-website" name="website" placeholder="https://www.example.com">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="admin-info-emergency" class="form-label fze main-font font-500">Emergency Contact</label>
+                                                        <input type="text" class="form-control shadow-none fze main-font" id="admin-info-emergency" name="emergency_contact" placeholder="+91 98765 43210">
+                                                    </div>
+                                                </div>
+                                                <hr>
+                                                <h6 class="main-font fw-bold fze text-capitalize mb-3"><i class="bi bi-share me-2"></i>Social Media Links</h6>
+                                                <div class="row g-3">
+                                                    <div class="col-md-3">
+                                                        <label for="admin-info-facebook" class="form-label fze main-font font-500"><i class="bi bi-facebook me-1"></i>Facebook</label>
+                                                        <input type="url" class="form-control shadow-none fze main-font" id="admin-info-facebook" name="facebook" placeholder="https://facebook.com/...">
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <label for="admin-info-twitter" class="form-label fze main-font font-500"><i class="bi bi-twitter-x me-1"></i>Twitter / X</label>
+                                                        <input type="url" class="form-control shadow-none fze main-font" id="admin-info-twitter" name="twitter" placeholder="https://twitter.com/...">
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <label for="admin-info-instagram" class="form-label fze main-font font-500"><i class="bi bi-instagram me-1"></i>Instagram</label>
+                                                        <input type="url" class="form-control shadow-none fze main-font" id="admin-info-instagram" name="instagram" placeholder="https://instagram.com/...">
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <label for="admin-info-linkedin" class="form-label fze main-font font-500"><i class="bi bi-linkedin me-1"></i>LinkedIn</label>
+                                                        <input type="url" class="form-control shadow-none fze main-font" id="admin-info-linkedin" name="linkedin" placeholder="https://linkedin.com/...">
+                                                    </div>
+                                                </div>
+                                                <button type="submit" class="btn web-btn-2 px-3 py-2 fze mt-3"><i class="bi bi-save me-2"></i>Save Admin Info</button>
+                                            </form>
+                                            {{-- Preview card showing what will be used on documents --}}
+                                            <div class="card border-0 shadow-sm mt-3">
+                                                <div class="card-header" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-eye me-2"></i>Current Saved Info</h5>
+                                                </div>
+                                                <div class="card-body" id="admin-info-preview-body">
+                                                    <p class="text-muted fze text-center mb-0"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="landing-statistics-view-data">
                                         <div class="container-fluid">
                                             <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
@@ -800,12 +1050,14 @@
                                                                                 </select>
                                                                             </div>
                                                                             <div class="col-md-6 ps-1">
+                                                                                <div id="admin-institute-field-container">
                                                                                 <select id="applicant-centre" name="applicant-centre" class="form-select shadow-none main-font fze">
                                                                                     <option value="" class="main-font fze text-capitalize">Choose Institute</option>
                                                                                     @foreach($institutesdata as $institute)
                                                                                     <option value="{{ $institute->institute_name }}" class="main-font fze">{{ $institute->institute_name }}</option>
                                                                                     @endforeach
                                                                                 </select>
+                                                                            </div>
                                                                             </div>
                                                                          </div>
                                                                          <div class="row">
@@ -1314,17 +1566,17 @@
                                                 <div class="table-responsive">
                                                     <table class="table table-bordered table-striped table-hover">
                                                         <thead style="background-color:#ffcbc8;">
-                                                            <tr>
-                                                                <th class="fze text-center" style="color:#7a0202">#</th>
-                                                                <th class="fze text-capitalize" style="color:#7a0202">department</th>
-                                                                <th class="fze text-capitalize" style="color:#7a0202">course</th>        <th class="fze text-capitalize" style="color:#7a0202">session</th>
-        <th class="fze text-capitalize" style="color:#7a0202">year</th>
-        <th class="fze text-capitalize" style="color:#7a0202">month</th>
-        <th class="fze text-center" style="color:#7a0202">total seats</th>
-        <th class="fze text-center" style="color:#7a0202">occupied</th>
-        <th class="fze text-center" style="color:#7a0202">available</th>
-        <th class="fze text-center" style="color:#7a0202">status</th>
-        <th class="fze text-center" style="color:#7a0202">action</th>
+                                                            <tr>            <th class="fze text-center" style="color:#7a0202">#</th>
+            <th class="fze text-capitalize" style="color:#7a0202">Department</th>
+            <th class="fze text-capitalize" style="color:#7a0202">Course</th>
+            <th class="fze text-capitalize" style="color:#7a0202">Session</th>
+            <th class="fze text-capitalize" style="color:#7a0202">Year</th>
+            <th class="fze text-capitalize" style="color:#7a0202">Month</th>
+            <th class="fze text-center" style="color:#7a0202">Total Seats</th>
+            <th class="fze text-center" style="color:#7a0202">Occupied</th>
+            <th class="fze text-center" style="color:#7a0202">Available</th>
+            <th class="fze text-center" style="color:#7a0202">Status</th>
+            <th class="fze text-center" style="color:#7a0202">Action</th>
     </tr>
 </thead>
 <tbody id="occupied-table-body">
@@ -1454,6 +1706,30 @@
                                     <x-admin-all-download :admin-students="$adminStudents" />
                                     <x-wallet-overview />
                                     <x-admin-renewal-management />
+                                    <div class="admin-renewal-certificates-view-data">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-file-earmark-check me-2"></i>renewal certificates</h5>
+                                                    <small class="text-muted fze">View and generate renewal certificates for approved institutes</small>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font font-500">Filter by Year</label>
+                                                    <select class="form-select shadow-none fze main-font" id="renewal-cert-year-filter">
+                                                        <option value="">-- All Years --</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4 d-flex align-items-end">
+                                                    <button class="btn web-btn-2 fze main-font" onclick="loadRenewalCertificates()"><i class="bi bi-search me-1"></i> Search</button>
+                                                </div>
+                                            </div>
+                                            <div id="renewal-certificates-container" class="table-responsive">
+                                                <p class="text-muted fze text-center py-4"><i class="bi bi-hourglass-split me-2"></i>Select filters and click Search to load renewal certificates.</p>
+                                            </div>
+                                        </div>
+                                    </div>
                                     {{-- old admin-id-card-generate removed - admit card now only under Institutes section --}}
                                     <x-consolidated-marksheet-card :admin-students="$approvedPassouts" />
                                     <x-migration-card :admin-students="$approvedPassouts" />
@@ -1461,11 +1737,21 @@
                                     <x-add-sign :sign-data="$signdata" />
                                     <x-online-all-download :online-applications="$onlineApplications" :submisson-marks="$submittedEnrollments" />
                                     <x-online-marks-entry :onlinemarksentry-applications="$onlineApplications" />
-                                    <x-old-student-view :old-studentsview="$oldstudents" />
+                                    <x-old-student-view :old-studentsview="$oldstudents" :clg-admissions="$clgAdmissions" />
                                     <x-old-student-addmission :department-view="$allDepartments" :institute-view="$institutesdata" />
                                     <x-new-old-students-view :newold-studentsview="$newoldStudents" />
                                     <x-new-old-students-marks-entry :newold-studentsview="$newoldStudents" />
                                     <x-new-old-students-all-download :newold-studentsview="$newoldStudents" />
+                                    {{-- Old Department / Course / Subject views --}}
+                                    <div class="nav-old-departments-view" style="display:none;">
+                                        <x-old-departments-view />
+                                    </div>
+                                    <div class="nav-old-courses-view" style="display:none;">
+                                        <x-old-courses-view />
+                                    </div>
+                                    <div class="nav-old-subjects-view" style="display:none;">
+                                        <x-old-subjects-view />
+                                    </div>
                                     {{-- Institute Admission: Pending --}}
                                     <div class="nav-institute-admission-pending-view h-100">
                                         <div class="card border-0 bg-light shadow w-100">
@@ -1485,11 +1771,7 @@
                                                             <option value="{{ $sess->session_name }}">{{ $sess->session_name }}</option>
                                                             @endforeach
                                                         </select>
-                                                        <select id="admin-inst-pending-batch" class="form-select shadow-none fze main-font" style="width:130px;">
-                                                            <option value="">-- All Batches --</option>
-                                                            <option value="January">January</option>
-                                                            <option value="July">July</option>
-                                                        </select>
+
                                                         <input id="admin-inst-pending-search" type="text" class="form-control shadow-none fze main-font" style="width:200px;" placeholder="Search name / app no">
                                                     </div>
                                                 </div>
@@ -1522,6 +1804,10 @@
                                                 <div class="d-flex justify-content-between align-items-center mb-3">
                                                     <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-check-circle me-2"></i>Admission Approved</h5>
                                                     <div class="d-flex gap-2">
+                                                        <select id="admin-inst-approved-month-filter" class="form-select shadow-none fze main-font" style="width:160px;">
+                                                            <option value="">-- Current Month --</option>
+                                                            <option value="all">-- All Months --</option>
+                                                        </select>
                                                         <select id="admin-inst-approved-filter" class="form-select shadow-none fze main-font" style="width:200px;">
                                                             <option value="">-- All Institutes --</option>
                                                             @foreach($institutesdata as $inst)
@@ -1624,6 +1910,7 @@
                                                             <table class="table table-bordered table-hover mb-0" id="cf-add-table">
                                                                 <thead style="background-color:#ffcbc8;">
                                                                     <tr>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">Sr. No.</th>
                                                                         <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 1</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 2</th>
@@ -1669,6 +1956,7 @@
                                                             <table class="table table-bordered table-striped table-hover mb-0">
                                                                 <thead style="background-color:#ffcbc8;">
                                                                     <tr>
+                                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">Sr. No.</th>
                                                                         <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 1</th>
                                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Center Fee 2</th>
@@ -1742,10 +2030,18 @@
                                             <div class="card border-0 shadow-sm mb-3">
                                                 <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
                                                     <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-check-circle me-2"></i>Marksheet Approved</h5>
+                                                    <a href="{{ route('admin-marksheet-back') }}" target="_blank" class="btn btn-sm btn-secondary fze shadow-none"><i class="bi bi-file-earmark me-1"></i>Back Side</a>
                                                 </div>
                                             </div>
                                             <div class="row mb-3">
-                                                <div class="col-md-4">
+                                                <div class="col-md-3">
+                                                    <label class="form-label fze main-font text-capitalize">filter by month</label>
+                                                    <select class="form-select shadow-none fze main-font" id="marksheet-approved-month-filter">
+                                                        <option value="">-- Current Month --</option>
+                                                        <option value="all">-- All Months --</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-3">
                                                     <label class="form-label fze main-font text-capitalize">filter by institute</label>
                                                     <select class="form-select shadow-none fze main-font" id="marksheet-approved-institute-filter">
                                                         <option value="">-- All Institutes --</option>
@@ -1834,7 +2130,17 @@
                         </div>
                     </div>
                 </div>
-                          <!-- </div> -->
+
+                <!-- Footer Nav -->
+                <nav class="navbar navbar-expand-lg bg-white shadow" style="flex-shrink:0; margin-top:auto;">
+                    <div class="container-fluid">
+                        <span class="navbar-text w-100 text-center fze main-font">
+                            Developed &amp; Designed by
+                            <a href="https://digityxindiaa.in/" target="_blank" class="fw-bold text-decoration-none" style="color:#7a0202;">DIGITYX</a>
+                        </span>
+                    </div>
+                </nav>
+            </div>
         </div>
     </section>
     @include('admindashboard.admin-popups')
@@ -1910,6 +2216,27 @@
     </style>
     @endsection
     @section('extrajs')
+    <script>
+        // ── Department Visibility → Show/Hide Institute (Admin Form) ──
+        var adminDepartmentVisibility = {
+            @foreach($allDepartments as $dept)
+                "{{ $dept->academic_department_name }}": {{ $dept->is_visible ? 'true' : 'false' }},
+            @endforeach
+        };
+
+        $(document).on('change', '#applicant-course-department', function() {
+            var selectedDept = $(this).val();
+            var isVisible = selectedDept ? adminDepartmentVisibility[selectedDept] : true;
+            if (selectedDept && !isVisible) {
+                $('#admin-institute-field-container').hide();
+                $('#applicant-centre').val('');
+                $('#applicant-centre').prop('required', false);
+            } else {
+                $('#admin-institute-field-container').show();
+                $('#applicant-centre').prop('required', true);
+            }
+        });
+    </script>
     @include('admindashboard.admin-js')
     @endsection
     @section('extrajscdns')
@@ -2058,7 +2385,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>

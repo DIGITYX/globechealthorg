@@ -4,6 +4,7 @@
             <th scope="col" class="text-capitalize main-font fze text-start">sl. no.</th>
             <th scope="col" class="text-capitalize main-font fze text-center">department name</th>
             <th scope="col" class="text-capitalize main-font fze text-center">description</th>
+            <th scope="col" class="text-capitalize main-font fze text-center">status</th>
             <th scope="col" class="text-capitalize main-font fze text-center">action</th>
         </tr>
     </thead>
@@ -13,14 +14,22 @@
             <th scope="row" class="text-capitalize main-font fze text-start">{{ $loop->iteration }}</th>
             <td class="text-capitalize main-font fze text-center">{{ $department->academic_department_name }}</td>
             <td class="text-capitalize main-font fze">{{ $department->academic_department_content }}</td>
+            <td class="text-center main-font fze">
+                @if($department->is_visible)
+                    <span class="badge bg-success"><i class="bi bi-eye me-1"></i>Visible</span>
+                @else
+                    <span class="badge bg-secondary"><i class="bi bi-eye-slash me-1"></i>Hidden</span>
+                @endif
+            </td>
             <td class="d-flex justify-content-center align-items-center">
-                <button type="button" data-id="{{ $department->id }}" class="btn btn-info shadow-none border-0 me-2 edit-department" data-bs-toggle="modal" data-bs-target="#edit-department"><i class="fa-solid fa-pen-to-square"></i></button>
+                <button type="button" data-id="{{ $department->id }}" data-visible="{{ $department->is_visible ? 1 : 0 }}" class="btn btn-info shadow-none border-0 me-2 edit-department" data-bs-toggle="modal" data-bs-target="#edit-department"><i class="fa-solid fa-pen-to-square"></i></button>
                 <button type="button" class="btn btn-danger shadow-none border-0 delete-department" data-id="{{ $department->id }}"><i class="fa-solid fa-trash"></i></button>
             </td>
         </tr>
         @empty
         <tr>
             <th scope="row" class="text-capitalize main-font fze">1</th>
+            <td class="text-capitalize main-font fze text-center">null</td>
             <td class="text-capitalize main-font fze text-center">null</td>
             <td class="text-capitalize main-font fze text-center">null</td>
             <td class="text-capitalize main-font fze text-center">null</td>

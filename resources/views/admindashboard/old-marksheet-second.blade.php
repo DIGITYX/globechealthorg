@@ -379,7 +379,12 @@
                                         </tr>
                                         <tr>
                                             <td style=" width:40%;text-align:left; font-weight: bold;">Date of Issue: {{ $studentissueDate }}</td>
-                                            <td style="text-align:right; color: #7a0202;">Website: http://rahsc-india.org / Email: info.rahscindia@gmail.com</td>
+                                            @php
+$useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
+$oldWeb = $useInfo && $useInfo->website ? $useInfo->website : 'http://rahsc-india.org';
+$oldEmail = $useInfo && $useInfo->email ? $useInfo->email : 'info.rahscindia@gmail.com';
+@endphp
+<td style="text-align:right; color: #7a0202;">Website: {{ $oldWeb }} / Email: {{ $oldEmail }}</td>
                                         </tr>
                                     </table>
                                 </td>

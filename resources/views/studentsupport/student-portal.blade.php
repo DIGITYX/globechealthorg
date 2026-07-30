@@ -287,7 +287,7 @@
                         <p class="text-danger fst-italic fze">{{ $message }}</p>
                     @enderror
                 </div>
-                <div class="col-md-6 ps-1 mb-1">
+                <div id="institute-field-container" class="col-md-6 ps-1 mb-1">
                     <select id="applicant-institute" class="form-select py-3 shadow-none main-font fze"
                         name="applicant-institute" value="{{ old('applicant-institute') }}">
                         <option class="fze main-font" value="">Choose Institute</option>
@@ -602,6 +602,28 @@
                 });
 
                 populateBatchMonths('#applicant-CHcourse', '#applicant-CSession', '#applicant-CHMonths');
+
+            // ── Department Visibility → Show/Hide Institute ──
+            var departmentVisibility = {
+                @foreach($allDepartments as $dept)
+                    "{{ $dept->academic_department_name }}": {{ $dept->is_visible ? 'true' : 'false' }},
+                @endforeach
+            };
+
+            function toggleInstituteField() {
+                var selectedDept = $('#applicant-CD').val();
+                var isVisible = selectedDept ? departmentVisibility[selectedDept] : true;
+                if (selectedDept && !isVisible) {
+                    $('#institute-field-container').hide();
+                    $('#applicant-institute').val('');
+                    $('#applicant-institute').prop('required', false);
+                } else {
+                    $('#institute-field-container').show();
+                    $('#applicant-institute').prop('required', true);
+                }
+            }
+
+            $(this).on('change', '#applicant-CD', toggleInstituteField);
             });
         </script>
     @endsection

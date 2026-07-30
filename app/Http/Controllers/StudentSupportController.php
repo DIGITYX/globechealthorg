@@ -152,7 +152,18 @@ public function onlineApplication(Request $request)
                 "online-applicant-city" => "required",
                 "online-applicant-zip" => "required",
                 "online-applicant-state" => "required",
-                "applicant-institute" => "required",
+                "applicant-institute" => [
+                    'required_without:applicant-CD',
+                    function ($attribute, $value, $fail) use ($request) {
+                        $department = $request->input('applicant-CD');
+                        if ($department) {
+                            $dept = \App\Models\CreateDepartment::where('academic_department_name', $department)->first();
+                            if ($dept && $dept->is_visible && empty($value)) {
+                                $fail('Please select your institute.');
+                            }
+                        }
+                    },
+                ],
             ],
             [
                 "applicant-name.required" => "Please enter your name.",

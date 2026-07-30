@@ -8,6 +8,8 @@ use App\Models\AddSign;
 use App\Models\Admin;
 
 use App\Models\BlogsContent;
+use App\Models\CareerPathContent;
+use App\Models\AhaEdgeContent;
 use App\Models\CampusContents;
 use App\Models\CourseContent;
 use App\Models\CreateCourse;
@@ -23,6 +25,12 @@ use App\Models\OldMarksheetSubmit;
 use App\Models\OldStudentfromInstituteNew;
 use App\Models\OldStudentfromNew;
 use App\Models\OldStudents;
+use App\Models\ClgAdmission;
+use App\Models\ClgCertificate;
+use App\Models\ClgAdmissionOld;
+use App\Models\ClgDepartmentOld;
+use App\Models\ClgSkillDevelopment;
+use App\Models\ClgSubjectOld;
 use App\Models\OnlineApplication;
 use App\Models\PassoutStudent;
 use App\Models\PassoutDocumentAccessLog;
@@ -41,6 +49,7 @@ use App\Models\WalletTransaction;
 use App\Models\WalletCreditRequest;
 use App\Models\InstituteRenewalPlan;
 use App\Models\InstituteRenewalRequest;
+use App\Models\LatestNews;
 use App\Exceptions\InsufficientWalletBalanceException;
 use App\Services\WalletService;
 use App\Services\PassoutService;
@@ -99,6 +108,7 @@ class AdminController extends Controller
             $oldStudentsConnectionError = true;
         }
         $newoldStudents = OldStudentfromNew::all();
+        $clgAdmissions = ClgAdmission::paginate(15);
         $signdata = AddSign::all();
         $institutestudents = InstituteStudentPersonalDetails::all();
         $instituteOldStudents = OldStudentfromInstituteNew::all();
@@ -135,6 +145,7 @@ class AdminController extends Controller
                 "oldstudents",
                 "oldStudentsConnectionError",
                 "newoldStudents",
+                "clgAdmissions",
                 "signdata",
                 "institutestudents",
                 "instituteOldStudents",
@@ -437,6 +448,94 @@ class AdminController extends Controller
         } catch (\Exception $e) {
             return response()->json([
                 "message" => "An error occurred while updating the notice.",
+            ]);
+        }
+    }
+
+    // ─── LATEST NEWS CRUD ──────────────────────────────────────────
+
+    public function AddLatestNews(Request $request)
+    {
+        $request->validate([
+            'news-content' => 'required|min:2',
+            'news-new-until' => 'nullable|date',
+        ], [
+            'news-content.required' => 'Please enter news content.',
+            'news-content.min' => 'News content must be at least 2 characters.',
+        ]);
+
+        $matchData = [
+            'news_content' => $request['news-content'],
+            'new_until' => $request['news-new-until'] ?? null,
+            'is_active' => 1,
+        ];
+
+        $result = LatestNews::create($matchData);
+
+        if ($result) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Latest news added successfully!',
+            ]);
+        }
+    }
+
+    public function FetchLatestNews()
+    {
+        $news = LatestNews::orderBy('id', 'desc')->get()->map(function ($item) {
+            $item->is_new = $item->is_new;
+            return $item;
+        });
+        return response()->json($news);
+    }
+
+    public function UpdateLatestNews($id)
+    {
+        $news = LatestNews::find($id);
+        if (!$news) {
+            return response()->json(['status' => 404, 'message' => 'News not found.']);
+        }
+
+        $getData = request()->validate([
+            'update-news-content' => 'nullable|min:2',
+            'update-news-new-until' => 'nullable|date',
+            'update-news-is-active' => 'nullable|boolean',
+        ]);
+
+        $matchData = [];
+        if (isset($getData['update-news-content'])) {
+            $matchData['news_content'] = $getData['update-news-content'];
+        }
+        if (array_key_exists('update-news-new-until', $getData)) {
+            $matchData['new_until'] = $getData['update-news-new-until'];
+        }
+        if (request()->has('update-news-is-active')) {
+            $matchData['is_active'] = request('update-news-is-active');
+        }
+
+        $news->update($matchData);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Latest news updated successfully!',
+        ]);
+    }
+
+    public function DeleteLatestNews($id)
+    {
+        try {
+            $news = LatestNews::find($id);
+            if (!$news) {
+                return response()->json(['message' => 'News not found.']);
+            }
+            $news->delete();
+            return response()->json([
+                'status' => 200,
+                'message' => 'Latest news deleted successfully.',
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'An error occurred while deleting.',
             ]);
         }
     }
@@ -1078,6 +1177,337 @@ class AdminController extends Controller
         }
     }
 
+    // ─── CAREER PATH CRUD ──────────────────────────────────────────
+
+    public function CreateCareerPathContent(Request $request)
+    {
+        $getData = $request->validate(
+            [
+                "career-path-title" => "required|min:2",
+                "career-path-content" => "required",
+                "career-path-short-desc" => "nullable",
+            ],
+            [
+                "career-path-title.required" => "The career path title is required!",
+                "career-path-title.min" =>
+                    "The career path title must be at least 2 characters long!",
+                "career-path-content.required" =>
+                    "The career path content is required!",
+            ],
+        );
+
+        $matchData = [
+            "title" => $getData["career-path-title"],
+            "short_desc" => $getData["career-path-short-desc"] ?? null,
+            "content" => $getData["career-path-content"],
+        ];
+
+        CareerPathContent::create($matchData);
+
+        return response()->json([
+            "status" => "success",
+            "message" => "Career path added successfully!",
+        ]);
+    }
+
+    public function FetchCareerPathContent()
+    {
+        $fetchCareerPath = CareerPathContent::all();
+        return response()->json($fetchCareerPath);
+    }
+
+    public function DeleteCareerPathContent($id)
+    {
+        try {
+            $deleteCareerPath = CareerPathContent::find($id);
+            if (!$deleteCareerPath) {
+                return response()->json([
+                    "message" => "Career path content not found.",
+                ]);
+            }
+            $deleteCareerPath->delete();
+            return response()->json([
+                "status" => "success",
+                "message" => "Career path content deleted successfully.",
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                "message" => "An error occurred while deleting the content.",
+            ]);
+        }
+    }
+
+    public function ToggleCareerPathVisibility(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer|exists:career_path_contents,id',
+            'is_visible' => 'required|boolean',
+        ]);
+
+        $careerPath = CareerPathContent::findOrFail($request->id);
+        $careerPath->is_visible = $request->is_visible;
+        $careerPath->save();
+
+        $status = $request->is_visible ? 'visible' : 'hidden';
+        return response()->json([
+            'status' => 'success',
+            'message' => "Career path is now {$status} on the frontend.",
+        ]);
+    }
+
+    public function UpdateCareerPathContent($id)
+    {
+        try {
+            $updateCareerPath = CareerPathContent::find($id);
+
+            if (!$updateCareerPath) {
+                return response()->json(["message" => "Career path not found."]);
+            } else {
+                $getData = request()->validate(
+                    [
+                        "update-career-path-title" => "nullable|min:2",
+                        "update-career-path-content" => "nullable",
+                        "update-career-path-short-desc" => "nullable",
+                    ],
+                    [
+                        "update-career-path-title.min" =>
+                            "Career path title must be at least 2 characters long!",
+                    ],
+                );
+                $matchData = [
+                    "title" => $getData["update-career-path-title"],
+                    "content" => $getData["update-career-path-content"],
+                    "short_desc" => $getData["update-career-path-short-desc"] ?? null,
+                ];
+
+                $updateCareerPath->update($matchData);
+                return response()->json([
+                    "status" => "success",
+                    "message" => "Career path updated successfully!",
+                ]);
+            }
+        } catch (\Exception $e) {
+            return response()->json([
+                "message" => "An error occurred while updating the career path.",
+            ]);
+        }
+    }
+
+    // ─── AHA EDGE CRUD ──────────────────────────────────────────
+
+    public function CreateAhaEdgeContent(Request $request)
+    {
+        $getData = $request->validate(
+            [
+                "aha-edge-title" => "required|min:2",
+                "aha-edge-content" => "required",
+                "aha-edge-short-desc" => "nullable",
+            ],
+            [
+                "aha-edge-title.required" => "The AHA Edge title is required!",
+                "aha-edge-title.min" =>
+                    "The AHA Edge title must be at least 2 characters long!",
+                "aha-edge-content.required" =>
+                    "The AHA Edge content is required!",
+            ],
+        );
+
+        $matchData = [
+            "title" => $getData["aha-edge-title"],
+            "short_desc" => $getData["aha-edge-short-desc"] ?? null,
+            "content" => $getData["aha-edge-content"],
+        ];
+
+        AhaEdgeContent::create($matchData);
+
+        return response()->json([
+            "status" => "success",
+            "message" => "AHA Edge content added successfully!",
+        ]);
+    }
+
+    public function FetchAhaEdgeContent()
+    {
+        $fetchAhaEdge = AhaEdgeContent::all();
+        return response()->json($fetchAhaEdge);
+    }
+
+    public function DeleteAhaEdgeContent($id)
+    {
+        try {
+            $deleteAhaEdge = AhaEdgeContent::find($id);
+            if (!$deleteAhaEdge) {
+                return response()->json([
+                    "message" => "AHA Edge content not found.",
+                ]);
+            }
+            $deleteAhaEdge->delete();
+            return response()->json([
+                "status" => "success",
+                "message" => "AHA Edge content deleted successfully.",
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                "message" => "An error occurred while deleting the content.",
+            ]);
+        }
+    }
+
+    public function ToggleAhaEdgeVisibility(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer|exists:aha_edge_contents,id',
+            'is_visible' => 'required|boolean',
+        ]);
+
+        $ahaEdge = AhaEdgeContent::findOrFail($request->id);
+        $ahaEdge->is_visible = $request->is_visible;
+        $ahaEdge->save();
+
+        $status = $request->is_visible ? 'visible' : 'hidden';
+        return response()->json([
+            'status' => 'success',
+            'message' => "AHA Edge is now {$status} on the frontend.",
+        ]);
+    }
+
+    public function UpdateAhaEdgeContent($id)
+    {
+        try {
+            $updateAhaEdge = AhaEdgeContent::find($id);
+
+            if (!$updateAhaEdge) {
+                return response()->json(["message" => "AHA Edge content not found."]);
+            } else {
+                $getData = request()->validate(
+                    [
+                        "update-aha-edge-title" => "nullable|min:2",
+                        "update-aha-edge-content" => "nullable",
+                        "update-aha-edge-short-desc" => "nullable",
+                    ],
+                    [
+                        "update-aha-edge-title.min" =>
+                            "AHA Edge title must be at least 2 characters long!",
+                    ],
+                );
+                $matchData = [
+                    "title" => $getData["update-aha-edge-title"],
+                    "content" => $getData["update-aha-edge-content"],
+                    "short_desc" => $getData["update-aha-edge-short-desc"] ?? null,
+                ];
+
+                $updateAhaEdge->update($matchData);
+                return response()->json([
+                    "status" => "success",
+                    "message" => "AHA Edge content updated successfully!",
+                ]);
+            }
+        } catch (\Exception $e) {
+            return response()->json([
+                "message" => "An error occurred while updating the AHA Edge content.",
+            ]);
+        }
+    }
+
+    // ─── ADMIN INFO CRUD ──────────────────────────────────────────
+
+    public function SaveAdminInfo(Request $request)
+    {
+        $request->validate([
+            "address" => "nullable",
+            "phone" => "nullable",
+            "email" => "nullable|email",
+            "website" => "nullable|url",
+            "emergency_contact" => "nullable",
+            "facebook" => "nullable|url",
+            "twitter" => "nullable|url",
+            "instagram" => "nullable|url",
+            "linkedin" => "nullable|url",
+        ]);
+
+        $adminInfo = \App\Models\AdminInfo::first();
+        if (!$adminInfo) {
+            $adminInfo = new \App\Models\AdminInfo();
+        }
+
+        $adminInfo->address = $request->address;
+        $adminInfo->phone = $request->phone;
+        $adminInfo->email = $request->email;
+        $adminInfo->website = $request->website;
+        $adminInfo->emergency_contact = $request->emergency_contact;
+        $adminInfo->facebook = $request->facebook;
+        $adminInfo->twitter = $request->twitter;
+        $adminInfo->instagram = $request->instagram;
+        $adminInfo->linkedin = $request->linkedin;
+        $adminInfo->save();
+
+        return response()->json([
+            "status" => "success",
+            "message" => "Admin info saved successfully!",
+        ]);
+    }
+
+    public function FetchAdminInfo()
+    {
+        $adminInfo = \App\Models\AdminInfo::first();
+        return response()->json($adminInfo ?: []);
+    }
+
+    public function ToggleAdminInfo(Request $request)
+    {
+        $request->validate([
+            'is_active' => 'required|boolean',
+        ]);
+
+        $adminInfo = \App\Models\AdminInfo::first();
+        if (!$adminInfo) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'No admin info found. Save info first.',
+            ]);
+        }
+
+        $adminInfo->is_active = $request->is_active;
+        $adminInfo->save();
+
+        $status = $request->is_active ? 'enabled' : 'disabled';
+        return response()->json([
+            'status' => 'success',
+            'message' => "Admin info is now {$status}. Dynamic data will " . ($request->is_active ? 'be used' : 'NOT be used') . " on documents.",
+        ]);
+    }
+
+    public function UpdateAhaEdgeImage(Request $request)
+    {
+        $request->validate([
+            "aha-edge-image-input" => "required|mimes:png,jpg,jpeg|max:2048|dimensions:max_width=150,max_height=180",
+        ], [
+            "aha-edge-image-input.required" => "Please select an image!",
+            "aha-edge-image-input.mimes" => "The image must be a PNG, JPG, or JPEG file!",
+            "aha-edge-image-input.max" => "The image file size must not exceed 2 MB!",
+            "aha-edge-image-input.dimensions" => "The image must be 150px wide or smaller, and 180px tall or smaller!",
+        ]);
+
+        $landing = \App\Models\LandingContents::first();
+        if (!$landing) {
+            $landing = \App\Models\LandingContents::create([]);
+        }
+
+        if ($landing->aha_edge_image) {
+            \Illuminate\Support\Facades\Storage::disk("public")->delete($landing->aha_edge_image);
+        }
+
+        $path = $request->file("aha-edge-image-input")->store("ahaedge", "public");
+        $landing->aha_edge_image = $path;
+        $landing->save();
+
+        return response()->json([
+            "status" => "success",
+            "message" => "AHA Edge image updated successfully!",
+            "image_url" => asset("storage/" . $path),
+        ]);
+    }
+
     public function CreateTestimonialContent(Request $request)
     {
         $getData = $request->validate(
@@ -1247,7 +1677,18 @@ class AdminController extends Controller
                     "required|mimes:png,jpg,jpeg|max:300",
                 "applicant-aadhaar-img" => "required|mimes:pdf",
                 "applicant-signature" => "required|mimes:jpg,png,jpeg|max:300",
-                "applicant-centre" => "required",
+                "applicant-centre" => [
+                    'required_without:applicant-course-department',
+                    function ($attribute, $value, $fail) use ($request) {
+                        $department = $request->input('applicant-course-department');
+                        if ($department) {
+                            $dept = \App\Models\CreateDepartment::where('academic_department_name', $department)->first();
+                            if ($dept && $dept->is_visible && empty($value)) {
+                                $fail('Please select student centre.');
+                            }
+                        }
+                    },
+                ],
             ],
             [
                 "applicant-first-name.required" =>
@@ -1817,6 +2258,7 @@ class AdminController extends Controller
                 }
             DB::transaction(function () use ($status, $institute, $courseFees, $walletService, $request) {
                 $status->status = "approved";
+                $status->updated_at = now();
                 $status->save();
 
                 if ($institute && $courseFees > 0) {
@@ -2017,6 +2459,7 @@ class AdminController extends Controller
             "academic_department_name" => $request["academic-department-name"],
             "academic_department_content" =>
                 $request["academic-department-content"],
+            "is_visible" => $request->has('academic-department-visibility') ? 1 : 0,
         ];
 
         $result = CreateDepartment::create($matchData);
@@ -2051,6 +2494,7 @@ class AdminController extends Controller
                 "academic_department_name" => $validated["department-name"],
                 "academic_department_content" =>
                     $validated["department-description"],
+                "is_visible" => $request->has('department-is-visible') ? 1 : 0,
             ],
         );
         if ($department) {
@@ -2353,11 +2797,8 @@ class AdminController extends Controller
             return response()->json(['error' => 'No syllabus found'], 404);
         }
 
-        $logoPath = public_path('assets/images/logo.png');
-        $logoBase64 = null;
-        if (file_exists($logoPath)) {
-            $logoBase64 = 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath));
-        }
+        // Downscaled logo (source is multi-megapixel; full size makes Dompdf extremely slow)
+        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo.png'), 400);
 
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('institute.syllabus-pdf', [
             'syllabuses' => $syllabuses,
@@ -2430,8 +2871,13 @@ class AdminController extends Controller
         // Build a clean list of { label, year, semester } options
         $options = $rows->map(function ($r) {
             $parts = array_filter([$r->year, $r->semester ? 'Sem ' . $r->semester : null]);
+            $label = implode(' — ', $parts);
+            // For short courses (3/6 month) with no year/semester, show 'Final'
+            if (empty($label)) {
+                $label = 'Final';
+            }
             return [
-                'label'    => implode(' — ', $parts) ?: 'General',
+                'label'    => $label,
                 'year'     => $r->year,
                 'semester' => $r->semester,
             ];
@@ -2446,7 +2892,7 @@ class AdminController extends Controller
 
         $query = \App\Models\Syllabus::where('department', $request->department)
             ->where('course', $request->course)
-            ->select('id', 'subject_name', 'subject_code', 'year', 'semester')
+            ->select('id', 'subject_name', 'subject_code', 'year', 'semester', 'theory_max_hours', 'practical_max_hours')
             ->orderBy('year')
             ->orderBy('semester')
             ->orderBy('subject_name');
@@ -2478,6 +2924,7 @@ class AdminController extends Controller
         $course     = $request->course;
         $session    = $request->session;
         $batch      = $request->batch ?? null;
+        $calYear    = $request->cal_year ?? null;
         $examHeld   = $request->exam_held;
         $year       = $request->year ?? null;
         $semester   = $request->semester ?? null;
@@ -2486,7 +2933,8 @@ class AdminController extends Controller
         $deleteQuery = \App\Models\Datesheet::where('department', $department)
             ->where('course', $course)
             ->where('session', $session)
-            ->where('exam_held', $examHeld);
+            ->where('exam_held', $examHeld)
+            ->where('batch', $batch);
 
         if ($year !== null) {
             $deleteQuery->where('year', $year);
@@ -2503,15 +2951,16 @@ class AdminController extends Controller
                 'course'       => $course,
                 'session'      => $session,
                 'batch'        => $batch,
+                'cal_year'     => $calYear,
                 'exam_held'    => $examHeld,
                 'year'         => $year,
                 'semester'     => $semester,
                 'subject_name' => $sub['subject_name'],
                 'subject_code' => $sub['subject_code'] ?? null,
                 'exam_date'    => !empty($sub['exam_date']) ? $sub['exam_date'] : null,
-                'start_time'   => $sub['start_time'] ?? null,
-                'end_time'     => $sub['end_time'] ?? null,
-                'max_hours'    => !empty($sub['max_hours']) ? $sub['max_hours'] : null,
+                'start_time'   => !empty($sub['start_time']) ? $sub['start_time'] : null,
+                'end_time'     => !empty($sub['end_time']) ? $sub['end_time'] : null,
+                'max_hours'    => $sub['max_hours'] ?? null,
             ]);
         }
 
@@ -2543,6 +2992,12 @@ class AdminController extends Controller
         }
         if ($request->filled('semester')) {
             $query->where('semester', $request->semester);
+        }
+        if ($request->filled('cal_year')) {
+            $query->where('cal_year', $request->cal_year);
+        }
+        if ($request->filled('batch')) {
+            $query->where('batch', $request->batch);
         }
 
         $rows = $query->orderBy('exam_date')->get();
@@ -2581,15 +3036,23 @@ class AdminController extends Controller
 
         $datesheets = $query->orderBy('exam_date', 'asc')->get();
 
-        // Use admin logo for datesheet PDF (same as institute style)
-        $logoBase64 = null;
-        $adminLogoPath = public_path('assets/images/logo.png');
-        if (file_exists($adminLogoPath)) {
-            $ext = strtolower(pathinfo($adminLogoPath, PATHINFO_EXTENSION));
-            $mime = $ext === 'jpg' ? 'jpeg' : $ext;
-            $logoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($adminLogoPath));
-        }
+        // Use admin logo for datesheet PDF — downscaled (full size makes Dompdf extremely slow)
+        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo.png'), 400);
         $appName = config('app.name', 'Global Allied Healthcare Skill Council');
+
+        // Load sign & stamp from admin panel
+        $signBase64 = null;
+        $stampBase64 = null;
+        $signName = 'Globe Allied Healthcare Skill Council';
+        $sign = \App\Models\AddSign::first();
+        if ($sign) {
+            if ($sign->director_academics) {
+                $signBase64 = \App\Support\PdfImage::dataUri(storage_path('app/public/' . $sign->director_academics), 400);
+            }
+            if ($sign->stamp_pic) {
+                $stampBase64 = \App\Support\PdfImage::dataUri(storage_path('app/public/' . $sign->stamp_pic), 400);
+            }
+        }
 
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('institute.datesheet-pdf', [
             'datesheets' => $datesheets,
@@ -2602,10 +3065,47 @@ class AdminController extends Controller
             'semester' => $semester,
             'logoBase64' => $logoBase64,
             'appName' => $appName,
+            'signBase64' => $signBase64,
+            'stampBase64' => $stampBase64,
+            'signName' => $signName,
         ]);
 
         $filename = 'datesheet_' . str_replace(['/', ' '], '-', $examHeld) . '_' . str_replace(' ', '-', $course) . '.pdf';
         return $pdf->stream($filename);
+    }
+
+    /**
+     * Delete all datesheets matching a group key.
+     */
+    public function DeleteDatesheetGroup(Request $request)
+    {
+        $key = $request->input('key');
+        if (!$key) {
+            return response()->json(['status' => 400, 'message' => 'Missing group key.']);
+        }
+        $parts = explode('|', $key);
+        if (count($parts) < 5) {
+            return response()->json(['status' => 400, 'message' => 'Invalid group key.']);
+        }
+        // key = department|course|session|batch|exam_held|year|semester
+        $department = $parts[0];
+        $course     = $parts[1];
+        $session    = $parts[2];
+        $batch      = $parts[3];
+        $examHeld   = $parts[4];
+        $year       = $parts[5] ?? '';
+        $semester   = $parts[6] ?? '';
+
+        $query = \App\Models\Datesheet::where('department', $department)
+            ->where('course', $course)
+            ->where('session', $session)
+            ->where('batch', $batch)
+            ->where('exam_held', $examHeld);
+        if ($year)   $query->where('year', $year);
+        if ($semester) $query->where('semester', $semester);
+
+        $deleted = $query->delete();
+        return response()->json(['status' => 200, 'message' => "{$deleted} datesheet entries deleted."]);
     }
 
     // ===== EXAM HELD =====
@@ -2624,8 +3124,12 @@ class AdminController extends Controller
 
         $options = $rows->map(function ($r) {
             $parts = array_filter([$r->year, $r->semester ? 'Sem ' . $r->semester : null]);
+            $label = implode(' — ', $parts);
+            if (empty($label)) {
+                $label = 'Final';
+            }
             return [
-                'label'    => implode(' — ', $parts) ?: 'General',
+                'label'    => $label,
                 'year'     => $r->year,
                 'semester' => $r->semester,
             ];
@@ -2753,6 +3257,66 @@ class AdminController extends Controller
                 'class_professional_doc' => $pgDetails ? $pgDetails->professionalsupporteddocument : null,
             ]
         ]);
+    }
+
+    public function FetchClgAdmissions(Request $request)
+    {
+        $perPage = $request->get('per_page', 15);
+        $admissions = ClgAdmission::orderBy('id', 'desc')->paginate($perPage);
+        return response()->json($admissions);
+    }
+
+    public function FetchOldDepartments(Request $request)
+    {
+        $perPage = $request->get('per_page', 20);
+        $departments = ClgDepartmentOld::where('deleted', 0)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+        return response()->json($departments);
+    }
+
+    public function FetchOldCourses(Request $request)
+    {
+        $perPage = $request->get('per_page', 20);
+        $courses = ClgSkillDevelopment::where('deleted', 0)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+        return response()->json($courses);
+    }
+
+    public function FetchOldSubjects(Request $request)
+    {
+        $perPage = $request->get('per_page', 20);
+        $subjects = ClgSubjectOld::where('deleted', 0)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+        return response()->json($subjects);
+    }
+
+    public function FetchClgCertificates(Request $request)
+    {
+        $perPage = $request->get('per_page', 15);
+        $certificates = ClgCertificate::where('deleted', 0)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+        return response()->json($certificates);
+    }
+
+    public function FetchClgAdmissionOld(Request $request)
+    {
+        $perPage = $request->get('per_page', 15);
+        $admissions = ClgAdmissionOld::whereNotNull('enrollment_number')
+            ->where('enrollment_number', '!=', '')
+            ->where('deleted', 0)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+        return response()->json($admissions);
+    }
+
+    public function RahscCertificate($id)
+    {
+        $studentData = ClgCertificate::where('id', $id)->where('deleted', 0)->firstOrFail();
+        return view("admindashboard.rahsc-certificate", compact("studentData"));
     }
 
     private function generateStrongPassword($length = 8)
@@ -3546,48 +4110,38 @@ class AdminController extends Controller
             $request->validate(
                 [
                     "examination-controller" =>
-                        "required|image|mimes:png|max:200",
-                    "prepared-by" => "required|image|mimes:png|max:200",
-                    "checked-by" => "required|image|mimes:png|max:200",
-                    "verified-by" => "required|image|mimes:png|max:200",
-                    "director-academics" => "required|image|mimes:png|max:200",
+                        "nullable|image|mimes:png|max:200",
+                    "prepared-by" => "nullable|image|mimes:png|max:200",
+                    "checked-by" => "nullable|image|mimes:png|max:200",
+                    "verified-by" => "nullable|image|mimes:png|max:200",
+                    "director-academics" => "nullable|image|mimes:png|max:200",
                     "stamp-pic" => "nullable|image|mimes:png|max:500",
                 ],
                 [
-                    "examination-controller.required" =>
-                        "Please upload the Examination Controller signature.",
                     "examination-controller.image" =>
                         "The Examination Controller signature must be a valid image file.",
                     "examination-controller.mimes" =>
                         "The Examination Controller signature must be a PNG file.",
                     "examination-controller.max" =>
                         "The Examination Controller signature must be 200KB or smaller.",
-                    "prepared-by.required" =>
-                        "Please upload the Prepared By signature.",
                     "prepared-by.image" =>
                         "The Prepared By signature must be a valid image file.",
                     "prepared-by.mimes" =>
                         "The Prepared By signature must be a PNG file.",
                     "prepared-by.max" =>
                         "The Prepared By signature must be 200KB or smaller.",
-                    "checked-by.required" =>
-                        "Please upload the Checked By signature.",
                     "checked-by.image" =>
                         "The Checked By signature must be a valid image file.",
                     "checked-by.mimes" =>
                         "The Checked By signature must be a PNG file.",
                     "checked-by.max" =>
                         "The Checked By signature must be 200KB or smaller.",
-                    "verified-by.required" =>
-                        "Please upload the Verified By signature.",
                     "verified-by.image" =>
                         "The Verified By signature must be a valid image file.",
                     "verified-by.mimes" =>
                         "The Verified By signature must be a PNG file.",
                     "verified-by.max" =>
                         "The Verified By signature must be 200KB or smaller.",
-                    "director-academics.required" =>
-                        "Please upload the Director (Academics) signature.",
                     "director-academics.image" =>
                         "The Director (Academics) signature must be a valid image file.",
                     "director-academics.mimes" =>
@@ -3648,9 +4202,12 @@ class AdminController extends Controller
         $result = AddSign::updateOrCreate(["id" => 1], $matchData);
 
         if ($result) {
+            // Return fresh sign data so the frontend can update the table without page reload
+            $fresh = AddSign::first();
             return response()->json([
                 "status" => 200,
                 "message" => "Signature Stored Successfully",
+                "data" => $fresh ? $fresh->toArray() : null,
             ]);
         } else {
             return response()->json(
@@ -4312,6 +4869,7 @@ class AdminController extends Controller
         }
 
         $status->status = "approved";
+        $status->updated_at = now();
         if (!$status->applicant_enrollment_no) {
             $status->applicant_enrollment_no = "G" . rand(100000000, 999999999);
         }
@@ -4776,6 +5334,7 @@ class AdminController extends Controller
         }
 
         $data->status = "approved";
+        $data->updated_at = now();
         $data->save();
 
         return response()->json([
@@ -5134,6 +5693,9 @@ class AdminController extends Controller
     {
         $course = $request->input('course');
         $session = $request->input('session');
+        $department = $request->input('department');
+        $year = $request->input('year');
+        $semester = $request->input('semester');
 
         if (!$course || !$session) {
             return response()->json([
@@ -5176,6 +5738,35 @@ class AdminController extends Controller
                 usort($batches, function($a, $b) use ($monthOrder) {
                     return ($monthOrder[$a] ?? 99) - ($monthOrder[$b] ?? 99);
                 });
+            }
+
+            // Filter out batches that already have datesheets for this combination
+            $usedQuery = \App\Models\Datesheet::where('department', $department)
+                ->where('course', $course)
+                ->where('session', $session);
+
+            if ($year) {
+                $usedQuery->where('year', $year);
+            }
+            if ($semester) {
+                $usedQuery->where('semester', $semester);
+            }
+
+            $usedBatches = $usedQuery->whereNotNull('batch')
+                ->distinct()
+                ->pluck('batch')
+                ->toArray();
+
+            if (!empty($usedBatches)) {
+                $filtered = array_values(array_diff($batches, $usedBatches));
+                if (empty($filtered)) {
+                    return response()->json([
+                        'success' => true,
+                        'batches' => [],
+                        'all_used' => true
+                    ]);
+                }
+                $batches = $filtered;
             }
 
             return response()->json([
@@ -6078,10 +6669,11 @@ class AdminController extends Controller
             'placements' => PlacementpartnerContent::count(),
             'members' => MemberContent::count(),
             'study_centers' => AddInstitute::count(),
+            'unique_visitors' => \App\Models\VisitorLog::count(), // real DB count from visitor_logs
         ];
 
         $result = [];
-        foreach (['courses', 'students', 'placements', 'members', 'study_centers'] as $key) {
+        foreach (['courses', 'students', 'placements', 'members', 'study_centers', 'unique_visitors'] as $key) {
             $stat = $stats->get($key);
             $result[] = [
                 'id' => $stat ? $stat->id : null,
@@ -6171,6 +6763,19 @@ class AdminController extends Controller
             } else {
                 $query->whereRaw('LOWER(status) = ?', [$status]);
             }
+        }
+
+        // Month filter (by updated_at — reflects when admin approved)
+        if ($request->filled('month') && $request->month !== 'all') {
+            $monthParts = explode('-', $request->month);
+            if (count($monthParts) === 2) {
+                $query->whereYear('updated_at', $monthParts[0])
+                      ->whereMonth('updated_at', $monthParts[1]);
+            }
+        } elseif (!$request->filled('month') || $request->month === '') {
+            // Default: show current month only
+            $query->whereYear('updated_at', now()->year)
+                  ->whereMonth('updated_at', now()->month);
         }
 
         return response()->json($query->orderByDesc('id')->get());
@@ -6333,9 +6938,92 @@ class AdminController extends Controller
             });
         }
 
+        // Month filter (by approved_at)
+        if ($request->filled('month') && $request->month !== 'all') {
+            $monthParts = explode('-', $request->month);
+            if (count($monthParts) === 2) {
+                $query->whereYear('marksheet_semesters.approved_at', $monthParts[0])
+                      ->whereMonth('marksheet_semesters.approved_at', $monthParts[1]);
+            }
+        } elseif (!$request->filled('month') || $request->month === '') {
+            // Default: show current month only
+            $query->whereYear('marksheet_semesters.approved_at', now()->year)
+                  ->whereMonth('marksheet_semesters.approved_at', now()->month);
+        }
+
         $semesters = $query->orderBy('marksheet_semesters.approved_at', 'desc')->get();
 
         return response()->json(['status' => 200, 'semesters' => $semesters]);
+    }
+
+    /**
+     * Fetch distinct months (YYYY-MM) that have approved admission records.
+     * Used to populate the month filter dropdown dynamically.
+     */
+    public function FetchApprovedAdmissionMonths(Request $request)
+    {
+        $query = InstituteStudentPersonalDetails::where('status', 'approved')
+            ->selectRaw('DISTINCT YEAR(updated_at) as yr, MONTH(updated_at) as mo')
+            ->whereNotNull('updated_at')
+            ->orderBy('yr', 'desc')
+            ->orderBy('mo', 'desc');
+
+        if ($request->filled('institute')) {
+            $query->where('institute_name', $request->institute);
+        }
+
+        $months = $query->get()->map(function ($row) {
+            $date = \Carbon\Carbon::create($row->yr, $row->mo, 1);
+            return [
+                'value' => sprintf('%04d-%02d', $row->yr, $row->mo),
+                'label' => $date->format('F Y'),
+            ];
+        });
+
+        return response()->json(['status' => 200, 'months' => $months]);
+    }
+
+    /**
+     * Fetch distinct months (YYYY-MM) that have approved marksheet records.
+     * Used to populate the month filter dropdown dynamically.
+     */
+    public function MarksheetBack()
+    {
+        // Convert background image to base64 (Dompdf cannot load external CSS background URLs)
+        $bgBase64 = null;
+        $bgPath = public_path('assets/images/marksheetback.png');
+        if (file_exists($bgPath)) {
+            $ext = strtolower(pathinfo($bgPath, PATHINFO_EXTENSION));
+            $mime = $ext === 'jpg' ? 'jpeg' : $ext;
+            $bgBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($bgPath));
+        }
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.marksheet-back', compact('bgBase64'));
+        $pdf->setPaper('A4', 'portrait');
+        return $pdf->stream('marksheet-back.pdf');
+    }
+
+    /**
+     * Fetch distinct months (YYYY-MM) that have approved marksheet records.
+     * Used to populate the month filter dropdown dynamically.
+     */
+    public function FetchApprovedMarksheetMonths(Request $request)
+    {
+        $query = MarksheetSemester::where('marksheet_status', 'approved')
+            ->selectRaw('DISTINCT YEAR(approved_at) as yr, MONTH(approved_at) as mo')
+            ->whereNotNull('approved_at')
+            ->orderBy('yr', 'desc')
+            ->orderBy('mo', 'desc');
+
+        $months = $query->get()->map(function ($row) {
+            $date = \Carbon\Carbon::create($row->yr, $row->mo, 1);
+            return [
+                'value' => sprintf('%04d-%02d', $row->yr, $row->mo),
+                'label' => $date->format('F Y'),
+            ];
+        });
+
+        return response()->json(['status' => 200, 'months' => $months]);
     }
 
     /**
@@ -6471,7 +7159,8 @@ class AdminController extends Controller
             $semSem->enrollment_no, 'institute', 'marksheet', (string) $syllabusYear, 'MS'
         );
         $documentBarcode = $documentService->barcodeImage($document);
-        $documentQr = $documentService->qrImage($document);
+        // PNG (raster) QR so it survives html2canvas export to image (SVG-in-<img> does not).
+        $documentQr = $documentService->qrImagePng($document);
 
         return view('admindashboard.marksheet-semester-view', compact('marks', 'student', 'semSem', 'sign', 'syllabusYear', 'document', 'documentBarcode', 'documentQr'));
     }
@@ -6801,7 +7490,100 @@ class AdminController extends Controller
         }
     }
 
-    
+    // ─── RENEWAL CERTIFICATES ──────────────────────────────────────
+
+    public function GetRenewalCertificates(Request $request)
+    {
+        $year = $request->get('year');
+
+        $query = \App\Models\InstituteRenewalRequest::with('institute')
+            ->where('status', 'approved')
+            ->orderBy('actioned_at', 'desc');
+
+        if ($year) {
+            $query->whereYear('actioned_at', $year);
+        }
+
+        $requests = $query->get()->map(function ($req) {
+            return [
+                'id' => $req->id,
+                'institute_id' => $req->institute_id,
+                'institute_name' => $req->institute->institute_name ?? 'N/A',
+                'institute_code' => $req->institute->institute_code ?? '—',
+                'duration_years' => $req->duration_years,
+                'amount' => (float) $req->amount,
+                'renewal_year' => $req->actioned_at ? $req->actioned_at->format('Y') : '—',
+                'actioned_at' => $req->actioned_at ? $req->actioned_at->format('d-m-Y') : '—',
+                'new_expiry_date' => $req->new_expiry_date ? \Carbon\Carbon::parse($req->new_expiry_date)->format('d-m-Y') : '—',
+            ];
+        });
+
+        // Available years for filter
+        $availableYears = \App\Models\InstituteRenewalRequest::where('status', 'approved')
+            ->whereNotNull('actioned_at')
+            ->selectRaw('YEAR(actioned_at) as year')
+            ->distinct()
+            ->orderBy('year', 'desc')
+            ->pluck('year');
+
+        return response()->json([
+            'status' => 200,
+            'requests' => $requests,
+            'available_years' => $availableYears,
+        ]);
+    }
+
+    public function InstituteRenewalCertificate($id)
+    {
+        try {
+            $renewalRequest = \App\Models\InstituteRenewalRequest::with('institute')->findOrFail($id);
+
+            if ($renewalRequest->status !== 'approved') {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Renewal request is not approved yet.',
+                ], 400);
+            }
+
+            $institute = $renewalRequest->institute;
+            $renewalYear = $renewalRequest->actioned_at ? $renewalRequest->actioned_at->format('Y') : date('Y');
+            $renewalDate = $renewalRequest->actioned_at ? $renewalRequest->actioned_at->format('Y-m-d') : date('Y-m-d');
+
+            // Issue or get existing renewal certificate document
+            $documentService = app(\App\Services\InstituteDocumentService::class);
+            $document = $documentService->issue(
+                $institute->institute_code,
+                'renewal_certificate',
+                (string) $renewalYear,
+                null,
+                [
+                    'institute_name' => $institute->institute_name,
+                    'institute_id' => $institute->id,
+                    'renewal_request_id' => $renewalRequest->id,
+                    'renewal_year' => $renewalYear,
+                ]
+            );
+
+            $sign = \App\Models\AddSign::first();
+
+            $data = [
+                'institute' => $institute,
+                'document' => $document,
+                'sign' => $sign,
+                'renewalRequest' => $renewalRequest,
+                'renewalYear' => $renewalYear,
+                'renewalDate' => $renewalDate,
+            ];
+
+            return view('admindashboard.institute-renewal-certificate', $data);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Failed to generate renewal certificate: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
     // ===== ADMIT CARD CASCADE FILTERS =====
 
     public function FetchAdmitCardSessions(Request $request)
@@ -7110,21 +7892,13 @@ class AdminController extends Controller
                     return $sub;
                 });
 
-            // Admin logo — base64 for dompdf reliability
-            $logoPath = public_path('assets/images/logo.png');
-            $logoBase64 = file_exists($logoPath)
-                ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath))
-                : null;
+            // Admin logo — downscaled base64 (source is multi-megapixel; full size makes Dompdf extremely slow)
+            $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo.png'), 400);
 
-            // Student photo — base64
+            // Student photo — downscaled base64
             $studentPhotoBase64 = null;
             if ($student->applicant_profile) {
-                $photoPath = storage_path('app/public/' . $student->applicant_profile);
-                if (file_exists($photoPath)) {
-                    $ext = strtolower(pathinfo($photoPath, PATHINFO_EXTENSION));
-                    $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : $ext;
-                    $studentPhotoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($photoPath));
-                }
+                $studentPhotoBase64 = \App\Support\PdfImage::dataUri(storage_path('app/public/' . $student->applicant_profile), 400);
             }
 
             $studentName = trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? '')) ?: '—';
@@ -7132,14 +7906,13 @@ class AdminController extends Controller
 
             // Stamp from admin panel (AddSign)
             $stampBase64 = null;
+            $controllerSignature = null;
             $sign = \App\Models\AddSign::first();
             if ($sign && $sign->stamp_pic) {
-                $stampPath = storage_path('app/public/' . $sign->stamp_pic);
-                if (file_exists($stampPath)) {
-                    $ext = strtolower(pathinfo($stampPath, PATHINFO_EXTENSION));
-                    $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
-                    $stampBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($stampPath));
-                }
+                $stampBase64 = \App\Support\PdfImage::dataUri(storage_path('app/public/' . $sign->stamp_pic), 400);
+            }
+            if ($sign && $sign->examination_controller) {
+                $controllerSignature = \App\Support\PdfImage::dataUri(storage_path('app/public/' . $sign->examination_controller), 400);
             }
 
             // Exam Centre data from student's institute
@@ -7174,9 +7947,9 @@ class AdminController extends Controller
                 'subjects'           => $subjects,
                 'exam_title'         => $examTitle,
                 'university_logo'    => $logoBase64,
-                'university_address' => 'Registered Office: 248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India',
+                'university_address' => (($adminInfo = \App\Models\AdminInfo::first()) && $adminInfo->is_active && $adminInfo->address) ? $adminInfo->address : 'Registered Office: 248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India',
                 'watermark_text'     => 'GLOBAL HEALTH',
-                'signature_img'      => null,
+                'controller_signature' => $controllerSignature,
                 'stamp_img'          => $stampBase64,
                 'roll_number'        => $admitCard->roll_no ?? $student->applicant_enrollment_no,
                 'semester_year'      => $subjects->first() ? ($subjects->first()->semester ?? ($subjects->first()->year ?? '')) : '',
@@ -7241,9 +8014,45 @@ class AdminController extends Controller
 
         $documentService = app(StudentDocumentService::class);
         $idCardDocument = $documentService->issueIdCard($student->applicant_enrollment_no, 'institute');
-        $data['id_card_qr'] = $documentService->qrImage($idCardDocument);
+        // PNG (raster) QR so it survives html2canvas export to image (SVG-in-<img> does not).
+        $data['id_card_qr'] = $documentService->qrImagePng($idCardDocument);
 
         return view('idcard.student-id-card', $data);
     }
 
+    /**
+     * Generate Institute ID Card (Affiliation Centre ID Card) for admin panel.
+     */
+    public function GenerateInstituteIdCard($id)
+    {
+        $institute = AddInstitute::findOrFail($id);
+
+        // Get signature & stamp from AddSign
+        $sign = AddSign::first();
+
+        // Generate QR code via InstituteDocumentService
+        $documentService = app(\App\Services\InstituteDocumentService::class);
+        $document = $documentService->issue($institute->institute_code, 'id_card', 'institute');
+        // PNG (raster) QR so it survives html2canvas export to image (SVG-in-<img> does not).
+        $qrCodeBase64 = $documentService->qrImagePng($document);
+
+        $data = [
+            'institute' => $institute,
+            'centre_name' => strtoupper($institute->institute_name ?? '—'),
+            'centre_code' => $institute->institute_code ?? '—',
+            'centre_address' => $institute->institute_address ?? '—',
+            'affiliation_date' => $institute->institute_date ? \Carbon\Carbon::parse($institute->institute_date)->format('d/m/Y') : '—',
+            'valid_upto' => $institute->institute_end_date ? \Carbon\Carbon::parse($institute->institute_end_date)->format('d/m/Y') : '—',
+            'status' => ucfirst($institute->institute_status ?? 'Active'),
+            'head_name' => $institute->head_name ?? '—',
+            'head_position' => $institute->head_position ?? '—',
+            'head_pic' => $institute->head_pic ?? null,
+            'institute_logo' => $institute->institute_logo ?? null,
+            'director_signature' => $sign->director_academics ?? null,
+            'official_stamp' => $sign->stamp_pic ?? null,
+            'qr_code_base64' => $qrCodeBase64,
+        ];
+
+        return view('idcard.institute-id-card', $data);
+    }
 }

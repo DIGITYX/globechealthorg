@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class PassoutDocumentAccessLog extends Model
 {
-    public $timestamps = false;
     protected $table = 'passout_document_access_logs';
     protected $fillable = [
         'enrollment_no', 'document_type', 'accessed_by_type',

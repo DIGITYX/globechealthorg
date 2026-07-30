@@ -32,7 +32,11 @@
                             </div>
                             <div>
                                 <p class="second-font fze font-500">Contact With Us</p>
-                                <a class="main-font fze">+91 9432 719 713</a>
+@php
+$useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
+$wcuPhone = $useInfo && $useInfo->phone ? $useInfo->phone : '+91 9432 719 713';
+@endphp
+                                <a class="main-font fze">{{ $wcuPhone }}</a>
                             </div>
                         </div>
                     </div>

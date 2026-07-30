@@ -15,6 +15,12 @@ Route::controller(HomeController::class)->group(function () {
         "fetch-landing-content",
     );
     Route::get("landingnotice", "LandingNotice")->name("fetch-landing-notice");
+    Route::get("landinglatestnews", "LandingLatestNews")->name("fetch-landing-latest-news");
+    Route::get("career-paths", "CareerPaths")->name("fetch-career-paths");
+    Route::get("career-path/{id}", "CareerPathDetail")->name("career-path-detail");
+    Route::get("aha-edge-paths", "AhaEdgePaths")->name("fetch-aha-edge-paths");
+    Route::get("aha-edge-path/{id}", "AhaEdgePathDetail")->name("aha-edge-path-detail");
+    Route::get("track-visitor", "TrackVisitor")->name("track-visitor");
 });
 
 Route::middleware("auth:admin")->group(function () {
@@ -49,6 +55,19 @@ Route::middleware("auth:admin")->group(function () {
         );
         Route::get("fetch-notice-content", "FetchNoticeContent")->name(
             "fetch-notice-content",
+        );
+        // Latest News
+        Route::post("add-latest-news", "AddLatestNews")->name(
+            "add-latest-news",
+        );
+        Route::get("fetch-latest-news", "FetchLatestNews")->name(
+            "fetch-latest-news",
+        );
+        Route::post("update-latest-news/{id}", "UpdateLatestNews")->name(
+            "update-latest-news",
+        );
+        Route::delete("delete-latest-news/{id}", "DeleteLatestNews")->name(
+            "delete-latest-news",
         );
         Route::post("create-course-content", "CreatecourseContent")->name(
             "create-course-content",
@@ -177,6 +196,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("datesheet/fetch", "FetchDatesheet")->name("datesheet-fetch");
         Route::delete("datesheet/delete-row", "DeleteDatesheetRow")->name("datesheet-delete-row");
         Route::get("datesheet/pdf", "GenerateDatesheetPdf")->name("datesheet-pdf");
+        Route::delete("datesheet/delete-group", "DeleteDatesheetGroup")->name("datesheet-delete-group");
         // Exam Held
         Route::post("exam-held/year-sems", "FetchExamHeldYearSems")->name("exam-held-year-sems");
         Route::post("exam-held/save", "SaveExamHeld")->name("exam-held-save");
@@ -318,7 +338,35 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/institute/certificate-ready", "FetchCertificateReadyStudents")->name("admin-institute-certificate-ready");
         Route::get("admin/institute-student-certificate/{enrollmentNo}", "InstituteStudentCertificate")->name("admin-institute-student-certificate");
 
+        // Clg Admission - Old Students View
+        Route::get("admin/clg-admissions", "FetchClgAdmissions")->name("admin-clg-admissions");
+        Route::get("admin/clg-certificates", "FetchClgCertificates")->name("admin-clg-certificates");
+        Route::get("admin/clg-admission-old", "FetchClgAdmissionOld")->name("admin-clg-admission-old");
+        Route::get("rahsc-certificate/{id}", "RahscCertificate")->name("rahsc-certificate");
+
+        // Old Department / Course / Subject views
+        Route::get("admin/old-departments", "FetchOldDepartments")->name("admin-old-departments");
+        Route::get("admin/old-courses", "FetchOldCourses")->name("admin-old-courses");
+        Route::get("admin/old-subjects", "FetchOldSubjects")->name("admin-old-subjects");
+
         Route::get("fetch-landing-statistics", "FetchLandingStatistics")->name("fetch-landing-statistics");
+        // Career Path
+        Route::post("create-career-path-content", "CreateCareerPathContent")->name("create-career-path-content");
+        Route::get("fetch-career-path-content", "FetchCareerPathContent")->name("fetch-career-path-content");
+        Route::delete("delete-career-path-content/{id}", "DeleteCareerPathContent")->name("delete-career-path-content");
+        Route::post("update-career-path-content/{id}", "UpdateCareerPathContent")->name("update-career-path-content");
+        Route::post("toggle-career-path-visibility", "ToggleCareerPathVisibility")->name("toggle-career-path-visibility");
+        // AHA Edge
+        Route::post("create-aha-edge-content", "CreateAhaEdgeContent")->name("create-aha-edge-content");
+        Route::get("fetch-aha-edge-content", "FetchAhaEdgeContent")->name("fetch-aha-edge-content");
+        Route::delete("delete-aha-edge-content/{id}", "DeleteAhaEdgeContent")->name("delete-aha-edge-content");
+        Route::post("update-aha-edge-content/{id}", "UpdateAhaEdgeContent")->name("update-aha-edge-content");
+        Route::post("toggle-aha-edge-visibility", "ToggleAhaEdgeVisibility")->name("toggle-aha-edge-visibility");
+        Route::post("update-aha-edge-image", "UpdateAhaEdgeImage")->name("update-aha-edge-image");
+        // Admin Info
+        Route::post("save-admin-info", "SaveAdminInfo")->name("save-admin-info");
+        Route::get("fetch-admin-info", "FetchAdminInfo")->name("fetch-admin-info");
+        Route::post("toggle-admin-info", "ToggleAdminInfo")->name("toggle-admin-info");
         Route::post("update-landing-statistics", "UpdateLandingStatistics")->name("update-landing-statistics");
         // Testimonials
         Route::post(
@@ -400,6 +448,8 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/renewal/requests", "GetPendingRenewalRequests")->name("admin-renewal-requests-pending");
         Route::post("admin/renewal/requests/{id}/approve", "ApproveRenewalRequest")->name("admin-renewal-approve");
         Route::post("admin/renewal/requests/{id}/reject", "RejectRenewalRequest")->name("admin-renewal-reject");
+        Route::get("admin/renewal/certificates", "GetRenewalCertificates")->name("admin-renewal-certificates");
+        Route::get("admin/renewal/certificate/{id}", "InstituteRenewalCertificate")->name("admin-institute-renewal-cert");
 
         // Center Fee Management
         Route::get("admin/center-fees", "FetchCenterFees")->name("admin-center-fees-fetch");
@@ -408,10 +458,13 @@ Route::middleware("auth:admin")->group(function () {
 
         // Institute Marksheet Approval Flow
         Route::get("admin/institute-admissions", "FetchInstituteAdmissions")->name("admin-institute-admissions");
+        Route::get("admin/institute-admissions/months", "FetchApprovedAdmissionMonths")->name("admin-institute-admissions-months");
         Route::get("admin/institute-marksheet/pending", "FetchPendingMarksheets")->name("admin-marksheet-pending");
         Route::get("admin/institute-marksheet/approved", "FetchApprovedMarksheets")->name("admin-marksheet-approved");
+        Route::get("admin/institute-marksheet/approved/months", "FetchApprovedMarksheetMonths")->name("admin-marksheet-approved-months");
         Route::get("admin/institute-marksheet/exam-held-options/{semesterId}", "FetchExamHeldForSemester")->name("admin-marksheet-exam-held-options");
         Route::post("admin/institute-marksheet/semester/approve", "ApproveSemester")->name("admin-marksheet-semester-approve");
+        Route::get("admin/marksheet-back", "MarksheetBack")->name("admin-marksheet-back");
         // Admin Institute Marksheet Entry (Auto-Approve)
         Route::get("admin/institute-marksheet/edit/{enrollmentno}", "AdminInstituteMarksheetEdit")->name("admin-institute-marksheet-edit");
         Route::post("admin/institute-marksheet/save", "AdminInstituteMarksheetSave")->name("admin-institute-marksheet-save");
@@ -425,6 +478,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("admin/admit-cards/toggle-hold/{id}", "ToggleAdmitCardHold")->name("admin-admit-cards-toggle-hold");
         Route::get("admin/admit-card/pdf/{studentId}", "GenerateAdmitCardPdf")->name("admin-admit-card-pdf");
         Route::get("admin/id-card/{enrollmentNo}", "GenerateIdCard")->name("admin-id-card");
+        Route::get("admin/institute/id-card/{id}", "GenerateInstituteIdCard")->name("admin-institute-id-card");
         // Admit Card Cascade Filters
         Route::get("admin/admit-cards/sessions", "FetchAdmitCardSessions")->name("admin-admit-cards-sessions");
         Route::get("admin/admit-cards/years-sems", "FetchAdmitCardYearsSems")->name("admin-admit-cards-years-sems");
@@ -650,6 +704,7 @@ Route::middleware("auth:center")->group(function () {
             Route::get("institute/admit-cards/sessions", "FetchInstAdmitCardSessions")->name("institute-admit-cards-sessions");
             Route::get("institute/admit-cards/years-sems", "FetchInstAdmitCardYearsSems")->name("institute-admit-cards-years-sems");
             Route::get("institute/admit-cards/batches", "FetchInstAdmitCardBatches")->name("institute-admit-cards-batches");
+
         });
     });
 });

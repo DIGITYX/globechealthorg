@@ -134,7 +134,7 @@
                         <div>
                             <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">checked by</p>
                             <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
-                                <img src="data:image/svg+xml;base64,{{ $documentQr }}" alt="Verification QR" style="height: 100px; width: 100px; mix-blend-mode: multiply;">
+                                <img src="data:image/png;base64,{{ $documentQr }}" alt="Verification QR" style="height: 100px; width: 100px; mix-blend-mode: multiply;">
                             </p>
                         </div>
                     </div>

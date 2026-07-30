@@ -11,7 +11,6 @@ class OldStudentfromInstituteNew extends Model
 {
     use HasFactory;
     public $table = 'oldstudents_fromnew_institute';
-    public $timestamps = false;
     protected $fillable = [
         'old_name', 'old_fathername', 'old_mothername', 'old_email', 'old_mobile_number',
         'old_aadhaar_no', 'old_caste', 'old_gender', 'old_religion', 'old_physicallychallenged',

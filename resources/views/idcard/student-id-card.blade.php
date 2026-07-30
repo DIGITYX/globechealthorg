@@ -40,12 +40,18 @@
   /* watermark */
   .watermark{
     position:absolute;
-    right:60px;
-    top:170px;
-    width:260px;
-    height:260px;
-    opacity:.05;
+    top:50%;left:50%;
+    width:320px;
+    height:320px;
+    transform:translate(-50%,-50%);
+    opacity:.06;
     z-index:0;
+    pointer-events:none;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .watermark img{
+    width:100%;height:100%;
+    object-fit:contain;
   }
 
   /* left gold/maroon strip */
@@ -218,8 +224,8 @@
   }
   .id-badge .l{font-size:11px;font-weight:600;letter-spacing:1px;}
   .id-badge .v{font-size:15px;font-weight:800;letter-spacing:1px;}
-  .barcode{margin-top:6px;height:20px;width:185px;overflow:hidden;}
-  .barcode img{width:100%;height:100%;object-fit:contain;}
+.barcode{margin-top:8px;width:185px;overflow:hidden;}
+.barcode img{width:100%;height:auto;display:block;}
 
   .details-col{flex:1; padding-top:6px;}
   .field{
@@ -236,50 +242,68 @@
     display:flex;
     align-items:flex-end;
     justify-content:space-between;
-    margin-top:14px;
-    padding-right:10px;
+    margin-top:-26px;
+    padding-right:71px;
   }
-  .sign{
-    text-align:center;
-    position:relative;
-  }
-  .sign .script{
-    font-family:'Dancing Script',cursive;
-    font-size:30px;
-    color:#222;
-    min-height:40px;
-  }
-  .sign .script img{
-    max-height:38px;max-width:140px;object-fit:contain;
-  }
-  .sign .line{
-    width:150px;
-    border-top:1px solid #333;
-    margin:2px auto 4px;
-  }
-  .sign .caption{font-size:11px;font-weight:600;color:#444;}
 
-  .seal{
+  /* ── Signature + Stamp Stack (like datesheet) ── */
+  .signature-stack{
+    position:relative;
+    display:inline-block;
+    text-align:center;
+    min-height:100px;
+    margin-left:auto;
+  }
+  .signature-stack .stamp-img{
+    display:block;
+    margin:0 auto;
+    width:100px;
+    height:auto;
+    opacity:0.85;
+  }
+  .signature-stack .stamp-placeholder{
     width:80px;height:80px;
     border-radius:50%;
     border:2px dashed var(--maroon);
     display:flex;align-items:center;justify-content:center;
+    margin:0 auto;
     text-align:center;
     font-size:7.5px;
     font-weight:700;
     color:var(--maroon);
     line-height:1.2;
     padding:4px;
-    position:relative;
-    overflow:hidden;
   }
-  .seal img{
+  .signature-stack .sign-img{
     position:absolute;
-    top:50%;left:50%;
-    transform:translate(-50%,-50%);
-    max-width:100%;max-height:100%;
+    bottom:40px;
+    left:50%;
+    transform:translateX(-50%);
+    max-height:38px;
+    max-width:120px;
     object-fit:contain;
-    opacity:0.7;
+    z-index:2;
+  }
+  .signature-stack .sign-placeholder{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:2;
+  }
+  .signature-stack .sign-line{
+    width:130px;
+    border-top:1px solid #333;
+    margin:-4px auto 2px;
+    position:relative;
+    z-index:1;
+  }
+  .signature-stack .sign-caption{
+    font-size:11px;
+    font-weight:600;
+    color:#444;
+    position:relative;
+    z-index:1;
   }
 
   .right-col{
@@ -348,28 +372,38 @@
 
   @media print {
     @page{
-      size: 91.6mm 59.98mm;
+      /* page sized to exactly the scaled card (1000x630 * 0.3234) so it prints full-bleed */
+      size: 85.6mm 53.9mm;
       margin: 0;
     }
     html, body{
-      margin:0; padding:0; background:#fff;
-      width:91.6mm; height:59.98mm;
+      margin:0; padding:0;
+      width:85.6mm; height:53.9mm;
       display:block;
+      background:transparent;
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
     }
     .print-page{
-      width:91.6mm;
-      height:59.98mm;
+      width:85.6mm;
+      height:53.9mm;
       overflow:hidden;
       position:relative;
+      background:transparent;
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
     }
     .card{
       position:absolute;
-      top:3mm; left:3mm;
+      top:0; left:0;
       transform: scale(0.3234);
       transform-origin: top left;
       box-shadow:none;
-      border:1px solid #ccc;
-      border-radius:0;
+      border:none;
+      border-radius:22px;
+      background:var(--cream);
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
     }
     .btn-ctrl{ display:none !important; }
   }
@@ -441,8 +475,8 @@ if (!empty($official_stamp)) {
 $barcodeBase64 = null;
 try {
     $bcodeText = $student->applicant_enrollment_no ?? 'N/A';
-    $generator = new \Picqer\Barcode\BarcodeGeneratorSVG();
-    $barcodeBase64 = base64_encode($generator->getBarcode($bcodeText, $generator::TYPE_CODE_39));
+    $generator = new \Picqer\Barcode\BarcodeGeneratorPNG();
+    $barcodeBase64 = base64_encode($generator->getBarcode($bcodeText, $generator::TYPE_CODE_39, 2, 55));
 } catch (\Exception $e) {
     $barcodeBase64 = null;
 }
@@ -454,12 +488,10 @@ $qrCodeBase64 = $id_card_qr ?? null;
 <div class="print-page">
 <div class="card">
 
-  <!-- watermark -->
-  <svg class="watermark" viewBox="0 0 100 100">
-    <path d="M50 10 L50 90 M35 25 Q50 35 65 25 M32 40 Q50 52 68 40 M30 55 Q50 68 70 55"
-      stroke="#7A0C12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <circle cx="50" cy="14" r="5" fill="#7A0C12"/>
-  </svg>
+  <!-- watermark - admin logo -->
+  <div class="watermark">
+    <img src="{{ asset('assets/images/logo.png') }}" alt="GAHSC Logo Watermark">
+  </div>
 
   <div class="side-strip"><span>STUDENT ID CARD</span></div>
 
@@ -480,10 +512,11 @@ $qrCodeBase64 = $id_card_qr ?? null;
       <div class="accred-label">RECOGNISED &amp; AFFILIATED</div>
       <div class="badges">
         <div class="badge"><img src="{{ asset('assets/images/skill.png') }}" alt="Skill India"></div>
-        <div class="badge"><img src="{{ asset('assets/images/ncvet.jpg') }}" alt="NCVET"></div>
-        <div class="badge"><img src="{{ asset('assets/images/iso.webp') }}" alt="ISO 9001:2015"></div>
+        <div class="badge"><img src="{{ asset('assets/images/ncvet.png') }}" alt="NCVET"></div>
+        <div class="badge"><img src="{{ asset('assets/images/iso.png') }}" alt="ISO 9001:2015"></div>
       </div>
-      <div class="website">🌐 www.globechealth.ac.in</div>
+@php $hdrWebsite = (isset($adminInfo) && $adminInfo && $adminInfo->is_active && $adminInfo->website) ? $adminInfo->website : 'www.globechealth.ac.in'; @endphp
+      <div class="website"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--maroon)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>{{ $hdrWebsite }}</div>
     </div>
   </div>
 
@@ -509,19 +542,19 @@ $qrCodeBase64 = $id_card_qr ?? null;
       </div>
       @if($barcodeBase64)
       <div class="barcode">
-        <img src="data:image/svg+xml;base64,{{ $barcodeBase64 }}" alt="Barcode">
+        <img src="data:image/png;base64,{{ $barcodeBase64 }}" alt="Barcode">
       </div>
       @endif
     </div>
 
     <div class="details-col">
       <div class="field">
-        <div class="k">Institute</div><div>:</div>
-        <div class="v">{{ $institute_name ?? '—' }}@if(!empty($institute_code)) ({{ $institute_code }})@endif</div>
-      </div>
-      <div class="field">
         <div class="k">Student Name</div><div>:</div>
         <div class="v">{{ $studentName }}</div>
+      </div>
+      <div class="field">
+        <div class="k">Institute</div><div>:</div>
+        <div class="v">{{ $institute_name ?? '—' }}@if(!empty($institute_code)) ({{ $institute_code }})@endif</div>
       </div>
       <div class="field">
         <div class="k">Father's Name</div><div>:</div>
@@ -553,31 +586,31 @@ $qrCodeBase64 = $id_card_qr ?? null;
       </div>
 
       <div class="sign-row">
-        <div class="sign">
-          <div class="script">
-            @if($directorSigBase64)
-              <img src="{{ $directorSigBase64 }}" alt="Director Signature">
-            @else
+        <div class="signature-stack">
+          @if($stampBase64)
+            <img src="{{ $stampBase64 }}" class="stamp-img" alt="Stamp">
+          @else
+            <div class="stamp-placeholder">
+              @if(!empty($official_stamp))
+              <span style="font-size:9px;color:#999;">Stamp not found</span>
+              @else
+              GLOBE ALLIED<br>HEALTHCARE<br>SKILL COUNCIL
+              @endif
+            </div>
+          @endif
+          @if($directorSigBase64)
+            <img src="{{ $directorSigBase64 }}" class="sign-img" alt="Signature">
+          @else
+            <div class="sign-placeholder">
               @if(!empty($director_signature))
               <span style="font-size:12px;color:#999;">Sig. not found</span>
               @else
               <span style="font-size:12px;color:#999;">No signature</span>
               @endif
-            @endif
-          </div>
-          <div class="line"></div>
-          <div class="caption">Authorised Signatory</div>
-        </div>
-        <div class="seal">
-          @if($stampBase64)
-            <img src="{{ $stampBase64 }}" alt="Stamp">
-          @else
-            @if(!empty($official_stamp))
-            <span style="font-size:9px;color:#999;">Stamp not found</span>
-            @else
-            GLOBE ALLIED<br>HEALTHCARE<br>SKILL COUNCIL
-            @endif
+            </div>
           @endif
+          <div class="sign-line"></div>
+          <div class="sign-caption">Authorised Signatory</div>
         </div>
       </div>
     </div>
@@ -585,7 +618,7 @@ $qrCodeBase64 = $id_card_qr ?? null;
     <div class="right-col">
       <div class="qr">
         @if($qrCodeBase64)
-          <img src="data:image/svg+xml;base64,{{ $qrCodeBase64 }}" alt="QR Code">
+          <img src="data:image/png;base64,{{ $qrCodeBase64 }}" alt="QR Code">
         @else
           <svg viewBox="0 0 100 100" width="100%" height="100%">
             <rect width="100" height="100" fill="#f5f5f5"/>
@@ -610,23 +643,35 @@ $qrCodeBase64 = $id_card_qr ?? null;
     </div>
   </div>
 
+@php
+$useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
+$addr = $useInfo && $useInfo->address ? $useInfo->address : 'Registered Office: 248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India';
+$email = $useInfo && $useInfo->email ? $useInfo->email : 'info@globechealth.ac.in';
+$phone = $useInfo && $useInfo->phone ? $useInfo->phone : '+91 12345 67890';
+$website = $useInfo && $useInfo->website ? $useInfo->website : 'www.globechealth.ac.in';
+$emergency = $useInfo && $useInfo->emergency_contact ? $useInfo->emergency_contact : '+91 98765 43210';
+@endphp
   <!-- footer -->
   <div class="footer">
     <div class="footer-item">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.4 8 12 8 12s8-6.6 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
-      <span>Registered Office: 248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India</span>
+      <span>{{ $addr }}</span>
     </div>
     <div class="footer-item">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--gold)"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-      <span>info@globechealth.ac.in</span>
+      <span>{{ $email }}</span>
     </div>
     <div class="footer-item">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--gold)"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.4 0 .8-.2 1z"/></svg>
-      <span>+91 12345 67890</span>
+      <span>{{ $phone }}</span>
+    </div>
+    <div class="footer-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--gold)"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <span>{{ $website }}</span>
     </div>
     <div class="emergency">
       <div class="l">Emergency Contact</div>
-      <div class="v">+91 98765 43210</div>
+      <div class="v">{{ $emergency }}</div>
     </div>
   </div>
 
@@ -636,29 +681,31 @@ $qrCodeBase64 = $id_card_qr ?? null;
 {{-- Controls --}}
 <div class="btn-ctrl">
     <button onclick="window.print()" style="background:#1B3A5C;">🖨️ Print</button>
-    <button onclick="saveJPEG(this)" style="background:#28a745;">💾 Save JPEG</button>
+    <button onclick="saveImage(this)" style="background:#28a745;">💾 Save Image</button>
     <button onclick="window.close()" style="background:#6c757d;">Close</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script>
-    function saveJPEG(btn) {
+    function saveImage(btn) {
         var card = document.querySelector('.card');
         var orig = btn.innerHTML;
         btn.innerHTML = 'Generating...';
         btn.disabled = true;
-        html2canvas(card, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff', logging: false })
+        // backgroundColor:null keeps the area outside the card's rounded corners transparent,
+        // so the exported PNG is just the rounded ID card (no square background box).
+        html2canvas(card, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: null, logging: false })
             .then(function(c) {
                 var a = document.createElement('a');
-                a.download = 'idcard-{{ $student->applicant_enrollment_no ?? 'student' }}.jpg';
-                a.href = c.toDataURL('image/jpeg', 0.92);
+                a.download = 'idcard-{{ $student->applicant_enrollment_no ?? 'student' }}.png';
+                a.href = c.toDataURL('image/png');
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
                 btn.innerHTML = orig;
                 btn.disabled = false;
             }).catch(function() {
-                alert('Could not generate JPEG. Use Print -> Save as JPEG.');
+                alert('Could not generate image. Use Print instead.');
                 btn.innerHTML = orig;
                 btn.disabled = false;
             });

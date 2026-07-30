@@ -4,6 +4,8 @@ namespace App\Services;
 
 use App\Models\InstituteDocument;
 use chillerlan\QRCode\QRCode;
+use chillerlan\QRCode\QROptions;
+use chillerlan\QRCode\Output\QRGdImagePNG;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -62,6 +64,21 @@ class InstituteDocumentService
     public function qrImage(InstituteDocument $document): string
     {
         $image = (new QRCode())->render(route('institute-document-verify', $document->qr_token));
+        return preg_replace('#^data:image/[^;]+;base64,#', '', $image);
+    }
+
+    /**
+     * Raster (PNG) QR code. Use for cards exported to image via html2canvas,
+     * which cannot rasterize SVG-in-<img>. Returns raw base64 (no data URI prefix).
+     */
+    public function qrImagePng(InstituteDocument $document): string
+    {
+        $options = new QROptions([
+            'outputInterface' => QRGdImagePNG::class,
+            'outputBase64'    => true,
+            'scale'           => 6,
+        ]);
+        $image = (new QRCode($options))->render(route('institute-document-verify', $document->qr_token));
         return preg_replace('#^data:image/[^;]+;base64,#', '', $image);
     }
 

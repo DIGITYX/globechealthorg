@@ -15,6 +15,10 @@ use App\Models\StudentPersonalDetails;
 use App\Models\LandingStatistic;
 use App\Models\AddInstitute;
 use App\Models\YoutubeContent;
+use App\Models\LatestNews;
+use App\Models\CareerPathContent;
+use App\Models\AhaEdgeContent;
+use App\Models\VisitorLog;
 
 class HomeController extends Controller
 {
@@ -42,6 +46,9 @@ class HomeController extends Controller
         $landingblogs = BlogsContent::orderBy("id", "desc")->take(3)->get();
         $totalBlogs = BlogsContent::count();
         $landingTestimonials = TestimonialContent::orderBy("id", "desc")->get();
+        $ahaEdgeItems = AhaEdgeContent::where("is_visible", true)->orderBy("id", "asc")->take(5)->get();
+        $landingContent = \App\Models\LandingContents::first();
+        $ahaEdgeImage = $landingContent ? $landingContent->aha_edge_image : null;
         $landingblogs->each(function ($singleblog) {
             $words = str_word_count($singleblog->blog_content, 1);
             $singleblog->truncated_text =
@@ -65,6 +72,12 @@ class HomeController extends Controller
         $statsMembers = $statsRows->has('members') ? ($statsRows['members']->use_dynamic ? $dynamicCounts['members'] : $statsRows['members']->stat_value) : $dynamicCounts['members'];
         $statsCenters = $statsRows->has('study_centers') ? ($statsRows['study_centers']->use_dynamic ? $dynamicCounts['study_centers'] : $statsRows['study_centers']->stat_value) : $dynamicCounts['study_centers'];
 
+        // Unique visitors count (respects the static/dynamic toggle, like every other stat)
+        $visitorStat = $statsRows->get('unique_visitors');
+        $uniqueVisitors = $visitorStat
+            ? ($visitorStat->use_dynamic ? VisitorLog::count() : $visitorStat->stat_value)
+            : VisitorLog::count();
+
         return view(
             "index",
             compact(
@@ -78,11 +91,14 @@ class HomeController extends Controller
                 "landingblogs",
                 "totalBlogs",
                 "landingTestimonials",
+                "ahaEdgeItems",
+                "ahaEdgeImage",
                 "statsCourses",
                 "statsStudents",
                 "statsPlacements",
                 "statsMembers",
                 "statsCenters",
+                "uniqueVisitors",
             ),
         );
     }
@@ -100,6 +116,18 @@ class HomeController extends Controller
             return $notice;
         });
         return response()->json($landingNotice);
+    }
+
+    public function LandingLatestNews()
+    {
+        $latestNews = LatestNews::where('is_active', true)
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->map(function ($news) {
+                $news->is_new = $news->is_new;
+                return $news;
+            });
+        return response()->json($latestNews);
     }
 
     public function BlogsListing()
@@ -141,5 +169,80 @@ class HomeController extends Controller
     {
         $course = CourseContent::findOrFail($id);
         return view('course-detail', compact('course'));
+    }
+
+    public function CareerPaths()
+    {
+        $careerPaths = CareerPathContent::where("is_visible", true)
+            ->orderBy("id", "asc")
+            ->take(10)
+            ->get();
+        return response()->json($careerPaths);
+    }
+
+    public function CareerPathDetail($id)
+    {
+        $careerPath = CareerPathContent::findOrFail($id);
+        // Return JSON when requested via AJAX (for modal), otherwise return the view
+        if (request()->ajax() || request()->wantsJson()) {
+            return response()->json($careerPath);
+        }
+        return view('career-path-detail', compact('careerPath'));
+    }
+
+    public function AhaEdgePaths()
+    {
+        $ahaEdgePaths = AhaEdgeContent::where("is_visible", true)
+            ->orderBy("id", "asc")
+            ->take(10)
+            ->get();
+        return response()->json($ahaEdgePaths);
+    }
+
+    public function AhaEdgePathDetail($id)
+    {
+        $ahaEdge = AhaEdgeContent::findOrFail($id);
+        // Return JSON when requested via AJAX (for modal), otherwise return the view
+        if (request()->ajax() || request()->wantsJson()) {
+            return response()->json($ahaEdge);
+        }
+        return view('aha-edge-detail', compact('ahaEdge'));
+    }
+
+    /**
+     * Track a unique visitor using cookie-based approach.
+     * Called from the landing page via AJAX when no gahsc_visitor cookie exists.
+     */
+    public function TrackVisitor()
+    {
+        $ipHash = hash('sha256', request()->ip() ?? 'unknown');
+
+        // DB-level uniqueness: log a given IP at most once per day, so the
+        // count is a true unique-visitor count even if the cookie is cleared.
+        $alreadyLogged = VisitorLog::where('ip_hash', $ipHash)
+            ->whereDate('visited_at', now()->toDateString())
+            ->exists();
+
+        if (! $alreadyLogged) {
+            VisitorLog::create([
+                'ip_hash' => $ipHash,
+                'user_agent' => request()->userAgent(),
+                'visited_at' => now(),
+            ]);
+        }
+
+        // Return the value that should actually be displayed, honouring the
+        // static/dynamic toggle. The manual stat_value is never auto-mutated
+        // here, so a static number stays exactly what the admin set.
+        $stat = \App\Models\LandingStatistic::firstOrCreate(
+            ['stat_key' => 'unique_visitors'],
+            ['stat_value' => 0, 'use_dynamic' => true]
+        );
+        $count = $stat->use_dynamic ? VisitorLog::count() : $stat->stat_value;
+
+        return response()->json([
+            'status' => 'success',
+            'count' => $count,
+        ]);
     }
 }

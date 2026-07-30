@@ -9309,25 +9309,34 @@ function dsFormatDisplay(dateStr) {
         function loadOldDepartments(page) {
             page = page || 1;
             var search = $('#old-dept-search').val() || '';
-            var status = $('#old-dept-status-filter').val() || '';
+            var visibilityFilter = $('#old-dept-status-filter').val() || '';
             var tbody = $('#old-departments-tbody');
             var empty = $('#old-departments-empty');
-            tbody.html('<tr><td colspan="4" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            tbody.html('<tr><td colspan="5" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
             empty.hide();
             $.ajax({
                 url: '{{ route("admin-old-departments") }}',
                 type: 'GET',
-                data: { page: page, per_page: 20, search: search, status: status },
+                data: { page: page, per_page: 20, search: search, status: visibilityFilter },
                 success: function(res) {
                     tbody.empty();
                     if (res.data && res.data.length > 0) {
                         $.each(res.data, function(i, item) {
+                            var statusBadge = item.is_visible == 1
+                                ? '<span class="badge bg-success"><i class="bi bi-eye me-1"></i>Visible</span>'
+                                : '<span class="badge bg-secondary"><i class="bi bi-eye-slash me-1"></i>Hidden</span>';
+                            var description = (item.department_content || '').substring(0, 60);
+                            if ((item.department_content || '').length > 60) description += '...';
                             tbody.append(
                                 '<tr>' +
-                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font text-center">' + (i + 1) + '</td>' +
                                 '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.status == 1 ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.created_at || 'N/A') + '</td>' +
+                                '<td class="fze main-font">' + description + '</td>' +
+                                '<td class="fze main-font text-center">' + statusBadge + '</td>' +
+                                '<td class="fze main-font text-center">' +
+                                    '<button class="btn btn-info shadow-none border-0 me-1 edit-old-dept-btn" data-bs-toggle="modal" data-bs-target="#edit-old-department-modal" data-id="' + item.id + '" data-name="' + (item.department || '') + '" data-content="' + (item.department_content || '') + '" data-visible="' + (item.is_visible == 1 ? 1 : 0) + '"><i class="fa-solid fa-pen-to-square"></i></button>' +
+                                    '<button class="btn btn-danger shadow-none border-0 delete-old-dept-btn" data-id="' + item.id + '"><i class="fa-solid fa-trash"></i></button>' +
+                                '</td>' +
                                 '</tr>'
                             );
                         });
@@ -9350,17 +9359,102 @@ function dsFormatDisplay(dateStr) {
                     }
                 },
                 error: function() {
-                    tbody.html('<tr><td colspan="4" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                    tbody.html('<tr><td colspan="5" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
                 }
             });
         }
 
         $(document).on('click', '.nav-old-departments', function() { loadOldDepartments(1); });
+        $(document).on('click', '.nav-academics-old-add-department', function() { loadOldDepartments(1); });
         $(document).on('change', '#old-dept-status-filter', function() { loadOldDepartments(1); });
         var oldDeptSearchTimer;
         $(document).on('keyup', '#old-dept-search', function() {
             clearTimeout(oldDeptSearchTimer);
             oldDeptSearchTimer = setTimeout(function() { loadOldDepartments(1); }, 500);
+        });
+
+        // ── Old Department Edit ──
+        $(document).on('click', '.edit-old-dept-btn', function() {
+            var btn = $(this);
+            $('#edit-old-dept-id').val(btn.data('id'));
+            $('#edit-old-dept-name').val(btn.data('name'));
+            $('#edit-old-dept-content').val(btn.data('content'));
+            $('#edit-old-dept-visible').prop('checked', btn.data('visible') == 1);
+            $('.edit-old-department-result').empty();
+        });
+
+        $(document).on('submit', '#edit-old-department-form', function(e) {
+            e.preventDefault();
+            var $form = $(this);
+            var btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ route("academics-old-update-department") }}',
+                method: 'POST',
+                data: $form.serialize(),
+                success: function(r) {
+                    if (r.status === 'success') {
+                        $('#edit-old-department-modal').modal('hide');
+                        loadOldDepartments(1);
+                    } else {
+                        $form.find('.edit-old-department-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + (r.message || 'Something went wrong.') + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    }
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $form.find('.edit-old-department-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                },
+                complete: function() { btn.prop('disabled', false).html('Save Changes'); }
+            });
+        });
+
+        // ── Old Department Delete ──
+        $(document).on('click', '.delete-old-dept-btn', function() {
+            if (!confirm('Delete this department?')) return;
+            var id = $(this).data('id');
+            var btn = $(this);
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ route("academics-old-delete-department") }}',
+                method: 'POST',
+                data: { id: id, _token: '{{ csrf_token() }}' },
+                success: function(r) {
+                    if (r.status === 'success') {
+                        loadOldDepartments(1);
+                    } else {
+                        alert(r.message || 'Failed to delete.');
+                    }
+                },
+                error: function() { alert('Failed to delete department.'); },
+                complete: function() { btn.prop('disabled', false).html('<i class="fa-solid fa-trash"></i>'); }
+            });
+        });
+
+        // ── Old Department Add Form (updated for new fields) ──
+        $(document).on('submit', '#academics-old-add-department-form', function(e) {
+            e.preventDefault();
+            var $form = $(this);
+            var btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ route("academics-old-add-department") }}',
+                method: 'POST',
+                data: $form.serialize(),
+                success: function(r) {
+                    $form.find('.academics-old-add-department-result-inner').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    $form[0].reset();
+                    $form.find('#academics-old-department-visibility').prop('checked', true);
+                    if (typeof loadOldDepartments === 'function') loadOldDepartments(1);
+                    setTimeout(function(){ $form.find('.alert').alert('close'); }, 3000);
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $form.find('.academics-old-add-department-result-inner').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                },
+                complete: function() { btn.prop('disabled', false).html('Submit'); }
+            });
         });
 
         function loadOldCourses(page) {

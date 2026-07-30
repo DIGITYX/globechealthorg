@@ -3280,7 +3280,8 @@ class AdminController extends Controller
             $query->where('department', 'LIKE', "%{$search}%");
         }
         if ($request->filled('status')) {
-            $query->where('status', $request->get('status'));
+            $isVisible = $request->get('status') == '1' ? 1 : 0;
+            $query->where('is_visible', $isVisible);
         }
 
         $departments = $query->orderBy('id', 'desc')->paginate($perPage);
@@ -8295,7 +8296,9 @@ class AdminController extends Controller
 
         ClgDepartmentOld::create([
             'department' => $request->department,
-            'status' => $request->status ? 1 : 0,
+            'department_content' => $request->department_content,
+            'status' => 1,
+            'is_visible' => $request->has('is_visible') ? 1 : 0,
             'deleted' => 0,
         ]);
 
@@ -8305,7 +8308,11 @@ class AdminController extends Controller
     public function UpdateOldClgDepartment(Request $request)
     {
         $dept = ClgDepartmentOld::findOrFail($request->id);
-        $dept->update($request->only(['department', 'status']));
+        $dept->update([
+            'department' => $request->department,
+            'department_content' => $request->department_content,
+            'is_visible' => $request->has('is_visible') ? 1 : 0,
+        ]);
         return response()->json(['status' => 'success', 'message' => 'Department updated!']);
     }
 

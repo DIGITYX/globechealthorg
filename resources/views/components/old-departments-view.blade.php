@@ -12,11 +12,11 @@
                     <input id="old-dept-search" type="text" class="form-control shadow-none fze main-font" placeholder="Search department name...">
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label fze main-font text-capitalize">filter by status</label>
+                    <label class="form-label fze main-font text-capitalize">filter by visibility</label>
                     <select id="old-dept-status-filter" class="form-select shadow-none fze main-font">
-                        <option value="">-- All Status --</option>
-                        <option value="1">Active</option>
-                        <option value="0">Inactive</option>
+                        <option value="">-- All --</option>
+                        <option value="1">Visible</option>
+                        <option value="0">Hidden</option>
                     </select>
                 </div>
             </div>
@@ -24,20 +24,55 @@
                 <table class="table table-bordered table-hover table-striped mb-0">
                     <thead style="background-color:#ffcbc8;">
                         <tr>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">ID</th>
+                            <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">SL No.</th>
                             <th class="fze text-capitalize" style="color:#7a0202;">Department</th>
+                            <th class="fze text-capitalize" style="color:#7a0202;">Description</th>
                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Created At</th>
+                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                         </tr>
                     </thead>
                     <tbody id="old-departments-tbody">
-                        <tr><td colspan="4" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>
+                        <tr><td colspan="5" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>
                     </tbody>
                 </table>
             </div>
             <div id="old-departments-pagination" class="d-flex justify-content-center mt-3"></div>
             <div id="old-departments-empty" class="text-center text-muted fze py-4" style="display:none;">
                 <i class="bi bi-info-circle me-2"></i>No departments found.
+            </div>
+        </div>
+    </div>
+</div>
+
+{{-- Edit Old Department Modal --}}
+<div class="modal fade" id="edit-old-department-modal" tabindex="-1" aria-labelledby="edit-old-department-modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5 text-capitalize main-font" id="edit-old-department-modalLabel">Edit Old Department</h1>
+                <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-old-department-form">
+                    @csrf
+                    <div class="edit-old-department-result mb-2"></div>
+                    <input type="hidden" name="id" id="edit-old-dept-id">
+                    <div class="mb-3">
+                        <label for="edit-old-dept-name" class="form-label text-capitalize main-font fze">department name</label>
+                        <input type="text" class="form-control shadow-none fze main-font" id="edit-old-dept-name" name="department">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-old-dept-content" class="form-label text-capitalize main-font fze">department description</label>
+                        <textarea class="form-control shadow-none fze main-font" id="edit-old-dept-content" name="department_content" style="height: 120px;"></textarea>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input shadow-none" id="edit-old-dept-visible" name="is_visible" value="1" checked>
+                        <label class="form-check-label main-font fze text-capitalize" for="edit-old-dept-visible">
+                            <i class="bi bi-eye me-1"></i> Show to Institutes
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-success shadow-none border-0 px-4 py-2 fze">Save Changes</button>
+                </form>
             </div>
         </div>
     </div>

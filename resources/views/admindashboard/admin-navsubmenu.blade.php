@@ -70,8 +70,6 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-students-admission">old students admission</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-new-old-students">old students view - new</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-new-old-students-marks-entry">old students marks entry</li>            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-new-old-students-old-download">old students all download</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-departments"><i class="bi bi-building me-2"></i>department old</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-courses"><i class="bi bi-book me-2"></i>course old</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-subjects"><i class="bi bi-journal-text me-2"></i>syllabus old</li>
         </ul>
     </div>

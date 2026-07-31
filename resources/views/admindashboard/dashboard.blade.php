@@ -1484,13 +1484,6 @@
                 <option value="inactive">Inactive</option>
             </select>
         </div>
-        <div class="col-md-6 mb-3">
-            <label class="form-label fze main-font text-capitalize">student type</label>
-            <select class="form-select shadow-none fze main-font" name="session-student-type">
-                <option value="new_student">New Student</option>
-                <option value="old_student">Old Student</option>
-            </select>
-        </div>
     </div>
                                                     <button type="submit" class="btn web-btn-2 px-3 py-2 fze" id="session-form-submit">Save Session</button>
                                                     <button type="button" class="btn btn-outline-secondary px-3 py-2 fze d-none" id="session-form-cancel">Cancel</button>
@@ -1735,6 +1728,7 @@
                                     <x-view-course :department-view="$allDepartments" />
                                     <x-view-syllabus :view-syllabuses="$allSyllabuses" />
                                     <x-marksentry-certificategenerate :admin-students="$adminStudents" />
+                                    <x-old-marksentry-certificategenerate :newold-students="$newoldStudents" />
                                     <x-admin-all-download :admin-students="$adminStudents" />
                                     <x-wallet-overview />
                                     <x-admin-renewal-management />
@@ -1909,6 +1903,143 @@
 
                                     <x-admin-institute-marksentry :institute-students="$institutestudents" />
                                     <x-institute-all-download :institute-students="$institutestudents" />
+                                    {{-- Old Student Institute Admission: Pending --}}
+                                    <div class="nav-old-student-admission-pending-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-hourglass-split me-2"></i>Old Student Admission Pending</h5>
+                                                    <div class="d-flex gap-2 flex-wrap">
+                                                        <select id="old-inst-pending-filter" class="form-select shadow-none fze main-font" style="width:180px;">
+                                                            <option value="">-- All Institutes --</option>
+                                                            @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <input id="old-inst-pending-search" type="text" class="form-control shadow-none fze main-font" style="width:200px;" placeholder="Search name / app no">
+                                                    </div>
+                                                </div>
+                                                <div class="result-old-centre-admission-table mb-2"></div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#ffcbc8;">
+                                                            <tr>
+                                                                <th class="fze" style="color:#7a0202;">#</th>
+                                                                <th class="fze" style="color:#7a0202;">App No</th>
+                                                                <th class="fze" style="color:#7a0202;">Name</th>
+                                                                <th class="fze" style="color:#7a0202;">Institute</th>
+                                                                <th class="fze" style="color:#7a0202;">Course</th>
+                                                                <th class="fze" style="color:#7a0202;">Session</th>
+                                                                <th class="fze text-center" style="color:#7a0202;">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="old-inst-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Old Student Institute Admission: Approved --}}
+                                    <div class="nav-old-student-admission-approved-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-check-circle me-2"></i>Old Student Admission Approved</h5>
+                                                    <div class="d-flex gap-2">
+                                                        <select id="old-inst-approved-filter" class="form-select shadow-none fze main-font" style="width:200px;">
+                                                            <option value="">-- All Institutes --</option>
+                                                            @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <input id="old-inst-approved-search" type="text" class="form-control shadow-none fze main-font" style="width:200px;" placeholder="Search name / enrollment">
+                                                    </div>
+                                                </div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#d1e7dd;">
+                                                            <tr>
+                                                                <th class="fze">#</th>
+                                                                <th class="fze">App No</th>
+                                                                <th class="fze">Enrollment No</th>
+                                                                <th class="fze">Name</th>
+                                                                <th class="fze">Institute</th>
+                                                                <th class="fze">Course</th>
+                                                                <th class="fze">Session</th>
+                                                                <th class="fze text-center">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="old-inst-approved-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Old Student Institute Admission: Rejected --}}
+                                    <div class="nav-old-student-admission-rejected-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-x-circle me-2"></i>Old Student Admission Rejected</h5>
+                                                    <div class="d-flex gap-2">
+                                                        <select id="old-inst-rejected-filter" class="form-select shadow-none fze main-font" style="width:200px;">
+                                                            <option value="">-- All Institutes --</option>
+                                                            @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <input id="old-inst-rejected-search" type="text" class="form-control shadow-none fze main-font" style="width:200px;" placeholder="Search name">
+                                                    </div>
+                                                </div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#f8d7da;">
+                                                            <tr>
+                                                                <th class="fze">#</th>
+                                                                <th class="fze">App No</th>
+                                                                <th class="fze">Name</th>
+                                                                <th class="fze">Institute</th>
+                                                                <th class="fze">Course</th>
+                                                                <th class="fze">Session</th>
+                                                                <th class="fze">Reason</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="old-inst-rejected-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Old Student View Details Modal --}}
+                                    <div class="modal fade" id="oldStudentViewModal" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content">
+                                                <div class="modal-header" style="background-color:#ffcbc8;">
+                                                    <h5 class="modal-title main-font fw-bold fze"><i class="bi bi-eye me-2"></i>Old Student Details</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered mb-0">
+                                                            <tr><th class="fze" style="width:140px;">Application No</th><td class="fze" id="old-view-application">-</td></tr>
+                                                            <tr><th class="fze">Enrollment No</th><td class="fze" id="old-view-enrollment">-</td></tr>
+                                                            <tr><th class="fze">Student Name</th><td class="fze text-capitalize" id="old-view-name">-</td></tr>
+                                                            <tr><th class="fze">Institute</th><td class="fze text-capitalize" id="old-view-institute">-</td></tr>
+                                                            <tr><th class="fze">Course</th><td class="fze text-capitalize" id="old-view-course">-</td></tr>
+                                                            <tr><th class="fze">Session</th><td class="fze" id="old-view-session">-</td></tr>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <x-old-student-admission-view :new-oldstudents="$instituteOldStudents" />
                                     <x-nav-institute-old-student-date-entry :new-oldstudents="$instituteOldStudents" />
                                     <x-nav-institute-old-student-all-download :new-oldstudents="$instituteOldStudents" />
@@ -2106,6 +2237,105 @@
                                             </div>
                                             <div id="marksheet-approved-empty" class="text-center text-muted fze py-4" style="display:none;">
                                                 <i class="bi bi-info-circle me-2"></i>No approved marksheets yet.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Old Marksheet Pending Review (per-semester) --}}
+                                    <div class="nav-old-student-marksheet-pending-view">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-hourglass-split me-2"></i>Old Marksheet Pending Review</h5>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">filter by institute</label>
+                                                    <select class="form-select shadow-none fze main-font" id="old-stu-marksheet-pending-institute-filter">
+                                                        <option value="">-- All Institutes --</option>
+                                                        @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">search by enrollment/name</label>
+                                                    <input type="text" class="form-control shadow-none fze main-font" id="old-stu-marksheet-pending-search-input" placeholder="Enter enrollment no or name...">
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped table-hover mb-0" id="old-stu-marksheet-pending-table">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Semester</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Submitted At</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="old-stu-marksheet-pending-tbody"></tbody>
+                                                </table>
+                                            </div>
+                                            <div id="old-stu-marksheet-pending-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                <i class="bi bi-info-circle me-2"></i>No old marksheets pending review.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Old Marksheet Approved (per-semester) --}}
+                                    <div class="nav-old-student-marksheet-approved-view">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-check-circle me-2"></i>Old Marksheet Approved</h5>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-3">
+                                                    <label class="form-label fze main-font text-capitalize">filter by month</label>
+                                                    <select class="form-select shadow-none fze main-font" id="old-stu-marksheet-approved-month-filter">
+                                                        <option value="">-- Current Month --</option>
+                                                        <option value="all">-- All Months --</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label class="form-label fze main-font text-capitalize">filter by institute</label>
+                                                    <select class="form-select shadow-none fze main-font" id="old-stu-marksheet-approved-institute-filter">
+                                                        <option value="">-- All Institutes --</option>
+                                                        @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">search by enrollment/name</label>
+                                                    <input type="text" class="form-control shadow-none fze main-font" id="old-stu-marksheet-approved-search-input" placeholder="Enter enrollment no or name...">
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped table-hover mb-0" id="old-stu-marksheet-approved-table">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Semester</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Exam Held</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="old-stu-marksheet-approved-tbody"></tbody>
+                                                </table>
+                                            </div>
+                                            <div id="old-stu-marksheet-approved-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                <i class="bi bi-info-circle me-2"></i>No approved old marksheets yet.
                                             </div>
                                         </div>
                                     </div>

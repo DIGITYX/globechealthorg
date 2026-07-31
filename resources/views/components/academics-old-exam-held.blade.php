@@ -1,138 +1,191 @@
 <div class="academics-old-exam-held-view h-100">
-    <h5 class="main-font fw-bold mb-3 fze text-capitalize" style="color:#7a0202;">
-        <i class="bi bi-calendar-check me-2"></i>Exam Held (Old)
-    </h5>
-    <form id="academics-old-add-exam-held-form" class="p-3 shadow-sm bg-light rounded-2 mb-4">
-        @csrf
-        <div class="academics-old-add-exam-held-result mb-3"></div>
-        <div class="row g-3">
-            <div class="col-md-3">
-                <label class="form-label fze main-font text-capitalize">department</label>
-                <select class="form-select shadow-none fze main-font" id="academics-old-exam-dept" name="department">
-                    <option value="">-- Select --</option>
-                    @foreach(\App\Models\ClgDepartmentOld::where('deleted', 0)->where('status', 1)->get() as $dept)
-                    <option value="{{ $dept->department }}">{{ $dept->department }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="col-md-3">
-                <label class="form-label fze main-font text-capitalize">course</label>
-                <select class="form-select shadow-none fze main-font" id="academics-old-exam-course" name="course">
-                    <option value="">-- Select Department First --</option>
-                </select>
-            </div>
-            <div class="col-md-2">
-                <label class="form-label fze main-font text-capitalize">session</label>
-                <select class="form-select shadow-none fze main-font" id="academics-old-exam-session" name="session">
-                    <option value="">-- Select --</option>
-                    @foreach(\App\Models\ClgSessionOld::where('status', 'active')->get() as $s)
-                    <option value="{{ $s->session_name }}">{{ $s->session_name }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="col-md-2">
-                <label class="form-label fze main-font text-capitalize">batch</label>
-                <select class="form-select shadow-none fze main-font" id="academics-old-exam-batch" name="batch">
-                    <option value="">-- Select --</option>
-                    <option value="January">January</option>
-                    <option value="February">February</option>
-                    <option value="March">March</option>
-                    <option value="April">April</option>
-                    <option value="May">May</option>
-                    <option value="June">June</option>
-                    <option value="July">July</option>
-                    <option value="August">August</option>
-                    <option value="September">September</option>
-                    <option value="October">October</option>
-                    <option value="November">November</option>
-                    <option value="December">December</option>
-                </select>
-            </div>
-            <div class="col-md-2">
-                <label class="form-label fze main-font text-capitalize">exam held</label>
-                <select class="form-select shadow-none fze main-font" id="academics-old-exam-held-name" name="exam_held">
-                    <option value="">-- Select --</option>
-                    <option value="Mid Term">Mid Term</option>
-                    <option value="Final Term">Final Term</option>
-                    <option value="Pre-Board">Pre-Board</option>
-                    <option value="Practical">Practical</option>
-                </select>
-            </div>
-            <div class="col-md-3">
-                <label class="form-label fze main-font text-capitalize">date of publication</label>
-                <input type="date" class="form-control shadow-none fze main-font" id="academics-old-exam-pub-date" name="date_of_publication">
-            </div>
-            <div class="col-md-3">
-                <label class="form-label fze main-font text-capitalize">date of issue</label>
-                <input type="date" class="form-control shadow-none fze main-font" id="academics-old-exam-issue-date" name="date_of_issue">
-            </div>
-            <div class="col-md-3">
-                <label class="form-label fze main-font text-capitalize">year</label>
-                <input type="text" class="form-control shadow-none fze main-font" id="academics-old-exam-year" name="year" placeholder="e.g. 1st Year">
-            </div>
-            <div class="col-md-3">
-                <label class="form-label fze main-font text-capitalize">semester</label>
-                <input type="text" class="form-control shadow-none fze main-font" id="academics-old-exam-semester" name="semester" placeholder="e.g. 1st Sem">
-            </div>
+
+    {{-- Header --}}
+    <div class="px-3 py-3 mb-3 rounded shadow-sm d-flex justify-content-between align-items-center" style="background-color:#7a0202;">
+        <div>
+            <h5 class="fw-bold mb-0 text-white text-capitalize">
+                <i class="bi bi-calendar-check me-2"></i>Exam Held (Old)
+            </h5>
+            <small class="fze text-white opacity-75">Record exam held, publication and issue dates per batch</small>
         </div>
-        <button type="submit" class="btn web-btn-2 px-4 py-2 mt-3 fze"><i class="bi bi-plus-circle me-1"></i>Add Exam Held</button>
-    </form>
-    <div class="table-responsive bg-white p-3 rounded-2 shadow-sm">
-        <table class="table table-bordered table-hover table-striped mb-0">
-            <thead style="background-color:#ffcbc8;">
-                <tr>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">ID</th>
-                    <th class="fze text-capitalize" style="color:#7a0202;">Department</th>
-                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Session</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Batch</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Exam Held</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Pub. Date</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Issue Date</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;width:140px;">Actions</th>
-                </tr>
-            </thead>
-            <tbody id="academics-old-exam-tbody">
-                <tr><td colspan="9" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>
-            </tbody>
-        </table>
-    </div>
-    <div id="academics-old-exam-empty" class="text-center text-muted fze py-4" style="display:none;">
-        <i class="bi bi-info-circle me-2"></i>No records found.
     </div>
 
-    {{-- Edit Exam Held Modal --}}
-    <div class="modal fade" id="edit-exam-old-modal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content">
-                <div class="modal-header" style="background-color:#ffcbc8;">
-                    <h5 class="modal-title main-font fw-bold fze" style="color:#7a0202;"><i class="bi bi-pencil-square me-2"></i>Edit Exam Held</h5>
-                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"></button>
+    {{-- Filter Form --}}
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body" style="background-color:#FFF9F9;">
+            <div class="row g-2 align-items-end">
+
+                {{-- Department --}}
+                <div class="col-md-3">
+                    <label class="form-label fze main-font fw-semibold text-capitalize">
+                        Department <span class="text-danger">*</span>
+                    </label>
+                    <select id="academics-old-eh-dept" class="form-select shadow-none fze main-font" required>
+                        <option value="">Choose Department</option>
+                        @foreach(\App\Models\ClgDepartmentOld::where('deleted', 0)->where('status', 1)->get() as $dept)
+                            <option value="{{ $dept->department }}" class="text-capitalize">{{ $dept->department }}</option>
+                        @endforeach
+                    </select>
                 </div>
-                <div class="modal-body">
-                    <form id="edit-exam-old-form">
-                        @csrf @method('PATCH')
-                        <input type="hidden" id="edit-exam-old-id" name="id">
-                        <div class="edit-exam-old-result mb-3"></div>
-                        <div class="row g-3">
-                            <div class="col-md-4"><label class="form-label fze main-font text-capitalize">department</label><input type="text" class="form-control shadow-none fze main-font" id="edit-exam-old-dept" name="department"></div>
-                            <div class="col-md-4"><label class="form-label fze main-font text-capitalize">course</label><input type="text" class="form-control shadow-none fze main-font" id="edit-exam-old-course" name="course"></div>
-                            <div class="col-md-4"><label class="form-label fze main-font text-capitalize">session</label><input type="text" class="form-control shadow-none fze main-font" id="edit-exam-old-session" name="session"></div>
-                            <div class="col-md-4"><label class="form-label fze main-font text-capitalize">year</label><input type="text" class="form-control shadow-none fze main-font" id="edit-exam-old-year" name="year"></div>
-                            <div class="col-md-4"><label class="form-label fze main-font text-capitalize">semester</label><input type="text" class="form-control shadow-none fze main-font" id="edit-exam-old-semester" name="semester"></div>
-                            <div class="col-md-4"><label class="form-label fze main-font text-capitalize">batch</label><input type="text" class="form-control shadow-none fze main-font" id="edit-exam-old-batch" name="batch"></div>
-                            <div class="col-md-4"><label class="form-label fze main-font text-capitalize">exam held</label>
-                                <select class="form-select shadow-none fze main-font" id="edit-exam-old-held" name="exam_held">
-                                    <option value="Mid Term">Mid Term</option><option value="Final Term">Final Term</option><option value="Pre-Board">Pre-Board</option><option value="Practical">Practical</option>
-                                </select>
-                            </div>
-                            <div class="col-md-4"><label class="form-label fze main-font text-capitalize">date of publication</label><input type="date" class="form-control shadow-none fze main-font" id="edit-exam-old-pub" name="date_of_publication"></div>
-                            <div class="col-md-4"><label class="form-label fze main-font text-capitalize">date of issue</label><input type="date" class="form-control shadow-none fze main-font" id="edit-exam-old-issue" name="date_of_issue"></div>
-                        </div>
-                        <button type="submit" class="btn web-btn-2 px-4 py-2 mt-3 fze"><i class="bi bi-save me-1"></i>Update</button>
-                    </form>
+
+                {{-- Course --}}
+                <div class="col-md-3">
+                    <label class="form-label fze main-font fw-semibold text-capitalize">
+                        Course <span class="text-danger">*</span>
+                    </label>
+                    <select id="academics-old-eh-course" class="form-select shadow-none fze main-font" required>
+                        <option value="">Choose Course</option>
+                    </select>
                 </div>
+
+                {{-- Year / Semester --}}
+                <div class="col-md-2">
+                    <label class="form-label fze main-font fw-semibold text-capitalize">
+                        Year / Semester
+                    </label>
+                    <select id="academics-old-eh-year-sem" class="form-select shadow-none fze main-font" disabled>
+                        <option value="">Choose Year / Sem</option>
+                    </select>
+                </div>
+
+                {{-- Session --}}
+                <div class="col-md-2">
+                    <label class="form-label fze main-font fw-semibold text-capitalize">
+                        Session <span class="text-danger">*</span>
+                    </label>
+                    <select id="academics-old-eh-session" class="form-select shadow-none fze main-font" required>
+                        <option value="">Choose Session</option>
+                        @foreach(\App\Models\ClgSessionOld::where('status', 'active')->orderBy('session_name')->get() as $sess)
+                            <option value="{{ $sess->session_name }}">{{ $sess->session_name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                {{-- Batch --}}
+                <div class="col-md-2">
+                    <label class="form-label fze main-font fw-semibold text-capitalize">
+                        Batch <span class="text-danger">*</span>
+                    </label>
+                    <select id="academics-old-eh-batch" class="form-select shadow-none fze main-font" required>
+                        <option value="">Choose Batch</option>
+                    </select>
+                </div>
+
+                {{-- Exam Held (mm/yyyy) --}}
+                <div class="col-md-2">
+                    <label class="form-label fze main-font fw-semibold text-capitalize">
+                        Exam Held <span class="text-danger">*</span>
+                        <small class="text-muted">(mm/yyyy)</small>
+                    </label>
+                    <input type="month" id="academics-old-eh-exam-held" class="form-control shadow-none fze main-font" required>
+                </div>
+
+                {{-- Date of Publication --}}
+                <div class="col-md-2">
+                    <label class="form-label fze main-font fw-semibold text-capitalize">
+                        Date of Publication
+                    </label>
+                    <input type="date" id="academics-old-eh-date-publication" class="form-control shadow-none fze main-font">
+                </div>
+
+                {{-- Date of Issue --}}
+                <div class="col-md-2">
+                    <label class="form-label fze main-font fw-semibold text-capitalize">
+                        Date of Issue
+                    </label>
+                    <input type="date" id="academics-old-eh-date-issue" class="form-control shadow-none fze main-font">
+                </div>
+
             </div>
+            <div id="academics-old-eh-filter-msg" class="mt-2"></div>
+        </div>
+    </div>
+
+    {{-- Save Button --}}
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body" style="background-color:#FFF9F9;">
+            <div class="d-flex align-items-center gap-2 flex-wrap mb-3">
+                <button id="academics-old-eh-save-btn" class="btn web-btn-3 fze shadow-none px-4 text-capitalize">
+                    <i class="bi bi-save me-1"></i>Save Exam Held
+                </button>
+            </div>
+            <div id="academics-old-eh-save-msg" class="mb-3"></div>
+        </div>
+    </div>
+
+    {{-- Saved Records Table --}}
+    <div class="card border-0 shadow-sm">
+        <div class="px-3 py-2 d-flex align-items-center justify-content-between" style="background-color:#7a0202;">
+            <span class="fze fw-semibold text-white">
+                <i class="bi bi-table me-2"></i>Saved Records
+            </span>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover mb-0">
+                    <thead style="background-color:#ffcbc8; border-bottom:2px solid #7a0202;">
+                        <tr>
+                            <th class="fze fw-bold main-font py-2 text-center">#</th>
+                            <th class="fze fw-bold main-font py-2">Department</th>
+                            <th class="fze fw-bold main-font py-2">Course</th>
+                            <th class="fze fw-bold main-font py-2">Year/Sem</th>
+                            <th class="fze fw-bold main-font py-2">Session</th>
+                            <th class="fze fw-bold main-font py-2">Batch</th>
+                            <th class="fze fw-bold main-font py-2 text-center">Exam Held</th>
+                            <th class="fze fw-bold main-font py-2 text-center">Publication</th>
+                            <th class="fze fw-bold main-font py-2 text-center">Issue</th>
+                            <th class="fze fw-bold main-font py-2 text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="academics-old-eh-saved-tbody">
+                        <tr><td colspan="10" class="text-center fze text-muted py-3">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="academics-old-eh-empty" class="text-center text-muted fze py-4" style="display:none;">
+                <i class="bi bi-info-circle me-2"></i>No records found.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{{-- Edit Exam Held Modal --}}
+<div class="modal fade" id="academics-old-eh-edit-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-sm">
+            <div class="modal-header" style="background-color:#7a0202;">
+                <h5 class="modal-title fze fw-semibold text-white">
+                    <i class="bi bi-pencil-square me-1"></i>Edit Exam Held
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="academics-old-eh-edit-form">
+                @csrf
+                <input type="hidden" id="academics-old-eh-edit-id">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fze main-font fw-semibold">Exam Held</label>
+                        <input type="text" id="academics-old-eh-edit-exam-held" class="form-control fze main-font" readonly>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <label class="form-label fze main-font fw-semibold">Date of Publication</label>
+                            <input type="date" id="academics-old-eh-edit-date-publication" class="form-control fze main-font">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fze main-font fw-semibold">Date of Issue</label>
+                            <input type="date" id="academics-old-eh-edit-date-issue" class="form-control fze main-font">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary fze px-3" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn web-btn-3 fze px-4">
+                        <i class="bi bi-check-lg me-1"></i>Update
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 </div>

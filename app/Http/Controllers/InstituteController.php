@@ -9,8 +9,10 @@ use App\Models\CreateCourse;
 use App\Models\CreateDepartment;
 use App\Models\InstituteStudentPersonalDetails;
 use App\Models\MarksheetSubmit;
+use App\Models\OldMarksheetSemester;
 use App\Models\OldMarksheetSubmit;
 use App\Models\OldStudentfromInstituteNew;
+use App\Models\ClgSubjectOld;
 use App\Models\OldStudents;
 use App\Models\PassoutStudent;
 use App\Models\PassoutDocumentAccessLog;
@@ -64,8 +66,18 @@ class InstituteController extends Controller
         } catch (\Exception $e) {
             $oldstudents = collect();
         }
-        $newoldStudents = $currentInstitute->oldInstituteStudents;
+        $newoldStudents = $currentInstitute->oldInstituteStudents()->with('semesterStatuses')->get();
         $allSessions = \App\Models\AcademicSession::where('status', 'active')->orderBy('session_name')->get();
+
+        // Departments actually present in this institute's old-student records
+        // (used to populate the old approved/rejected filter dropdowns)
+        $oldInstituteDepartments = OldStudentfromInstituteNew::where('old_centre', $currentInstitute->institute_name)
+            ->whereNotNull('old_course_department')
+            ->where('old_course_department', '!=', '')
+            ->distinct()
+            ->orderBy('old_course_department')
+            ->pluck('old_course_department')
+            ->values();
         
         // Calculate days remaining for renewal
         $renewalDaysRemaining = null;
@@ -131,7 +143,8 @@ class InstituteController extends Controller
 
         return view('institute.dashboard', compact(
             'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'oldstudents',
-            'newoldStudents', 'allSessions', 'renewalDaysRemaining', 'isExpired',
+            'newoldStudents', 'allSessions', 'oldInstituteDepartments',
+            'renewalDaysRemaining', 'isExpired',
             'pendingMarksheetWarnings'
         ));
     }
@@ -176,6 +189,181 @@ class InstituteController extends Controller
             }
         }
         return response()->json($query->orderByDesc('id')->get());
+    }
+
+    public function FetchMyOldStudentApplications(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+        $query = OldStudentfromInstituteNew::where('old_centre', $institute->institute_name)
+            ->select('id', 'application_no', 'enrollment_no', 'old_name', 'old_course',
+                     'old_session', 'old_months', 'old_course_department',
+                     'status', 'reject_reason');
+
+        if ($request->filled('department')) {
+            $query->where('old_course_department', $request->department);
+        }
+        if ($request->filled('course')) {
+            $query->where('old_course', $request->course);
+        }
+        if ($request->filled('session')) {
+            $query->where('old_session', $request->session);
+        }
+        if ($request->filled('batch')) {
+            $query->where('old_months', $request->batch);
+        }
+
+        if ($request->filled('status')) {
+            $status = strtolower($request->status);
+            if ($status === 'rejected') {
+                $query->where(function ($q) {
+                    $q->whereRaw('LOWER(status) = ?', ['rejected'])
+                      ->orWhereRaw('LOWER(status) = ?', ['reject']);
+                });
+            } elseif ($status === 'pending') {
+                $query->where(function ($q) {
+                    $q->whereNull('status')
+                      ->orWhere('status', '')
+                      ->orWhereRaw('LOWER(status) = ?', ['pending']);
+                });
+            } else {
+                $query->whereRaw('LOWER(status) = ?', [$status]);
+            }
+        }
+        return response()->json($query->orderByDesc('id')->get());
+    }
+
+    public function FetchMyOldFilterCourses(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+        $query = OldStudentfromInstituteNew::where('old_centre', $institute->institute_name)
+            ->whereNotNull('old_course')
+            ->where('old_course', '!=', '')
+            ->distinct()
+            ->select('old_course');
+
+        if ($request->filled('department')) {
+            $query->where('old_course_department', $request->department);
+        }
+
+        $courses = $query->orderBy('old_course')->pluck('old_course')->values();
+
+        return response()->json([
+            'status' => 200,
+            'course' => $courses,
+        ]);
+    }
+
+    public function FetchMyOldFilterSessions(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+        $query = OldStudentfromInstituteNew::where('old_centre', $institute->institute_name)
+            ->whereNotNull('old_session')
+            ->where('old_session', '!=', '')
+            ->distinct()
+            ->select('old_session');
+
+        if ($request->filled('department')) {
+            $query->where('old_course_department', $request->department);
+        }
+        if ($request->filled('course')) {
+            $query->where('old_course', $request->course);
+        }
+
+        $sessions = $query->orderBy('old_session')->pluck('old_session')->values();
+
+        return response()->json([
+            'status' => 200,
+            'session' => $sessions,
+        ]);
+    }
+
+    public function GetOldStudentDetails($id)
+    {
+        $institute = Auth::guard('center')->user();
+        $student = OldStudentfromInstituteNew::where('id', $id)
+            ->where('old_centre', $institute->institute_name)
+            ->firstOrFail();
+
+        return response()->json([
+            'status' => 200,
+            'student' => $student,
+            'dob_raw' => $student->getRawOriginal('old_dob'),
+        ]);
+    }
+
+    public function UpdateOldStudentApplication(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+        $id = $request->input('old-student-id');
+
+        $student = OldStudentfromInstituteNew::where('id', $id)
+            ->where('old_centre', $institute->institute_name)
+            ->firstOrFail();
+
+        // Only allow editing while the application is still pending
+        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending') {
+            return response()->json([
+                'status' => 400,
+                'message' => 'Cannot edit an application that has already been processed.',
+            ], 400);
+        }
+
+        $validated = $request->validate([
+            'old-name' => 'required|min:2',
+            'old-fathername' => 'required|min:2',
+            'old-mothername' => 'required|min:2',
+            'old-email' => 'required|email',
+            'old-mobile-number' => 'required|numeric|digits:10',
+            'old-aadhaar-no' => 'nullable|numeric|digits:12',
+            'old-caste' => 'required',
+            'old-gender' => 'required',
+            'old-religion' => 'required',
+            'old-blood-grp' => 'nullable',
+            'old-course-department' => 'required',
+            'old-course' => 'required',
+            'old-session' => 'required',
+            'old-months' => 'required',
+            'old-nationality' => 'nullable',
+            'old-village' => 'required',
+            'old-post' => 'required',
+            'old-city' => 'required',
+            'old-district' => 'required',
+            'old-state' => 'required',
+            'old-zip' => 'required|digits:6',
+            'old-dob' => 'required|date',
+        ]);
+
+        $updateData = [
+            'old_name' => $validated['old-name'],
+            'old_fathername' => $validated['old-fathername'],
+            'old_mothername' => $validated['old-mothername'],
+            'old_email' => $validated['old-email'],
+            'old_mobile_number' => $validated['old-mobile-number'],
+            'old_aadhaar_no' => $validated['old-aadhaar-no'],
+            'old_caste' => $validated['old-caste'],
+            'old_gender' => $validated['old-gender'],
+            'old_religion' => $validated['old-religion'],
+            'old_blood_grp' => $validated['old-blood-grp'],
+            'old_course_department' => $validated['old-course-department'],
+            'old_course' => $validated['old-course'],
+            'old_session' => $validated['old-session'],
+            'old_months' => $validated['old-months'],
+            'old_nationality' => $validated['old-nationality'],
+            'old_village' => $validated['old-village'],
+            'old_post' => $validated['old-post'],
+            'old_city' => $validated['old-city'],
+            'old_district' => $validated['old-district'],
+            'old_state' => $validated['old-state'],
+            'old_zip' => $validated['old-zip'],
+            'old_dob' => $validated['old-dob'],
+        ];
+
+        $student->update($updateData);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Old student application updated successfully!',
+        ]);
     }
 
         public function InstituteFetchAcademicDetails($enrollmentNo)
@@ -631,8 +819,10 @@ class InstituteController extends Controller
     {
         $data          = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentno)->firstOrFail();
         $previousResult = $data->marksheets;
-        $courses       = $data->course->syllabuses()
-            ->orderBy('year')->orderBy('semester')->get()->groupBy('semester');
+        // Guard against a missing course relationship (e.g. course renamed/deleted)
+        $courses = $data->course
+            ? $data->course->syllabuses()->orderBy('year')->orderBy('semester')->get()->groupBy('semester')
+            : collect();
         $semesterStatuses = $data->semesterStatuses->keyBy('syllabus_year');
         $timelineInfo = $this->getCourseTimeline($data);
         return view('institute.marksheet-edit-page', compact('data', 'courses', 'previousResult', 'semesterStatuses', 'timelineInfo'));
@@ -940,6 +1130,21 @@ class InstituteController extends Controller
             ->where('syllabus_year', $syllabus_year)->first();
         $sign            = AddSign::first();
         return view('institute.marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'course', 'sign', 'syllabus_year', 'semSem'));
+    }
+
+    /**
+     * Show old semester marksheet for institute panel
+     */
+    public function ViewOldSemesterMarksheet($enrollmentno, $syllabus_year)
+    {
+        $studentsprofile = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentno)->firstOrFail();
+        $students        = $studentsprofile->marksheets->where('syllabus_year', $syllabus_year);
+        $courseName      = $studentsprofile->old_course;
+        $student         = $students->first();
+        $semSem          = OldMarksheetSemester::where('enrollment_no', $enrollmentno)
+            ->where('syllabus_year', $syllabus_year)->first();
+        $sign            = AddSign::first();
+        return view('institute.old-marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'courseName', 'sign', 'syllabus_year', 'semSem'));
     }
 
     /**
@@ -1265,6 +1470,7 @@ class InstituteController extends Controller
             $matchData['old_class_twsupporteddocument'] = $request->file('old-class-twsupporteddocument')->store('studentdetails', 'public');
         }
 
+        $matchData['status'] = 'pending';
         $result = OldStudentfromInstituteNew::create($matchData);
         if ($result) {
             return response()->json([
@@ -1283,9 +1489,21 @@ class InstituteController extends Controller
     {
         $data           = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentno)->first();
         $previousResult = $data->marksheets;
-        $courses        = $data->course->syllabuses()
-            ->orderBy('year')->orderBy('semester')->get()->groupBy('semester');
-        return view('institute.old-marksheet-edit-page', compact('data', 'courses', 'previousResult'));
+
+        // Load subjects from ClgSubjectOld (old syllabus) instead of academic Syllabus
+        $courses = ClgSubjectOld::where('deleted', 0)
+            ->where('courseName', $data->old_course)
+            ->when($data->old_course_department, function ($q, $dept) {
+                return $q->where('department', $dept);
+            })
+            ->orderByRaw('FIELD(term, "First Year", "Second Year", "Third Year", "First Semester", "Second Semester", "Third Semester", "Fourth Semester", "Fifth Semester", "Sixth Semester")')
+            ->orderBy('id')
+            ->get()
+            ->groupBy('term');
+
+        $semesterStatuses = OldMarksheetSemester::where('enrollment_no', $enrollmentno)
+            ->get()->keyBy('syllabus_year');
+        return view('institute.old-marksheet-edit-page', compact('data', 'courses', 'previousResult', 'semesterStatuses'));
     }
 
     public function OldMarksheetEntryInstitute(Request $request)
@@ -1367,6 +1585,127 @@ class InstituteController extends Controller
         }
 
         return redirect()->back()->with('success', 'Marks saved successfully!');
+    }
+
+    /**
+     * AJAX: Save old semester marks (semester-based, same pattern as SaveSemesterMarks)
+     */
+    public function SaveOldSemesterMarks(Request $request)
+    {
+        $enrollmentNo = $request->input('enrollment_no');
+        $syllabusYear = $request->input('syllabus_year');
+
+        $semSem = OldMarksheetSemester::firstOrNew([
+            'enrollment_no' => $enrollmentNo,
+            'syllabus_year' => $syllabusYear,
+        ]);
+        if ($semSem->marksheet_status === 'approved') {
+            return response()->json(['status' => 400, 'message' => 'Cannot edit — semester marksheet is already approved.'], 400);
+        }
+        if ($semSem->marksheet_status === 'submitted') {
+            return response()->json(['status' => 400, 'message' => 'Cannot edit — semester is awaiting admin review.'], 400);
+        }
+
+        $studentName  = $request->input('student_name');
+        $fatherName   = $request->input('father_name');
+        $courseName   = $request->input('course_name');
+        $subjects     = $request->input('subjects', []);
+        $theoryMax    = $request->input('theory_max_marks', []);
+        $practicalMax = $request->input('practical_max_marks', []);
+        $theoryMarks  = $request->input('theory_marks', []);
+        $practicalMks = $request->input('practical_marks', []);
+        $totalMarks   = $request->input('total_marks', []);
+        $results      = $request->input('result', []);
+        $grades       = $request->input('grade', []);
+        $gradePoints  = $request->input('grade_point', []);
+
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            if (empty($theoryMarks[$idx]) && empty($practicalMks[$idx]) && empty($totalMarks[$idx])) continue;
+
+            OldMarksheetSubmit::updateOrCreate(
+                [
+                    'enrollment_no' => $enrollmentNo,
+                    'syllabus_year' => $syllabusYear,
+                    'subject_name'  => $subject,
+                ],
+                [
+                    'student_name'        => $studentName,
+                    'father_name'         => $fatherName,
+                    'course_name'         => $courseName,
+                    'theory_max_marks'    => $theoryMax[$idx] ?? null,
+                    'practical_max_marks' => $practicalMax[$idx] ?? null,
+                    'theory_marks'        => $theoryMarks[$idx] ?? null,
+                    'practical_marks'     => $practicalMks[$idx] ?? null,
+                    'total_marks'         => $totalMarks[$idx] ?? null,
+                    'result'              => $results[$idx] ?? null,
+                    'grade'               => $grades[$idx] ?? null,
+                    'grade_point'         => $gradePoints[$idx] ?? null,
+                ]
+            );
+        }
+
+        $semSem->semester_label = $syllabusYear;
+        $semSem->marksheet_status = 'saved';
+        $semSem->rejected_reason = null;
+        $semSem->save();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Semester marks saved successfully!',
+            'semester_status' => 'saved',
+        ]);
+    }
+
+    /**
+     * AJAX: Submit old semester for admin approval
+     */
+    public function SubmitOldSemesterForApproval(Request $request)
+    {
+        $enrollmentNo = $request->input('enrollment_no');
+        $syllabusYear = $request->input('syllabus_year');
+
+        $semSem = OldMarksheetSemester::where('enrollment_no', $enrollmentNo)
+            ->where('syllabus_year', $syllabusYear)
+            ->first();
+
+        if (!$semSem) {
+            return response()->json(['status' => 400, 'message' => 'No marks saved for this semester. Please save marks first.'], 400);
+        }
+
+        if ($semSem->marksheet_status === 'submitted') {
+            return response()->json(['status' => 400, 'message' => 'Already submitted for admin review.'], 400);
+        }
+        if ($semSem->marksheet_status === 'approved') {
+            return response()->json(['status' => 400, 'message' => 'Already approved.'], 400);
+        }
+
+        $marksCount = OldMarksheetSubmit::where('enrollment_no', $enrollmentNo)
+            ->where('syllabus_year', $syllabusYear)
+            ->count();
+        if ($marksCount === 0) {
+            return response()->json(['status' => 400, 'message' => 'No marks found for this semester.'], 400);
+        }
+
+        $semSem->marksheet_status = 'submitted';
+        $semSem->submitted_at = now();
+        $semSem->save();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Semester submitted for admin approval successfully!',
+            'semester_status' => 'submitted',
+        ]);
+    }
+
+    /**
+     * Get old semester statuses for a student (JSON)
+     */
+    public function GetOldSemesterStatuses($enrollmentno)
+    {
+        $statuses = OldMarksheetSemester::where('enrollment_no', $enrollmentno)
+            ->get(['syllabus_year', 'marksheet_status', 'submitted_at', 'approved_at', 'rejected_at', 'rejected_reason', 'exam_held_date', 'date_of_issue']);
+        return response()->json(['status' => 200, 'semesters' => $statuses]);
     }
 
     // ─── Passout Methods ────────────────────────────────────────

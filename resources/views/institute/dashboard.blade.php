@@ -175,7 +175,15 @@
 
 
 
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-marks-entry-table-view" type="button" role="tab" aria-controls="v-pills-old-students-marks-entry-table-view" aria-selected="false">old students marks entry</button>
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-marks-entry-table-view" type="button" role="tab" aria-controls="v-pills-old-students-marks-entry-table-view" aria-selected="false">old marks entry</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-marksheet-review-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-marksheet-review-view" type="button" role="tab" aria-controls="v-pills-old-marksheet-review-view" aria-selected="false">old marksheet review</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-result-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-result-view" type="button" role="tab" aria-controls="v-pills-old-result-view" aria-selected="false">old result</button>
 
 
 
@@ -2881,145 +2889,118 @@
                         </div>
                     </div>
                     <div class="tab-pane fade" id="v-pills-old-site-old-students-view" role="tabpanel" aria-labelledby="v-pills-old-site-old-student-tab" tabindex="0">
-
-
-
-                        <div class="card border-0 shadow bg-light">
-
-
-
-                            <div class="card-body">
-
-
-
-                                <table class="table table-bordered table-hover table-striped table-responsive old-application-student-table">
-
-
-
-                                    <thead>
-
-
-
-                                        <tr>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">sl. no.</th>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">admission number</th>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">enrollment number</th>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">profile</th>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">name</th>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">mobile no.</th>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">email</th>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">action</th>
-
-
-
-                                        </tr>
-
-
-
-                                    </thead>
-
-
-
-                                    <tbody>
-
-
-
-                                        @foreach($oldstudents as $oldStudent)
-
-
-
-                                        <tr>
-
-
-
-                                            <th scope="row" class="fze text-capitalize main-font text-center">{{ $loop->iteration }}</th>
-
-
-
-                                            <td class="fze text-capitalize main-font text-center">{{ $oldStudent->admission_no }}</td>
-
-
-
-                                            <td class="fze text-capitalize main-font text-center">{{ $oldStudent->enrollment_number }}</td>
-
-
-
-                                            <td class="fze text-capitalize main-font text-center">
-
-
-
-                                                <a href="{{ 'https://globechealth.ac.in/assets/img/student/' . $oldStudent->profile }}" target="_blank"><i class="bi bi-person-square"></i></a>
-
-
-
-                                            </td>
-
-
-
-                                            <td class="fze text-capitalize main-font text-center">{{ $oldStudent->name }}</td>
-
-
-
-                                            <td class="fze text-capitalize main-font text-center">{{ $oldStudent->mobile_no }}</td>
-
-
-
-                                            <td class="fze main-font text-center">{{ $oldStudent->email_id }}</td>
-
-
-
-                                            <td class="fze text-capitalize main-font text-center"></td>
-
-
-
-                                        </tr>
-
-
-
-                                        @endforeach
-
-
-
-                                    </tbody>
-
-
-
-                                </table>
-
-
-
+                        <div class="container-fluid py-3">
+                            <ul class="nav nav-pills mb-3" id="inst-old-app-tabs" role="tablist">
+                                <li class="nav-item me-1">
+                                    <button class="nav-link active fze main-font text-capitalize" id="inst-old-app-pending-tab" data-bs-toggle="pill" data-bs-target="#inst-old-app-pending" type="button"><i class="bi bi-hourglass-split me-1"></i>Pending <span class="badge bg-warning text-dark ms-1" id="inst-old-pending-count">0</span></button>
+                                </li>
+                                <li class="nav-item me-1">
+                                    <button class="nav-link fze main-font text-capitalize" id="inst-old-app-approved-tab" data-bs-toggle="pill" data-bs-target="#inst-old-app-approved" type="button"><i class="bi bi-check-circle me-1"></i>Approved <span class="badge bg-success ms-1" id="inst-old-approved-count">0</span></button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link fze main-font text-capitalize" id="inst-old-app-rejected-tab" data-bs-toggle="pill" data-bs-target="#inst-old-app-rejected" type="button"><i class="bi bi-x-circle me-1"></i>Rejected <span class="badge bg-danger ms-1" id="inst-old-rejected-count">0</span></button>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="inst-old-app-pending">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">#</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Batch</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-old-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-old-app-approved">
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-md-4">
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-old-approved-filter-dept">
+                                                <option value="">All Departments</option>
+                                                @forelse($oldInstituteDepartments as $dept)
+                                                <option value="{{ $dept }}">{{ $dept }}</option>
+                                                @empty
+                                                @endforelse
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-old-approved-filter-course">
+                                                <option value="">All Courses</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <select class="form-select shadow-none fze main-font" id="inst-old-approved-filter-session">
+                                                <option value="">All Sessions</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-hover mb-0">
+                                            <thead style="background-color:#d1e7dd;">
+                                                <tr>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">#</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Batch</th>
+                                                    <th class="fze text-capitalize text-center" style="width:10%;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-old-approved-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-old-app-rejected">
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-md-4">
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-old-rejected-filter-dept">
+                                                <option value="">All Departments</option>
+                                                @forelse($oldInstituteDepartments as $dept)
+                                                <option value="{{ $dept }}">{{ $dept }}</option>
+                                                @empty
+                                                @endforelse
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-old-rejected-filter-course">
+                                                <option value="">All Courses</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <select class="form-select shadow-none fze main-font" id="inst-old-rejected-filter-session">
+                                                <option value="">All Sessions</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-hover mb-0">
+                                            <thead style="background-color:#f8d7da;">
+                                                <tr>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">#</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Batch</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Reason</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-old-rejected-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                        </table>
+                                    </div>
+                                </div>
                             </div>
-
-
-
                         </div>
-
-
-
                     </div>
 
 
@@ -3044,6 +3025,140 @@
 
 
 
+                    </div>
+
+
+
+                    {{-- ═══ OLD MARKSHEET REVIEW TAB ═══ --}}
+                    <div class="tab-pane fade" id="v-pills-old-marksheet-review-view" role="tabpanel" aria-labelledby="v-pills-old-marksheet-review-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-header" style="background-color:#ffcbc8;">
+                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-arrow-repeat me-2"></i>Old Marksheet Review - Rejected by Admin</h5>
+                                </div>
+                            </div>
+                            <div class="alert fze main-font py-2" style="background-color:#f8d7da; border-left:4px solid #721c24;">
+                                <i class="bi bi-exclamation-triangle me-2" style="color:#721c24;"></i>
+                                <strong>Note:</strong> These old marksheets were rejected by the admin. Please review the rejection reason, edit your marksheet, and resubmit for approval.
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped table-hover mb-0">
+                                    <thead style="background-color:#ffcbc8;">
+                                        <tr>
+                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Semester</th>
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Rejection Reason</th>
+                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @php $oldRejectedCount = 0; @endphp
+                                        @forelse($newoldStudents as $oldStu)
+                                            @if($oldStu->status == 'approved')
+                                                @php
+                                                    $rejectedSems = $oldStu->semesterStatuses->where('marksheet_status', 'rejected');
+                                                @endphp
+                                                @foreach($rejectedSems as $rejSem)
+                                                    @php $oldRejectedCount++; @endphp
+                                                    <tr>
+                                                        <td class="text-center fze">{{ $oldRejectedCount }}</td>
+                                                        <td class="fze">{{ $oldStu->enrollment_no }}</td>
+                                                        <td class="fze">{{ $oldStu->old_name }}</td>
+                                                        <td class="fze">{{ $oldStu->old_course }}</td>
+                                                        <td class="fze">{{ $rejSem->syllabus_year }}</td>
+                                                        <td class="fze" title="{{ $rejSem->rejected_reason }}">
+                                                            <span class="text-truncate d-inline-block" style="max-width:200px;">
+                                                                {{ $rejSem->rejected_reason }}
+                                                            </span>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <a href="{{ route('institute-old-marksheet-edit', $oldStu->enrollment_no) }}" target="_blank" class="btn btn-outline-info shadow-none fze btn-sm">
+                                                                <i class="bi bi-pencil me-1"></i> Edit & Resubmit
+                                                            </a>
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            @endif
+                                        @empty
+                                        @endforelse
+                                        @if($oldRejectedCount === 0)
+                                        <tr>
+                                            <td colspan="7" class="text-center fze text-muted py-4">
+                                                <i class="bi bi-check-circle me-2"></i>No rejected old marksheets found.
+                                            </td>
+                                        </tr>
+                                        @endif
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- ═══ OLD RESULT TAB ═══ --}}
+                    <div class="tab-pane fade" id="v-pills-old-result-view" role="tabpanel" aria-labelledby="v-pills-old-result-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 bg-light shadow w-100">
+                                <div class="card-body">
+                                    <table class="table table-bordered table-hover table-striped table-responsive p-2">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col" class="text-capitalize fze main-font">sl. no.</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">enrollment no</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">name</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">course</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">semester marksheets</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @forelse($newoldStudents as $oldStu)
+                                            @if($oldStu->status == 'approved')
+                                            @php
+                                                $semStatuses = $oldStu->semesterStatuses;
+                                            @endphp
+                                            <tr>
+                                                <th scope="row" class="text-capitalize fze main-font">{{ $loop->iteration }}</th>
+                                                <td class="text-capitalize fze main-font text-center">{{ $oldStu->enrollment_no }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $oldStu->old_name }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $oldStu->old_course }}</td>
+                                                <td class="text-capitalize fze main-font text-center">
+                                                    @if($semStatuses->isNotEmpty())
+                                                        <div class="d-flex justify-content-center gap-2 flex-wrap">
+                                                        @foreach($semStatuses as $sem)
+                                                            @if($sem->marksheet_status === 'approved')
+                                                            <a href="{{ route('old-marksheet-show-institute-semester', ['enrollmentno' => $oldStu->enrollment_no, 'syllabus_year' => $sem->syllabus_year]) }}"
+                                                               target="_blank"
+                                                               class="btn btn-success shadow-none fze no-radius"
+                                                               data-bs-toggle="tooltip"
+                                                               data-bs-placement="top"
+                                                               title="STATEMENT OF MARKS — {{ $sem->syllabus_year }}">
+                                                                <i class="bi bi-file-text me-1"></i> View Result — {{ $sem->syllabus_year }}
+                                                            </a>
+                                                            @else
+                                                            <span class="btn btn-outline-secondary shadow-none fze no-radius disabled" data-bs-toggle="tooltip" title="Not available">
+                                                                <i class="bi bi-lock me-1"></i> {{ $sem->syllabus_year }}
+                                                            </span>
+                                                            @endif
+                                                        @endforeach
+                                                        </div>
+                                                    @else
+                                                        <span class="text-muted fze">No marksheets yet</span>
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                            @endif
+                                            @empty
+                                            <tr>
+                                                <td colspan="5" class="text-center text-muted fze py-4">No approved old students found.</td>
+                                            </tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
 
@@ -5499,6 +5614,8 @@
 
         <x-institute-student-view-modal />
         <x-institute-student-edit-modal :allDepartments="$allDepartments" :allSessions="$allSessions" />
+        <x-institute-old-student-view-modal />
+        <x-institute-old-student-edit-modal :allDepartments="$allDepartments" :allSessions="$allSessions" />
 
 
 

@@ -70,6 +70,13 @@
                                 <input type="date" class="form-control shadow-none fze main-font" id="edit-session-old-end" name="end_date">
                             </div>
                         </div>
+                        <div class="mb-3">
+                            <label class="form-label fze main-font text-capitalize">status</label>
+                            <select class="form-select shadow-none fze main-font" id="edit-session-old-status" name="status">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
                         <button type="submit" class="btn web-btn-2 px-4 py-2 fze"><i class="bi bi-save me-1"></i>Update</button>
                     </form>
                 </div>

@@ -11,6 +11,7 @@ class OldStudentfromInstituteNew extends Model
 {
     use HasFactory;
     public $table = 'oldstudents_fromnew_institute';
+    protected $hidden = ['password', 'bar_code'];
     protected $fillable = [
         'old_name', 'old_fathername', 'old_mothername', 'old_email', 'old_mobile_number',
         'old_aadhaar_no', 'old_caste', 'old_gender', 'old_religion', 'old_physicallychallenged',
@@ -30,6 +31,11 @@ class OldStudentfromInstituteNew extends Model
     public function marksheets()
     {
         return $this->hasMany(OldMarksheetSubmit::class, 'enrollment_no', 'enrollment_no');
+    }
+
+    public function semesterStatuses()
+    {
+        return $this->hasMany(OldMarksheetSemester::class, 'enrollment_no', 'enrollment_no');
     }
 
     public function institute()

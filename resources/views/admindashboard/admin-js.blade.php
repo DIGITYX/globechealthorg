@@ -698,6 +698,18 @@
                 view: '.nav-institute-marksheet-approved-view'
             },
             {
+                nav: '.nav-admin-old-marksentry',
+                view: '.nav-admin-old-marksentry-view'
+            },
+            {
+                nav: '.nav-old-student-marksheet-pending',
+                view: '.nav-old-student-marksheet-pending-view'
+            },
+            {
+                nav: '.nav-old-student-marksheet-approved',
+                view: '.nav-old-student-marksheet-approved-view'
+            },
+            {
                 nav: '.nav-institute-certificate',
                 view: '.nav-institute-certificate-view'
             },
@@ -720,6 +732,18 @@
             {
                 nav: '.nav-audit-log-center',
                 view: '.audit-log-center-view-data'
+            },
+            {
+                nav: '.nav-old-student-admission-pending',
+                view: '.nav-old-student-admission-pending-view'
+            },
+            {
+                nav: '.nav-old-student-admission-approved',
+                view: '.nav-old-student-admission-approved-view'
+            },
+            {
+                nav: '.nav-old-student-admission-rejected',
+                view: '.nav-old-student-admission-rejected-view'
             }];
         navItems.forEach(item => {
             Viewdashboarddata(item.nav, item.view);
@@ -3762,6 +3786,128 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         $('#admin-inst-approved-filter, #admin-inst-approved-session, #admin-inst-approved-batch, #admin-inst-approved-search, #admin-inst-approved-month-filter').on('input change', window.loadAdminInstApproved);
         $('#admin-inst-rejected-filter, #admin-inst-rejected-search').on('input change', window.loadAdminInstRejected);
 
+        // ── Old Student Institute Applications ──
+        window.loadOldInstPending = function() {
+            const institute = $('#old-inst-pending-filter').val();
+            const search = $('#old-inst-pending-search').val();
+            $.get('{{ route("admin-old-student-institute-apps") }}', { institute: institute, search: search, status: 'pending' }, function(data) {
+                if (!data.length) { $('#old-inst-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); return; }
+                let html = '';
+                data.forEach(function(s, i) {
+                    html += '<tr>';
+                    html += '<td class="fze">' + (i+1) + '</td>';
+                    html += '<td class="fze">' + s.application_no + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_name || '') + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_centre || '') + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
+                    html += '<td class="fze">' + (s.old_session || '-') + '</td>';
+                    html += '<td class="text-center">';
+                    html += '<button class="btn btn-sm btn-info fze me-1 old-inst-view-btn" data-id="' + s.id + '" data-application="' + (s.application_no || '') + '" data-name="' + (s.old_name || '') + '" data-institute="' + (s.old_centre || '') + '" data-course="' + (s.old_course || '') + '" data-session="' + (s.old_session || '') + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View"><i class="bi bi-eye"></i></button>';
+                    html += '<button class="btn btn-sm btn-success fze me-1 old-inst-approved-btn" data-id="' + s.id + '"><i class="fa-solid fa-check"></i> Approve</button>';
+                    html += '<button class="btn btn-sm btn-warning fze me-1 old-inst-reject-btn" data-id="' + s.id + '"><i class="fa-solid fa-xmark"></i> Reject</button>';
+                    html += '</td></tr>';
+                });
+                $('#old-inst-pending-tbody').html(html);
+            }).fail(function() { $('#old-inst-pending-tbody').html('<tr><td colspan="8" class="text-center text-danger fze">Failed to load.</td></tr>'); });
+        };
+
+        window.loadOldInstApproved = function() {
+            const institute = $('#old-inst-approved-filter').val();
+            const search = $('#old-inst-approved-search').val();
+            $.get('{{ route("admin-old-student-institute-apps") }}', { institute: institute, search: search, status: 'approved' }, function(data) {
+                if (!data.length) { $('#old-inst-approved-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No approved applications.</td></tr>'); return; }
+                let html = '';
+                data.forEach(function(s, i) {
+                    html += '<tr>';
+                    html += '<td class="fze">' + (i+1) + '</td>';
+                    html += '<td class="fze">' + s.application_no + '</td>';
+                    html += '<td class="fze">' + (s.enrollment_no || '') + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_name || '') + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_centre || '') + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
+                    html += '<td class="fze">' + (s.old_session || '-') + '</td>';
+                    html += '<td class="text-center">';
+                    html += '<button class="btn btn-sm btn-info fze old-inst-view-btn" data-id="' + s.id + '" data-application="' + (s.application_no || '') + '" data-enrollment="' + (s.enrollment_no || '') + '" data-name="' + (s.old_name || '') + '" data-institute="' + (s.old_centre || '') + '" data-course="' + (s.old_course || '') + '" data-session="' + (s.old_session || '') + '" title="View"><i class="bi bi-eye"></i></button>';
+                    html += '</td></tr>';
+                });
+                $('#old-inst-approved-tbody').html(html);
+            }).fail(function() { $('#old-inst-approved-tbody').html('<tr><td colspan="9" class="text-center text-danger fze">Failed to load.</td></tr>'); });
+        };
+
+        window.loadOldInstRejected = function() {
+            const institute = $('#old-inst-rejected-filter').val();
+            const search = $('#old-inst-rejected-search').val();
+            $.get('{{ route("admin-old-student-institute-apps") }}', { institute: institute, search: search, status: 'rejected' }, function(data) {
+                if (!data.length) { $('#old-inst-rejected-tbody').html('<tr><td colspan="7" class="text-center fze text-muted py-3">No rejected applications.</td></tr>'); return; }
+                let html = '';
+                data.forEach(function(s, i) {
+                    html += '<tr>';
+                    html += '<td class="fze">' + (i+1) + '</td>';
+                    html += '<td class="fze">' + s.application_no + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_name || '') + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_centre || '') + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
+                    html += '<td class="fze">' + (s.old_session || '') + '</td>';
+                    html += '<td class="fze">' + (s.reject_reason || '-') + '</td>';
+                    html += '</tr>';
+                });
+                $('#old-inst-rejected-tbody').html(html);
+            }).fail(function() { $('#old-inst-rejected-tbody').html('<tr><td colspan="7" class="text-center text-danger fze">Failed to load.</td></tr>'); });
+        }
+
+        $('#old-inst-pending-filter, #old-inst-pending-search').on('input change', window.loadOldInstPending);
+        $('#old-inst-approved-filter, #old-inst-approved-search').on('input change', window.loadOldInstApproved);
+        $('#old-inst-rejected-filter, #old-inst-rejected-search').on('input change', window.loadOldInstRejected);
+
+        // Old Student Approve
+        $(document).on('click', '.old-inst-approved-btn', function() {
+            let id = $(this).data('id');
+            $.post({
+                url: '{{ route("admin-old-student-admission-approve") }}',
+                data: { id: id, _token: '{{ csrf_token() }}' },
+                success: function(response) {
+                    if (response.status == 200) {
+                        $('.result-old-centre-admission-table').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                        window.loadOldInstPending();
+                        window.loadOldInstApproved();
+                        setTimeout(function() { $('.result-old-centre-admission-table .alert').alert('close'); }, 3000);
+                    }
+                }
+            });
+        });
+
+        // Old Student Reject
+        $(document).on('click', '.old-inst-reject-btn', function() {
+            let id = $(this).data('id');
+            const reason = prompt('Enter rejection reason:');
+            if (!reason) return;
+            $.ajax({
+                url: '{{ route("admin-old-student-admission-reject") }}',
+                method: 'POST',
+                data: { id: id, val: reason, _token: '{{ csrf_token() }}' },
+                success: function(response) {
+                    if (response.status === 200) {
+                        $('.result-old-centre-admission-table').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                        window.loadOldInstPending();
+                        window.loadOldInstRejected();
+                        setTimeout(function() { $('.result-old-centre-admission-table .alert').alert('close'); }, 3000);
+                    }
+                }
+            });
+        });
+
+        // Old Student View Details
+        $(document).on('click', '.old-inst-view-btn', function() {
+            var $btn = $(this);
+            $('#old-view-application').text($btn.data('application') || '-');
+            $('#old-view-enrollment').text($btn.data('enrollment') || '-');
+            $('#old-view-name').text($btn.data('name') || '-');
+            $('#old-view-institute').text($btn.data('institute') || '-');
+            $('#old-view-course').text($btn.data('course') || '-');
+            $('#old-view-session').text($btn.data('session') || '-');
+            $('#oldStudentViewModal').modal('show');
+        });
+
         // View Institute Pending Student Details
         $(document).on('click', '.view-inst-pending-btn', function() {
             // Reset modal previews
@@ -5672,6 +5818,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         });
 
         initDataTableOnShow('.nav-admin-marksentry', '.admin-application-table');
+        initDataTableOnShow('.nav-admin-old-marksentry', '.old-admin-application-table');
         initDataTableOnShow('.nav-admin-all-download', '.admin-download-table');
         initDataTableOnShow('.nav-institute-add', '.institute-table');
         initDataTableOnShow('.nav-institute-view', '.institute-view-table');
@@ -6426,7 +6573,6 @@ $(document).on('click', '.edit-session-btn', function() {
     $('#edit-session-start-date').val(formatDateForDisplay($btn.data('start')));
     $('#edit-session-end-date').val(formatDateForDisplay($btn.data('end')));
     $('#edit-session-status').val($btn.data('status'));
-    $('#edit-session-student-type').val($btn.data('student-type') || 'new_student');
     $('.edit-session-modal-result').html('');
     new bootstrap.Modal(document.getElementById('edit-session-modal')).show();
 });
@@ -6446,7 +6592,6 @@ $(document).on('click', '.edit-session-btn', function() {
 
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-2"></i>Saving...');
 
-            const studentType = $('#edit-session-student-type').val();
             $.ajax({
                 url: "{{ route('academics-update-session', ['id' => '__ID__']) }}".replace('__ID__', id),
                 method: 'PATCH',
@@ -6456,7 +6601,6 @@ $(document).on('click', '.edit-session-btn', function() {
                     'session-start-date': startDate,
                     'session-end-date': endDate,
                     'session-status': status,
-                    'session-student-type': studentType
                 },
                 success: function(response) {
                     btn.prop('disabled', false).html('<i class="bi bi-save me-2"></i>Save Changes');
@@ -6479,12 +6623,11 @@ $(document).on('click', '.edit-session-btn', function() {
         // Index fetch functions
         function fetchSessionIndex() {
             $.get("{{ route('academics-fetch-sessions') }}", function(data) {
-                if (!data.length) { $('#session-index-tbody').html('<tr><td colspan="8" class="text-center fze main-font">No records found</td></tr>'); return; }
+                if (!data.length) { $('#session-index-tbody').html('<tr><td colspan="7" class="text-center fze main-font">No records found</td></tr>'); return; }
                 $('#session-index-tbody').html(data.map((item, i) => `
                     <tr id="session-row-${item.id}">
                         <td class="text-center fze">${i+1}</td>
                         <td class="fze">${item.session_name}</td>
-                        <td class="fze text-capitalize">${item.student_type === 'old_student' ? 'Old Student' : 'New Student'}</td>
                         <td class="fze">${formatDateForDisplay(item.start_date)}</td>
                         <td class="fze">${formatDateForDisplay(item.end_date)}</td>
                         <td class="fze text-center"><span class="badge ${item.status === 'active' ? 'bg-success' : 'bg-secondary'}">${item.status.charAt(0).toUpperCase() + item.status.slice(1)}</span></td>
@@ -6492,7 +6635,6 @@ $(document).on('click', '.edit-session-btn', function() {
                             <button class="btn btn-sm btn-outline-primary fze me-2 edit-session-btn" type="button"
                                     data-id="${item.id}"
                                     data-name="${item.session_name}"
-                                    data-student-type="${item.student_type || 'new_student'}"
                                     data-start="${item.start_date}"
                                     data-end="${item.end_date}"
                                     data-status="${item.status}">
@@ -7946,10 +8088,17 @@ function dsFormatDisplay(dateStr) {
                     },
                     success: function(response) {
                         if (response.success) {
+                            var configured = response.configured_months || [];
                             let options = '<option value="">Select Month</option>';
                             response.batches.forEach(function(month) {
-                                options += '<option value="' + month + '" class="main-font fze text-capitalize">' + month + '</option>';
+                                // Hide months already configured in CourseSeat (occupied)
+                                if (configured.indexOf(month) === -1) {
+                                    options += '<option value="' + month + '" class="main-font fze text-capitalize">' + month + '</option>';
+                                }
                             });
+                            if (options === '<option value="">Select Month</option>') {
+                                options = '<option value="">All months added for this session</option>';
+                            }
                             $(monthSelector).html(options);
                         }
                     },
@@ -8667,9 +8816,21 @@ function dsFormatDisplay(dateStr) {
     });
 
     // Confirm approve semester
+    // Reject semester button click (opens modal)
+    $(document).on('click', '.reject-sem-btn', function() {
+        const semesterId = $(this).data('semester-id');
+        $('#reject-semester-id').val(semesterId);
+        $('#reject-semester-reason').val('');
+        $('.reject-semester-modal-result').html('');
+        $('#confirm-reject-sem-btn').data('context', 'new');
+        new bootstrap.Modal(document.getElementById('rejectSemesterModal')).show();
+    });
+
+    // Approve semester — uses context-based routing (new by default, 'old' for old marksheets)
     $(document).on('click', '#approve-confirm-btn', function() {
         const semesterId = $('#approve-semester-id').val();
         const examHeldId = $('#approve-exam-held-select').val();
+        const context = $(this).data('context') || 'new';
 
         if (!examHeldId) {
             $('#approve-semester-modal-msg').html('<div class="alert alert-warning fze">Please select an Exam Held record.</div>');
@@ -8677,10 +8838,14 @@ function dsFormatDisplay(dateStr) {
         }
 
         const btn = $(this);
-        btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i> Approving...');
+        btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i> Processing...');
+
+        const url = context === 'old'
+            ? '{{ route("admin-old-marksheet-semester-approve") }}'
+            : '{{ route("admin-marksheet-semester-approve") }}';
 
         $.ajax({
-            url: '{{ route("admin-marksheet-semester-approve") }}',
+            url: url,
             type: 'POST',
             data: { _token: '{{ csrf_token() }}', semester_id: semesterId, exam_held_id: examHeldId },
             success: function(response) {
@@ -8688,8 +8853,11 @@ function dsFormatDisplay(dateStr) {
                 if (response.status === 200) {
                     toastr.success(response.message, 'Success');
                     bootstrap.Modal.getInstance(document.getElementById('approveSemesterModal')).hide();
+                    // Reload both new and old tables
                     loadMarksheetPendingTable();
                     loadMarksheetApprovedTable();
+                    loadOldMarksheetPendingTable();
+                    loadOldMarksheetApprovedTable();
                 } else {
                     $('#approve-semester-modal-msg').html('<div class="alert alert-danger fze">' + response.message + '</div>');
                 }
@@ -8702,19 +8870,11 @@ function dsFormatDisplay(dateStr) {
         });
     });
 
-    // Reject semester button click
-    $(document).on('click', '.reject-sem-btn', function() {
-        const semesterId = $(this).data('semester-id');
-        $('#reject-semester-id').val(semesterId);
-        $('#reject-semester-reason').val('');
-        $('.reject-semester-modal-result').html('');
-        new bootstrap.Modal(document.getElementById('rejectSemesterModal')).show();
-    });
-
-    // Confirm reject semester
+    // Confirm reject semester — uses context-based routing
     $(document).on('click', '#confirm-reject-sem-btn', function() {
         const semesterId = $('#reject-semester-id').val();
         const reason = $('#reject-semester-reason').val();
+        const context = $(this).data('context') || 'new';
 
         if (reason.length < 5) {
             $('.reject-semester-modal-result').html('<div class="alert alert-warning fze">Reason must be at least 5 characters.</div>');
@@ -8724,8 +8884,12 @@ function dsFormatDisplay(dateStr) {
         const btn = $(this);
         btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i> Processing...');
 
+        const url = context === 'old'
+            ? '{{ route("admin-old-marksheet-semester-reject") }}'
+            : '{{ route("admin-marksheet-semester-reject") }}';
+
         $.ajax({
-            url: '{{ route("admin-marksheet-semester-reject") }}',
+            url: url,
             type: 'POST',
             data: { _token: '{{ csrf_token() }}', semester_id: semesterId, reason: reason },
             success: function(response) {
@@ -8734,6 +8898,7 @@ function dsFormatDisplay(dateStr) {
                     toastr.success(response.message, 'Success');
                     bootstrap.Modal.getInstance(document.getElementById('rejectSemesterModal')).hide();
                     loadMarksheetPendingTable();
+                    loadOldMarksheetPendingTable();
                 } else {
                     $('.reject-semester-modal-result').html('<div class="alert alert-danger fze">' + response.message + '</div>');
                 }
@@ -8860,6 +9025,19 @@ function dsFormatDisplay(dateStr) {
 
     $(document).on('click', '.nav-institute-admission-rejected', function() {
         window.loadAdminInstRejected();
+    });
+
+    // Nav click: old student admission (in old students submenu)
+    $(document).on('click', '.nav-old-student-admission-pending', function() {
+        window.loadOldInstPending();
+    });
+
+    $(document).on('click', '.nav-old-student-admission-approved', function() {
+        window.loadOldInstApproved();
+    });
+
+    $(document).on('click', '.nav-old-student-admission-rejected', function() {
+        window.loadOldInstRejected();
     });
 
         // ─── CAREER PATH CRUD ──────────────────────────────────────────
@@ -9823,20 +10001,29 @@ function dsFormatDisplay(dateStr) {
                     if (res.data && res.data.length > 0) {
                         $.each(res.data, function(i, item) {
                             var statusBadge = item.status == 'active' ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>';
-                            var currentBadge = item.is_current ? '<span class="badge bg-primary">Current</span>' : '<span class="badge bg-light text-muted">No</span>';
-                            var toggleCurrentBtn = item.is_current ? '' : '<button class="btn btn-sm btn-outline-primary shadow-none fze set-old-current-session-btn" data-id="' + item.id + '"><i class="bi bi-check-circle me-1"></i>Set Current</button>';
-                            var toggleStatusBtn = item.status == 'active'
-                                ? '<button class="btn btn-sm btn-outline-warning shadow-none fze toggle-old-session-status-btn" data-id="' + item.id + '"><i class="bi bi-pause-circle me-1"></i>Deactivate</button>'
-                                : '<button class="btn btn-sm btn-outline-success shadow-none fze toggle-old-session-status-btn" data-id="' + item.id + '"><i class="bi bi-play-circle me-1"></i>Activate</button>';
+                            var currentBadge = item.is_current
+                                ? '<span class="badge text-white fze px-2 py-1" style="background-color:#7a0202;"><i class="bi bi-check-circle-fill me-1"></i>Current</span>'
+                                : '<button class="btn btn-sm btn-outline-secondary fze set-old-current-session-btn" data-id="' + item.id + '" data-name="' + (item.session_name || '') + '" data-status="' + (item.status || '') + '"><i class="bi bi-toggle-off me-1"></i>Set Current</button>';
                             tbody.append(
                                 '<tr>' +
-                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font text-center">' + (i + 1) + '</td>' +
                                 '<td class="fze main-font">' + (item.session_name || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.start_date || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.end_date || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + statusBadge + '</td>' +
                                 '<td class="fze main-font text-center">' + currentBadge + '</td>' +
-                                '<td class="fze main-font text-center">' + toggleCurrentBtn + ' ' + toggleStatusBtn + '</td>' +
+                                '<td class="fze main-font text-center">' +
+                                    '<button class="btn btn-sm btn-outline-primary fze me-1 edit-old-session-btn" type="button"' +
+                                        ' data-id="' + item.id + '"' +
+                                        ' data-name="' + (item.session_name || '') + '"' +
+                                        ' data-start="' + (item.start_date || '') + '"' +
+                                        ' data-end="' + (item.end_date || '') + '"' +
+                                        ' data-status="' + (item.status || '') + '">' +
+                                    '<i class="bi bi-pencil-square me-1"></i>Edit</button>' +
+                                    '<div class="form-check form-switch d-inline-block m-0">' +
+                                        '<input class="form-check-input toggle-old-session-status" type="checkbox" role="switch" data-id="' + item.id + '" data-is-current="' + (item.is_current ? 'true' : 'false') + '" ' + (item.status === 'active' ? 'checked' : '') + '>' +
+                                    '</div>' +
+                                '</td>' +
                                 '</tr>'
                             );
                         });
@@ -9878,25 +10065,117 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
-        // Toggle Session Status
-        $(document).on('click', '.toggle-old-session-status-btn', function() {
-            var id = $(this).data('id');
+        // Toggle Session Status (Bootstrap switch)
+        $(document).on('change', '.toggle-old-session-status', function() {
+            var toggle = $(this);
+            var id = toggle.data('id');
+            var isCurrentSession = toggle.data('is-current') === true || toggle.data('is-current') === 'true';
+
+            if (!toggle.prop('checked') && isCurrentSession) {
+                toggle.prop('checked', true);
+                if (typeof showLiveToast === 'function') {
+                    showLiveToast('danger', 'Action Required', 'Please set another session as current before deactivating this one.');
+                } else {
+                    alert('Please set another session as current before deactivating this one.');
+                }
+                return;
+            }
+
             $.ajax({
-                url: '{{ url("academics-old/session") }}/' + id + '/toggle-status',
+                url: '{{ route("academics-old-toggle-session-status", ["id" => "__ID__"]) }}'.replace('__ID__', id),
                 method: 'PATCH',
                 data: { _token: '{{ csrf_token() }}' },
-                success: function() { loadAcademicsOldSessions(); }
+                success: function(r) {
+                    loadAcademicsOldSessions();
+                },
+                error: function(xhr) {
+                    toggle.prop('checked', !toggle.prop('checked'));
+                    var msg = 'Unable to update session status.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    if (typeof showLiveToast === 'function') {
+                        showLiveToast('danger', 'Error', msg);
+                    } else {
+                        alert(msg);
+                    }
+                }
+            });
+        });
+
+        // Edit Session - open modal
+        $(document).on('click', '.edit-old-session-btn', function() {
+            var btn = $(this);
+            $('#edit-session-old-id').val(btn.data('id'));
+            $('#edit-session-old-name').val(btn.data('name'));
+            $('#edit-session-old-start').val(btn.data('start'));
+            $('#edit-session-old-end').val(btn.data('end'));
+            $('#edit-session-old-status').val(btn.data('status'));
+            $('.edit-session-old-result').empty();
+            $('#edit-session-old-modal').modal('show');
+        });
+
+        // Edit Session - submit
+        $(document).on('submit', '#edit-session-old-form', function(e) {
+            e.preventDefault();
+            var $form = $(this);
+            var btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ route("academics-old-update-session", ["id" => "__ID__"]) }}'.replace('__ID__', $('#edit-session-old-id').val()),
+                method: 'POST',
+                data: $form.serialize() + '&_method=PATCH',
+                success: function(r) {
+                    if (r.status === 'success') {
+                        $('#edit-session-old-modal').modal('hide');
+                        loadAcademicsOldSessions();
+                    } else {
+                        $form.find('.edit-session-old-result').html('<div class="alert alert-danger fze">' + (r.message || 'Something went wrong.') + '</div>');
+                    }
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $form.find('.edit-session-old-result').html('<div class="alert alert-danger fze">' + msg + '</div>');
+                },
+                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Update'); }
             });
         });
 
         // Set Current Session
         $(document).on('click', '.set-old-current-session-btn', function() {
-            var id = $(this).data('id');
+            var btn = $(this);
+            var id = btn.data('id');
+            var status = btn.data('status');
+
+            if (status === 'inactive') {
+                if (typeof showLiveToast === 'function') {
+                    showLiveToast('danger', 'Invalid Session', 'Inactive sessions cannot be set as current.');
+                } else {
+                    alert('Inactive sessions cannot be set as current.');
+                }
+                return;
+            }
+
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split"></i>');
             $.ajax({
-                url: '{{ url("academics-old/session") }}/' + id + '/set-current',
+                url: '{{ route("academics-old-set-current-session", ["id" => "__ID__"]) }}'.replace('__ID__', id),
                 method: 'PATCH',
                 data: { _token: '{{ csrf_token() }}' },
-                success: function() { loadAcademicsOldSessions(); }
+                success: function(r) {
+                    loadAcademicsOldSessions();
+                    if (r.status === 'success' && typeof showLiveToast === 'function') {
+                        showLiveToast('success', 'Current Session', r.message);
+                    }
+                },
+                error: function(xhr) {
+                    btn.prop('disabled', false).html('<i class="bi bi-toggle-off me-1"></i>Set Current');
+                    var msg = 'Could not update current session.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    if (typeof showLiveToast === 'function') {
+                        showLiveToast('danger', 'Error', msg);
+                    } else {
+                        alert(msg);
+                    }
+                }
             });
         });
 
@@ -9938,42 +10217,18 @@ function dsFormatDisplay(dateStr) {
             });
         }
 
-        $(document).on('click', '.nav-academics-old-occupied', function() { loadAcademicsOldOccupied(); });
-
-        // Add Occupied
-        $(document).on('submit', '#academics-old-add-occupied-form', function(e) {
-            e.preventDefault();
-            var $form = $(this);
-            var btn = $form.find('button[type="submit"]');
-            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
-            $.ajax({
-                url: '{{ route("academics-old-add-occupied") }}',
-                method: 'POST',
-                data: $form.serialize(),
-                success: function(r) {
-                    $form.find('.academics-old-add-occupied-result').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
-                    $form[0].reset();
-                    loadAcademicsOldOccupied();
-                    setTimeout(function(){ $form.find('.alert').alert('close'); }, 3000);
-                },
-                error: function(xhr) {
-                    var msg = 'Something went wrong.';
-                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
-                    $form.find('.academics-old-add-occupied-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
-                },
-                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-plus-circle me-1"></i>Add Occupied'); }
-            });
-        });
 
         // ── Academics Old: Batch Schedule ──
         // Load courses by department for batch schedule
+        // ── Old Batch: Department → Course (with duration for batch type auto-calculation) ──
         $(document).on('change', '#academics-old-batch-dept', function() {
             var dept = $(this).val();
+            $('#academics-old-batch-course').html('<option value="">-- Select Department First --</option>');
+            $('#academics-old-batch-type').val('');
+            $('#academics-old-batch-months-selector').html('<p class="fze main-font text-muted mb-0">Select department, course, and session first</p>');
+            $('#academics-old-batch-months-for-form').val('[]');
+            if (!dept) return;
             var courseSelect = $('#academics-old-batch-course');
-            if (!dept) {
-                courseSelect.html('<option value="">-- Select Department First --</option>');
-                return;
-            }
             courseSelect.html('<option value="">Loading...</option>');
             $.ajax({
                 url: '{{ route("academics-old-fetch-courses-by-dept") }}',
@@ -9983,7 +10238,7 @@ function dsFormatDisplay(dateStr) {
                     var html = '<option value="">-- Select Course --</option>';
                     if (res.courses && res.courses.length > 0) {
                         $.each(res.courses, function(i, c) {
-                            html += '<option value="' + c.id + '">' + (c.short_name || c.course) + '</option>';
+                            html += '<option value="' + (c.course || c.short_name) + '" data-duration="' + (c.duration || '') + '">' + (c.course || c.short_name || 'N/A') + '</option>';
                         });
                     } else {
                         html = '<option value="">-- No Courses Found --</option>';
@@ -9996,151 +10251,117 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
+        // ── Old Batch: Course change → reset session options ──
+        // ── Old Batch: Course change → load sessions dynamically ──
+        $(document).on('change', '#academics-old-batch-course', function() {
+            refreshOldBatchSessionOptions();
+        });
+        $(document).on('focus', '#academics-old-batch-session', function() {
+            refreshOldBatchSessionOptions();
+        });
+        $(document).on('change', '#academics-old-batch-session', function() {
+            updateAcademicsOldBatchMonths();
+        });
+
+        function refreshOldBatchSessionOptions() {
+            var course = $('#academics-old-batch-course').val();
+            if (!course) {
+                $('#academics-old-batch-session').html('<option value="">Choose Session</option>');
+                return;
+            }
+            $('#academics-old-batch-session').html('<option value="">Loading sessions...</option>');
+            $.get('{{ route("academics-old-fetch-sessions-for-batch") }}', { course: course }, function(data) {
+                if (!Array.isArray(data)) {
+                    $('#academics-old-batch-session').html('<option value="">No sessions available</option>');
+                    return;
+                }
+                var opts = '<option value="">Choose Session</option>';
+                $.each(data, function(i, s) {
+                    opts += '<option value="' + s.session_name + '">' + s.session_name + '</option>';
+                });
+                if (opts === '<option value="">Choose Session</option>') {
+                    opts = '<option value="">All sessions added for this course</option>';
+                }
+                $('#academics-old-batch-session').html(opts);
+            }).fail(function() {
+                $('#academics-old-batch-session').html('<option value="">Unable to load sessions</option>');
+            });
+        }
+
+        // ── Old Batch: Auto-calculate batch months and type from course duration ──
+        function updateAcademicsOldBatchMonths() {
+            var course = $('#academics-old-batch-course').val();
+            var session = $('#academics-old-batch-session').val();
+            if (!course || !session) {
+                $('#academics-old-batch-type').val('');
+                $('#academics-old-batch-months-selector').html('<p class="fze main-font text-muted mb-0">Select course and session first</p>');
+                $('#academics-old-batch-months-for-form').val('[]');
+                return;
+            }
+            var duration = $('#academics-old-batch-course option:selected').data('duration') || '';
+            var batchMonths = typeof calculateBatchMonths === 'function' ? calculateBatchMonths(duration) : [];
+            var batchType = typeof getBatchType === 'function' ? getBatchType(duration) : '-';
+            $('#academics-old-batch-type').val(batchType);
+            renderOldBatchMonthsCheckboxes(batchMonths);
+        }
+
+        function renderOldBatchMonthsCheckboxes(months) {
+            if (!months || months.length === 0) {
+                $('#academics-old-batch-months-selector').html('<p class="fze main-font text-muted mb-0">No batch months available</p>');
+                return;
+            }
+            var html = '';
+            $.each(months, function(i, month) {
+                html += '<div class="form-check form-check-inline">';
+                html += '<input class="form-check-input old-batch-month-cb" type="checkbox" id="old-batch-month-' + month + '" value="' + month + '" checked>';
+                html += '<label class="form-check-label fze main-font" for="old-batch-month-' + month + '">' + month + '</label>';
+                html += '</div>';
+            });
+            $('#academics-old-batch-months-selector').html(html);
+            updateOldBatchMonthsHidden();
+            $(document).on('change', '.old-batch-month-cb', function() {
+                updateOldBatchMonthsHidden();
+            });
+        }
+
+        function updateOldBatchMonthsHidden() {
+            var selected = [];
+            $('.old-batch-month-cb:checked').each(function() {
+                selected.push($(this).val());
+            });
+            $('#academics-old-batch-months-for-form').val(JSON.stringify(selected));
+        }
+
+        // ── Old Batch: Load table ──
         function loadAcademicsOldBatchSchedules() {
             var tbody = $('#academics-old-batch-tbody');
             var empty = $('#academics-old-batch-empty');
-            tbody.html('<tr><td colspan="6" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            tbody.html('<tr><td colspan="8" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
             empty.hide();
             $.ajax({
                 url: '{{ route("academics-old-fetch-batches") }}',
                 type: 'GET',
                 success: function(res) {
                     tbody.empty();
-                    if (res.data && res.data.length > 0) {
-                        $.each(res.data, function(i, item) {
-                            var statusBadge = item.status == 1 || item.status == 'active' ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>';
+                    if (res.success && res.data && Object.keys(res.data).length > 0) {
+                        var idx = 1;
+                        $.each(res.data, function(key, item) {
+                            var statusActive = item.status === 'active';
+                            var statusBadge = statusActive ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>';
+                            var firstRec = (item.records && item.records.length > 0) ? item.records[0] : {};
+                            var toggleBtn = '<button class="btn btn-sm ' + (statusActive ? 'btn-success' : 'btn-danger') + ' shadow-none fze batch-old-toggle-status me-1" data-course="' + item.course + '" data-session="' + item.session + '" title="Click to toggle status"><i class="bi bi-toggle-on"></i></button>';
+                            var editBtn = '<button class="btn btn-sm btn-outline-primary shadow-none fze academics-old-batch-edit-btn me-1" data-id="' + (firstRec.id || '') + '" data-dept="' + (item.department || '') + '" data-course="' + item.course + '" data-session="' + item.session + '" data-month="' + (firstRec.month || '') + '" data-status="' + (statusActive ? 'active' : 'inactive') + '"><i class="bi bi-pencil"></i></button>';
+                            var deleteBtn = '<button class="btn btn-sm btn-outline-danger shadow-none fze academics-old-batch-delete-btn" data-id="' + (firstRec.id || '') + '"><i class="bi bi-trash"></i></button>';
                             tbody.append(
                                 '<tr>' +
-                                '<td class="fze main-font text-center">' + item.id + '</td>' +
+                                '<td class="fze main-font text-center">' + (idx++) + '</td>' +
                                 '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
                                 '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
                                 '<td class="fze main-font">' + (item.session || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.batch_month || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (item.batch_type || '-') + '</td>' +
+                                '<td class="fze main-font">' + (item.batch_months || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + statusBadge + '</td>' +
-                                '</tr>'
-                            );
-                        });
-                    } else {
-                        tbody.html('');
-                        empty.show();
-                    }
-                },
-                error: function() {
-                    tbody.html('<tr><td colspan="6" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
-                }
-            });
-        }
-
-        $(document).on('click', '.nav-academics-old-timetable', function() { loadAcademicsOldBatchSchedules(); });
-
-        // Add Batch
-        $(document).on('submit', '#academics-old-add-batch-form', function(e) {
-            e.preventDefault();
-            var $form = $(this);
-            var btn = $form.find('button[type="submit"]');
-            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
-            $.ajax({
-                url: '{{ route("academics-old-add-batch") }}',
-                method: 'POST',
-                data: $form.serialize(),
-                success: function(r) {
-                    $form.find('.academics-old-add-batch-result').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
-                    $form[0].reset();
-                    loadAcademicsOldBatchSchedules();
-                    setTimeout(function(){ $form.find('.alert').alert('close'); }, 3000);
-                },
-                error: function(xhr) {
-                    var msg = 'Something went wrong.';
-                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
-                    $form.find('.academics-old-add-batch-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
-                },
-                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-plus-circle me-1"></i>Add Batch'); }
-            });
-        });
-
-        // ── Academics Old: Exam Held ──
-        // Load courses by department for exam held
-        $(document).on('change', '#academics-old-exam-dept', function() {
-            var dept = $(this).val();
-            var courseSelect = $('#academics-old-exam-course');
-            if (!dept) {
-                courseSelect.html('<option value="">-- Select Department First --</option>');
-                return;
-            }
-            courseSelect.html('<option value="">Loading...</option>');
-            $.ajax({
-                url: '{{ route("academics-old-fetch-courses-by-dept") }}',
-                method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept },
-                success: function(res) {
-                    var html = '<option value="">-- Select Course --</option>';
-                    if (res.courses && res.courses.length > 0) {
-                        $.each(res.courses, function(i, c) {
-                            html += '<option value="' + c.id + '">' + (c.short_name || c.course) + '</option>';
-                        });
-                    } else {
-                        html = '<option value="">-- No Courses Found --</option>';
-                    }
-                    courseSelect.html(html);
-                },
-                error: function() {
-                    courseSelect.html('<option value="">-- Error Loading --</option>');
-                }
-            });
-        });
-
-        // Load courses by department for occupied
-        $(document).on('change', '#academics-old-occ-dept', function() {
-            var dept = $(this).val();
-            var courseSelect = $('#academics-old-occ-course');
-            if (!dept) {
-                courseSelect.html('<option value="">-- Select Department First --</option>');
-                return;
-            }
-            courseSelect.html('<option value="">Loading...</option>');
-            $.ajax({
-                url: '{{ route("academics-old-fetch-courses-by-dept") }}',
-                method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept },
-                success: function(res) {
-                    var html = '<option value="">-- Select Course --</option>';
-                    if (res.courses && res.courses.length > 0) {
-                        $.each(res.courses, function(i, c) {
-                            html += '<option value="' + c.id + '">' + (c.short_name || c.course) + '</option>';
-                        });
-                    } else {
-                        html = '<option value="">-- No Courses Found --</option>';
-                    }
-                    courseSelect.html(html);
-                },
-                error: function() {
-                    courseSelect.html('<option value="">-- Error Loading --</option>');
-                }
-            });
-        });
-
-        function loadAcademicsOldExamHeld() {
-            var tbody = $('#academics-old-exam-tbody');
-            var empty = $('#academics-old-exam-empty');
-            tbody.html('<tr><td colspan="8" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
-            empty.hide();
-            $.ajax({
-                url: '{{ route("academics-old-fetch-exam-held") }}',
-                type: 'GET',
-                success: function(res) {
-                    tbody.empty();
-                    if (res.data && res.data.length > 0) {
-                        $.each(res.data, function(i, item) {
-                            tbody.append(
-                                '<tr>' +
-                                '<td class="fze main-font text-center">' + item.id + '</td>' +
-                                '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
-                                '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.session || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.batch || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.exam_held || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.date_of_publication || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.date_of_issue || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + toggleBtn + editBtn + deleteBtn + '</td>' +
                                 '</tr>'
                             );
                         });
@@ -10155,30 +10376,299 @@ function dsFormatDisplay(dateStr) {
             });
         }
 
-        $(document).on('click', '.nav-academics-old-exam-held', function() { loadAcademicsOldExamHeld(); });
+        $(document).on('click', '.nav-academics-old-timetable', function() { loadAcademicsOldBatchSchedules(); });
 
-        // Add Exam Held
-        $(document).on('submit', '#academics-old-add-exam-held-form', function(e) {
+        // ── Old Batch: Add Batch Form Submit (like academic batch) ──
+        $(document).on('submit', '#academics-old-add-batch-form', function(e) {
             e.preventDefault();
             var $form = $(this);
+            var formData = {
+                'department': $('#academics-old-batch-dept').val(),
+                'course': $('#academics-old-batch-course').val(),
+                'session': $('#academics-old-batch-session').val(),
+                'batch-months-for-form': $('#academics-old-batch-months-for-form').val(),
+                '_token': '{{ csrf_token() }}'
+            };
+            if (!formData['course'] || !formData['session']) {
+                $form.find('.academics-old-add-batch-result').html('<div class="alert alert-danger fze">Please select department, course, and session</div>');
+                return;
+            }
             var btn = $form.find('button[type="submit"]');
             btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
             $.ajax({
-                url: '{{ route("academics-old-add-exam-held") }}',
+                url: '{{ route("academics-old-add-batch") }}',
                 method: 'POST',
-                data: $form.serialize(),
+                data: formData,
                 success: function(r) {
-                    $form.find('.academics-old-add-exam-held-result').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    $form.find('.academics-old-add-batch-result').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
                     $form[0].reset();
-                    loadAcademicsOldExamHeld();
+                    $('#academics-old-batch-months-selector').html('<p class="fze main-font text-muted mb-0">Select department, course, and session first</p>');
+                    $('#academics-old-batch-type').val('');
+                    $('#academics-old-batch-months-for-form').val('[]');
+                    loadAcademicsOldBatchSchedules();
                     setTimeout(function(){ $form.find('.alert').alert('close'); }, 3000);
                 },
                 error: function(xhr) {
                     var msg = 'Something went wrong.';
                     if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
-                    $form.find('.academics-old-add-exam-held-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    $form.find('.academics-old-add-batch-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
                 },
-                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-plus-circle me-1"></i>Add Exam Held'); }
+                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-plus-circle me-1"></i>Add Batch'); }
+            });
+        });
+
+        // ── Old Batch: Toggle Status (by course+session, like academic batch) ──
+        $(document).on('click', '.batch-old-toggle-status', function() {
+            var course = $(this).data('course');
+            var session = $(this).data('session');
+            var btn = $(this);
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ route("academics-old-toggle-batch-status") }}',
+                method: 'PATCH',
+                data: { _token: '{{ csrf_token() }}', course: course, session: session },
+                success: function(res) {
+                    if (res.status === 'success') {
+                        loadAcademicsOldBatchSchedules();
+                    }
+                },
+                error: function(xhr) {
+                    btn.prop('disabled', false).html('<i class="bi bi-toggle-on"></i>');
+                    var msg = 'Error toggling status';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    alert(msg);
+                }
+            });
+        });
+
+        // ── Academics Old: Exam Held ──
+        // Load courses by department for exam held
+        // ── Old Exam Held: Cascade Logic (matches academic exam held) ──
+        function ehOldResetFrom(step) {
+            if (step <= 1) $('#academics-old-eh-course').html('<option value="">Choose Course</option>');
+            if (step <= 2) $('#academics-old-eh-year-sem').html('<option value="">Choose Year / Sem</option>').prop('disabled', true);
+            if (step <= 3) { $('#academics-old-eh-batch').html('<option value="">Choose Batch</option>'); }
+        }
+
+        $(document).on('change', '#academics-old-eh-dept', function() {
+            var dept = $(this).val();
+            ehOldResetFrom(1);
+            if (!dept) return;
+            $.ajax({
+                url: '{{ route("academics-old-fetch-courses-by-dept") }}',
+                method: 'POST',
+                data: { _token: '{{ csrf_token() }}', department: dept },
+                success: function(res) {
+                    if (res.courses && res.courses.length > 0) {
+                        $.each(res.courses, function(i, c) {
+                            $('#academics-old-eh-course').append('<option value="' + (c.course || c.short_name) + '">' + (c.course || c.short_name) + '</option>');
+                        });
+                    } else {
+                        $('#academics-old-eh-filter-msg').html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-info-circle me-2"></i>No courses found for this department.</div>');
+                    }
+                },
+                error: function() { $('#academics-old-eh-filter-msg').html('<div class="alert alert-danger fze py-2 mb-0"><i class="bi bi-exclamation-circle me-2"></i>Failed to load courses.</div>'); }
+            });
+        });
+
+        $(document).on('change', '#academics-old-eh-course', function() {
+            var dept = $('#academics-old-eh-dept').val(), course = $(this).val();
+            ehOldResetFrom(2);
+            if (!dept || !course) return;
+            $.ajax({
+                url: '{{ route("academics-old-exam-held-year-sems") }}',
+                method: 'POST',
+                data: { _token: '{{ csrf_token() }}', department: dept, course: course },
+                success: function(res) {
+                    if (res.status === 200 && res.options && res.options.length > 0) {
+                        $('#academics-old-eh-year-sem').prop('disabled', false);
+                        $.each(res.options, function(_, opt) {
+                            $('#academics-old-eh-year-sem').append('<option value="' + opt.label + '" data-year="' + (opt.year || '') + '" data-sem="' + (opt.semester || '') + '">' + opt.label + '</option>');
+                        });
+                    } else {
+                        $('#academics-old-eh-filter-msg').html('<div class="alert alert-warning fze py-2 mb-0"><i class="bi bi-exclamation-triangle me-2"></i>No syllabus found for this course. Please add subjects first.</div>');
+                    }
+                },
+                error: function() { $('#academics-old-eh-filter-msg').html('<div class="alert alert-danger fze py-2 mb-0"><i class="bi bi-exclamation-circle me-2"></i>Failed to load year/semester options.</div>'); }
+            });
+        });
+
+        $(document).on('change', '#academics-old-eh-year-sem, #academics-old-eh-session', function() {
+            var course = $('#academics-old-eh-course').val(), session = $('#academics-old-eh-session').val(), yearSem = $('#academics-old-eh-year-sem').val();
+            ehOldResetFrom(3);
+            if (!course || !session || !yearSem) return;
+            $.ajax({
+                url: '{{ route("academics-old-get-batch-months") }}',
+                method: 'GET',
+                data: { course: course, session: session },
+                success: function(res) {
+                    if (res.success && res.batches && res.batches.length > 0) {
+                        $.each(res.batches, function(_, b) {
+                            $('#academics-old-eh-batch').append('<option value="' + b + '">' + b + '</option>');
+                        });
+                    } else {
+                        $('#academics-old-eh-filter-msg').html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-info-circle me-2"></i>No batches found. Please configure batches first.</div>');
+                    }
+                },
+                error: function() { $('#academics-old-eh-filter-msg').html('<div class="alert alert-danger fze py-2 mb-0"><i class="bi bi-exclamation-circle me-2"></i>Failed to load batches.</div>'); }
+            });
+        });
+
+        // ── Old Exam Held: Load All Records ──
+        function loadAcademicsOldExamHeld() {
+            $.get('{{ route("academics-old-fetch-exam-held") }}', function(res) {
+                if (res.data && res.data.length > 0) {
+                    renderOldExamHeldRows(res.data);
+                } else {
+                    $('#academics-old-eh-saved-tbody').html('<tr><td colspan="10" class="text-center fze text-muted py-3">No saved records.</td></tr>');
+                }
+            }).fail(function() {
+                $('#academics-old-eh-saved-tbody').html('<tr><td colspan="10" class="text-center fze text-danger py-3">Failed to load records.</td></tr>');
+            });
+        }
+
+        function renderOldExamHeldRows(records) {
+            var rows = '';
+            $.each(records, function(i, row) {
+                var yearSem = '';
+                if (row.year || row.semester) {
+                    yearSem = (row.year || '') + (row.semester ? ' - Sem ' + row.semester : '');
+                } else {
+                    yearSem = 'Final';
+                }
+                var pubDate = row.date_of_publication ? (row.date_of_publication.split('T')[0] || row.date_of_publication) : '';
+                var issueDate = row.date_of_issue ? (row.date_of_issue.split('T')[0] || row.date_of_issue) : '';
+                if (pubDate && pubDate.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                    var parts = pubDate.split('-');
+                    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+                    pubDate = parts[2] + ' ' + months[parseInt(parts[1])-1] + ' ' + parts[0];
+                }
+                if (issueDate && issueDate.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                    var parts = issueDate.split('-');
+                    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+                    issueDate = parts[2] + ' ' + months[parseInt(parts[1])-1] + ' ' + parts[0];
+                }
+                rows += '<tr>' +
+                    '<td class="fze main-font text-center">' + (i+1) + '</td>' +
+                    '<td class="fze main-font">' + (row.department || '') + '</td>' +
+                    '<td class="fze main-font">' + (row.course || '') + '</td>' +
+                    '<td class="fze main-font">' + yearSem + '</td>' +
+                    '<td class="fze main-font">' + (row.session || '') + '</td>' +
+                    '<td class="fze main-font">' + (row.batch || '\u2014') + '</td>' +
+                    '<td class="fze main-font text-center">' + (row.exam_held || '') + '</td>' +
+                    '<td class="fze main-font text-center">' + pubDate + '</td>' +
+                    '<td class="fze main-font text-center">' + issueDate + '</td>' +
+                    '<td class="text-center" style="white-space:nowrap;">' +
+                        '<button class="btn btn-sm btn-primary shadow-none fze me-1 academics-old-exam-edit-btn" data-id="' + row.id + '" data-exam-held="' + (row.exam_held || '') + '" data-pub="' + (row.date_of_publication || '') + '" data-issue="' + (row.date_of_issue || '') + '" title="Edit"><i class="bi bi-pencil"></i></button>' +
+                        '<button class="btn btn-sm btn-danger shadow-none fze academics-old-exam-delete-btn" data-id="' + row.id + '" title="Delete"><i class="bi bi-trash"></i></button>' +
+                    '</td></tr>';
+            });
+            $('#academics-old-eh-saved-tbody').html(rows);
+        }
+
+        $(document).on('click', '.nav-academics-old-exam-held', function() { loadAcademicsOldExamHeld(); });
+
+        // ── Old Exam Held: Save ──
+        $(document).on('click', '#academics-old-eh-save-btn', function() {
+            var dept = $('#academics-old-eh-dept').val(), course = $('#academics-old-eh-course').val(),
+                yearSem = $('#academics-old-eh-year-sem').val(), session = $('#academics-old-eh-session').val(),
+                batch = $('#academics-old-eh-batch').val(), examHeld = $('#academics-old-eh-exam-held').val();
+            var sel = $('#academics-old-eh-year-sem option:selected');
+            var year = sel.data('year') || '', semester = sel.data('sem') || '';
+
+            if (!dept || !course || !yearSem || !session || !batch || !examHeld) {
+                $('#academics-old-eh-save-msg').html('<div class="alert alert-warning fze py-2 mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Please fill all required fields.</div>');
+                return;
+            }
+
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Saving...');
+            $('#academics-old-eh-save-msg').html('');
+            $.ajax({
+                url: '{{ route("academics-old-add-exam-held") }}',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ _token: '{{ csrf_token() }}', department: dept, course: course,
+                    year: year, semester: semester, session: session, batch: batch,
+                    exam_held: examHeld,
+                    date_of_publication: $('#academics-old-eh-date-publication').val(),
+                    date_of_issue: $('#academics-old-eh-date-issue').val() }),
+                success: function(r) {
+                    btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Save Exam Held');
+                    if (r.status === 'success') {
+                        $('#academics-old-eh-save-msg').html('<div class="alert alert-success fze py-2 mb-0"><i class="bi bi-check-circle me-2"></i>' + (r.message || 'Saved successfully!') + '</div>');
+                        setTimeout(function() { $('#academics-old-eh-save-msg').html(''); }, 3000);
+                        loadAcademicsOldExamHeld();
+                        $('#academics-old-eh-date-publication, #academics-old-eh-date-issue').val('');
+                    }
+                },
+                error: function(xhr) {
+                    btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Save Exam Held');
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Save failed.';
+                    $('#academics-old-eh-save-msg').html('<div class="alert alert-danger fze py-2 mb-0"><i class="bi bi-exclamation-circle me-2"></i>' + msg + '</div>');
+                }
+            });
+        });
+
+        // ── Old Exam Held: Edit ──
+        $(document).on('click', '.academics-old-exam-edit-btn', function() {
+            var id = $(this).data('id'), examHeld = $(this).data('exam-held'),
+                  pub = $(this).data('pub'), issue = $(this).data('issue');
+            $('#academics-old-eh-edit-id').val(id);
+            $('#academics-old-eh-edit-exam-held').val(examHeld);
+            $('#academics-old-eh-edit-date-publication').val(pub);
+            $('#academics-old-eh-edit-date-issue').val(issue);
+            $('#academics-old-eh-edit-modal').modal('show');
+        });
+
+        $(document).on('submit', '#academics-old-eh-edit-form', function(e) {
+            e.preventDefault();
+            var id = $('#academics-old-eh-edit-id').val();
+            var btn = $(this).find('button[type="submit"]');
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Updating...');
+            $.ajax({
+                url: '{{ url("academics-old/exam-held") }}/' + id,
+                method: 'PATCH',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    _token: '{{ csrf_token() }}',
+                    exam_held: $('#academics-old-eh-edit-exam-held').val(),
+                    date_of_publication: $('#academics-old-eh-edit-date-publication').val(),
+                    date_of_issue: $('#academics-old-eh-edit-date-issue').val()
+                }),
+                success: function(r) {
+                    btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Update');
+                    if (r.status === 'success') {
+                        $('#academics-old-eh-edit-modal').modal('hide');
+                        $('#academics-old-eh-save-msg').html('<div class="alert alert-success fze py-2 mb-0"><i class="bi bi-check-circle me-2"></i>Updated successfully!</div>');
+                        setTimeout(function() { $('#academics-old-eh-save-msg').html(''); }, 3000);
+                        loadAcademicsOldExamHeld();
+                    }
+                },
+                error: function(xhr) {
+                    btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Update');
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Update failed.';
+                    alert(msg);
+                }
+            });
+        });
+
+        // ── Old Exam Held: Delete ──
+        $(document).on('click', '.academics-old-exam-delete-btn', function() {
+            if (!confirm('Delete this entry?')) return;
+            var id = $(this).data('id'), btn = $(this);
+            btn.prop('disabled', true);
+            $.ajax({
+                url: '{{ url("academics-old/exam-held") }}/' + id,
+                method: 'DELETE',
+                data: { _token: '{{ csrf_token() }}' },
+                success: function(r) {
+                    if (r.status === 'success') {
+                        btn.closest('tr').fadeOut(300, function() { $(this).remove(); });
+                        loadAcademicsOldExamHeld();
+                    }
+                },
+                error: function() { btn.prop('disabled', false); alert('Delete failed.'); }
             });
         });
 
@@ -10195,30 +10685,6 @@ function dsFormatDisplay(dateStr) {
             $('#edit-session-old-end').val(btn.data('end'));
             $('.edit-session-old-result').empty();
             $('#edit-session-old-modal').modal('show');
-        });
-
-        $(document).on('submit', '#edit-session-old-form', function(e) {
-            e.preventDefault();
-            var id = $('#edit-session-old-id').val();
-            var $form = $(this);
-            var btn = $form.find('button[type="submit"]');
-            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
-            $.ajax({
-                url: '{{ url("academics-old/session") }}/' + id,
-                method: 'PATCH',
-                data: $form.serialize(),
-                success: function(r) {
-                    $form.find('.edit-session-old-result').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
-                    $('#edit-session-old-modal').modal('hide');
-                    loadAcademicsOldSessions();
-                },
-                error: function(xhr) {
-                    var msg = 'Something went wrong.';
-                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
-                    $form.find('.edit-session-old-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
-                },
-                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Update'); }
-            });
         });
 
         // ── SESSION: Delete ──
@@ -10283,19 +10749,225 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
-        // ── OCCUPIED: Edit ──
+        // ── Old Occupied: Department → Course ──
+        $(document).on('change', '#academics-old-occ-dept', function() {
+            var dept = $(this).val();
+            $('#academics-old-occ-course').html('<option value="">Choose Course</option>');
+            $('#academics-old-occ-session').html('<option value="">Choose Department & Course First</option>');
+            $('#academics-old-occ-year').html('<option value="">Select Session First</option>');
+            $('.old-seat-availability-msg').text('');
+            if (!dept) return;
+            $.ajax({
+                url: '{{ route("academics-old-fetch-courses-by-dept") }}',
+                method: 'POST',
+                data: { _token: '{{ csrf_token() }}', department: dept },
+                success: function(res) {
+                    $('#academics-old-occ-course').html('<option value="">Choose Course</option>');
+                    if (res.courses && res.courses.length > 0) {
+                        $.each(res.courses, function(i, c) {
+                            $('#academics-old-occ-course').append('<option value="' + (c.course || c.short_name) + '">' + (c.course || c.short_name) + '</option>');
+                        });
+                    }
+                }
+            });
+        });
+
+        // ── Old Occupied: Course → Load Sessions ──
+        $(document).on('change', '#academics-old-occ-course', function() {
+            var course = $(this).val();
+            var $s = $('#academics-old-occ-session');
+            $s.html('<option value="">Loading sessions...</option>');
+            $('#academics-old-occ-year').html('<option value="">Select Session First</option>');
+            $('.old-seat-availability-msg').text('');
+            if (!course) {
+                $s.html('<option value="">Choose Department & Course First</option>');
+                return;
+            }
+            $.get('{{ route("academics-old-fetch-sessions-for-batch") }}', { course: course, source: 'occupied' }, function(data) {
+                if (!Array.isArray(data) || data.length === 0) {
+                    $s.html('<option value="">All sessions added for this course</option>');
+                    return;
+                }
+                var opts = '<option value="">Choose Session</option>';
+                $.each(data, function(i, s) {
+                    opts += '<option value="' + s.session_name + '">' + s.session_name + '</option>';
+                });
+                if (opts === '<option value="">Choose Session</option>') {
+                    opts = '<option value="">All sessions added for this course</option>';
+                }
+                $s.html(opts);
+            }).fail(function() {
+                $s.html('<option value="">Unable to load sessions</option>');
+            });
+        });
+
+        // ── Old Occupied: Session → Populate Year from session name ──
+        $(document).on('change', '#academics-old-occ-session', function() {
+            var session = $(this).val();
+            var yrHtml = '<option value="">Choose Year</option>';
+            if (session) {
+                var parts = session.split('-');
+                $.each(parts, function(i, p) {
+                    p = p.trim();
+                    if (/^\d{4}$/.test(p)) {
+                        yrHtml += '<option value="' + p + '">' + p + '</option>';
+                    }
+                });
+            }
+            if (yrHtml === '<option value="">Choose Year</option>') {
+                yrHtml = '<option value="">Select Session First</option>';
+            }
+            $('#academics-old-occ-year').html(yrHtml);
+            loadOldOccupiedBatchMonths();
+        });
+
+        // ── Old Occupied: Course/Session → Load Months from Batch Data ──
+        function loadOldOccupiedBatchMonths() {
+            var course = $('#academics-old-occ-course').val();
+            var session = $('#academics-old-occ-session').val();
+            if (!course || !session) {
+                $('#academics-old-occ-month').html('<option value="">Select Course & Session First</option>');
+                return;
+            }
+            $('#academics-old-occ-month').html('<option value="">Loading months...</option>');
+            $.get('{{ route("academics-old-get-batch-months") }}', { course: course, session: session }, function(res) {
+                if (res.success && res.batches && res.batches.length > 0) {
+                    var configured = res.configured_months || [];
+                    var opts = '<option value="">Select Month</option>';
+                    $.each(res.batches, function(i, m) {
+                        // Hide months that are already configured in occupied_old
+                        if (configured.indexOf(m) === -1) {
+                            opts += '<option value="' + m + '">' + m + '</option>';
+                        }
+                    });
+                    // If after removing configured months, none remain
+                    if (opts === '<option value="">Select Month</option>') {
+                        opts = '<option value="">All months added for this session</option>';
+                    }
+                    $('#academics-old-occ-month').html(opts);
+                } else {
+                    $('#academics-old-occ-month').html('<option value="">No batch months configured</option>');
+                }
+            }).fail(function() {
+                $('#academics-old-occ-month').html('<option value="">Error loading months</option>');
+            });
+        }
+
+        // ── Old Occupied: Live Seat Availability Check ──
+        $(document).on('change', '#academics-old-occ-course, #academics-old-occ-session, #academics-old-occ-month', function() {
+            var course  = $('#academics-old-occ-course').val();
+            var session = $('#academics-old-occ-session').val();
+            var month   = $('#academics-old-occ-month').val();
+            var $msg    = $('.old-seat-availability-msg');
+            if (!course) { $msg.text(''); return; }
+            $.get('{{ route("academics-old-check-seat") }}', { course: course, session: session, month: month }, function(r) {
+                if (r.total === null) {
+                    $msg.removeClass('text-danger text-success text-warning').addClass('text-muted').text(r.message);
+                } else if (r.is_full) {
+                    $msg.removeClass('text-muted text-success text-warning').addClass('text-danger').text('\u26A0 ' + r.message);
+                } else if (r.available <= Math.ceil(r.total * 0.1)) {
+                    $msg.removeClass('text-muted text-success text-danger').addClass('text-warning').text('\u26A1 Only ' + r.available + ' seat(s) left of ' + r.total);
+                } else {
+                    $msg.removeClass('text-muted text-danger text-warning').addClass('text-success').text('\u2713 ' + r.available + ' of ' + r.total + ' seat(s) available');
+                }
+            });
+        });
+
+        // ── Old Occupied: Submit Form ──
+        $(document).on('submit', '#academics-old-add-occupied-form', function(e) {
+            e.preventDefault();
+            var $result = $('.academics-old-add-occupied-result');
+            $.ajax({
+                url: '{{ route("academics-old-add-occupied") }}',
+                method: 'POST',
+                data: $(this).serialize(),
+                success: function(r) {
+                    if (r.status === 'success') {
+                        $result.html('<div class="alert alert-success alert-dismissible fade show fze"><strong>' + r.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        $('#academics-old-add-occupied-form')[0].reset();
+                        $('#academics-old-occ-course').html('<option value="">Choose Department First</option>');
+                        $('#academics-old-occ-year').html('<option value="">Select Session First</option>');
+                        $('#academics-old-occ-month').html('<option value="">Select Course & Session First</option>');
+                        $('.old-seat-availability-msg').text('');
+                        loadAcademicsOldOccupied();
+                        setTimeout(function(){ $result.find('.alert').alert('close'); }, 3000);
+                    }
+                },
+                error: function(xhr) {
+                    var msg = xhr.responseJSON ? (xhr.responseJSON.message || JSON.stringify(xhr.responseJSON.errors || {})) : 'An error occurred.';
+                    $result.html('<div class="alert alert-danger alert-dismissible fade show fze"><strong>' + msg + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                }
+            });
+        });
+
+        // ── Old Occupied: Filters + Refresh ──
+        $(document).on('change', '#academics-old-occ-dept-filter, #academics-old-occ-session-filter', function() {
+            loadAcademicsOldOccupied();
+        });
+        $(document).on('click', '#academics-old-occ-refresh-btn', function() {
+            loadAcademicsOldOccupied();
+        });
+
+        // ── Old Occupied: Load Table ──
+        function loadAcademicsOldOccupied() {
+            var dept    = $('#academics-old-occ-dept-filter').val();
+            var session = $('#academics-old-occ-session-filter').val();
+            var tbody = $('#academics-old-occ-tbody');
+            var empty = $('#academics-old-occ-empty');
+            tbody.html('<tr><td colspan="11" class="text-center fze py-3">Loading...</td></tr>');
+            empty.hide();
+            $.get('{{ route("academics-old-fetch-occupied") }}', { department: dept, session: session }, function(r) {
+                tbody.empty();
+                if (r.status == 200 && r.data.length) {
+                    $.each(r.data, function(i, item) {
+                        var statusBadge = item.is_full
+                            ? '<span class="badge bg-danger fze">Full</span>'
+                            : (item.available <= Math.ceil(item.total_seats * 0.1)
+                                ? '<span class="badge bg-warning text-dark fze">Almost Full</span>'
+                                : '<span class="badge bg-success fze">Available</span>');
+                        var editBtn = '<button class="btn btn-sm btn-primary shadow-none border-0 fze academics-old-occ-edit-btn me-1" data-id="' + item.id + '" data-dept="' + item.department + '" data-course="' + item.course + '" data-session="' + item.session + '" data-year="' + (item.year || '') + '" data-month="' + item.month + '" data-total="' + item.total_seats + '" data-filled="' + (item.filled_seats || 0) + '"><i class="bi bi-pencil"></i></button>';
+                        var deleteBtn = '<button class="btn btn-sm btn-danger shadow-none border-0 fze academics-old-occ-delete-btn" data-id="' + item.id + '"><i class="bi bi-trash"></i></button>';
+                        tbody.append(
+                            '<tr>' +
+                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="text-capitalize fze">' + item.department + '</td>' +
+                            '<td class="text-capitalize fze">' + item.course + '</td>' +
+                            '<td class="text-capitalize fze">' + item.session + '</td>' +
+                            '<td class="text-center fze">' + (item.year || '-') + '</td>' +
+                            '<td class="text-capitalize fze">' + item.month + '</td>' +
+                            '<td class="text-center fze fw-bold">' + item.total_seats + '</td>' +
+                            '<td class="text-center fze">' + item.occupied + '</td>' +
+                            '<td class="text-center fze fw-bold ' + (item.is_full ? 'text-danger' : 'text-success') + '">' + item.available + '</td>' +
+                            '<td class="text-center">' + statusBadge + '</td>' +
+                            '<td class="text-center">' + editBtn + deleteBtn + '</td>' +
+                            '</tr>'
+                        );
+                    });
+                } else {
+                    tbody.html('');
+                    empty.show();
+                }
+            }).fail(function() {
+                tbody.html('<tr><td colspan="11" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+            });
+        }
+
+        // ── Old Occupied: Edit Button ──
         $(document).on('click', '.academics-old-occ-edit-btn', function() {
             var btn = $(this);
             $('#edit-occupied-old-id').val(btn.data('id'));
             $('#edit-occupied-old-dept').val(btn.data('dept'));
             $('#edit-occupied-old-course').val(btn.data('course'));
             $('#edit-occupied-old-session').val(btn.data('session'));
+            $('#edit-occupied-old-year').val(btn.data('year'));
             $('#edit-occupied-old-month').val(btn.data('month'));
             $('#edit-occupied-old-total').val(btn.data('total'));
+            $('#edit-occupied-old-filled').val(btn.data('filled'));
             $('.edit-occupied-old-result').empty();
             $('#edit-occupied-old-modal').modal('show');
         });
 
+        // ── Old Occupied: Edit Form Submit ──
         $(document).on('submit', '#edit-occupied-old-form', function(e) {
             e.preventDefault();
             var id = $('#edit-occupied-old-id').val();
@@ -10319,7 +10991,7 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
-        // ── OCCUPIED: Delete ──
+        // ── Old Occupied: Delete ──
         $(document).on('click', '.academics-old-occ-delete-btn', function() {
             if (!confirm('Delete this occupied record?')) return;
             var id = $(this).data('id');
@@ -10332,220 +11004,173 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
+        // ── Load old occupied on nav click ──
+        $(document).on('click', '.nav-academics-old-occupied', function() { loadAcademicsOldOccupied(); });
+
         // ── EXAM HELD: Edit ──
-        $(document).on('click', '.academics-old-exam-edit-btn', function() {
-            var btn = $(this);
-            $('#edit-exam-old-id').val(btn.data('id'));
-            $('#edit-exam-old-dept').val(btn.data('dept'));
-            $('#edit-exam-old-course').val(btn.data('course'));
-            $('#edit-exam-old-session').val(btn.data('session'));
-            $('#edit-exam-old-year').val(btn.data('year'));
-            $('#edit-exam-old-semester').val(btn.data('semester'));
-            $('#edit-exam-old-batch').val(btn.data('batch'));
-            $('#edit-exam-old-held').val(btn.data('exam'));
-            $('#edit-exam-old-pub').val(btn.data('pub'));
-            $('#edit-exam-old-issue').val(btn.data('issue'));
-            $('.edit-exam-old-result').empty();
-            $('#edit-exam-old-modal').modal('show');
+
+    // ========== OLD STUDENT MARKSHEET PENDING/APPROVED ==========
+
+    // Load old marksheet pending table
+    function loadOldMarksheetPendingTable() {
+        const institute = $('#old-stu-marksheet-pending-institute-filter').val();
+        const search = $('#old-stu-marksheet-pending-search-input').val();
+
+        $.ajax({
+            url: '{{ route("admin-old-marksheet-pending") }}',
+            type: 'GET',
+            data: { institute: institute, search: search },
+            success: function(response) {
+                if (response.status === 200 && response.semesters && response.semesters.length > 0) {
+                    let html = '';
+                    response.semesters.forEach(function(sem, index) {
+                        const fullName = (sem.old_name || sem.applicant_first_name || '') + ' ' + (sem.applicant_last_name || '');
+                        const subAt = sem.submitted_at ? new Date(sem.submitted_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+                        html += '<tr>';
+                        html += '<td class="text-center fze">' + (index + 1) + '</td>';
+                        html += '<td class="fze">' + sem.enrollment_no + '</td>';
+                        html += '<td class="fze">' + fullName.trim() + '</td>';
+                        html += '<td class="fze"><span class="badge bg-info text-dark">' + sem.syllabus_year + '</span></td>';
+                        html += '<td class="fze">' + (sem.old_centre || sem.institute_name || '-') + '</td>';
+                        html += '<td class="fze">' + (sem.old_course || sem.applicant_course || '-') + '</td>';
+                        html += '<td class="fze">' + subAt + '</td>';
+                        html += '<td class="text-center">';
+                        html += '<a href="{{ url("admin/old-marksheet/semester/view") }}/' + sem.semester_id + '" target="_blank" class="btn btn-sm btn-info fze me-1" title="View Semester Marksheet"><i class="bi bi-eye"></i></a>';
+                        html += '<button class="btn btn-sm btn-success fze me-1 old-approve-sem-btn" data-semester-id="' + sem.semester_id + '" title="Approve Semester"><i class="bi bi-check-circle"></i></button>';
+                        html += '<button class="btn btn-sm btn-danger fze old-reject-sem-btn" data-semester-id="' + sem.semester_id + '" title="Reject Semester"><i class="bi bi-x-circle"></i></button>';
+                        html += '</td></tr>';
+                    });
+                    $('#old-stu-marksheet-pending-tbody').html(html);
+                    $('#old-stu-marksheet-pending-empty').hide();
+                } else {
+                    $('#old-stu-marksheet-pending-tbody').html('');
+                    $('#old-stu-marksheet-pending-empty').show();
+                }
+            }
+        });
+    }
+
+    // Load old marksheet approved table
+    function loadOldMarksheetApprovedTable() {
+        const institute = $('#old-stu-marksheet-approved-institute-filter').val();
+        const search = $('#old-stu-marksheet-approved-search-input').val();
+        const month = $('#old-stu-marksheet-approved-month-filter').val();
+
+        $.ajax({
+            url: '{{ route("admin-old-marksheet-approved") }}',
+            type: 'GET',
+            data: { institute: institute, search: search, month: month },
+            success: function(response) {
+                if (response.status === 200 && response.semesters && response.semesters.length > 0) {
+                    let html = '';
+                    response.semesters.forEach(function(sem, index) {
+                        const fullName = (sem.old_name || sem.applicant_first_name || '') + ' ' + (sem.applicant_last_name || '');
+                        html += '<tr>';
+                        html += '<td class="text-center fze">' + (index + 1) + '</td>';
+                        html += '<td class="fze">' + sem.enrollment_no + '</td>';
+                        html += '<td class="fze">' + fullName.trim() + '</td>';
+                        html += '<td class="fze"><span class="badge bg-success">' + sem.syllabus_year + '</span></td>';
+                        html += '<td class="fze">' + (sem.old_centre || sem.institute_name || '-') + '</td>';
+                        html += '<td class="fze">' + (sem.old_course || sem.applicant_course || '-') + '</td>';
+                        html += '<td class="fze">' + (sem.exam_held_date || '-') + '</td>';
+                        html += '<td class="text-center">';
+                        html += '<a href="{{ url("admin/old-marksheet/semester/view") }}/' + sem.semester_id + '" target="_blank" class="btn btn-sm btn-info fze" title="View Semester Marksheet"><i class="bi bi-eye"></i></a>';
+                        html += '</td></tr>';
+                    });
+                    $('#old-stu-marksheet-approved-tbody').html(html);
+                    $('#old-stu-marksheet-approved-empty').hide();
+                } else {
+                    $('#old-stu-marksheet-approved-tbody').html('');
+                    $('#old-stu-marksheet-approved-empty').show();
+                }
+            }
+        });
+    }
+
+    // Load old marksheet approved months
+    function loadOldMarksheetApprovedMonths() {
+        $.get('{{ route("admin-old-marksheet-approved-months") }}', function(resp) {
+            if (resp.status === 200 && resp.months) {
+                const $sel = $('#old-stu-marksheet-approved-month-filter');
+                const currentVal = $sel.val();
+                $sel.find('option[value!=""][value!="all"]').remove();
+                resp.months.forEach(function(m) {
+                    $sel.append('<option value="' + m.value + '">' + m.label + '</option>');
+                });
+                $sel.val(currentVal);
+            }
+        });
+    }
+
+    // Nav click: old marksheet pending
+    $(document).on('click', '.nav-old-student-marksheet-pending', function() {
+        loadOldMarksheetPendingTable();
+    });
+
+    // Nav click: old marksheet approved
+    $(document).on('click', '.nav-old-student-marksheet-approved', function() {
+        loadOldMarksheetApprovedMonths();
+        loadOldMarksheetApprovedTable();
+    });
+
+    // Filter handlers for old marksheet pending
+    $(document).on('change keyup', '#old-stu-marksheet-pending-institute-filter, #old-stu-marksheet-pending-search-input', function() {
+        loadOldMarksheetPendingTable();
+    });
+
+    // Filter handlers for old marksheet approved
+    $(document).on('change keyup', '#old-stu-marksheet-approved-institute-filter, #old-stu-marksheet-approved-search-input, #old-stu-marksheet-approved-month-filter', function() {
+        loadOldMarksheetApprovedTable();
+    });
+
+    // Old approve semester — open exam held selection modal (reuse same modal)
+    $(document).on('click', '.old-approve-sem-btn', function() {
+        const semesterId = $(this).data('semester-id');
+        $('#approve-semester-id').val(semesterId);
+        $('#approve-exam-held-select').html('<option value="">Loading exam held records...</option>');
+        $('#approve-semester-modal-msg').html('');
+        $('#approve-confirm-btn').prop('disabled', true);
+
+        // Fetch exam held options from old endpoint
+        $.ajax({
+            url: '{{ url("admin/old-marksheet/exam-held-options") }}/' + semesterId,
+            type: 'GET',
+            success: function(response) {
+                if (response.status === 200 && response.records && response.records.length > 0) {
+                    let opts = '<option value="">-- Select Exam Held --</option>';
+                    response.records.forEach(function(r) {
+                        opts += '<option value="' + r.id + '">';
+                        opts += 'Exam: ' + r.exam_held;
+                        if (r.date_of_publication) opts += ' | Pub: ' + r.date_of_publication;
+                        if (r.date_of_issue) opts += ' | Issue: ' + r.date_of_issue;
+                        opts += '</option>';
+                    });
+                    $('#approve-exam-held-select').html(opts);
+                    $('#approve-confirm-btn').prop('disabled', false);
+                } else {
+                    $('#approve-exam-held-select').html('<option value="">No Exam Held records found. Create one in Academics > Exam Held first.</option>');
+                    $('#approve-confirm-btn').prop('disabled', true);
+                }
+            },
+            error: function() {
+                $('#approve-exam-held-select').html('<option value="">Error loading exam held records.</option>');
+                $('#approve-semester-modal-msg').html('<div class="alert alert-danger fze">Failed to load exam held records.</div>');
+            }
         });
 
-        $(document).on('submit', '#edit-exam-old-form', function(e) {
-            e.preventDefault();
-            var id = $('#edit-exam-old-id').val();
-            var $form = $(this);
-            var btn = $form.find('button[type="submit"]');
-            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
-            $.ajax({
-                url: '{{ url("academics-old/exam-held") }}/' + id,
-                method: 'PATCH',
-                data: $form.serialize(),
-                success: function(r) {
-                    $('#edit-exam-old-modal').modal('hide');
-                    loadAcademicsOldExamHeld();
-                },
-                error: function(xhr) {
-                    var msg = 'Something went wrong.';
-                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
-                    $form.find('.edit-exam-old-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
-                },
-                complete: function() { btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Update'); }
-            });
-        });
+        // Store context for approve confirmation
+        $('#approve-confirm-btn').data('context', 'old');
+        new bootstrap.Modal(document.getElementById('approveSemesterModal')).show();
+    });
 
-        // ── EXAM HELD: Delete ──
-        $(document).on('click', '.academics-old-exam-delete-btn', function() {
-            if (!confirm('Delete this exam held record?')) return;
-            var id = $(this).data('id');
-            $.ajax({
-                url: '{{ url("academics-old/exam-held") }}/' + id,
-                method: 'DELETE',
-                data: { _token: '{{ csrf_token() }}' },
-                success: function() { loadAcademicsOldExamHeld(); },
-                error: function() { alert('Failed to delete.'); }
-            });
-        });
+    // Old reject semester button
+    $(document).on('click', '.old-reject-sem-btn', function() {
+        const semesterId = $(this).data('semester-id');
+        $('#reject-semester-id').val(semesterId);
+        $('#reject-semester-reason').val('');
+        $('.reject-semester-modal-result').html('');
+        $('#confirm-reject-sem-btn').data('context', 'old');
+        new bootstrap.Modal(document.getElementById('rejectSemesterModal')).show();
+    });
 
-        // ── Session loader with edit/delete buttons ──
-        loadAcademicsOldSessions = function() {
-            var tbody = $('#academics-old-session-tbody');
-            var empty = $('#academics-old-session-empty');
-            tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
-            empty.hide();
-            $.ajax({
-                url: '{{ route("academics-old-fetch-sessions") }}',
-                type: 'GET',
-                success: function(res) {
-                    tbody.empty();
-                    if (res.data && res.data.length > 0) {
-                        $.each(res.data, function(i, item) {
-                            var statusBadge = item.status == 'active' ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>';
-                            var currentBadge = item.is_current ? '<span class="badge bg-primary">Current</span>' : '<span class="badge bg-light text-muted">No</span>';
-                            var toggleCurrentBtn = item.is_current ? '' : '<button class="btn btn-sm btn-outline-primary shadow-none fze set-old-current-session-btn" data-id="' + item.id + '"><i class="bi bi-check-circle me-1"></i></button>';
-                            var toggleStatusBtn = item.status == 'active'
-                                ? '<button class="btn btn-sm btn-outline-warning shadow-none fze toggle-old-session-status-btn" data-id="' + item.id + '"><i class="bi bi-pause-circle me-1"></i></button>'
-                                : '<button class="btn btn-sm btn-outline-success shadow-none fze toggle-old-session-status-btn" data-id="' + item.id + '"><i class="bi bi-play-circle me-1"></i></button>';
-                            var editBtn = '<button class="btn btn-sm btn-outline-primary shadow-none fze academics-old-session-edit-btn me-1" data-id="' + item.id + '" data-name="' + (item.session_name || '') + '" data-start="' + (item.start_date || '') + '" data-end="' + (item.end_date || '') + '"><i class="bi bi-pencil"></i></button>';
-                            var deleteBtn = '<button class="btn btn-sm btn-outline-danger shadow-none fze academics-old-session-delete-btn" data-id="' + item.id + '"><i class="bi bi-trash"></i></button>';
-                            tbody.append(
-                                '<tr>' +
-                                '<td class="fze main-font text-center">' + item.id + '</td>' +
-                                '<td class="fze main-font">' + (item.session_name || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.start_date || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.end_date || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + statusBadge + '</td>' +
-                                '<td class="fze main-font text-center">' + currentBadge + '</td>' +
-                                '<td class="fze main-font text-center">' + toggleCurrentBtn + ' ' + toggleStatusBtn + ' ' + editBtn + ' ' + deleteBtn + '</td>' +
-                                '</tr>'
-                            );
-                        });
-                    } else {
-                        tbody.html('');
-                        empty.show();
-                    }
-                },
-                error: function() {
-                    tbody.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
-                }
-            });
-        };
-
-        // ── Batch loader with edit/delete buttons ──
-        loadAcademicsOldBatchSchedules = function() {
-            var tbody = $('#academics-old-batch-tbody');
-            var empty = $('#academics-old-batch-empty');
-            tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
-            empty.hide();
-            $.ajax({
-                url: '{{ route("academics-old-fetch-batches") }}',
-                type: 'GET',
-                success: function(res) {
-                    tbody.empty();
-                    if (res.data && res.data.length > 0) {
-                        $.each(res.data, function(i, item) {
-                            var statusBadge = item.status == 1 || item.status == 'active' ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>';
-                            var editBtn = '<button class="btn btn-sm btn-outline-primary shadow-none fze academics-old-batch-edit-btn me-1" data-id="' + item.id + '" data-dept="' + (item.department || '') + '" data-course="' + (item.course || '') + '" data-session="' + (item.session || '') + '" data-month="' + (item.batch_month || '') + '" data-status="' + (item.status == 1 || item.status == 'active' ? 'active' : 'inactive') + '"><i class="bi bi-pencil"></i></button>';
-                            var deleteBtn = '<button class="btn btn-sm btn-outline-danger shadow-none fze academics-old-batch-delete-btn" data-id="' + item.id + '"><i class="bi bi-trash"></i></button>';
-                            tbody.append(
-                                '<tr>' +
-                                '<td class="fze main-font text-center">' + item.id + '</td>' +
-                                '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
-                                '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
-                                '<td class="fze main-font">' + (item.session || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.batch_month || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + statusBadge + '</td>' +
-                                '<td class="fze main-font text-center">' + editBtn + deleteBtn + '</td>' +
-                                '</tr>'
-                            );
-                        });
-                    } else {
-                        tbody.html('');
-                        empty.show();
-                    }
-                },
-                error: function() {
-                    tbody.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
-                }
-            });
-        };
-
-        // ── Occupied loader with edit/delete buttons ──
-        loadAcademicsOldOccupied = function() {
-            var tbody = $('#academics-old-occ-tbody');
-            var empty = $('#academics-old-occ-empty');
-            tbody.html('<tr><td colspan="9" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
-            empty.hide();
-            $.ajax({
-                url: '{{ route("academics-old-fetch-occupied") }}',
-                type: 'GET',
-                success: function(res) {
-                    tbody.empty();
-                    if (res.data && res.data.length > 0) {
-                        $.each(res.data, function(i, item) {
-                            var available = (item.total_seats || 0) - (item.filled_seats || 0);
-                            var editBtn = '<button class="btn btn-sm btn-outline-primary shadow-none fze academics-old-occ-edit-btn me-1" data-id="' + item.id + '" data-dept="' + (item.department || '') + '" data-course="' + (item.course || '') + '" data-session="' + (item.session || '') + '" data-month="' + (item.month || '') + '" data-total="' + (item.total_seats || 0) + '"><i class="bi bi-pencil"></i></button>';
-                            var deleteBtn = '<button class="btn btn-sm btn-outline-danger shadow-none fze academics-old-occ-delete-btn" data-id="' + item.id + '"><i class="bi bi-trash"></i></button>';
-                            tbody.append(
-                                '<tr>' +
-                                '<td class="fze main-font text-center">' + item.id + '</td>' +
-                                '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
-                                '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.session || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.month || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center fw-bold">' + (item.total_seats || 0) + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.filled_seats || 0) + '</td>' +
-                                '<td class="fze main-font text-center">' + (available < 0 ? 0 : available) + '</td>' +
-                                '<td class="fze main-font text-center">' + editBtn + deleteBtn + '</td>' +
-                                '</tr>'
-                            );
-                        });
-                    } else {
-                        tbody.html('');
-                        empty.show();
-                    }
-                },
-                error: function() {
-                    tbody.html('<tr><td colspan="9" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
-                }
-            });
-        };
-
-        // ── Exam held loader with edit/delete buttons ──
-        loadAcademicsOldExamHeld = function() {
-            var tbody = $('#academics-old-exam-tbody');
-            var empty = $('#academics-old-exam-empty');
-            tbody.html('<tr><td colspan="9" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
-            empty.hide();
-            $.ajax({
-                url: '{{ route("academics-old-fetch-exam-held") }}',
-                type: 'GET',
-                success: function(res) {
-                    tbody.empty();
-                    if (res.data && res.data.length > 0) {
-                        $.each(res.data, function(i, item) {
-                            var editBtn = '<button class="btn btn-sm btn-outline-primary shadow-none fze academics-old-exam-edit-btn me-1" data-id="' + item.id + '" data-dept="' + (item.department || '') + '" data-course="' + (item.course || '') + '" data-session="' + (item.session || '') + '" data-year="' + (item.year || '') + '" data-semester="' + (item.semester || '') + '" data-batch="' + (item.batch || '') + '" data-exam="' + (item.exam_held || '') + '" data-pub="' + (item.date_of_publication || '') + '" data-issue="' + (item.date_of_issue || '') + '"><i class="bi bi-pencil"></i></button>';
-                            var deleteBtn = '<button class="btn btn-sm btn-outline-danger shadow-none fze academics-old-exam-delete-btn" data-id="' + item.id + '"><i class="bi bi-trash"></i></button>';
-                            tbody.append(
-                                '<tr>' +
-                                '<td class="fze main-font text-center">' + item.id + '</td>' +
-                                '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
-                                '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.session || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.batch || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.exam_held || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.date_of_publication || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.date_of_issue || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + editBtn + deleteBtn + '</td>' +
-                                '</tr>'
-                            );
-                        });
-                    } else {
-                        tbody.html('');
-                        empty.show();
-                    }
-                },
-                error: function() {
-                    tbody.html('<tr><td colspan="9" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
-                }
-            });
-        };
 </script>

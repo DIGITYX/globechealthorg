@@ -116,6 +116,191 @@
 
         loadInstituteStudentApplications();
 
+        // ─── Old Student Applications (pending/approved/rejected) ───────
+        function renderInstituteOldStudentApplications(status, students) {
+            let $tbody = $('#inst-old-' + status + '-tbody');
+            let colspan = status === 'pending' ? 7 : status === 'rejected' ? 7 : 8;
+
+            if (!students.length) {
+                let msg = status === 'pending' ? 'No pending old student applications.' :
+                          (status === 'approved' ? 'No approved old student applications.' : 'No rejected old student applications.');
+                $tbody.html('<tr><td colspan="' + colspan + '" class="text-center fze text-muted py-3">' + msg + '</td></tr>');
+                return;
+            }
+
+            let rows = '';
+            students.forEach(function(s, i) {
+                rows += '<tr>';
+                rows += '<td class="fze">' + (i + 1) + '</td>';
+                rows += '<td class="fze">' + (s.application_no || '-') + '</td>';
+                if (status === 'approved') {
+                    rows += '<td class="fze">' + (s.enrollment_no || '-') + '</td>';
+                }
+                rows += '<td class="fze text-capitalize">' + (s.old_name || '-') + '</td>';
+                rows += '<td class="fze text-capitalize">' + (s.old_course || '-') + '</td>';
+                rows += '<td class="fze">' + (s.old_session || '-') + '</td>';
+                rows += '<td class="fze">' + (s.old_months || '-') + '</td>';
+                if (status === 'rejected') {
+                    rows += '<td class="fze">' + (s.reject_reason || '-') + '</td>';
+                } else {
+                    rows += '<td class="fze text-center">';
+                    rows += '<div class="d-flex justify-content-center align-items-center gap-1">';
+                    // View button
+                    rows += '<button class="btn btn-sm inst-old-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
+                    // Edit button — only allowed while application is still pending
+                    if (status === 'pending') {
+                        rows += '<button class="btn btn-sm btn-primary inst-old-edit-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="Edit Application"><i class="bi bi-pencil-square"></i></button>';
+                    }
+                    rows += '</div>';
+                    rows += '</td>';
+                }
+                rows += '</tr>';
+            });
+            $tbody.html(rows);
+        }
+
+        function loadInstituteOldStudentApplications() {
+            $.ajax({
+                url: "{{ route('institute-old-student-applications') }}",
+                method: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    let oldStudents = Array.isArray(data) ? data : [];
+                    let pending = oldStudents.filter(function(s) {
+                        return s.status === 'pending' || s.status === null || s.status === '';
+                    });
+                    let approved = oldStudents.filter(function(s) { return s.status === 'approved'; });
+                    let rejected = oldStudents.filter(function(s) {
+                        return s.status === 'rejected' || s.status === 'reject';
+                    });
+
+                    $('#inst-old-pending-count').text(pending.length);
+                    $('#inst-old-approved-count').text(approved.length);
+                    $('#inst-old-rejected-count').text(rejected.length);
+
+                    renderInstituteOldStudentApplications('pending', pending);
+                    renderInstituteOldStudentApplications('approved', approved);
+                    renderInstituteOldStudentApplications('rejected', rejected);
+                },
+                error: function() {
+                    $('#inst-old-pending-count').text('0');
+                    $('#inst-old-approved-count').text('0');
+                    $('#inst-old-rejected-count').text('0');
+                    $('#inst-old-pending-tbody').html('<tr><td colspan="7" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                    $('#inst-old-approved-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                    $('#inst-old-rejected-tbody').html('<tr><td colspan="7" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                }
+            });
+        }
+
+        $('#v-pills-old-site-old-student-tab').on('shown.bs.tab', function() {
+            loadInstituteOldStudentApplications();
+        });
+
+        // ─── Old Student Filter logic for Approved / Rejected tables ────
+        // Cascading: Department → Course → Session
+        function populateInstOldFilterCourse(filterDeptId, filterCourseId) {
+            var dept = $(filterDeptId).val();
+            if (dept) {
+                // Reset course immediately so dependent dropdowns clear synchronously
+                $(filterCourseId).html('<option value="">All Courses</option>');
+                $.ajax({
+                    url: "{{ route('institute-old-student-filter-courses') }}",
+                    method: 'GET',
+                    data: { department: dept },
+                    success: function(response) {
+                        if (response.status == 200 && response.course) {
+                            $.each(response.course, function(idx, val) {
+                                $(filterCourseId).append('<option value="' + val + '">' + val + '</option>');
+                            });
+                        }
+                    }
+                });
+            } else {
+                $(filterCourseId).html('<option value="">All Courses</option>');
+            }
+        }
+
+        function populateInstOldFilterSession(filterDeptId, filterCourseId, filterSessionId) {
+            var dept = $(filterDeptId).val();
+            var course = $(filterCourseId).val();
+            if (!dept) {
+                $(filterSessionId).html('<option value="">All Sessions</option>');
+                return;
+            }
+            $.ajax({
+                url: "{{ route('institute-old-student-filter-sessions') }}",
+                method: 'GET',
+                data: { department: dept, course: course },
+                success: function(response) {
+                    var $sel = $(filterSessionId);
+                    $sel.empty().html('<option value="">All Sessions</option>');
+                    if (response.status == 200 && response.session) {
+                        $.each(response.session, function(idx, val) {
+                            $sel.append('<option value="' + val + '">' + val + '</option>');
+                        });
+                    }
+                }
+            });
+        }
+
+        $(document).on('change', '#inst-old-approved-filter-dept', function() {
+            populateInstOldFilterCourse('#inst-old-approved-filter-dept', '#inst-old-approved-filter-course');
+            populateInstOldFilterSession('#inst-old-approved-filter-dept', '#inst-old-approved-filter-course', '#inst-old-approved-filter-session');
+            filterInstituteOldAppStudents('approved');
+        });
+        $(document).on('change', '#inst-old-approved-filter-course', function() {
+            populateInstOldFilterSession('#inst-old-approved-filter-dept', '#inst-old-approved-filter-course', '#inst-old-approved-filter-session');
+            filterInstituteOldAppStudents('approved');
+        });
+        $(document).on('change', '#inst-old-approved-filter-session', function() {
+            filterInstituteOldAppStudents('approved');
+        });
+
+        $(document).on('change', '#inst-old-rejected-filter-dept', function() {
+            populateInstOldFilterCourse('#inst-old-rejected-filter-dept', '#inst-old-rejected-filter-course');
+            populateInstOldFilterSession('#inst-old-rejected-filter-dept', '#inst-old-rejected-filter-course', '#inst-old-rejected-filter-session');
+            filterInstituteOldAppStudents('rejected');
+        });
+        $(document).on('change', '#inst-old-rejected-filter-course', function() {
+            populateInstOldFilterSession('#inst-old-rejected-filter-dept', '#inst-old-rejected-filter-course', '#inst-old-rejected-filter-session');
+            filterInstituteOldAppStudents('rejected');
+        });
+        $(document).on('change', '#inst-old-rejected-filter-session', function() {
+            filterInstituteOldAppStudents('rejected');
+        });
+
+        function filterInstituteOldAppStudents(status) {
+            var prefix = status === 'approved' ? '#inst-old-approved' : '#inst-old-rejected';
+            var dept = $(prefix + '-filter-dept').val();
+            var course = $(prefix + '-filter-course').val();
+            var session = $(prefix + '-filter-session').val();
+
+            $.ajax({
+                url: "{{ route('institute-old-student-applications') }}",
+                method: 'GET',
+                data: {
+                    department: dept,
+                    course: course,
+                    session: session,
+                    status: status === 'rejected' ? 'rejected' : 'approved'
+                },
+                dataType: 'json',
+                success: function(data) {
+                    var students = Array.isArray(data) ? data : [];
+                    if (status === 'approved') {
+                        $('#inst-old-approved-count').text(students.length);
+                    } else {
+                        $('#inst-old-rejected-count').text(students.length);
+                    }
+                    renderInstituteOldStudentApplications(status, students);
+                },
+                error: function() {
+                    $(prefix + '-tbody').html('<tr><td colspan="7" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                }
+            });
+        }
+
         // ─── Filter logic for Approved / Rejected tables ────────────────
         function populateInstFilterCourse(filterDeptId, filterCourseId) {
             var dept = $(filterDeptId).val();
@@ -582,6 +767,203 @@
             }
         });
 
+        // ─── View Old Student Details Modal ──────────────────────────────
+        $(document).on('click', '.inst-old-view-std-btn', function() {
+            var id = $(this).data('id');
+            $('#instOldStudentViewModal').modal('show');
+            $('#inst-old-student-modal-body-content').hide();
+            $('#inst-old-student-modal-loading').show();
+
+            $.get('{{ route("institute-old-student-details", "") }}/' + id, function(response) {
+                if (response.status === 200) {
+                    var s = response.student;
+                    var name = s.old_name || '—';
+
+                    if (s.old_profile_img) {
+                        $('#inst-old-view-std-profile-img').attr('src', '/storage/' + s.old_profile_img).show();
+                    } else {
+                        $('#inst-old-view-std-profile-img').hide();
+                    }
+
+                    $('#inst-old-view-std-name').text(name);
+                    $('#inst-old-view-std-enrollment').text(s.enrollment_no || '—');
+                    $('#inst-old-view-std-father').text(s.old_fathername || '—');
+                    $('#inst-old-view-std-mother').text(s.old_mothername || '—');
+                    $('#inst-old-view-std-dob').text(s.old_dob || '—');
+                    $('#inst-old-view-std-mobile').text(s.old_mobile_number || '—');
+                    $('#inst-old-view-std-email').text(s.old_email || '—');
+                    $('#inst-old-view-std-app-no').text(s.application_no || '—');
+                    $('#inst-old-view-std-dept').text(s.old_course_department || '—');
+                    $('#inst-old-view-std-course').text(s.old_course || '—');
+                    $('#inst-old-view-std-session').text(s.old_session || '—');
+                    $('#inst-old-view-std-month').text(s.old_months || '—');
+                    $('#inst-old-view-std-nationality').text(s.old_nationality || '—');
+                    $('#inst-old-view-std-aadhaar').text(s.old_aadhaar_no || '—');
+                    $('#inst-old-view-std-gender').text(s.old_gender || '—');
+                    $('#inst-old-view-std-caste').text(s.old_caste || '—');
+                    $('#inst-old-view-std-religion').text(s.old_religion || '—');
+                    $('#inst-old-view-std-blood').text(s.old_blood_grp || '—');
+
+                    var addr = [s.old_village, s.old_post, s.old_city, s.old_district, s.old_state].filter(Boolean).join(', ');
+                    if (s.old_zip) addr += ' - ' + s.old_zip;
+                    $('#inst-old-view-std-address').text(addr || '—');
+
+                    var status = s.status || 'pending';
+                    var badgeColor = status === 'approved' ? '#28a745' : (status === 'rejected' || status === 'reject' ? '#dc3545' : '#ffc107');
+                    var badgeText = status === 'approved' ? 'Approved' : (status === 'rejected' || status === 'reject' ? 'Rejected' : 'Pending');
+                    $('#inst-old-view-std-status-badge').text(badgeText).css('background-color', badgeColor);
+                    $('#inst-old-student-modal-subtitle').text('App #' + (s.application_no || '') + ' — ' + badgeText);
+
+                    var baseUrl = '/storage/';
+                    if (s.old_profile_img) {
+                        $('#inst-old-view-std-profile-link').attr('href', baseUrl + s.old_profile_img).show();
+                        $('#inst-old-view-std-no-profile-doc').hide();
+                    } else {
+                        $('#inst-old-view-std-profile-link').hide();
+                        $('#inst-old-view-std-no-profile-doc').show();
+                    }
+                    if (s.old_aadhaar_img) {
+                        $('#inst-old-view-std-aadhaar-link').attr('href', baseUrl + s.old_aadhaar_img).show();
+                        $('#inst-old-view-std-no-aadhaar-doc').hide();
+                    } else {
+                        $('#inst-old-view-std-aadhaar-link').hide();
+                        $('#inst-old-view-std-no-aadhaar-doc').show();
+                    }
+
+                    $('#inst-old-student-modal-loading').hide();
+                    $('#inst-old-student-modal-body-content').show();
+                } else {
+                    $('#inst-old-student-modal-loading').hide();
+                    $('#inst-old-student-modal-body-content').show();
+                }
+            }).fail(function() {
+                $('#inst-old-student-modal-loading').html('<div class="alert alert-danger fze text-center m-4">Failed to load old student details.</div>');
+            });
+        });
+
+        // ─── Load courses for old student edit modal ─────────────────────
+        function loadInstOldEditCourses(dept, selectedCourse) {
+            if (!dept) {
+                $('#inst-old-edit-course').html('<option value="">Select Department First</option>');
+                return;
+            }
+            $.ajax({
+                url: "{{ route('course-fetch-institute') }}",
+                method: 'POST',
+                data: { _token: '{{ csrf_token() }}', department: dept },
+                success: function(response) {
+                    var $sel = $('#inst-old-edit-course');
+                    $sel.empty().html('<option value="">Select Course</option>');
+                    if (response.status == 200 && response.course) {
+                        $.each(response.course, function(idx, val) {
+                            var selected = val.academic_course_name === selectedCourse ? ' selected' : '';
+                            $sel.append('<option value="' + val.academic_course_name + '"' + selected + '>' + val.academic_course_name + '</option>');
+                        });
+                    }
+                }
+            });
+        }
+
+        $(document).on('change', '#inst-old-edit-department', function() {
+            loadInstOldEditCourses($(this).val(), '');
+        });
+
+        // ─── Edit Old Student Application (Modal) ────────────────────────
+        $(document).on('click', '.inst-old-edit-std-btn', function() {
+            var id = $(this).data('id');
+            if (!id) {
+                alert('Cannot edit: Student ID missing.');
+                return;
+            }
+            $('#instOldStudentEditModal').modal('show');
+            $('#inst-old-edit-modal-body-content').hide();
+            $('#inst-old-edit-modal-loading').show();
+            $('.edit-old-student-result').html('');
+            $('#inst-old-edit-student-submit-btn').prop('disabled', false)
+                .html('<i class="bi bi-check-lg me-1"></i> Save Changes');
+
+            $.get('{{ route("institute-old-student-details", "") }}/' + id, function(response) {
+                if (response.status === 200) {
+                    var s = response.student;
+                    $('#inst-old-edit-student-id').val(s.id);
+                    $('#inst-old-edit-name').val(s.old_name || '');
+                    $('#inst-old-edit-fathername').val(s.old_fathername || '');
+                    $('#inst-old-edit-mothername').val(s.old_mothername || '');
+                    $('#inst-old-edit-mobile').val(s.old_mobile_number || '');
+                    $('#inst-old-edit-email').val(s.old_email || '');
+                    $('#inst-old-edit-aadhaar').val(s.old_aadhaar_no || '');
+                    $('#inst-old-edit-dob').val(response.dob_raw || '');
+                    $('#inst-old-edit-gender').val(s.old_gender || '');
+                    $('#inst-old-edit-caste').val(s.old_caste || '');
+                    $('#inst-old-edit-religion').val(s.old_religion || '');
+                    $('#inst-old-edit-blood').val(s.old_blood_grp || '');
+
+                    var dept = s.old_course_department || '';
+                    $('#inst-old-edit-department').val(dept);
+                    loadInstOldEditCourses(dept, s.old_course || '');
+
+                    $('#inst-old-edit-session').val(s.old_session || '');
+                    $('#inst-old-edit-batch').val(s.old_months || '');
+                    $('#inst-old-edit-nationality').val(s.old_nationality || '');
+                    $('#inst-old-edit-village').val(s.old_village || '');
+                    $('#inst-old-edit-post').val(s.old_post || '');
+                    $('#inst-old-edit-city').val(s.old_city || '');
+                    $('#inst-old-edit-district').val(s.old_district || '');
+                    $('#inst-old-edit-state').val(s.old_state || '');
+                    $('#inst-old-edit-zip').val(s.old_zip || '');
+
+                    var status = s.status || 'pending';
+                    var badgeText = status === 'approved' ? 'Approved' : (status === 'rejected' || status === 'reject' ? 'Rejected' : 'Pending');
+                    $('#inst-old-edit-modal-subtitle').text((s.old_name || '') + ' — App #' + (s.application_no || '') + ' (' + badgeText + ')');
+
+                    $('#inst-old-edit-modal-loading').hide();
+                    $('#inst-old-edit-modal-body-content').show();
+                } else {
+                    alert('Could not load old student details.');
+                    $('#instOldStudentEditModal').modal('hide');
+                }
+            }).fail(function() {
+                alert('Failed to load old student details.');
+                $('#instOldStudentEditModal').modal('hide');
+            });
+        });
+
+        // ─── Save edited old student application ─────────────────────────
+        $(document).on('submit', '#inst-old-edit-student-form', function(e) {
+            e.preventDefault();
+            var btn = $('#inst-old-edit-student-submit-btn');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Saving...');
+
+            $.ajax({
+                url: "{{ route('institute-update-old-student') }}",
+                method: 'POST',
+                data: $(this).serialize(),
+                success: function(response) {
+                    if (response.status === 200) {
+                        $('.edit-old-student-result').html('<div class="alert alert-success alert-dismissible fade show fze" role="alert"><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        setTimeout(function() {
+                            $('#instOldStudentEditModal').modal('hide');
+                            loadInstituteOldStudentApplications();
+                        }, 1200);
+                    } else {
+                        $('.edit-old-student-result').html('<div class="alert alert-danger alert-dismissible fade show fze" role="alert"><strong>' + (response.message || 'Update failed.') + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i> Save Changes');
+                    }
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong. Please try again.';
+                    if (xhr.responseJSON && xhr.responseJSON.errors) {
+                        var errs = Object.values(xhr.responseJSON.errors).flat();
+                        msg = errs.join('<br>');
+                    } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                        msg = xhr.responseJSON.message;
+                    }
+                    $('.edit-old-student-result').html('<div class="alert alert-danger alert-dismissible fade show fze" role="alert"><strong>' + msg + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                    btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i> Save Changes');
+                }
+            });
+        });
+
                 $(document).on('submit', '#personal-details-form-show', function(e) {
             e.preventDefault();
             let applicantName = $('#personal-details-form-show #applicant-first-name').val();
@@ -886,7 +1268,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
         const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
 
-        $(this).find('.old-application-student-table').DataTable({ ordering: false });
+        $(this).find('.old-application-student-table').each(function() { if ($(this).find('tbody tr').length && $(this).find('tbody tr:first td').length > 1) { $(this).DataTable({ ordering: false }); } });
         $(this).find('.admin-application-table').each(function() { if ($(this).find('tbody tr').length && $(this).find('tbody tr:first td').length > 1) { $(this).DataTable({ ordering: false }); } });
 
         $('.old-applicant-payment-mode').hide();

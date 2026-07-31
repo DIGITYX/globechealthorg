@@ -342,6 +342,9 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/clg-admissions", "FetchClgAdmissions")->name("admin-clg-admissions");
         Route::get("admin/clg-certificates", "FetchClgCertificates")->name("admin-clg-certificates");
         Route::get("admin/clg-admission-old", "FetchClgAdmissionOld")->name("admin-clg-admission-old");
+        Route::get("admin/old-student-institute-apps", "FetchOldStudentInstituteApps")->name("admin-old-student-institute-apps");
+        Route::post("admin/old-student-admission/approve", "ApproveOldStudentAdmission")->name("admin-old-student-admission-approve");
+        Route::post("admin/old-student-admission/reject", "RejectOldStudentAdmission")->name("admin-old-student-admission-reject");
         Route::get("rahsc-certificate/{id}", "RahscCertificate")->name("rahsc-certificate");
 
         // Old Department / Course / Subject views
@@ -445,6 +448,8 @@ Route::middleware("auth:admin")->group(function () {
         // Academics Old - Occupied (using occupied_old table)
         Route::get("academics-old/occupied", "FetchOldOccupied")->name("academics-old-fetch-occupied");
         Route::post("academics-old/occupied", "AddOldOccupied")->name("academics-old-add-occupied");
+        Route::get("academics-old/occupied/check-seat", "CheckOldSeatAvailability")->name("academics-old-check-seat");
+        Route::get("academics-old/occupied/batch-months", "GetOldBatchMonths")->name("academics-old-get-batch-months");
         Route::patch("academics-old/occupied/{id}", "UpdateOldOccupied")->name("academics-old-update-occupied");
         Route::delete("academics-old/occupied/{id}", "DeleteOldOccupied")->name("academics-old-delete-occupied");
 
@@ -454,8 +459,10 @@ Route::middleware("auth:admin")->group(function () {
         Route::delete("/academics-old/batches/{id}", "DeleteOldBatchSchedule")->name("academics-old-delete-batch");
         Route::patch("/academics-old/batches/toggle-status", "ToggleOldBatchScheduleStatus")->name("academics-old-toggle-batch-status");
         Route::patch("/academics-old/batches/{id}", "UpdateOldBatchSchedule")->name("academics-old-update-batch");
+        Route::get("/academics-old/sessions/fetch", "FetchOldSessionsForBatch")->name("academics-old-fetch-sessions-for-batch");
 
         // Academics Old - Exam Held (using exam_held_old table)
+        Route::post("academics-old/exam-held/year-sems", "FetchOldExamHeldYearSems")->name("academics-old-exam-held-year-sems");
         Route::post("academics-old/exam-held", "AddOldExamHeld")->name("academics-old-add-exam-held");
         Route::get("academics-old/exam-held", "FetchOldExamHeld")->name("academics-old-fetch-exam-held");
         Route::delete("academics-old/exam-held/{id}", "DeleteOldExamHeld")->name("academics-old-delete-exam-held");
@@ -510,6 +517,18 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("admin/institute-marksheet/semester/reject", "RejectSemester")->name("admin-marksheet-semester-reject");
         Route::post("admin/institute-marksheet/semester/ajax-save", "AdminInstituteMarksheetSemesterSave")->name("admin-institute-marksheet-semester-save");
         Route::get("admin/institute-marksheet/semester/view/{semesterId}", "ViewSemesterMarksheet")->name("admin-marksheet-semester-view");
+
+        // ─── Admin Old Marksheet (semester-based for old students) ───
+        Route::get("admin/old-marksheet/edit/{enrollmentno}", "AdminInstituteOldMarksheetEdit")->name("admin-old-marksheet-edit");
+        Route::post("admin/old-marksheet/semester/ajax-save", "AdminInstituteOldMarksheetSemesterSave")->name("admin-old-marksheet-semester-save");
+        Route::get("admin/old-marksheet/pending", "FetchOldPendingMarksheets")->name("admin-old-marksheet-pending");
+        Route::get("admin/old-marksheet/approved", "FetchOldApprovedMarksheets")->name("admin-old-marksheet-approved");
+        Route::get("admin/old-marksheet/approved/months", "FetchOldApprovedMarksheetMonths")->name("admin-old-marksheet-approved-months");
+        Route::get("admin/old-marksheet/exam-held-options/{semesterId}", "FetchOldExamHeldForSemester")->name("admin-old-marksheet-exam-held-options");
+        Route::post("admin/old-marksheet/semester/approve", "ApproveOldSemester")->name("admin-old-marksheet-semester-approve");
+        Route::post("admin/old-marksheet/semester/reject", "RejectOldSemester")->name("admin-old-marksheet-semester-reject");
+        Route::get("admin/old-marksheet/semester/view/{semesterId}", "ViewOldSemesterMarksheet")->name("admin-old-marksheet-semester-view");
+        Route::get("admin/old-marksheet/semester/download/{semesterId}", "DownloadOldSemesterMarksheetPdf")->name("admin-old-marksheet-download-pdf");
 
         // Admit Cards
         Route::get("admin/admit-cards", "FetchAdmitCards")->name("admin-admit-cards");
@@ -693,10 +712,34 @@ Route::middleware("auth:center")->group(function () {
                 "marksheet-institute/{enrollmentno}/semester/{syllabus_year}",
                 "ViewSemesterMarksheet",
             )->name("marksheet-show-institute-semester");
+            Route::get(
+                "old-marksheet-institute/{enrollmentno}/semester/{syllabus_year}",
+                "ViewOldSemesterMarksheet",
+            )->name("old-marksheet-show-institute-semester");
             Route::post(
                 "institute-old-student-admission",
                 "InstituteOldStudentAdmission",
             )->name("institute-old-student-admission");
+            Route::get(
+                "institute/old-student-applications",
+                "FetchMyOldStudentApplications",
+            )->name("institute-old-student-applications");
+            Route::get(
+                "institute/old-student-filter-courses",
+                "FetchMyOldFilterCourses",
+            )->name("institute-old-student-filter-courses");
+            Route::get(
+                "institute/old-student-filter-sessions",
+                "FetchMyOldFilterSessions",
+            )->name("institute-old-student-filter-sessions");
+            Route::get(
+                "institute/old-student-details/{id}",
+                "GetOldStudentDetails",
+            )->name("institute-old-student-details");
+            Route::post(
+                "institute/update-old-student",
+                "UpdateOldStudentApplication",
+            )->name("institute-update-old-student");
             Route::get(
                 "edit-institute-old-marksheet/{enrollmentno}",
                 "EditInstituteOldMarksheet",
@@ -705,6 +748,18 @@ Route::middleware("auth:center")->group(function () {
                 "institute-entry-old-marksheet-data",
                 "OldMarksheetEntryInstitute",
             )->name("institute-old-marksheet-submit");
+            Route::post(
+                "institute/old-marksheet/semester/save",
+                "SaveOldSemesterMarks",
+            )->name("institute-old-marksheet-semester-save");
+            Route::post(
+                "institute/old-marksheet/semester/submit",
+                "SubmitOldSemesterForApproval",
+            )->name("institute-old-marksheet-semester-submit");
+            Route::get(
+                "institute/old-marksheet/semester-status/{enrollmentno}",
+                "GetOldSemesterStatuses",
+            )->name("institute-old-marksheet-semester-status");
 
             Route::get("institute/passout", "InstitutePassoutIndex");
             Route::get("institute/passout/check/{enrollmentNo}", "InstituteEligibilityCheck");

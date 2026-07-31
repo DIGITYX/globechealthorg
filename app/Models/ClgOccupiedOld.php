@@ -9,7 +9,7 @@ class ClgOccupiedOld extends Model
     protected $table = "occupied_old";
 
     protected $fillable = [
-        'department', 'course', 'session', 'month', 'total_seats',
+        'department', 'course', 'session', 'year', 'month', 'total_seats',
         'filled_seats', 'status',
     ];
 

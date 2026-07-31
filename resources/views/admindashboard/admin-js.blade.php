@@ -9729,6 +9729,7 @@ function dsFormatDisplay(dateStr) {
             page = page || 1;
             var search = $('#old-subject-search').val() || '';
             var dept = $('#old-subject-dept-filter').val() || '';
+            var course = $('#old-subject-course-filter').val() || '';
             var term = $('#old-subject-term-filter').val() || '';
             var tbody = $('#old-subjects-tbody');
             var empty = $('#old-subjects-empty');
@@ -9737,7 +9738,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: '{{ route("admin-old-subjects") }}',
                 type: 'GET',
-                data: { page: page, per_page: 20, search: search, department: dept, term: term },
+                data: { page: page, per_page: 20, search: search, department: dept, course: course, term: term },
                 success: function(res) {
                     tbody.empty();
                     if (res.data && res.data.length > 0) {
@@ -9778,6 +9779,30 @@ function dsFormatDisplay(dateStr) {
             });
         }
 
+        // Populate the dependent course filter for the selected department
+        function loadOldSubjectCourseFilter(dept) {
+            var $course = $('#old-subject-course-filter');
+            if (!dept) {
+                $course.prop('disabled', true).html('<option value="">-- Select Department First --</option>');
+                return;
+            }
+            $course.prop('disabled', true).html('<option value="">Loading courses...</option>');
+            $.post('{{ route("academics-old-fetch-courses-by-dept") }}', { _token: '{{ csrf_token() }}', department: dept }, function(res) {
+                var html = '<option value="">-- All Courses --</option>';
+                if (res.courses && res.courses.length > 0) {
+                    $.each(res.courses, function(i, c) {
+                        var name = String(c.course || c.short_name || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                        html += '<option value="' + name + '">' + name + '</option>';
+                    });
+                } else {
+                    html = '<option value="">-- No Courses Found --</option>';
+                }
+                $course.html(html).prop('disabled', false);
+            }).fail(function() {
+                $course.html('<option value="">-- Error Loading --</option>').prop('disabled', false);
+            });
+        }
+
         function loadOldSubjectFilters() {
             // Populate department filter from clg_department_old
             $.get('{{ route("admin-old-departments") }}', { per_page: 100 }, function(res) {
@@ -9809,9 +9834,14 @@ function dsFormatDisplay(dateStr) {
 
         $(document).on('click', '.nav-old-subjects', function() {
             loadOldSubjectFilters();
+            loadOldSubjectCourseFilter('');
             loadOldSubjects(1);
         });
-        $(document).on('change', '#old-subject-dept-filter', function() { loadOldSubjects(1); });
+        $(document).on('change', '#old-subject-dept-filter', function() {
+            loadOldSubjectCourseFilter($(this).val());
+            loadOldSubjects(1);
+        });
+        $(document).on('change', '#old-subject-course-filter', function() { loadOldSubjects(1); });
         $(document).on('change', '#old-subject-term-filter', function() { loadOldSubjects(1); });
         var oldSubjectSearchTimer;
         $(document).on('keyup', '#old-subject-search', function() {
@@ -10445,6 +10475,7 @@ function dsFormatDisplay(dateStr) {
         // Load courses by department for exam held
         // ── Old Exam Held: Cascade Logic (matches academic exam held) ──
         function ehOldResetFrom(step) {
+            $('#academics-old-eh-filter-msg').html('');
             if (step <= 1) $('#academics-old-eh-course').html('<option value="">Choose Course</option>');
             if (step <= 2) $('#academics-old-eh-year-sem').html('<option value="">Choose Year / Sem</option>').prop('disabled', true);
             if (step <= 3) { $('#academics-old-eh-batch').html('<option value="">Choose Batch</option>'); }
@@ -10528,11 +10559,13 @@ function dsFormatDisplay(dateStr) {
         }
 
         function renderOldExamHeldRows(records) {
+            var termNorm = { 'first year': '1st Year', '1st year': '1st Year', '1 year': '1st Year', '1st': '1st Year', '1': '1st Year', 'second year': '2nd Year', '2nd year': '2nd Year', '2 year': '2nd Year', '2nd': '2nd Year', '2': '2nd Year', 'third year': '3rd Year', '3rd year': '3rd Year', '3 year': '3rd Year', '3rd': '3rd Year', '3': '3rd Year' };
+            var normTerm = function(t) { var s = String(t || '').trim(); return termNorm[s.toLowerCase()] || s; };
             var rows = '';
             $.each(records, function(i, row) {
                 var yearSem = '';
                 if (row.year || row.semester) {
-                    yearSem = (row.year || '') + (row.semester ? ' - Sem ' + row.semester : '');
+                    yearSem = (normTerm(row.year) || '') + (row.semester ? ' - Sem ' + normTerm(row.semester) : '');
                 } else {
                     yearSem = 'Final';
                 }
@@ -11136,9 +11169,10 @@ function dsFormatDisplay(dateStr) {
             url: '{{ url("admin/old-marksheet/exam-held-options") }}/' + semesterId,
             type: 'GET',
             success: function(response) {
-                if (response.status === 200 && response.records && response.records.length > 0) {
+                var records = response.exam_held_options || response.records || [];
+                if (response.status === 200 && records.length > 0) {
                     let opts = '<option value="">-- Select Exam Held --</option>';
-                    response.records.forEach(function(r) {
+                    records.forEach(function(r) {
                         opts += '<option value="' + r.id + '">';
                         opts += 'Exam: ' + r.exam_held;
                         if (r.date_of_publication) opts += ' | Pub: ' + r.date_of_publication;

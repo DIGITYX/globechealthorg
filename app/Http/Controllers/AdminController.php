@@ -1837,7 +1837,7 @@ class AdminController extends Controller
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
                 return response()->json([
                     'status' => 'insufficient_wallet',
-                    'message' => "Institute wallet has insufficient balance. Current balance: \u20B9{$currentBalance}, Required: \u20B9{$courseFees}",
+                    'message' => "Institute wallet has insufficient balance. Current balance: ₹{$currentBalance}, Required: ₹{$courseFees}",
                 ], 422);
             }
         }
@@ -1863,7 +1863,7 @@ class AdminController extends Controller
             $currentBalance = $institute ? $walletService->getOrCreateWallet($institute->id)->balance : 0;
             return response()->json([
                 'status' => 'insufficient_wallet',
-                'message' => "Institute wallet has insufficient balance. Current balance: \u20B9{$currentBalance}, Required: \u20B9{$courseFees}. Admission was not saved.",
+                'message' => "Institute wallet has insufficient balance. Current balance: ₹{$currentBalance}, Required: ₹{$courseFees}. Admission was not saved.",
             ], 422);
         }
 
@@ -2252,7 +2252,7 @@ class AdminController extends Controller
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
                 return response()->json([
                     "status" => "insufficient_wallet",
-                    "message" => "Institute wallet has insufficient balance. Current: \u20B9{$currentBalance}, Required: \u20B9{$courseFees}. Please top-up first.",
+                    "message" => "Institute wallet has insufficient balance. Current: ₹{$currentBalance}, Required: ₹{$courseFees}. Please top-up first.",
                 ], 422);
             }
         }
@@ -2284,7 +2284,7 @@ class AdminController extends Controller
             $currentBalance = $institute ? $walletService->getOrCreateWallet($institute->id)->balance : 0;
             return response()->json([
                 "status" => "insufficient_wallet",
-                "message" => "Institute wallet has insufficient balance. Current: \u20B9{$currentBalance}, Required: \u20B9{$courseFees}. Approval was not saved.",
+                "message" => "Institute wallet has insufficient balance. Current: ₹{$currentBalance}, Required: ₹{$courseFees}. Approval was not saved.",
             ], 422);
         }
 
@@ -3326,6 +3326,39 @@ class AdminController extends Controller
 
         $student = OldStudentfromInstituteNew::findOrFail($request->id);
 
+        // Resolve institute and course fee for wallet debit (mirrors ApprovecenterAdmission)
+        $institute = \App\Models\AddInstitute::where('institute_name', $student->old_centre)->first();
+
+        $walletMessage = null;
+        if ($institute) {
+            $courseFees = \App\Models\ClgSkillDevelopment::resolveOldFeeForAdmission(
+                $student->old_course,
+                $student->old_session ?? null
+            );
+
+            if ($courseFees > 0) {
+                $walletService = new \App\Services\WalletService();
+                if ($walletService->hasSufficientBalance($institute->id, $courseFees)) {
+                    try {
+                        $walletService->debit(
+                            $institute->id,
+                            $courseFees,
+                            'old_student_admission_institute',
+                            $student->enrollment_no ?: $student->application_no,
+                            'admin',
+                            Auth::guard('admin')->id(),
+                        );
+                    } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+                        $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                        $walletMessage = "Student approved but wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Please ask institute to top-up.";
+                    }
+                } else {
+                    $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                    $walletMessage = "Student approved but wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Please ask institute to top-up.";
+                }
+            }
+        }
+
         $student->status = 'approved';
         $student->updated_at = now();
         if (!$student->enrollment_no) {
@@ -3336,6 +3369,7 @@ class AdminController extends Controller
         return response()->json([
             'status' => 200,
             'message' => 'Student admission approved successfully!',
+            'wallet_message' => $walletMessage,
         ]);
     }
 
@@ -3399,6 +3433,34 @@ class AdminController extends Controller
         return response()->json($courses);
     }
 
+    /**
+     * Normalize an old-syllabus term/year label so that all variants of the
+     * same year display identically (e.g. "First Year", "1 Year", "1st Year"
+     * all become "1st Year"). Unrecognized values pass through unchanged.
+     */
+    private function normalizeOldTerm(string $term): string
+    {
+        $key = strtolower(trim($term));
+        $map = [
+            'first year' => '1st Year',
+            '1st year'   => '1st Year',
+            '1 year'     => '1st Year',
+            '1st'        => '1st Year',
+            '1'          => '1st Year',
+            'second year' => '2nd Year',
+            '2nd year'   => '2nd Year',
+            '2 year'     => '2nd Year',
+            '2nd'        => '2nd Year',
+            '2'          => '2nd Year',
+            'third year' => '3rd Year',
+            '3rd year'   => '3rd Year',
+            '3 year'     => '3rd Year',
+            '3rd'        => '3rd Year',
+            '3'          => '3rd Year',
+        ];
+        return $map[$key] ?? trim($term);
+    }
+
     public function FetchOldSubjects(Request $request)
     {
         $perPage = $request->get('per_page', 20);
@@ -3414,11 +3476,26 @@ class AdminController extends Controller
         if ($request->filled('department')) {
             $query->where('department', $request->get('department'));
         }
+        if ($request->filled('course')) {
+            $query->where('courseName', $request->get('course'));
+        }
         if ($request->filled('term')) {
-            $query->where('term', $request->get('term'));
+            // Match every DB spelling that normalizes to the selected label,
+            // so filtering by "1st Year" also returns rows stored as "First Year".
+            $normalized = $this->normalizeOldTerm((string) $request->get('term'));
+            $variants = ClgSubjectOld::where('deleted', 0)
+                ->select('term')->distinct()->get()
+                ->pluck('term')
+                ->filter(fn ($t) => $this->normalizeOldTerm((string) $t) === $normalized)
+                ->values()->all();
+            $query->whereIn('term', $variants ?: [$request->get('term')]);
         }
 
         $subjects = $query->orderBy('id', 'desc')->paginate($perPage);
+        $subjects->getCollection()->transform(function ($item) {
+            $item->term = $this->normalizeOldTerm((string) $item->term);
+            return $item;
+        });
         return response()->json($subjects);
     }
 
@@ -4403,25 +4480,25 @@ class AdminController extends Controller
                 "old-nationality" => "required",
                 "old-centre" => "required",
                 "old-dob" => "required|date",
-                "old-profile-img" => "required|mimes:jpg,jpeg,png,gif|max:25",
-                "old-aadhaar-img" => "required|mimes:pdf|max:80",
+                "old-profile-img" => "required|mimes:jpg,jpeg,png,gif|max:300",
+                "old-aadhaar-img" => "required|mimes:pdf",
                 "old-village" => "required",
                 "old-post" => "required",
                 "old-city" => "required",
                 "old-district" => "required",
-                "old-zip" => "required",
+                "old-zip" => "required|digits:6",
                 "old-state" => "required",
                 "old-class-tenschoolorinstitution" => "nullable",
                 "old-class-tenboardorcouncil" => "nullable",
                 "old-class-tenfullmarks" => "nullable",
                 "old-class-tenmarksobtained" => "nullable",
-                "old-class-tensupporteddocument" => "nullable|mimes:pdf|max:80",
+                "old-class-tensupporteddocument" => "nullable|mimes:pdf",
                 "old-class-professionalinstitution" => "nullable",
                 "old-class-professionalboard" => "nullable",
                 "old-class-professionalfullmarks" => "nullable",
                 "old-class-professionalmarksobtained" => "nullable",
                 "old-class-professionalsupporteddocument" =>
-                    "nullable|mimes:pdf|max:80",
+                    "nullable|mimes:pdf",
                 "applicant-transaction-id" => "nullable",
                 "applicant-transaction-supported-document" =>
                     "nullable|mimes:pdf|max:80",
@@ -4431,7 +4508,7 @@ class AdminController extends Controller
                 "old-class-twboardorcouncil" => "nullable",
                 "old-class-twfullmarks" => "nullable",
                 "old-class-twmarksobtained" => "nullable",
-                "old-class-twsupporteddocument" => "nullable|mimes:pdf|max:80",
+                "old-class-twsupporteddocument" => "nullable|mimes:pdf",
             ],
             [
                 "old-name.required" => "Please Enter Students Name",
@@ -4467,16 +4544,16 @@ class AdminController extends Controller
                 "old-profile-img.required" =>
                     "Please Upload Students Profile Image",
                 "old-profile-img.mimes" => "Please Upload Only Image File",
-                "old-profile-img.max" => "Please Upload Only Image File",
+                "old-profile-img.max" => "Profile image must be less than 300KB",
                 "old-aadhaar-img.required" =>
                     "Please Upload Students Aadhaar Image",
                 "old-aadhaar-img.mimes" => "Please Upload Only PDF File",
-                "old-aadhaar-img.max" => "PDF must be less than 80KB",
                 "old-village.required" => "Please Enter Students Village",
                 "old-post.required" => "Please Enter Students Post",
                 "old-city.required" => "Please Enter Students City",
                 "old-district.required" => "Please Enter Students District",
                 "old-zip.required" => "Please Enter Students Zip",
+                "old-zip.digits" => "Pin code must be 6 digits long.",
                 "old-state.required" => "Please Enter Students State",
             ],
         );
@@ -8924,23 +9001,41 @@ class AdminController extends Controller
 
         $rows = ClgSubjectOld::where('department', $department)
             ->where('courseName', $course)
+            ->where('deleted', 0)
+            ->where(function ($q) {
+                $q->whereNotNull('years')->orWhereNotNull('term');
+            })
             ->select('years', 'term')
-            ->whereNotNull('years')
             ->distinct()
-            ->orderBy('years')
-            ->orderBy('term')
+            ->orderByRaw('FIELD(COALESCE(NULLIF(years, ""), term), "First Year", "Second Year", "Third Year", "1st Year", "2nd Year", "3rd Year", "First Semester", "Second Semester", "Third Semester", "Fourth Semester", "Fifth Semester", "Sixth Semester")')
             ->get();
 
         $options = $rows->map(function ($r) {
-            $parts = array_filter([$r->years, $r->term ? 'Sem ' . $r->term : null]);
-            $label = implode(' \u2014 ', $parts);
-            if (empty($label)) {
-                $label = 'Final';
+            $year = trim((string) $r->years);
+            $term = trim((string) $r->term);
+            $yearNorm = $this->normalizeOldTerm($year);
+            $termNorm = $this->normalizeOldTerm($term);
+            if ($year !== '' && $term !== '') {
+                $label    = $yearNorm . ' — Sem ' . $termNorm;
+                $yearVal  = $yearNorm;
+                $semester = $termNorm;
+            } elseif ($year !== '') {
+                $label    = $yearNorm;
+                $yearVal  = $yearNorm;
+                $semester = '';
+            } elseif ($term !== '') {
+                $label    = $termNorm;
+                $yearVal  = $termNorm;
+                $semester = '';
+            } else {
+                $label    = 'Final';
+                $yearVal  = '';
+                $semester = '';
             }
             return [
                 'label'    => $label,
-                'year'     => $r->years,
-                'semester' => $r->term,
+                'year'     => $yearVal,
+                'semester' => $semester,
             ];
         })->values();
 
@@ -9068,9 +9163,15 @@ class AdminController extends Controller
         $department = $request->get('department');
         
         if ($department) {
-            // Filter courses directly by the department column in clg_skill_development
+            // Courses whose own department column matches, OR that have syllabus
+            // subjects (clg_subject_old) registered under the selected department.
             $courses = ClgSkillDevelopment::where('deleted', 0)
-                ->where('department', $department)
+                ->where(function ($q) use ($department) {
+                    $q->where('department', $department)
+                      ->orWhereHas('subjects', function ($sq) use ($department) {
+                          $sq->where('department', $department)->where('deleted', 0);
+                      });
+                })
                 ->orderBy('id', 'asc')
                 ->get();
         } else {

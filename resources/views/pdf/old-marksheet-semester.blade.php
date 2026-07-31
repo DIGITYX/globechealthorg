@@ -31,6 +31,26 @@
     $totalPracticalMarks = 0;
     $totalTheoryMax = 0;
     $totalPracticalMax = 0;
+
+    // exam_held_date may be stored as "MM/YYYY" (06/2026) OR "YYYY-MM" (2026-07) — parse both
+    $examHeldDate = null;
+    if ($semSem && $semSem->exam_held_date) {
+        foreach (['m/Y', 'Y-m', 'm-Y', 'Y/m'] as $fmt) {
+            try {
+                $examHeldDate = \Carbon\Carbon::createFromFormat($fmt, $semSem->exam_held_date);
+                break;
+            } catch (\Throwable $e) {
+                $examHeldDate = null;
+            }
+        }
+        if (!$examHeldDate) {
+            try {
+                $examHeldDate = \Carbon\Carbon::parse($semSem->exam_held_date);
+            } catch (\Throwable $e) {
+                $examHeldDate = null;
+            }
+        }
+    }
     @endphp
 
     <div class="header">
@@ -38,9 +58,9 @@
         <div class="sub-title">HEALTHCARE SKILL COUNCIL</div>
         <p class="tagline">An Autonomous Council Registered by Government of India</p>
         <div class="statement">STATEMENT OF MARKS</div>
-        @if($semSem && $semSem->exam_held_date)
+        @if($examHeldDate)
         <p style="font-weight:700;margin:2px 0;">
-            {{ \Carbon\Carbon::createFromFormat('m/Y', $semSem->exam_held_date)->format('Y') - 1 }} - {{ \Carbon\Carbon::createFromFormat('m/Y', $semSem->exam_held_date)->format('Y') }}
+            {{ $examHeldDate->format('Y') - 1 }} - {{ $examHeldDate->format('Y') }}
         </p>
         @endif
     </div>
@@ -56,7 +76,7 @@
             </td>
             <td style="width:40%;">
                 <strong>YEAR/SEMESTER :</strong> {{ $syllabusYear }}<br>
-                <strong>EXAM HELD :</strong> {{ $semSem && $semSem->exam_held_date ? \Carbon\Carbon::createFromFormat('m/Y', $semSem->exam_held_date)->format('F, Y') : 'Pending' }}
+                <strong>EXAM HELD :</strong> {{ $examHeldDate ? $examHeldDate->format('F, Y') : 'Pending' }}
             </td>
         </tr>
     </table>
@@ -128,8 +148,19 @@
         </tr>
     </table>
 
+    @php
+    $issueDate = null;
+    if ($semSem && $semSem->date_of_issue) {
+        try {
+            $issueDate = \Carbon\Carbon::parse($semSem->date_of_issue);
+        } catch (\Throwable $e) {
+            $issueDate = null;
+        }
+    }
+    @endphp
+
     <div class="footer">
-        result declared : {{ $semSem && $semSem->date_of_issue ? \Carbon\Carbon::parse($semSem->date_of_issue)->format('d-m-Y') : 'Pending' }}
+        result declared : {{ $issueDate ? $issueDate->format('d-m-Y') : 'Pending' }}
     </div>
 </body>
 </html>

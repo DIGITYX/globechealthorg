@@ -13,6 +13,10 @@ use App\Models\OldMarksheetSemester;
 use App\Models\OldMarksheetSubmit;
 use App\Models\OldStudentfromInstituteNew;
 use App\Models\ClgSubjectOld;
+use App\Models\ClgSkillDevelopment;
+use App\Models\ClgDepartmentOld;
+use App\Models\ClgSessionOld;
+use App\Models\ClgBatchScheduleOld;
 use App\Models\OldStudents;
 use App\Models\PassoutStudent;
 use App\Models\PassoutDocumentAccessLog;
@@ -68,6 +72,10 @@ class InstituteController extends Controller
         }
         $newoldStudents = $currentInstitute->oldInstituteStudents()->with('semesterStatuses')->get();
         $allSessions = \App\Models\AcademicSession::where('status', 'active')->orderBy('session_name')->get();
+
+        // OLD academics module: departments & sessions (used by the old student admission form)
+        $oldDepartments = ClgDepartmentOld::where('is_visible', 1)->where('deleted', 0)->orderBy('department')->get();
+        $oldSessions = ClgSessionOld::where('status', 'active')->orderBy('session_name')->get();
 
         // Departments actually present in this institute's old-student records
         // (used to populate the old approved/rejected filter dropdowns)
@@ -144,6 +152,7 @@ class InstituteController extends Controller
         return view('institute.dashboard', compact(
             'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'oldstudents',
             'newoldStudents', 'allSessions', 'oldInstituteDepartments',
+            'oldDepartments', 'oldSessions',
             'renewalDaysRemaining', 'isExpired',
             'pendingMarksheetWarnings'
         ));
@@ -749,7 +758,7 @@ class InstituteController extends Controller
                 $currentBalance = $walletService->getOrCreateWallet($currentInstitute->id)->balance;
                 return response()->json([
                     'status' => 'insufficient_wallet',
-                    'message' => "Wallet balance \u20B9{$currentBalance} insufficient for this course (\u20B9{$courseFees} required). Please request a top-up.",
+                    'message' => "Wallet balance ₹{$currentBalance} insufficient for this course (₹{$courseFees} required). Please request a top-up.",
                 ], 422);
             }
         }
@@ -1314,6 +1323,108 @@ class InstituteController extends Controller
         return implode('', $password);
     }
 
+    /**
+     * OLD academics: fetch courses (clg_skill_development) for a department.
+     * Department → Course cascade for the old student admission form.
+     */
+    public function FetchOldCoursesForInstitute(Request $request)
+    {
+        $request->validate(['department' => 'required|string']);
+
+        // Courses whose own department column matches, OR that have syllabus subjects
+        // (clg_subject_old) registered under the selected department (mirrors the
+        // admin-side FetchOldCoursesByDepartment — Healthcare courses live in subjects).
+        $courses = ClgSkillDevelopment::where('deleted', 0)
+            ->where(function ($q) use ($request) {
+                $q->where('department', $request->department)
+                  ->orWhereHas('subjects', function ($sq) use ($request) {
+                      $sq->where('department', $request->department)->where('deleted', 0);
+                  });
+            })
+            ->orderBy('course')
+            ->get(['id', 'course', 'short_name']);
+
+        return response()->json([
+            'status'  => 200,
+            'course'  => $courses,
+        ]);
+    }
+
+    /**
+     * OLD academics: fetch batch months (batch_schedule_old) for a department + course + session.
+     * Batch is dependent on session (and course), just like the new student flow.
+     */
+    public function FetchOldBatchMonthsForInstitute(Request $request)
+    {
+        $request->validate([
+            'department' => 'required|string',
+            'course'     => 'required|string',
+            'session'    => 'required|string',
+        ]);
+
+        $course = ClgSkillDevelopment::where('course', $request->course)
+            ->where('deleted', 0)
+            ->first();
+        $courseId = $course ? $course->id : null;
+
+        // batch_schedule_old.course stores either the course name or the skill_development id
+        $courseMatch = function ($q) use ($request, $courseId) {
+            $q->where('course', $request->course);
+            if ($courseId) {
+                $q->orWhere('course', $courseId);
+            }
+        };
+
+        // Exact department + session + course first
+        $months = ClgBatchScheduleOld::where('department', $request->department)
+            ->where('session', $request->session)
+            ->where('status', 'active')
+            ->where($courseMatch)
+            ->distinct()
+            ->orderBy('batch_month')
+            ->pluck('batch_month')
+            ->values();
+
+        // Fallback: some batch rows are stored under a different department spelling
+        // (e.g. course under Healthcare but batch row under Skill Development Courses).
+        if ($months->isEmpty()) {
+            $months = ClgBatchScheduleOld::where('session', $request->session)
+                ->where('status', 'active')
+                ->where($courseMatch)
+                ->distinct()
+                ->orderBy('batch_month')
+                ->pluck('batch_month')
+                ->values();
+        }
+
+        return response()->json([
+            'status' => 200,
+            'month'  => $months,
+        ]);
+    }
+
+    /**
+     * OLD academics: resolve the applicable fee for an old student course + session.
+     * Current session → new center fee, concluded session → old fee (same rule as new students).
+     */
+    public function ResolveOldFee(Request $request)
+    {
+        $request->validate([
+            'course'  => 'required|string',
+            'session' => 'nullable|string',
+        ]);
+
+        $info = ClgSkillDevelopment::resolveOldFeeInfo($request->course, $request->session);
+
+        return response()->json([
+            'status'             => 200,
+            'fee'                => $info['fee'],
+            'fee_label'          => $info['fee_label'],
+            'is_current_session' => $info['is_current_session'],
+            'has_center_fee'     => $info['has_center_fee'],
+        ]);
+    }
+
     public function InstituteOldStudentAdmission(Request $request)
     {
         $request->validate([
@@ -1335,32 +1446,29 @@ class InstituteController extends Controller
             'old-nationality' => 'required',
             'old-centre' => 'required',
             'old-dob' => 'required|date',
-            'old-profile-img' => 'required|mimes:jpg,jpeg,png,gif|max:25',
-            'old-aadhaar-img' => 'required|mimes:pdf|max:80',
+            'old-profile-img' => 'required|mimes:jpg,jpeg,png,gif|max:300',
+            'old-aadhaar-img' => 'required|mimes:pdf',
             'old-village' => 'required',
             'old-post' => 'required',
             'old-city' => 'required',
             'old-district' => 'required',
-            'old-zip' => 'required',
+            'old-zip' => 'required|digits:6',
             'old-state' => 'required',
             'old-class-tenschoolorinstitution' => 'nullable',
             'old-class-tenboardorcouncil' => 'nullable',
             'old-class-tenfullmarks' => 'nullable',
             'old-class-tenmarksobtained' => 'nullable',
-            'old-class-tensupporteddocument' => 'nullable|mimes:pdf|max:80',
+            'old-class-tensupporteddocument' => 'nullable|mimes:pdf',
             'old-class-professionalinstitution' => 'nullable',
             'old-class-professionalboard' => 'nullable',
             'old-class-professionalfullmarks' => 'nullable',
             'old-class-professionalmarksobtained' => 'nullable',
-            'old-class-professionalsupporteddocument' => 'nullable|mimes:pdf|max:80',
-            'applicant-transaction-id' => 'nullable',
-            'applicant-transaction-supported-document' => 'nullable|mimes:pdf|max:80',
-            'applicant-transaction-supported-document-offline' => 'nullable|mimes:pdf|max:80',
+            'old-class-professionalsupporteddocument' => 'nullable|mimes:pdf',
             'old-class-twschoolinstitution' => 'nullable',
             'old-class-twboardorcouncil' => 'nullable',
             'old-class-twfullmarks' => 'nullable',
             'old-class-twmarksobtained' => 'nullable',
-            'old-class-twsupporteddocument' => 'nullable|mimes:pdf|max:80',
+            'old-class-twsupporteddocument' => 'nullable|mimes:pdf',
         ], [
             'old-name.required' => 'Please Enter Students Name',
             'old-fathername.required' => 'Please Enter Students Father Name',
@@ -1385,15 +1493,15 @@ class InstituteController extends Controller
             'old-dob.required' => 'Please Enter Students Date of Birth',
             'old-profile-img.required' => 'Please Upload Students Profile Image',
             'old-profile-img.mimes' => 'Please Upload Only Image File',
-            'old-profile-img.max' => 'Please Upload Only Image File',
+            'old-profile-img.max' => 'Profile image must be less than 300KB',
             'old-aadhaar-img.required' => 'Please Upload Students Aadhaar Image',
             'old-aadhaar-img.mimes' => 'Please Upload Only PDF File',
-            'old-aadhaar-img.max' => 'PDF must be less than 80KB',
             'old-village.required' => 'Please Enter Students Village',
             'old-post.required' => 'Please Enter Students Post',
             'old-city.required' => 'Please Enter Students City',
             'old-district.required' => 'Please Enter Students District',
             'old-zip.required' => 'Please Enter Students Zip',
+            'old-zip.digits' => 'Pin code must be 6 digits long.',
             'old-state.required' => 'Please Enter Students State',
         ]);
 
@@ -1430,7 +1538,6 @@ class InstituteController extends Controller
             'old_class_professionalboard' => $request['old-class-professionalboard'],
             'old_class_professionalfullmarks' => $request['old-class-professionalfullmarks'],
             'old_class_professionalmarksobtained' => $request['old-class-professionalmarksobtained'],
-            'applicant_transaction_id' => $request['applicant-transaction-id'],
             'bar_code' => rand(1000000000, 9999999999),
             'serial_no' => 'R50' . rand(100, 999),
             'application_no' => rand(1000000000, 9999999999),
@@ -1458,16 +1565,27 @@ class InstituteController extends Controller
             $matchData['old_class_professionalsupporteddocument'] = $request->file('old-class-professionalsupporteddocument')->store('studentdetails', 'public');
         }
 
-        if ($request->hasFile('applicant-transaction-supported-document')) {
-            $matchData['applicant_transaction_supported_document'] = $request->file('applicant-transaction-supported-document')->store('studentdetails', 'public');
-        }
-
-        if ($request->hasFile('applicant-transaction-supported-document-offline')) {
-            $matchData['applicant_transaction_supported_document_offline'] = $request->file('applicant-transaction-supported-document-offline')->store('studentdetails', 'public');
-        }
-
         if ($request->hasFile('old-class-twsupporteddocument')) {
             $matchData['old_class_twsupporteddocument'] = $request->file('old-class-twsupporteddocument')->store('studentdetails', 'public');
+        }
+
+        // Wallet-based fee resolution (same as new student admission):
+        // current session → new center fee, concluded session → old fee.
+        $currentInstitute = Auth::guard('center')->user();
+        $courseFees = ClgSkillDevelopment::resolveOldFeeForAdmission(
+            $request['old-course'],
+            $request['old-session'] ?? null
+        );
+
+        if ($courseFees > 0) {
+            $walletService = new WalletService();
+            if (!$walletService->hasSufficientBalance($currentInstitute->id, $courseFees)) {
+                $currentBalance = $walletService->getOrCreateWallet($currentInstitute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Wallet balance ₹{$currentBalance} insufficient for this course (₹{$courseFees} required). Please request a top-up.",
+                ], 422);
+            }
         }
 
         $matchData['status'] = 'pending';

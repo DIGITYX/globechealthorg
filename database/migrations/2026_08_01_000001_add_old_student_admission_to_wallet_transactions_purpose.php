@@ -1,0 +1,21 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        // For MySQL, we need to modify the enum
+        DB::statement("ALTER TABLE wallet_transactions MODIFY purpose ENUM('admin_topup', 'credit_request_approved', 'student_admission_admin', 'student_admission_institute', 'online_admission_approved', 'institute_renewal', 'old_student_admission_institute')");
+    }
+
+    public function down(): void
+    {
+        // Revert back to original enum values
+        DB::statement("ALTER TABLE wallet_transactions MODIFY purpose ENUM('admin_topup', 'credit_request_approved', 'student_admission_admin', 'student_admission_institute', 'online_admission_approved', 'institute_renewal')");
+    }
+};

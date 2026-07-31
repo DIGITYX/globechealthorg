@@ -18,6 +18,12 @@
                     </select>
                 </div>
                 <div class="col-md-3">
+                    <label class="form-label fze main-font text-capitalize">filter by course</label>
+                    <select id="old-subject-course-filter" class="form-select shadow-none fze main-font" disabled>
+                        <option value="">-- Select Department First --</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
                     <label class="form-label fze main-font text-capitalize">filter by term</label>
                     <select id="old-subject-term-filter" class="form-select shadow-none fze main-font">
                         <option value="">-- All Terms --</option>

@@ -721,6 +721,18 @@ Route::middleware("auth:center")->group(function () {
                 "InstituteOldStudentAdmission",
             )->name("institute-old-student-admission");
             Route::get(
+                "institute/old-courses",
+                "FetchOldCoursesForInstitute",
+            )->name("institute-old-courses-fetch");
+            Route::get(
+                "institute/old-batch-months",
+                "FetchOldBatchMonthsForInstitute",
+            )->name("institute-old-batch-months-fetch");
+            Route::get(
+                "institute/resolve-old-fee",
+                "ResolveOldFee",
+            )->name("institute-resolve-old-fee");
+            Route::get(
                 "institute/old-student-applications",
                 "FetchMyOldStudentApplications",
             )->name("institute-old-student-applications");

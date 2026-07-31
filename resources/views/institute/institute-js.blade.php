@@ -1271,21 +1271,6 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $(this).find('.old-application-student-table').each(function() { if ($(this).find('tbody tr').length && $(this).find('tbody tr:first td').length > 1) { $(this).DataTable({ ordering: false }); } });
         $(this).find('.admin-application-table').each(function() { if ($(this).find('tbody tr').length && $(this).find('tbody tr:first td').length > 1) { $(this).DataTable({ ordering: false }); } });
 
-        $('.old-applicant-payment-mode').hide();
-        $('.old-applicant-payment-mode-online').hide();
-        $('.old-applicant-payment-mode-offline').hide();
-        $(document).on('click', '.old-applicant-payment-done', function() {
-            $('.old-applicant-payment-mode').slideToggle();
-        });
-        $(document).on('click', '.old-applicant-payment-mode-online-form', function() {
-            $('.old-applicant-payment-mode-offline').hide();
-            $('.old-applicant-payment-mode-online').slideToggle();
-        });
-        $(document).on('click', '.old-applicant-payment-mode-offline-form', function() {
-            $('.old-applicant-payment-mode-online').hide();
-            $('.old-applicant-payment-mode-offline').slideToggle();
-        });
-
         $(document).find('.class-tenthdetails-form, .class-twelvethdetails-form, .professional-course-form').hide();
         $(document).on('click', '.class-tenthdetails', function() {
             $('.class-tenthdetails-form').slideToggle();
@@ -1297,31 +1282,89 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             $('.professional-course-form').slideToggle();
         });
 
+        // OLD academics cascade: department → course (clg_skill_development)
         $(this).on('change', '#old-course-department', function() {
             let val = $(this).val();
+            $('#old-course').html('<option value="">Choose Course</option>');
+            $('#old-months').html('<option value="">Choose Months</option>');
+            $('#old-fee-preview').hide();
+            if (!val) return;
             $.ajax({
-                url: "{{ route('course-fetch-institute') }}",
-                method: 'POST',
-                data: {
-                    _token: '{{ csrf_token() }}',
-                    department: val
-                },
+                url: "{{ route('institute-old-courses-fetch') }}",
+                method: 'GET',
+                data: { department: val },
                 success: function(response) {
-                    if (response.status == 200) {
-                        $('#old-course').empty();
+                    if (response.status == 200 && response.course && response.course.length) {
                         $('#old-course').html('<option value="">Choose Course</option>');
                         $.each(response.course, function(index, value) {
                             $('#old-course').append(`
-                                    <option value="${value.academic_course_name}" class="text-capitalize main-font fze">${value.academic_course_name}</option>
+                                    <option value="${value.course}" class="text-capitalize main-font fze">${value.course}</option>
                                 `);
                         });
                     } else {
-                        $('#old-course').append(`
-                                    <option value="" class="text-capitalize main-font fze">Choose Department first!</option>
-                                `);
+                        $('#old-course').html('<option value="" class="text-capitalize main-font fze">No course found</option>');
                     }
                 }
             });
+        });
+
+        // OLD academics cascade: session → batch months (batch_schedule_old), dependent on course
+        function loadOldBatchMonths() {
+            var dept = $('#old-course-department').val();
+            var course = $('#old-course').val();
+            var session = $('#old-session').val();
+            if (!dept || !course || !session) {
+                $('#old-months').html('<option value="">Choose Months</option>');
+                return;
+            }
+            $.ajax({
+                url: "{{ route('institute-old-batch-months-fetch') }}",
+                method: 'GET',
+                data: { department: dept, course: course, session: session },
+                success: function(response) {
+                    if (response.status == 200 && response.month && response.month.length) {
+                        $('#old-months').html('<option value="">Choose Months</option>');
+                        $.each(response.month, function(index, value) {
+                            $('#old-months').append(`
+                                    <option value="${value}" class="text-capitalize main-font fze">${value}</option>
+                                `);
+                        });
+                    } else {
+                        $('#old-months').html('<option value="" class="text-capitalize main-font fze">No batch found</option>');
+                    }
+                }
+            });
+        }
+
+        // OLD academics: live fee preview (session-based new/old fee, wallet debit like new students)
+        function fetchOldFeePreview() {
+            const course = $('#old-course').val();
+            const session = $('#old-session').val();
+            if (!course || !session) {
+                $('#old-fee-preview').hide();
+                return;
+            }
+            $.get("{{ route('institute-resolve-old-fee') }}", { course: course, session: session }, function(res) {
+                if (res.status === 200) {
+                    const amount = '\u20B9' + parseFloat(res.fee).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    const alertClass = res.is_current_session ? 'alert-success' : 'alert-warning';
+                    $('#old-fee-preview-amount').text(amount);
+                    $('#old-fee-preview-label').text('— ' + res.fee_label);
+                    $('#old-fee-preview-alert').removeClass('alert-success alert-warning alert-info').addClass(alertClass);
+                    $('#old-fee-preview').show();
+                }
+            }).fail(function() {
+                $('#old-fee-preview').hide();
+            });
+        }
+
+        $(document).on('change', '#old-session', function() {
+            loadOldBatchMonths();
+            fetchOldFeePreview();
+        });
+        $(document).on('change', '#old-course', function() {
+            loadOldBatchMonths();
+            fetchOldFeePreview();
         });
 
         $(this).on('submit', '#old-student-admission', function(e) {
@@ -1336,6 +1379,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 success: function(response) {
                     if (response.status == 200) {
                         form.trigger('reset');
+                        $('#old-fee-preview').hide();
+                        $('#old-months').html('<option value="">Choose Months</option>');
                         form.find('.result-old-student-admission').html(`
                             <div class="alert alert-success fze alert-dismissible fade show" role="alert">
                                 ${response.message}
@@ -1347,14 +1392,18 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 error: function(xhr) {
                     let message = 'Something went wrong. Please try again.';
                     if (xhr.status === 422) {
-                        const errors = xhr.responseJSON.errors;
-                        message = '<ul>';
-                        for (const key in errors) {
-                            if (errors.hasOwnProperty(key)) {
-                                message += `<li>${errors[key][0]}</li>`;
+                        const errors = (xhr.responseJSON && xhr.responseJSON.errors) ? xhr.responseJSON.errors : null;
+                        if (errors) {
+                            message = '<ul>';
+                            for (const key in errors) {
+                                if (errors.hasOwnProperty(key)) {
+                                    message += `<li>${errors[key][0]}</li>`;
+                                }
                             }
+                            message += '</ul>';
+                        } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                            message = xhr.responseJSON.message;
                         }
-                        message += '</ul>';
                     } else if (xhr.responseJSON && xhr.responseJSON.message) {
                         message = xhr.responseJSON.message;
                     }

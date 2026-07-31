@@ -8,6 +8,26 @@
                     $totalPracticalMarks = 0;
                     $totalTheoryMax = 0;
                     $totalPracticalMax = 0;
+
+                    // exam_held_date may be stored as "MM/YYYY" (06/2026) OR "YYYY-MM" (2026-07) — parse both
+                    $examHeldDate = null;
+                    if ($semSem && $semSem->exam_held_date) {
+                        foreach (['m/Y', 'Y-m', 'm-Y', 'Y/m'] as $fmt) {
+                            try {
+                                $examHeldDate = \Carbon\Carbon::createFromFormat($fmt, $semSem->exam_held_date);
+                                break;
+                            } catch (\Throwable $e) {
+                                $examHeldDate = null;
+                            }
+                        }
+                        if (!$examHeldDate) {
+                            try {
+                                $examHeldDate = \Carbon\Carbon::parse($semSem->exam_held_date);
+                            } catch (\Throwable $e) {
+                                $examHeldDate = null;
+                            }
+                        }
+                    }
                     @endphp
                     <div class="d-flex align-items-center">
                         <div class="mx-auto" style="text-align: center; padding-right: 54px; margin-top: 14px;">
@@ -20,9 +40,9 @@
                         <div class="ps-5 ms-5">
                             <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
                             <h5 class="text-center my-3 main-font" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
-                            @if($semSem && $semSem->exam_held_date)
+                            @if($examHeldDate)
                             <p class="text-center mt-2 main-font" style="font-weight: 700;">
-                                {{ \Carbon\Carbon::createFromFormat('m/Y', $semSem->exam_held_date)->format('Y') - 1 }} - {{ \Carbon\Carbon::createFromFormat('m/Y', $semSem->exam_held_date)->format('Y') }}
+                                {{ $examHeldDate->format('Y') - 1 }} - {{ $examHeldDate->format('Y') }}
                             </p>
                             @endif
                         </div>
@@ -44,7 +64,7 @@
                         </div>
                         <div>
                             <p class="main-font text-capitalized">YEAR/SEMESTER : {{ $syllabus_year }}</p>
-                            <p class="main-font text-capitalized">EXAM HELD : {{ $semSem && $semSem->exam_held_date ? \Carbon\Carbon::createFromFormat('m/Y', $semSem->exam_held_date)->format('F, Y') : 'Pending' }}</p>
+                            <p class="main-font text-capitalized">EXAM HELD : {{ $examHeldDate ? $examHeldDate->format('F, Y') : 'Pending' }}</p>
                         </div>
                     </div>
                     <table class="mt-2" style="border: 2px solid #7a0202;">
@@ -109,7 +129,17 @@
                     </table>
                     <div class="d-flex justify-content-between align-items-center mt-4">
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
-                            result declared : {{ $semSem && $semSem->date_of_issue ? \Carbon\Carbon::parse($semSem->date_of_issue)->format('d-m-Y') : 'Pending' }}
+                            @php
+                            $issueDate = null;
+                            if ($semSem && $semSem->date_of_issue) {
+                                try {
+                                    $issueDate = \Carbon\Carbon::parse($semSem->date_of_issue);
+                                } catch (\Throwable $e) {
+                                    $issueDate = null;
+                                }
+                            }
+                            @endphp
+                            result declared : {{ $issueDate ? $issueDate->format('d-m-Y') : 'Pending' }}
                         </p>
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">qualitiative value : </p>
                     </div>

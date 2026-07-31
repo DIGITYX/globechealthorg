@@ -9,21 +9,22 @@
                         <tr>
                             <th class="text-capitalize main-font fze text-center">enrollment no</th>
                             <th class="text-capitalize main-font fze text-center">name</th>
-                            <th class="text-capitalize main-font fze text-center">father's name</th>
                             <th class="text-capitalize main-font fze text-center">course name</th>
-                            <th class="text-capitalize main-font fze text-center">institute name</th>
+                            <th class="text-capitalize main-font fze text-center">batch</th>
+                            <th class="text-capitalize main-font fze text-center">year</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td><input type="text" class="shadow-none fze main-font form-control text-center" id="enrollment-no" value="{{ $data->enrollment_no }}" readonly></td>
                             <td><input type="text" class="form-control shadow-none fze main-font text-center" id="student-name" value="{{ $data->old_name }}" readonly></td>
-                            <td><input type="text" class="shadow-none fze main-font form-control text-center" id="father-name" value="{{ $data->old_fathername }}" readonly></td>
                             <td><input type="text" class="shadow-none fze main-font form-control text-center" id="course-name" value="{{ $data->old_course }}" readonly></td>
-                            <td><input type="text" class="shadow-none fze main-font form-control text-center" value="{{ $data->old_centre ?? '--' }}" readonly></td>
+                            <td><input type="text" class="shadow-none fze main-font form-control text-center" id="batch-name" value="{{ $data->old_months ?? '--' }}" readonly></td>
+                            <td><input type="text" class="shadow-none fze main-font form-control text-center" id="session-year" value="{{ $data->old_session ?? '--' }}" readonly></td>
                         </tr>
                     </tbody>
                 </table>
+                <input type="hidden" id="father-name" value="{{ $data->old_fathername }}">
 
                 @if(session('success'))
                 <div class="alert alert-success fze text-center alert-dismissible fade show" role="alert">

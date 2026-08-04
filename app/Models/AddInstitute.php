@@ -66,4 +66,9 @@ class AddInstitute extends Authenticatable
     {
         return $this->hasMany(InstituteRenewalRequest::class, 'institute_id');
     }
+
+    public function affiliations()
+    {
+        return $this->hasMany(InstituteAffiliation::class, 'institute_id');
+    }
 }

@@ -163,6 +163,31 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Affiliation Details Card -->
+                    <div class="card border-0 shadow-sm mt-3" style="background-color: white; border-radius: 10px; overflow: hidden;">
+                        <div class="card-header py-2" style="background-color: #ffcbc8; border-bottom: none;">
+                            <h6 class="main-font fze mb-0 fw-semibold" style="color: #7a0202;">
+                                <i class="bi bi-patch-check me-2"></i>Affiliation Details
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <small class="text-muted fze main-font text-capitalize d-block mb-1"><i class="bi bi-tag me-1" style="color: #7a0202;"></i>affiliation type</small>
+                                    <p class="fze main-font fw-semibold mb-0" id="view-inst-aff-type">—</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <small class="text-muted fze main-font text-capitalize d-block mb-1"><i class="bi bi-globe me-1" style="color: #F59B29;"></i>scope of affiliation</small>
+                                    <p class="fze main-font fw-semibold mb-0" id="view-inst-aff-scope">—</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <small class="text-muted fze main-font text-capitalize d-block mb-1"><i class="bi bi-mortarboard me-1" style="color: #28a745;"></i>level of courses</small>
+                                    <p class="fze main-font fw-semibold mb-0" id="view-inst-aff-level">—</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer" style="background-color: #FFF9F9; border-top: 1px solid #ffcbc8; padding: 1rem 1.5rem;">

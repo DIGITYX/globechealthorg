@@ -59,12 +59,19 @@ class InstituteController extends Controller
             ->toArray();
         $instituteDepartments = CreateDepartment::whereIn('academic_department_name', $enrolledDepts)->get();
         $instituteStudents = $currentInstitute->instituteStudents;
-        try {
-            $oldstudents = $currentInstitute->oldStudents;
-        } catch (\Exception $e) {
-            $oldstudents = collect();
-        }
-        $newoldStudents = $currentInstitute->oldInstituteStudents;
+        // Affiliation details selected for this institute (grouped by field)
+        $instituteAffiliations = $currentInstitute->affiliations->groupBy('field_type')->map->pluck('value');
+        // OLD STUDENT SECTION DISABLED (temporary) — oldstudents_fromnew /
+        // oldstudents_fromnew_institute tables are not present in the production
+        // DB yet; querying them crashes the app.
+        // try {
+        //     $oldstudents = $currentInstitute->oldStudents;
+        // } catch (\Exception $e) {
+        //     $oldstudents = collect();
+        // }
+        // $newoldStudents = $currentInstitute->oldInstituteStudents;
+        $oldstudents = collect();
+        $newoldStudents = collect();
         $allSessions = \App\Models\AcademicSession::where('status', 'active')->orderBy('session_name')->get();
         
         // Calculate days remaining for renewal
@@ -132,7 +139,7 @@ class InstituteController extends Controller
         return view('institute.dashboard', compact(
             'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'oldstudents',
             'newoldStudents', 'allSessions', 'renewalDaysRemaining', 'isExpired',
-            'pendingMarksheetWarnings'
+            'pendingMarksheetWarnings', 'instituteAffiliations'
         ));
     }
 
@@ -196,6 +203,13 @@ class InstituteController extends Controller
                     ->first();
             }
         }
+
+        // Ensure the student record is resolved (needed to derive the qualification level)
+        if (!isset($student)) {
+            $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)
+                ->orWhere('application_no', $enrollmentNo)
+                ->first();
+        }
         
         // Fetch professional/PG details (same fallback logic)
         $pgDetails = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $enrollmentNo)
@@ -204,10 +218,25 @@ class InstituteController extends Controller
             $pgDetails = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $student->application_no)
                 ->first();
         }
+
+        // Qualification level of the student's last qualification. Prefer the
+        // actual qualification selected during the online application (stored in
+        // admission_academicdetails); fall back to the course eligibility
+        // requirement when nothing is stored (e.g. admin-created students).
+        $applicationNo = $student && $student->application_no ? $student->application_no : $enrollmentNo;
+        $storedQualification = \App\Models\AdmissionAcademicDetails::where('application_no', $applicationNo)->value('last_qualification');
+        $lastQualification = $storedQualification
+            ? $storedQualification
+            : ($student && $student->course ? $student->course->choose_eligibility : null);
+        $level = $lastQualification
+            ? (int) (\App\Models\Eligibility::where('name', $lastQualification)->value('qualification_level') ?? 0)
+            : 0;
         
         return response()->json([
             'status' => 200,
             'academic' => [
+                'last_qualification' => $lastQualification,
+                'level' => $level,
                 'class_ten_school' => $academic ? $academic->class_ten_school_institution : null,
                 'class_ten_board' => $academic ? $academic->class_ten_board_council : null,
                 'class_ten_marks' => $academic ? ($academic->class_ten_marks_obtained . '/' . $academic->class_ten_full_marks) : null,
@@ -220,6 +249,10 @@ class InstituteController extends Controller
                 'class_professional_board' => $pgDetails ? $pgDetails->professionalboard : null,
                 'class_professional_marks' => $pgDetails ? ($pgDetails->professionalmarksobtained . '/' . $pgDetails->professionalfullmarks) : null,
                 'class_professional_doc' => $pgDetails ? $pgDetails->professionalsupporteddocument : null,
+                'master_institution' => $pgDetails ? $pgDetails->masterinstitution : null,
+                'master_board' => $pgDetails ? $pgDetails->masterboard : null,
+                'master_marks' => $pgDetails ? ($pgDetails->mastermarksobtained . '/' . $pgDetails->masterfullmarks) : null,
+                'master_doc' => $pgDetails ? $pgDetails->mastersupporteddocument : null,
             ]
         ]);
     }
@@ -397,17 +430,28 @@ class InstituteController extends Controller
             'professionalboard'           => $request->input('edit-professional-board'),
             'professionalfullmarks'       => $request->input('edit-professional-fullmarks'),
             'professionalmarksobtained'   => $request->input('edit-professional-marksobtained'),
+            // Master block (Level 5 - Graduation + Master)
+            'masterinstitution'           => $request->input('edit-master-institution'),
+            'masterboard'                 => $request->input('edit-master-board'),
+            'masterfullmarks'             => $request->input('edit-master-fullmarks'),
+            'mastermarksobtained'         => $request->input('edit-master-marksobtained'),
         ];
 
         if ($request->hasFile('edit-professional-doc')) {
             $pgData['professionalsupporteddocument'] = $request->file('edit-professional-doc')->store('studentdetails', 'public');
+        }
+        if ($request->hasFile('edit-master-doc')) {
+            $pgData['mastersupporteddocument'] = $request->file('edit-master-doc')->store('studentdetails', 'public');
         }
 
         $existingPg = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $linkKey)->first();
         // Only save PG if at least one field is filled
         if ($request->filled('edit-professional-institution') || $request->filled('edit-professional-board') ||
             $request->filled('edit-professional-fullmarks') || $request->filled('edit-professional-marksobtained') ||
-            $request->hasFile('edit-professional-doc')) {
+            $request->hasFile('edit-professional-doc') ||
+            $request->filled('edit-master-institution') || $request->filled('edit-master-board') ||
+            $request->filled('edit-master-fullmarks') || $request->filled('edit-master-marksobtained') ||
+            $request->hasFile('edit-master-doc')) {
             if ($existingPg) {
                 $existingPg->update($pgData);
             } else {

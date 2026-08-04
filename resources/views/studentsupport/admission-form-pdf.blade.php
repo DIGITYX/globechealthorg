@@ -224,8 +224,14 @@
             </tr>
             <tr>
                 <td><div class="field"><span class="field-label">Class 12th (%):</span><span class="field-value">{{ $academicDetails->class_twelveth_percentage ? $academicDetails->class_twelveth_percentage . '%' : 'N/A' }}</span></div></td>
-                <td><div class="field"><span class="field-label">Diploma (%):</span><span class="field-value">{{ $academicDetails->diploma_percentage ? $academicDetails->diploma_percentage . '%' : 'N/A' }}</span></div></td>
+                <td><div class="field"><span class="field-label">Diploma/Graduate (%):</span><span class="field-value">{{ $academicDetails->diploma_percentage ? $academicDetails->diploma_percentage . '%' : 'N/A' }}</span></div></td>
             </tr>
+            @if($academicDetails->master_percentage)
+            <tr>
+                <td><div class="field"><span class="field-label">Master (%):</span><span class="field-value">{{ $academicDetails->master_percentage . '%' }}</span></div></td>
+                <td></td>
+            </tr>
+            @endif
         </table>
     </div>
     @endif

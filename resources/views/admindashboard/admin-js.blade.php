@@ -4475,28 +4475,51 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $summary.removeClass('d-none');
             let total = 0;
             let badText = '';
+            let countedAny = false;
+            let exemptCount = 0;
+            // A component (theory/practical) is exempt from hours when its field
+            // is text like "NA"/"Pass/Fail", or the hours field itself is text
+            // like "As per norms" — such subjects don't contribute to the total.
+            function syllabusHoursNeeded(marksVal, hoursVal) {
+                const m = (marksVal || '').trim();
+                const h = (hoursVal || '').trim();
+                if (m !== '' && isNaN(Number(m))) return false;
+                if (h !== '' && isNaN(Number(h))) return false;
+                return true;
+            }
             $('#add-syllabus-admin .subject-form').each(function() {
+                const tm = $(this).find('input[name="syllabus-theory-max-marks[]"]').val();
+                const pm = $(this).find('input[name="syllabus-practical-max-marks[]"]').val();
                 const t = ($(this).find('input[name="syllabus-theory-max-hours[]"]').val() || '').trim();
                 const p = ($(this).find('input[name="syllabus-practical-max-hours[]"]').val() || '').trim();
-                if (t === '') badText = badText || 'Please fill theory hours for every subject.';
-                if (p === '') badText = badText || 'Please fill practical hours for every subject.';
-                if (t !== '' && isNaN(Number(t))) badText = badText || 'All theory hours must be numeric to match the course duration.';
-                if (p !== '' && isNaN(Number(p))) badText = badText || 'All practical hours must be numeric to match the course duration.';
-                if (t !== '' && !isNaN(Number(t))) total += parseInt(t, 10);
-                if (p !== '' && !isNaN(Number(p))) total += parseInt(p, 10);
+                if (syllabusHoursNeeded(tm, t)) {
+                    if (t === '') badText = badText || 'Please fill theory hours for every subject.';
+                    else { total += parseInt(t, 10); countedAny = true; }
+                } else {
+                    exemptCount++;
+                }
+                if (syllabusHoursNeeded(pm, p)) {
+                    if (p === '') badText = badText || 'Please fill practical hours for every subject.';
+                    else { total += parseInt(p, 10); countedAny = true; }
+                } else {
+                    exemptCount++;
+                }
             });
+            const naNote = exemptCount > 0 ? ' (NA/text components not counted)' : '';
             let valid = true;
             let html;
             if (badText) {
                 valid = false;
                 html = '<strong>' + badText + '</strong>';
                 $alert.removeClass('alert-success alert-danger').addClass('alert-danger');
-            } else if (total !== required) {
+            } else if (countedAny && total !== required) {
                 valid = false;
-                html = '<strong>Total hours: ' + total + ' / ' + required + ' — theory + practical hours must exactly equal the course duration (' + required + ' hours).</strong>';
+                html = '<strong>Total hours: ' + total + ' / ' + required + ' — theory + practical hours must exactly equal the course duration (' + required + ' hours).' + naNote + '</strong>';
                 $alert.removeClass('alert-success alert-danger').addClass('alert-danger');
             } else {
-                html = '<strong>Total hours: ' + total + ' / ' + required + ' — matches course duration. ✓</strong>';
+                html = countedAny
+                    ? '<strong>Total hours: ' + total + ' / ' + required + ' — matches course duration. ✓' + naNote + '</strong>'
+                    : '<strong>No hours required — all theory/practical components are NA/text. ✓</strong>';
                 $alert.removeClass('alert-success alert-danger').addClass('alert-success');
             }
             $alert.html(html);

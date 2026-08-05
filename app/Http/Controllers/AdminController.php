@@ -2806,24 +2806,43 @@ class AdminController extends Controller
         if ($courseHours !== null) {
             $theoryHours = $validated["syllabus-theory-max-hours"] ?? [];
             $practicalHours = $validated["syllabus-practical-max-hours"] ?? [];
+            $theoryMarks = $validated["syllabus-theory-max-marks"] ?? [];
+            $practicalMarks = $validated["syllabus-practical-max-marks"] ?? [];
             $totalHours = 0;
+            $hasHours = false;
             for ($i = 0; $i < $count; $i++) {
                 $t = trim((string) ($theoryHours[$i] ?? ''));
                 $p = trim((string) ($practicalHours[$i] ?? ''));
+                $tm = trim((string) ($theoryMarks[$i] ?? ''));
+                $pm = trim((string) ($practicalMarks[$i] ?? ''));
                 $subjectName = $validated["syllabus-subject-name"][$i] ?? '';
-                if ($t !== '' && !is_numeric($t)) {
-                    return response()->json([
-                        "errors" => ["syllabus-theory-max-hours" => ["Theory hours for subject '{$subjectName}' must be numeric to match the course duration."]],
-                    ], 422);
+
+                // Edge case: when the theory/practical field is text like "NA"
+                // (or the hours field itself is text like "As per norms"), hours
+                // are not needed for that component — skip it instead of failing.
+                $theoryExempt = ($tm !== '' && !is_numeric($tm)) || ($t !== '' && !is_numeric($t));
+                $practicalExempt = ($pm !== '' && !is_numeric($pm)) || ($p !== '' && !is_numeric($p));
+
+                if (!$theoryExempt) {
+                    if ($t === '') {
+                        return response()->json([
+                            "errors" => ["syllabus-theory-max-hours" => ["Theory hours for subject '{$subjectName}' are required to match the course duration."]],
+                        ], 422);
+                    }
+                    $totalHours += (int) $t;
+                    $hasHours = true;
                 }
-                if ($p !== '' && !is_numeric($p)) {
-                    return response()->json([
-                        "errors" => ["syllabus-practical-max-hours" => ["Practical hours for subject '{$subjectName}' must be numeric to match the course duration."]],
-                    ], 422);
+                if (!$practicalExempt) {
+                    if ($p === '') {
+                        return response()->json([
+                            "errors" => ["syllabus-practical-max-hours" => ["Practical hours for subject '{$subjectName}' are required to match the course duration."]],
+                        ], 422);
+                    }
+                    $totalHours += (int) $p;
+                    $hasHours = true;
                 }
-                $totalHours += (int) $t + (int) $p;
             }
-            if ($totalHours !== $courseHours) {
+            if ($hasHours && $totalHours !== $courseHours) {
                 return response()->json([
                     "errors" => ["syllabus-theory-max-hours" => ["Total theory + practical hours ({$totalHours}) must exactly equal the course duration ({$courseHours} hours)."]],
                 ], 422);

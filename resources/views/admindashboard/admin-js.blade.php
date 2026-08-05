@@ -193,6 +193,18 @@
 
         window.updateAhaEdgeQuill;
 
+        // Prefills every field of the AHA Edge update modal from the item
+        // record stored on the modal element by the edit button handler.
+        function prefillAhaEdgeModal() {
+            const item = $('#update-aha-edge-modal').data('item');
+            if (!item) return;
+            $('#update-aha-edge-title').val(item.title || '');
+            $('#update-aha-edge-short-desc').val(item.short_desc || '');
+            if (window.updateAhaEdgeQuill) {
+                window.updateAhaEdgeQuill.root.innerHTML = item.content || '';
+            }
+        }
+
         $('#update-aha-edge-modal').on('shown.bs.modal', function() {
             if (!window.updateAhaEdgeQuill) {
                 window.updateAhaEdgeQuill = new Quill('#update-aha-edge-content-editor', {
@@ -212,6 +224,10 @@
                     }
                 });
             }
+            // Re-apply the prefilled values now that the Quill editor is
+            // guaranteed to exist (fixes the content field staying empty on
+            // the first open due to the editor being created after the click).
+            prefillAhaEdgeModal();
         });
 
         var blogContentQuill = new Quill('#website-blog-content-editor', {
@@ -9736,9 +9752,10 @@ function dsFormatDisplay(dateStr) {
             $.get('{{ route("fetch-aha-edge-content") }}', function(response) {
                 const item = response.find(function(c) { return c.id == id; });
                 if (item) {
-                    $('#update-aha-edge-title').val(item.title || '');
-                    $('#update-aha-edge-short-desc').val(item.short_desc || '');
-                    if (updateAhaEdgeQuill) { updateAhaEdgeQuill.root.innerHTML = item.content || ''; }
+                    // Store the full record so the modal can prefill every
+                    // field (including the Quill content) when it is shown.
+                    $('#update-aha-edge-modal').data('item', item);
+                    prefillAhaEdgeModal();
                 }
             });
         });

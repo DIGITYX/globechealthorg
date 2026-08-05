@@ -52,7 +52,6 @@
         </ul>
     </div>
 
-    {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables are not in the production DB yet.
     <div id="old-students-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-students">old students view - old</li>
@@ -64,7 +63,6 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-subjects"><i class="bi bi-journal-text me-2"></i>syllabus old</li>
         </ul>
     </div>
-    --}}
 
     <div id="institutes-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
@@ -75,11 +73,9 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-admission-rejected"><i class="bi bi-x-circle me-2"></i>admission rejected</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-marksentry"><i class="bi bi-file-invoice me-2"></i>marksheet entry</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-all-download">new student all download</li>
-            {{-- OLD STUDENT SECTION DISABLED (temporary)
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-old-student">old student admission</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-old-student-date-entry">old student date entry</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-old-student-all-download">old student all download</li>
-            --}}
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-center-fee-add"><i class="bi bi-currency-rupee me-2"></i>add center fee</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-center-fee-view"><i class="bi bi-table me-2"></i>view center fee</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-affiliation"><i class="bi bi-patch-check me-2"></i>affiliation details</li>

@@ -61,17 +61,12 @@ class InstituteController extends Controller
         $instituteStudents = $currentInstitute->instituteStudents;
         // Affiliation details selected for this institute (grouped by field)
         $instituteAffiliations = $currentInstitute->affiliations->groupBy('field_type')->map->pluck('value');
-        // OLD STUDENT SECTION DISABLED (temporary) — oldstudents_fromnew /
-        // oldstudents_fromnew_institute tables are not present in the production
-        // DB yet; querying them crashes the app.
-        // try {
-        //     $oldstudents = $currentInstitute->oldStudents;
-        // } catch (\Exception $e) {
-        //     $oldstudents = collect();
-        // }
-        // $newoldStudents = $currentInstitute->oldInstituteStudents;
-        $oldstudents = collect();
-        $newoldStudents = collect();
+        try {
+            $oldstudents = $currentInstitute->oldStudents;
+        } catch (\Exception $e) {
+            $oldstudents = collect();
+        }
+        $newoldStudents = $currentInstitute->oldInstituteStudents;
         $allSessions = \App\Models\AcademicSession::where('status', 'active')->orderBy('session_name')->get();
         
         // Calculate days remaining for renewal

@@ -124,6 +124,7 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
                     <!-- Head Details Card -->
                     <div class="card border-0 shadow-sm mt-3" style="background-color: white; border-radius: 10px; overflow: hidden;">
                         <div class="card-header py-2" style="background-color: #ffcbc8; border-bottom: none;">

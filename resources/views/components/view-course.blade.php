@@ -1,14 +1,20 @@
 <div class="view-admin-courses h-100">
     <div class="card border-0 shadow bg-light w-100">
         <div class="card-body">
-            <select class="form-select shadow-none fze main-font text-capitalize mb-3 department-choose-for-course-view">
-                <option>Select Department</option>
-                @forelse($departmentView as $department)
-                <option value="{{ $department->academic_department_name }}">{{ $department->academic_department_name }}</option>
-                @empty
-                <option value="">No Department added</option>
-                @endforelse
-            </select>
+            <div class="d-flex flex-column flex-md-row gap-2 mb-3">
+                <select class="form-select shadow-none fze main-font text-capitalize department-choose-for-course-view">
+                    <option>Select Department</option>
+                    @forelse($departmentView as $department)
+                    <option value="{{ $department->academic_department_name }}">{{ $department->academic_department_name }}</option>
+                    @empty
+                    <option value="">No Department added</option>
+                    @endforelse
+                </select>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 fze"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control shadow-none fze main-font course-search-input border-start-0" placeholder="Search by course name, short name or eligibility..." aria-label="Search courses" />
+                </div>
+            </div>
             <div class="show-result-view-admin-courses"></div>
             <table class="table table-bordered table-hover table-striped">
                 <thead>

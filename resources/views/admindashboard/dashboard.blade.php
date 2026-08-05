@@ -1742,7 +1742,7 @@
                                     <x-institute-view-table :institute-view="$institutesdata" />
                                     <x-institute-edit-modal :affiliation-entities-by-field="$affiliationEntitiesByField" />
                                     <x-view-course :department-view="$allDepartments" />
-                                    <x-view-syllabus :view-syllabuses="$allSyllabuses" />
+                                    <x-view-syllabus :view-syllabuses="$allSyllabuses" :departments="$allDepartments" />
                                     <x-marksentry-certificategenerate :admin-students="$adminStudents" />
                                     <x-admin-all-download :admin-students="$adminStudents" />
                                     <x-wallet-overview />
@@ -1939,7 +1939,8 @@
                                                             <label class="form-label fze main-font text-capitalize">select department</label>
                                                             <select class="form-select shadow-none fze main-font" id="cf-add-department">
                                                                 <option value="">-- Select Department --</option>
-                                                                @foreach($allDepartments as $dept)
+                                                                {{-- Only departments visible to institutes appear here --}}
+                                                                @foreach($visibleDepartments as $dept)
                                                                     <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
                                                                 @endforeach
                                                             </select>
@@ -1968,6 +1969,7 @@
                                                                 <tbody id="cf-add-tbody"></tbody>
                                                             </table>
                                                         </div>
+                                                        <div id="cf-add-pagination"></div>
                                                     </div>
                                                     <div id="cf-add-empty" class="text-center text-muted fze py-4" style="display:none;">
                                                         <i class="bi bi-info-circle me-2"></i>No courses found for this department.
@@ -1990,7 +1992,8 @@
                                                             <label class="form-label fze main-font text-capitalize">filter by department</label>
                                                             <select class="form-select shadow-none fze main-font" id="cf-view-department">
                                                                 <option value="">-- Select Department --</option>
-                                                                @foreach($allDepartments as $dept)
+                                                                {{-- Only departments visible to institutes appear here --}}
+                                                                @foreach($visibleDepartments as $dept)
                                                                     <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
                                                                 @endforeach
                                                             </select>
@@ -2014,9 +2017,10 @@
                                                                 <tbody id="cf-view-tbody"></tbody>
                                                             </table>
                                                         </div>
+                                                        <div id="cf-view-pagination"></div>
                                                     </div>
                                                     <div id="cf-view-empty" class="text-center text-muted fze py-4" style="display:none;">
-                                                        <i class="bi bi-info-circle me-2"></i>No center fee records found for this department.
+                                                        <i class="bi bi-info-circle me-2"></i>No courses found for this department.
                                                     </div>
                                                 </div>
                                             </div>

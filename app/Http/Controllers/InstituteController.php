@@ -1580,7 +1580,7 @@ class InstituteController extends Controller
             }
         }
 
-        $data = $query->orderBy('department')->orderBy('course')->orderBy('year')->orderBy('semester')->get();
+        $data = $query->orderBy('department')->orderBy('course')->orderBy('year')->orderBy('semester')->orderBy('id')->get();
 
         if ($data->isEmpty()) {
             return response()->json(['status' => 404, 'message' => 'No syllabus found for the selected filters.']);
@@ -1614,7 +1614,7 @@ class InstituteController extends Controller
             }
         }
 
-        $syllabuses = $query->orderBy('year')->orderBy('semester')->orderBy('subject_name')->get();
+        $syllabuses = $query->orderBy('year')->orderBy('semester')->orderBy('id')->get();
 
         $subject = null;
 

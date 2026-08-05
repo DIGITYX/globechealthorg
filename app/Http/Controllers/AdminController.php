@@ -2422,13 +2422,33 @@ class AdminController extends Controller
         ]);
     }
 
+    /**
+     * Trim course name / short name inputs so trailing or leading
+     * whitespace cannot bypass the uniqueness checks.
+     */
+    private function trimCourseFields(Request $request): void
+    {
+        foreach ([
+            "academic-course-name",
+            "academic-course-short-name",
+            "course-name",
+            "short-name",
+        ] as $field) {
+            if ($request->has($field) && is_string($request->input($field))) {
+                $request->merge([$field => trim($request->input($field))]);
+            }
+        }
+    }
+
     public function AddCourse(Request $request)
     {
+        $this->trimCourseFields($request);
+
         $request->validate(
             [
                 "choose-course" => "required",
-                "academic-course-name" => "required",
-                "academic-course-short-name" => "required",
+                "academic-course-name" => "required|unique:create_courses,academic_course_name",
+                "academic-course-short-name" => "required|unique:create_courses,academic_course_short_name",
                 "choose-eligibility" => "required",
                 "choose-duration" => "required",
                 "course-hours" => "nullable|numeric|min:1",
@@ -2442,8 +2462,11 @@ class AdminController extends Controller
             [
                 "choose-course.required" => "Please select course.",
                 "academic-course-name.required" => "Please enter course name.",
+                "academic-course-name.unique" => "This course name already exists. Please use a different course name.",
                 "academic-course-short-name.required" =>
                     "Please enter course short name.",
+                "academic-course-short-name.unique" =>
+                    "This course short name already exists. Please use a different short name.",
                 "choose-eligibility.required" => "Please select eligibility.",
                 "choose-duration.required" => "Please select duration.",
                 "course-hours.numeric" => "Duration hours should be a number.",
@@ -2485,7 +2508,26 @@ class AdminController extends Controller
             "employment_sectors" => $request["employment_sectors"],
         ];
 
-        $result = CreateCourse::create($matchData);
+        try {
+            $result = CreateCourse::create($matchData);
+        } catch (\Illuminate\Database\QueryException $e) {
+            // ER_DUP_ENTRY — duplicate course name/short name slipped past
+            // validation (e.g. concurrent submissions); surface a friendly message.
+            if (isset($e->errorInfo[1]) && $e->errorInfo[1] == 1062) {
+                return response()->json([
+                    "status" => 422,
+                    "message" => "This course name or short name already exists. Please use different values.",
+                ], 422);
+            }
+
+            Log::error("Course creation error: " . $e->getMessage());
+
+            return response()->json([
+                "status" => 500,
+                "message" => "An unexpected error occurred while adding the course.",
+            ], 500);
+        }
+
         if ($result) {
             return response()->json([
                 "status" => 200,
@@ -2801,6 +2843,7 @@ class AdminController extends Controller
             }
         }
 
+        // Save subjects in the order they were entered (first entered = lowest id = shown on top)
         for ($i = 0; $i < $count; $i++) {
             Syllabus::create([
                 "department" => $validated["choose-syllabus-department"],
@@ -2834,7 +2877,8 @@ class AdminController extends Controller
         if ($request->course) {
             $query->where('course', $request->course);
         }
-        $data = $query->get();
+        // Subjects listed in creation order — first created on top
+        $data = $query->orderBy('id')->get();
         if ($data->isEmpty()) {
             return response()->json(['status' => 404, 'message' => 'No syllabus found for this department.']);
         }
@@ -2875,7 +2919,7 @@ class AdminController extends Controller
         $syllabuses = Syllabus::where('department', $department)
             ->where('course', $course)
             ->orderBy('semester')
-            ->orderBy('subject_name')
+            ->orderBy('id')
             ->get();
 
         if ($syllabuses->isEmpty()) {
@@ -2892,6 +2936,7 @@ class AdminController extends Controller
             'subject' => null,
             'logoBase64' => $logoBase64,
         ]);
+        $pdf->setPaper('A4', 'portrait');
 
         $filename = 'syllabus-' . str_replace(['/', ' '], '-', $course) . '.pdf';
         return $pdf->stream($filename);
@@ -3855,11 +3900,31 @@ class AdminController extends Controller
 
         $page = $request->input('page', 1);
         $perPage = 15;
+        $search = trim((string) $request->input('search', ''));
+        $fetchAll = $request->boolean('all');
 
-        $data = CreateCourse::where(
-            "department",
-            $validated["department"],
-        )->paginate($perPage, ['*'], 'page', $page);
+        $query = CreateCourse::where("department", $validated["department"]);
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where("academic_course_name", "like", "%{$search}%")
+                    ->orWhere("academic_course_short_name", "like", "%{$search}%")
+                    ->orWhere("choose_eligibility", "like", "%{$search}%");
+            });
+        }
+
+        // Return every course for the department (used by dropdowns that need
+        // the complete list, e.g. Occupied/Seat Management).
+        if ($fetchAll) {
+            $courses = $query->orderBy('academic_course_name')->get();
+            return response()->json([
+                "status" => $courses->isEmpty() ? 404 : 200,
+                "data" => $courses,
+                "total" => $courses->count(),
+            ]);
+        }
+
+        $data = $query->paginate($perPage, ['*'], 'page', $page);
 
         if ($data->isEmpty()) {
             return response()->json([
@@ -3922,12 +3987,14 @@ class AdminController extends Controller
 
     public function UpdateAcademicCourse(Request $request)
     {
+        $this->trimCourseFields($request);
+
         $validated = $request->validate(
             [
                 "id" => "required|integer",
                 "department-name" => "required|string",
-                "course-name" => "required|string",
-                "short-name" => "required|string",
+                "course-name" => "required|string|unique:create_courses,academic_course_name," . $request->id,
+                "short-name" => "required|string|unique:create_courses,academic_course_short_name," . $request->id,
                 "choose-eligibility" => "required|string",
                 "choose-duration" => "required|string",
                 "course-hours" => "nullable|numeric|min:1",
@@ -3946,8 +4013,12 @@ class AdminController extends Controller
                     "Please enter valid department name",
                 "course-name.required" => "Please enter course name",
                 "course-name.string" => "Please enter valid course name",
+                "course-name.unique" =>
+                    "This course name already exists. Please use a different course name.",
                 "short-name.required" => "Please enter short name",
                 "short-name.string" => "Please enter valid short name",
+                "short-name.unique" =>
+                    "This course short name already exists. Please use a different short name.",
                 "choose-eligibility.required" =>
                     "Please enter choose eligibility",
                 "choose-eligibility.string" =>

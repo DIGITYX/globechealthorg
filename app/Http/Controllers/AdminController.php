@@ -109,31 +109,18 @@ class AdminController extends Controller
             'scope_of_affiliation' => $affiliationEntities->where('field_type', 'scope_of_affiliation')->values(),
             'level_of_courses' => $affiliationEntities->where('field_type', 'level_of_courses')->values(),
         ];
-        // ──────────────────────────────────────────────────────────────────
-        // OLD STUDENT SECTION DISABLED (temporary)
-        // The legacy "old student" DB tables (clg_admission_old, clg_certificate,
-        // clg_department_old, clg_subject_old, clg_skill_development, clg_admission,
-        // oldstudents_fromnew, oldstudents_fromnew_institute) are NOT present in the
-        // production database yet. Querying them crashes the app, so the whole old
-        // student section has been commented out until those tables exist.
-        // ──────────────────────────────────────────────────────────────────
-        // try {
-        //     $oldstudents = OldStudents::all();
-        //     $oldStudentsConnectionError = false;
-        // } catch (\Exception $e) {
-        //     $oldstudents = collect();
-        //     $oldStudentsConnectionError = true;
-        // }
-        // $newoldStudents = OldStudentfromNew::all();
-        // $clgAdmissions = ClgAdmission::paginate(15);
-        $oldstudents = collect();
-        $oldStudentsConnectionError = true;
-        $newoldStudents = collect();
-        $clgAdmissions = collect();
+        try {
+            $oldstudents = OldStudents::all();
+            $oldStudentsConnectionError = false;
+        } catch (\Exception $e) {
+            $oldstudents = collect();
+            $oldStudentsConnectionError = true;
+        }
+        $newoldStudents = OldStudentfromNew::all();
+        $clgAdmissions = ClgAdmission::paginate(15);
         $signdata = AddSign::all();
         $institutestudents = InstituteStudentPersonalDetails::all();
-        // $instituteOldStudents = OldStudentfromInstituteNew::all();
-        $instituteOldStudents = collect();
+        $instituteOldStudents = OldStudentfromInstituteNew::all();
         $submittedEnrollments = MarksheetSubmit::pluck(
             "enrollment_no",
         )->toArray();
@@ -3421,70 +3408,62 @@ class AdminController extends Controller
 
     public function FetchClgAdmissions(Request $request)
     {
-        // OLD STUDENT SECTION DISABLED — table `clg_admission` not in production DB yet.
-        // $perPage = $request->get('per_page', 15);
-        // $admissions = ClgAdmission::orderBy('id', 'desc')->paginate($perPage);
-        return response()->json(['data' => [], 'total' => 0]);
+        $perPage = $request->get('per_page', 15);
+        $admissions = ClgAdmission::orderBy('id', 'desc')->paginate($perPage);
+        return response()->json($admissions);
     }
 
     public function FetchOldDepartments(Request $request)
     {
-        // OLD STUDENT SECTION DISABLED — table `clg_department_old` not in production DB yet.
-        // $perPage = $request->get('per_page', 20);
-        // $departments = ClgDepartmentOld::where('deleted', 0)
-        //     ->orderBy('id', 'desc')
-        //     ->paginate($perPage);
-        return response()->json(['data' => [], 'total' => 0]);
+        $perPage = $request->get('per_page', 20);
+        $departments = ClgDepartmentOld::where('deleted', 0)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+        return response()->json($departments);
     }
 
     public function FetchOldCourses(Request $request)
     {
-        // OLD STUDENT SECTION DISABLED — table `clg_skill_development` not in production DB yet.
-        // $perPage = $request->get('per_page', 20);
-        // $courses = ClgSkillDevelopment::where('deleted', 0)
-        //     ->orderBy('id', 'desc')
-        //     ->paginate($perPage);
-        return response()->json(['data' => [], 'total' => 0]);
+        $perPage = $request->get('per_page', 20);
+        $courses = ClgSkillDevelopment::where('deleted', 0)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+        return response()->json($courses);
     }
 
     public function FetchOldSubjects(Request $request)
     {
-        // OLD STUDENT SECTION DISABLED — table `clg_subject_old` not in production DB yet.
-        // $perPage = $request->get('per_page', 20);
-        // $subjects = ClgSubjectOld::where('deleted', 0)
-        //     ->orderBy('id', 'desc')
-        //     ->paginate($perPage);
-        return response()->json(['data' => [], 'total' => 0]);
+        $perPage = $request->get('per_page', 20);
+        $subjects = ClgSubjectOld::where('deleted', 0)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+        return response()->json($subjects);
     }
 
     public function FetchClgCertificates(Request $request)
     {
-        // OLD STUDENT SECTION DISABLED — table `clg_certificate` not in production DB yet.
-        // $perPage = $request->get('per_page', 15);
-        // $certificates = ClgCertificate::where('deleted', 0)
-        //     ->orderBy('id', 'desc')
-        //     ->paginate($perPage);
-        return response()->json(['data' => [], 'total' => 0]);
+        $perPage = $request->get('per_page', 15);
+        $certificates = ClgCertificate::where('deleted', 0)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+        return response()->json($certificates);
     }
 
     public function FetchClgAdmissionOld(Request $request)
     {
-        // OLD STUDENT SECTION DISABLED — table `clg_admission_old` not in production DB yet.
-        // $perPage = $request->get('per_page', 15);
-        // $admissions = ClgAdmissionOld::whereNotNull('enrollment_number')
-        //     ->where('enrollment_number', '!=', '')
-        //     ->where('deleted', 0)
-        //     ->orderBy('id', 'desc')
-        //     ->paginate($perPage);
-        return response()->json(['data' => [], 'total' => 0]);
+        $perPage = $request->get('per_page', 15);
+        $admissions = ClgAdmissionOld::whereNotNull('enrollment_number')
+            ->where('enrollment_number', '!=', '')
+            ->where('deleted', 0)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+        return response()->json($admissions);
     }
 
     public function RahscCertificate($id)
     {
-        // OLD STUDENT SECTION DISABLED — table `clg_certificate` not in production DB yet.
-        // $studentData = ClgCertificate::where('id', $id)->where('deleted', 0)->firstOrFail();
-        // return view("admindashboard.rahsc-certificate", compact("studentData"));
-        abort(404);
+        $studentData = ClgCertificate::where('id', $id)->where('deleted', 0)->firstOrFail();
+        return view("admindashboard.rahsc-certificate", compact("studentData"));
     }
 
     private function generateStrongPassword($length = 8)

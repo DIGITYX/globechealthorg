@@ -167,21 +167,15 @@
 
 
 
-                    {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet.
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-site-old-student-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-site-old-students-view" type="button" role="tab" aria-controls="v-pills-old-site-old-students-view" aria-selected="false">old site old student view</button>
-                    --}}
 
 
 
-                    {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet.
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-admission-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-admisiion-view" type="button" role="tab" aria-controls="v-pills-old-students-admisiion-view" aria-selected="false">old students admission</button>
-                    --}}
 
 
 
-                    {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet.
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-marks-entry-table-view" type="button" role="tab" aria-controls="v-pills-old-students-marks-entry-table-view" aria-selected="false">old students marks entry</button>
-                    --}}
 
 
 
@@ -460,7 +454,6 @@
 
 
 
-                                                {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet.
                                                 <div class="text-center">
 
 
@@ -474,7 +467,6 @@
 
 
                                                 </div>
-                                                --}}
 
 
 
@@ -3012,7 +3004,7 @@
                             </div>
                         </div>
                     </div>
-                    {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet. Start of commented panes.
+
                     <div class="tab-pane fade" id="v-pills-old-site-old-students-view" role="tabpanel" aria-labelledby="v-pills-old-site-old-student-tab" tabindex="0">
 
 
@@ -3181,7 +3173,7 @@
 
 
 
-                    {{-- End of OLD STUDENT SECTION DISABLED panes. --}}
+
                     <div class="tab-pane fade" id="v-pills-passout-students-view" role="tabpanel" aria-labelledby="v-pills-passout-students-tab" tabindex="0">
 
 

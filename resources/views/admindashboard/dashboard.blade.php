@@ -69,7 +69,6 @@
                                         </div>
                                     </a>
                                 </li>
-                                {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet.
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="old-students-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
@@ -81,7 +80,6 @@
                                         </div>
                                     </a>
                                 </li>
-                                --}}
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="passout-students-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
@@ -1778,7 +1776,6 @@
                                     <x-add-sign :sign-data="$signdata" />
                                     <x-online-all-download :online-applications="$onlineApplications" :submisson-marks="$submittedEnrollments" />
                                     <x-online-marks-entry :onlinemarksentry-applications="$onlineApplications" />
-                                    {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet.
                                     <x-old-student-view :old-studentsview="$oldstudents" :clg-admissions="$clgAdmissions" />
                                     <x-old-student-addmission :department-view="$allDepartments" :institute-view="$institutesdata" />
                                     <x-new-old-students-view :newold-studentsview="$newoldStudents" />
@@ -1794,7 +1791,6 @@
                                     <div class="nav-old-subjects-view" style="display:none;">
                                         <x-old-subjects-view />
                                     </div>
-                                    --}}
                                     {{-- Institute Admission: Pending --}}
                                     <div class="nav-institute-admission-pending-view h-100">
                                         <div class="card border-0 bg-light shadow w-100">
@@ -1920,11 +1916,9 @@
 
                                     <x-admin-institute-marksentry :institute-students="$institutestudents" />
                                     <x-institute-all-download :institute-students="$institutestudents" />
-                                    {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet.
                                     <x-old-student-admission-view :new-oldstudents="$instituteOldStudents" />
                                     <x-nav-institute-old-student-date-entry :new-oldstudents="$instituteOldStudents" />
                                     <x-nav-institute-old-student-all-download :new-oldstudents="$instituteOldStudents" />
-                                    --}}
 
                                     {{-- Center Fee: Add --}}
                                     <div class="nav-institute-center-fee-add-view">

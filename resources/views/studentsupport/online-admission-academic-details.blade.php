@@ -87,24 +87,48 @@
         </div>
         <div class="qualification-block diploma-block row mb-2" style="display:none;">
             <div class="col-md-4">
-                <label class="form-label text-capitalize main-font fze small">Diploma board / council / university</label>
+                <label class="form-label text-capitalize main-font fze small" id="diploma-board-label">Diploma board / council / university</label>
                 <input type="text" class="form-control shadow-none fze main-font" id="diploma-board" name="diploma-board" value="{{ old('diploma-board') }}" placeholder="Enter board / university">
                 @error('diploma-board')
                 <span class="text-danger">{{ $message }}</span>
                 @enderror
             </div>
             <div class="col-md-4">
-                <label class="form-label text-capitalize main-font fze small">Diploma Percentage (%)</label>
+                <label class="form-label text-capitalize main-font fze small" id="diploma-percentage-label">Diploma Percentage (%)</label>
                 <input type="number" step="0.01" min="0" max="100" class="form-control shadow-none fze main-font" id="diploma-percentage" name="diploma-percentage" value="{{ old('diploma-percentage') }}" placeholder="Enter %">
                 @error('diploma-percentage')
                 <span class="text-danger">{{ $message }}</span>
                 @enderror
             </div>
             <div class="col-md-4">
-                <label class="form-label text-capitalize main-font fze small">Diploma Document (Marksheet/Certificate)</label>
+                <label class="form-label text-capitalize main-font fze small" id="diploma-document-label">Diploma Document (Marksheet/Certificate)</label>
                 <input type="file" accept=".pdf" class="form-control main-font fze shadow-none" id="diploma-document" name="diploma-document">
                 <small class="text-muted fze main-font small">Allowed: PDF | Max: 300KB</small>
                 @error('diploma-document')
+                <span class="text-danger">{{ $message }}</span>
+                @enderror
+            </div>
+        </div>
+        <div class="qualification-block master-block row mb-2" style="display:none;">
+            <div class="col-md-4">
+                <label class="form-label text-capitalize main-font fze small">Master board / council / university</label>
+                <input type="text" class="form-control shadow-none fze main-font" id="master-board" name="master-board" value="{{ old('master-board') }}" placeholder="Enter board / university">
+                @error('master-board')
+                <span class="text-danger">{{ $message }}</span>
+                @enderror
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-capitalize main-font fze small">Master Percentage (%)</label>
+                <input type="number" step="0.01" min="0" max="100" class="form-control shadow-none fze main-font" id="master-percentage" name="master-percentage" value="{{ old('master-percentage') }}" placeholder="Enter %">
+                @error('master-percentage')
+                <span class="text-danger">{{ $message }}</span>
+                @enderror
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-capitalize main-font fze small">Master Document (Marksheet/Certificate)</label>
+                <input type="file" accept=".pdf" class="form-control main-font fze shadow-none" id="master-document" name="master-document">
+                <small class="text-muted fze main-font small">Allowed: PDF | Max: 300KB</small>
+                @error('master-document')
                 <span class="text-danger">{{ $message }}</span>
                 @enderror
             </div>
@@ -154,14 +178,29 @@
                 var $tenth = $('.tenth-block');
                 var $twelfth = $('.twelfth-block');
                 var $diploma = $('.diploma-block');
+                var $master = $('.master-block');
 
                 $tenth.hide().find('input').prop('required', false);
                 $twelfth.hide().find('input').prop('required', false);
                 $diploma.hide().find('input').prop('required', false);
+                $master.hide().find('input').prop('required', false);
 
                 if (level >= 1) $tenth.show().find('input').prop('required', true);
-                if (level === 2 || level === 3) $twelfth.show().find('input').prop('required', true);
-                if (level >= 3) $diploma.show().find('input').prop('required', true);
+                if (level === 2 || level === 3 || level === 5) $twelfth.show().find('input').prop('required', true);
+
+                // Level 3 → Diploma / Graduate, Level 4 → Diploma, Level 5 → Graduation + Master
+                if (level === 5) {
+                    $('#diploma-board-label').text('Graduation board / council / university');
+                    $('#diploma-percentage-label').text('Graduation Percentage (%)');
+                    $('#diploma-document-label').text('Graduation Document (Marksheet/Certificate)');
+                    $diploma.show().find('input').prop('required', true);
+                    $master.show().find('input').prop('required', true);
+                } else if (level >= 3) {
+                    $('#diploma-board-label').text(level === 3 ? 'Diploma / Graduate board / council / university' : 'Diploma board / council / university');
+                    $('#diploma-percentage-label').text(level === 3 ? 'Diploma / Graduate Percentage (%)' : 'Diploma Percentage (%)');
+                    $('#diploma-document-label').text(level === 3 ? 'Diploma / Graduate Document (Marksheet/Certificate)' : 'Diploma Document (Marksheet/Certificate)');
+                    $diploma.show().find('input').prop('required', true);
+                }
 
                 validateAcademicEligibility();
             }

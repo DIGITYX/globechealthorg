@@ -69,6 +69,7 @@
                                         </div>
                                     </a>
                                 </li>
+                                {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet.
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="old-students-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
@@ -80,6 +81,7 @@
                                         </div>
                                     </a>
                                 </li>
+                                --}}
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="passout-students-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
@@ -825,6 +827,14 @@
                                                         <label for="admin-info-linkedin" class="form-label fze main-font font-500"><i class="bi bi-linkedin me-1"></i>LinkedIn</label>
                                                         <input type="url" class="form-control shadow-none fze main-font" id="admin-info-linkedin" name="linkedin" placeholder="https://linkedin.com/...">
                                                     </div>
+                                                    <div class="col-md-3">
+                                                        <label for="admin-info-youtube" class="form-label fze main-font font-500"><i class="bi bi-youtube me-1"></i>YouTube</label>
+                                                        <input type="url" class="form-control shadow-none fze main-font" id="admin-info-youtube" name="youtube" placeholder="https://youtube.com/...">
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <label for="admin-info-thread" class="form-label fze main-font font-500"><i class="bi bi-threads me-1"></i>Threads</label>
+                                                        <input type="url" class="form-control shadow-none fze main-font" id="admin-info-thread" name="thread" placeholder="https://threads.net/...">
+                                                    </div>
                                                 </div>
                                                 <button type="submit" class="btn web-btn-2 px-3 py-2 fze mt-3"><i class="bi bi-save me-2"></i>Save Admin Info</button>
                                             </form>
@@ -1246,7 +1256,7 @@
                                                                                 </div>
                                                                                 <div class="card border-top-0 professional-course-form mb-3" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
                                                                                     <div class="card-body">
-                                                                                        <h6 class="fze fw-bold mb-3">Diploma / Professional Details</h6>
+                                                                                        <h6 class="fze fw-bold mb-3" id="admin-professional-heading">Diploma / Professional Details</h6>
                                                                                         <div class="row mb-2">
                                                                                             <div class="col-md-6 pe-1">
                                                                                                 <label for="applicant-class-professionalinstitution" class="form-label fze main-font text-capitalize">College/Institution</label>
@@ -1271,6 +1281,37 @@
                                                                                             <div class="col-md-12">
                                                                                                 <label for="applicant-class-professionalsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
                                                                                                 <input accept=".pdf, .jpg, .jpeg, .png" type="file" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="card border-top-0 master-course-form mb-3" style="border-top-left-radius: 0px; border-top-right-radius: 0px; display:none;">
+                                                                                    <div class="card-body">
+                                                                                        <h6 class="fze fw-bold mb-3">Master Details</h6>
+                                                                                        <div class="row mb-2">
+                                                                                            <div class="col-md-6 pe-1">
+                                                                                                <label for="applicant-class-masterinstitution" class="form-label fze main-font text-capitalize">College/Institution</label>
+                                                                                                <input type="text" class="form-control shadow-none" id="applicant-class-masterinstitution" name="applicant-class-masterinstitution">
+                                                                                            </div>
+                                                                                            <div class="col-md-6 ps-1">
+                                                                                                <label for="applicant-class-masterboard" class="form-label fze main-font text-capitalize">University/Board/Council</label>
+                                                                                                <input type="text" class="form-control shadow-none" id="applicant-class-masterboard" name="applicant-class-masterboard">
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="row mb-2">
+                                                                                            <div class="col-md-6 pe-1">
+                                                                                                <label for="applicant-class-masterfullmarks" class="form-label fze main-font text-capitalize">Full Marks</label>
+                                                                                                <input type="text" class="form-control shadow-none" id="applicant-class-masterfullmarks" name="applicant-class-masterfullmarks">
+                                                                                            </div>
+                                                                                            <div class="col-md-6 ps-1">
+                                                                                                <label for="applicant-class-mastermarksobtained" class="form-label fze main-font text-capitalize">Marks Obtained</label>
+                                                                                                <input type="text" class="form-control shadow-none" id="applicant-class-mastermarksobtained" name="applicant-class-mastermarksobtained">
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="row mb-2">
+                                                                                            <div class="col-md-12">
+                                                                                                <label for="applicant-class-mastersupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
+                                                                                                <input accept=".pdf, .jpg, .jpeg, .png" type="file" class="form-control shadow-none" id="applicant-class-mastersupporteddocument" name="applicant-class-mastersupporteddocument">
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
@@ -1694,14 +1735,14 @@
                                     <x-department-add :department-view="$allDepartments" />
                                     <x-add-eligibility />
                                     <x-view-eligibility />
-                                    <x-add-syllabus :department-view="$allDepartments" />
+                                    <x-add-syllabus :department-view="$visibleDepartments" />
                                     <x-datesheet :department-view="$allDepartments" />
                                     <x-exam-held :department-view="$allDepartments" />
-                                    <x-institute-add :institute-view="$institutesdata" />
+                                    <x-institute-add :institute-view="$institutesdata" :affiliation-entities-by-field="$affiliationEntitiesByField" />
                                     <x-institute-view-table :institute-view="$institutesdata" />
-                                    <x-institute-edit-modal />
+                                    <x-institute-edit-modal :affiliation-entities-by-field="$affiliationEntitiesByField" />
                                     <x-view-course :department-view="$allDepartments" />
-                                    <x-view-syllabus :view-syllabuses="$allSyllabuses" />
+                                    <x-view-syllabus :view-syllabuses="$allSyllabuses" :departments="$allDepartments" />
                                     <x-marksentry-certificategenerate :admin-students="$adminStudents" />
                                     <x-admin-all-download :admin-students="$adminStudents" />
                                     <x-wallet-overview />
@@ -1737,12 +1778,13 @@
                                     <x-add-sign :sign-data="$signdata" />
                                     <x-online-all-download :online-applications="$onlineApplications" :submisson-marks="$submittedEnrollments" />
                                     <x-online-marks-entry :onlinemarksentry-applications="$onlineApplications" />
+                                    {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet.
                                     <x-old-student-view :old-studentsview="$oldstudents" :clg-admissions="$clgAdmissions" />
                                     <x-old-student-addmission :department-view="$allDepartments" :institute-view="$institutesdata" />
                                     <x-new-old-students-view :newold-studentsview="$newoldStudents" />
                                     <x-new-old-students-marks-entry :newold-studentsview="$newoldStudents" />
                                     <x-new-old-students-all-download :newold-studentsview="$newoldStudents" />
-                                    {{-- Old Department / Course / Subject views --}}
+                                    <!-- Old Department / Course / Subject views -->
                                     <div class="nav-old-departments-view" style="display:none;">
                                         <x-old-departments-view />
                                     </div>
@@ -1752,6 +1794,7 @@
                                     <div class="nav-old-subjects-view" style="display:none;">
                                         <x-old-subjects-view />
                                     </div>
+                                    --}}
                                     {{-- Institute Admission: Pending --}}
                                     <div class="nav-institute-admission-pending-view h-100">
                                         <div class="card border-0 bg-light shadow w-100">
@@ -1877,9 +1920,11 @@
 
                                     <x-admin-institute-marksentry :institute-students="$institutestudents" />
                                     <x-institute-all-download :institute-students="$institutestudents" />
+                                    {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet.
                                     <x-old-student-admission-view :new-oldstudents="$instituteOldStudents" />
                                     <x-nav-institute-old-student-date-entry :new-oldstudents="$instituteOldStudents" />
                                     <x-nav-institute-old-student-all-download :new-oldstudents="$instituteOldStudents" />
+                                    --}}
 
                                     {{-- Center Fee: Add --}}
                                     <div class="nav-institute-center-fee-add-view">
@@ -1894,7 +1939,8 @@
                                                             <label class="form-label fze main-font text-capitalize">select department</label>
                                                             <select class="form-select shadow-none fze main-font" id="cf-add-department">
                                                                 <option value="">-- Select Department --</option>
-                                                                @foreach($allDepartments as $dept)
+                                                                {{-- Only departments visible to institutes appear here --}}
+                                                                @foreach($visibleDepartments as $dept)
                                                                     <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
                                                                 @endforeach
                                                             </select>
@@ -1923,6 +1969,7 @@
                                                                 <tbody id="cf-add-tbody"></tbody>
                                                             </table>
                                                         </div>
+                                                        <div id="cf-add-pagination"></div>
                                                     </div>
                                                     <div id="cf-add-empty" class="text-center text-muted fze py-4" style="display:none;">
                                                         <i class="bi bi-info-circle me-2"></i>No courses found for this department.
@@ -1945,7 +1992,8 @@
                                                             <label class="form-label fze main-font text-capitalize">filter by department</label>
                                                             <select class="form-select shadow-none fze main-font" id="cf-view-department">
                                                                 <option value="">-- Select Department --</option>
-                                                                @foreach($allDepartments as $dept)
+                                                                {{-- Only departments visible to institutes appear here --}}
+                                                                @foreach($visibleDepartments as $dept)
                                                                     <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
                                                                 @endforeach
                                                             </select>
@@ -1969,9 +2017,78 @@
                                                                 <tbody id="cf-view-tbody"></tbody>
                                                             </table>
                                                         </div>
+                                                        <div id="cf-view-pagination"></div>
                                                     </div>
                                                     <div id="cf-view-empty" class="text-center text-muted fze py-4" style="display:none;">
-                                                        <i class="bi bi-info-circle me-2"></i>No center fee records found for this department.
+                                                        <i class="bi bi-info-circle me-2"></i>No courses found for this department.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Institute Affiliation Options (master entities) --}}
+                                    <div class="nav-institute-affiliation-view">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-patch-check me-2"></i>add affiliation option</h5>
+                                                </div>
+                                                <div class="card-body">
+                                                    <p class="fze main-font text-muted small mb-3">
+                                                        These options appear as checkboxes in the <strong>Add Institute</strong> / <strong>Edit Institute</strong>
+                                                        form (Affiliation Details section) and on the affiliation certificate. Add 3-4 values per field.
+                                                    </p>
+                                                    <form id="institute-affiliation-form" class="row g-3">
+                                                        @csrf
+                                                        <div class="col-md-4">
+                                                            <label class="form-label fze main-font text-capitalize">field <span class="text-danger">*</span></label>
+                                                            <select class="form-select shadow-none fze main-font" id="affiliation-field" name="field_type" required>
+                                                                <option value="">-- Select Field --</option>
+                                                                @foreach(\App\Models\AffiliationEntity::FIELD_TYPES as $fType => $fLabel)
+                                                                    <option value="{{ $fType }}">{{ $fLabel }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label fze main-font text-capitalize">option value <span class="text-danger">*</span></label>
+                                                            <input type="text" class="form-control shadow-none fze main-font" id="affiliation-value" name="value" placeholder="e.g. Permanent, State, Diploma" required>
+                                                        </div>
+                                                        <div class="col-md-2 d-flex align-items-end">
+                                                            <button type="submit" class="btn web-btn-2 fze px-4 py-2 w-100" id="affiliation-save-btn">
+                                                                <i class="bi bi-plus-lg me-2"></i>Add
+                                                            </button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+
+                                            <div class="card border-0 shadow-sm">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-table me-2"></i>affiliation options list</h5>
+                                                    <button class="btn btn-sm fze" style="background-color:#7a0202; color:white;" id="affiliation-refresh-btn">
+                                                        <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                                                    </button>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">Sr. No.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Field</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Option Value</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="affiliation-list-tbody">
+                                                                <tr>
+                                                                    <td colspan="4" class="text-center text-muted fze py-4">
+                                                                        <i class="bi bi-arrow-clockwise me-2"></i>Loading affiliation options...
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
                                                     </div>
                                                 </div>
                                             </div>
@@ -2178,6 +2295,27 @@
             cursor: pointer;
         }
 
+        /* Nav submenus stay vertically centered on screen no matter where the page is scrolled.
+           Each panel is fixed to the viewport (right of the fixed sidebar) and vertically
+           centered, so it is always visible while scrolling the main content area. */
+        #dashboard .admin-navsubmenu-panel {
+            position: fixed;
+            top: 50%;
+            left: 16.6%;
+            transform: translateY(-50%);
+            z-index: 1050;
+            height: calc(100vh - 60px);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 991.98px) {
+            #dashboard .admin-navsubmenu-panel {
+                left: 10px;
+                width: calc(100vw - 20px) !important;
+            }
+        }
+
         #dashboard .__data::-webkit-scrollbar {
             display: none;
         }
@@ -2224,8 +2362,8 @@
             @endforeach
         };
 
-        $(document).on('change', '#applicant-course-department', function() {
-            var selectedDept = $(this).val();
+        function toggleAdminInstituteField() {
+            var selectedDept = $('#applicant-course-department').val();
             var isVisible = selectedDept ? adminDepartmentVisibility[selectedDept] : true;
             if (selectedDept && !isVisible) {
                 $('#admin-institute-field-container').hide();
@@ -2235,7 +2373,10 @@
                 $('#admin-institute-field-container').show();
                 $('#applicant-centre').prop('required', true);
             }
-        });
+        }
+        $(document).on('change', '#applicant-course-department', toggleAdminInstituteField);
+        // Apply visibility state on initial load too (e.g. after a validation error)
+        toggleAdminInstituteField();
     </script>
     @include('admindashboard.admin-js')
     @endsection
@@ -2374,6 +2515,15 @@
                                             <h6 class="card-title fze mb-2">Diploma / Professional</h6>
                                             <p id="view-class-professional-details" class="mb-2 fze"></p>
                                             <a id="view-class-professional-download" href="#" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-file-earmark-text me-1"></i> View/Download</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6" id="view-master-card" style="display:none;">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title fze mb-2">Master / PG Marksheet</h6>
+                                            <p id="view-master-details" class="mb-2 fze"></p>
+                                            <a id="view-master-download" href="#" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-file-earmark-text me-1"></i> View/Download</a>
                                         </div>
                                     </div>
                                 </div>

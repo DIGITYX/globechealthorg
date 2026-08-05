@@ -624,6 +624,8 @@
             }
 
             $(this).on('change', '#applicant-CD', toggleInstituteField);
+            // Apply visibility state on initial load too (e.g. after a validation error)
+            toggleInstituteField();
             });
         </script>
     @endsection

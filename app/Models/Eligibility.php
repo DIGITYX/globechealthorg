@@ -9,5 +9,5 @@ class Eligibility extends Model
 {
     use HasFactory;
     public $table = 'eligibility';
-    protected $fillable = ['name', 'duration', 'qualification_level'];
+    protected $fillable = ['name', 'qualification_level'];
 }

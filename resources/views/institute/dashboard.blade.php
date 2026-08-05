@@ -167,15 +167,21 @@
 
 
 
+                    {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet.
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-site-old-student-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-site-old-students-view" type="button" role="tab" aria-controls="v-pills-old-site-old-students-view" aria-selected="false">old site old student view</button>
+                    --}}
 
 
 
+                    {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet.
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-admission-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-admisiion-view" type="button" role="tab" aria-controls="v-pills-old-students-admisiion-view" aria-selected="false">old students admission</button>
+                    --}}
 
 
 
+                    {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet.
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-marks-entry-table-view" type="button" role="tab" aria-controls="v-pills-old-students-marks-entry-table-view" aria-selected="false">old students marks entry</button>
+                    --}}
 
 
 
@@ -454,6 +460,7 @@
 
 
 
+                                                {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet.
                                                 <div class="text-center">
 
 
@@ -467,6 +474,7 @@
 
 
                                                 </div>
+                                                --}}
 
 
 
@@ -1922,7 +1930,7 @@
 
 
 
-                                                                            <h6 class="fze fw-bold mb-3">Graduation / Professional Diploma / PG Diploma</h6>
+                                                                            <h6 class="fze fw-bold mb-3" id="inst-professional-heading">Diploma / Professional Details</h6>
 
 
 
@@ -2019,6 +2027,130 @@
 
 
                                                                                     <input type="file" accept=".pdf,.jpg,.jpeg,.png" class="form-control shadow-none" id="applicant-class-professionalsupporteddocument" name="applicant-class-professionalsupporteddocument">
+
+
+
+                                                                                </div>
+
+
+
+                                                                            </div>
+
+
+
+
+
+
+                                                                        </div>
+
+
+
+                                                                    </div>
+                                                                    <div class="card border-0 master-course-form mt-3" style="display:none;">
+
+
+
+                                                                        <div class="card-body p-0">
+
+
+
+                                                                            <h6 class="fze fw-bold mb-3">Master Details</h6>
+
+
+
+                                                                            <div class="row mb-2">
+
+
+
+                                                                                <div class="col-md-6 pe-1">
+
+
+
+                                                                                    <label for="applicant-class-masterinstitution" class="form-label fze main-font text-capitalize">College/Institution</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-masterinstitution" name="applicant-class-masterinstitution">
+
+
+
+                                                                                </div>
+
+
+
+                                                                                <div class="col-md-6 ps-1">
+
+
+
+                                                                                    <label for="applicant-class-masterboard" class="form-label fze main-font text-capitalize">University/Board/Council</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-masterboard" name="applicant-class-masterboard">
+
+
+
+                                                                                </div>
+
+
+
+                                                                            </div>
+
+
+
+                                                                            <div class="row mb-2">
+
+
+
+                                                                                <div class="col-md-6 pe-1">
+
+
+
+                                                                                    <label for="applicant-class-masterfullmarks" class="form-label fze main-font text-capitalize">Full Marks</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-masterfullmarks" name="applicant-class-masterfullmarks">
+
+
+
+                                                                                </div>
+
+
+
+                                                                                <div class="col-md-6 ps-1">
+
+
+
+                                                                                    <label for="applicant-class-mastermarksobtained" class="form-label fze main-font text-capitalize">Marks Obtained</label>
+
+
+
+                                                                                    <input type="text" class="form-control shadow-none" id="applicant-class-mastermarksobtained" name="applicant-class-mastermarksobtained">
+
+
+
+                                                                                </div>
+
+
+
+                                                                            </div>
+
+
+
+                                                                            <div class="row">
+
+
+
+                                                                                <div class="col-md-12">
+
+
+
+                                                                                    <label for="applicant-class-mastersupporteddocument" class="form-label fze main-font text-capitalize">Supported Document</label>
+
+
+
+                                                                                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" class="form-control shadow-none" id="applicant-class-mastersupporteddocument" name="applicant-class-mastersupporteddocument">
 
 
 
@@ -2880,6 +3012,7 @@
                             </div>
                         </div>
                     </div>
+                    {{-- OLD STUDENT SECTION DISABLED (temporary) — legacy old-student tables not in production DB yet. Start of commented panes.
                     <div class="tab-pane fade" id="v-pills-old-site-old-students-view" role="tabpanel" aria-labelledby="v-pills-old-site-old-student-tab" tabindex="0">
 
 
@@ -3048,6 +3181,7 @@
 
 
 
+                    {{-- End of OLD STUDENT SECTION DISABLED panes. --}}
                     <div class="tab-pane fade" id="v-pills-passout-students-view" role="tabpanel" aria-labelledby="v-pills-passout-students-tab" tabindex="0">
 
 
@@ -5209,6 +5343,154 @@
 
 
                                                     </form>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                            <div class="card border-0 shadow mt-4">
+
+
+
+                                                <div class="card-body">
+
+
+
+                                                    <h5 class="fze main-font fw-bold mb-3 text-capitalize" style="color:#7a0202;"><i class="bi bi-patch-check me-2"></i>affiliation details</h5>
+
+
+
+                                                    <div class="row">
+
+
+
+                                                        <div class="col-md-4 mb-3">
+
+
+
+                                                            <label class="form-label fze main-font text-capitalize">affiliation type</label>
+
+
+
+                                                            <p class="fze main-font mb-0">
+
+
+
+                                                                @if(($instituteAffiliations['affiliation_type'] ?? collect())->count())
+
+
+
+                                                                    {{ ($instituteAffiliations['affiliation_type'] ?? collect())->implode(', ') }}
+
+
+
+                                                                @else
+
+
+
+                                                                    <span class="text-muted fze">Not set</span>
+
+
+
+                                                                @endif
+
+
+
+                                                            </p>
+
+
+
+                                                        </div>
+
+
+
+                                                        <div class="col-md-4 mb-3">
+
+
+
+                                                            <label class="form-label fze main-font text-capitalize">scope of affiliation</label>
+
+
+
+                                                            <p class="fze main-font mb-0">
+
+
+
+                                                                @if(($instituteAffiliations['scope_of_affiliation'] ?? collect())->count())
+
+
+
+                                                                    {{ ($instituteAffiliations['scope_of_affiliation'] ?? collect())->implode(', ') }}
+
+
+
+                                                                @else
+
+
+
+                                                                    <span class="text-muted fze">Not set</span>
+
+
+
+                                                                @endif
+
+
+
+                                                            </p>
+
+
+
+                                                        </div>
+
+
+
+                                                        <div class="col-md-4 mb-3">
+
+
+
+                                                            <label class="form-label fze main-font text-capitalize">level of courses</label>
+
+
+
+                                                            <p class="fze main-font mb-0">
+
+
+
+                                                                @if(($instituteAffiliations['level_of_courses'] ?? collect())->count())
+
+
+
+                                                                    {{ ($instituteAffiliations['level_of_courses'] ?? collect())->implode(', ') }}
+
+
+
+                                                                @else
+
+
+
+                                                                    <span class="text-muted fze">Not set</span>
+
+
+
+                                                                @endif
+
+
+
+                                                            </p>
+
+
+
+                                                        </div>
+
+
+
+                                                    </div>
 
 
 

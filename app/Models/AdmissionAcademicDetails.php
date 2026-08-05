@@ -12,6 +12,7 @@ class AdmissionAcademicDetails extends Model
     protected $fillable = [
         'application_no', 'last_qualification', 'class_tenth', 'class_tenth_percentage', 'class_tenth_board_council',
         'class_twelveth', 'class_twelveth_percentage', 'class_twelveth_board_council', 'diploma', 'diploma_percentage', 'diploma_board_council',
+        'master', 'master_percentage', 'master_board_council',
     ];
 
     public function onlineApplication()

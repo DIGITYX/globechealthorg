@@ -11,12 +11,14 @@
             font-size: 9px;
             color: #2d2d2d;
             line-height: 1.5;
-            position: relative;
         }
 
         /* ── Watermark ── */
+        /* position: fixed (NOT absolute) — an absolutely-positioned watermark on a
+           position:relative body makes Dompdf push content to page 2, leaving a
+           blank first page (and hiding the header logo). Matches datesheet-pdf. */
         .watermark {
-            position: absolute;
+            position: fixed;
             top: 180px;
             left: 120px;
             opacity: 0.15;
@@ -271,17 +273,22 @@
                     });
                 @endphp
                 @foreach($groupedBySemester as $semester => $subjects)
+                    @php
+                        // Subjects listed in creation order — first created on top
+                        $subjects = $subjects->sortBy('id')->values();
+                    @endphp
                     <div class="semester-block">
                         <div class="semester-label">{{ $semester }}</div>
                         <table>
                             <thead>
                                 <tr>
                                     <th style="width:4%;">#</th>
-                                    <th style="width:34%;">Subject</th>
-                                    <th style="width:15%;">Th. Marks</th>
-                                    <th style="width:15%;">Th. Hrs</th>
-                                    <th style="width:16%;">Pr. Marks</th>
-                                    <th style="width:16%;">Pr. Hrs</th>
+                                    <th style="width:30%;">Subject</th>
+                                    <th style="width:12%;">Subject Code</th>
+                                    <th style="width:13%;">Th. Marks</th>
+                                    <th style="width:13%;">Th. Hrs</th>
+                                    <th style="width:14%;">Pr. Marks</th>
+                                    <th style="width:14%;">Pr. Hrs</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -289,6 +296,7 @@
                                 <tr>
                                     <td>{{ $index + 1 }}</td>
                                     <td class="col-subject">{{ $subj->subject_name }}</td>
+                                    <td>{{ $subj->subject_code ?: '—' }}</td>
                                     <td class="col-marks">{{ $subj->theory_max_marks }}</td>
                                     <td>{{ $subj->theory_max_hours }}</td>
                                     <td class="col-marks">{{ $subj->practical_max_marks }}</td>
@@ -302,7 +310,7 @@
                         @foreach($subjects as $subj)
                             @if($subj->topic && trim(strip_tags($subj->topic)))
                             <div class="topic-section">
-                                <div class="topic-subject-label">{{ $subj->subject_name }} — Topic / Syllabus Content</div>
+                                <div class="topic-subject-label">{{ $subj->subject_name }}@if($subj->subject_code) ({{ $subj->subject_code }})@endif — Topic / Syllabus Content</div>
                                 <div class="topic-content">
                                     {!! $subj->topic !!}
                                 </div>
@@ -325,6 +333,7 @@
         @if($single)
             <div class="meta-bar">
                 <strong>Subject:</strong> {{ $single->subject_name }} &nbsp;|&nbsp;
+                <strong>Subject Code:</strong> {{ $single->subject_code ?: '—' }} &nbsp;|&nbsp;
                 <strong>Semester:</strong> {{ $single->semester ?: $single->year ?: 'General' }} &nbsp;|&nbsp;
                 <strong>Theory:</strong> {{ $single->theory_max_marks }} marks / {{ $single->theory_max_hours }} hrs &nbsp;|&nbsp;
                 <strong>Practical:</strong> {{ $single->practical_max_marks }} marks / {{ $single->practical_max_hours }} hrs

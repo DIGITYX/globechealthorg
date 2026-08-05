@@ -97,21 +97,43 @@ class AdminController extends Controller
     {
         $onlineApplications = OnlineApplication::with("academicDetails")->get();
         $allDepartments = CreateDepartment::all();
-        $institutesdata = AddInstitute::all();
+        // Only departments ticked as visible to institutes appear in the add-syllabus dropdown
+        $visibleDepartments = CreateDepartment::where('is_visible', true)->get();
+        $institutesdata = AddInstitute::with('affiliations')->get();
         $adminStudents = StudentPersonalDetails::all();
         $allSyllabuses = Syllabus::all();
-        try {
-            $oldstudents = OldStudents::all();
-            $oldStudentsConnectionError = false;
-        } catch (\Exception $e) {
-            $oldstudents = collect();
-            $oldStudentsConnectionError = true;
-        }
-        $newoldStudents = OldStudentfromNew::all();
-        $clgAdmissions = ClgAdmission::paginate(15);
+        // Master affiliation option lists grouped by field (for the add/edit institute form checkboxes)
+        $affiliationEntities = \App\Models\AffiliationEntity::orderBy('id')->get();
+        $affiliationEntitiesByField = [
+            'affiliation_type' => $affiliationEntities->where('field_type', 'affiliation_type')->values(),
+            'scope_of_affiliation' => $affiliationEntities->where('field_type', 'scope_of_affiliation')->values(),
+            'level_of_courses' => $affiliationEntities->where('field_type', 'level_of_courses')->values(),
+        ];
+        // ──────────────────────────────────────────────────────────────────
+        // OLD STUDENT SECTION DISABLED (temporary)
+        // The legacy "old student" DB tables (clg_admission_old, clg_certificate,
+        // clg_department_old, clg_subject_old, clg_skill_development, clg_admission,
+        // oldstudents_fromnew, oldstudents_fromnew_institute) are NOT present in the
+        // production database yet. Querying them crashes the app, so the whole old
+        // student section has been commented out until those tables exist.
+        // ──────────────────────────────────────────────────────────────────
+        // try {
+        //     $oldstudents = OldStudents::all();
+        //     $oldStudentsConnectionError = false;
+        // } catch (\Exception $e) {
+        //     $oldstudents = collect();
+        //     $oldStudentsConnectionError = true;
+        // }
+        // $newoldStudents = OldStudentfromNew::all();
+        // $clgAdmissions = ClgAdmission::paginate(15);
+        $oldstudents = collect();
+        $oldStudentsConnectionError = true;
+        $newoldStudents = collect();
+        $clgAdmissions = collect();
         $signdata = AddSign::all();
         $institutestudents = InstituteStudentPersonalDetails::all();
-        $instituteOldStudents = OldStudentfromInstituteNew::all();
+        // $instituteOldStudents = OldStudentfromInstituteNew::all();
+        $instituteOldStudents = collect();
         $submittedEnrollments = MarksheetSubmit::pluck(
             "enrollment_no",
         )->toArray();
@@ -139,9 +161,11 @@ class AdminController extends Controller
             compact(
                 "onlineApplications",
                 "allDepartments",
+                "visibleDepartments",
                 "institutesdata",
                 "adminStudents",
                 "allSyllabuses",
+                "affiliationEntitiesByField",
                 "oldstudents",
                 "oldStudentsConnectionError",
                 "newoldStudents",
@@ -1423,6 +1447,8 @@ class AdminController extends Controller
             "twitter" => "nullable|url",
             "instagram" => "nullable|url",
             "linkedin" => "nullable|url",
+            "youtube" => "nullable|url",
+            "thread" => "nullable|url",
         ]);
 
         $adminInfo = \App\Models\AdminInfo::first();
@@ -1439,6 +1465,8 @@ class AdminController extends Controller
         $adminInfo->twitter = $request->twitter;
         $adminInfo->instagram = $request->instagram;
         $adminInfo->linkedin = $request->linkedin;
+        $adminInfo->youtube = $request->youtube;
+        $adminInfo->thread = $request->thread;
         $adminInfo->save();
 
         return response()->json([
@@ -1985,20 +2013,31 @@ class AdminController extends Controller
 
         studentacademicdetails::create($matchData);
 
-        // If professional/PG fields are present in the request, also save PG details
+        // If professional/PG or master fields are present in the request, also save PG details
         // Note: PG fields are not in the validation rules, so use $request->input() instead of $getData[]
-        if ($request->filled("applicant-class-professionalinstitution")) {
+        if ($request->filled("applicant-class-professionalinstitution") || $request->filled("applicant-class-masterinstitution")) {
             $pgMatchData = [
                 "professionalinstitution" => $request->input("applicant-class-professionalinstitution"),
                 "professionalboard" => $request->input("applicant-class-professionalboard"),
                 "professionalfullmarks" => $request->input("applicant-class-professionalfullmarks"),
                 "professionalmarksobtained" => $request->input("applicant-class-professionalmarksobtained"),
                 "student_enrollment_no_two" => $getData["student_enrollment_no_one"],
+                // Master block (Level 5 - Graduation + Master)
+                "masterinstitution" => $request->input("applicant-class-masterinstitution"),
+                "masterboard" => $request->input("applicant-class-masterboard"),
+                "masterfullmarks" => $request->input("applicant-class-masterfullmarks"),
+                "mastermarksobtained" => $request->input("applicant-class-mastermarksobtained"),
             ];
 
             if ($request->hasFile("applicant-class-professionalsupporteddocument")) {
                 $pgMatchData["professionalsupporteddocument"] = $request
                     ->file("applicant-class-professionalsupporteddocument")
+                    ->store("studentdetails", "public");
+            }
+
+            if ($request->hasFile("applicant-class-mastersupporteddocument")) {
+                $pgMatchData["mastersupporteddocument"] = $request
+                    ->file("applicant-class-mastersupporteddocument")
                     ->store("studentdetails", "public");
             }
 
@@ -2236,6 +2275,15 @@ class AdminController extends Controller
         $instituteName = $status->applicant_institute ?? $status->institute_name ?? null;
         $courseName = $status->online_applicant_chcourse ?? $status->applicant_course ?? null;
 
+        // Departments not ticked/visible to institutes have no institute assigned,
+        // so the enrollment number must stay blank when the admin approves.
+        $departmentName = $status->online_applicant_cd ?? $status->applicant_course_department ?? null;
+        $departmentVisible = true;
+        if ($departmentName) {
+            $dept = \App\Models\CreateDepartment::where('academic_department_name', $departmentName)->first();
+            $departmentVisible = $dept ? (bool) $dept->is_visible : true;
+        }
+
         $institute = $instituteName ? AddInstitute::where('institute_name', $instituteName)->first() : null;
         $courseFees = $courseName ? CreateCourse::where('academic_course_name', $courseName)->value('academic_total_fees') : 0;
         $courseFees = $courseFees ? (float) $courseFees : 0;
@@ -2253,7 +2301,9 @@ class AdminController extends Controller
         }
 
         try {
-                if (!$status->applicant_enrollment_no && !$status->online_applicant_enrollment_no) {
+                // Only auto-generate an enrollment number when the department is
+                // assigned (visible) to an institute; otherwise keep it blank.
+                if ($departmentVisible && !$status->applicant_enrollment_no && !$status->online_applicant_enrollment_no) {
                     $status->online_applicant_enrollment_no = "G" . rand(100000000, 999999999);
                 }
             DB::transaction(function () use ($status, $institute, $courseFees, $walletService, $request) {
@@ -2372,15 +2422,36 @@ class AdminController extends Controller
         ]);
     }
 
+    /**
+     * Trim course name / short name inputs so trailing or leading
+     * whitespace cannot bypass the uniqueness checks.
+     */
+    private function trimCourseFields(Request $request): void
+    {
+        foreach ([
+            "academic-course-name",
+            "academic-course-short-name",
+            "course-name",
+            "short-name",
+        ] as $field) {
+            if ($request->has($field) && is_string($request->input($field))) {
+                $request->merge([$field => trim($request->input($field))]);
+            }
+        }
+    }
+
     public function AddCourse(Request $request)
     {
+        $this->trimCourseFields($request);
+
         $request->validate(
             [
                 "choose-course" => "required",
-                "academic-course-name" => "required",
-                "academic-course-short-name" => "required",
+                "academic-course-name" => "required|unique:create_courses,academic_course_name",
+                "academic-course-short-name" => "required|unique:create_courses,academic_course_short_name",
                 "choose-eligibility" => "required",
                 "choose-duration" => "required",
+                "course-hours" => "nullable|numeric|min:1",
                 "choose-sem-or-year" => "required",
                 "choose-sem-or-year-count" => "required",
                 "academic-admission-fees" => "required",
@@ -2391,10 +2462,15 @@ class AdminController extends Controller
             [
                 "choose-course.required" => "Please select course.",
                 "academic-course-name.required" => "Please enter course name.",
+                "academic-course-name.unique" => "This course name already exists. Please use a different course name.",
                 "academic-course-short-name.required" =>
                     "Please enter course short name.",
+                "academic-course-short-name.unique" =>
+                    "This course short name already exists. Please use a different short name.",
                 "choose-eligibility.required" => "Please select eligibility.",
                 "choose-duration.required" => "Please select duration.",
+                "course-hours.numeric" => "Duration hours should be a number.",
+                "course-hours.min" => "Duration hours should be at least 1.",
                 "choose-sem-or-year.required" => "Please select semester/year.",
                 "choose-sem-or-year-count.required" =>
                     "Please select semester/year count.",
@@ -2416,6 +2492,7 @@ class AdminController extends Controller
                 $request["academic-course-short-name"],
             "choose_eligibility" => $request["choose-eligibility"],
             "choose_duration" => $request["choose-duration"],
+            "course_hours" => $request["course-hours"] ?? null,
             "choose_sem_or_year" => $request["choose-sem-or-year"],
             "choose_sem_or_year_count" => $request["choose-sem-or-year-count"],
             "academic_admission_fees" => $request["academic-admission-fees"],
@@ -2431,7 +2508,26 @@ class AdminController extends Controller
             "employment_sectors" => $request["employment_sectors"],
         ];
 
-        $result = CreateCourse::create($matchData);
+        try {
+            $result = CreateCourse::create($matchData);
+        } catch (\Illuminate\Database\QueryException $e) {
+            // ER_DUP_ENTRY — duplicate course name/short name slipped past
+            // validation (e.g. concurrent submissions); surface a friendly message.
+            if (isset($e->errorInfo[1]) && $e->errorInfo[1] == 1062) {
+                return response()->json([
+                    "status" => 422,
+                    "message" => "This course name or short name already exists. Please use different values.",
+                ], 422);
+            }
+
+            Log::error("Course creation error: " . $e->getMessage());
+
+            return response()->json([
+                "status" => 500,
+                "message" => "An unexpected error occurred while adding the course.",
+            ], 500);
+        }
+
         if ($result) {
             return response()->json([
                 "status" => 200,
@@ -2574,8 +2670,7 @@ class AdminController extends Controller
     {
         $validated = $request->validate([
             'name'     => 'required|string|unique:eligibility,name',
-            'duration' => 'nullable|string',
-            'qualification_level' => 'required|integer|in:1,2,3,4',
+            'qualification_level' => 'required|integer|in:1,2,3,4,5',
         ]);
 
         \App\Models\Eligibility::create($validated);
@@ -2600,14 +2695,12 @@ class AdminController extends Controller
         $validated = $request->validate([
             'id'       => 'required|integer|exists:eligibility,id',
             'name'     => 'required|string|unique:eligibility,name,' . $request->id,
-            'duration' => 'nullable|string',
-            'qualification_level' => 'required|integer|in:1,2,3,4',
+            'qualification_level' => 'required|integer|in:1,2,3,4,5',
         ]);
 
         $eligibility = \App\Models\Eligibility::findOrFail($validated['id']);
         $eligibility->update([
             'name'     => $validated['name'],
-            'duration' => $validated['duration'] ?? null,
             'qualification_level' => $validated['qualification_level'],
         ]);
 
@@ -2716,6 +2809,41 @@ class AdminController extends Controller
 
         $count = count($validated["syllabus-subject-name"]);
 
+        // ── Course hours validation: total theory + practical hours must exactly equal the course duration hours ──
+        $course = CreateCourse::where("academic_course_name", $request->input("choose-syllabus-course"))->first();
+        $courseHoursRaw = $course?->course_hours;
+        $courseHours = ($courseHoursRaw !== null && $courseHoursRaw !== '' && is_numeric($courseHoursRaw))
+            ? (int) $courseHoursRaw
+            : null;
+
+        if ($courseHours !== null) {
+            $theoryHours = $validated["syllabus-theory-max-hours"] ?? [];
+            $practicalHours = $validated["syllabus-practical-max-hours"] ?? [];
+            $totalHours = 0;
+            for ($i = 0; $i < $count; $i++) {
+                $t = trim((string) ($theoryHours[$i] ?? ''));
+                $p = trim((string) ($practicalHours[$i] ?? ''));
+                $subjectName = $validated["syllabus-subject-name"][$i] ?? '';
+                if ($t !== '' && !is_numeric($t)) {
+                    return response()->json([
+                        "errors" => ["syllabus-theory-max-hours" => ["Theory hours for subject '{$subjectName}' must be numeric to match the course duration."]],
+                    ], 422);
+                }
+                if ($p !== '' && !is_numeric($p)) {
+                    return response()->json([
+                        "errors" => ["syllabus-practical-max-hours" => ["Practical hours for subject '{$subjectName}' must be numeric to match the course duration."]],
+                    ], 422);
+                }
+                $totalHours += (int) $t + (int) $p;
+            }
+            if ($totalHours !== $courseHours) {
+                return response()->json([
+                    "errors" => ["syllabus-theory-max-hours" => ["Total theory + practical hours ({$totalHours}) must exactly equal the course duration ({$courseHours} hours)."]],
+                ], 422);
+            }
+        }
+
+        // Save subjects in the order they were entered (first entered = lowest id = shown on top)
         for ($i = 0; $i < $count; $i++) {
             Syllabus::create([
                 "department" => $validated["choose-syllabus-department"],
@@ -2749,7 +2877,8 @@ class AdminController extends Controller
         if ($request->course) {
             $query->where('course', $request->course);
         }
-        $data = $query->get();
+        // Subjects listed in creation order — first created on top
+        $data = $query->orderBy('id')->get();
         if ($data->isEmpty()) {
             return response()->json(['status' => 404, 'message' => 'No syllabus found for this department.']);
         }
@@ -2790,7 +2919,7 @@ class AdminController extends Controller
         $syllabuses = Syllabus::where('department', $department)
             ->where('course', $course)
             ->orderBy('semester')
-            ->orderBy('subject_name')
+            ->orderBy('id')
             ->get();
 
         if ($syllabuses->isEmpty()) {
@@ -2807,6 +2936,7 @@ class AdminController extends Controller
             'subject' => null,
             'logoBase64' => $logoBase64,
         ]);
+        $pdf->setPaper('A4', 'portrait');
 
         $filename = 'syllabus-' . str_replace(['/', ' '], '-', $course) . '.pdf';
         return $pdf->stream($filename);
@@ -3232,6 +3362,13 @@ class AdminController extends Controller
             }
         }
 
+        // Ensure the student record is resolved (needed to derive the qualification level)
+        if (!isset($student)) {
+            $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)
+                ->orWhere('application_no', $enrollmentNo)
+                ->first();
+        }
+
         // Fetch professional/PG details (same fallback logic)
         $pgDetails = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $enrollmentNo)
             ->first();
@@ -3240,9 +3377,24 @@ class AdminController extends Controller
                 ->first();
         }
 
+        // Qualification level of the student's last qualification. Prefer the
+        // actual qualification selected during the online application (stored in
+        // admission_academicdetails); fall back to the course eligibility
+        // requirement when nothing is stored (e.g. admin-created students).
+        $applicationNo = $student && $student->application_no ? $student->application_no : $enrollmentNo;
+        $storedQualification = \App\Models\AdmissionAcademicDetails::where('application_no', $applicationNo)->value('last_qualification');
+        $lastQualification = $storedQualification
+            ? $storedQualification
+            : ($student && $student->course ? $student->course->choose_eligibility : null);
+        $level = $lastQualification
+            ? (int) (\App\Models\Eligibility::where('name', $lastQualification)->value('qualification_level') ?? 0)
+            : 0;
+
         return response()->json([
             'status' => 200,
             'academic' => [
+                'last_qualification' => $lastQualification,
+                'level' => $level,
                 'class_ten_school' => $academic ? $academic->class_ten_school_institution : null,
                 'class_ten_board' => $academic ? $academic->class_ten_board_council : null,
                 'class_ten_marks' => $academic ? ($academic->class_ten_marks_obtained . '/' . $academic->class_ten_full_maks) : null,
@@ -3255,68 +3407,80 @@ class AdminController extends Controller
                 'class_professional_board' => $pgDetails ? $pgDetails->professionalboard : null,
                 'class_professional_marks' => $pgDetails ? ($pgDetails->professionalmarksobtained . '/' . $pgDetails->professionalfullmarks) : null,
                 'class_professional_doc' => $pgDetails ? $pgDetails->professionalsupporteddocument : null,
+                'master_institution' => $pgDetails ? $pgDetails->masterinstitution : null,
+                'master_board' => $pgDetails ? $pgDetails->masterboard : null,
+                'master_marks' => $pgDetails ? ($pgDetails->mastermarksobtained . '/' . $pgDetails->masterfullmarks) : null,
+                'master_doc' => $pgDetails ? $pgDetails->mastersupporteddocument : null,
             ]
         ]);
     }
 
     public function FetchClgAdmissions(Request $request)
     {
-        $perPage = $request->get('per_page', 15);
-        $admissions = ClgAdmission::orderBy('id', 'desc')->paginate($perPage);
-        return response()->json($admissions);
+        // OLD STUDENT SECTION DISABLED — table `clg_admission` not in production DB yet.
+        // $perPage = $request->get('per_page', 15);
+        // $admissions = ClgAdmission::orderBy('id', 'desc')->paginate($perPage);
+        return response()->json(['data' => [], 'total' => 0]);
     }
 
     public function FetchOldDepartments(Request $request)
     {
-        $perPage = $request->get('per_page', 20);
-        $departments = ClgDepartmentOld::where('deleted', 0)
-            ->orderBy('id', 'desc')
-            ->paginate($perPage);
-        return response()->json($departments);
+        // OLD STUDENT SECTION DISABLED — table `clg_department_old` not in production DB yet.
+        // $perPage = $request->get('per_page', 20);
+        // $departments = ClgDepartmentOld::where('deleted', 0)
+        //     ->orderBy('id', 'desc')
+        //     ->paginate($perPage);
+        return response()->json(['data' => [], 'total' => 0]);
     }
 
     public function FetchOldCourses(Request $request)
     {
-        $perPage = $request->get('per_page', 20);
-        $courses = ClgSkillDevelopment::where('deleted', 0)
-            ->orderBy('id', 'desc')
-            ->paginate($perPage);
-        return response()->json($courses);
+        // OLD STUDENT SECTION DISABLED — table `clg_skill_development` not in production DB yet.
+        // $perPage = $request->get('per_page', 20);
+        // $courses = ClgSkillDevelopment::where('deleted', 0)
+        //     ->orderBy('id', 'desc')
+        //     ->paginate($perPage);
+        return response()->json(['data' => [], 'total' => 0]);
     }
 
     public function FetchOldSubjects(Request $request)
     {
-        $perPage = $request->get('per_page', 20);
-        $subjects = ClgSubjectOld::where('deleted', 0)
-            ->orderBy('id', 'desc')
-            ->paginate($perPage);
-        return response()->json($subjects);
+        // OLD STUDENT SECTION DISABLED — table `clg_subject_old` not in production DB yet.
+        // $perPage = $request->get('per_page', 20);
+        // $subjects = ClgSubjectOld::where('deleted', 0)
+        //     ->orderBy('id', 'desc')
+        //     ->paginate($perPage);
+        return response()->json(['data' => [], 'total' => 0]);
     }
 
     public function FetchClgCertificates(Request $request)
     {
-        $perPage = $request->get('per_page', 15);
-        $certificates = ClgCertificate::where('deleted', 0)
-            ->orderBy('id', 'desc')
-            ->paginate($perPage);
-        return response()->json($certificates);
+        // OLD STUDENT SECTION DISABLED — table `clg_certificate` not in production DB yet.
+        // $perPage = $request->get('per_page', 15);
+        // $certificates = ClgCertificate::where('deleted', 0)
+        //     ->orderBy('id', 'desc')
+        //     ->paginate($perPage);
+        return response()->json(['data' => [], 'total' => 0]);
     }
 
     public function FetchClgAdmissionOld(Request $request)
     {
-        $perPage = $request->get('per_page', 15);
-        $admissions = ClgAdmissionOld::whereNotNull('enrollment_number')
-            ->where('enrollment_number', '!=', '')
-            ->where('deleted', 0)
-            ->orderBy('id', 'desc')
-            ->paginate($perPage);
-        return response()->json($admissions);
+        // OLD STUDENT SECTION DISABLED — table `clg_admission_old` not in production DB yet.
+        // $perPage = $request->get('per_page', 15);
+        // $admissions = ClgAdmissionOld::whereNotNull('enrollment_number')
+        //     ->where('enrollment_number', '!=', '')
+        //     ->where('deleted', 0)
+        //     ->orderBy('id', 'desc')
+        //     ->paginate($perPage);
+        return response()->json(['data' => [], 'total' => 0]);
     }
 
     public function RahscCertificate($id)
     {
-        $studentData = ClgCertificate::where('id', $id)->where('deleted', 0)->firstOrFail();
-        return view("admindashboard.rahsc-certificate", compact("studentData"));
+        // OLD STUDENT SECTION DISABLED — table `clg_certificate` not in production DB yet.
+        // $studentData = ClgCertificate::where('id', $id)->where('deleted', 0)->firstOrFail();
+        // return view("admindashboard.rahsc-certificate", compact("studentData"));
+        abort(404);
     }
 
     private function generateStrongPassword($length = 8)
@@ -3446,6 +3610,7 @@ class AdminController extends Controller
 
         $result = AddInstitute::create($matchData);
         if ($result) {
+            $this->syncInstituteAffiliations($result->id, $request);
             return response()->json([
                 "status" => 200,
                 "message" => "Institute added successfully",
@@ -3544,11 +3709,37 @@ class AdminController extends Controller
         }
 
         $institute->update($matchData);
+        $this->syncInstituteAffiliations($id, $request);
 
         return response()->json([
             "status" => 200,
             "message" => "Institute updated successfully",
         ]);
+    }
+
+    /**
+     * Replace an institute's affiliation selections with the ticked checkbox values.
+     */
+    private function syncInstituteAffiliations($instituteId, Request $request)
+    {
+        \App\Models\InstituteAffiliation::where('institute_id', $instituteId)->delete();
+
+        $selections = [
+            'affiliation_type' => $request->input('affiliation_types', []),
+            'scope_of_affiliation' => $request->input('scope_of_affiliations', []),
+            'level_of_courses' => $request->input('levels_of_courses', []),
+        ];
+
+        foreach ($selections as $fieldType => $values) {
+            foreach ((array) $values as $value) {
+                if (trim((string) $value) === '') continue;
+                \App\Models\InstituteAffiliation::create([
+                    'institute_id' => $instituteId,
+                    'field_type' => $fieldType,
+                    'value' => trim((string) $value),
+                ]);
+            }
+        }
     }
 
     public function ToggleInstituteStatus(Request $request)
@@ -3568,6 +3759,7 @@ class AdminController extends Controller
     public function GetInstitute($id)
     {
         $institute = AddInstitute::findOrFail($id);
+        $institute->affiliation_selections = $institute->affiliations->groupBy('field_type')->map->pluck('value')->toArray();
         return response()->json([
             "status" => 200,
             "institute" => $institute
@@ -3636,6 +3828,63 @@ class AdminController extends Controller
         return response()->json(['status' => 200, 'message' => 'Center fee deleted successfully.']);
     }
 
+    // ─── Institute Affiliation Options (master entities) ─────────────────────
+
+    /**
+     * Fetch all master affiliation options.
+     */
+    public function FetchInstituteAffiliations(Request $request)
+    {
+        $entities = \App\Models\AffiliationEntity::orderBy('id')->get();
+
+        return response()->json([
+            'status' => 200,
+            'data' => $entities,
+        ]);
+    }
+
+    /**
+     * Create a new master affiliation option.
+     */
+    public function SaveInstituteAffiliation(Request $request)
+    {
+        $validated = $request->validate([
+            'field_type' => 'required|in:affiliation_type,scope_of_affiliation,level_of_courses',
+            'value' => 'required|string|max:255',
+        ], [
+            'field_type.required' => 'Please select a field.',
+            'field_type.in' => 'Please select a valid field.',
+            'value.required' => 'Please enter an option value.',
+            'value.max' => 'Option value must be at most 255 characters.',
+        ]);
+
+        $entity = \App\Models\AffiliationEntity::create($validated);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Affiliation option added successfully.',
+            'data' => $entity,
+        ]);
+    }
+
+    /**
+     * Delete a master affiliation option.
+     */
+    public function DeleteInstituteAffiliation($id)
+    {
+        $entity = \App\Models\AffiliationEntity::findOrFail($id);
+        $fieldType = $entity->field_type;
+        $value = $entity->value;
+        $entity->delete();
+
+        // Remove the same value from institutes that had it ticked, so certificates stay accurate
+        \App\Models\InstituteAffiliation::where('field_type', $fieldType)
+            ->where('value', $value)
+            ->delete();
+
+        return response()->json(['status' => 200, 'message' => 'Affiliation option deleted successfully.']);
+    }
+
     // ─────────────────────────────────────────────────────────────────────────
 
     public function fetchByDepartmentwiseCourse(Request $request)
@@ -3651,11 +3900,31 @@ class AdminController extends Controller
 
         $page = $request->input('page', 1);
         $perPage = 15;
+        $search = trim((string) $request->input('search', ''));
+        $fetchAll = $request->boolean('all');
 
-        $data = CreateCourse::where(
-            "department",
-            $validated["department"],
-        )->paginate($perPage, ['*'], 'page', $page);
+        $query = CreateCourse::where("department", $validated["department"]);
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where("academic_course_name", "like", "%{$search}%")
+                    ->orWhere("academic_course_short_name", "like", "%{$search}%")
+                    ->orWhere("choose_eligibility", "like", "%{$search}%");
+            });
+        }
+
+        // Return every course for the department (used by dropdowns that need
+        // the complete list, e.g. Occupied/Seat Management).
+        if ($fetchAll) {
+            $courses = $query->orderBy('academic_course_name')->get();
+            return response()->json([
+                "status" => $courses->isEmpty() ? 404 : 200,
+                "data" => $courses,
+                "total" => $courses->count(),
+            ]);
+        }
+
+        $data = $query->paginate($perPage, ['*'], 'page', $page);
 
         if ($data->isEmpty()) {
             return response()->json([
@@ -3718,14 +3987,17 @@ class AdminController extends Controller
 
     public function UpdateAcademicCourse(Request $request)
     {
+        $this->trimCourseFields($request);
+
         $validated = $request->validate(
             [
                 "id" => "required|integer",
                 "department-name" => "required|string",
-                "course-name" => "required|string",
-                "short-name" => "required|string",
+                "course-name" => "required|string|unique:create_courses,academic_course_name," . $request->id,
+                "short-name" => "required|string|unique:create_courses,academic_course_short_name," . $request->id,
                 "choose-eligibility" => "required|string",
                 "choose-duration" => "required|string",
+                "course-hours" => "nullable|numeric|min:1",
                 "choose-sem-or-year" => "required|string",
                 "choose-sem-or-year-count" => "required|string",
                 "academic-admission-fees" => "required|numeric",
@@ -3741,8 +4013,12 @@ class AdminController extends Controller
                     "Please enter valid department name",
                 "course-name.required" => "Please enter course name",
                 "course-name.string" => "Please enter valid course name",
+                "course-name.unique" =>
+                    "This course name already exists. Please use a different course name.",
                 "short-name.required" => "Please enter short name",
                 "short-name.string" => "Please enter valid short name",
+                "short-name.unique" =>
+                    "This course short name already exists. Please use a different short name.",
                 "choose-eligibility.required" =>
                     "Please enter choose eligibility",
                 "choose-eligibility.string" =>
@@ -3750,6 +4026,8 @@ class AdminController extends Controller
                 "choose-duration.required" => "Please enter choose duration",
                 "choose-duration.string" =>
                     "Please enter valid choose duration",
+                "course-hours.numeric" => "Duration hours should be a number.",
+                "course-hours.min" => "Duration hours should be at least 1.",
                 "choose-sem-or-year.required" =>
                     "Please enter choose sem or year",
                 "choose-sem-or-year.string" =>
@@ -3786,6 +4064,7 @@ class AdminController extends Controller
                 "academic_course_short_name" => $validated["short-name"],
                 "choose_eligibility" => $validated["choose-eligibility"],
                 "choose_duration" => $validated["choose-duration"],
+                "course_hours" => $validated["course-hours"] ?? null,
                 "choose_sem_or_year" => $validated["choose-sem-or-year"],
                 "choose_sem_or_year_count" =>
                     $validated["choose-sem-or-year-count"],
@@ -7475,10 +7754,14 @@ class AdminController extends Controller
 
             $sign = \App\Models\AddSign::first();
 
+            // Ticked affiliation values grouped by field (shown on the certificate)
+            $affiliationGroups = $institute->affiliations->groupBy('field_type')->map->pluck('value');
+
             $data = [
                 'institute' => $institute,
                 'document' => $document,
                 'sign' => $sign,
+                'affiliationGroups' => $affiliationGroups,
             ];
 
             return view('admindashboard.institute-affiliation-certificate', $data);

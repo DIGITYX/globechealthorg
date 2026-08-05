@@ -257,7 +257,7 @@
 
                         <div class="card border-0 shadow-sm mb-3 edit-professional-course-form">
                             <div class="card-body">
-                                <h6 class="fze fw-bold mb-3">Graduation / Professional Diploma / PG Diploma</h6>
+                                <h6 class="fze fw-bold mb-3" id="inst-edit-professional-heading">Diploma / Professional Details</h6>
                                 <div class="row mb-2">
                                     <div class="col-md-6 pe-1">
                                         <label class="form-label fze main-font text-capitalize">College/Institution</label>
@@ -283,6 +283,39 @@
                                         <label class="form-label fze main-font text-capitalize">Supported Document</label>
                                         <input type="file" accept=".pdf,.jpg,.jpeg,.png" class="form-control shadow-none" id="inst-edit-professional-doc" name="edit-professional-doc">
                                         <small class="text-muted fze" id="inst-edit-current-professional-doc" style="display:none;"></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card border-0 shadow-sm mb-3 edit-master-course-form" style="display:none;">
+                            <div class="card-body">
+                                <h6 class="fze fw-bold mb-3">Master Details</h6>
+                                <div class="row mb-2">
+                                    <div class="col-md-6 pe-1">
+                                        <label class="form-label fze main-font text-capitalize">College/Institution</label>
+                                        <input type="text" class="form-control shadow-none" id="inst-edit-master-institution" name="edit-master-institution">
+                                    </div>
+                                    <div class="col-md-6 ps-1">
+                                        <label class="form-label fze main-font text-capitalize">University/Board/Council</label>
+                                        <input type="text" class="form-control shadow-none" id="inst-edit-master-board" name="edit-master-board">
+                                    </div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="col-md-6 pe-1">
+                                        <label class="form-label fze main-font text-capitalize">Full Marks</label>
+                                        <input type="text" class="form-control shadow-none" id="inst-edit-master-fullmarks" name="edit-master-fullmarks">
+                                    </div>
+                                    <div class="col-md-6 ps-1">
+                                        <label class="form-label fze main-font text-capitalize">Marks Obtained</label>
+                                        <input type="text" class="form-control shadow-none" id="inst-edit-master-marksobtained" name="edit-master-marksobtained">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label class="form-label fze main-font text-capitalize">Supported Document</label>
+                                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" class="form-control shadow-none" id="inst-edit-master-doc" name="edit-master-doc">
+                                        <small class="text-muted fze" id="inst-edit-current-master-doc" style="display:none;"></small>
                                     </div>
                                 </div>
                             </div>

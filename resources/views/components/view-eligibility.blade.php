@@ -7,14 +7,13 @@
                     <tr>
                         <th scope="col" class="text-capitalize main-font fze text-start">sl. no.</th>
                         <th scope="col" class="text-capitalize main-font fze text-center">eligibility name</th>
-                        <th scope="col" class="text-capitalize main-font fze text-center">duration</th>
                         <th scope="col" class="text-capitalize main-font fze text-center">level</th>
                         <th scope="col" class="text-capitalize main-font fze text-center">action</th>
                     </tr>
                 </thead>
                 <tbody id="view-eligibility-table">
                     <tr>
-                        <td colspan="5" class="text-capitalize main-font fze text-center">loading eligibility data...</td>
+                        <td colspan="4" class="text-capitalize main-font fze text-center">loading eligibility data...</td>
                     </tr>
                 </tbody>
             </table>

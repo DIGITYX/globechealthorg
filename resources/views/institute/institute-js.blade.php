@@ -188,6 +188,95 @@
             });
         }
 
+        // ─── Academic marksheet cards based on qualification level ─────────
+        // Shows Class 10 / 12 / Diploma / Master cards according to the level
+        // selected in the student's academic details (derived from course
+        // eligibility). Falls back to doc-based display when no level is known.
+        function renderInstAcademicCards(instAcad) {
+            var level = parseInt(instAcad.level, 10) || 0;
+
+            // No level available → old doc-based behaviour
+            if (!level) {
+                if (instAcad.class_ten_doc) {
+                    $('#inst-view-class-10-details').html('<strong>School:</strong> ' + (instAcad.class_ten_school || '—') + '<br><strong>Board:</strong> ' + (instAcad.class_ten_board || '—') + '<br><strong>Marks:</strong> ' + (instAcad.class_ten_marks || '—'));
+                    $('#inst-view-class-10-download').attr('href', '/storage/' + instAcad.class_ten_doc).show();
+                    $('#inst-view-class-10-card').show();
+                } else {
+                    $('#inst-view-class-10-card').hide();
+                }
+                if (instAcad.class_tw_doc) {
+                    $('#inst-view-class-12-details').html('<strong>School:</strong> ' + (instAcad.class_tw_school || '—') + '<br><strong>Board:</strong> ' + (instAcad.class_tw_board || '—') + '<br><strong>Marks:</strong> ' + (instAcad.class_tw_marks || '—'));
+                    $('#inst-view-class-12-download').attr('href', '/storage/' + instAcad.class_tw_doc).show();
+                    $('#inst-view-class-12-card').show();
+                } else {
+                    $('#inst-view-class-12-card').hide();
+                }
+                if (instAcad.class_professional_doc) {
+                    $('#inst-view-class-professional-details').html('<strong>Institution:</strong> ' + (instAcad.class_professional_institution || '—') + '<br><strong>Board:</strong> ' + (instAcad.class_professional_board || '—') + '<br><strong>Marks:</strong> ' + (instAcad.class_professional_marks || '—'));
+                    $('#inst-view-class-professional-download').attr('href', '/storage/' + instAcad.class_professional_doc).show();
+                    $('#inst-view-class-professional-card').show();
+                } else {
+                    $('#inst-view-class-professional-card').hide();
+                }
+                $('#inst-view-master-card').hide();
+                return;
+            }
+
+            // Level-based display: 10th always, 12th for levels 2/3/5,
+            // Diploma for level >= 3, Master for level 5.
+            var showTwelfth = level === 2 || level === 3 || level === 5;
+            var showDiploma = level >= 3;
+            var showMaster = level === 5;
+
+            $('#inst-view-class-10-card').show();
+            if (instAcad.class_ten_doc) {
+                $('#inst-view-class-10-details').html('<strong>School:</strong> ' + (instAcad.class_ten_school || '—') + '<br><strong>Board:</strong> ' + (instAcad.class_ten_board || '—') + '<br><strong>Marks:</strong> ' + (instAcad.class_ten_marks || '—'));
+                $('#inst-view-class-10-download').attr('href', '/storage/' + instAcad.class_ten_doc).show();
+            } else {
+                $('#inst-view-class-10-details').html('<span class="text-muted">Not provided</span>');
+                $('#inst-view-class-10-download').hide();
+            }
+
+            if (showTwelfth) {
+                $('#inst-view-class-12-card').show();
+                if (instAcad.class_tw_doc) {
+                    $('#inst-view-class-12-details').html('<strong>School:</strong> ' + (instAcad.class_tw_school || '—') + '<br><strong>Board:</strong> ' + (instAcad.class_tw_board || '—') + '<br><strong>Marks:</strong> ' + (instAcad.class_tw_marks || '—'));
+                    $('#inst-view-class-12-download').attr('href', '/storage/' + instAcad.class_tw_doc).show();
+                } else {
+                    $('#inst-view-class-12-details').html('<span class="text-muted">Not provided</span>');
+                    $('#inst-view-class-12-download').hide();
+                }
+            } else {
+                $('#inst-view-class-12-card').hide();
+            }
+
+            if (showDiploma) {
+                $('#inst-view-class-professional-card').show();
+                if (instAcad.class_professional_doc) {
+                    $('#inst-view-class-professional-details').html('<strong>Institution:</strong> ' + (instAcad.class_professional_institution || '—') + '<br><strong>Board:</strong> ' + (instAcad.class_professional_board || '—') + '<br><strong>Marks:</strong> ' + (instAcad.class_professional_marks || '—'));
+                    $('#inst-view-class-professional-download').attr('href', '/storage/' + instAcad.class_professional_doc).show();
+                } else {
+                    $('#inst-view-class-professional-details').html('<span class="text-muted">Not provided</span>');
+                    $('#inst-view-class-professional-download').hide();
+                }
+            } else {
+                $('#inst-view-class-professional-card').hide();
+            }
+
+            if (showMaster) {
+                $('#inst-view-master-card').show();
+                if (instAcad.master_doc) {
+                    $('#inst-view-master-details').html('<strong>Institution:</strong> ' + (instAcad.master_institution || '—') + '<br><strong>Board:</strong> ' + (instAcad.master_board || '—') + '<br><strong>Marks:</strong> ' + (instAcad.master_marks || '—'));
+                    $('#inst-view-master-download').attr('href', '/storage/' + instAcad.master_doc).show();
+                } else {
+                    $('#inst-view-master-details').html('<span class="text-muted">Not provided</span>');
+                    $('#inst-view-master-download').hide();
+                }
+            } else {
+                $('#inst-view-master-card').hide();
+            }
+        }
+
         // ─── View Student Details Modal ────────────────────────────────
         $(document).on('click', '.inst-view-std-btn', function() {
             var btn = $(this);
@@ -272,36 +361,15 @@
                         $('#inst-view-std-no-signature-doc').show();
                     }
 
-                    // Academic details (Class 10/12)
+                    // Academic details (level-based marksheet cards)
                     var instAcademicEnrollment = enrollment;
                     // Reset cards
-                    $('#inst-view-class-10-card, #inst-view-class-12-card, #inst-view-class-professional-card').hide();
+                    $('#inst-view-class-10-card, #inst-view-class-12-card, #inst-view-class-professional-card, #inst-view-master-card').hide();
                     // Fetch academic details
                     if (instAcademicEnrollment) {
                         $.get('{{ route("institute-fetch-academic-details", "") }}/' + instAcademicEnrollment, function(instAcadResp) {
                             if (instAcadResp.status === 200 && instAcadResp.academic) {
-                                var instAcad = instAcadResp.academic;
-                                if (instAcad.class_ten_doc) {
-                                    $('#inst-view-class-10-details').html('<strong>School:</strong> ' + (instAcad.class_ten_school || '—') + '<br><strong>Board:</strong> ' + (instAcad.class_ten_board || '—') + '<br><strong>Marks:</strong> ' + (instAcad.class_ten_marks || '—'));
-                                    $('#inst-view-class-10-download').attr('href', '/storage/' + instAcad.class_ten_doc).show();
-                                    $('#inst-view-class-10-card').show();
-                                } else {
-                                    $('#inst-view-class-10-card').hide();
-                                }
-                                if (instAcad.class_tw_doc) {
-                                    $('#inst-view-class-12-details').html('<strong>School:</strong> ' + (instAcad.class_tw_school || '—') + '<br><strong>Board:</strong> ' + (instAcad.class_tw_board || '—') + '<br><strong>Marks:</strong> ' + (instAcad.class_tw_marks || '—'));
-                                    $('#inst-view-class-12-download').attr('href', '/storage/' + instAcad.class_tw_doc).show();
-                                    $('#inst-view-class-12-card').show();
-                                } else {
-                                    $('#inst-view-class-12-card').hide();
-                                }
-                                if (instAcad.class_professional_doc) {
-                                    $('#inst-view-class-professional-details').html('<strong>Institution:</strong> ' + (instAcad.class_professional_institution || '—') + '<br><strong>Board:</strong> ' + (instAcad.class_professional_board || '—') + '<br><strong>Marks:</strong> ' + (instAcad.class_professional_marks || '—'));
-                                    $('#inst-view-class-professional-download').attr('href', '/storage/' + instAcad.class_professional_doc).show();
-                                    $('#inst-view-class-professional-card').show();
-                                } else {
-                                    $('#inst-view-class-professional-card').hide();
-                                }
+                                renderInstAcademicCards(instAcadResp.academic);
                             } else {
                                 $('#inst-view-class-10-details').text('No academic details found');
                                 $('#inst-view-class-12-details').text('No academic details found');
@@ -310,6 +378,7 @@
                                 $('#inst-view-class-10-download').hide();
                                 $('#inst-view-class-12-download').hide();
                                 $('#inst-view-class-professional-card').hide();
+                                $('#inst-view-master-card').hide();
                             }
                         }).fail(function() {
                             $('#inst-view-class-10-details').text('Failed to load');
@@ -319,6 +388,7 @@
                             $('#inst-view-class-10-download').hide();
                             $('#inst-view-class-12-download').hide();
                             $('#inst-view-class-professional-card').hide();
+                            $('#inst-view-master-card').hide();
                         });
                     } else {
                         $('#inst-view-class-10-details').text('No enrollment/application number');
@@ -328,6 +398,7 @@
                         $('#inst-view-class-10-download').hide();
                         $('#inst-view-class-12-download').hide();
                         $('#inst-view-class-professional-card').hide();
+                        $('#inst-view-master-card').hide();
                     }
 
                     // Edit button - store enrollment for later
@@ -440,6 +511,18 @@
                     $('#inst-edit-current-professional-doc').html('Current: <a href="/storage/' + pgDetails.professionalsupporteddocument + '" target="_blank" class="text-decoration-none"><i class="bi bi-eye me-1"></i>View</a>').show();
                 }
             }
+            // Master block (Level 5 - Graduation + Master)
+            if (pgDetails.masterinstitution || pgDetails.masterboard ||
+                pgDetails.masterfullmarks || pgDetails.mastermarksobtained ||
+                pgDetails.mastersupporteddocument) {
+                $('#inst-edit-master-institution').val(pgDetails.masterinstitution || '');
+                $('#inst-edit-master-board').val(pgDetails.masterboard || '');
+                $('#inst-edit-master-fullmarks').val(pgDetails.masterfullmarks || '');
+                $('#inst-edit-master-marksobtained').val(pgDetails.mastermarksobtained || '');
+                if (pgDetails.mastersupporteddocument) {
+                    $('#inst-edit-current-master-doc').html('Current: <a href="/storage/' + pgDetails.mastersupporteddocument + '" target="_blank" class="text-decoration-none"><i class="bi bi-eye me-1"></i>View</a>').show();
+                }
+            }
         }
 
         // Determine last qualification based on data presence (dynamic from DB)
@@ -449,7 +532,8 @@
             return '';
         }
         if (hasProfessionalData && hasTwelveData) {
-            lastQual = findEligName(3) || findEligName(2);
+            // 10th + 12th + Graduation/Master → Level 5, else Level 3/2
+            lastQual = findEligName(5) || findEligName(3) || findEligName(2);
         } else if (hasProfessionalData) {
             // Has professional/diploma but no 12th → Level 4 (Diploma skip 12th)
             lastQual = findEligName(4) || findEligName(3);
@@ -1357,13 +1441,23 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         const $tenth  = $('.class-tenthdetails-form');
         const $twelve = $('.class-twelvethdetails-form');
         const $diplo  = $('.professional-course-form');
+        const $master = $('.master-course-form');
         $tenth.hide().find('input').prop('required', false);
         $twelve.hide().find('input').prop('required', false);
         $diplo.hide().find('input').prop('required', false);
+        $master.hide().find('input').prop('required', false);
         const lvl = eligibilityLevels[lastQ] || 0;
         if (lvl >= 1) $tenth.show().find('input').prop('required', true);
-        if (lvl === 2 || lvl === 3) $twelve.show().find('input').prop('required', true);
-        if (lvl >= 3) $diplo.show().find('input').prop('required', true);
+        if (lvl === 2 || lvl === 3 || lvl === 5) $twelve.show().find('input').prop('required', true);
+        // Level 3 → Diploma / Graduate, Level 4 → Diploma, Level 5 → Graduation + Master
+        if (lvl === 5) {
+            $('#inst-professional-heading').text('Graduation Details');
+            $diplo.show().find('input').prop('required', true);
+            $master.show().find('input').prop('required', true);
+        } else if (lvl >= 3) {
+            $('#inst-professional-heading').text(lvl === 3 ? 'Diploma / Graduate Details' : 'Diploma / Professional Details');
+            $diplo.show().find('input').prop('required', true);
+        }
     }
 
     function validateInstAcademicEligibility(lastQ, courseEligibility) {
@@ -1384,13 +1478,25 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         const $tenth  = $('.edit-class-tenthdetails-form');
         const $twelve = $('.edit-class-twelvethdetails-form');
         const $diplo  = $('.edit-professional-course-form');
-        $tenth.hide().find('input').prop('required', false);
-        $twelve.hide().find('input').prop('required', false);
-        $diplo.hide().find('input').prop('required', false);
+        const $master = $('.edit-master-course-form');
+        // Document file inputs are excluded from `required` — when editing, a
+        // student already has docs on file, so re-uploading should be optional.
+        $tenth.hide().find('input:not([type="file"])').prop('required', false);
+        $twelve.hide().find('input:not([type="file"])').prop('required', false);
+        $diplo.hide().find('input:not([type="file"])').prop('required', false);
+        $master.hide().find('input:not([type="file"])').prop('required', false);
         const lvl = eligibilityLevels[lastQ] || 0;
-        if (lvl >= 1) $tenth.show().find('input').prop('required', true);
-        if (lvl === 2 || lvl === 3) $twelve.show().find('input').prop('required', true);
-        if (lvl >= 3) $diplo.show().find('input').prop('required', true);
+        if (lvl >= 1) $tenth.show().find('input:not([type="file"])').prop('required', true);
+        if (lvl === 2 || lvl === 3 || lvl === 5) $twelve.show().find('input:not([type="file"])').prop('required', true);
+        // Level 3 → Diploma / Graduate, Level 4 → Diploma, Level 5 → Graduation + Master
+        if (lvl === 5) {
+            $('#inst-edit-professional-heading').text('Graduation Details');
+            $diplo.show().find('input:not([type="file"])').prop('required', true);
+            $master.show().find('input:not([type="file"])').prop('required', true);
+        } else if (lvl >= 3) {
+            $('#inst-edit-professional-heading').text(lvl === 3 ? 'Diploma / Graduate Details' : 'Diploma / Professional Details');
+            $diplo.show().find('input:not([type="file"])').prop('required', true);
+        }
     }
 
     // ── Edit version: validate academic eligibility ────────────────────
@@ -2219,6 +2325,10 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     academicFormData.append('edit-professional-board', $('#inst-edit-professional-board').val());
                     academicFormData.append('edit-professional-fullmarks', $('#inst-edit-professional-fullmarks').val());
                     academicFormData.append('edit-professional-marksobtained', $('#inst-edit-professional-marksobtained').val());
+                    academicFormData.append('edit-master-institution', $('#inst-edit-master-institution').val());
+                    academicFormData.append('edit-master-board', $('#inst-edit-master-board').val());
+                    academicFormData.append('edit-master-fullmarks', $('#inst-edit-master-fullmarks').val());
+                    academicFormData.append('edit-master-marksobtained', $('#inst-edit-master-marksobtained').val());
 
                     // Append file inputs
                     var tenDoc = $('#inst-edit-class-ten-doc')[0].files[0];
@@ -2227,6 +2337,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     if (twelveDoc) academicFormData.append('edit-class-twelve-doc', twelveDoc);
                     var profDoc = $('#inst-edit-professional-doc')[0].files[0];
                     if (profDoc) academicFormData.append('edit-professional-doc', profDoc);
+                    var masterDoc = $('#inst-edit-master-doc')[0].files[0];
+                    if (masterDoc) academicFormData.append('edit-master-doc', masterDoc);
 
                     $.ajax({
                         url: "{{ route('institute-update-student-academic-details') }}",

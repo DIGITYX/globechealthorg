@@ -40,8 +40,17 @@ class PdfImage
             @mkdir($cacheDir, 0775, true);
         }
         $cacheFile = $cacheDir . '/' . md5($absolutePath . '|' . filemtime($absolutePath) . '|' . $maxDim) . '.png';
+
+        // Reuse a valid cached image. A truncated/corrupt cache entry (e.g. written
+        // by a killed or concurrent request) would embed a broken base64 data URI,
+        // which Dompdf can fail to decode — dropping the logo from PDFs. Detect and
+        // discard such entries so they are regenerated below.
         if (is_file($cacheFile)) {
-            return 'data:image/png;base64,' . base64_encode(file_get_contents($cacheFile));
+            $cached = @file_get_contents($cacheFile);
+            if ($cached !== false && @getimagesizefromstring($cached) !== false) {
+                return 'data:image/png;base64,' . base64_encode($cached);
+            }
+            @unlink($cacheFile);
         }
 
         $src = self::loadSource($absolutePath, $info[2]);
@@ -58,12 +67,20 @@ class PdfImage
         imagesavealpha($dst, true);
         imagefill($dst, 0, 0, imagecolorallocatealpha($dst, 0, 0, 0, 127));
         imagecopyresampled($dst, $src, 0, 0, 0, 0, $newWidth, $newHeight, $width, $height);
-        imagepng($dst, $cacheFile, 6);
+
+        // Write to a temp file first, then rename into place, so a concurrent
+        // request can never read a half-written cache entry.
+        $tmp = $cacheFile . '.tmp' . getmypid();
+        imagepng($dst, $tmp, 6);
         imagedestroy($src);
         imagedestroy($dst);
+        if (is_file($tmp)) {
+            @rename($tmp, $cacheFile);
+        }
+        @unlink($tmp); // no-op if rename succeeded; cleans up on failure
 
         return is_file($cacheFile)
-            ? 'data:image/png;base64,' . base64_encode(file_get_contents($cacheFile))
+            ? 'data:image/png;base64,' . base64_encode((string) file_get_contents($cacheFile))
             : 'data:' . $mime . ';base64,' . base64_encode(file_get_contents($absolutePath));
     }
 

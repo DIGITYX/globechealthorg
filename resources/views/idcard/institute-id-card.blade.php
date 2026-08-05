@@ -166,7 +166,7 @@
   }
   .top-ribbon-bar{
     position:absolute;top:0;right:0;
-    width:387px;height:50px;
+    width:330px;height:50px;
     background:linear-gradient(to right,#6b0000,#930000);
     border-bottom-left-radius:50px;
     border-bottom:4px solid #c59b27;
@@ -399,7 +399,7 @@
     z-index:3;
   }
   .footer-left{
-    width:225px;
+    width:282px;
     height:130px;
     position:relative;
     flex-shrink:0;
@@ -409,12 +409,12 @@
   .footer-logos{
     position:absolute;
     bottom:8px;
-    left:0px;
+    left:20px;
     right:8px;
     display:flex;
     align-items:flex-end;
     z-index:5;
-    gap:0px;
+    gap:28px;
   }
   .footer-logos img{
     height:57px;
@@ -422,6 +422,9 @@
     max-width:100%;
     max-height:57px;
     object-fit:contain;
+    background: white;
+    border-radius: 10px;
+    padding: 2px;
   }
   .footer-left-arc{
     position:absolute;bottom:0;left:0;
@@ -437,7 +440,7 @@
     height:80px;
     position:relative;
     z-index:4;
-    margin-left:-55px;
+    margin-left:-17px;
     margin-right:-30px;
   }
   .footer-center-bar{
@@ -450,7 +453,7 @@
     border-left:6px solid #c59b27;
     border-right:6px solid #c59b27;
     display:flex;align-items:center;
-    padding:0 90px;
+    padding:0 40px;
     gap:14px;
   }
   .shield-badge{
@@ -634,7 +637,7 @@ if (!empty($institute_logo)) {
 
     <!-- Contact Area -->
     <div class="contact-area">
-      <div class="top-ribbon-bar"><span class="top-ribbon-label">AFFILIATION CENTRE ID CARD</span></div>
+      <div class="top-ribbon-bar"><span class="top-ribbon-label">Skill CENTRE ID CARD</span></div>
       <div class="contact-table">
         <table>
 @php

@@ -156,6 +156,51 @@
                         </div>
                     </div>
 
+                    <!-- Affiliation Details -->
+                    @php $affiliationGroups = $affiliationEntitiesByField ?? []; @endphp
+                    <div class="card border-0 shadow-sm mb-3">
+                        <div class="card-header" style="background-color: #ffcbc8;">
+                            <h6 class="main-font fze mb-0 text-capitalize"><i class="bi bi-patch-check me-2"></i>Affiliation Details</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label text-capitalize fze main-font d-block">affiliation type</label>
+                                    @forelse(($affiliationGroups['affiliation_type'] ?? collect()) as $entity)
+                                        <div class="form-check">
+                                            <input class="form-check-input shadow-none edit-aff-check" type="checkbox" name="affiliation_types[]" value="{{ $entity->value }}" data-field="affiliation_type" data-value="{{ $entity->value }}" id="edit-aff-type-{{ $entity->id }}">
+                                            <label class="form-check-label fze main-font" for="edit-aff-type-{{ $entity->id }}">{{ $entity->value }}</label>
+                                        </div>
+                                    @empty
+                                        <small class="text-muted fze">No options added. Add them in Institute → affiliation details.</small>
+                                    @endforelse
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label text-capitalize fze main-font d-block">scope of affiliation</label>
+                                    @forelse(($affiliationGroups['scope_of_affiliation'] ?? collect()) as $entity)
+                                        <div class="form-check">
+                                            <input class="form-check-input shadow-none edit-aff-check" type="checkbox" name="scope_of_affiliations[]" value="{{ $entity->value }}" data-field="scope_of_affiliation" data-value="{{ $entity->value }}" id="edit-aff-scope-{{ $entity->id }}">
+                                            <label class="form-check-label fze main-font" for="edit-aff-scope-{{ $entity->id }}">{{ $entity->value }}</label>
+                                        </div>
+                                    @empty
+                                        <small class="text-muted fze">No options added. Add them in Institute → affiliation details.</small>
+                                    @endforelse
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label text-capitalize fze main-font d-block">level of courses</label>
+                                    @forelse(($affiliationGroups['level_of_courses'] ?? collect()) as $entity)
+                                        <div class="form-check">
+                                            <input class="form-check-input shadow-none edit-aff-check" type="checkbox" name="levels_of_courses[]" value="{{ $entity->value }}" data-field="level_of_courses" data-value="{{ $entity->value }}" id="edit-aff-level-{{ $entity->id }}">
+                                            <label class="form-check-label fze main-font" for="edit-aff-level-{{ $entity->id }}">{{ $entity->value }}</label>
+                                        </div>
+                                    @empty
+                                        <small class="text-muted fze">No options added. Add them in Institute → affiliation details.</small>
+                                    @endforelse
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Password Section -->
                     <div class="card border-0 shadow-sm mb-3">
                         <div class="card-header" style="background-color: #ffcbc8;">

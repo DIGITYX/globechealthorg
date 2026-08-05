@@ -31,7 +31,7 @@
                         var dateStr = item.new_until ? item.new_until.split('T')[0] : null;
                         var newUntil = dateStr ? new Date(dateStr.replace(/-/g, '/')) : null;
                         var badge = (newUntil && newUntil >= today)
-                            ? ' <span class="badge bg-danger" style="font-size:0.6rem;">NEW</span>'
+                            ? ' <span class="badge bg-danger" style="font-size:0.6rem;margin-right: 5px;">NEW</span>'
                             : '';
                         return '<li class="font-500 d-inline me-4" style="color: #1B6F1B;">' + badge + item.news_content + '</li>';
                     }).join('');

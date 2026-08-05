@@ -254,6 +254,34 @@
         }
 
         /* loginPannel end */
+
+        /* ── Toast (#liveToast) — project theme color. toastr.min.css is loaded
+           after Bootstrap and its `.toast { background-color:#030303 }` rule
+           overrides Bootstrap's white toast, making it render black. The ID
+           selector below pins the theme maroon background with white text on
+           every page. `!important` is required because the toast markup carries
+           the `.main-font` class whose `color: #7A0202 !important` would
+           otherwise paint maroon text on the maroon background (unreadable). ── */
+        #liveToast {
+            background-color: #7a0202 !important;
+            color: #fff !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        }
+        #liveToast .toast-header {
+            background-color: rgba(255, 255, 255, 0.08) !important;
+            color: #fff !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+        }
+        #liveToast .toast-header .heading-toast,
+        #liveToast .toast-header small {
+            color: #fff !important;
+        }
+        #liveToast .toast-body {
+            color: #fff !important;
+        }
+        #liveToast .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%) !important;
+        }
     </style>
     {{--pagecss--}}
 

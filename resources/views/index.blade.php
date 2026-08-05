@@ -713,7 +713,7 @@
             </style>
 
             <div class="aha-header">
-                <h1 class="aha-main-title">The AHA Edge</h1>
+                <h1 class="aha-main-title">THE GAHSC EDGE</h1>
                 <p class="aha-subtitle">Why We Are The Gold Standard In Allied Health</p>
             </div>
 

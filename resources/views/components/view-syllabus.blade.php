@@ -1,3 +1,5 @@
+@props(['viewSyllabuses' => [], 'departments' => []])
+
 <div class="view-admin-syllabus h-100">
     <div class="card border-0 shadow bg-light w-100 overflow-auto">
         <div class="card-body">
@@ -5,8 +7,11 @@
                 <div class="col-md-4">
                     <select class="form-select shadow-none fze main-font text-capitalize department-choose-for-syllabus-view">
                         <option value="">Select Department</option>
-                        @forelse($viewSyllabuses->pluck('department')->unique()->sort()->values() as $dept)
-                        <option value="{{ $dept }}">{{ $dept }}</option>
+                        {{-- Filter from the real department master list (not the syllabus table,
+                            which can contain stray/test department strings). Departments with no
+                            syllabuses still appear and show "No syllabuses found". --}}
+                        @forelse($departments as $dept)
+                        <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
                         @empty
                         <option value="">No departments found</option>
                         @endforelse
@@ -41,6 +46,8 @@
                     </tr>
                 </tbody>
             </table>
+            {{-- Client-side pagination bar (10 rows/page) — populated by admin-js --}}
+            <div id="syllabus-pagination" class="d-flex justify-content-center align-items-center flex-wrap mt-3"></div>
         </div>
     </div>
 </div>

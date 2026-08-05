@@ -18,6 +18,8 @@ class AdminInfo extends Model
         'twitter',
         'instagram',
         'linkedin',
+        'youtube',
+        'thread',
         'created_at',
         'updated_at',
     ];

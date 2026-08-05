@@ -12,6 +12,8 @@ class StudentAcademicPgDetails extends Model
     protected $fillable = [
         'professionalinstitution', 'professionalboard', 'professionalfullmarks',
         'professionalmarksobtained', 'professionalsupporteddocument', 'student_enrollment_no_two',
+        'masterinstitution', 'masterboard', 'masterfullmarks',
+        'mastermarksobtained', 'mastersupporteddocument',
     ];
 
     public function student()

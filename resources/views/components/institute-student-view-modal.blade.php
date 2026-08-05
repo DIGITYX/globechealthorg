@@ -223,6 +223,15 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="col-md-6" id="inst-view-master-card" style="display:none;">
+                                    <div class="card border-0" style="background-color: #f8f9fa; border-radius: 8px;">
+                                        <div class="card-body py-3">
+                                            <h6 class="card-title fze mb-2" style="color:#7a0202;">Master / PG Marksheet</h6>
+                                            <p id="inst-view-master-details" class="mb-2 fze" style="font-size:0.85rem;">—</p>
+                                            <a id="inst-view-master-download" href="#" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-file-earmark-text me-1"></i> View/Download</a>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
                         </div>

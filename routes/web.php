@@ -502,6 +502,11 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("admin/center-fees", "SaveCenterFee")->name("admin-center-fees-save");
         Route::delete("admin/center-fees/{id}", "DeleteCenterFee")->name("admin-center-fees-delete");
 
+        // Institute Affiliation Management
+        Route::get("admin/institute-affiliations", "FetchInstituteAffiliations")->name("admin-institute-affiliations-fetch");
+        Route::post("admin/institute-affiliations", "SaveInstituteAffiliation")->name("admin-institute-affiliations-save");
+        Route::delete("admin/institute-affiliations/{id}", "DeleteInstituteAffiliation")->name("admin-institute-affiliations-delete");
+
         // Institute Marksheet Approval Flow
         Route::get("admin/institute-admissions", "FetchInstituteAdmissions")->name("admin-institute-admissions");
         Route::get("admin/institute-admissions/months", "FetchApprovedAdmissionMonths")->name("admin-institute-admissions-months");

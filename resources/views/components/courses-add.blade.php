@@ -65,6 +65,10 @@
                 </select>
             </div>
             <div class="col-md-12 mb-2">
+                <label for="course-hours" class="form-label text-capitalize main-font fze">duration (hours) <small class="text-muted">(e.g. 360)</small></label>
+                <input type="text" class="form-control main-font fze shadow-none" id="course-hours" name="course-hours" placeholder="e.g. 360">
+            </div>
+            <div class="col-md-12 mb-2">
                 <label for="academic-admission-fees" class="form-label text-capitalize main-font fze">admission fees</label>
                 <input type="text" class="form-control main-font fze shadow-none" id="academic-admission-fees" name="academic-admission-fees">
             </div>

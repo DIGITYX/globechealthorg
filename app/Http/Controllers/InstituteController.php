@@ -65,6 +65,8 @@ class InstituteController extends Controller
             ->toArray();
         $instituteDepartments = CreateDepartment::whereIn('academic_department_name', $enrolledDepts)->get();
         $instituteStudents = $currentInstitute->instituteStudents;
+        // Affiliation details selected for this institute (grouped by field)
+        $instituteAffiliations = $currentInstitute->affiliations->groupBy('field_type')->map->pluck('value');
         try {
             $oldstudents = $currentInstitute->oldStudents;
         } catch (\Exception $e) {
@@ -154,7 +156,7 @@ class InstituteController extends Controller
             'newoldStudents', 'allSessions', 'oldInstituteDepartments',
             'oldDepartments', 'oldSessions',
             'renewalDaysRemaining', 'isExpired',
-            'pendingMarksheetWarnings'
+            'pendingMarksheetWarnings', 'instituteAffiliations'
         ));
     }
 
@@ -393,6 +395,13 @@ class InstituteController extends Controller
                     ->first();
             }
         }
+
+        // Ensure the student record is resolved (needed to derive the qualification level)
+        if (!isset($student)) {
+            $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)
+                ->orWhere('application_no', $enrollmentNo)
+                ->first();
+        }
         
         // Fetch professional/PG details (same fallback logic)
         $pgDetails = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $enrollmentNo)
@@ -401,10 +410,25 @@ class InstituteController extends Controller
             $pgDetails = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $student->application_no)
                 ->first();
         }
+
+        // Qualification level of the student's last qualification. Prefer the
+        // actual qualification selected during the online application (stored in
+        // admission_academicdetails); fall back to the course eligibility
+        // requirement when nothing is stored (e.g. admin-created students).
+        $applicationNo = $student && $student->application_no ? $student->application_no : $enrollmentNo;
+        $storedQualification = \App\Models\AdmissionAcademicDetails::where('application_no', $applicationNo)->value('last_qualification');
+        $lastQualification = $storedQualification
+            ? $storedQualification
+            : ($student && $student->course ? $student->course->choose_eligibility : null);
+        $level = $lastQualification
+            ? (int) (\App\Models\Eligibility::where('name', $lastQualification)->value('qualification_level') ?? 0)
+            : 0;
         
         return response()->json([
             'status' => 200,
             'academic' => [
+                'last_qualification' => $lastQualification,
+                'level' => $level,
                 'class_ten_school' => $academic ? $academic->class_ten_school_institution : null,
                 'class_ten_board' => $academic ? $academic->class_ten_board_council : null,
                 'class_ten_marks' => $academic ? ($academic->class_ten_marks_obtained . '/' . $academic->class_ten_full_marks) : null,
@@ -417,6 +441,10 @@ class InstituteController extends Controller
                 'class_professional_board' => $pgDetails ? $pgDetails->professionalboard : null,
                 'class_professional_marks' => $pgDetails ? ($pgDetails->professionalmarksobtained . '/' . $pgDetails->professionalfullmarks) : null,
                 'class_professional_doc' => $pgDetails ? $pgDetails->professionalsupporteddocument : null,
+                'master_institution' => $pgDetails ? $pgDetails->masterinstitution : null,
+                'master_board' => $pgDetails ? $pgDetails->masterboard : null,
+                'master_marks' => $pgDetails ? ($pgDetails->mastermarksobtained . '/' . $pgDetails->masterfullmarks) : null,
+                'master_doc' => $pgDetails ? $pgDetails->mastersupporteddocument : null,
             ]
         ]);
     }
@@ -594,17 +622,28 @@ class InstituteController extends Controller
             'professionalboard'           => $request->input('edit-professional-board'),
             'professionalfullmarks'       => $request->input('edit-professional-fullmarks'),
             'professionalmarksobtained'   => $request->input('edit-professional-marksobtained'),
+            // Master block (Level 5 - Graduation + Master)
+            'masterinstitution'           => $request->input('edit-master-institution'),
+            'masterboard'                 => $request->input('edit-master-board'),
+            'masterfullmarks'             => $request->input('edit-master-fullmarks'),
+            'mastermarksobtained'         => $request->input('edit-master-marksobtained'),
         ];
 
         if ($request->hasFile('edit-professional-doc')) {
             $pgData['professionalsupporteddocument'] = $request->file('edit-professional-doc')->store('studentdetails', 'public');
+        }
+        if ($request->hasFile('edit-master-doc')) {
+            $pgData['mastersupporteddocument'] = $request->file('edit-master-doc')->store('studentdetails', 'public');
         }
 
         $existingPg = \App\Models\StudentAcademicPgDetails::where('student_enrollment_no_two', $linkKey)->first();
         // Only save PG if at least one field is filled
         if ($request->filled('edit-professional-institution') || $request->filled('edit-professional-board') ||
             $request->filled('edit-professional-fullmarks') || $request->filled('edit-professional-marksobtained') ||
-            $request->hasFile('edit-professional-doc')) {
+            $request->hasFile('edit-professional-doc') ||
+            $request->filled('edit-master-institution') || $request->filled('edit-master-board') ||
+            $request->filled('edit-master-fullmarks') || $request->filled('edit-master-marksobtained') ||
+            $request->hasFile('edit-master-doc')) {
             if ($existingPg) {
                 $existingPg->update($pgData);
             } else {
@@ -1993,7 +2032,7 @@ class InstituteController extends Controller
             }
         }
 
-        $data = $query->orderBy('department')->orderBy('course')->orderBy('year')->orderBy('semester')->get();
+        $data = $query->orderBy('department')->orderBy('course')->orderBy('year')->orderBy('semester')->orderBy('id')->get();
 
         if ($data->isEmpty()) {
             return response()->json(['status' => 404, 'message' => 'No syllabus found for the selected filters.']);
@@ -2027,12 +2066,13 @@ class InstituteController extends Controller
             }
         }
 
-        $syllabuses = $query->orderBy('year')->orderBy('semester')->orderBy('subject_name')->get();
+        $syllabuses = $query->orderBy('year')->orderBy('semester')->orderBy('id')->get();
 
         $subject = null;
 
-        // Use admin logo for syllabus PDF — downscaled (full size makes Dompdf extremely slow)
-        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo.png'), 400);
+        // Pre-sized logo (logo-pdf.png, 400px) — embedded directly, so it works on a
+        // server without php-gd and needs no runtime downscale/cache. See PdfImage.
+        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo-pdf.png'), 400);
 
         $pdf = Pdf::loadView('institute.syllabus-pdf', compact('syllabuses', 'department', 'course', 'subject', 'logoBase64'));
         $pdf->setPaper('A4', 'portrait');
@@ -2053,8 +2093,9 @@ class InstituteController extends Controller
         $course = $syllabus->course;
         $subject = $syllabus->subject_name;
 
-        // Use admin logo for syllabus PDF — downscaled (full size makes Dompdf extremely slow)
-        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo.png'), 400);
+        // Pre-sized logo (logo-pdf.png, 400px) — embedded directly, so it works on a
+        // server without php-gd and needs no runtime downscale/cache. See PdfImage.
+        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo-pdf.png'), 400);
 
         $pdf = Pdf::loadView('institute.syllabus-pdf', compact('syllabuses', 'department', 'course', 'subject', 'logoBase64'));
         $pdf->setPaper('A4', 'portrait');
@@ -2197,8 +2238,9 @@ class InstituteController extends Controller
         $year       = $request->input('year');
         $semester   = $request->input('semester');
 
-        // Use admin logo for datesheet PDF — downscaled (full size makes Dompdf extremely slow)
-        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo.png'), 400);
+        // Pre-sized logo (logo-pdf.png, 400px) — embedded directly, so it works on a
+        // server without php-gd and needs no runtime downscale/cache. See PdfImage.
+        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo-pdf.png'), 400);
         $appName = config('app.name', 'Global Allied Healthcare Skill Council');
 
         // Load sign & stamp from admin panel — downscaled

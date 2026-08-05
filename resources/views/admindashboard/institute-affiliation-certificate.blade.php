@@ -22,7 +22,7 @@
   .cert {
     position:absolute; top:0; left:0;
     width:1492px; height:1054px;
-    background-image:url('{{ asset("assets/images/afflication.png") }}'); background-size:cover;
+    background-image:url('{{ asset("assets/images/afflication.jpg") }}'); background-size:cover;
     color:#111;
     transform-origin: top left;
     transform: scale(var(--s, 0.7527));
@@ -44,11 +44,11 @@
   }
   .watermark img { width:100%; height:100%; object-fit:contain; }
 
-  .logo-badge { top:89px; left:63px; width:230px; height:230px; border-radius:50%; background:#fff;
+  .logo-badge { top:150px; left:135px; width:230px; height:230px; border-radius:50%; background:#fff;
     border:5px solid #b8860b; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(0,0,0,.15); }
   .logo-badge img { width:253px; height:237px; object-fit:contain; border-radius:50%; }
 
-  .head-center { top:92px; left:300px; width:850px; text-align:center;padding-left:90px }
+  .head-center { top:110px; left:300px; width:850px; text-align:center;padding-left:90px }
   .head-center h1 { font-size:33px; font-weight:800; letter-spacing:.3px; }
   .head-center h2 { font-size:16px; font-weight:600; margin-top:6px; }
   .head-center .reg { font-size:14.5px; font-weight:600; margin-top:14px; line-height:1.5; color:#111; }
@@ -56,7 +56,7 @@
   .head-center .contactline i { margin:0 6px 0 14px; color:#7a0e0e; }
   .head-center .contactline i:first-child { margin-left:0; }
 
-  .head-right { top:180px; right:60px; width:230px; text-align:center; }
+  .head-right { top:180px; right:95px; width:230px; text-align:center; }
   .head-right .meta { font-size:14.5px; font-weight:700; }
   .head-right .meta .lbl { color:#111; }
   .head-right .meta .val { color:#7a0e0e; text-decoration:underline dotted; }
@@ -64,7 +64,7 @@
   .head-right .qr-wrap img { width:130px; height:130px; border:2px solid #7a0e0e; padding:3px; background:#fff; border-radius:6px; }
   .head-right .qr-wrap span { margin-top:6px; font-size:13px; font-weight:700; color:#111; }
 
-  .banner-wrap { top:303px; left:0; width:100%; text-align:center;padding-left:50px }
+  .banner-wrap { top:312px; left:0; width:100%; text-align:center;padding-left:50px }
   .banner {
     display:inline-block; position:relative; background:linear-gradient(#8a1010,#5c0a0a); color:#fff;
     border:3px solid #b8860b; border-radius:26px; padding:14px 60px; box-shadow:0 4px 10px rgba(0,0,0,.25);
@@ -73,27 +73,38 @@
   .banner .flourish { position:absolute; top:50%; transform:translateY(-50%); font-size:22px; color:#e8c15a; }
   .banner .flourish.l { left:16px; } .banner .flourish.r { right:16px; }
 
-  .certify-wrap { top:400px; left:0; width:100%; text-align:center;padding-left:50px }
+  .certify-wrap { top:395px; left:0; width:100%; text-align:center;padding-left:50px }
   .certify-line { font-size:30px; color:#155724; font-family:'Poppins',sans-serif; font-weight:600; font-style:italic; }
-  .recipient-name { font-size:42px; font-weight:800; color:#7a0e0e; margin-top:10px; letter-spacing:.5px; font-family:'Montserrat',sans-serif; }
-  .ornament { margin:12px auto 0; width:380px; height:16px; position:relative; }
+  .recipient-name { font-size:42px; font-weight:800; color:#7a0e0e; margin-top:0px; letter-spacing:.5px; font-family:'Montserrat',sans-serif; }
+  /* Centered like the name, but capped in width so long addresses never touch
+     the certificate border; extra text wraps onto the next line(s). */
+  .recipient-address { font-size:18px; font-weight:600; color:#155724; margin:6px auto 0; font-family:'Montserrat',sans-serif; text-align:center; max-width:970px; }
+  .ornament { margin:8px auto 0; width:380px; height:16px; position:relative; }
   .ornament:before, .ornament:after { content:""; position:absolute; top:50%; width:150px; height:2px; background:#b8860b; }
   .ornament:before { left:0; } .ornament:after { right:0; }
   .ornament .dot { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:9px; height:9px; border-radius:50%; background:#b8860b; }
-  .affil-detail { margin-top:12px; font-size:19px; line-height:1.7; font-family:'Montserrat',sans-serif; }
+  .affil-detail { margin-top:5px; font-size:19px; line-height:1.7; font-family:'Montserrat',sans-serif; }
   .affil-detail strong { color:#7a0e0e; }
 
-  .details { top:700px; left:235px; width:940px; display:grid; grid-template-columns:1fr 1fr; column-gap:60px; font-size:15px; color:#14532d; font-weight:600;padding-left:50px }
-  .details .col p { margin-bottom:9px; white-space: nowrap; }
-  .details .col .lbl { display:inline-block; width:190px; color:#14532d; }
-  .details .col .val { color:#111; font-weight:600; }
+  .details { top:708px; left:235px; width:940px; display:grid; grid-template-columns:1fr 1fr; column-gap:60px; font-size:15px; color:#14532d; font-weight:600;padding-left:50px }
+  .details .col p { margin-bottom:9px; }
+  /* Left-column rows get a line box that reaches the divider (823px) so the value
+     stays on the label's line until it would touch the divider, then wraps below
+     the ':' (aligned to the value start) instead of crossing it. */
+  .details .col:first-child p { width:533px; }
+  /* Right column keeps its original non-wrapping behavior untouched. */
+  .details .col:last-child p { white-space:nowrap; }
+  .details .col .lbl { display:inline-block; width:190px; color:#14532d; vertical-align:top; }
+  /* Dynamic values wrap before the divider: keep label + ':' on the first line,
+     continue the value on the next line(s) indented to the value start (after ':'). */
+  .details .col .val { color:#111; font-weight:600; display:inline-block; max-width:330px; vertical-align:top; }
   .details-divider { top:695px; left:823px; width:1px; height:160px; background:#c9a86a; }
 
-  .barcode-wrap { position:absolute; bottom:90px; left:150px; width:340px; text-align:center; z-index:3; }
+  .barcode-wrap { position:absolute; bottom:125px; left:150px; width:340px; text-align:center; z-index:3; }
   .barcode-wrap img { height:40px; width:100%; }
   .barcode-wrap .barcode-label { font-size:10px; font-weight:600; color:#7a0e0e; margin-bottom:4px; }
 
-  .sig-wrapper { position:absolute; bottom:90px; right:120px; width:260px; text-align:center; z-index:3; }
+  .sig-wrapper { position:absolute; bottom:130px; right:100px; width:260px; text-align:center; z-index:3; }
   .sig-item { padding:0 10px; }
   .sig-stamp-wrap {
     position:relative;
@@ -244,6 +255,9 @@ function printCertificate() {
   <div class="abs certify-wrap">
     <div class="certify-line">This is to Certify that</div>
     <div class="recipient-name">{{ strtoupper($institute->institute_name) }}</div>
+    @if($institute->institute_address)
+    <div class="recipient-address">{{ $institute->institute_address }}</div>
+    @endif
     <div class="ornament"><div class="dot"></div></div>
     <div class="affil-detail">
       is hereby granted affiliation by<br>
@@ -258,13 +272,21 @@ function printCertificate() {
     $validFrom = $institute->institute_date ? \Carbon\Carbon::parse($institute->institute_date)->format('d-m-Y') : '—';
     $validTo = $institute->institute_end_date ? \Carbon\Carbon::parse($institute->institute_end_date)->format('d-m-Y') : '—';
     $certNo = $document->certificate_no ?? 'GAHSC/AF/' . date('Y') . '/' . ($institute->institute_code ?? '000000');
-  @endphp
+    // Ticked affiliation values (fall back to defaults when nothing selected)
+    $affilGroups = $affiliationGroups ?? collect();
+    $affilType = ($affilGroups['affiliation_type'] ?? collect())->implode(' / ');
+    $affilScope = ($affilGroups['scope_of_affiliation'] ?? collect())->implode(' / ');
+    $affilLevel = ($affilGroups['level_of_courses'] ?? collect())->implode(' / ');
+    $affilType = $affilType ?: 'Regular';
+    $affilScope = $affilScope ?: 'Paramedical & Allied Healthcare Courses';
+    $affilLevel = $affilLevel ?: 'Certificate / Diploma / Advanced Diploma';
+    @endphp
   <div class="abs details">
     <div class="col">
       <p><span class="lbl">Centre Code</span> : <span class="val">{{ $institute->institute_code ?? '—' }}</span></p>
-      <p><span class="lbl">Affiliation Type</span> : <span class="val">Regular</span></p>
-      <p><span class="lbl">Scope of Affiliation</span> : <span class="val">Paramedical &amp; Allied Healthcare Courses</span></p>
-      <p><span class="lbl">Level of Courses</span> : <span class="val">Certificate / Diploma / Advanced Diploma</span></p>
+      <p><span class="lbl">Affiliation Type</span> : <span class="val">{{ $affilType }}</span></p>
+      <p><span class="lbl">Scope of Affiliation</span> : <span class="val">{{ $affilScope }}</span></p>
+      <p><span class="lbl">Level of Courses</span> : <span class="val">{{ $affilLevel }}</span></p>
       <p><span class="lbl">Medium of Instruction</span> : <span class="val">English</span></p>
     </div>
     <div class="col">

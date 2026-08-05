@@ -273,10 +273,6 @@
             <input type="text" class="form-control shadow-none fze main-font" id="eligibility-edit-name" name="name">
           </div>
           <div class="mb-3">
-            <label for="eligibility-edit-duration" class="form-label text-capitalize main-font fze">duration <small class="text-muted">(optional)</small></label>
-            <input type="text" class="form-control shadow-none fze main-font" id="eligibility-edit-duration" name="duration" placeholder="e.g. 2 Years">
-          </div>
-          <div class="mb-3">
             <label for="eligibility-edit-level" class="form-label text-capitalize main-font fze">qualification level <small class="text-danger">*</small></label>
             <select class="form-select shadow-none main-font fze" id="eligibility-edit-level" name="qualification_level" required>
               <option value="">Choose Level</option>
@@ -284,6 +280,7 @@
               <option value="2">Level 2 — 10th + 12th</option>
               <option value="3">Level 3 — 10th + 12th + Diploma/Graduate</option>
               <option value="4">Level 4 — 10th + Diploma (skip 12th)</option>
+              <option value="5">Level 5 — 10th + 12th + Graduation + Master</option>
             </select>
             <small class="text-muted fze">Determines which academic fields appear in admission forms.</small>
           </div>
@@ -383,6 +380,10 @@
               <option value="4 Years" class="text-capitalize fze web-font-2">4 Years</option>
               <option value="5 Years" class="text-capitalize fze web-font-2">5 Years</option>
             </select>
+          </div>
+          <div class="mb-3">
+            <label for="course-hours" class="form-label main-font fze text-capitalize">duration (hours) <small class="text-muted">(e.g. 360)</small></label>
+            <input type="text" class="form-control shadow-none text-capitalize main-font fze" id="course-hours" name="course-hours" placeholder="e.g. 360">
           </div>
           <div class="mb-3">
             <label for="choose-sem-or-year" class="form-label main-font fze text-capitalize">choose semester/year</label>

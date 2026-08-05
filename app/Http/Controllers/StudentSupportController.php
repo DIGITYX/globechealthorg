@@ -333,18 +333,27 @@ public function onlineApplication(Request $request)
 
     public function onlineApplicationAcademicdetails(Request $request)
     {
+        // Level of the selected last qualification (DB-driven, supports Level 5)
+        $lastLevel = (int) (\App\Models\Eligibility::where('name', $request->input('last-qualification'))->value('qualification_level') ?? 0);
+        $twelveRequired   = in_array($lastLevel, [2, 3, 5], true);
+        $diplomaRequired  = $lastLevel >= 3;
+        $masterRequired   = $lastLevel === 5;
+
         $request->validate(
             [
                 "last-qualification" => "required",
                 "class-tenth-board" => "required|string|max:255",
                 "class-tenth-percentage" => "required|numeric|min:0|max:100",
                 "class-tenth-document" => "required|max:300",
-                "class-twelveth-board" => "required_if:last-qualification,12th Any Stream,12th (Science),MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS,All medical graduates and professionals|string|max:255",
-                "class-twelveth-percentage" => "nullable|required_if:last-qualification,12th Any Stream,12th (Science),MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS,All medical graduates and professionals|numeric|min:0|max:100",
-                "class-twelveth-document" => "nullable|required_if:last-qualification,12th Any Stream,12th (Science),MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS,All medical graduates and professionals|max:300",
-                "diploma-board" => "required_if:last-qualification,MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS,All medical graduates and professionals|string|max:255",
-                "diploma-percentage" => "nullable|required_if:last-qualification,MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS,All medical graduates and professionals|numeric|min:0|max:100",
-                "diploma-document" => "nullable|required_if:last-qualification,MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS,All medical graduates and professionals|max:300",
+                "class-twelveth-board" => ($twelveRequired ? "required" : "nullable") . "|string|max:255",
+                "class-twelveth-percentage" => ($twelveRequired ? "required" : "nullable") . "|numeric|min:0|max:100",
+                "class-twelveth-document" => ($twelveRequired ? "required" : "nullable") . "|max:300",
+                "diploma-board" => ($diplomaRequired ? "required" : "nullable") . "|string|max:255",
+                "diploma-percentage" => ($diplomaRequired ? "required" : "nullable") . "|numeric|min:0|max:100",
+                "diploma-document" => ($diplomaRequired ? "required" : "nullable") . "|max:300",
+                "master-board" => ($masterRequired ? "required" : "nullable") . "|string|max:255",
+                "master-percentage" => ($masterRequired ? "required" : "nullable") . "|numeric|min:0|max:100",
+                "master-document" => ($masterRequired ? "required" : "nullable") . "|max:300",
             ],
             [
                 "last-qualification.required" =>
@@ -363,9 +372,9 @@ public function onlineApplication(Request $request)
                     "File size should not be greater than 300KB",
                 "class-tenth-document.required" =>
                     "Please upload class 10th document",
-                "class-twelveth-board.required_if" =>
+                "class-twelveth-board.required" =>
                     "Please enter your 12th board / council / university",
-                "class-twelveth-percentage.required_if" =>
+                "class-twelveth-percentage.required" =>
                     "Please enter your 12th percentage",
                 "class-twelveth-percentage.numeric" =>
                     "Percentage should be a number",
@@ -373,24 +382,38 @@ public function onlineApplication(Request $request)
                     "Percentage cannot be less than 0",
                 "class-twelveth-percentage.max" =>
                     "Percentage cannot be more than 100",
-                "class-twelveth-document.required_if" =>
+                "class-twelveth-document.required" =>
                     "Please upload class 12th document",
                 "class-twelveth-document.max" =>
                     "File size should not be greater than 300KB for 12th document",
-                "diploma-board.required_if" =>
-                    "Please enter your diploma board / council / university",
-                "diploma-percentage.required_if" =>
-                    "Please enter your diploma percentage",
+                "diploma-board.required" =>
+                    "Please enter your diploma / graduate board / council / university",
+                "diploma-percentage.required" =>
+                    "Please enter your diploma / graduate percentage",
                 "diploma-percentage.numeric" =>
                     "Percentage should be a number",
                 "diploma-percentage.min" =>
                     "Percentage cannot be less than 0",
                 "diploma-percentage.max" =>
                     "Percentage cannot be more than 100",
-                "diploma-document.required_if" =>
-                    "Please upload diploma document",
+                "diploma-document.required" =>
+                    "Please upload diploma / graduate document",
                 "diploma-document.max" =>
                     "File size should not be greater than 300KB for diploma document",
+                "master-board.required" =>
+                    "Please enter your master board / council / university",
+                "master-percentage.required" =>
+                    "Please enter your master percentage",
+                "master-percentage.numeric" =>
+                    "Percentage should be a number",
+                "master-percentage.min" =>
+                    "Percentage cannot be less than 0",
+                "master-percentage.max" =>
+                    "Percentage cannot be more than 100",
+                "master-document.required" =>
+                    "Please upload master document",
+                "master-document.max" =>
+                    "File size should not be greater than 300KB for master document",
             ],
         );
 
@@ -412,13 +435,18 @@ public function onlineApplication(Request $request)
         $course = \App\Models\CreateCourse::where('academic_course_name', $onlineApplication->online_applicant_chcourse)->first();
 
         if ($course && $course->choose_eligibility) {
-            $qualificationHierarchy = [
-                '10th Pass Or Equivalent' => 1,
-                '12th Any Stream' => 2,
-                '12th (Science)' => 2,
-                'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS' => 3,
-                'All medical graduates and professionals' => 3,
-            ];
+            // DB-configured levels (incl. any Level 5 added via the admin panel)
+            // override the legacy defaults below for the same eligibility name.
+            $qualificationHierarchy = array_merge(
+                [
+                    '10th Pass Or Equivalent' => 1,
+                    '12th Any Stream' => 2,
+                    '12th (Science)' => 2,
+                    'MBBS / MD / DM / MS / MCh / DNB / BAMS / BUMS / BHMS / BNYS' => 3,
+                    'All medical graduates and professionals' => 3,
+                ],
+                \App\Models\Eligibility::pluck('qualification_level', 'name')->toArray()
+            );
 
             $studentQualification = $request->input('last-qualification');
             $requiredEligibility = $course->choose_eligibility;
@@ -442,6 +470,8 @@ public function onlineApplication(Request $request)
             "class_twelveth_percentage" => $request->input("class-twelveth-percentage"),
             "diploma_board_council" => $request->input("diploma-board"),
             "diploma_percentage" => $request->input("diploma-percentage"),
+            "master_board_council" => $request->input("master-board"),
+            "master_percentage" => $request->input("master-percentage"),
         ];
 
         if ($request->hasFile("class-tenth-document")) {
@@ -457,6 +487,11 @@ public function onlineApplication(Request $request)
         if ($request->hasFile("diploma-document")) {
             $matchData["diploma"] = $request
                 ->file("diploma-document")
+                ->store("studentdetails", "public");
+        }
+        if ($request->hasFile("master-document")) {
+            $matchData["master"] = $request
+                ->file("master-document")
                 ->store("studentdetails", "public");
         }
 

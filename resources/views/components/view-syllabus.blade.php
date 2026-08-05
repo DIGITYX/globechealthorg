@@ -46,6 +46,8 @@
                     </tr>
                 </tbody>
             </table>
+            {{-- Client-side pagination bar (10 rows/page) — populated by admin-js --}}
+            <div id="syllabus-pagination" class="d-flex justify-content-center align-items-center flex-wrap mt-3"></div>
         </div>
     </div>
 </div>

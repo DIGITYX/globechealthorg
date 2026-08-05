@@ -107,9 +107,13 @@
         }
 
         /* ── Course block ── */
+        /* NOTE: no page-break-inside:avoid here. A course block holds the title,
+           every semester table and all topic content, so it is routinely taller
+           than a page. "avoid" on an over-tall block makes Dompdf shove the whole
+           block onto page 2 — leaving a near-empty first page (just the header).
+           Break freely across pages; smaller units (.topic-section) still avoid. */
         .course-block {
             margin-bottom: 16px;
-            page-break-inside: avoid;
         }
         .course-title {
             background-color: #7a0202;

@@ -2926,8 +2926,12 @@ class AdminController extends Controller
             return response()->json(['error' => 'No syllabus found'], 404);
         }
 
-        // Downscaled logo (source is multi-megapixel; full size makes Dompdf extremely slow)
-        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo.png'), 400);
+        // Pre-sized logo (assets/images/logo-pdf.png, 400px). The full-res logo.png
+        // is multi-megapixel, so it needs GD to downscale at runtime — but a server
+        // without php-gd then embeds the raw 244KB image, which Dompdf silently drops
+        // (blank header + watermark). A committed small file is embedded directly, so
+        // it works with or without GD and needs no runtime image cache.
+        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo-pdf.png'), 400);
 
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('institute.syllabus-pdf', [
             'syllabuses' => $syllabuses,

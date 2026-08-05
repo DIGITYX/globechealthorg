@@ -1618,8 +1618,9 @@ class InstituteController extends Controller
 
         $subject = null;
 
-        // Use admin logo for syllabus PDF — downscaled (full size makes Dompdf extremely slow)
-        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo.png'), 400);
+        // Pre-sized logo (logo-pdf.png, 400px) — embedded directly, so it works on a
+        // server without php-gd and needs no runtime downscale/cache. See PdfImage.
+        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo-pdf.png'), 400);
 
         $pdf = Pdf::loadView('institute.syllabus-pdf', compact('syllabuses', 'department', 'course', 'subject', 'logoBase64'));
         $pdf->setPaper('A4', 'portrait');
@@ -1640,8 +1641,9 @@ class InstituteController extends Controller
         $course = $syllabus->course;
         $subject = $syllabus->subject_name;
 
-        // Use admin logo for syllabus PDF — downscaled (full size makes Dompdf extremely slow)
-        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo.png'), 400);
+        // Pre-sized logo (logo-pdf.png, 400px) — embedded directly, so it works on a
+        // server without php-gd and needs no runtime downscale/cache. See PdfImage.
+        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo-pdf.png'), 400);
 
         $pdf = Pdf::loadView('institute.syllabus-pdf', compact('syllabuses', 'department', 'course', 'subject', 'logoBase64'));
         $pdf->setPaper('A4', 'portrait');
@@ -1784,8 +1786,9 @@ class InstituteController extends Controller
         $year       = $request->input('year');
         $semester   = $request->input('semester');
 
-        // Use admin logo for datesheet PDF — downscaled (full size makes Dompdf extremely slow)
-        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo.png'), 400);
+        // Pre-sized logo (logo-pdf.png, 400px) — embedded directly, so it works on a
+        // server without php-gd and needs no runtime downscale/cache. See PdfImage.
+        $logoBase64 = \App\Support\PdfImage::dataUri(public_path('assets/images/logo-pdf.png'), 400);
         $appName = config('app.name', 'Global Allied Healthcare Skill Council');
 
         // Load sign & stamp from admin panel — downscaled

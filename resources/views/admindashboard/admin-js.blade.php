@@ -5433,6 +5433,98 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         // ─── View Syllabus: department + course filter ───────────────────────
         var syllabusCache = null;
 
+        // Client-side pagination state for the view-syllabus table (10 rows/page)
+        var SYLLABUS_PAGE_SIZE = 10;
+        var syllabusRows = [];       // current filtered result set
+        var syllabusPage = 1;        // current page (1-based)
+
+        // Render only the current page's slice (SYLLABUS_PAGE_SIZE rows) into the
+        // table body, with continuous serial numbers across pages.
+        function renderSyllabusPageRows() {
+            const total = syllabusRows.length;
+            const totalPages = Math.max(1, Math.ceil(total / SYLLABUS_PAGE_SIZE));
+            if (syllabusPage > totalPages) syllabusPage = totalPages;
+            if (syllabusPage < 1) syllabusPage = 1;
+
+            const start = (syllabusPage - 1) * SYLLABUS_PAGE_SIZE;
+            const pageRows = syllabusRows.slice(start, start + SYLLABUS_PAGE_SIZE);
+
+            const $tbody = $('#view-syllabus-table');
+            $tbody.empty();
+            $.each(pageRows, function(idx, s) {
+                const serial = start + idx + 1; // continuous numbering across pages
+                const safeT = s.topic ? s.topic.replace(/"/g, '&quot;') : '';
+                const subCode = s.subject_code || '—';
+                $tbody.append(`                                    <tr>
+                                        <th scope="row" class="text-capitalize main-font fze text-start">${serial}</th>
+                                        <td class="text-capitalize main-font fze">${s.department}</td>
+                                        <td class="text-capitalize main-font fze">${s.course}</td>
+                                        <td class="text-capitalize main-font fze text-center">${subCode}</td>
+                                        <td class="text-capitalize main-font fze">${s.subject_name}</td>
+                                        <td class="text-capitalize main-font fze">
+                                            <button class="btn btn-primary shadow-none border-0 fze edit-syllabus-content me-1"
+                                                data-bs-toggle="modal" data-bs-target="#edit-syllabus"
+                                                data-id="${s.id}" data-department="${s.department}"
+                                                data-course="${s.course}" data-year="${s.year||''}"
+                                                data-semester="${s.semester||''}" data-subject="${s.subject_name}"
+                                                data-subject-code="${subCode}"
+                                                data-tmmarks="${s.theory_max_marks}" data-tmhours="${s.theory_max_hours}"
+                                                data-pmmarks="${s.practical_max_marks}" data-pmhours="${s.practical_max_hours}"
+                                                data-topic="${safeT}">
+                                                <i class="fa-solid fa-pen-to-square"></i></button>
+                                            <button class="btn btn-danger shadow-none border-0 fze delete-syllabus-content me-1"
+                                                data-id="${s.id}">
+                                                <i class="fa-solid fa-trash"></i></button>
+                                            <button class="btn btn-secondary shadow-none border-0 fze download-syllabus-pdf"
+                                                data-id="${s.id}" data-subject="${s.subject_name}"
+                                                data-course="${s.course}" data-department="${s.department}"
+                                                data-year="${s.year||''}" data-semester="${s.semester||''}"
+                                                data-tmmarks="${s.theory_max_marks}" data-tmhours="${s.theory_max_hours}"
+                                                data-pmmarks="${s.practical_max_marks}" data-pmhours="${s.practical_max_hours}"
+                                                data-topic="${safeT}">
+                                                <i class="fa-solid fa-file-pdf"></i></button>
+                                        </td>
+                                    </tr>`);
+            });
+
+            renderSyllabusPagination(totalPages, start, pageRows.length, total);
+        }
+
+        // Build the pagination bar: "Showing X–Y of N" + « prev, windowed page
+        // numbers, next ». No-op if the container is missing.
+        function renderSyllabusPagination(totalPages, start, shown, total) {
+            const $bar = $('#syllabus-pagination');
+            if (!$bar.length) return;
+            if (total === 0) { $bar.empty(); return; }
+
+            let html = '<span class="fze main-font me-3">Showing ' + (start + 1) + '–' + (start + shown) + ' of ' + total + '</span>';
+            html += '<ul class="pagination pagination-sm mb-0">';
+            html += '<li class="page-item ' + (syllabusPage === 1 ? 'disabled' : '') + '">'
+                  + '<a href="javascript:void(0)" class="page-link syllabus-page-link" data-page="' + (syllabusPage - 1) + '">&laquo;</a></li>';
+
+            let from = Math.max(1, syllabusPage - 3);
+            let to = Math.min(totalPages, from + 6);
+            from = Math.max(1, to - 6);
+            for (let p = from; p <= to; p++) {
+                html += '<li class="page-item ' + (p === syllabusPage ? 'active' : '') + '">'
+                      + '<a href="javascript:void(0)" class="page-link syllabus-page-link" data-page="' + p + '">' + p + '</a></li>';
+            }
+
+            html += '<li class="page-item ' + (syllabusPage === totalPages ? 'disabled' : '') + '">'
+                  + '<a href="javascript:void(0)" class="page-link syllabus-page-link" data-page="' + (syllabusPage + 1) + '">&raquo;</a></li>';
+            html += '</ul>';
+            $bar.html(html);
+        }
+
+        // Page navigation (delegated — the bar is re-rendered on every page change)
+        $(document).on('click', '.syllabus-page-link', function() {
+            const p = parseInt($(this).data('page'), 10);
+            const totalPages = Math.max(1, Math.ceil(syllabusRows.length / SYLLABUS_PAGE_SIZE));
+            if (isNaN(p) || p < 1 || p > totalPages || p === syllabusPage) return;
+            syllabusPage = p;
+            renderSyllabusPageRows();
+        });
+
         function FetchSyllabuses() {
             // Load courses when department changes
             $(document).on('change', '.department-choose-for-syllabus-view', function() {
@@ -5441,6 +5533,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 if (!dept) {
                     $courseSelect.html('<option value="">Select Department First</option>').prop('disabled', true);
                     $('#view-syllabus-table').html('<tr><td colspan="6" class="text-capitalize main-font fze">please choose the department first</td></tr>');
+                    $('#syllabus-pagination').empty();
                     $('#syllabus-download-all-btn').hide().prop('disabled', true);
                     syllabusCache = null;
                     return;
@@ -5476,6 +5569,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         $courseSelect.html('<option value="">Failed to load courses</option>').prop('disabled', false);
                         syllabusCache = [];
                         $('#view-syllabus-table').html('<tr><td colspan="6" class="text-capitalize main-font fze text-danger">Failed to load syllabuses.</td></tr>');
+                        $('#syllabus-pagination').empty();
                         $('#syllabus-download-all-btn').hide().prop('disabled', true);
                     }
                 });
@@ -5495,61 +5589,38 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             function loadSyllabusTable(dept, course, cachedData) {
                 if (!dept) {
                     $('#view-syllabus-table').html('<tr><td colspan="6" class="text-capitalize main-font fze">please choose the department first</td></tr>');
+                    $('#syllabus-pagination').empty();
                     $('#syllabus-download-all-btn').hide().prop('disabled', true);
                     return;
                 }
 
                 function renderTable(data) {
-                    $('#view-syllabus-table').empty();
                     let filteredData = data || [];
                     if (course) {
                         filteredData = (data || []).filter(function(s) { return s.course === course; });
                     }
+
+                    // Store the full result set and always (re)start at the first
+                    // page so pagination shows 10 rows per page from the top.
+                    syllabusRows = filteredData;
+                    syllabusPage = 1;
+
                     if (filteredData.length === 0) {
                         $('#view-syllabus-table').html('<tr><td colspan="6" class="text-capitalize main-font fze text-center">No syllabuses found.</td></tr>');
+                        $('#syllabus-pagination').empty();
                         $('#syllabus-download-all-btn').hide().prop('disabled', true);
                         return;
                     }
-                    $.each(filteredData, function(i, s) {
-                        const safeT = s.topic ? s.topic.replace(/"/g,'&quot;') : '';
-                        const subCode = s.subject_code || '—';
-                        $('#view-syllabus-table').append(`                                    <tr>
-                                        <th scope="row" class="text-capitalize main-font fze text-start">${i+1}</th>
-                                        <td class="text-capitalize main-font fze">${s.department}</td>
-                                        <td class="text-capitalize main-font fze">${s.course}</td>
-                                        <td class="text-capitalize main-font fze text-center">${subCode}</td>
-                                        <td class="text-capitalize main-font fze">${s.subject_name}</td>
-                                        <td class="text-capitalize main-font fze">
-                                            <button class="btn btn-primary shadow-none border-0 fze edit-syllabus-content me-1"
-                                                data-bs-toggle="modal" data-bs-target="#edit-syllabus"
-                                                data-id="${s.id}" data-department="${s.department}"
-                                                data-course="${s.course}" data-year="${s.year||''}"
-                                                data-semester="${s.semester||''}" data-subject="${s.subject_name}"
-                                                data-subject-code="${subCode}"
-                                                data-tmmarks="${s.theory_max_marks}" data-tmhours="${s.theory_max_hours}"
-                                                data-pmmarks="${s.practical_max_marks}" data-pmhours="${s.practical_max_hours}"
-                                                data-topic="${safeT}">
-                                                <i class="fa-solid fa-pen-to-square"></i></button>
-                                            <button class="btn btn-danger shadow-none border-0 fze delete-syllabus-content me-1"
-                                                data-id="${s.id}">
-                                                <i class="fa-solid fa-trash"></i></button>
-                                            <button class="btn btn-secondary shadow-none border-0 fze download-syllabus-pdf"
-                                                data-id="${s.id}" data-subject="${s.subject_name}"
-                                                data-course="${s.course}" data-department="${s.department}"
-                                                data-year="${s.year||''}" data-semester="${s.semester||''}"
-                                                data-tmmarks="${s.theory_max_marks}" data-tmhours="${s.theory_max_hours}"
-                                                data-pmmarks="${s.practical_max_marks}" data-pmhours="${s.practical_max_hours}"
-                                                data-topic="${safeT}">
-                                                <i class="fa-solid fa-file-pdf"></i></button>
-                                        </td>
-                                    </tr>`);
-                    });                // Show download all button only when a course is selected
-                if (course) {
-                    $('#syllabus-download-all-btn').show().prop('disabled', false);
-                } else {
-                    $('#syllabus-download-all-btn').hide().prop('disabled', true);
+
+                    renderSyllabusPageRows();
+
+                    // Show download all button only when a course is selected
+                    if (course) {
+                        $('#syllabus-download-all-btn').show().prop('disabled', false);
+                    } else {
+                        $('#syllabus-download-all-btn').hide().prop('disabled', true);
+                    }
                 }
-            }
 
             // Use cached data if available, otherwise fetch via AJAX
                 if (cachedData) {
@@ -5564,11 +5635,13 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                                 renderTable(r.data);
                             } else {
                                 $('#view-syllabus-table').html('<tr><td colspan="6" class="text-capitalize main-font fze">' + r.message + '</td></tr>');
+                                $('#syllabus-pagination').empty();
                                 $('#syllabus-download-all-btn').hide().prop('disabled', true);
                             }
                         },
                         error: function() {
                             $('#view-syllabus-table').html('<tr><td colspan="6" class="text-capitalize main-font fze text-danger">Failed to load syllabuses.</td></tr>');
+                            $('#syllabus-pagination').empty();
                             $('#syllabus-download-all-btn').hide().prop('disabled', true);
                         }
                     });

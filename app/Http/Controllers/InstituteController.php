@@ -25,6 +25,7 @@ use App\Models\OldStudentfromNew;
 use App\Models\Syllabus;
 use App\Models\Datesheet;
 use App\Models\InstituteWallet;
+use App\Services\ClgOldStudentViewService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\WalletTransaction;
 use App\Models\WalletCreditRequest;
@@ -151,12 +152,25 @@ class InstituteController extends Controller
             } catch (\Exception $e) {}
         }
 
+        // Count of this institute's own students in the old-site certificate view
+        // (clg_certificate + clg_online_verification). Used to hide the "old
+        // students view" sidebar menu when the institute has no students.
+        $clgStudentCount = 0;
+        try {
+            if ($currentInstitute->institute_code) {
+                $clgStudentCount = $this->instituteClgStudentsQuery($currentInstitute)->count();
+            }
+        } catch (\Exception $e) {
+            $clgStudentCount = 0;
+        }
+
         return view('institute.dashboard', compact(
             'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'oldstudents',
             'newoldStudents', 'allSessions', 'oldInstituteDepartments',
             'oldDepartments', 'oldSessions',
             'renewalDaysRemaining', 'isExpired',
-            'pendingMarksheetWarnings', 'instituteAffiliations'
+            'pendingMarksheetWarnings', 'instituteAffiliations',
+            'clgStudentCount'
         ));
     }
 
@@ -241,6 +255,46 @@ class InstituteController extends Controller
             }
         }
         return response()->json($query->orderByDesc('id')->get());
+    }
+
+    /**
+     * Institute-side copy of the admin "old students view" (clg_certificate +
+     * clg_online_verification merged). Only students whose certificate center_code
+     * matches this institute's institute_code are returned — institutes see their
+     * own students only. Verification-only rows carry no center code, so they are
+     * naturally excluded here (admin still sees them).
+     * View-only on the institute side — no edit / certificate actions.
+     */
+    public function FetchInstituteClgCertificates(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+        $perPage = $request->get('per_page', 15);
+
+        // No center code → nothing of theirs exists (also avoids matching junk
+        // clg_certificate rows whose center_code defaults to empty string).
+        if (!$institute->institute_code) {
+            return response()->json(DB::table(DB::raw(ClgOldStudentViewService::mergedSql()))
+                ->whereRaw('1 = 0')
+                ->paginate($perPage));
+        }
+
+        $students = $this->instituteClgStudentsQuery($institute)
+            ->orderBy('id', 'desc')
+            ->paginate($perPage);
+
+        return response()->json($students);
+    }
+
+    /**
+     * Base query for this institute's own old-site certificate students
+     * (clg_certificate + clg_online_verification). Shared by the dashboard count
+     * and the list endpoint so the two never drift apart.
+     */
+    private function instituteClgStudentsQuery($institute)
+    {
+        return DB::table(DB::raw(ClgOldStudentViewService::mergedSql()))
+            ->where('deleted', 0)
+            ->where('center_code', $institute->institute_code);
     }
 
     public function FetchMyOldFilterCourses(Request $request)

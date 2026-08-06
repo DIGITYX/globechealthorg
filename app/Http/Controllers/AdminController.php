@@ -27,8 +27,9 @@ use App\Models\OldStudentfromInstituteNew;
 use App\Models\OldStudentfromNew;
 use App\Models\OldStudents;
 use App\Models\ClgAdmission;
-use App\Models\ClgCertificate;
 use App\Models\ClgAdmissionOld;
+use App\Models\ClgCertificate;
+use App\Models\ClgOnlineVerification;
 use App\Models\ClgDepartmentOld;
 use App\Models\ClgSkillDevelopment;
 use App\Models\ClgSubjectOld;
@@ -37,6 +38,7 @@ use App\Models\ClgBatchScheduleOld;
 use App\Models\ClgOccupiedOld;
 use App\Models\ClgExamHeldOld;
 use App\Models\OnlineApplication;
+use App\Services\ClgOldStudentViewService;
 use App\Models\PassoutStudent;
 use App\Models\PassoutDocumentAccessLog;
 use App\Models\PlacementpartnerContent;
@@ -3665,10 +3667,16 @@ class AdminController extends Controller
         return response()->json($subjects);
     }
 
+    /**
+     * Merged old-student SQL (clg_certificate + clg_online_verification) is shared
+     * with the institute-scoped copy of this view via ClgOldStudentViewService.
+     */
+
     public function FetchClgCertificates(Request $request)
     {
         $perPage = $request->get('per_page', 15);
-        $certificates = ClgCertificate::where('deleted', 0)
+        $certificates = DB::table(DB::raw(ClgOldStudentViewService::mergedSql()))
+            ->where('deleted', 0)
             ->orderBy('id', 'desc')
             ->paginate($perPage);
         return response()->json($certificates);
@@ -3687,8 +3695,159 @@ class AdminController extends Controller
 
     public function RahscCertificate($id)
     {
-        $studentData = ClgCertificate::where('id', $id)->where('deleted', 0)->firstOrFail();
+        $studentData = DB::table(DB::raw(ClgOldStudentViewService::mergedSql()))
+            ->where('id', $id)
+            ->where('deleted', 0)
+            ->first();
+
+        if (!$studentData) {
+            abort(404);
+        }
+
         return view("admindashboard.rahsc-certificate", compact("studentData"));
+    }
+
+    /**
+     * Update a merged old-student row (profile image + serial no) directly on the
+     * two source tables (clg_certificate / clg_online_verification). No new table.
+     *
+     * - id > 0 → certificate row: serial_no + profile_image on clg_certificate,
+     *            profile mirrored to its clg_online_verification row (the merged
+     *            view prefers v.profile, so both stay in sync).
+     * - id < 0 → verification-only row: profile updated on clg_online_verification
+     *            (these have no certificate / serial no).
+     */
+    public function UpdateClgStudentDetails(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'serial_no' => 'nullable|string|max:255',
+            'profile_image' => 'nullable|image|mimes:jpeg,jpg,png|max:4096',
+        ]);
+
+        $id = (int) $request->id;
+        $serialNo = trim((string) $request->input('serial_no', ''));
+
+        // Serial no. (= certificate no.) must not be duplicated across students.
+        // Positive id → ignore the certificate row being edited; negative id → new record, check all.
+        if ($serialNo !== '') {
+            $duplicate = ClgCertificate::where('serial_no', $serialNo)
+                ->where('deleted', 0)
+                ->when($id > 0, fn ($q) => $q->where('id', '!=', $id))
+                ->exists();
+            if ($duplicate) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => "Serial No. {$serialNo} already belongs to another student.",
+                ], 422);
+            }
+        }
+
+        // Optional photo upload → old_student/ (public disk root)
+        $savedFilename = null;
+        if ($request->hasFile('profile_image')) {
+            $file = $request->file('profile_image');
+            $original = preg_replace('/[^A-Za-z0-9._-]/', '_', $file->getClientOriginalName());
+            $savedFilename = time() . '_' . bin2hex(random_bytes(4)) . '_' . $original;
+            $file->storeAs('old_student', $savedFilename, 'public');
+        }
+
+        if ($id > 0) {
+            // ── Certificate row ──
+            $cert = ClgCertificate::where('id', $id)->where('deleted', 0)->first();
+            if (!$cert) {
+                return response()->json(['status' => 'error', 'message' => 'Student not found.'], 404);
+            }
+
+            $changed = false;
+            if ($serialNo !== '' && $serialNo !== $cert->serial_no) {
+                $cert->serial_no = $serialNo;
+                $changed = true;
+            }
+            if ($savedFilename && $savedFilename !== $cert->profile_image) {
+                $cert->profile_image = $savedFilename;
+                $changed = true;
+            }
+
+            if ($changed) {
+                DB::transaction(function () use ($cert, $id, $savedFilename) {
+                    $cert->save();
+                    // Mirror the new image to the linked verification row so the merged view shows it
+                    if ($savedFilename) {
+                        ClgOnlineVerification::where('certificate_id', $id)->update(['profile' => $savedFilename]);
+                    }
+                });
+            }
+
+            return response()->json([
+                'status' => 'success',
+                'message' => $changed ? 'Student updated successfully.' : 'No changes were made.',
+            ]);
+        }
+
+        // ── Verification-only row (negative merged id) ──
+        // Serial no. == certificate no. — same as for other students it is saved on
+        // clg_certificate. These students have no certificate record yet, so entering
+        // a serial no. creates one (copying their verification data) and links it.
+        $ver = ClgOnlineVerification::where('id', abs($id))->where('deleted', 0)->first();
+        if (!$ver) {
+            return response()->json(['status' => 'error', 'message' => 'Student not found.'], 404);
+        }
+
+        $changed = false;
+        if ($savedFilename && $savedFilename !== $ver->profile) {
+            $ver->profile = $savedFilename;
+            $ver->save();
+            $changed = true;
+        }
+
+        if ($serialNo !== '') {
+            DB::transaction(function () use ($ver, $serialNo, $savedFilename) {
+                // Already linked to an existing certificate? Just update its serial no.
+                if ($ver->certificate_id > 0 && ClgCertificate::where('id', $ver->certificate_id)->exists()) {
+                    ClgCertificate::where('id', $ver->certificate_id)->update([
+                        'serial_no' => $serialNo,
+                        'profile_image' => $savedFilename ?: $ver->profile,
+                    ]);
+                    return;
+                }
+
+                // No certificate record yet (or a dangling reference) → create one.
+                // Serial no. = certificate no.; date columns normalized for MySQL strict mode.
+                $dob = date('Y-m-d', strtotime($ver->dob));
+                $issueDate = date('Y-m-d', strtotime($ver->certificate_issue_date));
+                $cert = ClgCertificate::create([
+                    'serial_no' => $serialNo,
+                    'student_name' => $ver->student_name,
+                    'father_name' => $ver->father_name,
+                    'dob' => $dob && $dob !== '1970-01-01' ? $dob : null,
+                    'result_status' => $ver->result_status,
+                    'enrollment_no' => $ver->enrolment_no,
+                    'course' => $ver->course,
+                    'duration' => $ver->duration,
+                    'center_name' => '',
+                    'center_code' => '',
+                    'exam_month' => '',
+                    'date_of_issue' => $issueDate && $issueDate !== '1970-01-01' ? $issueDate : null,
+                    'grade' => '',
+                    'profile_image' => $savedFilename ?: $ver->profile,
+                    'status' => $ver->status,
+                    'deleted' => $ver->deleted,
+                ]);
+
+                $ver->certificate_id = $cert->id;
+                if ($savedFilename) {
+                    $ver->profile = $savedFilename;
+                }
+                $ver->save();
+            });
+            $changed = true;
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => $changed ? 'Student updated successfully.' : 'No changes were made.',
+        ]);
     }
 
     private function generateStrongPassword($length = 8)

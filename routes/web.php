@@ -341,6 +341,7 @@ Route::middleware("auth:admin")->group(function () {
         // Clg Admission - Old Students View
         Route::get("admin/clg-admissions", "FetchClgAdmissions")->name("admin-clg-admissions");
         Route::get("admin/clg-certificates", "FetchClgCertificates")->name("admin-clg-certificates");
+        Route::post("admin/clg-student-update", "UpdateClgStudentDetails")->name("admin-clg-student-update");
         Route::get("admin/clg-admission-old", "FetchClgAdmissionOld")->name("admin-clg-admission-old");
         Route::get("admin/old-student-institute-apps", "FetchOldStudentInstituteApps")->name("admin-old-student-institute-apps");
         Route::post("admin/old-student-admission/approve", "ApproveOldStudentAdmission")->name("admin-old-student-admission-approve");
@@ -741,6 +742,10 @@ Route::middleware("auth:center")->group(function () {
                 "institute/old-student-applications",
                 "FetchMyOldStudentApplications",
             )->name("institute-old-student-applications");
+            Route::get(
+                "institute/clg-certificates",
+                "FetchInstituteClgCertificates",
+            )->name("institute-clg-certificates");
             Route::get(
                 "institute/old-student-filter-courses",
                 "FetchMyOldFilterCourses",

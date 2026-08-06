@@ -169,6 +169,10 @@
 
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-site-old-student-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-site-old-students-view" type="button" role="tab" aria-controls="v-pills-old-site-old-students-view" aria-selected="false">old site old student view</button>
 
+                    @if($clgStudentCount > 0)
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-students-clg-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-clg-view" type="button" role="tab" aria-controls="v-pills-old-students-clg-view" aria-selected="false">old students view</button>
+                    @endif
+
 
 
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-admission-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-admisiion-view" type="button" role="tab" aria-controls="v-pills-old-students-admisiion-view" aria-selected="false">old students admission</button>
@@ -3127,6 +3131,15 @@
                             </div>
                         </div>
                     </div>
+
+
+
+                    @if($clgStudentCount > 0)
+                    {{-- ═══ OLD STUDENTS VIEW (clg_certificate + clg_online_verification, view-only) ═══ --}}
+                    <div class="tab-pane fade" id="v-pills-old-students-clg-view" role="tabpanel" aria-labelledby="v-pills-old-students-clg-tab" tabindex="0">
+                        <x-institute-clg-students-view />
+                    </div>
+                    @endif
 
 
 

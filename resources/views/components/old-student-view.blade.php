@@ -74,6 +74,56 @@
     </div>
 </div>
 
+{{-- Edit Clg Student (image + serial no) Modal --}}
+<div class="modal fade" id="editClgStudentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow-sm">
+            <div class="modal-header" style="background-color:#7a0202;">
+                <h5 class="modal-title fze fw-semibold text-white">
+                    <i class="bi bi-pencil-square me-2"></i>Edit Student — Image & Serial No.
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="clg-edit-student-form" enctype="multipart/form-data">
+                    <input type="hidden" name="id" id="clg-edit-id">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <p class="mb-0 fze"><strong>Student:</strong> <span id="clg-edit-name" class="text-capitalize"></span></p>
+                            <p class="mb-0 fze"><strong>Enrollment:</strong> <span id="clg-edit-enrollment"></span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fze fw-semibold">Serial / Certificate No. <small class="text-muted">(optional)</small></label>
+                            <input type="text" class="form-control fze" name="serial_no" id="clg-edit-serial-no" placeholder="e.g. 12008">
+                            <small class="text-muted fze" id="clg-edit-serial-hint" style="display:none;">This student has no certificate record — saving a serial no. will create one for them.</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fze fw-semibold">Profile Image <small class="text-muted">(jpg/png, optional)</small></label>
+                            <input type="file" class="form-control fze" name="profile_image" id="clg-edit-profile-image" accept="image/jpeg,image/png">
+                        </div>
+                        <div class="col-12 text-center">
+                            <div id="clg-edit-photo-container">
+                                <img id="clg-edit-photo" src="" alt="Current Profile" class="border shadow-sm" style="width:100px;height:100px;object-fit:cover;display:none;">
+                                <i id="clg-edit-photo-placeholder" class="bi bi-person-circle text-secondary" style="font-size:4rem;display:none;"></i>
+                                <div class="text-muted fze small" id="clg-edit-photo-label"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="clg-edit-result"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle me-1"></i>Cancel
+                </button>
+                <button type="button" class="btn fze text-white" id="clg-edit-save-btn" style="background-color:#7a0202;">
+                    <i class="bi bi-check-circle me-1"></i>Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
 (function() {
     var initWhenReady = function() {
@@ -131,7 +181,7 @@
                 var to = response.to;
 
                 var html = '<div class="card border-0 shadow bg-light"><div class="card-body">';
-                html += '<h5 class="fw-bold main-font fze mb-3 text-uppercase"><i class="bi bi-people-fill me-2"></i>Old Students (clg_certificate)</h5>';
+                html += '<h5 class="fw-bold main-font fze mb-3 text-uppercase"><i class="bi bi-people-fill me-2"></i>Old Students (clg_certificate + clg_online_verification)</h5>';
                 html += '<div class="table-responsive">';
                 html += '<table class="table table-bordered table-hover table-striped align-middle mb-0">';
                 html += '<thead><tr>';
@@ -185,6 +235,14 @@
                         html += ' data-profile-image="' + escAttr(s.profile_image || '') + '"';
                         html += ' title="View Details">';
                         html += '<i class="bi bi-eye"></i></button>';
+                        html += '<button class="btn btn-sm btn-warning fze edit-clg-student-btn"';
+                        html += ' data-id="' + escAttr(s.id || '') + '"';
+                        html += ' data-student-name="' + escAttr(s.student_name || '') + '"';
+                        html += ' data-enrollment-no="' + escAttr(s.enrollment_no || '') + '"';
+                        html += ' data-serial-no="' + escAttr(s.serial_no || '') + '"';
+                        html += ' data-profile-image="' + escAttr(s.profile_image || '') + '"';
+                        html += ' title="Edit Image / Serial No.">';
+                        html += '<i class="bi bi-pencil-square"></i></button>';
                         html += '<a href="' + certBaseUrl + escAttr(s.id) + '" target="_blank" class="btn btn-sm btn-success fze ms-1" title="Generate Certificate"><i class="bi bi-file-earmark-medical"></i></a>';
                         html += '</td></tr>';
                     });
@@ -281,6 +339,117 @@
                     if (!modal) modal = new bootstrap.Modal(modalEl);
                     modal.show();
                 }
+            });
+
+            // ── Edit Clg Student (image + serial no) ──
+            $(document).on('click', '.edit-clg-student-btn', function() {
+                var btn = $(this);
+                var id = btn.data('id');
+                var isCertRow = parseInt(id, 10) > 0;
+
+                $('#clg-edit-id').val(id);
+                $('#clg-edit-name').text(btn.data('student-name') || '-');
+                $('#clg-edit-enrollment').text(btn.data('enrollment-no') || '-');
+                $('#clg-edit-serial-no').val(btn.data('serial-no') || '');
+                $('#clg-edit-profile-image').val('');
+                $('#clg-edit-result').html('');
+
+                // Verification-only rows have no certificate record yet — serial no.
+                // is still allowed; saving it will create a certificate record for them.
+                $('#clg-edit-serial-no').prop('disabled', false);
+                if (isCertRow) {
+                    $('#clg-edit-serial-hint').hide();
+                } else {
+                    $('#clg-edit-serial-hint').show();
+                }
+
+                // Current photo preview
+                var profile = btn.data('profile-image');
+                if (profile) {
+                    var profileUrl = baseUrl + profile;
+                    var fallbackUrl = baseUrlNew + profile;
+                    $('#clg-edit-photo').attr('src', profileUrl).show();
+                    $('#clg-edit-photo-placeholder').hide();
+                    $('#clg-edit-photo-label').text('Current: ' + profile);
+                    $('#clg-edit-photo').off('error').on('error', function() {
+                        var currentSrc = $(this).attr('src');
+                        if (currentSrc.indexOf('old_student_new') === -1 && fallbackUrl) {
+                            $(this).attr('src', fallbackUrl);
+                        } else {
+                            $(this).hide();
+                            $('#clg-edit-photo-placeholder').show();
+                        }
+                    });
+                } else {
+                    $('#clg-edit-photo').hide();
+                    $('#clg-edit-photo-placeholder').show();
+                    $('#clg-edit-photo-label').text('No photo uploaded yet.');
+                }
+
+                // Live preview of the newly selected file
+                $('#clg-edit-profile-image').off('change').on('change', function() {
+                    var file = this.files && this.files[0];
+                    if (file) {
+                        var reader = new FileReader();
+                        reader.onload = function(e) {
+                            $('#clg-edit-photo').attr('src', e.target.result).show();
+                            $('#clg-edit-photo-placeholder').hide();
+                            $('#clg-edit-photo-label').text('New image selected');
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+
+                // Show modal using Bootstrap API (avoid double-backdrop bug)
+                var modalEl = document.getElementById('editClgStudentModal');
+                if (modalEl) {
+                    var modal = bootstrap.Modal.getInstance(modalEl);
+                    if (!modal) modal = new bootstrap.Modal(modalEl);
+                    modal.show();
+                }
+            });
+
+            // ── Save Edit ──
+            $(document).on('click', '#clg-edit-save-btn', function() {
+                var btn = $(this);
+                var formData = new FormData($('#clg-edit-student-form')[0]);
+                formData.append('_token', $('meta[name="Csrf-token"]').attr('content') || $('meta[name="csrf-token"]').attr('content') || '');
+
+                var origHtml = btn.html();
+                btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Saving...');
+
+                $.ajax({
+                    url: '{{ route("admin-clg-student-update") }}',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(res) {
+                        $('#clg-edit-result').html('<div class="alert alert-success fze alert-dismissible fade show mt-3 mb-0"><strong><i class="bi bi-check-circle me-1"></i>' + (res.message || 'Student updated successfully.') + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                        setTimeout(function() {
+                            var modalEl = document.getElementById('editClgStudentModal');
+                            if (modalEl) {
+                                var modal = bootstrap.Modal.getInstance(modalEl);
+                                if (modal) modal.hide();
+                            }
+                            // Reload current page to reflect changes
+                            var current = $('.pagination .active .page-link').data('page') || 1;
+                            loadClgCertificatesPage(current);
+                        }, 1200);
+                    },
+                    error: function(xhr) {
+                        var msg = 'Something went wrong.';
+                        if (xhr.responseJSON && xhr.responseJSON.errors) {
+                            msg = Object.values(xhr.responseJSON.errors).flat().join('<br>');
+                        } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                            msg = xhr.responseJSON.message;
+                        }
+                        $('#clg-edit-result').html('<div class="alert alert-danger fze alert-dismissible fade show mt-3 mb-0"><strong><i class="bi bi-exclamation-triangle me-1"></i>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    },
+                    complete: function() {
+                        btn.prop('disabled', false).html(origHtml);
+                    }
+                });
             });
 
             // Helper: fallback image - try old_student_new, then show placeholder

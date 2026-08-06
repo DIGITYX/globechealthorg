@@ -233,7 +233,7 @@
 
   <div class="abs qr-box">
     @php
-        $qrText = 'NAME: ' . ($studentData->student_name ?? '') . ', ENROLLMENT NO: ' . ($studentData->enrollment_no ?? '') . ', COURSE: ' . ($studentData->course ?? '') . ', SR.NO: ' . ($studentData->serial_no ?? '');
+        $qrText = 'NAME: ' . ($studentData->student_name ?? '') . ', ENROLLMENT NO: ' . ($studentData->enrollment_no ?? '') . ', COURSE: ' . ($studentData->course ?? '') . ', SR.NO: ' . ($studentData->serial_no ?? '') . ', DOB: ' . ($studentData->dob ?? '') . ', DATE OF ISSUE: ' . ($studentData->date_of_issue ?? '');
     @endphp
     <img src="https://quickchart.io/qr?text={{ urlencode($qrText) }}" alt="QR Code">
   </div>

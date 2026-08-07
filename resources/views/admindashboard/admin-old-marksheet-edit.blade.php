@@ -111,7 +111,20 @@
                             </tbody>
                         </table>
 
-                        <div class="d-flex gap-2 flex-wrap mt-3">
+                        <div class="d-flex gap-2 flex-wrap mt-3 align-items-center">
+                            <div class="me-1" style="min-width: 260px;">
+                                <label class="form-label fze mb-1 small text-muted">Exam Held <small>(required for approval)</small></label>
+                                <select class="form-select form-select-sm shadow-none fze exam-held-select" data-semester="{{ $semester }}">
+                                    <option value="">-- Select Exam Held --</option>
+                                    @foreach($examHeldOptions as $eh)
+                                        <option value="{{ $eh->id }}" @if(optional($status)->exam_held_id == $eh->id) selected @endif>
+                                            {{ $eh->exam_held }}
+                                            @if($eh->date_of_publication) | Pub: {{ $eh->date_of_publication }} @endif
+                                            @if($eh->date_of_issue) | Issue: {{ $eh->date_of_issue }} @endif
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
                             <button class="btn btn-success shadow-none px-4 py-2 fze text-capitalize btn-save-semester"
                                     data-semester="{{ $semester }}">
                                 <i class="bi bi-check-circle me-1"></i> Save &amp; Auto-Approve {{ $semester }}
@@ -235,6 +248,7 @@
                     result: results,
                     grade: grades,
                     grade_point: gradePoints,
+                    exam_held_id: card.find('.exam-held-select').val(),
                 },
                 success: function(res) {
                     msgBox.html('<div class="alert alert-success alert-dismissible fade show fze py-2 mb-2"><strong>' + res.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');

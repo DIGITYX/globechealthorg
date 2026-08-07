@@ -3033,7 +3033,7 @@
                             <div class="tab-content">
                                 <div class="tab-pane fade show active" id="inst-old-app-pending">
                                     <div class="table-responsive">
-                                        <table class="table table-bordered table-hover mb-0">
+                                        <table class="table table-bordered table-hover mb-0 old-application-student-table">
                                             <thead style="background-color:#ffcbc8;">
                                                 <tr>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">#</th>
@@ -3070,22 +3070,31 @@
                                                 <option value="">All Sessions</option>
                                             </select>
                                         </div>
+                                        <div class="col-md-4">
+                                            <select class="form-select shadow-none fze main-font" id="inst-old-approved-filter-legacy">
+                                                <option value="">All Students</option>
+                                                <option value="1">Legacy (Old Data)</option>
+                                                <option value="0">New (Admissions)</option>
+                                            </select>
+                                        </div>
                                     </div>
                                     <div class="table-responsive">
-                                        <table class="table table-bordered table-hover mb-0">
+                                        <table class="table table-bordered table-hover mb-0 old-application-student-table">
                                             <thead style="background-color:#d1e7dd;">
                                                 <tr>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">#</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Sl. No.</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Photo</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Father's Name</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">DOB</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
-                                                    <th class="fze text-capitalize" style="color:#7a0202;">Batch</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Month</th>
                                                     <th class="fze text-capitalize text-center" style="width:10%;">Action</th>
                                                 </tr>
                                             </thead>
-                                            <tbody id="inst-old-approved-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                            <tbody id="inst-old-approved-tbody"><tr><td colspan="10" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
                                         </table>
                                     </div>
                                 </div>
@@ -3112,7 +3121,7 @@
                                         </div>
                                     </div>
                                     <div class="table-responsive">
-                                        <table class="table table-bordered table-hover mb-0">
+                                        <table class="table table-bordered table-hover mb-0 old-application-student-table">
                                             <thead style="background-color:#f8d7da;">
                                                 <tr>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">#</th>
@@ -3240,7 +3249,7 @@
                         <div class="container-fluid py-3">
                             <div class="card border-0 bg-light shadow w-100">
                                 <div class="card-body">
-                                    <table class="table table-bordered table-hover table-striped table-responsive p-2">
+                                    <table class="table table-bordered table-hover table-striped table-responsive p-2 old-application-student-table">
                                         <thead>
                                             <tr>
                                                 <th scope="col" class="text-capitalize fze main-font">sl. no.</th>
@@ -3251,8 +3260,7 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            @forelse($newoldStudents as $oldStu)
-                                            @if($oldStu->status == 'approved')
+                                            @forelse($oldResultStudents as $oldStu)
                                             @php
                                                 $semStatuses = $oldStu->semesterStatuses;
                                             @endphp
@@ -3286,7 +3294,6 @@
                                                     @endif
                                                 </td>
                                             </tr>
-                                            @endif
                                             @empty
                                             <tr>
                                                 <td colspan="5" class="text-center text-muted fze py-4">No approved old students found.</td>

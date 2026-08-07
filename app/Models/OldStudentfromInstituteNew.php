@@ -26,6 +26,7 @@ class OldStudentfromInstituteNew extends Model
         'old_class_twschoolinstitution', 'old_class_twboardorcouncil', 'old_class_twfullmarks',
         'old_class_twmarksobtained', 'old_class_twsupporteddocument',
         'bar_code', 'serial_no', 'application_no', 'password', 'enrollment_no', 'status', 'reject_reason',
+        'legacy_clg_admission_id',
     ];
 
     public function marksheets()
@@ -36,6 +37,61 @@ class OldStudentfromInstituteNew extends Model
     public function semesterStatuses()
     {
         return $this->hasMany(OldMarksheetSemester::class, 'enrollment_no', 'enrollment_no');
+    }
+
+    /**
+     * Expected semester terms for this student's course, taken from the old
+     * syllabus (clg_subject_old.term). Matches the terms used by the marksheet
+     * edit pages, so "all year marksheets approved" means every expected term
+     * has an approved old_marksheet_semesters row.
+     *
+     * Results are cached per (course, department) for the lifetime of the
+     * request so dashboard loops over many students don't repeat the query.
+     */
+    protected static array $expectedTermsCache = [];
+
+    public function expectedSemesterTerms(): \Illuminate\Support\Collection
+    {
+        $key = ($this->old_course ?? '') . '|' . ($this->old_course_department ?? '');
+
+        if (!array_key_exists($key, self::$expectedTermsCache)) {
+            self::$expectedTermsCache[$key] = ClgSubjectOld::where('deleted', 0)
+                ->where('courseName', $this->old_course)
+                ->when($this->old_course_department, function ($q, $dept) {
+                    return $q->where('department', $dept);
+                })
+                ->pluck('term')
+                ->unique()
+                ->values();
+        }
+
+        return self::$expectedTermsCache[$key];
+    }
+
+    /**
+     * True while at least one expected semester marksheet still needs work
+     * (pending / saved / submitted / rejected / not created yet). False when
+     * every expected term already has an approved marksheet — such students
+     * belong only in the result list, not the marks-entry list.
+     */
+    public function hasPendingMarksheets(): bool
+    {
+        $expectedTerms = $this->expectedSemesterTerms();
+        $statuses = $this->semesterStatuses;
+
+        if ($expectedTerms->isNotEmpty()) {
+            $approvedYears = $statuses
+                ->where('marksheet_status', 'approved')
+                ->pluck('syllabus_year');
+            return $expectedTerms->diff($approvedYears)->isNotEmpty();
+        }
+
+        // No syllabus data for this course — treat as pending when there are no
+        // semester rows at all, or any existing semester is not approved yet.
+        if ($statuses->isEmpty()) {
+            return true;
+        }
+        return $statuses->contains(fn ($s) => $s->marksheet_status !== 'approved');
     }
 
     public function institute()

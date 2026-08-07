@@ -1767,7 +1767,7 @@
                                     <x-view-course :department-view="$allDepartments" />
                                     <x-view-syllabus :view-syllabuses="$allSyllabuses" :departments="$allDepartments" />
                                     <x-marksentry-certificategenerate :admin-students="$adminStudents" />
-                                    <x-old-marksentry-certificategenerate :newold-students="$newoldStudents" />
+                                    <x-old-marksentry-certificategenerate :newold-students="$adminOldMarksEntryStudents" />
                                     <x-admin-all-download :admin-students="$adminStudents" />
                                     <x-wallet-overview />
                                     <x-admin-renewal-management />
@@ -1804,9 +1804,6 @@
                                     <x-online-marks-entry :onlinemarksentry-applications="$onlineApplications" />
                                     <x-old-student-view :old-studentsview="$oldstudents" :clg-admissions="$clgAdmissions" />
                                     <x-old-student-addmission :department-view="$allDepartments" :institute-view="$institutesdata" />
-                                    <x-new-old-students-view :newold-studentsview="$newoldStudents" />
-                                    <x-new-old-students-marks-entry :newold-studentsview="$newoldStudents" />
-                                    <x-new-old-students-all-download :newold-studentsview="$newoldStudents" />
                                     <!-- Old Department / Course / Subject views -->
                                     <div class="nav-old-departments-view" style="display:none;">
                                         <x-old-departments-view />
@@ -1960,7 +1957,7 @@
                                                 </div>
                                                 <div class="result-old-centre-admission-table mb-2"></div>
                                                 <div class="table-responsive">
-                                                    <table class="table table-bordered table-hover mb-0">
+                                                    <table class="table table-bordered table-hover mb-0 old-application-student-table">
                                                         <thead style="background-color:#ffcbc8;">
                                                             <tr>
                                                                 <th class="fze" style="color:#7a0202;">#</th>
@@ -1992,24 +1989,31 @@
                                                             <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
                                                             @endforeach
                                                         </select>
+                                                        <select id="old-inst-approved-legacy" class="form-select shadow-none fze main-font" style="width:170px;">
+                                                            <option value="">All Students</option>
+                                                            <option value="1">Legacy (Old Data)</option>
+                                                            <option value="0">New (Admissions)</option>
+                                                        </select>
                                                         <input id="old-inst-approved-search" type="text" class="form-control shadow-none fze main-font" style="width:200px;" placeholder="Search name / enrollment">
                                                     </div>
                                                 </div>
                                                 <div class="table-responsive">
-                                                    <table class="table table-bordered table-hover mb-0">
+                                                    <table class="table table-bordered table-hover mb-0 old-application-student-table">
                                                         <thead style="background-color:#d1e7dd;">
                                                             <tr>
-                                                                <th class="fze">#</th>
-                                                                <th class="fze">App No</th>
-                                                                <th class="fze">Enrollment No</th>
+                                                                <th class="fze text-center">Sl. No.</th>
+                                                                <th class="fze text-center">Photo</th>
                                                                 <th class="fze">Name</th>
-                                                                <th class="fze">Institute</th>
+                                                                <th class="fze">Father's Name</th>
+                                                                <th class="fze text-center">DOB</th>
+                                                                <th class="fze">Enrollment</th>
                                                                 <th class="fze">Course</th>
-                                                                <th class="fze">Session</th>
-                                                                <th class="fze text-center">Actions</th>
+                                                                <th class="fze text-center">Session</th>
+                                                                <th class="fze text-center">Month</th>
+                                                                <th class="fze text-center">Action</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="old-inst-approved-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                                        <tbody id="old-inst-approved-tbody"><tr><td colspan="10" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -2033,7 +2037,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="table-responsive">
-                                                    <table class="table table-bordered table-hover mb-0">
+                                                    <table class="table table-bordered table-hover mb-0 old-application-student-table">
                                                         <thead style="background-color:#f8d7da;">
                                                             <tr>
                                                                 <th class="fze">#</th>
@@ -2052,32 +2056,8 @@
                                         </div>
                                     </div>
 
-                                    {{-- Old Student View Details Modal --}}
-                                    <div class="modal fade" id="oldStudentViewModal" tabindex="-1" aria-hidden="true">
-                                        <div class="modal-dialog modal-dialog-centered">
-                                            <div class="modal-content">
-                                                <div class="modal-header" style="background-color:#ffcbc8;">
-                                                    <h5 class="modal-title main-font fw-bold fze"><i class="bi bi-eye me-2"></i>Old Student Details</h5>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                </div>
-                                                <div class="modal-body">
-                                                    <div class="table-responsive">
-                                                        <table class="table table-bordered mb-0">
-                                                            <tr><th class="fze" style="width:140px;">Application No</th><td class="fze" id="old-view-application">-</td></tr>
-                                                            <tr><th class="fze">Enrollment No</th><td class="fze" id="old-view-enrollment">-</td></tr>
-                                                            <tr><th class="fze">Student Name</th><td class="fze text-capitalize" id="old-view-name">-</td></tr>
-                                                            <tr><th class="fze">Institute</th><td class="fze text-capitalize" id="old-view-institute">-</td></tr>
-                                                            <tr><th class="fze">Course</th><td class="fze text-capitalize" id="old-view-course">-</td></tr>
-                                                            <tr><th class="fze">Session</th><td class="fze" id="old-view-session">-</td></tr>
-                                                        </table>
-                                                    </div>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    {{-- Old Student View Details Modal — full detail view (shared with institute panel) --}}
+                                    <x-institute-old-student-view-modal />
 
                                     <x-old-student-admission-view :new-oldstudents="$instituteOldStudents" />
                                     <x-nav-institute-old-student-date-entry :new-oldstudents="$instituteOldStudents" />
@@ -2276,7 +2256,7 @@
                                                 </div>
                                             </div>
                                             <div class="table-responsive">
-                                                <table class="table table-bordered table-striped table-hover mb-0" id="marksheet-pending-table">
+                                                <table class="table table-bordered table-striped table-hover mb-0 old-admin-application-table" id="marksheet-pending-table">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
@@ -2330,7 +2310,7 @@
                                                 </div>
                                             </div>
                                             <div class="table-responsive">
-                                                <table class="table table-bordered table-striped table-hover mb-0" id="marksheet-approved-table">
+                                                <table class="table table-bordered table-striped table-hover mb-0 old-admin-application-table" id="marksheet-approved-table">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
@@ -2376,17 +2356,15 @@
                                                 </div>
                                             </div>
                                             <div class="table-responsive">
-                                                <table class="table table-bordered table-striped table-hover mb-0" id="old-stu-marksheet-pending-table">
+                                                <table class="table table-bordered table-striped table-hover mb-0 old-admin-application-table" id="old-stu-marksheet-pending-table">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Semester</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Submitted At</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action (per semester)</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="old-stu-marksheet-pending-tbody"></tbody>
@@ -2429,17 +2407,15 @@
                                                 </div>
                                             </div>
                                             <div class="table-responsive">
-                                                <table class="table table-bordered table-striped table-hover mb-0" id="old-stu-marksheet-approved-table">
+                                                <table class="table table-bordered table-striped table-hover mb-0 old-admin-application-table" id="old-stu-marksheet-approved-table">
                                                     <thead style="background-color:#ffcbc8;">
                                                         <tr>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Semester</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-                                                            <th class="fze text-capitalize" style="color:#7a0202;">Exam Held</th>
-                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action (per semester)</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="old-stu-marksheet-approved-tbody"></tbody>

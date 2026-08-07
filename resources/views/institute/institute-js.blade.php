@@ -117,46 +117,110 @@
         loadInstituteStudentApplications();
 
         // ─── Old Student Applications (pending/approved/rejected) ───────
+        // Paginate old-student tables to 10 rows per page (destroy + re-init so it
+        // works for AJAX-filled tbody tables as well as server-rendered ones).
+        // Exposed on window so callers in outer (top-level) scopes can use it too.
+        window.paginateOldTables = function() {
+            $(document).find('table.old-application-student-table, table.old-admin-application-table').each(function() {
+                var $t = $(this);
+                if ($.fn.DataTable.isDataTable($t[0])) { $t.DataTable().destroy(); }
+                if ($t.find('tbody tr').length && $t.find('tbody tr:first td').length > 1) {
+                    $t.DataTable({ pageLength: 10, ordering: false, lengthChange: false });
+                }
+            });
+        }
+        $(document).ready(paginateOldTables);
+        $(document).on('click', '#v-pills-old-result-tab, #v-pills-old-student-marks-entry-tab, #v-pills-old-student-admission-tab, #v-pills-old-students-clg-tab', function() {
+            setTimeout(paginateOldTables, 100);
+        });
+
+        // Legacy image fallback: some imported photos live under old_student_new/
+        window.oldStuImgFallback = function(img, filename) {
+            if (!img.dataset.fb) {
+                img.dataset.fb = '1';
+                img.src = '/storage/old_student_new/' + filename;
+            } else {
+                img.style.display = 'none';
+            }
+        };
+        // Legacy files (images/docs) are bare filenames stored in old_student/;
+        // new ones carry a studentdetails/ prefix and live directly under storage/.
+        window.oldStuFileUrl = function(file) {
+            if (!file) return '';
+            return String(file).indexOf('studentdetails/') === 0 ? '/storage/' + file : '/storage/old_student/' + file;
+        };
+
         function renderInstituteOldStudentApplications(status, students) {
             let $tbody = $('#inst-old-' + status + '-tbody');
-            let colspan = status === 'pending' ? 7 : status === 'rejected' ? 7 : 8;
+            let colspan = status === 'approved' ? 10 : 7;
 
             if (!students.length) {
                 let msg = status === 'pending' ? 'No pending old student applications.' :
                           (status === 'approved' ? 'No approved old student applications.' : 'No rejected old student applications.');
                 $tbody.html('<tr><td colspan="' + colspan + '" class="text-center fze text-muted py-3">' + msg + '</td></tr>');
+                paginateOldTables(); // destroys any stale DataTable; colspan guard skips re-init
                 return;
             }
 
             let rows = '';
             students.forEach(function(s, i) {
-                rows += '<tr>';
-                rows += '<td class="fze">' + (i + 1) + '</td>';
-                rows += '<td class="fze">' + (s.application_no || '-') + '</td>';
+                var _oldName = (s.old_name || '-');
+                if (status === 'approved' && s.legacy_clg_admission_id) {
+                    _oldName += ' <span class="badge bg-dark text-white fze ms-1" title="Imported legacy student">Legacy</span>';
+                }
+
                 if (status === 'approved') {
-                    rows += '<td class="fze">' + (s.enrollment_no || '-') + '</td>';
-                }
-                rows += '<td class="fze text-capitalize">' + (s.old_name || '-') + '</td>';
-                rows += '<td class="fze text-capitalize">' + (s.old_course || '-') + '</td>';
-                rows += '<td class="fze">' + (s.old_session || '-') + '</td>';
-                rows += '<td class="fze">' + (s.old_months || '-') + '</td>';
-                if (status === 'rejected') {
-                    rows += '<td class="fze">' + (s.reject_reason || '-') + '</td>';
-                } else {
-                    rows += '<td class="fze text-center">';
-                    rows += '<div class="d-flex justify-content-center align-items-center gap-1">';
-                    // View button
-                    rows += '<button class="btn btn-sm inst-old-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
-                    // Edit button — only allowed while application is still pending
-                    if (status === 'pending') {
-                        rows += '<button class="btn btn-sm btn-primary inst-old-edit-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="Edit Application"><i class="bi bi-pencil-square"></i></button>';
+                    // ── Approved layout matches admin: # Photo Name Father DOB Enrollment Course Session Month Action ──
+                    var photoHtml = '';
+                    if (s.old_profile_img) {
+                        if (String(s.old_profile_img).indexOf('studentdetails/') === 0) {
+                            photoHtml = '<img src="/storage/' + s.old_profile_img + '" alt="Photo" class="border" style="width:50px;height:50px;object-fit:cover;" onerror="this.style.display=\'none\';">';
+                        } else {
+                            photoHtml = '<img src="/storage/old_student/' + s.old_profile_img + '" alt="Photo" class="border" style="width:50px;height:50px;object-fit:cover;" onerror="oldStuImgFallback(this, \'' + s.old_profile_img + '\')">';
+                        }
+                    } else {
+                        photoHtml = '<i class="bi bi-person-circle text-secondary" style="font-size:2.2rem;"></i>';
                     }
-                    rows += '</div>';
+                    rows += '<tr>';
+                    rows += '<td class="fze text-center">' + (i + 1) + '</td>';
+                    rows += '<td class="fze text-center">' + photoHtml + '</td>';
+                    rows += '<td class="fze text-capitalize">' + _oldName + '</td>';
+                    rows += '<td class="fze text-capitalize">' + (s.old_fathername || '-') + '</td>';
+                    rows += '<td class="fze text-center">' + (s.old_dob || '-') + '</td>';
+                    rows += '<td class="fze">' + (s.enrollment_no || '-') + '</td>';
+                    rows += '<td class="fze text-capitalize">' + (s.old_course || '-') + '</td>';
+                    rows += '<td class="fze">' + (s.old_session || '-') + '</td>';
+                    rows += '<td class="fze">' + (s.old_months || '-') + '</td>';
+                    rows += '<td class="fze text-center">';
+                    rows += '<button class="btn btn-sm inst-old-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
                     rows += '</td>';
+                    rows += '</tr>';
+                } else {
+                    // ── pending / rejected layout unchanged ──
+                    rows += '<tr>';
+                    rows += '<td class="fze">' + (i + 1) + '</td>';
+                    rows += '<td class="fze">' + (s.application_no || '-') + '</td>';
+                    rows += '<td class="fze text-capitalize">' + _oldName + '</td>';
+                    rows += '<td class="fze text-capitalize">' + (s.old_course || '-') + '</td>';
+                    rows += '<td class="fze">' + (s.old_session || '-') + '</td>';
+                    rows += '<td class="fze">' + (s.old_months || '-') + '</td>';
+                    if (status === 'rejected') {
+                        rows += '<td class="fze">' + (s.reject_reason || '-') + '</td>';
+                    } else {
+                        rows += '<td class="fze text-center">';
+                        rows += '<div class="d-flex justify-content-center align-items-center gap-1">';
+                        rows += '<button class="btn btn-sm inst-old-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
+                        if (status === 'pending') {
+                            rows += '<button class="btn btn-sm btn-primary inst-old-edit-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="Edit Application"><i class="bi bi-pencil-square"></i></button>';
+                        }
+                        rows += '</div>';
+                        rows += '</td>';
+                    }
+                    rows += '</tr>';
                 }
-                rows += '</tr>';
             });
             $tbody.html(rows);
+            paginateOldTables();
         }
 
         function loadInstituteOldStudentApplications() {
@@ -164,6 +228,7 @@
                 url: "{{ route('institute-old-student-applications') }}",
                 method: 'GET',
                 dataType: 'json',
+                cache: false, // never serve a stale pending/approved list (e.g. after admin approves)
                 success: function(data) {
                     let oldStudents = Array.isArray(data) ? data : [];
                     let pending = oldStudents.filter(function(s) {
@@ -193,8 +258,51 @@
             });
         }
 
+        // Silent AJAX refresh: while the old-site old-student view tab is open, keep
+        // polling the API quietly so approvals/rejections made by the admin appear here
+        // without any page reload.
+        var instOldStudentRefreshTimer = null;
+
+        function instOldStudentSilentRefresh() {
+            // If the user has filters active on the approved/rejected tables, a full
+            // re-render would wipe their filtered view. Refresh only the pending list
+            // + status badges instead, and leave the filtered tables untouched.
+            var filtersActive = ['#inst-old-approved-filter-dept', '#inst-old-approved-filter-course',
+                '#inst-old-approved-filter-session', '#inst-old-approved-filter-legacy',
+                '#inst-old-rejected-filter-dept', '#inst-old-rejected-filter-course',
+                '#inst-old-rejected-filter-session'].some(function(sel) { return !!$(sel).val(); });
+
+            if (filtersActive) {
+                $.ajax({
+                    url: "{{ route('institute-old-student-applications') }}",
+                    method: 'GET',
+                    dataType: 'json',
+                    cache: false,
+                    success: function(data) {
+                        var oldStudents = Array.isArray(data) ? data : [];
+                        var pending = oldStudents.filter(function(s) {
+                            return s.status === 'pending' || s.status === null || s.status === '';
+                        });
+                        $('#inst-old-pending-count').text(pending.length);
+                        renderInstituteOldStudentApplications('pending', pending);
+                    }
+                });
+                return;
+            }
+            loadInstituteOldStudentApplications();
+        }
+
         $('#v-pills-old-site-old-student-tab').on('shown.bs.tab', function() {
             loadInstituteOldStudentApplications();
+            if (instOldStudentRefreshTimer) clearInterval(instOldStudentRefreshTimer);
+            instOldStudentRefreshTimer = setInterval(instOldStudentSilentRefresh, 15000);
+        });
+
+        $('#v-pills-old-site-old-student-tab').on('hide.bs.tab', function() {
+            if (instOldStudentRefreshTimer) {
+                clearInterval(instOldStudentRefreshTimer);
+                instOldStudentRefreshTimer = null;
+            }
         });
 
         // ─── Old Student Filter logic for Approved / Rejected tables ────
@@ -256,6 +364,9 @@
         $(document).on('change', '#inst-old-approved-filter-session', function() {
             filterInstituteOldAppStudents('approved');
         });
+        $(document).on('change', '#inst-old-approved-filter-legacy', function() {
+            filterInstituteOldAppStudents('approved');
+        });
 
         $(document).on('change', '#inst-old-rejected-filter-dept', function() {
             populateInstOldFilterCourse('#inst-old-rejected-filter-dept', '#inst-old-rejected-filter-course');
@@ -283,6 +394,7 @@
                     department: dept,
                     course: course,
                     session: session,
+                    legacy: status === 'approved' ? ($(prefix + '-filter-legacy').val() || '') : '',
                     status: status === 'rejected' ? 'rejected' : 'approved'
                 },
                 dataType: 'json',
@@ -864,7 +976,10 @@
                     var name = s.old_name || '—';
 
                     if (s.old_profile_img) {
-                        $('#inst-old-view-std-profile-img').attr('src', '/storage/' + s.old_profile_img).show();
+                        var _pfImg = $('#inst-old-view-std-profile-img');
+                        delete _pfImg[0].dataset.fb; // reset fallback state (persistent modal img reused across opens)
+                        _pfImg.attr('src', oldStuFileUrl(s.old_profile_img)).show();
+                        _pfImg.off('error').on('error', function() { oldStuImgFallback(this, s.old_profile_img); });
                     } else {
                         $('#inst-old-view-std-profile-img').hide();
                     }
@@ -898,21 +1013,42 @@
                     $('#inst-old-view-std-status-badge').text(badgeText).css('background-color', badgeColor);
                     $('#inst-old-student-modal-subtitle').text('App #' + (s.application_no || '') + ' — ' + badgeText);
 
-                    var baseUrl = '/storage/';
                     if (s.old_profile_img) {
-                        $('#inst-old-view-std-profile-link').attr('href', baseUrl + s.old_profile_img).show();
+                        $('#inst-old-view-std-profile-link').attr('href', oldStuFileUrl(s.old_profile_img)).show();
                         $('#inst-old-view-std-no-profile-doc').hide();
                     } else {
                         $('#inst-old-view-std-profile-link').hide();
                         $('#inst-old-view-std-no-profile-doc').show();
                     }
                     if (s.old_aadhaar_img) {
-                        $('#inst-old-view-std-aadhaar-link').attr('href', baseUrl + s.old_aadhaar_img).show();
+                        $('#inst-old-view-std-aadhaar-link').attr('href', oldStuFileUrl(s.old_aadhaar_img)).show();
                         $('#inst-old-view-std-no-aadhaar-doc').hide();
                     } else {
                         $('#inst-old-view-std-aadhaar-link').hide();
                         $('#inst-old-view-std-no-aadhaar-doc').show();
                     }
+
+                    // Academic details (Class 10 / 12 / Professional)
+                    function fmtOldAcad(v) { return (v === null || v === undefined || v === '') ? '—' : v; }
+                    function setOldAcademicDoc(linkSel, noSel, doc) {
+                        if (doc) { $(linkSel).attr('href', baseUrl + doc).show(); $(noSel).hide(); }
+                        else { $(linkSel).hide(); $(noSel).show(); }
+                    }
+                    $('#inst-old-view-std-ten-school').text(fmtOldAcad(s.old_class_tenschoolorinstitution));
+                    $('#inst-old-view-std-ten-board').text(fmtOldAcad(s.old_class_tenboardorcouncil));
+                    $('#inst-old-view-std-ten-fullmarks').text(fmtOldAcad(s.old_class_tenfullmarks));
+                    $('#inst-old-view-std-ten-obtained').text(fmtOldAcad(s.old_class_tenmarksobtained));
+                    setOldAcademicDoc('#inst-old-view-std-ten-doc-link', '#inst-old-view-std-no-ten-doc', s.old_class_tensupporteddocument);
+                    $('#inst-old-view-std-tw-school').text(fmtOldAcad(s.old_class_twschoolinstitution));
+                    $('#inst-old-view-std-tw-board').text(fmtOldAcad(s.old_class_twboardorcouncil));
+                    $('#inst-old-view-std-tw-fullmarks').text(fmtOldAcad(s.old_class_twfullmarks));
+                    $('#inst-old-view-std-tw-obtained').text(fmtOldAcad(s.old_class_twmarksobtained));
+                    setOldAcademicDoc('#inst-old-view-std-tw-doc-link', '#inst-old-view-std-no-tw-doc', s.old_class_twsupporteddocument);
+                    $('#inst-old-view-std-prof-institution').text(fmtOldAcad(s.old_class_professionalinstitution));
+                    $('#inst-old-view-std-prof-board').text(fmtOldAcad(s.old_class_professionalboard));
+                    $('#inst-old-view-std-prof-fullmarks').text(fmtOldAcad(s.old_class_professionalfullmarks));
+                    $('#inst-old-view-std-prof-obtained').text(fmtOldAcad(s.old_class_professionalmarksobtained));
+                    setOldAcademicDoc('#inst-old-view-std-prof-doc-link', '#inst-old-view-std-no-prof-doc', s.old_class_professionalsupporteddocument);
 
                     $('#inst-old-student-modal-loading').hide();
                     $('#inst-old-student-modal-body-content').show();
@@ -1352,7 +1488,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
         const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
 
-        $(this).find('.old-application-student-table').each(function() { if ($(this).find('tbody tr').length && $(this).find('tbody tr:first td').length > 1) { $(this).DataTable({ ordering: false }); } });
+        paginateOldTables();
         $(this).find('.admin-application-table').each(function() { if ($(this).find('tbody tr').length && $(this).find('tbody tr:first td').length > 1) { $(this).DataTable({ ordering: false }); } });
 
         $(document).find('.class-tenthdetails-form, .class-twelvethdetails-form, .professional-course-form').hide();

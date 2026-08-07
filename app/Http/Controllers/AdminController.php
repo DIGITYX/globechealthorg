@@ -39,6 +39,7 @@ use App\Models\ClgOccupiedOld;
 use App\Models\ClgExamHeldOld;
 use App\Models\OnlineApplication;
 use App\Services\ClgOldStudentViewService;
+use App\Services\OldMarksheetNumberService;
 use App\Models\PassoutStudent;
 use App\Models\PassoutDocumentAccessLog;
 use App\Models\PlacementpartnerContent;
@@ -123,7 +124,21 @@ class AdminController extends Controller
             $oldstudents = collect();
             $oldStudentsConnectionError = true;
         }
-        $newoldStudents = OldStudentfromInstituteNew::all();
+        // Live admissions first, newest on top; the 34 legacy-imported rows sit below.
+        // (The marks entry list and old students view - new both show this order.)
+        $newoldStudents = OldStudentfromInstituteNew::orderByRaw('legacy_clg_admission_id IS NOT NULL ASC')
+            ->orderByDesc('id')
+            ->get();
+
+        // Admin old marks entry list: only students who still have at least one
+        // non-approved semester marksheet. Once ALL their year marksheets are
+        // approved, they disappear from here (the result views still show them).
+        $adminOldMarksEntryStudents = OldStudentfromInstituteNew::with('semesterStatuses')
+            ->orderByRaw('legacy_clg_admission_id IS NOT NULL ASC')
+            ->orderByDesc('id')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets())
+            ->values();
         $clgAdmissions = ClgAdmission::paginate(15);
         $signdata = AddSign::all();
         $institutestudents = InstituteStudentPersonalDetails::all();
@@ -163,6 +178,7 @@ class AdminController extends Controller
                 "oldstudents",
                 "oldStudentsConnectionError",
                 "newoldStudents",
+                "adminOldMarksEntryStudents",
                 "clgAdmissions",
                 "signdata",
                 "institutestudents",
@@ -3449,8 +3465,16 @@ class AdminController extends Controller
             'old_aadhaar_no', 'old_profile_img', 'old_aadhaar_img',
             'old_nationality', 'old_district', 'old_city', 'old_state', 'old_zip', 'old_village', 'old_post',
             'old_course_department', 'old_course', 'old_months',
-            'old_session', 'old_centre', 'status', 'reject_reason'
+            'old_session', 'old_centre', 'status', 'reject_reason', 'legacy_clg_admission_id'
         );
+
+        if ($request->filled('legacy')) {
+            if ((string) $request->legacy === '1') {
+                $query->whereNotNull('legacy_clg_admission_id');
+            } else {
+                $query->whereNull('legacy_clg_admission_id');
+            }
+        }
 
         if ($request->filled('institute')) {
             $query->where('old_centre', $request->institute);
@@ -3494,10 +3518,18 @@ class AdminController extends Controller
 
         $student = OldStudentfromInstituteNew::findOrFail($request->id);
 
+        // Already approved → return early (prevents double-debit when the approve
+        // button is clicked twice or retried after a top-up).
+        if (strtolower((string) $student->status) === 'approved') {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Student admission is already approved.',
+            ]);
+        }
+
         // Resolve institute and course fee for wallet debit (mirrors ApprovecenterAdmission)
         $institute = \App\Models\AddInstitute::where('institute_name', $student->old_centre)->first();
 
-        $walletMessage = null;
         if ($institute) {
             $courseFees = \App\Models\ClgSkillDevelopment::resolveOldFeeForAdmission(
                 $student->old_course,
@@ -3506,23 +3538,29 @@ class AdminController extends Controller
 
             if ($courseFees > 0) {
                 $walletService = new \App\Services\WalletService();
-                if ($walletService->hasSufficientBalance($institute->id, $courseFees)) {
-                    try {
-                        $walletService->debit(
-                            $institute->id,
-                            $courseFees,
-                            'old_student_admission_institute',
-                            $student->enrollment_no ?: $student->application_no,
-                            'admin',
-                            Auth::guard('admin')->id(),
-                        );
-                    } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
-                        $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
-                        $walletMessage = "Student approved but wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Please ask institute to top-up.";
-                    }
-                } else {
+                if (!$walletService->hasSufficientBalance($institute->id, $courseFees)) {
                     $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
-                    $walletMessage = "Student approved but wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Please ask institute to top-up.";
+                    return response()->json([
+                        'status' => 'insufficient_wallet',
+                        'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Please top-up first.",
+                    ], 422);
+                }
+
+                try {
+                    $walletService->debit(
+                        $institute->id,
+                        $courseFees,
+                        'old_student_admission_institute',
+                        $student->enrollment_no ?: $student->application_no,
+                        'admin',
+                        Auth::guard('admin')->id(),
+                    );
+                } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+                    $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                    return response()->json([
+                        'status' => 'insufficient_wallet',
+                        'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Approval was not saved.",
+                    ], 422);
                 }
             }
         }
@@ -3530,14 +3568,13 @@ class AdminController extends Controller
         $student->status = 'approved';
         $student->updated_at = now();
         if (!$student->enrollment_no) {
-            $student->enrollment_no = 'R1' . rand(10000000, 99999999);
+            $student->enrollment_no = $this->oldStudentEnrollmentNumber($student->old_session);
         }
         $student->save();
 
         return response()->json([
             'status' => 200,
             'message' => 'Student admission approved successfully!',
-            'wallet_message' => $walletMessage,
         ]);
     }
 
@@ -3557,6 +3594,22 @@ class AdminController extends Controller
         return response()->json([
             'status' => 200,
             'message' => 'Student admission rejected successfully!',
+        ]);
+    }
+
+    /**
+     * Full old-student record for the admin panel's View modal (pending/approved
+     * admission lists). Mirrors InstituteController::GetOldStudentDetails but is
+     * NOT scoped to a logged-in institute — admin can view any student.
+     */
+    public function GetOldStudentDetailsAdmin($id)
+    {
+        $student = OldStudentfromInstituteNew::findOrFail($id);
+
+        return response()->json([
+            'status' => 200,
+            'student' => $student,
+            'dob_raw' => $student->getRawOriginal('old_dob'),
         ]);
     }
 
@@ -5043,7 +5096,7 @@ class AdminController extends Controller
             "serial_no" => "R50" . rand(100, 999),
             "application_no" => rand(1000000000, 9999999999),
             "password" => $this->generateStrongPassword(8),
-            "enrollment_no" => "R1" . rand(10000000, 99999999),
+            "enrollment_no" => $this->oldStudentEnrollmentNumber($request["old-session"] ?? null),
             "old_class_twschoolinstitution" =>
                 $request["old-class-twschoolinstitution"],
             "old_class_twboardorcouncil" =>
@@ -5220,6 +5273,10 @@ class AdminController extends Controller
                 "edit-student-exam-held-by-year.$semester",
             );
 
+            // One serial + one barcode per semester marksheet, shared by every subject row
+            // (same behaviour as the modern flow). Generated/kept stable per student.
+            [$serialNo, $barCode] = app(OldMarksheetNumberService::class)->resolve($enrollmentNo, $semester);
+
             foreach ($subjects as $index => $subject) {
                 if (empty($subject)) {
                     continue;
@@ -5235,18 +5292,6 @@ class AdminController extends Controller
                 ) {
                     continue;
                 }
-
-                $existing = OldMarksheetSubmit::where(
-                    "enrollment_no",
-                    $enrollmentNo,
-                )
-                    ->where("syllabus_year", $semester)
-                    ->where("subject_name", $subject)
-                    ->first();
-
-                $serialNo = $existing->serial_no ?? rand(10000, 99999);
-                $barCode =
-                    $existing->bar_code ?? rand(100000000000, 999999999999);
 
                 OldMarksheetSubmit::updateOrCreate(
                     [
@@ -5275,6 +5320,7 @@ class AdminController extends Controller
                         "exam_held_date" => $examHeldBySem,
                         "date_of_issue" => $dateOfIssueBySem,
                         "serial_no" => $serialNo,
+
                         "bar_code" => $barCode,
                     ],
                 );
@@ -7727,11 +7773,8 @@ class AdminController extends Controller
 
             $examHeld = ExamHeld::findOrFail($request->exam_held_id);
 
-            // Convert exam_held (mm/yyyy string) to proper date for date columns
-            $examHeldDate = null;
-            if ($examHeld->exam_held && preg_match('#^\d{2}/\d{4}$#', $examHeld->exam_held)) {
-                $examHeldDate = \Carbon\Carbon::createFromFormat('m/Y', $examHeld->exam_held)->startOfMonth()->toDateString();
-            }
+            // Convert exam_held ("MM/YYYY" like 07/2026 OR "YYYY-MM" like 2026-07) to a proper date
+            $examHeldDate = $this->parseExamHeldDate($examHeld->exam_held);
 
             $semSem->update([
                 'marksheet_status' => 'approved',
@@ -7849,7 +7892,16 @@ class AdminController extends Controller
         $semesterStatuses = OldMarksheetSemester::where('enrollment_no', $enrollmentno)
             ->get()->keyBy('syllabus_year');
 
-        return view('admindashboard.admin-old-marksheet-edit', compact('data', 'courses', 'previousResult', 'semesterStatuses'));
+        // Exam-held records for this student's course/session only — same strict
+        // filter as the marksheet pending section (never show all records). If the
+        // admin needs one, they create it in Academics > Exam Held (Old) first.
+        $examHeldOptions = ClgExamHeldOld::where('department', $data->old_course_department)
+            ->where('course', $data->old_course)
+            ->where('session', $data->old_session)
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return view('admindashboard.admin-old-marksheet-edit', compact('data', 'courses', 'previousResult', 'semesterStatuses', 'examHeldOptions'));
     }
 
     /**
@@ -7873,6 +7925,31 @@ class AdminController extends Controller
         $grades       = $request->input('grade', []);
         $gradePoints  = $request->input('grade_point', []);
 
+        // Exam-held picked on the edit page next to Save & Auto-Approve.
+        // - If one is picked, use it (and it will be re-stamped everywhere).
+        // - If not picked but the semester already has one, keep the existing one
+        //   so a plain re-save of marks never wipes the exam-held data.
+        // - If not picked and the semester has none, refuse to auto-approve.
+        $examHeldId = (int) $request->input('exam_held_id', 0);
+        $examHeld = $examHeldId ? ClgExamHeldOld::find($examHeldId) : null;
+        if (!$examHeld) {
+            $existingSem = OldMarksheetSemester::where('enrollment_no', $enrollmentNo)
+                ->where('syllabus_year', $syllabusYear)
+                ->first();
+            if ($existingSem && $existingSem->exam_held_id) {
+                $examHeld = ClgExamHeldOld::find($existingSem->exam_held_id);
+            } else {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Please select an Exam Held before saving & auto-approving this semester.',
+                ], 422);
+            }
+        }
+
+        // One serial + one barcode per semester marksheet, shared by every subject row
+        // (same behaviour as the modern flow). Generated/kept stable per student.
+        [$serialNo, $barCode] = app(OldMarksheetNumberService::class)->resolve($enrollmentNo, $syllabusYear);
+
         foreach ($subjects as $idx => $subject) {
             if (empty($subject)) continue;
             if (empty($theoryMarks[$idx]) && empty($practicalMks[$idx]) && empty($totalMarks[$idx])) continue;
@@ -7895,6 +7972,12 @@ class AdminController extends Controller
                     'result'              => $results[$idx] ?? null,
                     'grade'               => $grades[$idx] ?? null,
                     'grade_point'         => $gradePoints[$idx] ?? null,
+                    'serial_no'           => $serialNo,
+                    'bar_code'            => $barCode,
+                    'exam_held_date'      => $examHeld ? $this->parseExamHeldDate($examHeld->exam_held) : null,
+                    'date_of_issue'       => $examHeld?->date_of_issue,
+                    'main_dateofissue'    => $examHeld?->date_of_issue,
+                    'main_examheld'       => $examHeld ? $this->parseExamHeldDate($examHeld->exam_held) : null,
                 ]
             );
         }
@@ -7905,10 +7988,14 @@ class AdminController extends Controller
                 'syllabus_year' => $syllabusYear,
             ],
             [
-                'semester_label'   => $syllabusYear,
-                'marksheet_status' => 'approved',
-                'approved_at'      => now(),
-                'rejected_reason'  => null,
+                'semester_label'       => $syllabusYear,
+                'marksheet_status'     => 'approved',
+                'approved_at'          => now(),
+                'rejected_reason'      => null,
+                'exam_held_id'         => $examHeld?->id,
+                'exam_held_date'       => $examHeld?->exam_held,
+                'date_of_publication'  => $examHeld?->date_of_publication,
+                'date_of_issue'        => $examHeld?->date_of_issue,
             ]
         );
 
@@ -7959,7 +8046,26 @@ class AdminController extends Controller
 
         $semesters = $query->orderBy('old_marksheet_semesters.submitted_at', 'desc')->get();
 
-        return response()->json(['status' => 200, 'semesters' => $semesters]);
+        // Group by student — one row per student with all their pending semesters
+        // together (same style as the institute old result view).
+        $students = $semesters->groupBy('enrollment_no')->map(function ($group) {
+            $first = $group->first();
+            return [
+                'enrollment_no' => $first->enrollment_no,
+                'old_name'      => $first->old_name,
+                'old_centre'    => $first->old_centre,
+                'old_course'    => $first->old_course,
+                'semesters'     => $group->map(function ($s) {
+                    return [
+                        'semester_id'   => $s->semester_id,
+                        'syllabus_year' => $s->syllabus_year,
+                        'submitted_at'  => $s->submitted_at,
+                    ];
+                })->values(),
+            ];
+        })->values();
+
+        return response()->json(['status' => 200, 'students' => $students]);
     }
 
     /**
@@ -8011,7 +8117,27 @@ class AdminController extends Controller
 
         $semesters = $query->orderBy('old_marksheet_semesters.approved_at', 'desc')->get();
 
-        return response()->json(['status' => 200, 'semesters' => $semesters]);
+        // Group by student — one row per student with all their approved semesters
+        // together (same style as the institute old result view).
+        $students = $semesters->groupBy('enrollment_no')->map(function ($group) {
+            $first = $group->first();
+            return [
+                'enrollment_no' => $first->enrollment_no,
+                'old_name'      => $first->old_name,
+                'old_centre'    => $first->old_centre,
+                'old_course'    => $first->old_course,
+                'semesters'     => $group->map(function ($s) {
+                    return [
+                        'semester_id'    => $s->semester_id,
+                        'syllabus_year'  => $s->syllabus_year,
+                        'exam_held_date' => $s->exam_held_date,
+                        'date_of_issue'  => $s->date_of_issue,
+                    ];
+                })->values(),
+            ];
+        })->values();
+
+        return response()->json(['status' => 200, 'students' => $students]);
     }
 
     /**
@@ -8051,19 +8177,20 @@ class AdminController extends Controller
 
         $examHeldOptions = collect();
         if ($student) {
-            $examHeldOptions = ClgExamHeldOld::where('department', $student->old_course_department)
+            // Only exam-held records matching this student's dept + course + session
+            // (same strict filter as the admin mark entry page).
+            $examHeldQuery = ClgExamHeldOld::where('department', $student->old_course_department)
                 ->where('course', $student->old_course)
-                ->where('session', $student->old_session)
-                ->orderBy('id', 'desc')
-                ->get()
-                ->map(function ($ex) {
-                    return [
-                        'id' => $ex->id,
-                        'exam_held' => $ex->exam_held,
-                        'date_of_publication' => $ex->date_of_publication,
-                        'date_of_issue' => $ex->date_of_issue,
-                    ];
-                });
+                ->where('session', $student->old_session);
+            $examHeldRecords = $examHeldQuery->orderBy('id', 'desc')->get();
+            $examHeldOptions = $examHeldRecords->map(function ($ex) {
+                return [
+                    'id' => $ex->id,
+                    'exam_held' => $ex->exam_held,
+                    'date_of_publication' => $ex->date_of_publication,
+                    'date_of_issue' => $ex->date_of_issue,
+                ];
+            });
         }
 
         return response()->json([
@@ -8094,10 +8221,7 @@ class AdminController extends Controller
 
             $examHeld = ClgExamHeldOld::findOrFail($request->exam_held_id);
 
-            $examHeldDate = null;
-            if ($examHeld->exam_held && preg_match('#^\d{2}/\d{4}$#', $examHeld->exam_held)) {
-                $examHeldDate = \Carbon\Carbon::createFromFormat('m/Y', $examHeld->exam_held)->startOfMonth()->toDateString();
-            }
+            $examHeldDate = $this->parseExamHeldDate($examHeld->exam_held);
 
             $semSem->update([
                 'marksheet_status' => 'approved',
@@ -8123,6 +8247,30 @@ class AdminController extends Controller
             return response()->json(['status' => 422, 'message' => 'Validation error', 'errors' => $e->errors()], 422);
         } catch (\Exception $e) {
             return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Parse an exam-held value that may be stored as "MM/YYYY" (07/2026) OR
+     * "YYYY-MM" (2026-07) into a date string. Returns null when unparseable.
+     */
+    private function parseExamHeldDate(?string $value): ?string
+    {
+        $value = trim((string) $value);
+        if ($value === '') {
+            return null;
+        }
+        foreach (['m/Y', 'Y-m', 'm-Y', 'Y/m'] as $fmt) {
+            try {
+                return \Carbon\Carbon::createFromFormat($fmt, $value)->startOfMonth()->toDateString();
+            } catch (\Throwable $e) {
+                // try next format
+            }
+        }
+        try {
+            return \Carbon\Carbon::parse($value)->startOfMonth()->toDateString();
+        } catch (\Throwable $e) {
+            return null;
         }
     }
 

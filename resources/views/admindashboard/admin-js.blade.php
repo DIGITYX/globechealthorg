@@ -640,18 +640,6 @@
                 view: '.nav-old-students-admission-view'
             },
             {
-                nav: '.nav-new-old-students',
-                view: '.nav-new-old-students-view'
-            },
-            {
-                nav: '.nav-new-old-students-marks-entry',
-                view: '.nav-new-old-students-marks-entry-view'
-            },
-            {
-                nav: '.nav-new-old-students-old-download',
-                view: '.nav-new-old-students-old-download-view'
-            },
-            {
                 nav: '.nav-old-departments',
                 view: '.nav-old-departments-view'
             },
@@ -3738,7 +3726,8 @@
                 institute: institute, 
                 search: search, 
                 status: 'pending',
-                session: session
+                session: session,
+                _t: Date.now() // busts browser cache so approved rows vanish without a page reload
             }, function(data) {
                 if (!data.length) { 
                     $('#admin-inst-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); 
@@ -3781,7 +3770,8 @@
                 status: 'approved',
                 session: session,
                 batch: batch,
-                month: month
+                month: month,
+                _t: Date.now() // busts browser cache
             }, function(data) {
                 if (!data.length) { $('#admin-inst-approved-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No approved applications.</td></tr>'); return; }
                 let html = '';
@@ -3809,7 +3799,7 @@ html += '<button class="btn btn-sm btn-info fze view-inst-approved-btn" data-app
         window.loadAdminInstRejected = function() {
             const institute = $('#admin-inst-rejected-filter').val();
             const search = $('#admin-inst-rejected-search').val();
-            $.get('{{ route("admin-institute-admissions") }}', { institute: institute, search: search, status: 'rejected' }, function(data) {
+            $.get('{{ route("admin-institute-admissions") }}', { institute: institute, search: search, status: 'rejected', _t: Date.now() }, function(data) { // _t busts browser cache
                 if (!data.length) { $('#admin-inst-rejected-tbody').html('<tr><td colspan="7" class="text-center fze text-muted py-3">No rejected applications.</td></tr>'); return; }
                 let html = '';
                 data.forEach(function(s, i) {
@@ -3832,17 +3822,33 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         $('#admin-inst-rejected-filter, #admin-inst-rejected-search').on('input change', window.loadAdminInstRejected);
 
         // ── Old Student Institute Applications ──
+        // Paginate old-student tables to 10 rows per page (destroy + re-init so it
+        // works for AJAX-filled tbody tables as well as server-rendered ones).
+        // Exposed on window: the marksheet load functions below live OUTSIDE this
+        // ready() block (top-level scope), so they need a global reference.
+        window.paginateOldTables = function() {
+            $(document).find('table.old-application-student-table, table.old-admin-application-table').each(function() {
+                var $t = $(this);
+                if ($.fn.DataTable.isDataTable($t[0])) { $t.DataTable().destroy(); }
+                if ($t.find('tbody tr').length && $t.find('tbody tr:first td').length > 1) {
+                    $t.DataTable({ pageLength: 10, ordering: false, lengthChange: false });
+                }
+            });
+        }
+        $(document).ready(paginateOldTables);
+        $(document).on('click', '.nav-old-students, .nav-admin-old-marksentry, .nav-institute-old-student, .nav-institute-old-student-all-download, .nav-institute-old-student-date-entry, .nav-old-student-marksheet-pending, .nav-old-student-marksheet-approved', paginateOldTables);
+
         window.loadOldInstPending = function() {
             const institute = $('#old-inst-pending-filter').val();
             const search = $('#old-inst-pending-search').val();
-            $.get('{{ route("admin-old-student-institute-apps") }}', { institute: institute, search: search, status: 'pending' }, function(data) {
-                if (!data.length) { $('#old-inst-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); return; }
+            $.get('{{ route("admin-old-student-institute-apps") }}', { institute: institute, search: search, status: 'pending', _t: Date.now() }, function(data) { // _t busts browser cache so approved rows vanish without a page reload
+                if (!data.length) { $('#old-inst-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); paginateOldTables(); return; }
                 let html = '';
                 data.forEach(function(s, i) {
                     html += '<tr>';
                     html += '<td class="fze">' + (i+1) + '</td>';
                     html += '<td class="fze">' + s.application_no + '</td>';
-                    html += '<td class="fze text-capitalize">' + (s.old_name || '') + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_name || '') + (s.legacy_clg_admission_id ? ' <span class="badge bg-dark text-white fze ms-1" title="Imported legacy student">Legacy</span>' : '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_centre || '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
                     html += '<td class="fze">' + (s.old_session || '-') + '</td>';
@@ -3853,43 +3859,75 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     html += '</td></tr>';
                 });
                 $('#old-inst-pending-tbody').html(html);
+                paginateOldTables();
             }).fail(function() { $('#old-inst-pending-tbody').html('<tr><td colspan="8" class="text-center text-danger fze">Failed to load.</td></tr>'); });
+        };
+
+        // Legacy image fallback: some imported photos live under old_student_new/
+        window.oldStuImgFallback = function(img, filename) {
+            if (!img.dataset.fb) {
+                img.dataset.fb = '1';
+                img.src = '/storage/old_student_new/' + filename;
+            } else {
+                img.style.display = 'none';
+            }
+        };
+        // Legacy files (images/docs) are bare filenames stored in old_student/;
+        // new ones carry a studentdetails/ prefix and live directly under storage/.
+        window.oldStuFileUrl = function(file) {
+            if (!file) return '';
+            return String(file).indexOf('studentdetails/') === 0 ? '/storage/' + file : '/storage/old_student/' + file;
         };
 
         window.loadOldInstApproved = function() {
             const institute = $('#old-inst-approved-filter').val();
             const search = $('#old-inst-approved-search').val();
-            $.get('{{ route("admin-old-student-institute-apps") }}', { institute: institute, search: search, status: 'approved' }, function(data) {
-                if (!data.length) { $('#old-inst-approved-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No approved applications.</td></tr>'); return; }
+            const legacy = $('#old-inst-approved-legacy').val();
+            $.get('{{ route("admin-old-student-institute-apps") }}', { institute: institute, search: search, status: 'approved', legacy: legacy, _t: Date.now() }, function(data) { // _t busts browser cache
+                if (!data.length) { $('#old-inst-approved-tbody').html('<tr><td colspan="10" class="text-center fze text-muted py-3">No approved applications.</td></tr>'); return; }
                 let html = '';
                 data.forEach(function(s, i) {
+                    // Photo: legacy-imported images live in old_student/ (or old_student_new/), new ones in studentdetails/
+                    var photoHtml = '';
+                    if (s.old_profile_img) {
+                        if (String(s.old_profile_img).indexOf('studentdetails/') === 0) {
+                            photoHtml = '<img src="/storage/' + s.old_profile_img + '" alt="Photo" class="border" style="width:50px;height:50px;object-fit:cover;" onerror="this.style.display=\'none\';">';
+                        } else {
+                            photoHtml = '<img src="/storage/old_student/' + s.old_profile_img + '" alt="Photo" class="border" style="width:50px;height:50px;object-fit:cover;" onerror="oldStuImgFallback(this, \'' + s.old_profile_img + '\')">';
+                        }
+                    } else {
+                        photoHtml = '<i class="bi bi-person-circle text-secondary" style="font-size:2.2rem;"></i>';
+                    }
                     html += '<tr>';
-                    html += '<td class="fze">' + (i+1) + '</td>';
-                    html += '<td class="fze">' + s.application_no + '</td>';
+                    html += '<td class="fze text-center">' + (i+1) + '</td>';
+                    html += '<td class="fze text-center">' + photoHtml + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_name || '') + (s.legacy_clg_admission_id ? ' <span class="badge bg-dark text-white fze ms-1" title="Imported legacy student">Legacy</span>' : '') + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_fathername || '-') + '</td>';
+                    html += '<td class="fze text-center">' + (s.old_dob || '-') + '</td>';
                     html += '<td class="fze">' + (s.enrollment_no || '') + '</td>';
-                    html += '<td class="fze text-capitalize">' + (s.old_name || '') + '</td>';
-                    html += '<td class="fze text-capitalize">' + (s.old_centre || '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
-                    html += '<td class="fze">' + (s.old_session || '-') + '</td>';
+                    html += '<td class="fze text-center">' + (s.old_session || '-') + '</td>';
+                    html += '<td class="fze text-center">' + (s.old_months || '-') + '</td>';
                     html += '<td class="text-center">';
                     html += '<button class="btn btn-sm btn-info fze old-inst-view-btn" data-id="' + s.id + '" data-application="' + (s.application_no || '') + '" data-enrollment="' + (s.enrollment_no || '') + '" data-name="' + (s.old_name || '') + '" data-institute="' + (s.old_centre || '') + '" data-course="' + (s.old_course || '') + '" data-session="' + (s.old_session || '') + '" title="View"><i class="bi bi-eye"></i></button>';
                     html += '</td></tr>';
                 });
                 $('#old-inst-approved-tbody').html(html);
-            }).fail(function() { $('#old-inst-approved-tbody').html('<tr><td colspan="9" class="text-center text-danger fze">Failed to load.</td></tr>'); });
+                paginateOldTables();
+            }).fail(function() { $('#old-inst-approved-tbody').html('<tr><td colspan="10" class="text-center text-danger fze">Failed to load.</td></tr>'); });
         };
 
         window.loadOldInstRejected = function() {
             const institute = $('#old-inst-rejected-filter').val();
             const search = $('#old-inst-rejected-search').val();
-            $.get('{{ route("admin-old-student-institute-apps") }}', { institute: institute, search: search, status: 'rejected' }, function(data) {
+            $.get('{{ route("admin-old-student-institute-apps") }}', { institute: institute, search: search, status: 'rejected', _t: Date.now() }, function(data) { // _t busts browser cache
                 if (!data.length) { $('#old-inst-rejected-tbody').html('<tr><td colspan="7" class="text-center fze text-muted py-3">No rejected applications.</td></tr>'); return; }
                 let html = '';
                 data.forEach(function(s, i) {
                     html += '<tr>';
                     html += '<td class="fze">' + (i+1) + '</td>';
                     html += '<td class="fze">' + s.application_no + '</td>';
-                    html += '<td class="fze text-capitalize">' + (s.old_name || '') + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_name || '') + (s.legacy_clg_admission_id ? ' <span class="badge bg-dark text-white fze ms-1" title="Imported legacy student">Legacy</span>' : '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_centre || '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
                     html += '<td class="fze">' + (s.old_session || '') + '</td>';
@@ -3897,11 +3935,12 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     html += '</tr>';
                 });
                 $('#old-inst-rejected-tbody').html(html);
+                paginateOldTables();
             }).fail(function() { $('#old-inst-rejected-tbody').html('<tr><td colspan="7" class="text-center text-danger fze">Failed to load.</td></tr>'); });
         }
 
         $('#old-inst-pending-filter, #old-inst-pending-search').on('input change', window.loadOldInstPending);
-        $('#old-inst-approved-filter, #old-inst-approved-search').on('input change', window.loadOldInstApproved);
+        $('#old-inst-approved-filter, #old-inst-approved-search, #old-inst-approved-legacy').on('input change', window.loadOldInstApproved);
         $('#old-inst-rejected-filter, #old-inst-rejected-search').on('input change', window.loadOldInstRejected);
 
         // Old Student Approve
@@ -3917,6 +3956,12 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         window.loadOldInstApproved();
                         setTimeout(function() { $('.result-old-centre-admission-table .alert').alert('close'); }, 3000);
                     }
+                },
+                error: function(xhr) {
+                    let msg = 'Something went wrong. Please try again.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $('.result-old-centre-admission-table').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    setTimeout(function() { $('.result-old-centre-admission-table .alert').alert('close'); }, 5000);
                 }
             });
         });
@@ -3941,16 +3986,102 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             });
         });
 
-        // Old Student View Details
+        // Old Student View Details — full detail modal (same as institute panel),
+        // loaded via AJAX so all fields incl. academic details are shown.
         $(document).on('click', '.old-inst-view-btn', function() {
-            var $btn = $(this);
-            $('#old-view-application').text($btn.data('application') || '-');
-            $('#old-view-enrollment').text($btn.data('enrollment') || '-');
-            $('#old-view-name').text($btn.data('name') || '-');
-            $('#old-view-institute').text($btn.data('institute') || '-');
-            $('#old-view-course').text($btn.data('course') || '-');
-            $('#old-view-session').text($btn.data('session') || '-');
-            $('#oldStudentViewModal').modal('show');
+            var id = $(this).data('id');
+            $('#instOldStudentViewModal').modal('show');
+            $('#inst-old-student-modal-body-content').hide();
+            $('#inst-old-student-modal-loading').show();
+
+            $.get('{{ route("admin-old-student-details", "") }}/' + id, function(response) {
+                if (response.status === 200) {
+                    var s = response.student;
+
+                    if (s.old_profile_img) {
+                        var _pfImg = $('#inst-old-view-std-profile-img');
+                        delete _pfImg[0].dataset.fb; // reset fallback state (persistent modal img reused across opens)
+                        _pfImg.attr('src', oldStuFileUrl(s.old_profile_img)).show();
+                        _pfImg.off('error').on('error', function() { oldStuImgFallback(this, s.old_profile_img); });
+                    } else {
+                        $('#inst-old-view-std-profile-img').hide();
+                    }
+
+                    $('#inst-old-view-std-name').text(s.old_name || '—');
+                    $('#inst-old-view-std-enrollment').text(s.enrollment_no || '—');
+                    $('#inst-old-view-std-father').text(s.old_fathername || '—');
+                    $('#inst-old-view-std-mother').text(s.old_mothername || '—');
+                    $('#inst-old-view-std-dob').text(s.old_dob || '—');
+                    $('#inst-old-view-std-mobile').text(s.old_mobile_number || '—');
+                    $('#inst-old-view-std-email').text(s.old_email || '—');
+                    $('#inst-old-view-std-app-no').text(s.application_no || '—');
+                    $('#inst-old-view-std-dept').text(s.old_course_department || '—');
+                    $('#inst-old-view-std-course').text(s.old_course || '—');
+                    $('#inst-old-view-std-session').text(s.old_session || '—');
+                    $('#inst-old-view-std-month').text(s.old_months || '—');
+                    $('#inst-old-view-std-nationality').text(s.old_nationality || '—');
+                    $('#inst-old-view-std-aadhaar').text(s.old_aadhaar_no || '—');
+                    $('#inst-old-view-std-gender').text(s.old_gender || '—');
+                    $('#inst-old-view-std-caste').text(s.old_caste || '—');
+                    $('#inst-old-view-std-religion').text(s.old_religion || '—');
+                    $('#inst-old-view-std-blood').text(s.old_blood_grp || '—');
+
+                    var addr = [s.old_village, s.old_post, s.old_city, s.old_district, s.old_state].filter(Boolean).join(', ');
+                    if (s.old_zip) addr += ' - ' + s.old_zip;
+                    $('#inst-old-view-std-address').text(addr || '—');
+
+                    var status = s.status || 'pending';
+                    var badgeColor = status === 'approved' ? '#28a745' : (status === 'rejected' || status === 'reject' ? '#dc3545' : '#ffc107');
+                    var badgeText = status === 'approved' ? 'Approved' : (status === 'rejected' || status === 'reject' ? 'Rejected' : 'Pending');
+                    $('#inst-old-view-std-status-badge').text(badgeText).css('background-color', badgeColor);
+                    $('#inst-old-student-modal-subtitle').text('App #' + (s.application_no || '') + ' — ' + badgeText);
+
+                    if (s.old_profile_img) {
+                        $('#inst-old-view-std-profile-link').attr('href', oldStuFileUrl(s.old_profile_img)).show();
+                        $('#inst-old-view-std-no-profile-doc').hide();
+                    } else {
+                        $('#inst-old-view-std-profile-link').hide();
+                        $('#inst-old-view-std-no-profile-doc').show();
+                    }
+                    if (s.old_aadhaar_img) {
+                        $('#inst-old-view-std-aadhaar-link').attr('href', oldStuFileUrl(s.old_aadhaar_img)).show();
+                        $('#inst-old-view-std-no-aadhaar-doc').hide();
+                    } else {
+                        $('#inst-old-view-std-aadhaar-link').hide();
+                        $('#inst-old-view-std-no-aadhaar-doc').show();
+                    }
+
+                    // Academic details (Class 10 / 12 / Professional)
+                    function fmtOldAcad(v) { return (v === null || v === undefined || v === '') ? '—' : v; }
+                    function setOldAcademicDoc(linkSel, noSel, doc) {
+                        if (doc) { $(linkSel).attr('href', baseUrl + doc).show(); $(noSel).hide(); }
+                        else { $(linkSel).hide(); $(noSel).show(); }
+                    }
+                    $('#inst-old-view-std-ten-school').text(fmtOldAcad(s.old_class_tenschoolorinstitution));
+                    $('#inst-old-view-std-ten-board').text(fmtOldAcad(s.old_class_tenboardorcouncil));
+                    $('#inst-old-view-std-ten-fullmarks').text(fmtOldAcad(s.old_class_tenfullmarks));
+                    $('#inst-old-view-std-ten-obtained').text(fmtOldAcad(s.old_class_tenmarksobtained));
+                    setOldAcademicDoc('#inst-old-view-std-ten-doc-link', '#inst-old-view-std-no-ten-doc', s.old_class_tensupporteddocument);
+                    $('#inst-old-view-std-tw-school').text(fmtOldAcad(s.old_class_twschoolinstitution));
+                    $('#inst-old-view-std-tw-board').text(fmtOldAcad(s.old_class_twboardorcouncil));
+                    $('#inst-old-view-std-tw-fullmarks').text(fmtOldAcad(s.old_class_twfullmarks));
+                    $('#inst-old-view-std-tw-obtained').text(fmtOldAcad(s.old_class_twmarksobtained));
+                    setOldAcademicDoc('#inst-old-view-std-tw-doc-link', '#inst-old-view-std-no-tw-doc', s.old_class_twsupporteddocument);
+                    $('#inst-old-view-std-prof-institution').text(fmtOldAcad(s.old_class_professionalinstitution));
+                    $('#inst-old-view-std-prof-board').text(fmtOldAcad(s.old_class_professionalboard));
+                    $('#inst-old-view-std-prof-fullmarks').text(fmtOldAcad(s.old_class_professionalfullmarks));
+                    $('#inst-old-view-std-prof-obtained').text(fmtOldAcad(s.old_class_professionalmarksobtained));
+                    setOldAcademicDoc('#inst-old-view-std-prof-doc-link', '#inst-old-view-std-no-prof-doc', s.old_class_professionalsupporteddocument);
+
+                    $('#inst-old-student-modal-loading').hide();
+                    $('#inst-old-student-modal-body-content').show();
+                } else {
+                    $('#inst-old-student-modal-loading').hide();
+                    $('#inst-old-student-modal-body-content').show();
+                }
+            }).fail(function() {
+                $('#inst-old-student-modal-loading').html('<div class="alert alert-danger fze text-center m-4">Failed to load old student details.</div>');
+            });
         });
 
         // ─── Academic marksheet cards based on qualification level ─────────
@@ -9327,9 +9458,11 @@ function dsFormatDisplay(dateStr) {
                     });
                     $('#marksheet-pending-tbody').html(html);
                     $('#marksheet-pending-empty').hide();
+                    paginateOldTables();
                 } else {
                     $('#marksheet-pending-tbody').html('');
                     $('#marksheet-pending-empty').show();
+                    paginateOldTables(); // destroy any stale DataTable so the custom empty state shows cleanly
                 }
             }
         });
@@ -9364,9 +9497,11 @@ function dsFormatDisplay(dateStr) {
                     });
                     $('#marksheet-approved-tbody').html(html);
                     $('#marksheet-approved-empty').hide();
+                    paginateOldTables();
                 } else {
                     $('#marksheet-approved-tbody').html('');
                     $('#marksheet-approved-empty').show();
+                    paginateOldTables(); // destroy any stale DataTable so the custom empty state shows cleanly
                 }
             }
         });
@@ -11655,30 +11790,37 @@ function dsFormatDisplay(dateStr) {
             type: 'GET',
             data: { institute: institute, search: search },
             success: function(response) {
-                if (response.status === 200 && response.semesters && response.semesters.length > 0) {
+                if (response.status === 200 && response.students && response.students.length > 0) {
                     let html = '';
-                    response.semesters.forEach(function(sem, index) {
-                        const fullName = (sem.old_name || sem.applicant_first_name || '') + ' ' + (sem.applicant_last_name || '');
-                        const subAt = sem.submitted_at ? new Date(sem.submitted_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+                    response.students.forEach(function(stu, index) {
+                        const fullName = (stu.old_name || '-');
                         html += '<tr>';
                         html += '<td class="text-center fze">' + (index + 1) + '</td>';
-                        html += '<td class="fze">' + sem.enrollment_no + '</td>';
-                        html += '<td class="fze">' + fullName.trim() + '</td>';
-                        html += '<td class="fze"><span class="badge bg-info text-dark">' + sem.syllabus_year + '</span></td>';
-                        html += '<td class="fze">' + (sem.old_centre || sem.institute_name || '-') + '</td>';
-                        html += '<td class="fze">' + (sem.old_course || sem.applicant_course || '-') + '</td>';
-                        html += '<td class="fze">' + subAt + '</td>';
-                        html += '<td class="text-center">';
-                        html += '<a href="{{ url("admin/old-marksheet/semester/view") }}/' + sem.semester_id + '" target="_blank" class="btn btn-sm btn-info fze me-1" title="View Semester Marksheet"><i class="bi bi-eye"></i></a>';
-                        html += '<button class="btn btn-sm btn-success fze me-1 old-approve-sem-btn" data-semester-id="' + sem.semester_id + '" title="Approve Semester"><i class="bi bi-check-circle"></i></button>';
-                        html += '<button class="btn btn-sm btn-danger fze old-reject-sem-btn" data-semester-id="' + sem.semester_id + '" title="Reject Semester"><i class="bi bi-x-circle"></i></button>';
+                        html += '<td class="fze">' + stu.enrollment_no + '</td>';
+                        html += '<td class="fze">' + fullName + '</td>';
+                        html += '<td class="fze">' + (stu.old_centre || '-') + '</td>';
+                        html += '<td class="fze">' + (stu.old_course || '-') + '</td>';
+                        html += '<td>';
+                        html += '<div class="d-flex flex-column align-items-center gap-1" style="min-width:240px;">';
+                        stu.semesters.forEach(function(sem) {
+                            const subAt = sem.submitted_at ? new Date(sem.submitted_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+                            html += '<div class="d-flex justify-content-center align-items-center gap-1 flex-wrap">';
+                            html += '<span class="badge bg-info text-dark fze" title="Semester">' + sem.syllabus_year + '</span>';
+                            html += '<a href="{{ url("admin/old-marksheet/semester/view") }}/' + sem.semester_id + '" target="_blank" class="btn btn-sm btn-info fze" title="View ' + sem.syllabus_year + ' marksheet | Submitted: ' + subAt + '"><i class="bi bi-eye"></i></a>';
+                            html += '<button class="btn btn-sm btn-success fze old-approve-sem-btn" data-semester-id="' + sem.semester_id + '" title="Approve ' + sem.syllabus_year + '"><i class="bi bi-check-circle me-1"></i>Approve</button>';
+                            html += '<button class="btn btn-sm btn-danger fze old-reject-sem-btn" data-semester-id="' + sem.semester_id + '" title="Reject ' + sem.syllabus_year + '"><i class="bi bi-x-circle me-1"></i>Reject</button>';
+                            html += '</div>';
+                        });
+                        html += '</div>';
                         html += '</td></tr>';
                     });
                     $('#old-stu-marksheet-pending-tbody').html(html);
                     $('#old-stu-marksheet-pending-empty').hide();
+                    paginateOldTables();
                 } else {
                     $('#old-stu-marksheet-pending-tbody').html('');
                     $('#old-stu-marksheet-pending-empty').show();
+                    paginateOldTables(); // destroy any stale DataTable so the custom empty state shows cleanly
                 }
             }
         });
@@ -11695,27 +11837,38 @@ function dsFormatDisplay(dateStr) {
             type: 'GET',
             data: { institute: institute, search: search, month: month },
             success: function(response) {
-                if (response.status === 200 && response.semesters && response.semesters.length > 0) {
+                if (response.status === 200 && response.students && response.students.length > 0) {
                     let html = '';
-                    response.semesters.forEach(function(sem, index) {
-                        const fullName = (sem.old_name || sem.applicant_first_name || '') + ' ' + (sem.applicant_last_name || '');
+                    response.students.forEach(function(stu, index) {
+                        const fullName = (stu.old_name || '-');
                         html += '<tr>';
                         html += '<td class="text-center fze">' + (index + 1) + '</td>';
-                        html += '<td class="fze">' + sem.enrollment_no + '</td>';
-                        html += '<td class="fze">' + fullName.trim() + '</td>';
-                        html += '<td class="fze"><span class="badge bg-success">' + sem.syllabus_year + '</span></td>';
-                        html += '<td class="fze">' + (sem.old_centre || sem.institute_name || '-') + '</td>';
-                        html += '<td class="fze">' + (sem.old_course || sem.applicant_course || '-') + '</td>';
-                        html += '<td class="fze">' + (sem.exam_held_date || '-') + '</td>';
+                        html += '<td class="fze">' + stu.enrollment_no + '</td>';
+                        html += '<td class="fze">' + fullName + '</td>';
+                        html += '<td class="fze">' + (stu.old_centre || '-') + '</td>';
+                        html += '<td class="fze">' + (stu.old_course || '-') + '</td>';
                         html += '<td class="text-center">';
-                        html += '<a href="{{ url("admin/old-marksheet/semester/view") }}/' + sem.semester_id + '" target="_blank" class="btn btn-sm btn-info fze" title="View Semester Marksheet"><i class="bi bi-eye"></i></a>';
+                        html += '<div class="d-flex justify-content-center gap-3 flex-wrap">';
+                        stu.semesters.forEach(function(sem) {
+                            const tip = 'Statement of Marks — ' + sem.syllabus_year
+                                + (sem.exam_held_date ? ' | Exam: ' + sem.exam_held_date : '')
+                                + (sem.date_of_issue ? ' | Issue: ' + sem.date_of_issue : '');
+                            html += '<div class="d-flex flex-column align-items-center gap-1">';
+                            html += '<span class="badge bg-success fze" title="' + tip + '">' + sem.syllabus_year
+                                + (sem.exam_held_date ? ' — Exam: ' + sem.exam_held_date : '') + '</span>';
+                            html += '<a href="{{ url("admin/old-marksheet/semester/view") }}/' + sem.semester_id + '" target="_blank" class="btn btn-sm btn-success shadow-none fze" title="' + tip + '"><i class="bi bi-file-text me-1"></i> View Result</a>';
+                            html += '</div>';
+                        });
+                        html += '</div>';
                         html += '</td></tr>';
                     });
                     $('#old-stu-marksheet-approved-tbody').html(html);
                     $('#old-stu-marksheet-approved-empty').hide();
+                    paginateOldTables();
                 } else {
                     $('#old-stu-marksheet-approved-tbody').html('');
                     $('#old-stu-marksheet-approved-empty').show();
+                    paginateOldTables(); // destroy any stale DataTable so the custom empty state shows cleanly
                 }
             }
         });

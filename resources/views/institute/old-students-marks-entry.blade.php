@@ -13,8 +13,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($newoldStudents as $oldStudent)
-                    @if($oldStudent->status == 'approved')
+                    @forelse($oldMarksEntryStudents as $oldStudent)
                     @php
                         $semStatuses = $oldStudent->semesterStatuses;
                     @endphp
@@ -54,10 +53,9 @@
                             <a href="{{ route('institute-old-marksheet-edit', $oldStudent->enrollment_no ) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Edit Marksheet"><i class="fa-solid fa-file-invoice"></i></a>
                         </td>
                     </tr>
-                    @endif
                     @empty
                     <tr>
-                        <td colspan="6" class="text-center text-muted fze py-4">No approved old students found for marks entry.</td>
+                        <td colspan="6" class="text-center text-muted fze py-4">No old students pending marks entry — all marksheets approved.</td>
                     </tr>
                     @endforelse
                 </tbody>

@@ -1,6 +1,6 @@
 <div class="nav-admin-old-marksentry-view h-100">
-    <div class="card border-0 bg-light shadow w-100 overflow-auto">
-        <div class="card-body" style="width: 100vw;">
+    <div class="card border-0 bg-light shadow w-100">
+        <div class="card-body">
             <table class="table table-bordered table-hover table-striped table-responsive p-2 old-admin-application-table">
                 <thead>
                     <tr>
@@ -14,7 +14,6 @@
                 </thead>
                 <tbody>
                     @forelse($newoldStudents as $student)
-                    @if($student->status == 'approved')
                     <tr>
                         <th scope="row" class="text-capitalize fze main-font">{{ $loop->iteration }}</th>
                         <td class="text-capitalize fze main-font text-center">{{ $student->enrollment_no }}</td>
@@ -25,10 +24,9 @@
                             <a href="{{ route('admin-old-marksheet-edit', $student->enrollment_no) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Enter Marks (Auto-Approved)"><i class="fa-solid fa-file-invoice me-1"></i>Enter Marks</a>
                         </td>
                     </tr>
-                    @endif
                     @empty
                     <tr>
-                        <td colspan="6" class="text-center text-muted fze py-4">No approved old students found for marks entry.</td>
+                        <td colspan="6" class="text-center text-muted fze py-4">No old students pending marks entry — all marksheets approved.</td>
                     </tr>
                     @endforelse
                 </tbody>

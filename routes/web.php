@@ -346,6 +346,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/old-student-institute-apps", "FetchOldStudentInstituteApps")->name("admin-old-student-institute-apps");
         Route::post("admin/old-student-admission/approve", "ApproveOldStudentAdmission")->name("admin-old-student-admission-approve");
         Route::post("admin/old-student-admission/reject", "RejectOldStudentAdmission")->name("admin-old-student-admission-reject");
+        Route::get("admin/old-student-details/{id}", "GetOldStudentDetailsAdmin")->name("admin-old-student-details");
         Route::get("rahsc-certificate/{id}", "RahscCertificate")->name("rahsc-certificate");
 
         // Old Department / Course / Subject views

@@ -26,6 +26,7 @@ use App\Models\Syllabus;
 use App\Models\Datesheet;
 use App\Models\InstituteWallet;
 use App\Services\ClgOldStudentViewService;
+use App\Services\OldMarksheetNumberService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\WalletTransaction;
 use App\Models\WalletCreditRequest;
@@ -74,6 +75,34 @@ class InstituteController extends Controller
             $oldstudents = collect();
         }
         $newoldStudents = $currentInstitute->oldInstituteStudents()->with('semesterStatuses')->get();
+
+        // Old marks entry list: only students who still have at least one
+        // non-approved semester marksheet. Once ALL their year marksheets are
+        // approved by the admin, they disappear from here and show only in the
+        // old result list. Sorted with the most recently active on top.
+        $latestActivity = function ($s) {
+            $latest = $s->semesterStatuses->max(fn ($sem) => max(
+                (int) (strtotime((string) $sem->submitted_at) ?: 0),
+                (int) (strtotime((string) $sem->updated_at) ?: 0)
+            ));
+            if ($latest) {
+                return $latest;
+            }
+            return $s->created_at ? (int) strtotime($s->created_at) : 0;
+        };
+
+        $oldMarksEntryStudents = $newoldStudents
+            ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets())
+            ->sortByDesc($latestActivity)
+            ->values();
+
+        // Old result list: all approved old students (including fully-approved
+        // ones), sorted with the most recently active on top.
+        $oldResultStudents = $newoldStudents
+            ->filter(fn ($s) => $s->status === 'approved')
+            ->sortByDesc($latestActivity)
+            ->values();
+
         $allSessions = \App\Models\AcademicSession::where('status', 'active')->orderBy('session_name')->get();
 
         // OLD academics module: departments & sessions (used by the old student admission form)
@@ -166,7 +195,7 @@ class InstituteController extends Controller
 
         return view('institute.dashboard', compact(
             'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'oldstudents',
-            'newoldStudents', 'allSessions', 'oldInstituteDepartments',
+            'newoldStudents', 'oldMarksEntryStudents', 'oldResultStudents', 'allSessions', 'oldInstituteDepartments',
             'oldDepartments', 'oldSessions',
             'renewalDaysRemaining', 'isExpired',
             'pendingMarksheetWarnings', 'instituteAffiliations',
@@ -220,9 +249,18 @@ class InstituteController extends Controller
     {
         $institute = Auth::guard('center')->user();
         $query = OldStudentfromInstituteNew::where('old_centre', $institute->institute_name)
-            ->select('id', 'application_no', 'enrollment_no', 'old_name', 'old_course',
+            ->select('id', 'application_no', 'enrollment_no', 'old_name', 'old_fathername',
+                     'old_dob', 'old_profile_img', 'old_course',
                      'old_session', 'old_months', 'old_course_department',
-                     'status', 'reject_reason');
+                     'status', 'reject_reason', 'legacy_clg_admission_id');
+
+        if ($request->filled('legacy')) {
+            if ((string) $request->legacy === '1') {
+                $query->whereNotNull('legacy_clg_admission_id');
+            } else {
+                $query->whereNull('legacy_clg_admission_id');
+            }
+        }
 
         if ($request->filled('department')) {
             $query->where('old_course_department', $request->department);
@@ -1635,7 +1673,7 @@ class InstituteController extends Controller
             'serial_no' => 'R50' . rand(100, 999),
             'application_no' => rand(1000000000, 9999999999),
             'password' => $this->generateStrongPassword(8),
-            'enrollment_no' => 'R1' . rand(10000000, 99999999),
+            'enrollment_no' => $this->oldStudentEnrollmentNumber($request['old-session'] ?? null),
             'old_class_twschoolinstitution' => $request['old-class-twschoolinstitution'],
             'old_class_twboardorcouncil' => $request['old-class-twboardorcouncil'],
             'old_class_twfullmarks' => $request['old-class-twfullmarks'],
@@ -1662,25 +1700,8 @@ class InstituteController extends Controller
             $matchData['old_class_twsupporteddocument'] = $request->file('old-class-twsupporteddocument')->store('studentdetails', 'public');
         }
 
-        // Wallet-based fee resolution (same as new student admission):
-        // current session → new center fee, concluded session → old fee.
-        $currentInstitute = Auth::guard('center')->user();
-        $courseFees = ClgSkillDevelopment::resolveOldFeeForAdmission(
-            $request['old-course'],
-            $request['old-session'] ?? null
-        );
-
-        if ($courseFees > 0) {
-            $walletService = new WalletService();
-            if (!$walletService->hasSufficientBalance($currentInstitute->id, $courseFees)) {
-                $currentBalance = $walletService->getOrCreateWallet($currentInstitute->id)->balance;
-                return response()->json([
-                    'status' => 'insufficient_wallet',
-                    'message' => "Wallet balance ₹{$currentBalance} insufficient for this course (₹{$courseFees} required). Please request a top-up.",
-                ], 422);
-            }
-        }
-
+        // Submission is always allowed even with zero wallet balance — the wallet
+        // is checked (and blocked) at admin approval time, same as new admission.
         $matchData['status'] = 'pending';
         $result = OldStudentfromInstituteNew::create($matchData);
         if ($result) {
@@ -1741,6 +1762,10 @@ class InstituteController extends Controller
             $dateOfIssueBySem   = $request->input("edit-student-date-of-issue-by-year.$semester");
             $examHeldBySem      = $request->input("edit-student-exam-held-by-year.$semester");
 
+            // One serial + one barcode per semester marksheet, shared by every subject row
+            // (same behaviour as the modern flow). Generated/kept stable per student.
+            [$serialNo, $barCode] = app(OldMarksheetNumberService::class)->resolve($enrollmentNo, $semester);
+
             foreach ($subjects as $index => $subject) {
                 if (empty($subject)) continue;
 
@@ -1754,14 +1779,6 @@ class InstituteController extends Controller
                 ) {
                     continue;
                 }
-
-                $existing = OldMarksheetSubmit::where('enrollment_no', $enrollmentNo)
-                    ->where('syllabus_year', $semester)
-                    ->where('subject_name', $subject)
-                    ->first();
-
-                $serialNo = $existing->serial_no ?? rand(10000, 99999);
-                $barCode  = $existing->bar_code ?? rand(100000000000, 999999999999);
 
                 OldMarksheetSubmit::updateOrCreate(
                     [
@@ -1830,6 +1847,10 @@ class InstituteController extends Controller
         $grades       = $request->input('grade', []);
         $gradePoints  = $request->input('grade_point', []);
 
+        // One serial + one barcode per semester marksheet, shared by every subject row
+        // (same behaviour as the modern flow). Generated/kept stable per student.
+        [$serialNo, $barCode] = app(OldMarksheetNumberService::class)->resolve($enrollmentNo, $syllabusYear);
+
         foreach ($subjects as $idx => $subject) {
             if (empty($subject)) continue;
             if (empty($theoryMarks[$idx]) && empty($practicalMks[$idx]) && empty($totalMarks[$idx])) continue;
@@ -1852,6 +1873,8 @@ class InstituteController extends Controller
                     'result'              => $results[$idx] ?? null,
                     'grade'               => $grades[$idx] ?? null,
                     'grade_point'         => $gradePoints[$idx] ?? null,
+                    'serial_no'           => $serialNo,
+                    'bar_code'            => $barCode,
                 ]
             );
         }

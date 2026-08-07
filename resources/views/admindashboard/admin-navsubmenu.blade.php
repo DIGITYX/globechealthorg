@@ -80,8 +80,6 @@
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-students">old students view - old</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-students-admission">old students admission</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-new-old-students">old students view - new</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-new-old-students-marks-entry">old students marks entry</li>            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-new-old-students-old-download">old students all download</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-subjects"><i class="bi bi-journal-text me-2"></i>syllabus old</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-student-admission-pending"><i class="bi bi-hourglass-split me-2"></i>admission pending</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-student-admission-approved"><i class="bi bi-check-circle me-2"></i>admission approved</li>

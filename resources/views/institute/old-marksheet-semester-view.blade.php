@@ -36,7 +36,7 @@
                         </div>
                     </div>
                     <div class="d-flex mt-2 justify-content-between">
-                        <div></div>
+                        <div class="main-font" style="font-size: 14px; font-family: serif; font-weight: 600;">Sr No. : {{ $student->serial_no ?? $studentsprofile->serial_no ?? '—' }}</div>
                         <div class="ps-5 ms-5">
                             <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
                             <h5 class="text-center my-3 main-font" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
@@ -142,6 +142,14 @@
                             result declared : {{ $issueDate ? $issueDate->format('d-m-Y') : 'Pending' }}
                         </p>
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">qualitiative value : </p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div>
+                            <img src="https://quickchart.io/barcode?type=code39&text={{ $student->bar_code ?? $studentsprofile->bar_code ?? 'N/A' }}" alt="barcode" style="height: 50px; width: 250px; mix-blend-mode: multiply;">
+                        </div>
+                        <div>
+                            <img src="https://quickchart.io/qr?text={{ urlencode('NAME: ' . ($studentsprofile->old_name ?? '') . ', ENROLLMENT NO: ' . ($studentsprofile->enrollment_no ?? '') . ', COURSE: ' . ($studentsprofile->old_course ?? '') . ', SR.NO: ' . ($student->serial_no ?? '')) }}" alt="QR Code" style="height: 100px; width: 100px; mix-blend-mode: multiply;">
+                        </div>
                     </div>
                 </div>
             </div>

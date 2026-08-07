@@ -164,6 +164,88 @@
                         </div>
                     </div>
 
+                    <!-- Academic Details Section -->
+                    <div class="card border-0 shadow-sm mb-3" style="background-color: white; border-radius: 10px; border-left: 4px solid #0d6efd !important;">
+                        <div class="card-body py-3">
+                            <h6 class="fze main-font fw-bold mb-2 text-capitalize" style="color:#0d6efd;"><i class="bi bi-mortarboard me-1"></i>academic details</h6>
+
+                            <!-- Class 10th -->
+                            <table class="table table-bordered table-sm align-middle mb-3 fze">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="text-center text-capitalize main-font">class 10th school/institution</th>
+                                        <th class="text-center text-capitalize main-font">board/council</th>
+                                        <th class="text-center text-capitalize main-font">full marks</th>
+                                        <th class="text-center text-capitalize main-font">marks obtained</th>
+                                        <th class="text-center text-capitalize main-font">document</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center text-capitalize" id="inst-old-view-std-ten-school">—</td>
+                                        <td class="text-center text-capitalize" id="inst-old-view-std-ten-board">—</td>
+                                        <td class="text-center" id="inst-old-view-std-ten-fullmarks">—</td>
+                                        <td class="text-center" id="inst-old-view-std-ten-obtained">—</td>
+                                        <td class="text-center">
+                                            <a href="#" id="inst-old-view-std-ten-doc-link" target="_blank" class="btn btn-sm fze" style="background-color:#0d6efd; color:white; display:none;" onmouseover="this.style.backgroundColor='#0a58ca'" onmouseout="this.style.backgroundColor='#0d6efd'"><i class="bi bi-eye me-1"></i>View</a>
+                                            <span class="fze main-font text-muted small" id="inst-old-view-std-no-ten-doc">Not available</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Class 12th -->
+                            <table class="table table-bordered table-sm align-middle mb-3 fze">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="text-center text-capitalize main-font">class 12th school/institution</th>
+                                        <th class="text-center text-capitalize main-font">board/council</th>
+                                        <th class="text-center text-capitalize main-font">full marks</th>
+                                        <th class="text-center text-capitalize main-font">marks obtained</th>
+                                        <th class="text-center text-capitalize main-font">document</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center text-capitalize" id="inst-old-view-std-tw-school">—</td>
+                                        <td class="text-center text-capitalize" id="inst-old-view-std-tw-board">—</td>
+                                        <td class="text-center" id="inst-old-view-std-tw-fullmarks">—</td>
+                                        <td class="text-center" id="inst-old-view-std-tw-obtained">—</td>
+                                        <td class="text-center">
+                                            <a href="#" id="inst-old-view-std-tw-doc-link" target="_blank" class="btn btn-sm fze" style="background-color:#0d6efd; color:white; display:none;" onmouseover="this.style.backgroundColor='#0a58ca'" onmouseout="this.style.backgroundColor='#0d6efd'"><i class="bi bi-eye me-1"></i>View</a>
+                                            <span class="fze main-font text-muted small" id="inst-old-view-std-no-tw-doc">Not available</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Graduation / Professional -->
+                            <table class="table table-bordered table-sm align-middle mb-0 fze">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="text-center text-capitalize main-font">graduation/professional institution</th>
+                                        <th class="text-center text-capitalize main-font">university/board/council</th>
+                                        <th class="text-center text-capitalize main-font">full marks</th>
+                                        <th class="text-center text-capitalize main-font">marks obtained</th>
+                                        <th class="text-center text-capitalize main-font">document</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center text-capitalize" id="inst-old-view-std-prof-institution">—</td>
+                                        <td class="text-center text-capitalize" id="inst-old-view-std-prof-board">—</td>
+                                        <td class="text-center" id="inst-old-view-std-prof-fullmarks">—</td>
+                                        <td class="text-center" id="inst-old-view-std-prof-obtained">—</td>
+                                        <td class="text-center">
+                                            <a href="#" id="inst-old-view-std-prof-doc-link" target="_blank" class="btn btn-sm fze" style="background-color:#0d6efd; color:white; display:none;" onmouseover="this.style.backgroundColor='#0a58ca'" onmouseout="this.style.backgroundColor='#0d6efd'"><i class="bi bi-eye me-1"></i>View</a>
+                                            <span class="fze main-font text-muted small" id="inst-old-view-std-no-prof-doc">Not available</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
                     <!-- Documents Section -->
                     <div class="card border-0 shadow-sm" style="background-color: white; border-radius: 10px; border-left: 4px solid #28a745 !important;">
                         <div class="card-body py-3">

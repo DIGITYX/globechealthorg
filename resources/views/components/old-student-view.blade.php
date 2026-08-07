@@ -289,6 +289,7 @@
                 html += '</ul></nav></div></div></div>';
 
                 $('.nav-old-students-view').html(html);
+                if (typeof paginateOldTables === 'function') { paginateOldTables(); }
             }
 
             // ── View Clg Certificate Student Details ──

@@ -3646,9 +3646,6 @@ class AdminController extends Controller
         if ($request->filled('department')) {
             $query->where('department', $request->get('department'));
         }
-        if ($request->filled('certification_body')) {
-            $query->where('certification_body', $request->get('certification_body'));
-        }
 
         $courses = $query->orderBy('id', 'asc')->paginate($perPage);
         return response()->json($courses);
@@ -4254,6 +4251,65 @@ class AdminController extends Controller
         $fee = \App\Models\CenterFee::findOrFail($id);
         $fee->delete();
         return response()->json(['status' => 200, 'message' => 'Center fee deleted successfully.']);
+    }
+
+    // ─── Old Academic: Old Center Fee Management (old_center_fees) ───────────
+
+    /**
+     * Fetch all old center fee rows, optionally filtered by department.
+     */
+    public function FetchOldCenterFees(Request $request)
+    {
+        $query = \App\Models\OldCenterFee::query();
+        if ($request->filled('department')) {
+            $query->where('department', $request->department);
+        }
+        $fees = $query->orderBy('department')->orderBy('course')->get();
+        return response()->json(['status' => 200, 'data' => $fees]);
+    }
+
+    /**
+     * Create or update an old center fee row for a course.
+     */
+    public function SaveOldCenterFee(Request $request)
+    {
+        $validated = $request->validate([
+            'department'     => 'required|string',
+            'course'         => 'required|string',
+            'old_fee1'       => 'required|numeric|min:0',
+            'old_fee2'       => 'required|numeric|min:0',
+            'old_fee3'       => 'required|numeric|min:0',
+            'consultant_fee' => 'required|numeric|min:0',
+        ], [
+            'department.required'     => 'Please select a department.',
+            'course.required'         => 'Please select a course.',
+            'old_fee1.required'       => 'Old Fee 1 is required.',
+            'old_fee2.required'       => 'Old Fee 2 is required.',
+            'old_fee3.required'       => 'Old Fee 3 is required.',
+            'consultant_fee.required' => 'Consultant fee is required.',
+        ]);
+
+        $fee = \App\Models\OldCenterFee::updateOrCreate(
+            ['department' => $validated['department'], 'course' => $validated['course']],
+            [
+                'old_fee1'       => $validated['old_fee1'],
+                'old_fee2'       => $validated['old_fee2'],
+                'old_fee3'       => $validated['old_fee3'],
+                'consultant_fee' => $validated['consultant_fee'],
+            ]
+        );
+
+        return response()->json(['status' => 200, 'message' => 'Old center fee saved successfully.', 'data' => $fee]);
+    }
+
+    /**
+     * Delete an old center fee row by id.
+     */
+    public function DeleteOldCenterFee($id)
+    {
+        $fee = \App\Models\OldCenterFee::findOrFail($id);
+        $fee->delete();
+        return response()->json(['status' => 200, 'message' => 'Old center fee deleted successfully.']);
     }
 
     // ─── Institute Affiliation Options (master entities) ─────────────────────
@@ -9825,7 +9881,6 @@ class AdminController extends Controller
         $request->validate([
             'short_name' => 'required',
             'course' => 'required',
-            'certification_body' => 'nullable',
             'student_fees' => 'nullable|numeric',
         ]);
 
@@ -9835,7 +9890,6 @@ class AdminController extends Controller
             'course' => $request->course,
             'duration' => $request->duration,
             'eligibility' => $request->eligibility,
-            'certification_body' => $request->certification_body,
             'student_fees' => $request->student_fees,
             'center_new_student_fees' => $request->center_new_student_fees,
             'center_old_student_fees' => $request->center_old_student_fees,
@@ -9855,7 +9909,6 @@ class AdminController extends Controller
             'course' => $request->course,
             'duration' => $request->duration,
             'eligibility' => $request->eligibility,
-            'certification_body' => $request->certification_body,
             'student_fees' => $request->student_fees,
             'center_new_student_fees' => $request->center_new_student_fees,
             'center_old_student_fees' => $request->center_old_student_fees,

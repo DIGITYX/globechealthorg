@@ -7,21 +7,14 @@
         </div>
         <div class="card-body">
             <div class="row mb-3">
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <label class="form-label fze main-font text-capitalize">search by name or code</label>
                     <input id="old-course-search" type="text" class="form-control shadow-none fze main-font" placeholder="Search course name or short code...">
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <label class="form-label fze main-font text-capitalize">filter by department</label>
                     <select id="old-course-dept-filter" class="form-select shadow-none fze main-font">
                         <option value="">-- All Departments --</option>
-                    </select>
-                </div>
-                <div class="col-md-4">
-                    <label class="form-label fze main-font text-capitalize">filter by certification body</label>
-                    <select id="old-course-cert-filter" class="form-select shadow-none fze main-font">
-                        <option value="">-- All Bodies --</option>
-                        <option value="GHSC">GHSC</option>
                     </select>
                 </div>
             </div>
@@ -35,7 +28,6 @@
                             <th class="fze text-capitalize" style="color:#7a0202;">Department</th>
                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Eligibility</th>
-                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Cert. Body</th>
                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Student Fees</th>
                         </tr>
                     </thead>

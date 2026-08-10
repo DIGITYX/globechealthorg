@@ -48,6 +48,8 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-session"><i class="bi bi-calendar-range me-2"></i>session</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-occupied"><i class="bi bi-people me-2"></i>occupied</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-exam-held"><i class="bi bi-calendar-check me-2"></i>exam held</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-center-fee-add"><i class="bi bi-currency-rupee me-2"></i>add center fee</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-center-fee-view"><i class="bi bi-table me-2"></i>view center fee</li>
         </ul>
     </div>
 
@@ -60,6 +62,8 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-session"><i class="bi bi-calendar-range me-2"></i>session</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-occupied"><i class="bi bi-people me-2"></i>occupied</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-exam-held"><i class="bi bi-calendar-check me-2"></i>exam held</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-center-fee-add"><i class="bi bi-currency-rupee me-2"></i>add center fee</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-center-fee-view"><i class="bi bi-table me-2"></i>view center fee</li>
         </ul>
     </div>
 

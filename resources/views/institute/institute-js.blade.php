@@ -177,7 +177,7 @@
             students.forEach(function(s, i) {
                 var _oldName = (s.old_name || '-');
                 if (status === 'approved' && s.legacy_clg_admission_id) {
-                    _oldName += ' <span class="badge bg-dark text-white fze ms-1" title="Imported legacy student">Legacy</span>';
+                    _oldName += ' <span class="badge bg-dark text-white fze ms-1" title="Imported old student">Old</span>';
                 }
 
                 if (status === 'approved') {

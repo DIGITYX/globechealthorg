@@ -483,6 +483,11 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("academics-old/delete-course", "DeleteOldClgCourse")->name("academics-old-delete-course");
         Route::post("academics-old/fetch-course-details", "FetchOldCoursesByDepartment")->name("academics-old-fetch-courses-by-dept");
 
+        // Academics Old - Center Fee Management (old_center_fees)
+        Route::get("academics-old/center-fees", "FetchOldCenterFees")->name("academics-old-center-fees-fetch");
+        Route::post("academics-old/center-fees", "SaveOldCenterFee")->name("academics-old-center-fees-save");
+        Route::delete("academics-old/center-fees/{id}", "DeleteOldCenterFee")->name("academics-old-center-fees-delete");
+
         // Wallet
         Route::get("admin/wallet", "WalletIndex")->name("admin-wallet-index");
         Route::post("admin/wallet/topup", "DirectTopUp")->name("admin-wallet-topup");

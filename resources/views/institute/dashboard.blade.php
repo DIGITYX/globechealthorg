@@ -3073,7 +3073,7 @@
                                         <div class="col-md-4">
                                             <select class="form-select shadow-none fze main-font" id="inst-old-approved-filter-legacy">
                                                 <option value="">All Students</option>
-                                                <option value="1">Legacy (Old Data)</option>
+                                                <option value="1">Old Data</option>
                                                 <option value="0">New (Admissions)</option>
                                             </select>
                                         </div>

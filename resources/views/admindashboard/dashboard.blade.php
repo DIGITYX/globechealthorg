@@ -695,6 +695,12 @@
                                     <div class="academics-old-exam-held-view" style="display:none;">
                                         @include('components.academics-old-exam-held')
                                     </div>
+                                    <div class="academics-old-center-fee-add-view" style="display:none;">
+                                        @include('components.academics-old-center-fee-add')
+                                    </div>
+                                    <div class="academics-old-center-fee-view-view" style="display:none;">
+                                        @include('components.academics-old-center-fee-view')
+                                    </div>
                                     <div class="career-path-content-view-data">
                                         <div class="container-fluid">
                                             <form id="career-path-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2">
@@ -1991,7 +1997,7 @@
                                                         </select>
                                                         <select id="old-inst-approved-legacy" class="form-select shadow-none fze main-font" style="width:170px;">
                                                             <option value="">All Students</option>
-                                                            <option value="1">Legacy (Old Data)</option>
+                                                            <option value="1">Old Data</option>
                                                             <option value="0">New (Admissions)</option>
                                                         </select>
                                                     </div>

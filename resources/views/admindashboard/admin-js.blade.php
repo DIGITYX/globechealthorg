@@ -603,6 +603,14 @@
                 view: '.academics-old-exam-held-view'
             },
             {
+                nav: '.nav-academics-old-center-fee-add',
+                view: '.academics-old-center-fee-add-view'
+            },
+            {
+                nav: '.nav-academics-old-center-fee-view',
+                view: '.academics-old-center-fee-view-view'
+            },
+            {
                 nav: '.nav-admin-marksentry',
                 view: '.nav-admin-marksentry-view'
             },
@@ -3866,7 +3874,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     html += '<tr>';
                     html += '<td class="fze">' + (i+1) + '</td>';
                     html += '<td class="fze">' + s.application_no + '</td>';
-                    html += '<td class="fze text-capitalize">' + (s.old_name || '') + (s.legacy_clg_admission_id ? ' <span class="badge bg-dark text-white fze ms-1" title="Imported legacy student">Legacy</span>' : '') + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_name || '') + (s.legacy_clg_admission_id ? ' <span class="badge bg-dark text-white fze ms-1" title="Imported old student">Old</span>' : '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_centre || '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
                     html += '<td class="fze">' + (s.old_session || '-') + '</td>';
@@ -3918,7 +3926,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     html += '<tr>';
                     html += '<td class="fze text-center">' + (i+1) + '</td>';
                     html += '<td class="fze text-center">' + photoHtml + '</td>';
-                    html += '<td class="fze text-capitalize">' + (s.old_name || '') + (s.legacy_clg_admission_id ? ' <span class="badge bg-dark text-white fze ms-1" title="Imported legacy student">Legacy</span>' : '') + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_name || '') + (s.legacy_clg_admission_id ? ' <span class="badge bg-dark text-white fze ms-1" title="Imported old student">Old</span>' : '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_fathername || '-') + '</td>';
                     html += '<td class="fze text-center">' + (s.old_dob || '-') + '</td>';
                     html += '<td class="fze">' + (s.enrollment_no || '') + '</td>';
@@ -3944,7 +3952,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     html += '<tr>';
                     html += '<td class="fze">' + (i+1) + '</td>';
                     html += '<td class="fze">' + s.application_no + '</td>';
-                    html += '<td class="fze text-capitalize">' + (s.old_name || '') + (s.legacy_clg_admission_id ? ' <span class="badge bg-dark text-white fze ms-1" title="Imported legacy student">Legacy</span>' : '') + '</td>';
+                    html += '<td class="fze text-capitalize">' + (s.old_name || '') + (s.legacy_clg_admission_id ? ' <span class="badge bg-dark text-white fze ms-1" title="Imported old student">Old</span>' : '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_centre || '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
                     html += '<td class="fze">' + (s.old_session || '') + '</td>';
@@ -9216,6 +9224,566 @@ function dsFormatDisplay(dateStr) {
         });
 
         // ===================================================================
+        // OLD ACADEMIC — CENTER FEE (ADD SECTION)
+        // ===================================================================
+
+        // Add Old Center Fee state: selected dept, saved fees (fetched once per dept),
+        // and any unsaved edits captured when navigating between pages.
+        let lastOcfAddDept = '';
+        let ocfAddFeesCache = {};        // dept -> { course: feeRow }
+        let ocfAddPendingEdit = {};      // dept -> { course: {old1, old2, old3, consultant} }
+        let ocfAddCourses = [];          // courses of the current dept (cached for pagination)
+        let ocfAddPage = 1;              // current page (1-based)
+        let ocfAddLoadToken = 0;         // guards against stale AJAX responses
+        const OCF_PAGE_SIZE = 10;        // rows per page
+
+        // Capture any unsaved fee inputs on the current page before re-render.
+        function cacheOcfAddPageEdits(dept) {
+            if (!dept || !ocfAddPendingEdit[dept]) ocfAddPendingEdit[dept] = {};
+            $('#ocf-add-tbody tr').each(function () {
+                const course = $(this).data('course');
+                if (!course) return;
+                ocfAddPendingEdit[dept][course] = {
+                    old1: $(this).find('.ocf-old-fee1').val(),
+                    old2: $(this).find('.ocf-old-fee2').val(),
+                    old3: $(this).find('.ocf-old-fee3').val(),
+                    consultant: $(this).find('.ocf-consultant-fee').val()
+                };
+            });
+        }
+
+        // Shared client-side pagination bar: "Showing X–Y of N" + « prev, windowed
+        // page numbers, next ». No-op if the container is missing or only 1 page.
+        function renderOcfPagination(containerSel, totalPages, currentPage, start, shown, total, linkClass) {
+            const $bar = $(containerSel);
+            if (!$bar.length) return;
+            if (!total || totalPages <= 1) { $bar.empty(); return; }
+
+            let html = '<span class="fze main-font me-3">Showing ' + (start + 1) + '–' + (start + shown) + ' of ' + total + '</span>';
+            html += '<ul class="pagination pagination-sm mb-0">';
+            html += '<li class="page-item ' + (currentPage === 1 ? 'disabled' : '') + '">'
+                  + '<a href="javascript:void(0)" class="page-link ' + linkClass + ' shadow-none" data-page="' + (currentPage - 1) + '">&laquo;</a></li>';
+
+            let from = Math.max(1, currentPage - 3);
+            let to = Math.min(totalPages, from + 6);
+            from = Math.max(1, to - 6);
+            for (let p = from; p <= to; p++) {
+                html += '<li class="page-item ' + (p === currentPage ? 'active' : '') + '">'
+                      + '<a href="javascript:void(0)" class="page-link ' + linkClass + ' shadow-none" data-page="' + p + '">' + p + '</a></li>';
+            }
+
+            html += '<li class="page-item ' + (currentPage === totalPages ? 'disabled' : '') + '">'
+                  + '<a href="javascript:void(0)" class="page-link ' + linkClass + ' shadow-none" data-page="' + (currentPage + 1) + '">&raquo;</a></li>';
+            html += '</ul>';
+            $bar.html(html);
+        }
+
+        function loadOcfAddTable(dept) {
+            if (!dept) {
+                $('#ocf-add-table-wrapper').hide();
+                $('#ocf-add-empty').hide();
+                return;
+            }
+
+            // Fetch courses of this department once (cached for instant pagination).
+            const fetchOcfAddCourses = function (deptName) {
+                const token = ++ocfAddLoadToken;
+                $.ajax({
+                    url: "{{ route('academics-old-fetch-courses-by-dept') }}",
+                    method: 'POST',
+                    data: { _token: '{{ csrf_token() }}', department: deptName },
+                    success: function (res) {
+                        if (token !== ocfAddLoadToken) return; // stale response
+                        ocfAddCourses = res.courses || [];
+                        renderOcfAddPage(deptName);
+                    },
+                    error: function () {
+                        $('#ocf-add-table-wrapper').hide();
+                        $('#ocf-add-empty').show();
+                    }
+                });
+            };
+
+            // Fetch existing fees once per department to pre-fill inputs
+            const fetchFees = function (feeRes) {
+                const existingFees = {};
+                if (feeRes.data) {
+                    feeRes.data.forEach(f => { existingFees[f.course] = f; });
+                }
+                ocfAddFeesCache[dept] = existingFees;
+                fetchOcfAddCourses(dept);
+            };
+
+            if (ocfAddFeesCache[dept]) {
+                fetchOcfAddCourses(dept);
+            } else {
+                $.get("{{ route('academics-old-center-fees-fetch') }}", { department: dept }, fetchFees);
+            }
+        }
+
+        // Render only the current page (OCF_PAGE_SIZE rows) of the dept's course
+        // table, with continuous serial numbers and a pagination bar.
+        function renderOcfAddPage(dept) {
+            if (dept !== lastOcfAddDept) return; // stale render guard
+            if (ocfAddCourses.length === 0) {
+                $('#ocf-add-table-wrapper').hide();
+                $('#ocf-add-empty').show();
+                $('#ocf-add-pagination').empty();
+                return;
+            }
+
+            const total = ocfAddCourses.length;
+            const totalPages = Math.max(1, Math.ceil(total / OCF_PAGE_SIZE));
+            if (ocfAddPage > totalPages) ocfAddPage = totalPages;
+            if (ocfAddPage < 1) ocfAddPage = 1;
+
+            const start = (ocfAddPage - 1) * OCF_PAGE_SIZE;
+            const pageCourses = ocfAddCourses.slice(start, start + OCF_PAGE_SIZE);
+            const existingFees = ocfAddFeesCache[dept] || {};
+            const pendingEdits = ocfAddPendingEdit[dept] || {};
+
+            let rows = '';
+            pageCourses.forEach(function (c, idx) {
+                const index = start + idx + 1; // continuous serial across pages
+                const courseName = c.course;
+                const existing = existingFees[courseName] || {};
+                // Pending (unsaved) edits override the saved fee values
+                const pending = pendingEdits[courseName] || {};
+                const v1 = pending.old1 !== undefined ? pending.old1 : (existing.old_fee1 ?? 0);
+                const v2 = pending.old2 !== undefined ? pending.old2 : (existing.old_fee2 ?? 0);
+                const v3 = pending.old3 !== undefined ? pending.old3 : (existing.old_fee3 ?? 0);
+                const vc = pending.consultant !== undefined ? pending.consultant : (existing.consultant_fee ?? 0);
+                rows += `
+                            <tr data-course="${courseName}" data-department="${dept}">
+                                <td class="fze text-center align-middle">${index}</td>
+                                <td class="fze main-font text-capitalize align-middle">${courseName}</td>
+                                <td><input type="number" class="form-control shadow-none fze main-font ocf-old-fee1 text-center" min="0" step="0.01" value="${v1}" placeholder="0"></td>
+                                <td><input type="number" class="form-control shadow-none fze main-font ocf-old-fee2 text-center" min="0" step="0.01" value="${v2}" placeholder="0"></td>
+                                <td><input type="number" class="form-control shadow-none fze main-font ocf-old-fee3 text-center" min="0" step="0.01" value="${v3}" placeholder="0"></td>
+                                <td><input type="number" class="form-control shadow-none fze main-font ocf-consultant-fee text-center" min="0" step="0.01" value="${vc}" placeholder="0"></td>
+                                <td class="text-center align-middle">
+                                    <button class="btn btn-sm text-white fze ocf-row-save-btn" style="background-color:#7a0202;" data-course="${courseName}" data-dept="${dept}">
+                                        <i class="bi bi-save me-1"></i>Save
+                                    </button>
+                                </td>
+                            </tr>`;
+            });
+
+            $('#ocf-add-tbody').html(rows);
+            $('#ocf-add-table-wrapper').show();
+            $('#ocf-add-empty').hide();
+            renderOcfPagination('#ocf-add-pagination', totalPages, ocfAddPage, start, pageCourses.length, total, 'ocf-add-page-link');
+        }
+
+        // Cache edits live as the user types so unsaved values survive pagination
+        // and department switches (Save All collects them from every page).
+        $(document).on('input', '#ocf-add-tbody .ocf-old-fee1, #ocf-add-tbody .ocf-old-fee2, #ocf-add-tbody .ocf-old-fee3, #ocf-add-tbody .ocf-consultant-fee', function () {
+            const row = $(this).closest('tr');
+            const course = row.data('course');
+            const dept = row.data('department');
+            if (!course || !dept) return;
+            if (!ocfAddPendingEdit[dept]) ocfAddPendingEdit[dept] = {};
+            ocfAddPendingEdit[dept][course] = {
+                old1: row.find('.ocf-old-fee1').val(),
+                old2: row.find('.ocf-old-fee2').val(),
+                old3: row.find('.ocf-old-fee3').val(),
+                consultant: row.find('.ocf-consultant-fee').val()
+            };
+        });
+
+        // Add-section pagination navigation
+        $(document).on('click', '.ocf-add-page-link', function (e) {
+            e.preventDefault();
+            const p = parseInt($(this).data('page'), 10);
+            const totalPages = Math.max(1, Math.ceil(ocfAddCourses.length / OCF_PAGE_SIZE));
+            if (isNaN(p) || p < 1 || p > totalPages || p === ocfAddPage) return;
+            cacheOcfAddPageEdits(lastOcfAddDept); // keep any visible unsaved edits
+            ocfAddPage = p;
+            renderOcfAddPage(lastOcfAddDept);
+        });
+
+        // Populate the add-section department dropdown, preserving the previous
+        // selection so navigating away and back doesn't reset the admin's state.
+        function loadOcfAddDepartments() {
+            const prev = $('#ocf-add-department').val();
+            $.get('{{ route("academics-old-fetch-departments") }}', function(res) {
+                if (res && res.length > 0) {
+                    var html = '<option value="">-- Select Department --</option>';
+                    $.each(res, function(i, item) {
+                        if (item.department) {
+                            html += '<option value="' + item.department + '">' + item.department + '</option>';
+                        }
+                    });
+                    $('#ocf-add-department').html(html).val(prev);
+                }
+            });
+        }
+
+        // Load courses for selected department (page 1) and pre-fill existing fee data
+        $('#ocf-add-department').on('change', function () {
+            const dept = $(this).val();
+            if (lastOcfAddDept && dept !== lastOcfAddDept) {
+                // Preserve unsaved edits from the previous department
+                cacheOcfAddPageEdits(lastOcfAddDept);
+            }
+            lastOcfAddDept = dept;
+            ocfAddPage = 1;
+            ocfAddCourses = [];
+            loadOcfAddTable(dept);
+        });
+
+        // Low-level save routine shared by row save and Save All.
+        // feeData: { old1, old2, old3, consultant }
+        function saveOcfFeeData(dept, course, feeData, btn, onComplete, silent) {
+            if (btn) btn.prop('disabled', true).html('<i class="bi bi-hourglass-split"></i>');
+
+            $.ajax({
+                url: "{{ route('academics-old-center-fees-save') }}",
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    department: dept,
+                    course: course,
+                    old_fee1: feeData.old1,
+                    old_fee2: feeData.old2,
+                    old_fee3: feeData.old3,
+                    consultant_fee: feeData.consultant
+                },
+                success: function () {
+                    if (ocfAddPendingEdit[dept] && ocfAddPendingEdit[dept][course]) {
+                        delete ocfAddPendingEdit[dept][course];
+                    }
+                    // Keep the fees cache fresh so a re-render (e.g. after paging)
+                    // shows the just-saved values.
+                    if (!ocfAddFeesCache[dept]) ocfAddFeesCache[dept] = {};
+                    ocfAddFeesCache[dept][course] = {
+                        old_fee1: feeData.old1,
+                        old_fee2: feeData.old2,
+                        old_fee3: feeData.old3,
+                        consultant_fee: feeData.consultant
+                    };
+                    if (btn) {
+                        btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Saved');
+                        const row = btn.closest('tr');
+                        if (row.length) {
+                            row.addClass('table-success');
+                            setTimeout(() => { row.removeClass('table-success'); btn.html('<i class="bi bi-save me-1"></i>Save'); }, 2000);
+                        }
+                    }
+                    if (!silent) showLiveToast('success', 'Old Center Fee', 'Saved for ' + course);
+                    if (onComplete) onComplete(true);
+                },
+                error: function (xhr) {
+                    if (btn) btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Save');
+                    const msg = xhr.responseJSON?.message || 'Error saving fee.';
+                    if (!silent) showLiveToast('danger', 'Error', msg);
+                    if (onComplete) onComplete(false, msg);
+                }
+            });
+        }
+
+        // Save single row
+        $(document).on('click', '.ocf-row-save-btn', function () {
+            const btn = $(this);
+            const row = btn.closest('tr');
+            const dept = row.data('department');
+            const course = row.data('course');
+            const feeData = {
+                old1: row.find('.ocf-old-fee1').val(),
+                old2: row.find('.ocf-old-fee2').val(),
+                old3: row.find('.ocf-old-fee3').val(),
+                consultant: row.find('.ocf-consultant-fee').val()
+            };
+            saveOcfFeeData(dept, course, feeData, btn, null, false);
+        });
+
+        // Save All — persists every course that has unsaved edits
+        $('#ocf-save-all-btn').on('click', function () {
+            if (!lastOcfAddDept) {
+                showLiveToast('warning', 'Old Center Fee', 'Select a department first.');
+                return;
+            }
+            const btn = $(this);
+
+            cacheOcfAddPageEdits(lastOcfAddDept);
+            const pending = ocfAddPendingEdit[lastOcfAddDept] || {};
+            const courses = Object.keys(pending);
+            if (courses.length === 0) {
+                showLiveToast('info', 'Old Center Fee', 'No unsaved changes to save.');
+                return;
+            }
+
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-2"></i>Saving ' + courses.length + ' course(s)...');
+
+            let completed = 0;
+            let failed = 0;
+            let firstError = '';
+
+            courses.forEach(function (course) {
+                const data = pending[course];
+                saveOcfFeeData(lastOcfAddDept, course, data, null, function (ok, errMsg) {
+                    completed++;
+                    if (!ok) {
+                        failed++;
+                        if (!firstError) firstError = errMsg;
+                    }
+                    if (completed === courses.length) {
+                        btn.prop('disabled', false).html('<i class="bi bi-save me-2"></i>Save All');
+                        if (failed > 0) {
+                            showLiveToast('danger', 'Old Center Fee', 'Saved ' + (courses.length - failed) + ' of ' + courses.length + ' courses. ' + (firstError || 'Some failed.'));
+                        } else {
+                            showLiveToast('success', 'Old Center Fee', 'Saved ' + courses.length + ' course(s) successfully.');
+                        }
+                    }
+                }, true);
+            });
+        });
+
+        $(document).on('click', '.nav-academics-old-center-fee-add', function () {
+            loadOcfAddDepartments();
+            if (lastOcfAddDept) {
+                // Refresh the course list (new courses may have been added elsewhere)
+                // while preserving unsaved edits — those are cached live as the user types.
+                cacheOcfAddPageEdits(lastOcfAddDept);
+                ocfAddCourses = [];
+                loadOcfAddTable(lastOcfAddDept);
+            }
+        });
+
+        // ===================================================================
+        // OLD ACADEMIC — CENTER FEE (VIEW SECTION)
+        // ===================================================================
+
+        let lastOcfViewDept = '';
+        let ocfViewFeesCache = {};   // dept -> { course: feeRow }
+        let ocfViewCourses = [];     // courses of the current dept (cached for pagination)
+        let ocfViewPage = 1;         // current page (1-based)
+
+        // Load the department's courses (cached for pagination) and merge in saved fees.
+        function loadOcfViewTable(dept) {
+            if (!dept) {
+                $('#ocf-view-table-wrapper').hide();
+                $('#ocf-view-empty').hide();
+                return;
+            }
+
+            const fetchOcfViewCourses = function (deptName) {
+                $.ajax({
+                    url: "{{ route('academics-old-fetch-courses-by-dept') }}",
+                    method: 'POST',
+                    data: { _token: '{{ csrf_token() }}', department: deptName },
+                    success: function (res) {
+                        if (deptName !== lastOcfViewDept) return; // stale response
+                        ocfViewCourses = res.courses || [];
+                        renderOcfViewPage(deptName);
+                    },
+                    error: function () {
+                        $('#ocf-view-table-wrapper').hide();
+                        $('#ocf-view-empty').show();
+                    }
+                });
+            };
+
+            const fetchFees = function (feeRes) {
+                if (dept !== lastOcfViewDept) return;
+                const feeMap = {};
+                if (feeRes.data) {
+                    feeRes.data.forEach(f => { feeMap[f.course] = f; });
+                }
+                ocfViewFeesCache[dept] = feeMap;
+                fetchOcfViewCourses(dept);
+            };
+
+            if (ocfViewFeesCache[dept]) {
+                fetchOcfViewCourses(dept);
+            } else {
+                $.get("{{ route('academics-old-center-fees-fetch') }}", { department: dept }, fetchFees)
+                    .fail(function () {
+                        $('#ocf-view-table-wrapper').hide();
+                        $('#ocf-view-empty').show();
+                    });
+            }
+        }
+
+        // Render only the current page (OCF_PAGE_SIZE rows) of the dept's course
+        // table, with continuous serial numbers and a pagination bar.
+        function renderOcfViewPage(dept) {
+            if (dept !== lastOcfViewDept) return;
+            if (ocfViewCourses.length === 0) {
+                $('#ocf-view-table-wrapper').hide();
+                $('#ocf-view-empty').show();
+                $('#ocf-view-pagination').empty();
+                return;
+            }
+
+            const total = ocfViewCourses.length;
+            const totalPages = Math.max(1, Math.ceil(total / OCF_PAGE_SIZE));
+            if (ocfViewPage > totalPages) ocfViewPage = totalPages;
+            if (ocfViewPage < 1) ocfViewPage = 1;
+
+            const start = (ocfViewPage - 1) * OCF_PAGE_SIZE;
+            const pageCourses = ocfViewCourses.slice(start, start + OCF_PAGE_SIZE);
+            const feeMap = ocfViewFeesCache[dept] || {};
+
+            let rows = '';
+            pageCourses.forEach(function (c, idx) {
+                const index = start + idx + 1; // continuous serial across pages
+                const courseName = c.course;
+                const f = feeMap[courseName];
+                const hasFee = !!f;
+                const money = function (v) { return '₹' + (parseFloat(v) || 0).toFixed(2); };
+                const actions = hasFee
+                    ? `<button class="btn btn-sm btn-primary fze ocf-view-edit-btn me-1"
+                                    data-id="${f.id}"
+                                    data-course="${courseName}"
+                                    data-old1="${f.old_fee1}"
+                                    data-old2="${f.old_fee2}"
+                                    data-old3="${f.old_fee3}"
+                                    data-con="${f.consultant_fee}">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </button>
+                                <button class="btn btn-sm btn-danger fze ocf-view-delete-btn" data-id="${f.id}" data-course="${courseName}">
+                                    <i class="bi bi-trash"></i> Delete
+                                </button>`
+                    : '<span class="text-muted fze small">Not set</span>';
+
+                rows += `
+                            <tr data-id="${f ? f.id : ''}">
+                                <td class="fze text-center align-middle">${index}</td>
+                                <td class="fze main-font text-capitalize align-middle">${courseName}</td>
+                                <td class="fze main-font text-center align-middle">${money(f ? f.old_fee1 : 0)}</td>
+                                <td class="fze main-font text-center align-middle">${money(f ? f.old_fee2 : 0)}</td>
+                                <td class="fze main-font text-center align-middle">${money(f ? f.old_fee3 : 0)}</td>
+                                <td class="fze main-font text-center align-middle">${money(f ? f.consultant_fee : 0)}</td>
+                                <td class="text-center align-middle">${actions}</td>
+                            </tr>`;
+            });
+
+            $('#ocf-view-tbody').html(rows);
+            $('#ocf-view-table-wrapper').show();
+            $('#ocf-view-empty').hide();
+            renderOcfPagination('#ocf-view-pagination', totalPages, ocfViewPage, start, pageCourses.length, total, 'ocf-view-page-link');
+        }
+
+        function loadOcfViewDepartments() {
+            const prev = $('#ocf-view-department').val();
+            $.get('{{ route("academics-old-fetch-departments") }}', function(res) {
+                if (res && res.length > 0) {
+                    var html = '<option value="">-- Select Department --</option>';
+                    $.each(res, function(i, item) {
+                        if (item.department) {
+                            html += '<option value="' + item.department + '">' + item.department + '</option>';
+                        }
+                    });
+                    $('#ocf-view-department').html(html).val(prev);
+                }
+            });
+        }
+
+        $('#ocf-view-department').on('change', function () {
+            lastOcfViewDept = $(this).val();
+            ocfViewPage = 1;
+            ocfViewCourses = [];
+            loadOcfViewTable(lastOcfViewDept);
+        });
+
+        // View-section pagination navigation
+        $(document).on('click', '.ocf-view-page-link', function (e) {
+            e.preventDefault();
+            const p = parseInt($(this).data('page'), 10);
+            const totalPages = Math.max(1, Math.ceil(ocfViewCourses.length / OCF_PAGE_SIZE));
+            if (isNaN(p) || p < 1 || p > totalPages || p === ocfViewPage) return;
+            ocfViewPage = p;
+            renderOcfViewPage(lastOcfViewDept);
+        });
+
+        // Open Edit Modal
+        $(document).on('click', '.ocf-view-edit-btn', function () {
+            const btn = $(this);
+            $('#ocf-edit-id').val(btn.data('id'));
+            $('#ocf-edit-course-name').text(btn.data('course'));
+            $('#ocf-edit-old-fee1').val(btn.data('old1'));
+            $('#ocf-edit-old-fee2').val(btn.data('old2'));
+            $('#ocf-edit-old-fee3').val(btn.data('old3'));
+            $('#ocf-edit-consultant-fee').val(btn.data('con'));
+            $('.result-ocf-edit').html('');
+            new bootstrap.Modal(document.getElementById('editOldCenterFeeModal')).show();
+        });
+
+        // Save from Edit Modal
+        $('#ocf-edit-save-btn').on('click', function () {
+            const btn = $(this);
+            const course  = $('#ocf-edit-course-name').text();
+            const dept    = $('#ocf-view-department').val();
+            const old1    = $('#ocf-edit-old-fee1').val();
+            const old2    = $('#ocf-edit-old-fee2').val();
+            const old3    = $('#ocf-edit-old-fee3').val();
+            const conFee  = $('#ocf-edit-consultant-fee').val();
+
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-2"></i>Saving...');
+
+            $.ajax({
+                url: "{{ route('academics-old-center-fees-save') }}",
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    department: dept,
+                    course: course,
+                    old_fee1: old1,
+                    old_fee2: old2,
+                    old_fee3: old3,
+                    consultant_fee: conFee
+                },
+                success: function () {
+                    btn.prop('disabled', false).html('<i class="bi bi-save me-2"></i>Save Changes');
+                    $('.result-ocf-edit').html('<div class="alert alert-success fze">Saved successfully!</div>');
+                    setTimeout(() => {
+                        $('#editOldCenterFeeModal').modal('hide');
+                        delete ocfViewFeesCache[dept];
+                        loadOcfViewTable(dept);
+                    }, 800);
+                },
+                error: function (xhr) {
+                    btn.prop('disabled', false).html('<i class="bi bi-save me-2"></i>Save Changes');
+                    const msg = xhr.responseJSON?.message || 'Error saving changes.';
+                    $('.result-ocf-edit').html(`<div class="alert alert-danger fze">${msg}</div>`);
+                }
+            });
+        });
+
+        // Delete row
+        $(document).on('click', '.ocf-view-delete-btn', function () {
+            const id     = $(this).data('id');
+            const course = $(this).data('course');
+            const dept   = $('#ocf-view-department').val();
+
+            if (!confirm(`Delete old center fee for "${course}"? This cannot be undone.`)) return;
+
+            $.ajax({
+                url: `/academics-old/center-fees/${id}`,
+                method: 'DELETE',
+                data: { _token: '{{ csrf_token() }}' },
+                success: function () {
+                    showLiveToast('success', 'Deleted', `Old center fee for "${course}" removed.`);
+                    delete ocfViewFeesCache[dept];
+                    loadOcfViewTable(dept);
+                },
+                error: function () {
+                    showLiveToast('danger', 'Error', 'Failed to delete. Please try again.');
+                }
+            });
+        });
+
+        // Reload view table when switching to view section via nav (fresh data)
+        $(document).on('click', '.nav-academics-old-center-fee-view', function () {
+            loadOcfViewDepartments();
+            if (lastOcfViewDept) {
+                delete ocfViewFeesCache[lastOcfViewDept];
+                loadOcfViewTable(lastOcfViewDept);
+            }
+        });
+
+        // ===================================================================
         // INSTITUTE AFFILIATION — ADD & LIST
         // ===================================================================
 
@@ -10444,15 +11012,14 @@ function dsFormatDisplay(dateStr) {
             page = page || 1;
             var search = $('#old-course-search').val() || '';
             var dept = $('#old-course-dept-filter').val() || '';
-            var cert = $('#old-course-cert-filter').val() || '';
             var tbody = $('#old-courses-tbody');
             var empty = $('#old-courses-empty');
-            tbody.html('<tr><td colspan="8" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
             empty.hide();
             $.ajax({
                 url: '{{ route("admin-old-courses") }}',
                 type: 'GET',
-                data: { page: page, per_page: 20, search: search, department: dept, certification_body: cert },
+                data: { page: page, per_page: 20, search: search, department: dept },
                 success: function(res) {
                     tbody.empty();
                     if (res.data && res.data.length > 0) {
@@ -10465,7 +11032,6 @@ function dsFormatDisplay(dateStr) {
                                 '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.duration || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.eligibility || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.certification_body || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.student_fees ? 'Rs. ' + item.student_fees : 'N/A') + '</td>' +
                                 '</tr>'
                             );
@@ -10522,7 +11088,7 @@ function dsFormatDisplay(dateStr) {
             loadOldCourseFilters();
             loadOldCourses(1);
         });
-        $(document).on('change', '#old-course-cert-filter', function() { loadOldCourses(1); });
+
         $(document).on('change', '#old-course-dept-filter', function() { loadOldCourses(1); });
         var oldCourseSearchTimer;
         $(document).on('keyup', '#old-course-search', function() {
@@ -10713,15 +11279,14 @@ function dsFormatDisplay(dateStr) {
             page = page || 1;
             var search = $('#old-view-course-search').val() || '';
             var dept = $('#old-view-course-dept-filter').val() || '';
-            var cert = $('#old-view-course-cert-filter').val() || '';
             var tbody = $('#academics-old-view-course-tbody');
             var empty = $('#academics-old-view-course-empty');
-            tbody.html('<tr><td colspan="9" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            tbody.html('<tr><td colspan="8" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
             empty.hide();
             $.ajax({
                 url: '{{ route("admin-old-courses") }}',
                 type: 'GET',
-                data: { page: page, per_page: 20, search: search, department: dept, certification_body: cert },
+                data: { page: page, per_page: 20, search: search, department: dept },
                 success: function(res) {
                     tbody.empty();
                     if (res.data && res.data.length > 0) {
@@ -10734,7 +11299,6 @@ function dsFormatDisplay(dateStr) {
                                 '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.duration || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.eligibility || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.certification_body || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.student_fees ? 'Rs. ' + item.student_fees : '—') + '</td>' +
                                 '<td class="fze main-font text-center">' +
                                     '<button class="btn btn-info shadow-none border-0 view-old-course-btn" data-bs-toggle="modal" data-bs-target="#view-old-course-modal"' +
@@ -10744,7 +11308,6 @@ function dsFormatDisplay(dateStr) {
                                         ' data-dept="' + (item.department || '') + '"' +
                                         ' data-duration="' + (item.duration || '') + '"' +
                                         ' data-eligibility="' + (item.eligibility || '') + '"' +
-                                        ' data-cert="' + (item.certification_body || '') + '"' +
                                         ' data-sfees="' + (item.student_fees || '') + '"' +
                                         ' data-cnfees="' + (item.center_new_student_fees || '') + '"' +
                                         ' data-cofees="' + (item.center_old_student_fees || '') + '"' +
@@ -10806,14 +11369,12 @@ function dsFormatDisplay(dateStr) {
             $('#view-course-dept').text(btn.data('dept') || 'N/A');
             $('#view-course-duration').text(btn.data('duration') || 'N/A');
             $('#view-course-eligibility').text(btn.data('eligibility') || 'N/A');
-            $('#view-course-cert').text(btn.data('cert') || 'N/A');
             $('#view-course-sfees').text(btn.data('sfees') ? 'Rs. ' + btn.data('sfees') : 'N/A');
             $('#view-course-cnfees').text(btn.data('cnfees') ? 'Rs. ' + btn.data('cnfees') : 'N/A');
             $('#view-course-cofees').text(btn.data('cofees') ? 'Rs. ' + btn.data('cofees') : 'N/A');
             $('#view-course-consfees').text(btn.data('consfees') ? 'Rs. ' + btn.data('consfees') : 'N/A');
         });
 
-        $(document).on('change', '#old-view-course-cert-filter', function() { loadAcademicsOldViewCourses(1); });
         var oldViewCourseSearchTimer;
         $(document).on('keyup', '#old-view-course-search', function() {
             clearTimeout(oldViewCourseSearchTimer);

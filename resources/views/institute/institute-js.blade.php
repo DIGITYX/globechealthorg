@@ -1,3 +1,14 @@
+<style>
+    /* Consistent search box across all old-student DataTables in the institute panel */
+    .dataTables_filter { margin-bottom: .5rem; }
+    .dataTables_filter label { font-size: .8125rem; color: #6c757d; }
+    .dataTables_filter input {
+        display: inline-block; width: 220px; margin-left: .35rem;
+        padding: .375rem .75rem; font-size: .8125rem; font-weight: 400; line-height: 1.5;
+        color: #212529; background-color: #fff; border: 1px solid #ced4da; border-radius: .375rem;
+    }
+    .dataTables_filter input:focus { border-color: #7a0202; box-shadow: 0 0 0 .2rem rgba(122, 2, 2, .12); outline: 0; }
+</style>
 <script>
     $(document).ready(function() {
         $('.online-application-view-data .col-md-9 .personal-details-form').siblings().hide();
@@ -130,7 +141,7 @@
             });
         }
         $(document).ready(paginateOldTables);
-        $(document).on('click', '#v-pills-old-result-tab, #v-pills-old-student-marks-entry-tab, #v-pills-old-student-admission-tab, #v-pills-old-students-clg-tab', function() {
+        $(document).on('click', '#v-pills-old-result-tab, #v-pills-old-student-marks-entry-tab, #v-pills-old-student-admission-tab, #v-pills-old-students-clg-tab, #v-pills-old-marksheet-review-tab', function() {
             setTimeout(paginateOldTables, 100);
         });
 

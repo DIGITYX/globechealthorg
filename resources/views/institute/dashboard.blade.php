@@ -3189,7 +3189,7 @@
                                 <strong>Note:</strong> These old marksheets were rejected by the admin. Please review the rejection reason, edit your marksheet, and resubmit for approval.
                             </div>
                             <div class="table-responsive">
-                                <table class="table table-bordered table-striped table-hover mb-0">
+                                <table class="table table-bordered table-striped table-hover mb-0 old-application-student-table">
                                     <thead style="background-color:#ffcbc8;">
                                         <tr>
                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>

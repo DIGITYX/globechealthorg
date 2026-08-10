@@ -23,6 +23,28 @@ class ClgOldStudentViewService
      * - verification-only rows (no matching certificate) are appended with negative
      *   ids so they never collide with certificate ids used by rahsc-certificate/{id}.
      */
+    /**
+     * Apply a keyword search to a merged old-students query.
+     *
+     * LIKE wildcards (% / _) in the search term are escaped so a literal "%" or
+     * "_" matches itself instead of acting as a wildcard.
+     */
+    public static function applySearch($query, string $search)
+    {
+        $term = addcslashes($search, '%_\\');
+
+        return $query->where(function ($q) use ($term) {
+            $q->where('student_name', 'like', "%{$term}%")
+                ->orWhere('father_name', 'like', "%{$term}%")
+                ->orWhere('enrollment_no', 'like', "%{$term}%")
+                ->orWhere('course', 'like', "%{$term}%")
+                ->orWhere('serial_no', 'like', "%{$term}%")
+                ->orWhere('center_name', 'like', "%{$term}%")
+                ->orWhere('center_code', 'like', "%{$term}%")
+                ->orWhere('dob', 'like', "%{$term}%");
+        });
+    }
+
     public static function mergedSql(): string
     {
         return "(

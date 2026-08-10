@@ -1,6 +1,8 @@
 <div class="nav-old-students-view h-100">
-    <div class="text-center fze py-5 text-muted" id="clg-certificate-placeholder">
-        <i class="bi bi-arrow-right-circle me-2"></i>Click "View - Old" from the left menu to load data.
+    <div id="clg-cert-results">
+        <div class="text-center fze py-5 text-muted" id="clg-certificate-placeholder">
+            <i class="bi bi-arrow-right-circle me-2"></i>Click "View - Old" from the left menu to load data.
+        </div>
     </div>
 </div>
 
@@ -142,48 +144,38 @@
             $(document).on('click', '.nav-old-students', function() {
                 if (!dataLoaded) {
                     dataLoaded = true;
-                    setTimeout(function() { loadClgCertificatesPage(1); }, 100);
+                    setTimeout(function() { loadClgCertificatesPage(); }, 100);
                 }
             });
 
-            // ── AJAX Pagination for clg_certificate table ──
-            $(document).on('click', '.clg-cert-page-link', function() {
-                var page = $(this).data('page');
-                if (!page || $(this).parent().hasClass('disabled')) return;
-                loadClgCertificatesPage(page);
-            });
-
-            function loadClgCertificatesPage(page) {
-                var container = $('.nav-old-students-view');
-                container.html('<div class="text-center fze py-5"><div class="spinner-border text-primary me-2" role="status"></div>Loading...</div>');
+            // Loads ALL students at once (the dataset is small) and lets DataTables
+            // handle search + pagination — same behaviour as the other old-student tables.
+            function loadClgCertificatesPage() {
+                var results = $('#clg-cert-results');
+                results.html('<div class="text-center fze py-5"><div class="spinner-border text-primary me-2" role="status"></div>Loading...</div>');
 
                 $.ajax({
                     url: apiUrl,
                     type: 'GET',
-                    data: { page: page },
+                    data: { per_page: 10000 },
                     success: function(response) {
                         if (response.data) {
-                            renderClgCertificatesTable(response);
+                            renderClgCertificatesTable(response.data);
                         }
                     },
                     error: function() {
-                        container.html('<div class="alert alert-danger fze text-center m-3"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</div>');
+                        results.html('<div class="alert alert-danger fze text-center m-3"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</div>');
                     }
                 });
             }
 
-            function renderClgCertificatesTable(response) {
-                var students = response.data || [];
-                var currentPage = response.current_page;
-                var lastPage = response.last_page;
-                var total = response.total;
-                var from = response.from;
-                var to = response.to;
-
+            function renderClgCertificatesTable(students) {
                 var html = '<div class="card border-0 shadow bg-light"><div class="card-body">';
                 html += '<h5 class="fw-bold main-font fze mb-3 text-uppercase"><i class="bi bi-people-fill me-2"></i>Old Students (clg_certificate + clg_online_verification)</h5>';
                 html += '<div class="table-responsive">';
-                html += '<table class="table table-bordered table-hover table-striped align-middle mb-0">';
+                // old-application-student-table → paginateOldTables() turns this into a
+                // DataTable with the standard search box + pagination (like other tables).
+                html += '<table class="table table-bordered table-hover table-striped align-middle mb-0 old-application-student-table">';
                 html += '<thead><tr>';
                 html += '<th class="fze text-capitalize main-font text-center" style="width:50px;">Sl. No.</th>';
                 html += '<th class="fze text-capitalize main-font text-center" style="width:110px;">Photo</th>';
@@ -201,7 +193,7 @@
                     html += '<tr><td colspan="10" class="text-center fze text-muted py-4"><i class="bi bi-inbox me-2"></i>No records found.</td></tr>';
                 } else {
                     $.each(students, function(i, s) {
-                        var serial = from + i;
+                        var serial = i + 1;
                         var profileHtml = s.profile_image
                             ? '<img src="' + baseUrl + s.profile_image + '" alt="Profile" class="border" style="width:90px;height:90px;object-fit:fill;" onerror="fallbackImage(this, \'' + baseUrlNew + s.profile_image + '\')"><i class="bi bi-person-circle text-secondary" style="font-size:3rem;display:none;"></i>'
                             : '<i class="bi bi-person-circle text-secondary" style="font-size:3rem;"></i>';
@@ -248,47 +240,9 @@
                     });
                 }
 
-                html += '</tbody></table></div>';
+                html += '</tbody></table></div></div></div>';
 
-                // Pagination footer with smart sliding window
-                html += '<div class="d-flex justify-content-between align-items-center mt-3 px-2">';
-                html += '<div class="fze text-muted">Showing ' + from + ' to ' + to + ' of ' + total + ' records</div>';
-                html += '<nav><ul class="pagination pagination-sm mb-0">';
-
-                // Prev button
-                html += '<li class="page-item' + (currentPage <= 1 ? ' disabled' : '') + '">';
-                html += '<a class="page-link fze clg-cert-page-link" href="javascript:void(0)" data-page="' + (currentPage - 1) + '">&laquo; Prev</a></li>';
-
-                // Smart sliding window
-                var maxVisible = 7;
-                var startP = Math.max(1, currentPage - Math.floor(maxVisible / 2));
-                var endP = Math.min(lastPage, startP + maxVisible - 1);
-                if (endP - startP < maxVisible - 1) {
-                    startP = Math.max(1, endP - maxVisible + 1);
-                }
-
-                if (startP > 1) {
-                    html += '<li class="page-item"><a class="page-link fze clg-cert-page-link" href="javascript:void(0)" data-page="1">1</a></li>';
-                    if (startP > 2) html += '<li class="page-item disabled"><span class="page-link fze">...</span></li>';
-                }
-
-                for (var p = startP; p <= endP; p++) {
-                    html += '<li class="page-item' + (p === currentPage ? ' active' : '') + '">';
-                    html += '<a class="page-link fze clg-cert-page-link" href="javascript:void(0)" data-page="' + p + '">' + p + '</a></li>';
-                }
-
-                if (endP < lastPage) {
-                    if (endP < lastPage - 1) html += '<li class="page-item disabled"><span class="page-link fze">...</span></li>';
-                    html += '<li class="page-item"><a class="page-link fze clg-cert-page-link" href="javascript:void(0)" data-page="' + lastPage + '">' + lastPage + '</a></li>';
-                }
-
-                // Next button
-                html += '<li class="page-item' + (currentPage >= lastPage ? ' disabled' : '') + '">';
-                html += '<a class="page-link fze clg-cert-page-link" href="javascript:void(0)" data-page="' + (currentPage + 1) + '">Next &raquo;</a></li>';
-
-                html += '</ul></nav></div></div></div>';
-
-                $('.nav-old-students-view').html(html);
+                $('#clg-cert-results').html(html);
                 if (typeof paginateOldTables === 'function') { paginateOldTables(); }
             }
 
@@ -433,9 +387,8 @@
                                 var modal = bootstrap.Modal.getInstance(modalEl);
                                 if (modal) modal.hide();
                             }
-                            // Reload current page to reflect changes
-                            var current = $('.pagination .active .page-link').data('page') || 1;
-                            loadClgCertificatesPage(current);
+                            // Reload the list to reflect changes
+                            loadClgCertificatesPage();
                         }, 1200);
                     },
                     error: function(xhr) {

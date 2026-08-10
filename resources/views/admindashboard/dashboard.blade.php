@@ -1994,7 +1994,6 @@
                                                             <option value="1">Legacy (Old Data)</option>
                                                             <option value="0">New (Admissions)</option>
                                                         </select>
-                                                        <input id="old-inst-approved-search" type="text" class="form-control shadow-none fze main-font" style="width:200px;" placeholder="Search name / enrollment">
                                                     </div>
                                                 </div>
                                                 <div class="table-responsive">

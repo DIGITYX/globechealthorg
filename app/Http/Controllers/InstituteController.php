@@ -307,6 +307,7 @@ class InstituteController extends Controller
     {
         $institute = Auth::guard('center')->user();
         $perPage = $request->get('per_page', 15);
+        $search = trim((string) $request->get('search', ''));
 
         // No center code → nothing of theirs exists (also avoids matching junk
         // clg_certificate rows whose center_code defaults to empty string).
@@ -316,9 +317,13 @@ class InstituteController extends Controller
                 ->paginate($perPage));
         }
 
-        $students = $this->instituteClgStudentsQuery($institute)
-            ->orderBy('id', 'desc')
-            ->paginate($perPage);
+        $query = $this->instituteClgStudentsQuery($institute);
+
+        if ($search !== '') {
+            $query = ClgOldStudentViewService::applySearch($query, $search);
+        }
+
+        $students = $query->orderBy('id', 'desc')->paginate($perPage);
 
         return response()->json($students);
     }

@@ -3728,10 +3728,16 @@ class AdminController extends Controller
     public function FetchClgCertificates(Request $request)
     {
         $perPage = $request->get('per_page', 15);
-        $certificates = DB::table(DB::raw(ClgOldStudentViewService::mergedSql()))
-            ->where('deleted', 0)
-            ->orderBy('id', 'desc')
-            ->paginate($perPage);
+        $search = trim((string) $request->get('search', ''));
+
+        $query = DB::table(DB::raw(ClgOldStudentViewService::mergedSql()))
+            ->where('deleted', 0);
+
+        if ($search !== '') {
+            $query = ClgOldStudentViewService::applySearch($query, $search);
+        }
+
+        $certificates = $query->orderBy('id', 'desc')->paginate($perPage);
         return response()->json($certificates);
     }
 

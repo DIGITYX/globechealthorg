@@ -1,6 +1,19 @@
 <div class="nav-institute-clg-students-view h-100">
-    <div class="text-center fze py-5 text-muted" id="inst-clg-certificate-placeholder">
-        <i class="bi bi-arrow-right-circle me-2"></i>Click "Old Students View" from the left menu to load data.
+    {{-- Persistent search bar (kept outside the re-rendered results so it never disappears during a reload) --}}
+    <div class="card border-0 shadow bg-light mb-3" id="inst-clg-cert-searchbar" style="display:none;">
+        <div class="card-body py-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h6 class="fw-bold main-font fze mb-0 text-uppercase"><i class="bi bi-people-fill me-2"></i>Old Students</h6>
+            <div class="input-group" style="max-width:340px;">
+                <span class="input-group-text bg-white shadow-none fze"><i class="bi bi-search"></i></span>
+                <input type="text" id="inst-clg-cert-search" class="form-control shadow-none fze main-font" placeholder="Search name / enrollment / course / cert no...">
+                <span class="input-group-text bg-white shadow-none fze" id="inst-clg-cert-search-loading" style="display:none;"><span class="spinner-border spinner-border-sm text-primary" role="status" aria-hidden="true"></span></span>
+            </div>
+        </div>
+    </div>
+    <div id="inst-clg-cert-results">
+        <div class="text-center fze py-5 text-muted" id="inst-clg-certificate-placeholder">
+            <i class="bi bi-arrow-right-circle me-2"></i>Click "Old Students View" from the left menu to load data.
+        </div>
     </div>
 </div>
 
@@ -83,6 +96,7 @@
         }
         jQuery(document).ready(function($) {
             var dataLoaded = false;
+            var currentSearch = '';
             var apiUrl = '{{ route("institute-clg-certificates") }}';
             var baseUrl = '{{ asset("storage") }}/old_student/';
             var baseUrlNew = '{{ asset("storage") }}/old_student_new/';
@@ -91,7 +105,7 @@
             $(document).on('shown.bs.tab', '#v-pills-old-students-clg-tab', function() {
                 if (!dataLoaded) {
                     dataLoaded = true;
-                    setTimeout(function() { loadInstClgCertificatesPage(1); }, 100);
+                    setTimeout(function() { loadInstClgCertificatesPage(1, true); }, 100);
                 }
             });
 
@@ -102,21 +116,44 @@
                 loadInstClgCertificatesPage(page);
             });
 
-            function loadInstClgCertificatesPage(page) {
-                var container = $('.nav-institute-clg-students-view');
-                container.html('<div class="text-center fze py-5"><div class="spinner-border text-primary me-2" role="status"></div>Loading...</div>');
+            // ── Debounced server-side search ──
+            $(document).on('keyup', '#inst-clg-cert-search', function() {
+                clearTimeout(window.__instClgCertSearchTimer);
+                window.__instClgCertSearchTimer = setTimeout(function() {
+                    loadInstClgCertificatesPage(1);
+                }, 400);
+            });
+
+            function loadInstClgCertificatesPage(page, showFullSpinner) {
+                var results = $('#inst-clg-cert-results');
+                var searchInput = $('#inst-clg-cert-search').val();
+                if (typeof searchInput !== 'undefined') { currentSearch = searchInput; }
+                $('#inst-clg-cert-searchbar').show();
+
+                // First load → full-area spinner. While typing/paging → keep the
+                // current table visible and show a small spinner in the search box.
+                if (showFullSpinner) {
+                    results.html('<div class="text-center fze py-5"><div class="spinner-border text-primary me-2" role="status"></div>Loading...</div>');
+                } else {
+                    $('#inst-clg-cert-search-loading').show();
+                    results.addClass('opacity-50');
+                }
 
                 $.ajax({
                     url: apiUrl,
                     type: 'GET',
-                    data: { page: page },
+                    data: { page: page, search: currentSearch },
                     success: function(response) {
                         if (response.data) {
                             renderInstClgCertificatesTable(response);
                         }
                     },
                     error: function() {
-                        container.html('<div class="alert alert-danger fze text-center m-3"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</div>');
+                        results.html('<div class="alert alert-danger fze text-center m-3"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</div>');
+                    },
+                    complete: function() {
+                        $('#inst-clg-cert-search-loading').hide();
+                        results.removeClass('opacity-50');
                     }
                 });
             }
@@ -130,7 +167,6 @@
                 var to = response.to;
 
                 var html = '<div class="card border-0 shadow bg-light"><div class="card-body">';
-                html += '<h5 class="fw-bold main-font fze mb-3 text-uppercase"><i class="bi bi-people-fill me-2"></i>Old Students</h5>';
                 html += '<div class="table-responsive">';
                 html += '<table class="table table-bordered table-hover table-striped align-middle mb-0">';
                 html += '<thead><tr>';
@@ -228,7 +264,7 @@
 
                 html += '</ul></nav></div></div></div>';
 
-                $('.nav-institute-clg-students-view').html(html);
+                $('#inst-clg-cert-results').html(html);
             }
 
             // ── View Clg Certificate Student Details (view-only) ──

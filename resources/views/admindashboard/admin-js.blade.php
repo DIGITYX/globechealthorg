@@ -1,3 +1,14 @@
+<style>
+    /* Consistent search box across all old-student / institute DataTables */
+    .dataTables_filter { margin-bottom: .5rem; }
+    .dataTables_filter label { font-size: .8125rem; color: #6c757d; }
+    .dataTables_filter input {
+        display: inline-block; width: 220px; margin-left: .35rem;
+        padding: .375rem .75rem; font-size: .8125rem; font-weight: 400; line-height: 1.5;
+        color: #212529; background-color: #fff; border: 1px solid #ced4da; border-radius: .375rem;
+    }
+    .dataTables_filter input:focus { border-color: #7a0202; box-shadow: 0 0 0 .2rem rgba(122, 2, 2, .12); outline: 0; }
+</style>
 <script>
     // Global toast helper (declared at top-level scope so all blocks — inside and
     // outside $(document).ready — can use it)
@@ -3831,7 +3842,10 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 var $t = $(this);
                 if ($.fn.DataTable.isDataTable($t[0])) { $t.DataTable().destroy(); }
                 if ($t.find('tbody tr').length && $t.find('tbody tr:first td').length > 1) {
-                    $t.DataTable({ pageLength: 10, ordering: false, lengthChange: false });
+                    // data-dt-search="0" opts a table out of the built-in DataTables search box
+                    // (used where a view already has its own server-side search input).
+                    var dtSearch = $t.attr('data-dt-search') !== '0';
+                    $t.DataTable({ pageLength: 10, ordering: false, lengthChange: false, searching: dtSearch });
                 }
             });
         }
@@ -3881,10 +3895,9 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
         window.loadOldInstApproved = function() {
             const institute = $('#old-inst-approved-filter').val();
-            const search = $('#old-inst-approved-search').val();
             const legacy = $('#old-inst-approved-legacy').val();
-            $.get('{{ route("admin-old-student-institute-apps") }}', { institute: institute, search: search, status: 'approved', legacy: legacy, _t: Date.now() }, function(data) { // _t busts browser cache
-                if (!data.length) { $('#old-inst-approved-tbody').html('<tr><td colspan="10" class="text-center fze text-muted py-3">No approved applications.</td></tr>'); return; }
+            $.get('{{ route("admin-old-student-institute-apps") }}', { institute: institute, status: 'approved', legacy: legacy, _t: Date.now() }, function(data) { // _t busts browser cache
+                if (!data.length) { $('#old-inst-approved-tbody').html('<tr><td colspan="10" class="text-center fze text-muted py-3">No approved applications.</td></tr>'); paginateOldTables(); return; }
                 let html = '';
                 data.forEach(function(s, i) {
                     // Photo: legacy-imported images live in old_student/ (or old_student_new/), new ones in studentdetails/
@@ -3921,7 +3934,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             const institute = $('#old-inst-rejected-filter').val();
             const search = $('#old-inst-rejected-search').val();
             $.get('{{ route("admin-old-student-institute-apps") }}', { institute: institute, search: search, status: 'rejected', _t: Date.now() }, function(data) { // _t busts browser cache
-                if (!data.length) { $('#old-inst-rejected-tbody').html('<tr><td colspan="7" class="text-center fze text-muted py-3">No rejected applications.</td></tr>'); return; }
+                if (!data.length) { $('#old-inst-rejected-tbody').html('<tr><td colspan="7" class="text-center fze text-muted py-3">No rejected applications.</td></tr>'); paginateOldTables(); return; }
                 let html = '';
                 data.forEach(function(s, i) {
                     html += '<tr>';
@@ -3939,9 +3952,19 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             }).fail(function() { $('#old-inst-rejected-tbody').html('<tr><td colspan="7" class="text-center text-danger fze">Failed to load.</td></tr>'); });
         }
 
-        $('#old-inst-pending-filter, #old-inst-pending-search').on('input change', window.loadOldInstPending);
-        $('#old-inst-approved-filter, #old-inst-approved-search, #old-inst-approved-legacy').on('input change', window.loadOldInstApproved);
-        $('#old-inst-rejected-filter, #old-inst-rejected-search').on('input change', window.loadOldInstRejected);
+        // Debounce so typing in the search box fires one request after a short pause
+        // (prevents stale/out-of-order responses while typing fast).
+        function debounceOldInst(fn, wait) {
+            var t;
+            return function() {
+                var ctx = this, args = arguments;
+                clearTimeout(t);
+                t = setTimeout(function() { fn.apply(ctx, args); }, wait || 350);
+            };
+        }
+        $('#old-inst-pending-filter, #old-inst-pending-search').on('input change', debounceOldInst(window.loadOldInstPending));
+        $('#old-inst-approved-filter, #old-inst-approved-legacy').on('input change', debounceOldInst(window.loadOldInstApproved));
+        $('#old-inst-rejected-filter, #old-inst-rejected-search').on('input change', debounceOldInst(window.loadOldInstRejected));
 
         // Old Student Approve
         $(document).on('click', '.old-inst-approved-btn', function() {

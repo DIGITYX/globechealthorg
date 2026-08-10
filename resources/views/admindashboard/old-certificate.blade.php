@@ -1,225 +1,295 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:ital,wght@0,400;0,500;0,600;0,800;1,500;1,600;1,800&display=swap" rel="stylesheet">
-    <link rel="icon" href="{{ asset('assets/images/old-logo.webp') }}" type="image/x-icon">
-    <title>Student Certificate</title>
+<meta charset="UTF-8">
+<title>Student Certificate - {{ $studentData->student_name }}</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#999; display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:100vh; font-family:'Georgia',serif; }
+  .cert {
+    position:relative; width:876px; height:1238px;
+    background-image:url('{{ asset('assets/images/ol-cerificate-body-bg.webp') }}'); background-size:cover; background-repeat:no-repeat;
+    box-shadow:0 8px 24px rgba(0,0,0,.3);
+  }
+  .abs { position:absolute; }
+  .maroon { color:#7a1010; }
+  .black { color:#111; }
+  .script { font-family:'Brush Script MT','Segoe Script',cursive; }
+  .bold-val { font-family:'Verdana','Arial',sans-serif; }
 
-    <style type="text/css">
-        @media print {
+  .sr-no { top:74px; left:83px; font-size:18px; font-weight:800; color:#111; letter-spacing:.5px; }
 
-            .bg {
-                visibility: visible;
-                /* The image used */
-                background-image: url("");
-                /* Full height */
-                height: 100%;
-                /* Center and scale the image nicely */
-                background-position: center;
-                background-repeat: no-repeat;
-                background-size: cover;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
+  .logo { top:82px; left:375px; width:122px; }
 
-                /* Position the printed content in each corner */
-                .print-area {
-                    position: absolute;
-                    width: 50%;
-                    /* Adjust as needed */
-                    height: 50%;
-                    /* Adjust as needed */
-                }
+  .photo-box { top:77px; left:691px; width:112px; height:155px; border:2px solid #333; background:#fff; overflow:hidden; }
+  .photo-box img { width:100%; height:100%; object-fit:cover; }
 
-                .top-left {
-                    top: 0;
-                    left: 0;
-                }
+  /* curved heading */
+  .curve-wrap { top:218px; left:60px; width:756px; height:150px; }
+  .curve-wrap .arc { position:relative; width:100%; height:100%; }
+  .curve-wrap .arc span { position:absolute; left:50%; top:0; transform-origin:0 820px;
+    font-size:23px; font-weight:800; font-family:'Georgia',serif; color:#7a1010; }
 
-                .top-right {
-                    top: 0;
-                    right: 0;
-                }
+  .sub-heading { top:317px; left:0; width:100%; text-align:center; font-size:14px; font-weight:700; color:#7a1010; letter-spacing:.3px; }
 
-                .bottom-left {
-                    bottom: 0;
-                    left: 0;
-                }
+  .certificate-title { top:355px; left:0; width:100%; text-align:center; }
+  .certificate-title span { font-size:30px; font-weight:800; font-style:italic; color:#7a1010; border-bottom:2px solid #7a1010; font-family:'Georgia',serif; }
 
-                .bottom-right {
-                    bottom: 0;
-                    right: 0;
-                }
-            }
-        }
-    </style>
+  .recommend-line { top:461px; left:0; width:100%; text-align:center; font-size:30px; font-style:italic; color:#111; }
 
+  .org-name { top:511px; left:0; width:100%; text-align:center; font-size:28px; font-weight:500; color:#7a1010; }
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
-    </script>
-    <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
+  .certify-that { top:550px; left:0; width:100%; text-align:center; font-size:32px; font-style:italic; color:#7a1010; }
 
-    <script type="text/javascript">
-        function downloadimage(name) {
-            var container = document.getElementById("printableArea");
-            html2canvas(container, {
-                allowTaint: true,
-                scale: 3
-            }).then(function(canvas) {
+  /* form rows */
+  .row { position:absolute; left:108px; width:756px;font-size:28px; }
+  .row .dline { border-bottom:2px dotted #706d6d; display:inline-block; position:relative; vertical-align:bottom; }
+  .row .value { position:absolute; left:0; right:0; bottom:2px; text-align:center; font-size:15px; white-space:nowrap; }
+  .row .cursive-tag { font-size:13.5px; }
 
-                var link = document.createElement("a");
-                document.body.appendChild(link);
-                link.download = name + ".jpg";
-                link.href = canvas.toDataURL('image/jpeg', 1.0);
-                link.target = '_blank';
-                link.click();
-            });
-        }
-    </script>
+  .row-name { top:600px; }
+  .row-enrol { top:644px; }
+  .row-course { top:686px; }
+  .row-duration { top:732px; }
+  .row-centre { top:772px; }
+  .row-code { top:820px; }
+  .row-month { top:865px; }
+  .row-final { top:916px; width:100%; left:103px; text-align:left; font-size:28px; }
 
-</head>
+  .qr-box { top:990px; left:129px; width:112px; height:112px; }
+  .qr-box img { width:100%; height:100%; }
+  .date-issue { top:1128px; left:95px; font-size:15px; font-weight:600; color:#7a1010; }
 
-<body style="margin-left:1px">
+  .stamp-box { top:975px; left:350px; width:132px; height:132px; }
+  .stamp-box img { width:100%; height:100%; }
 
-    <div style="height:1000px">
-        <div style="background-position: center center;background-size: 100% 100%;max-height:inherit;min-height: inherit;max-width: 240mm;min-width:240mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg" id="printableArea">
-            <div style="background-image: url('/assets/images/ol-cerificate-body-bg.webp'); background-position: center center;background-size: 100% 100%;max-height:inherit;min-height: inherit;max-width: 240mm;min-width:240mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg">
+  .sig-box { top:1068px; left:520px; width:286px; text-align:center; }
+  .sig-box .sig-img { font-family:'Brush Script MT',cursive; font-size:22px; color:#111; }
+  .sig-box .sig-line { border-top:1.5px solid #333; margin:2px 10px 4px; }
+  .sig-box .sig-title { font-size:12px; font-weight:700; color:#7a1010; line-height:1.3; }
 
-                <table style="max-width:100%;min-width: 100%;border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center">
-
-                    <tr>
-                        <td valign="top">
-                            <table width="100%" cellpadding="0" cellspacing="0" align="center;" style="padding:70px;">
-                                <tr>
-                                    <td>
-                                        <table width="100%" cellpadding="0" cellspacing="0" align="center;" style="padding:6px 10px;height:100%;">
-                                            <tr>
-                                                <td>
-                                                    <table width="100%" cellpadding="0" cellspacing="0" align="">
-                                                        <tr>
-                                                            <td style="margin: 0;padding:0;width: 35%; position: relative;">
-                                                                <p style="text-align:left;font-family:'Montserrat', sans-serif;font-weight:600;color:#000;line-height: 1;margin: 0; text-transform: uppercase; position: absolute;top: 0; font-size: 20px;">Sr. No. {{ $studentData->serial_no }}</p>
-                                                                <div>
-                                                                    <img src="https://quickchart.io/barcode?type=code39&text={{ $studentData->bar_code }}" alt="barcode" style="height: 40px; width: 57%;">
-                                                                </div>
-                                                            </td>
-                                                            <td style="margin: 0;padding:0;width: 30%; text-align:center;">
-                                                                <a href="#" style="display: block;width: 100%;margin-top: 0px;">
-                                                                    <img src="{{ asset('assets/images/old-logo.webp') }}" style="width:70%; margin-left:auto; margin-right:auto " />
-                                                                </a>
-                                                            </td>
-
-                                                            <td style="margin:0;padding:0;width: 35%; text-align: right; position: relative;">
-                                                                <a href="#" style="position: absolute; right: 0;top: 0;">
-                                                                    <img src="{{ url('storage/app/public'). '/' . $studentData->old_profile_img }}" style="width:49%">
-                                                                </a>
-                                                            </td>
-                                                        </tr>
-                                                    </table>
-
-                                                    <table width="100%" cellpadding="0" cellspacing="0" align="center" style="margin-top: 0px; ">
-                                                        <tbody>
-                                                            <tr style="width: 100%;">
-                                                                <td style=" text-align:center">
-                                                                    <img src="{{ asset('assets/images/logo-t.webp') }}">
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
-
-
-
-                                                    <table width="100%" cellpadding="0" cellspacing="0" align="center" style="margin-top: 70px;">
-                                                        <tbody>
-                                                            <tr style="width: 100%;">
-                                                                <td style=" text-align:center">
-                                                                    <img src="{{ asset('assets/images/mid-text-img.webp') }}">
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
-
-                                                    <table width="95%" style="background-image:url('/assets/images/fil-text-img.webp'); margin:30px auto; background-size: 100% 100%;  background-repeat: no-repeat; min-height: 350px; background-position:bottom; padding-bottom: 25px;">
-                                                        <tbody>
-                                                            <tr>
-                                                                <td style="padding: 0; margin: 0;"></td>
-                                                                <td style="padding: 0 0 0 100px; margin: 0;vertical-align: top; line-height: 1px; font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px; text-align: left;">{{ $studentData->old_name }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td style="margin: 0;padding:0;"></td>
-                                                                <td style="padding: 0 0 0 30px; margin: 0;vertical-align: top; line-height: 1px; font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px;     text-align: left;">{{ $studentData->enrollment_no }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td style="margin: 0;padding:0;"></td>
-                                                                <td style="padding: 0 ; margin: 0;vertical-align: top; line-height: 1px; font-family:'Montserrat';font-weight:600;color:#40121a; font-size:18px; text-align: left; text-transform: capitalize;">
-                                                                    {{ $studentData->old_course }}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td style="padding: 0; margin: 0 0 1px 0;vertical-align: top; line-height: 1px;font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $duration->choose_duration }}</td>
-                                                                <td style=" margin: 0; line-height: 1px;vertical-align: top; font-family:'Roboto', sans-serif;font-weight:600;color:#40121a; font-size:22px; text-align: center; padding: 0 0 0 100px;">A</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td style="margin: 0;padding:0;"></td>
-                                                                <td style="padding: 0; margin: 0;vertical-align: top; line-height: 1px; font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px; text-transform: capitalize;">{{ $institutecode->institute_name }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td style="margin: 0;padding:0;"></td>
-                                                                <td style="padding: 0 0 0 100px;vertical-align: top; margin: 0; line-height: 1px; font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px; ">{{ $institutecode->institute_code }}</td>
-                                                            </tr>
-                                                            <tr>
-
-                                                                <td colspan="2" style=" padding: 0; margin: 0;vertical-align: top; line-height: 1px; font-family:'Montserrat';font-weight:600;color:#40121a; font-size:22px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                                                    {{ $students->main_examheld }}
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
-
-                                                    <table width="100%" cellpadding="0" cellspacing="0" text-align="center" style="margin-top:40px;bottom: 10px;">
-                                                        <tr>
-                                                            <td style="margin: 0;padding:0; text-align:center; width:33%; padding-right: 80px;">
-                                                                <img src="https://quickchart.io/qr?text=NAME: {{ $studentData->old_name }}, COURSE NMAE: {{ $studentData->old_course }}, ENROLLMENT NO: {{ $studentData->enrollment_no }}" alt="qr code" width="100px" style="mix-blend-mode: multiply;">
-
-                                                                <p style="clear: both; text-align:center;font-family:'Roboto', sans-serif;font-weight:600;color:#40121a;font-size: 16px;line-height: 1;padding: 10px;padding-right: 0;padding-bottom: 5px;"> Date of Issue - {{ $students->main_dateofissue }}</p>
-                                                            </td>
-
-                                                            <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:33%; padding-left: 40px;">
-                                                                <img src="{{ url('storage'). '/' . $sign->examination_controller }}" alt="signature-img" style="height: 80px;" />
-                                                                <p style="text-transform: capitalize; font-weight: 600; margin-top:0; margin-bottom: 5px;">controller of the examination</p>
-                                                                <p style="text-transform: capitalize; font-weight: 600; margin-top:0; margin-bottom: 5px;">rural allied healthcare skill council of india</p>
-                                                            </td>
-                                                        </tr>
-                                                    </table>
-                                                </td>
-                                            </tr>
-                                        </table>
-                                    </td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-</body>
-
-<center>
-    <form>
-        <button onclick="printDiv('printableArea')">Print </button>
-    </form>
-    <button id="download" onclick="downloadimage('abc');">Download </button>
-</center>
-<script type="text/javascript">
-    function printDiv(divName) {
-        var printContents = document.getElementById(divName).innerHTML;
-        var originalContents = document.body.innerHTML;
-        document.body.innerHTML = printContents;
-        window.print();
-        document.body.innerHTML = originalContents;
+  @media print {
+    body { background:#fff; }
+    .cert {
+      box-shadow:none;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
     }
+    .no-print { display:none !important; }
+    @page { margin:0; size:876px 1238px; }
+  }
+  .cert {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .btn { display:inline-block; padding:8px 20px; font-size:14px; font-family:Arial,sans-serif; cursor:pointer; border:none; border-radius:4px; text-decoration:none; }
+  .btn-primary { background:#0d6efd; color:#fff; }
+  .btn-primary:hover { background:#0b5ed7; }
+  .btn-success { background:#198754; color:#fff; }
+  .btn-success:hover { background:#157347; }
+</style>
+</head>
+<body>
+
+<div class="cert" id="printableArea">
+
+  <div class="abs sr-no">SR. NO. {{ $studentData->serial_no ?? 'N/A' }}</div>
+
+  <img class="abs logo" src="{{ asset('assets/images/old-logo.webp') }}" alt="RAHSC Logo">
+
+  <div class="abs photo-box">
+    @php
+        $profileImg = $studentData->profile_image ?? '';
+        $photoUrl = $profileImg
+            ? (str_starts_with($profileImg, 'studentdetails/') ? asset('storage/' . $profileImg) : asset('storage/old_student/' . $profileImg))
+            : 'https://placehold.co/112x132/ffffff/999999?text=Photo';
+        $photoFallbackUrl = $profileImg
+            ? asset('storage/old_student_new/' . $profileImg)
+            : 'https://placehold.co/112x132/ffffff/999999?text=Photo';
+    @endphp
+    <img src="{{ $photoUrl }}" alt="Student Photo" onerror="this.onerror=null;if(this.src.indexOf('old_student_new')===-1){this.src='{{ $photoFallbackUrl }}'}else{this.style.display='none';this.insertAdjacentHTML('afterend','<i class=\"bi bi-person-circle text-secondary\" style=\"font-size:3rem;\"></i>')}">
+  </div>
+
+  <!-- curved heading -->
+  <div class="abs curve-wrap">
+    <div class="arc">
+      <span style="transform:rotate(-20.8deg);">R</span>
+      <span style="transform:rotate(-19.4deg);">u</span>
+      <span style="transform:rotate(-18.2deg);">r</span>
+      <span style="transform:rotate(-17.3deg);">a</span>
+      <span style="transform:rotate(-16.3deg);">l</span>
+      <span style="transform:rotate(-14.9deg);">A</span>
+      <span style="transform:rotate(-13.5deg);">l</span>
+      <span style="transform:rotate(-12.8deg);">l</span>
+      <span style="transform:rotate(-12.1deg);">i</span>
+      <span style="transform:rotate(-11.5deg);">e</span>
+      <span style="transform:rotate(-10.4deg);">d</span>
+      <span style="transform:rotate(-8.56deg);">H</span>
+      <span style="transform:rotate(-7.1deg);">e</span>
+      <span style="transform:rotate(-6.1deg);">a</span>
+      <span style="transform:rotate(-5.1deg);">l</span>
+      <span style="transform:rotate(-4.5deg);">t</span>
+      <span style="transform:rotate(-3.7deg);">h</span>
+      <span style="transform:rotate(-2.6deg);">c</span>
+      <span style="transform:rotate(-1.6deg);">a</span>
+      <span style="transform:rotate(-0.6deg);">r</span>
+      <span style="transform:rotate(0.46deg);">e</span>
+      <span style="transform:rotate(2.1deg);">S</span>
+      <span style="transform:rotate(3.2deg);">k</span>
+      <span style="transform:rotate(4.3deg);">i</span>
+      <span style="transform:rotate(5.00deg);">l</span>
+      <span style="transform:rotate(5.6deg);">l</span>
+      <span style="transform:rotate(7.22deg);">&nbsp;</span>
+      <span style="transform:rotate(7.1deg);">C</span>
+      <span style="transform:rotate(8.3deg);">o</span>
+      <span style="transform:rotate(9.36deg);">u</span>
+      <span style="transform:rotate(10.4deg);">n</span>
+      <span style="transform:rotate(11.5deg);">c</span>
+      <span style="transform:rotate(12.4deg);">i</span>
+      <span style="transform:rotate(13.1deg);">l</span>
+      <span style="transform:rotate(14.3deg);">o</span>
+      <span style="transform:rotate(15.5deg);">f</span>
+      <span style="transform:rotate(17deg);">I</span>
+      <span style="transform:rotate(17.8deg);">n</span>
+      <span style="transform:rotate(19deg);">d</span>
+      <span style="transform:rotate(20.2deg);">i</span>
+      <span style="transform:rotate(21deg);">a</span>
+    </div>
+  </div>
+
+  <div class="abs sub-heading">An Autonomous Institution Recognized by Government of India</div>
+
+  <div class="abs certificate-title"><span>CERTIFICATE</span></div>
+
+  <div class="abs recommend-line script">Upon the recommendation of the Central Examination Board of Council,</div>
+
+  <div class="abs org-name">Rural Allied Healthcare Skill Council of India</div>
+
+  <div class="abs certify-that script">certify that</div>
+
+  <!-- Mr/Mrs/Miss + Name -->
+  <div class="row row-name">
+    <span class="script">Mr. / Mrs. / Miss</span>
+    <span class="dline" style="width:481px;">
+      <span class="value bold-val black" style="font-size:22px;left:-105px;color:#7a1010;">{{ strtoupper($studentData->student_name ?? '') }}</span>
+    </span>
+  </div>
+
+  <!-- Enrolment -->
+  <div class="row row-enrol">
+    <span class="script">Enrolment No.</span>
+    <span class="dline" style="width:356px;">
+      <span class="value bold-val maroon" style="font-size:22px;left:-12px;color:#7a1010;">{{ $studentData->enrollment_no ?? '' }}</span>
+    </span>
+    <span class="script">Has passed in the</span>
+  </div>
+
+  <!-- Course -->
+  <div class="row row-course">
+    <span class="dline" style="width:554px;">
+      <span class="value bold-val maroon" style="font-size:19px;color:#7a1010;">{{ $studentData->course ?? '' }}</span>
+    </span>
+    <span class="script">&nbsp;Course of</span>
+  </div>
+
+  <!-- Duration / Grade -->
+  <div class="row row-duration">
+    <span class="dline" style="width:175px;">
+    <span class="bold-val maroon" style="margin-left:30px;">{{ $studentData->duration ?? '' }}</span>
+    </span>
+    <span class="script">Duration Examination with</span>
+    <span class="dline" style="width:75px;">
+    <span class="bold-val maroon" style="margin-left:25px;">{{ $studentData->grade ?? 'N/A' }}</span>
+    </span>
+    <span class="script">Grade, at centre</span>
+  </div>
+
+  <!-- Centre name -->
+  <div class="row row-centre">
+    <span class="dline" style="width:670px; display:block; text-align:center;">
+      <span class="value bold-val maroon" style="position:static;font-size:19px;color:#7a1010;">{{ $studentData->center_name ?? '' }}</span>
+    </span>
+  </div>
+
+  <!-- Centre code -->
+  <div class="row row-code">
+    <span class="script">having the centre code</span>
+    <span class="dline" style="width:306px;">
+      <span class="value bold-val maroon" style="font-size:19px;color:#7a1010;">{{ $studentData->center_code ?? '' }}</span>
+    </span>
+    <span class="script">held in the month</span>
+  </div>
+
+  <!-- Month/Year -->
+  <div class="row row-month">
+    <span class="script">of</span>
+    <span class="dline" style="width:322px;">
+      <span class="value bold-val maroon" style="font-size:19px;color:#7a1010;">{{ $studentData->exam_month ?? '' }}</span>
+    </span>
+    <span class="script">Confirming to Skill Development</span>
+  </div>
+
+  <div class="abs row-final script black">Programme, Council awarded this certificate.</div>
+
+  <div class="abs qr-box">
+    @php
+        $qrText = 'NAME: ' . ($studentData->student_name ?? '') . ', ENROLLMENT NO: ' . ($studentData->enrollment_no ?? '') . ', COURSE: ' . ($studentData->course ?? '') . ', SR.NO: ' . ($studentData->serial_no ?? '') . ', DOB: ' . ($studentData->dob ?? '') . ', DATE OF ISSUE: ' . ($studentData->date_of_issue ? \Carbon\Carbon::parse($studentData->date_of_issue)->format('d-m-Y') : '');
+    @endphp
+    <img src="https://quickchart.io/qr?text={{ urlencode($qrText) }}" alt="QR Code">
+  </div>
+  <div class="abs date-issue">Date of Issue - {{ $studentData->date_of_issue ? \Carbon\Carbon::parse($studentData->date_of_issue)->format('d-m-Y') : '' }}</div>
+
+  <img class="abs stamp-box" src="{{ asset('assets/images/old_stamp.png') }}" alt="Stamp">
+
+  <div class="abs sig-box">
+    @if($sign && $sign->examination_controller)
+      <img class="sig-img" src="{{ url('storage'). '/' . $sign->examination_controller }}" alt="Signature" style="height:55px;" onerror="this.style.display='none';">
+    @else
+      <div class="sig-img">Authorised</div>
+    @endif
+    <div class="sig-line"></div>
+    <div class="sig-title">Controller of Examination<br>Rural Allied Healthcare Skill Council of India</div>
+  </div>
+
+</div>
+
+<div class="no-print" style="margin-top:20px; display:flex; gap:10px;">
+  <button onclick="printCertificate()" class="btn btn-primary">🖨️ Print</button>
+  <button onclick="downloadImage()" class="btn btn-success">⬇️ Download</button>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
+<script>
+function printCertificate() {
+    // Use outerHTML so the .cert container (with CSS background) is preserved
+    var pageContents = document.querySelector(".cert").outerHTML;
+    var originalContents = document.body.innerHTML;
+    document.body.innerHTML = pageContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+    location.reload();
+}
+
+function downloadImage() {
+    var container = document.getElementById("printableArea");
+    var studentName = "{{ $studentData->student_name ?? 'certificate' }}";
+    html2canvas(container, {
+        allowTaint: true,
+        useCORS: true,
+        scale: 3
+    }).then(function(canvas) {
+        var link = document.createElement("a");
+        document.body.appendChild(link);
+        link.download = studentName + "-certificate.jpg";
+        link.href = canvas.toDataURL('image/jpeg', 1.0);
+        link.target = '_blank';
+        link.click();
+    }).catch(function(error) {
+        console.error("Error capturing the image: ", error);
+    });
+}
 </script>
 
+</body>
 </html>

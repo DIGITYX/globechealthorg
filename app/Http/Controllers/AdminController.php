@@ -3763,7 +3763,9 @@ class AdminController extends Controller
             abort(404);
         }
 
-        return view("admindashboard.rahsc-certificate", compact("studentData"));
+        $sign = AddSign::first();
+
+        return view("admindashboard.rahsc-certificate", compact("studentData", "sign"));
     }
 
     /**
@@ -5470,29 +5472,82 @@ class AdminController extends Controller
 
     public function OldCertificate($enrollmentno)
     {
-        $studentData = OldStudentfromNew::where(
+        $student = OldStudentfromNew::where(
             "enrollment_no",
             $enrollmentno,
         )->first();
-        if (!$studentData) {
-            $studentData = OldStudentfromInstituteNew::where(
+        if (!$student) {
+            $student = OldStudentfromInstituteNew::where(
                 "enrollment_no",
                 $enrollmentno,
             )->first();
         }
+        if (!$student) {
+            abort(404, 'Student not found.');
+        }
         $sign = AddSign::first();
-        $students = $studentData->marksheets->first();
-        $duration = $studentData->course;
-        $institutecode = $studentData->institute;
+        $marksheets = $student->marksheets;
+        $firstMarksheet = $marksheets->first();
+        $course = $student->course;
+        $institute = $student->institute;
+
+        // Overall grade across every marksheet row (same mapping as marksheet views).
+        $grade = 'N/A';
+        $totalFull = 0;
+        $totalObtained = 0;
+        foreach ($marksheets as $m) {
+            $totalFull += (int) ($m->theory_max_marks ?? 0) + (int) ($m->practical_max_marks ?? 0);
+            $totalObtained += (int) ($m->theory_marks ?? 0) + (int) ($m->practical_marks ?? 0);
+        }
+        if ($totalFull > 0) {
+            $pct = round(($totalObtained / $totalFull) * 100, 2);
+            $grade = 'F';
+            if ($pct >= 90) {
+                $grade = 'A+';
+            } elseif ($pct >= 80) {
+                $grade = 'A';
+            } elseif ($pct >= 70) {
+                $grade = 'B+';
+            } elseif ($pct >= 60) {
+                $grade = 'B';
+            } elseif ($pct >= 50) {
+                $grade = 'C';
+            }
+        }
+
+        // Exam month: aggregate "main_examheld", else the marksheet exam_held_date.
+        $examMonth = $firstMarksheet?->main_examheld ?: $firstMarksheet?->exam_held_date;
+
+        // Date of issue (blade formats it as dd/mm/yyyy): main_dateofissue ->
+        // date_of_issue -> semester date_of_issue/date_of_publication -> approved_at.
+        $issueDate = $firstMarksheet?->main_dateofissue ?: $firstMarksheet?->date_of_issue;
+        if (!$issueDate && method_exists($student, 'semesterStatuses')) {
+            $semStatuses = $student->semesterStatuses;
+            $issueDate = $semStatuses->pluck('date_of_issue')->filter()->first()
+                ?: $semStatuses->pluck('date_of_publication')->filter()->first()
+                ?: $semStatuses->max('approved_at');
+        }
+
+        // Build the same data shape the RAHSC certificate blade expects, so the
+        // old-student certificate reuses that exact blade design.
+        $studentData = (object) [
+            'student_name' => $student->old_name ?? '',
+            'serial_no' => $student->serial_no ?: ($firstMarksheet?->serial_no ?? ''),
+            'profile_image' => $student->old_profile_img ?? '',
+            'enrollment_no' => $student->enrollment_no ?? '',
+            'course' => $student->old_course ?? '',
+            'duration' => $course?->choose_duration ?? '',
+            'grade' => $grade,
+            'center_name' => $institute?->institute_name ?? '',
+            'center_code' => $institute?->institute_code ?? '',
+            'exam_month' => $examMonth ?? '',
+            'date_of_issue' => $issueDate ?? '',
+            'dob' => $student->old_dob ?? '',
+        ];
+
         return view(
             "admindashboard.old-certificate",
-            compact(
-                "studentData",
-                "sign",
-                "students",
-                "duration",
-                "institutecode",
-            ),
+            compact("studentData", "sign"),
         );
     }
 
@@ -8576,6 +8631,66 @@ class AdminController extends Controller
                         'certificate_issued' => $certIssued,
                     ];
                 }
+            }
+
+            return response()->json(['status' => 200, 'students' => $result]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Old students whose EVERY expected marksheet for their course is approved by
+     * the admin — only these are certificate-ready. Expected terms come from the
+     * old syllabus (year-wise: 1st/2nd/3rd Year; semester-wise: 4 semesters, etc.),
+     * so e.g. a 3-year course needs all 3 marksheets approved before the student
+     * appears here.
+     */
+    public function FetchOldStudentCertificateReady(Request $request)
+    {
+        try {
+            $query = OldStudentfromInstituteNew::with('semesterStatuses')
+                ->whereRaw('LOWER(status) = ?', ['approved']);
+
+            if ($request->filled('institute')) {
+                $query->where('old_centre', $request->institute);
+            }
+
+            $students = $query->get();
+            $result = [];
+
+            foreach ($students as $std) {
+                // hasPendingMarksheets() === false → every expected marksheet term is approved
+                if ($std->hasPendingMarksheets()) {
+                    continue;
+                }
+
+                $semStatuses = $std->semesterStatuses;
+                $total = $semStatuses->count();
+                $approved = $semStatuses->where('marksheet_status', 'approved')->count();
+
+                // Extra guard for courses with no old-syllabus term data: fall back to
+                // the course's configured duration (choose_sem_or_year_count) so a
+                // 3-year student with only 2 approved marksheets never gets a certificate.
+                if ($std->expectedSemesterTerms()->isEmpty()) {
+                    $course = $std->course; // CreateCourse via old_course
+                    $expectedCount = $course ? (int) $course->choose_sem_or_year_count : 0;
+                    if ($expectedCount > 0 && $approved < $expectedCount) {
+                        continue;
+                    }
+                    if ($expectedCount <= 0 && $approved === 0) {
+                        continue; // nothing to verify against — not certificate-ready
+                    }
+                }
+
+                $result[] = [
+                    'enrollment_no'   => $std->enrollment_no,
+                    'student_name'    => $std->old_name,
+                    'institute_name'  => $std->old_centre,
+                    'course'          => $std->old_course,
+                    'total_semesters' => $total,
+                    'approved_count'  => $approved,
+                ];
             }
 
             return response()->json(['status' => 200, 'students' => $result]);

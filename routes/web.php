@@ -344,6 +344,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("admin/clg-student-update", "UpdateClgStudentDetails")->name("admin-clg-student-update");
         Route::get("admin/clg-admission-old", "FetchClgAdmissionOld")->name("admin-clg-admission-old");
         Route::get("admin/old-student-institute-apps", "FetchOldStudentInstituteApps")->name("admin-old-student-institute-apps");
+        Route::get("admin/old-student-certificate-ready", "FetchOldStudentCertificateReady")->name("admin-old-student-certificate-ready");
         Route::post("admin/old-student-admission/approve", "ApproveOldStudentAdmission")->name("admin-old-student-admission-approve");
         Route::post("admin/old-student-admission/reject", "RejectOldStudentAdmission")->name("admin-old-student-admission-reject");
         Route::get("admin/old-student-details/{id}", "GetOldStudentDetailsAdmin")->name("admin-old-student-details");

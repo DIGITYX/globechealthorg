@@ -6,8 +6,8 @@ abstract class Controller
 {
     /**
      * Build an old-student enrollment number in the R-session format:
-     *   R + last two digits of the session start year + 8 random digits.
-     * e.g. session "2026-2027" → R26 + 8 digits (R2612345678).
+     *   R + last two digits of the session start year + 7 random digits.
+     * e.g. session "2026-2027" → R26 + 7 digits (R261234567).
      *
      * Applies only to the old-student section (not the project-wide new
      * admission flow). Falls back to the current year if the session has no
@@ -24,6 +24,6 @@ abstract class Controller
         }
         $code = substr((string) $startYear, -2);
 
-        return 'R' . $code . rand(10000000, 99999999);
+        return 'R' . $code . rand(1000000, 9999999);
     }
 }

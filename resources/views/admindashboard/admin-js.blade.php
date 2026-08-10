@@ -743,6 +743,10 @@
                 view: '.nav-old-student-marksheet-approved-view'
             },
             {
+                nav: '.nav-old-student-certificate',
+                view: '.nav-old-student-certificate-view'
+            },
+            {
                 nav: '.nav-institute-certificate',
                 view: '.nav-institute-certificate-view'
             },
@@ -9724,6 +9728,48 @@ function dsFormatDisplay(dateStr) {
             }
         });
     }
+
+    // Nav click: old student certificate (all course marksheets approved)
+    $(document).on('click', '.nav-old-student-certificate', function() {
+        loadOldStudentCertificateTable();
+    });
+
+    // Load old students whose every course marksheet is approved by admin
+    function loadOldStudentCertificateTable() {
+        const institute = $('#old-certificate-institute-filter').val();
+
+        $.ajax({
+            url: '{{ route("admin-old-student-certificate-ready") }}',
+            type: 'GET',
+            data: { institute: institute },
+            success: function(response) {
+                if (response.status === 200 && response.students && response.students.length > 0) {
+                    let html = '';
+                    response.students.forEach(function(std, index) {
+                        html += '<tr>';
+                        html += '<td class="text-center fze">' + (index + 1) + '</td>';
+                        html += '<td class="fze">' + std.enrollment_no + '</td>';
+                        html += '<td class="fze text-capitalize">' + (std.student_name || '-') + '</td>';
+                        html += '<td class="fze text-capitalize">' + (std.institute_name || '-') + '</td>';
+                        html += '<td class="fze text-capitalize">' + (std.course || '-') + '</td>';
+                        html += '<td class="fze text-center"><span class="badge bg-success">' + std.approved_count + '/' + std.total_semesters + '</span></td>';
+                        html += '<td class="text-center">';
+                        html += '<a href="{{ url("old-certificate") }}/' + std.enrollment_no + '" target="_blank" class="btn btn-sm btn-success fze" title="View Certificate"><i class="bi bi-file-earmark-medical me-1"></i>Certificate</a>';
+                        html += '</td></tr>';
+                    });
+                    $('#old-certificate-tbody').html(html);
+                    $('#old-certificate-empty').hide();
+                    paginateOldTables();
+                } else {
+                    $('#old-certificate-tbody').html('');
+                    $('#old-certificate-empty').show();
+                    paginateOldTables(); // destroy any stale DataTable so the empty state shows cleanly
+                }
+            }
+        });
+    }
+
+    $('#old-certificate-institute-filter').on('change', loadOldStudentCertificateTable);
 
     // Nav click: marksheet pending
     $(document).on('click', '.nav-institute-marksheet-pending', function() {

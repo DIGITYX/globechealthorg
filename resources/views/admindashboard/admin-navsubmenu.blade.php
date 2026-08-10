@@ -87,6 +87,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-old-marksentry"><i class="bi bi-file-invoice me-2"></i>admin old marks entry</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-student-marksheet-pending"><i class="bi bi-hourglass-split me-2"></i>old marksheet pending</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-student-marksheet-approved"><i class="bi bi-check-circle me-2"></i>old marksheet approved</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-student-certificate"><i class="bi bi-file-earmark-medical me-2"></i>certificate</li>
         </ul>
     </div>
 

@@ -233,16 +233,20 @@
 
   <div class="abs qr-box">
     @php
-        $qrText = 'NAME: ' . ($studentData->student_name ?? '') . ', ENROLLMENT NO: ' . ($studentData->enrollment_no ?? '') . ', COURSE: ' . ($studentData->course ?? '') . ', SR.NO: ' . ($studentData->serial_no ?? '') . ', DOB: ' . ($studentData->dob ?? '') . ', DATE OF ISSUE: ' . ($studentData->date_of_issue ?? '');
+        $qrText = 'NAME: ' . ($studentData->student_name ?? '') . ', ENROLLMENT NO: ' . ($studentData->enrollment_no ?? '') . ', COURSE: ' . ($studentData->course ?? '') . ', SR.NO: ' . ($studentData->serial_no ?? '') . ', DOB: ' . ($studentData->dob ?? '') . ', DATE OF ISSUE: ' . ($studentData->date_of_issue ? \Carbon\Carbon::parse($studentData->date_of_issue)->format('d-m-Y') : '');
     @endphp
     <img src="https://quickchart.io/qr?text={{ urlencode($qrText) }}" alt="QR Code">
   </div>
-  <div class="abs date-issue">Date of Issue - {{ $studentData->date_of_issue ?? '' }}</div>
+  <div class="abs date-issue">Date of Issue - {{ $studentData->date_of_issue ? \Carbon\Carbon::parse($studentData->date_of_issue)->format('d-m-Y') : '' }}</div>
 
   <img class="abs stamp-box" src="{{ asset('assets/images/old_stamp.png') }}" alt="Stamp">
 
   <div class="abs sig-box">
-    <div class="sig-img">Authorised</div>
+    @if($sign && $sign->examination_controller)
+      <img class="sig-img" src="{{ url('storage'). '/' . $sign->examination_controller }}" alt="Signature" style="height:55px;" onerror="this.style.display='none';">
+    @else
+      <div class="sig-img">Authorised</div>
+    @endif
     <div class="sig-line"></div>
     <div class="sig-title">Controller of Examination<br>Rural Allied Healthcare Skill Council of India</div>
   </div>

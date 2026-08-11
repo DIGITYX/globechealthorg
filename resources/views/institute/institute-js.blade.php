@@ -1567,20 +1567,22 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             });
         }
 
-        // OLD academics: live fee preview (session-based new/old fee, wallet debit like new students)
+        // OLD academics: live fee preview (allotted old center fee — session is NOT
+        // required, just like the admin panel shows the fee as soon as course is chosen)
         function fetchOldFeePreview() {
             const course = $('#old-course').val();
             const session = $('#old-session').val();
-            if (!course || !session) {
+            if (!course) {
                 $('#old-fee-preview').hide();
                 return;
             }
             $.get("{{ route('institute-resolve-old-fee') }}", { course: course, session: session }, function(res) {
                 if (res.status === 200) {
                     const amount = '\u20B9' + parseFloat(res.fee).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    // Show only the money amount — NOT the allotted fee tier text
+                    // (e.g. 'Old Fee 3'). The allotted tier is internal only.
                     const alertClass = res.is_current_session ? 'alert-success' : 'alert-warning';
                     $('#old-fee-preview-amount').text(amount);
-                    $('#old-fee-preview-label').text('— ' + res.fee_label);
                     $('#old-fee-preview-alert').removeClass('alert-success alert-warning alert-info').addClass(alertClass);
                     $('#old-fee-preview').show();
                 }
@@ -1589,9 +1591,26 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             });
         }
 
+        // Year dropdown mirrors the session (2025-2026 → 2025, 2026) — like the new admission form
+        function populateYearFromSessionSelect(sessionSelector, yearSelector) {
+            const session = $(sessionSelector).val();
+            if (!session) {
+                $(yearSelector).html('<option value="" class="main-font fze text-capitalize">Choose Year</option>');
+                return;
+            }
+            const parts = session.split('-');
+            let opts = '<option value="" class="main-font fze text-capitalize">Choose Year</option>';
+            if (parts.length === 2 && parts[0] && parts[1]) {
+                opts += '<option value="' + parts[0].trim() + '" class="main-font fze text-capitalize">' + parts[0].trim() + '</option>';
+                opts += '<option value="' + parts[1].trim() + '" class="main-font fze text-capitalize">' + parts[1].trim() + '</option>';
+            }
+            $(yearSelector).html(opts);
+        }
+
         $(document).on('change', '#old-session', function() {
             loadOldBatchMonths();
             fetchOldFeePreview();
+            populateYearFromSessionSelect('#old-session', '#old-year');
         });
         $(document).on('change', '#old-course', function() {
             loadOldBatchMonths();
@@ -2305,6 +2324,15 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
 
 
         // ─── Cascading Batch filter for approved / rejected tables ──────
+        // Sort month names in calendar order (January → December), not alphabetical.
+        function calendarMonthSort(months) {
+            var order = { 'January':1,'February':2,'March':3,'April':4,'May':5,'June':6,'July':7,'August':8,'September':9,'October':10,'November':11,'December':12,
+                          'Jan':1,'Feb':2,'Mar':3,'Apr':4,'Jun':6,'Jul':7,'Aug':8,'Sep':9,'Oct':10,'Nov':11,'Dec':12 };
+            return months.sort(function(a, b) {
+                return (order[a] || 99) - (order[b] || 99);
+            });
+        }
+
         function populateInstAppBatch(target) {
             var prefix = target === 'approved' ? '#inst-approved' : '#inst-rejected';
             var dept = $(prefix + '-filter-dept').val();
@@ -2333,7 +2361,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             batches.push(s.applicant_course_month);
                         }
                     });
-                    batches.sort();
+                    batches = calendarMonthSort(batches);
                     var html = '<option value="">All Batches</option>';
                     batches.forEach(function(b) {
                         html += '<option value="' + b + '">' + b + '</option>';
@@ -3087,20 +3115,22 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             });
         }
 
-        // Fee preview (center new/old fee from 22-26 course)
+        // Fee preview (22-26: current session → new fee, else allotted old tier —
+        // session is optional, so the fee shows as soon as course is chosen)
         function fetchS226FeePreview() {
             const course = $('#s226-course').val();
             const session = $('#s226-session').val();
-            if (!course || !session) {
+            if (!course) {
                 $('#s226-fee-preview').hide();
                 return;
             }
             $.get("{{ route('institute-resolve-226-fee') }}", { course: course, session: session }, function(res) {
                 if (res.status === 200) {
                     const amount = '\u20B9' + parseFloat(res.fee).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    // Show only the money amount — NOT the allotted fee tier text
+                    // (e.g. 'Old Fee 3' / 'New Fee'). The tier is internal only.
                     const alertClass = res.is_current_session ? 'alert-success' : 'alert-warning';
                     $('#s226-fee-preview-amount').text(amount);
-                    $('#s226-fee-preview-label').text('— ' + res.fee_label);
                     $('#s226-fee-preview-alert').removeClass('alert-success alert-warning alert-info').addClass(alertClass);
                     $('#s226-fee-preview').show();
                 }
@@ -3112,6 +3142,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $(document).on('change', '#s226-session', function() {
             loadS226BatchMonths();
             fetchS226FeePreview();
+            populateYearFromSessionSelect('#s226-session', '#s226-year');
         });
         $(document).on('change', '#s226-course', function() {
             loadS226BatchMonths();
@@ -3311,6 +3342,16 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $('#inst-s226-view-std-caste').text(s.old_caste || '—');
                     $('#inst-s226-view-std-religion').text(s.old_religion || '—');
                     $('#inst-s226-view-std-blood').text(s.old_blood_grp || '—');
+                    $('#inst-s226-view-std-centre').text(s.old_centre || '—');
+                    $('#inst-s226-view-std-serial').text(s.serial_no || '—');
+                    $('#inst-s226-view-std-barcode').text(s.bar_code || '—');
+                    $('#inst-s226-view-std-phy').text(s.old_physicallychallenged || '—');
+
+                    if (s.legacy_clg_admission_id) {
+                        $('#inst-s226-view-std-legacy-badge').show();
+                    } else {
+                        $('#inst-s226-view-std-legacy-badge').hide();
+                    }
 
                     var addr = [s.old_village, s.old_post, s.old_city, s.old_district, s.old_state].filter(Boolean).join(', ');
                     if (s.old_zip) addr += ' - ' + s.old_zip;
@@ -3321,6 +3362,13 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     var badgeText = status === 'approved' ? 'Approved' : (status === 'rejected' || status === 'reject' ? 'Rejected' : 'Pending');
                     $('#inst-s226-view-std-status-badge').text(badgeText).css('background-color', badgeColor);
                     $('#inst-s226-student-modal-subtitle').text('App #' + (s.application_no || '') + ' — ' + badgeText);
+
+                    if (status === 'rejected' || status === 'reject') {
+                        $('#inst-s226-view-std-reject-card').show();
+                        $('#inst-s226-view-std-reject-reason').text(s.reject_reason || '—');
+                    } else {
+                        $('#inst-s226-view-std-reject-card').hide();
+                    }
 
                     if (s.old_profile_img) {
                         $('#inst-s226-view-std-profile-link').attr('href', oldStuFileUrl(s.old_profile_img)).show();

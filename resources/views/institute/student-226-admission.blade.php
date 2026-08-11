@@ -108,6 +108,11 @@
                             </select>
                         </div>
                         <div class="col-md-6 mb-2 ps-1">
+                            <select id="s226-year" name="year" class="form-select shadow-none main-font fze">
+                                <option value="" class="main-font fze text-capitalize">Choose Year</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-2 ps-1">
                             <select id="s226-months" name="s226-months" class="form-select shadow-none main-font fze">
                                 <option value="" class="main-font fze text-capitalize">Choose Months</option>
                             </select>
@@ -118,7 +123,6 @@
                                     <i class="bi bi-currency-rupee me-1"></i>
                                     <strong>Course Fee: </strong>
                                     <span id="s226-fee-preview-amount"></span>
-                                    <span class="ms-1 text-muted small" id="s226-fee-preview-label"></span>
                                 </div>
                             </div>
                         </div>

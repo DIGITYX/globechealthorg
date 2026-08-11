@@ -1858,7 +1858,7 @@
                                     <x-online-all-download :online-applications="$onlineApplications" :submisson-marks="$submittedEnrollments" />
                                     <x-online-marks-entry :onlinemarksentry-applications="$onlineApplications" />
                                     <x-old-student-view :old-studentsview="$oldstudents" :clg-admissions="$clgAdmissions" />
-                                    <x-old-student-addmission :department-view="$allDepartments" :institute-view="$institutesdata" />
+                                    <x-old-student-addmission :department-view="$oldDepartments" :session-view="$oldSessions" :institute-view="$institutesdata" />
                                     <!-- Old Department / Course / Subject views -->
                                     <div class="nav-old-departments-view" style="display:none;">
                                         <x-old-departments-view />

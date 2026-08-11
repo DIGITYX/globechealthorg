@@ -21,6 +21,7 @@ use App\Models\ClgSkillDevelopment;
 use App\Models\ClgDepartmentOld;
 use App\Models\ClgSessionOld;
 use App\Models\ClgBatchScheduleOld;
+use App\Models\ClgBatchSchedule226;
 use App\Models\OldStudents;
 use App\Models\PassoutStudent;
 use App\Models\PassoutDocumentAccessLog;
@@ -509,6 +510,7 @@ class InstituteController extends Controller
             's226-course' => 'required',
             's226-session' => 'required',
             's226-months' => 'required',
+            'year' => 'required',
             's226-nationality' => 'required',
             's226-centre' => 'required',
             's226-dob' => 'required|date',
@@ -587,6 +589,7 @@ class InstituteController extends Controller
             'old_course' => $request['s226-course'],
             'old_session' => $request['s226-session'],
             'old_months' => $request['s226-months'],
+            'year' => $request['year'] ?? null,
             'old_nationality' => $request['s226-nationality'],
             'old_centre' => $request['s226-centre'],
             'old_dob' => $request['s226-dob'],
@@ -699,6 +702,7 @@ class InstituteController extends Controller
         $student = OldStudentfromInstituteNew226::where('id', $id)
             ->where('old_centre', $institute->institute_name)
             ->firstOrFail();
+        $student->makeVisible('bar_code');
 
         return response()->json([
             'status' => 200,
@@ -816,36 +820,11 @@ class InstituteController extends Controller
             'session'    => 'required|string',
         ]);
 
-        $course = ClgSkillDevelopment226::where('course', $request->course)
-            ->where('deleted', 0)
-            ->first();
-        $courseId = $course ? $course->id : null;
-
-        $courseMatch = function ($q) use ($request, $courseId) {
-            $q->where('course', $request->course);
-            if ($courseId) {
-                $q->orWhere('course', (string) $courseId);
-            }
-        };
-
-        $months = ClgBatchSchedule226::where('department', $request->department)
-            ->where('session', $request->session)
-            ->where('status', 'active')
-            ->where($courseMatch)
-            ->distinct()
-            ->orderBy('batch_month')
-            ->pluck('batch_month')
-            ->values();
-
-        if ($months->isEmpty()) {
-            $months = ClgBatchSchedule226::where('session', $request->session)
-                ->where('status', 'active')
-                ->where($courseMatch)
-                ->distinct()
-                ->orderBy('batch_month')
-                ->pluck('batch_month')
-                ->values();
-        }
+        $months = ClgBatchSchedule226::activeMonthsFor(
+            $request->department,
+            $request->course,
+            $request->session
+        );
 
         return response()->json([
             'status' => 200,
@@ -855,6 +834,10 @@ class InstituteController extends Controller
 
     /**
      * 22-26 fee preview for the institute admission form.
+     *
+     *  - Session marked "current" → NEW fee (old_center_fees_22_26.new_fee)
+     *  - Old session / no current set → OLD fee from this institute's allotted
+     *    22-26 tier (fee_226_type → old_center_fees_22_26)
      */
     public function Resolve226Fee(Request $request)
     {
@@ -863,7 +846,12 @@ class InstituteController extends Controller
             'session' => 'nullable|string',
         ]);
 
-        $info = ClgSkillDevelopment226::resolve226FeeInfo($request->course, $request->session);
+        $institute = Auth::guard('center')->user();
+        $info = \App\Models\OldCenterFee226::resolveInfo(
+            $institute,
+            $request->course,
+            $request->session ?? null
+        );
 
         return response()->json([
             'status'             => 200,
@@ -1898,40 +1886,11 @@ class InstituteController extends Controller
             'session'    => 'required|string',
         ]);
 
-        $course = ClgSkillDevelopment::where('course', $request->course)
-            ->where('deleted', 0)
-            ->first();
-        $courseId = $course ? $course->id : null;
-
-        // batch_schedule_old.course stores either the course name or the skill_development id
-        $courseMatch = function ($q) use ($request, $courseId) {
-            $q->where('course', $request->course);
-            if ($courseId) {
-                $q->orWhere('course', $courseId);
-            }
-        };
-
-        // Exact department + session + course first
-        $months = ClgBatchScheduleOld::where('department', $request->department)
-            ->where('session', $request->session)
-            ->where('status', 'active')
-            ->where($courseMatch)
-            ->distinct()
-            ->orderBy('batch_month')
-            ->pluck('batch_month')
-            ->values();
-
-        // Fallback: some batch rows are stored under a different department spelling
-        // (e.g. course under Healthcare but batch row under Skill Development Courses).
-        if ($months->isEmpty()) {
-            $months = ClgBatchScheduleOld::where('session', $request->session)
-                ->where('status', 'active')
-                ->where($courseMatch)
-                ->distinct()
-                ->orderBy('batch_month')
-                ->pluck('batch_month')
-                ->values();
-        }
+        $months = ClgBatchScheduleOld::activeMonthsFor(
+            $request->department,
+            $request->course,
+            $request->session
+        );
 
         return response()->json([
             'status' => 200,
@@ -1940,8 +1899,9 @@ class InstituteController extends Controller
     }
 
     /**
-     * OLD academics: resolve the applicable fee for an old student course + session.
-     * Current session → new center fee, concluded session → old fee (same rule as new students).
+     * OLD academics: resolve the applicable fee for an old student course.
+     * The fee comes from the institute's allotted old fee tier
+     * (old_center_fee_type → old_center_fees) — NOT from the session.
      */
     public function ResolveOldFee(Request $request)
     {
@@ -1950,13 +1910,16 @@ class InstituteController extends Controller
             'session' => 'nullable|string',
         ]);
 
-        $info = ClgSkillDevelopment::resolveOldFeeInfo($request->course, $request->session);
+        // Old student fee is based on the institute's allotted old fee tier
+        // (old_center_fee_type → old_center_fees), NOT on the session.
+        $institute = Auth::guard('center')->user();
+        $info = \App\Models\OldCenterFee::resolveInfo($institute, $request->course);
 
         return response()->json([
             'status'             => 200,
             'fee'                => $info['fee'],
             'fee_label'          => $info['fee_label'],
-            'is_current_session' => $info['is_current_session'],
+            'is_current_session' => null,
             'has_center_fee'     => $info['has_center_fee'],
         ]);
     }
@@ -1979,6 +1942,7 @@ class InstituteController extends Controller
             'old-course' => 'required',
             'old-session' => 'required',
             'old-months' => 'required',
+            'year' => 'required',
             'old-nationality' => 'required',
             'old-centre' => 'required',
             'old-dob' => 'required|date',
@@ -2057,6 +2021,7 @@ class InstituteController extends Controller
             'old_course' => $request['old-course'],
             'old_session' => $request['old-session'],
             'old_months' => $request['old-months'],
+            'year' => $request['year'] ?? null,
             'old_nationality' => $request['old-nationality'],
             'old_centre' => $request['old-centre'],
             'old_dob' => $request['old-dob'],

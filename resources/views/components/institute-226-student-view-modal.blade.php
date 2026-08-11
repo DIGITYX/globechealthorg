@@ -38,6 +38,7 @@
                                         </div>
                                         <h6 class="main-font fw-bold fze mb-1 text-capitalize" id="inst-s226-view-std-name" style="color:#7a0202;">—</h6>
                                         <small class="text-muted fze main-font d-block" id="inst-s226-view-std-enrollment">—</small>
+                                        <span class="badge fze px-2 py-1 mt-1 me-1" id="inst-s226-view-std-legacy-badge" style="background-color:#343a40; color:white; display:none;" title="Imported old student">Old</span>
                                         <span class="badge fze px-3 py-1 mt-2" id="inst-s226-view-std-status-badge" style="background-color: #ffc107; color: #333;">Pending</span>
                                     </div>
                                 </div>
@@ -115,6 +116,24 @@
                                     <div class="col-md-3">
                                         <small class="text-muted fze main-font d-block text-capitalize">Aadhaar No</small>
                                         <p class="fze main-font fw-semibold mb-0" id="inst-s226-view-std-aadhaar">—</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <small class="text-muted fze main-font d-block text-capitalize">Institute / Centre</small>
+                                        <p class="fze main-font fw-semibold mb-0 text-capitalize" id="inst-s226-view-std-centre">—</p>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mt-2">
+                                    <div class="col-md-3">
+                                        <small class="text-muted fze main-font d-block text-capitalize">Serial No</small>
+                                        <p class="fze main-font fw-semibold mb-0" id="inst-s226-view-std-serial">—</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <small class="text-muted fze main-font d-block text-capitalize">Bar Code</small>
+                                        <p class="fze main-font fw-semibold mb-0" id="inst-s226-view-std-barcode">—</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <small class="text-muted fze main-font d-block text-capitalize">Physically Challenged</small>
+                                        <p class="fze main-font fw-semibold mb-0 text-capitalize" id="inst-s226-view-std-phy">—</p>
                                     </div>
                                 </div>
                             </div>
@@ -243,6 +262,14 @@
                                         </tr>
                                     </tbody>
                                 </table>
+                            </div>
+                        </div>
+
+                        <!-- Rejection Reason -->
+                        <div class="card border-0 shadow-sm mb-3" id="inst-s226-view-std-reject-card" style="background-color: #fff5f5; border-radius: 10px; border-left: 4px solid #dc3545 !important; display: none;">
+                            <div class="card-body py-3">
+                                <h6 class="fze main-font fw-bold mb-2 text-capitalize" style="color:#dc3545;"><i class="bi bi-x-circle me-1"></i>rejection reason</h6>
+                                <p class="fze main-font mb-0" id="inst-s226-view-std-reject-reason">—</p>
                             </div>
                         </div>
 

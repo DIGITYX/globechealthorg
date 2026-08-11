@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-abstract class Controller
+abstract class Controller extends \Illuminate\Routing\Controller
 {
     /**
      * Build an old-student enrollment number in the R-session format:

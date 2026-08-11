@@ -77,7 +77,6 @@ use App\Services\StudentDocumentService;
 use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
-use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -181,6 +180,11 @@ class AdminController extends Controller
             $nextInstituteCode = sprintf('SDI%05d', $lastNum + 1);
         }
 
+        // Academic OLD dropdown data for the old-student admission form
+        // (departments + sessions come from the academic old module).
+        $oldDepartments = ClgDepartmentOld::where('is_visible', 1)->where('deleted', 0)->orderBy('department')->get();
+        $oldSessions = ClgSessionOld::where('status', 'active')->orderBy('session_name')->get();
+
         return view(
             "admindashboard.dashboard",
             compact(
@@ -208,6 +212,8 @@ class AdminController extends Controller
                 "nextInstituteCode",
                 "student226Departments",
                 "student226Sessions",
+                "oldDepartments",
+                "oldSessions",
             ),
         );
     }
@@ -3545,13 +3551,15 @@ class AdminController extends Controller
             ]);
         }
 
-        // Resolve institute and course fee for wallet debit (mirrors ApprovecenterAdmission)
+        // Resolve institute and course fee for wallet debit (mirrors ApprovecenterAdmission).
+        // Old student fee comes from the institute's allotted old fee tier
+        // (old_center_fee_type → old_center_fees), NOT from the session.
         $institute = \App\Models\AddInstitute::where('institute_name', $student->old_centre)->first();
 
         if ($institute) {
-            $courseFees = \App\Models\ClgSkillDevelopment::resolveOldFeeForAdmission(
-                $student->old_course,
-                $student->old_session ?? null
+            $courseFees = \App\Models\OldCenterFee::resolveForAdmission(
+                $institute,
+                $student->old_course
             );
 
             if ($courseFees > 0) {
@@ -3981,6 +3989,8 @@ class AdminController extends Controller
                 "institute-years" => "nullable|integer|in:1,2,3,5,10",
                 "institute-password" => "required|min:8|regex:/[a-z]/|regex:/[A-Z]/|regex:/[0-9]/",
                 "center-fee-type" => "nullable|in:center1,center2,center3",
+                "old-fee-type" => "nullable|in:old_fee1,old_fee2,old_fee3,consultant_fee",
+                "fee-226-type" => "nullable|in:old_fee1,old_fee2,old_fee3,new_fee,consultant_fee",
                 "head-name" => "nullable|string|max:255",
                 "head-aadhaar" => "nullable|mimes:pdf,jpg,jpeg,png|max:512",
                 "head-pan" => "nullable|mimes:pdf,jpg,jpeg,png|max:512",
@@ -4010,6 +4020,14 @@ class AdminController extends Controller
         $endDate = null;
         if ($request->has('institute-years') && $request['institute-years']) {
             $endDate = \Carbon\Carbon::createFromFormat('d/m/Y', $request['institute-date'])->addYears((int)$request['institute-years'])->subDay()->toDateString();
+        } elseif ($request->filled('institute-end-date')) {
+            $endDate = $request['institute-end-date'];
+        } else {
+            // Match Laravel's ValidationException shape so the add-form JS renders it.
+            return response()->json([
+                'status' => 422,
+                'errors' => ['institute-years' => ['Please select validity years — end date cannot be empty']],
+            ], 422);
         }
 
         $logoPath = null;
@@ -4041,9 +4059,11 @@ class AdminController extends Controller
             "institute_logo" => $logoPath,
             "institute_phone" => $request["institute-phone"] ?? null,
             "institute_address" => $request["institute-address"] ?? null,
-            "institute_years" => $request["institute-years"] ?? null,
+            "institute_years" => $request->filled('institute-years') ? $request['institute-years'] : null,
             "institute_status" => 'active',
             "center_fee_type" => $request["center-fee-type"] ?? null,
+            "old_center_fee_type" => $request["old-fee-type"] ?? null,
+            "fee_226_type" => $request["fee-226-type"] ?? null,
             "head_name" => $request["head-name"] ?? null,
             "head_aadhaar" => $headAadhaarPath,
             "head_pan" => $headPanPath,
@@ -4086,6 +4106,8 @@ class AdminController extends Controller
             "password" => "nullable|min:8|regex:/[a-z]/|regex:/[A-Z]/|regex:/[0-9]/",
             "institute-logo" => "nullable|mimes:jpg,png,jpeg|max:1024",
             "center-fee-type" => "nullable|in:center1,center2,center3",
+            "old-fee-type" => "nullable|in:old_fee1,old_fee2,old_fee3,consultant_fee",
+            "fee-226-type" => "nullable|in:old_fee1,old_fee2,old_fee3,new_fee,consultant_fee",
             "head-name" => "nullable|string|max:255",
             "head-aadhaar" => "nullable|mimes:pdf,jpg,jpeg,png|max:512",
             "head-pan" => "nullable|mimes:pdf,jpg,jpeg,png|max:512",
@@ -4096,6 +4118,14 @@ class AdminController extends Controller
         $endDate = null;
         if ($request->has('institute-years') && $request['institute-years']) {
             $endDate = \Carbon\Carbon::createFromFormat('d/m/Y', $request['institute-date'])->addYears((int)$request['institute-years'])->subDay()->toDateString();
+        }
+
+        // If no years were submitted, never wipe the end date — keep the form's
+        // auto-calculated value if present, otherwise the institute's current one.
+        if (!$endDate) {
+            $endDate = $request->filled('institute-end-date')
+                ? $request['institute-end-date']
+                : $institute->institute_end_date;
         }
 
         $logoPath = $institute->institute_logo;
@@ -4137,8 +4167,10 @@ class AdminController extends Controller
             "institute_logo" => $logoPath,
             "institute_phone" => $request["institute-phone"] ?? null,
             "institute_address" => $request["institute-address"] ?? null,
-            "institute_years" => $request["institute-years"] ?? null,
+            "institute_years" => $request->filled('institute-years') ? $request['institute-years'] : $institute->institute_years,
             "center_fee_type" => $request["center-fee-type"] ?? null,
+            "old_center_fee_type" => $request["old-fee-type"] ?? null,
+            "fee_226_type" => $request["fee-226-type"] ?? null,
             "head_name" => $request["head-name"] ?? null,
             "head_aadhaar" => $headAadhaarPath,
             "head_pan" => $headPanPath,
@@ -5052,6 +5084,7 @@ class AdminController extends Controller
                 "old-course" => "required",
                 "old-session" => "required",
                 "old-months" => "required",
+                "year" => "required",
                 "old-nationality" => "required",
                 "old-centre" => "required",
                 "old-dob" => "required|date",
@@ -5074,11 +5107,6 @@ class AdminController extends Controller
                 "old-class-professionalmarksobtained" => "nullable",
                 "old-class-professionalsupporteddocument" =>
                     "nullable|mimes:pdf",
-                "applicant-transaction-id" => "nullable",
-                "applicant-transaction-supported-document" =>
-                    "nullable|mimes:pdf|max:80",
-                "applicant-transaction-supported-document-offline" =>
-                    "nullable|mimes:pdf|max:80",
                 "old-class-twschoolinstitution" => "nullable",
                 "old-class-twboardorcouncil" => "nullable",
                 "old-class-twfullmarks" => "nullable",
@@ -5149,6 +5177,7 @@ class AdminController extends Controller
             "old_course" => $request["old-course"],
             "old_session" => $request["old-session"],
             "old_months" => $request["old-months"],
+            "year" => $request["year"] ?? null,
             "old_nationality" => $request["old-nationality"],
             "old_centre" => $request["old-centre"],
             "old_dob" => $request["old-dob"],
@@ -5173,7 +5202,6 @@ class AdminController extends Controller
                 $request["old-class-professionalfullmarks"],
             "old_class_professionalmarksobtained" =>
                 $request["old-class-professionalmarksobtained"],
-            "applicant_transaction_id" => $request["applicant-transaction-id"],
             "bar_code" => rand(1000000000, 9999999999),
             "serial_no" => "R50" . rand(100, 999),
             "application_no" => rand(1000000000, 9999999999),
@@ -5212,36 +5240,66 @@ class AdminController extends Controller
                 ->store("studentdetails", "public");
         }
 
-        if ($request->hasFile("applicant-transaction-supported-document")) {
-            $matchData["applicant_transaction_supported_document"] = $request
-                ->file("applicant-transaction-supported-document")
-                ->store("studentdetails", "public");
-        }
-
-        if (
-            $request->hasFile(
-                "applicant-transaction-supported-document-offline",
-            )
-        ) {
-            $matchData[
-                "applicant_transaction_supported_document_offline"
-            ] = $request
-                ->file("applicant-transaction-supported-document-offline")
-                ->store("studentdetails", "public");
-        }
-
         if ($request->hasFile("old-class-twsupporteddocument")) {
             $matchData["old_class_twsupporteddocument"] = $request
                 ->file("old-class-twsupporteddocument")
                 ->store("studentdetails", "public");
         }
 
-        $matchData['status'] = 'approved';
-        $result = OldStudentfromNew::create($matchData);
+        // The admin applies for the student on behalf of an institute — the course
+        // amount is cut from the institute's wallet. No payment section in the form.
+        //   • Sufficient balance  → directly approved + wallet debit
+        //   • Insufficient balance → saved as PENDING + error shown to admin
+        // (The record is saved in both cases so it can be approved later.)
+        $institute = \App\Models\AddInstitute::where('institute_name', $matchData['old_centre'])->first();
+        $courseFees = $institute
+            ? \App\Models\OldCenterFee::resolveForAdmission($institute, $matchData['old_course'])
+            : 0;
+
+        $walletWarning = null;
+        $walletService = new \App\Services\WalletService();
+
+        if ($institute && $courseFees > 0 && !$walletService->hasSufficientBalance($institute->id, $courseFees)) {
+            $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+            $matchData['status'] = 'pending';
+            $walletWarning = "Application saved as PENDING. Institute wallet has insufficient balance: ₹{$currentBalance} available, ₹{$courseFees} required. Please ask the institute to top-up, then approve from the pending tab.";
+        } else {
+            $matchData['status'] = 'approved';
+        }
+
+        try {
+            $result = DB::transaction(function () use ($matchData, $institute, $courseFees, $walletService) {
+                $student = OldStudentfromInstituteNew::create($matchData);
+
+                // Only debit when the admission is approved (insufficient balance → saved pending, no cut)
+                if (($matchData['status'] ?? '') === 'approved' && $institute && $courseFees > 0) {
+                    $walletService->debit(
+                        $institute->id,
+                        $courseFees,
+                        'old_student_admission_admin',
+                        $student->enrollment_no ?: $student->application_no,
+                        'admin',
+                        Auth::guard('admin')->id(),
+                    );
+                }
+
+                return $student;
+            });
+        } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+            $currentBalance = $institute ? $walletService->getOrCreateWallet($institute->id)->balance : 0;
+            return response()->json([
+                "status" => 422,
+                "message" => "Application could not be approved: institute wallet has insufficient balance. Current: ₹{$currentBalance}, Required: ₹{$courseFees}. Please top-up first.",
+            ], 422);
+        }
+
         if ($result) {
             return response()->json([
                 "status" => 200,
-                "message" => "Student Data Successfully Added",
+                "message" => $walletWarning
+                    ? "Student data saved. " . $walletWarning
+                    : "Student Data Successfully Added and Approved",
+                "wallet_warning" => (bool) $walletWarning,
             ]);
         } else {
             return response()->json([
@@ -5249,6 +5307,40 @@ class AdminController extends Controller
                 "message" => "Something went wrong!",
             ]);
         }
+    }
+
+    /**
+     * Fee preview for the ADMIN old-student admission form — shows the old center
+     * fee tier allotted to the selected institute (old_center_fee_type → old_center_fees).
+     */
+    public function ResolveOldFeeAdmin(Request $request)
+    {
+        $request->validate([
+            'course' => 'required|string',
+            'centre' => 'nullable|string',
+        ]);
+
+        $institute = $request->centre
+            ? \App\Models\AddInstitute::where('institute_name', $request->centre)->first()
+            : null;
+
+        if (!$institute) {
+            return response()->json([
+                'status'        => 200,
+                'fee'           => 0,
+                'fee_label'     => 'Select an institute to see the allotted fee',
+                'has_center_fee' => false,
+            ]);
+        }
+
+        $info = \App\Models\OldCenterFee::resolveInfo($institute, $request->course);
+
+        return response()->json([
+            'status'        => 200,
+            'fee'           => $info['fee'],
+            'fee_label'     => $info['fee_label'],
+            'has_center_fee' => $info['has_center_fee'],
+        ]);
     }
 
     public function certificate($enrollmentno)
@@ -6538,15 +6630,6 @@ class AdminController extends Controller
             if (empty($batches)) {
                 $batches = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
             } else {
-                $monthOrder = [
-                    'January' => 1, 'February' => 2, 'March' => 3, 'April' => 4,
-                    'May' => 5, 'June' => 6, 'July' => 7, 'August' => 8,
-                    'September' => 9, 'October' => 10, 'November' => 11, 'December' => 12,
-                    'Jan' => 1, 'Feb' => 2, 'Mar' => 3, 'Apr' => 4,
-                    'May' => 5, 'Jun' => 6, 'Jul' => 7, 'Aug' => 8,
-                    'Sep' => 9, 'Oct' => 10, 'Nov' => 11, 'Dec' => 12
-                ];
-
                 $batches = array_map(function($month) {
                     $map = [
                         'Jan' => 'January', 'Feb' => 'February', 'Mar' => 'March', 'Apr' => 'April',
@@ -6559,9 +6642,7 @@ class AdminController extends Controller
                     return $map[$month] ?? $month;
                 }, $batches);
 
-                usort($batches, function($a, $b) use ($monthOrder) {
-                    return ($monthOrder[$a] ?? 99) - ($monthOrder[$b] ?? 99);
-                });
+                $batches = \App\Support\MonthHelper::calendarSort($batches);
             }
 
             // Filter out batches that already have datesheets for this combination
@@ -6594,12 +6675,14 @@ class AdminController extends Controller
             }
 
             // Get months already configured in CourseSeat (occupied) for this course+session
-            $seatConfiguredMonths = \App\Models\CourseSeat::where('course', $course)
-                ->where('session', $session)
-                ->pluck('month')
-                ->unique()
-                ->values()
-                ->toArray();
+            $seatConfiguredMonths = \App\Support\MonthHelper::calendarSort(
+                \App\Models\CourseSeat::where('course', $course)
+                    ->where('session', $session)
+                    ->pluck('month')
+                    ->unique()
+                    ->values()
+                    ->all()
+            );
 
             return response()->json([
                 'success' => true,
@@ -6695,17 +6778,7 @@ class AdminController extends Controller
      */
     private function sortMonthsByCalendar(array $months): array
     {
-        $monthOrder = [
-            'January' => 1, 'February' => 2, 'March' => 3, 'April' => 4,
-            'May' => 5, 'June' => 6, 'July' => 7, 'August' => 8,
-            'September' => 9, 'October' => 10, 'November' => 11, 'December' => 12,
-            'Jan' => 1, 'Feb' => 2, 'Mar' => 3, 'Apr' => 4,
-            'Jun' => 6, 'Jul' => 7, 'Aug' => 8, 'Sep' => 9, 'Oct' => 10, 'Nov' => 11, 'Dec' => 12,
-        ];
-
-        usort($months, fn($a, $b) => ($monthOrder[$a] ?? 99) - ($monthOrder[$b] ?? 99));
-
-        return array_values($months);
+        return \App\Support\MonthHelper::calendarSort($months);
     }
 
     private function calculateBatchType($batchMonths)
@@ -8184,7 +8257,13 @@ class AdminController extends Controller
                 \DB::raw('COALESCE(oldstudents_fromnew_institute.old_course_department, oldstudents_fromnew.old_course_department) as course_department')
             );
 
-        // If oldstudents_fromnew_institute is null, COALESCE falls back to oldstudents_fromnew
+        // If oldstudents_fromnew_institute is null, COALESCE falls back to oldstudents_fromnew.
+        // Exclude orphan semesters whose student no longer exists in either table
+        // (prevents ghost rows with blank names from appearing in the list).
+        $query->where(function ($q) {
+            $q->whereNotNull('oldstudents_fromnew_institute.id')
+              ->orWhereNotNull('oldstudents_fromnew.id');
+        });
 
         if ($request->filled('institute')) {
             $query->where('oldstudents_fromnew_institute.old_centre', $request->institute);
@@ -8245,6 +8324,13 @@ class AdminController extends Controller
                 \DB::raw('COALESCE(oldstudents_fromnew_institute.old_course, oldstudents_fromnew.old_course) as old_course'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute.old_session, oldstudents_fromnew.old_session) as course_session')
             );
+
+        // Exclude orphan semesters whose student no longer exists in either table
+        // (prevents ghost rows with blank names from appearing in the list).
+        $query->where(function ($q) {
+            $q->whereNotNull('oldstudents_fromnew_institute.id')
+              ->orWhereNotNull('oldstudents_fromnew.id');
+        });
 
         if ($request->filled('institute')) {
             $query->where('oldstudents_fromnew_institute.old_centre', $request->institute);
@@ -9066,7 +9152,7 @@ class AdminController extends Controller
             $batches = $query2->pluck('applicant_course_month')->filter()->values();
         }
 
-        return response()->json(['status' => 200, 'batches' => $batches]);
+        return response()->json(['status' => 200, 'batches' => \App\Support\MonthHelper::calendarSort($batches->all())]);
     }
 
 // ===== ADMIT CARDS =====
@@ -9502,21 +9588,12 @@ class AdminController extends Controller
         return response()->json(['status' => 'success', 'message' => 'Status updated!']);
     }
 
-    public function SetOldCurrentSession($id)
-    {
-        // Unset all current sessions
-        ClgSessionOld::where('is_current', true)->update(['is_current' => false]);
-        // Set the selected one
-        $session = ClgSessionOld::findOrFail($id);
-        $session->is_current = true;
-        $session->save();
-        return response()->json(['status' => 'success', 'message' => 'Current session updated!']);
-    }
-
     public function UpdateOldAcademicSession($id, Request $request)
     {
+        // is_current is no longer settable from the UI — old student money cut is
+        // based on the institute's allotted old fee tier, not on the session.
         $session = ClgSessionOld::findOrFail($id);
-        $session->update($request->only(['session_name', 'start_date', 'end_date', 'status', 'is_current']));
+        $session->update($request->only(['session_name', 'start_date', 'end_date', 'status']));
         return response()->json(['status' => 'success', 'message' => 'Session updated!']);
     }
 
@@ -9649,11 +9726,14 @@ class AdminController extends Controller
             $months = $this->sortMonthsByCalendar($query->pluck('batch_month')->unique()->values()->toArray());
 
             // Get months already configured in occupied_old for this course+session
-            $configuredMonths = ClgOccupiedOld::where('course', $course)
-                ->where('session', $session)
-                ->pluck('month')
-                ->unique()
-                ->values();
+            $configuredMonths = \App\Support\MonthHelper::calendarSort(
+                ClgOccupiedOld::where('course', $course)
+                    ->where('session', $session)
+                    ->pluck('month')
+                    ->unique()
+                    ->values()
+                    ->all()
+            );
         }
         
         return response()->json([
@@ -9991,6 +10071,30 @@ class AdminController extends Controller
         }
         
         return response()->json(['courses' => $courses]);
+    }
+
+    /**
+     * Admin-side copy of the institute old-student batch months fetch:
+     * batch months (batch_schedule_old) for department + course + session.
+     */
+    public function FetchOldBatchMonthsAdmin(Request $request)
+    {
+        $request->validate([
+            'department' => 'required|string',
+            'course'     => 'required|string',
+            'session'    => 'required|string',
+        ]);
+
+        $months = ClgBatchScheduleOld::activeMonthsFor(
+            $request->department,
+            $request->course,
+            $request->session
+        );
+
+        return response()->json([
+            'status' => 200,
+            'month'  => $months,
+        ]);
     }
 
     public function FetchOldSessionsForBatch(Request $request)
@@ -10371,11 +10475,14 @@ class AdminController extends Controller
 
             $months = $this->sortMonthsByCalendar($query->pluck('batch_month')->unique()->values()->toArray());
 
-            $configuredMonths = ClgOccupied226::where('course', $course)
-                ->where('session', $session)
-                ->pluck('month')
-                ->unique()
-                ->values();
+            $configuredMonths = \App\Support\MonthHelper::calendarSort(
+                ClgOccupied226::where('course', $course)
+                    ->where('session', $session)
+                    ->pluck('month')
+                    ->unique()
+                    ->values()
+                    ->all()
+            );
         }
 
         return response()->json([
@@ -10718,6 +10825,7 @@ class AdminController extends Controller
             's226-course' => 'required',
             's226-session' => 'required',
             's226-months' => 'required',
+            'year' => 'required',
             's226-nationality' => 'required',
             's226-centre' => 'required',
             's226-dob' => 'required|date',
@@ -10762,6 +10870,7 @@ class AdminController extends Controller
             'old_course' => $request['s226-course'],
             'old_session' => $request['s226-session'],
             'old_months' => $request['s226-months'],
+            'year' => $request['year'] ?? null,
             'old_nationality' => $request['s226-nationality'],
             'old_centre' => $request['s226-centre'],
             'old_dob' => $request['s226-dob'],
@@ -10803,12 +10912,64 @@ class AdminController extends Controller
             }
         }
 
-        $matchData['status'] = 'approved';
-        $result = OldStudentfromNew226::create($matchData);
+        // The admin applies for the student on behalf of an institute — the course
+        // amount is cut from the institute's wallet. No payment section in the form.
+        //   • Sufficient balance  → directly approved + wallet debit
+        //   • Insufficient balance → saved as PENDING + warning shown to admin
+        //
+        // 22-26 fee logic (session based, "set current" optional):
+        //   - Selected session is marked "current" → NEW fee (old_center_fees_22_26.new_fee)
+        //   - Old session selected, or no session marked current → OLD fee = the
+        //     institute's allotted 22-26 tier (fee_226_type → old_center_fees_22_26)
+        $institute = \App\Models\AddInstitute::where('institute_name', $matchData['old_centre'])->first();
+        $courseFees = $institute
+            ? \App\Models\OldCenterFee226::resolveForAdmission($institute, $matchData['old_course'], $matchData['old_session'] ?? null)
+            : 0;
+
+        $walletWarning = null;
+        $walletService = new \App\Services\WalletService();
+
+        if ($institute && $courseFees > 0 && !$walletService->hasSufficientBalance($institute->id, $courseFees)) {
+            $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+            $matchData['status'] = 'pending';
+            $walletWarning = "Application saved as PENDING. Institute wallet has insufficient balance: ₹{$currentBalance} available, ₹{$courseFees} required. Please ask the institute to top-up, then approve from the pending tab.";
+        } else {
+            $matchData['status'] = 'approved';
+        }
+
+        try {
+            $result = DB::transaction(function () use ($matchData, $institute, $courseFees, $walletService) {
+                $student = OldStudentfromInstituteNew226::create($matchData);
+
+                // Only debit when the admission is approved (insufficient balance → saved pending, no cut)
+                if (($matchData['status'] ?? '') === 'approved' && $institute && $courseFees > 0) {
+                    $walletService->debit(
+                        $institute->id,
+                        $courseFees,
+                        'student_226_admission_admin',
+                        $student->enrollment_no ?: $student->application_no,
+                        'admin',
+                        Auth::guard('admin')->id(),
+                    );
+                }
+
+                return $student;
+            });
+        } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+            $currentBalance = $institute ? $walletService->getOrCreateWallet($institute->id)->balance : 0;
+            return response()->json([
+                'status' => 422,
+                'message' => "Application could not be approved: institute wallet has insufficient balance. Current: ₹{$currentBalance}, Required: ₹{$courseFees}. Please top-up first.",
+            ], 422);
+        }
+
         if ($result) {
             return response()->json([
                 'status' => 200,
-                'message' => 'Student Data Successfully Added',
+                'message' => $walletWarning
+                    ? "Student data saved. " . $walletWarning
+                    : "Student Data Successfully Added and Approved",
+                'wallet_warning' => (bool) $walletWarning,
             ]);
         }
         return response()->json(['status' => 500, 'message' => 'Something went wrong!']);
@@ -10890,24 +11051,28 @@ class AdminController extends Controller
         }
 
         $institute = \App\Models\AddInstitute::where('institute_name', $student->old_centre)->first();
-
-        if ($institute) {
-            $courseFees = \App\Models\ClgSkillDevelopment226::resolve226FeeForAdmission(
+        $courseFees = $institute
+            ? \App\Models\OldCenterFee226::resolveForAdmission(
+                $institute,
                 $student->old_course,
                 $student->old_session ?? null
-            );
+            )
+            : 0;
 
-            if ($courseFees > 0) {
-                $walletService = new \App\Services\WalletService();
-                if (!$walletService->hasSufficientBalance($institute->id, $courseFees)) {
-                    $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
-                    return response()->json([
-                        'status' => 'insufficient_wallet',
-                        'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Please top-up first.",
-                    ], 422);
-                }
+        $walletService = new \App\Services\WalletService();
 
-                try {
+        // Wallet must have the funds BEFORE we mutate anything (mirrors old-student approve)
+        if ($institute && $courseFees > 0 && !$walletService->hasSufficientBalance($institute->id, $courseFees)) {
+            $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+            return response()->json([
+                'status' => 'insufficient_wallet',
+                'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Please top-up first.",
+            ], 422);
+        }
+
+        try {
+            DB::transaction(function () use ($student, $institute, $courseFees, $walletService) {
+                if ($institute && $courseFees > 0) {
                     $walletService->debit(
                         $institute->id,
                         $courseFees,
@@ -10916,22 +11081,27 @@ class AdminController extends Controller
                         'admin',
                         Auth::guard('admin')->id(),
                     );
-                } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
-                    $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
-                    return response()->json([
-                        'status' => 'insufficient_wallet',
-                        'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Approval was not saved.",
-                    ], 422);
                 }
-            }
-        }
 
-        $student->status = 'approved';
-        $student->updated_at = now();
-        if (!$student->enrollment_no) {
-            $student->enrollment_no = $this->oldStudentEnrollmentNumber($student->old_session);
+                $student->status = 'approved';
+                $student->updated_at = now();
+                if (!$student->enrollment_no) {
+                    $student->enrollment_no = $this->oldStudentEnrollmentNumber($student->old_session);
+                }
+                $student->save();
+            });
+        } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+            $currentBalance = $institute ? $walletService->getOrCreateWallet($institute->id)->balance : 0;
+            return response()->json([
+                'status' => 'insufficient_wallet',
+                'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Approval was not saved.",
+            ], 422);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Approval failed: ' . $e->getMessage(),
+            ], 500);
         }
-        $student->save();
 
         return response()->json([
             'status' => 200,
@@ -10958,11 +11128,80 @@ class AdminController extends Controller
     }
 
     /**
+     * Fee preview for the ADMIN 22-26 admission form — session based.
+     *
+     *  - Session marked "current" → NEW fee (old_center_fees_22_26.new_fee)
+     *  - Old session / no current set → OLD fee from the institute's allotted
+     *    22-26 tier (fee_226_type → old_center_fees_22_26)
+     */
+    public function Resolve226FeeAdmin(Request $request)
+    {
+        $request->validate([
+            'course'  => 'required|string',
+            'centre'  => 'nullable|string',
+            'session' => 'nullable|string',
+        ]);
+
+        $institute = $request->centre
+            ? \App\Models\AddInstitute::where('institute_name', $request->centre)->first()
+            : null;
+
+        if (!$institute) {
+            return response()->json([
+                'status'             => 200,
+                'fee'                => 0,
+                'fee_label'          => 'Select an institute to see the allotted fee',
+                'is_current_session' => null,
+                'has_center_fee'     => false,
+            ]);
+        }
+
+        $info = \App\Models\OldCenterFee226::resolveInfo(
+            $institute,
+            $request->course,
+            $request->session ?? null
+        );
+
+        return response()->json([
+            'status'             => 200,
+            'fee'                => $info['fee'],
+            'fee_label'          => $info['fee_label'],
+            'is_current_session' => $info['is_current_session'],
+            'has_center_fee'     => $info['has_center_fee'],
+        ]);
+    }
+
+    /**
+     * Admin-side copy of the 22-26 admission batch months fetch
+     * (batch_schedule_22_26) for department + course + session.
+     */
+    public function Fetch226BatchMonthsAdmin(Request $request)
+    {
+        $request->validate([
+            'department' => 'required|string',
+            'course'     => 'required|string',
+            'session'    => 'required|string',
+        ]);
+
+        $months = ClgBatchSchedule226::activeMonthsFor(
+            $request->department,
+            $request->course,
+            $request->session
+        );
+
+        return response()->json([
+            'status' => 200,
+            'month'  => $months,
+        ]);
+    }
+
+    /**
      * Full 22-26 student record for the admin View modal.
      */
     public function Get226StudentDetailsAdmin($id)
     {
         $student = OldStudentfromInstituteNew226::findOrFail($id);
+        $student->makeVisible('bar_code');
 
         return response()->json([
             'status' => 200,

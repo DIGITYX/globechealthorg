@@ -14,7 +14,7 @@ class OldStudentfromNew226 extends Model
     protected $fillable = [
         'old_name', 'old_fathername', 'old_mothername', 'old_email', 'old_mobile_number',
         'old_aadhaar_no', 'old_caste', 'old_gender', 'old_religion', 'old_physicallychallenged',
-        'old_blood_grp', 'old_course_department', 'old_course', 'old_session', 'old_months',
+        'old_blood_grp', 'old_course_department', 'old_course', 'old_session', 'old_months', 'year',
         'old_nationality', 'old_centre', 'old_dob', 'old_profile_img', 'old_aadhaar_img',
         'old_village', 'old_post', 'old_city', 'old_district', 'old_zip', 'old_state',
         'old_class_tenschoolorinstitution', 'old_class_tenboardorcouncil', 'old_class_tenfullmarks',

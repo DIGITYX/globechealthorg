@@ -30,12 +30,11 @@
                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Start Date</th>
                     <th class="fze text-capitalize text-center" style="color:#7a0202;">End Date</th>
                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
-                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Current</th>
                     <th class="fze text-capitalize text-center" style="color:#7a0202;width:200px;">Actions</th>
                 </tr>
             </thead>
             <tbody id="academics-old-session-tbody">
-                <tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>
+                <tr><td colspan="6" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>
             </tbody>
         </table>
     </div>

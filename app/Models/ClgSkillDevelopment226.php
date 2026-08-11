@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class ClgSkillDevelopment226 extends Model
@@ -43,6 +42,10 @@ class ClgSkillDevelopment226 extends Model
     /**
      * Determine whether a session (from the 22-26 academics module, session_22_26 table)
      * should be treated as the current session for fee purposes.
+     *
+     * The "set current" flag is OPTIONAL in the 22-26 module — only the explicit
+     * is_current flag counts. When no session is marked current, every session is
+     * treated as old (no date-based fallback).
      */
     private static function isCurrent226Session(?string $sessionName): bool
     {
@@ -50,22 +53,9 @@ class ClgSkillDevelopment226 extends Model
             return false;
         }
 
-        $session = ClgSession226::where('session_name', $sessionName)->first();
-        if (!$session) {
-            return false;
-        }
-
-        if ($session->is_current) {
-            return true;
-        }
-
-        if ($session->end_date) {
-            return now()->startOfDay()->lessThanOrEqualTo(
-                Carbon::parse($session->end_date)->endOfDay()
-            );
-        }
-
-        return false;
+        return ClgSession226::where('session_name', $sessionName)
+            ->where('is_current', true)
+            ->exists();
     }
 
     /**

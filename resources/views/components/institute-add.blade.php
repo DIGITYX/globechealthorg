@@ -92,6 +92,31 @@
                                 </select>
                                 <small class="text-muted fze main-font small">Determines which fee tier applies to students from this institute</small>
                             </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="institute-old-fee-type" class="form-label text-capitalize fze main-font">old fee type</label>
+                                <select class="form-select shadow-none fze main-font" id="institute-old-fee-type" name="old-fee-type">
+                                    <option value="" class="main-font fze">-- None --</option>
+                                    <option value="old_fee1" class="main-font fze">Old Fee 1</option>
+                                    <option value="old_fee2" class="main-font fze">Old Fee 2</option>
+                                    <option value="old_fee3" class="main-font fze">Old Fee 3</option>
+                                    <option value="consultant_fee" class="main-font fze">Consultant Fee</option>
+                                </select>
+                                <small class="text-muted fze main-font small">Old student admissions cut from this tier of the academic old center fee</small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="institute-226-fee-type" class="form-label text-capitalize fze main-font">22-26 fee type</label>
+                                <select class="form-select shadow-none fze main-font" id="institute-226-fee-type" name="fee-226-type">
+                                    <option value="" class="main-font fze">-- None --</option>
+                                    <option value="old_fee1" class="main-font fze">Old Fee 1</option>
+                                    <option value="old_fee2" class="main-font fze">Old Fee 2</option>
+                                    <option value="old_fee3" class="main-font fze">Old Fee 3</option>
+                                    <option value="new_fee" class="main-font fze">New Fee</option>
+                                    <option value="consultant_fee" class="main-font fze">Consultant Fee</option>
+                                </select>
+                                <small class="text-muted fze main-font small">22-26 student admissions cut from this tier of the academic 22-26 center fee</small>
+                            </div>
                         </div>
                     </div>
                 </div>

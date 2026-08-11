@@ -14,6 +14,7 @@ class AddInstitute extends Authenticatable
         'institute_end_date', 'password', 'password_show', 'institute_code',
         'institute_logo', 'institute_phone', 'institute_address',
         'institute_years', 'institute_status', 'center_fee_type',
+        'old_center_fee_type', 'fee_226_type',
         'head_name', 'head_aadhaar', 'head_pan', 'head_document', 'head_pic', 'head_position',
     ];
     

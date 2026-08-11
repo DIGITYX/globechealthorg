@@ -248,6 +248,9 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("old-student-admission", "OldStudentAdmission")->name(
             "old-student-admission",
         );
+        Route::get("admin/old-student/resolve-fee", "ResolveOldFeeAdmin")->name(
+            "admin-old-student-resolve-fee",
+        );
         Route::get("certificate/{enrollmentno}", "certificate")->name(
             "certificate-view",
         );
@@ -353,10 +356,13 @@ Route::middleware("auth:admin")->group(function () {
         // Old Department / Course / Subject views
         Route::get("admin/old-departments", "FetchOldDepartments")->name("admin-old-departments");
         Route::get("admin/old-courses", "FetchOldCourses")->name("admin-old-courses");
+        Route::get("admin/old-batch-months", "FetchOldBatchMonthsAdmin")->name("admin-old-batch-months-fetch");
         Route::get("admin/old-subjects", "FetchOldSubjects")->name("admin-old-subjects");
 
         // Student 22-26
         Route::post("student-22-26-admission", "Student226Admission")->name("student-226-admission");
+        Route::get("admin/student-22-26/resolve-fee", "Resolve226FeeAdmin")->name("admin-student-226-resolve-fee");
+        Route::get("admin/student-22-26/batch-months", "Fetch226BatchMonthsAdmin")->name("admin-student-226-batch-months");
         Route::get("admin/student-22-26-apps", "Fetch226StudentInstituteApps")->name("admin-student-226-apps");
         Route::post("admin/student-22-26-admission/approve", "Approve226StudentAdmission")->name("admin-student-226-admission-approve");
         Route::post("admin/student-22-26-admission/reject", "Reject226StudentAdmission")->name("admin-student-226-admission-reject");
@@ -453,7 +459,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("academics-old/session", "AddOldAcademicSession")->name("academics-old-add-session");
         Route::get("academics-old/session", "FetchOldAcademicSessions")->name("academics-old-fetch-sessions");
         Route::patch("academics-old/session/{id}/toggle-status", "ToggleOldAcademicSessionStatus")->name("academics-old-toggle-session-status");
-        Route::patch("academics-old/session/{id}/set-current", "SetOldCurrentSession")->name("academics-old-set-current-session");
+        // Set-current removed — old student money cut is by institute's allotted fee tier, not session.
         Route::patch("academics-old/session/{id}", "UpdateOldAcademicSession")->name("academics-old-update-session");
         Route::delete("academics-old/session/{id}", "DeleteOldAcademicSession")->name("academics-old-delete-session");
 

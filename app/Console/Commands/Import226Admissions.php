@@ -156,21 +156,24 @@ class Import226Admissions extends Command
             'old_religion' => (string) ($this->clean($row['religion'] ?? null) ?? ''),
             'old_physicallychallenged' => (string) ($this->clean($row['challenged'] ?? null) ?? ''),
             'old_blood_grp' => (string) ($this->clean($row['blood'] ?? null) ?? ''),
-            'old_course_department' => (string) ($this->clean($row['departmentName'] ?? $row['department'] ?? null) ?? ''),
-            'old_course' => (string) ($this->clean($row['courseName'] ?? $row['course'] ?? null) ?? ''),
-            'old_session' => (string) ($this->clean($row['session_session'] ?? $row['session'] ?? null) ?? ''),
-            'old_months' => (string) ($this->clean($row['months'] ?? null) ?? ''),
-            'old_nationality' => (string) ($this->clean($row['nationality'] ?? null) ?? ''),
-            'old_centre' => (string) ($this->clean($row['center_name'] ?? null) ?? ''),
+            'old_course_department' => (string) $this->firstNonEmpty($row['departmentName'], $row['department'], null),
+            'old_course' => (string) $this->firstNonEmpty($row['courseName'], $row['course'], null),
+            // session_session is '' in the dump (not NULL) — a bare ?? would keep the
+            // empty value and lose the real session. firstNonEmpty skips empties.
+            'old_session' => (string) $this->firstNonEmpty($row['session_session'], $row['session'], null),
+            'old_months' => (string) $this->firstNonEmpty($row['months'], null),
+            'old_nationality' => (string) $this->firstNonEmpty($row['nationality'], null),
+            'old_centre' => (string) $this->firstNonEmpty($row['center_name'], null),
             'old_dob' => $this->cleanDate($row['dob'] ?? null),
             'old_profile_img' => $this->clean($row['profile'] ?? null) ?: null,
             'old_aadhaar_img' => $this->clean($row['adhaar_pdf'] ?? null) ?: null,
             'old_village' => '',
             'old_post' => '',
-            'old_city' => (string) ($this->clean($row['present_address'] ?? $row['address'] ?? null) ?? ''),
+            // present_* columns are '' in the dump — fall through to the filled address/pin/states
+            'old_city' => (string) $this->firstNonEmpty($row['present_address'], $row['address'], null),
             'old_district' => '',
-            'old_zip' => preg_replace('/\D/', '', (string) ($this->clean($row['present_pin_code'] ?? $row['pin'] ?? null) ?? '')),
-            'old_state' => (string) ($this->clean($row['present_state'] ?? $row['states'] ?? null) ?? ''),
+            'old_zip' => preg_replace('/\D/', '', (string) $this->firstNonEmpty($row['present_pin_code'], $row['pin'], null)),
+            'old_state' => (string) $this->firstNonEmpty($row['present_state'], $row['states'], null),
             'serial_no' => (string) ($this->clean($row['certificate_serial_no'] ?? $row['admission_no'] ?? null) ?? ''),
             'bar_code' => (string) ($this->clean($row['admission_no'] ?? $row['certificate_serial_no'] ?? null) ?? ''),
             'application_no' => $this->uniqueApplicationNo(),
@@ -332,6 +335,22 @@ class Import226Admissions extends Command
     }
 
     /**
+     * First non-empty value among the given candidates (raw dump values allowed).
+     * Unlike `??`, this also skips '' / 'NULL' so a filled fallback column (e.g.
+     * session) is used even when the preferred column holds an empty string.
+     */
+    private function firstNonEmpty(mixed ...$values): ?string
+    {
+        foreach ($values as $value) {
+            $cleaned = $this->clean($value === null ? null : (string) $value);
+            if ($cleaned !== null && $cleaned !== '') {
+                return $cleaned;
+            }
+        }
+        return null;
+    }
+
+    /**
      * Academic support-document value must be a plain filename (e.g. 17175010541.pdf).
      * Rejects junk found in the source data (the typo 'qualificatioin' and full URLs)
      * so a --clean re-import doesn't reintroduce broken doc links in the view modal.
@@ -365,7 +384,8 @@ class Import226Admissions extends Command
 
     private function cleanDate(?string $date): ?string
     {
-        $date = trim((string) $date);
+        // The dump stores dates quoted ('2000-09-27') — strip quotes first
+        $date = trim((string) ($this->clean($date) ?? ''));
         if ($date === '' || $date === '0000-00-00' || $date === '0000-00-00 00:00:00') {
             return null;
         }

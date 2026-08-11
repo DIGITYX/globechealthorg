@@ -4090,6 +4090,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         $(document).on('change', '#s226-course-department', function() {
             var val = $(this).val();
             $('#s226-course').empty().html('<option value="">Choose Course</option>');
+            $('#s226-months').html('<option value="">Choose Months</option>');
             if (!val) return;
             $.ajax({
                 url: "{{ route('academics-22-26-fetch-courses-by-dept') }}",
@@ -4108,7 +4109,63 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             });
         });
 
-        // ── Admission form submit (admin direct → approved) ──
+        // ── Fee preview (session based — current session → new fee, else allotted old tier) ──
+        function fetchAdmin226FeePreview() {
+            const course = $('#s226-course').val();
+            const session = $('#s226-session').val();
+            const centre = $('#s226-centre').val();
+            if (!course || !centre) {
+                $('#admin-226-fee-preview').hide();
+                return;
+            }
+            $.get("{{ route('admin-student-226-resolve-fee') }}", { course: course, session: session, centre: centre }, function(res) {
+                if (res.status === 200) {
+                    const amount = '\u20B9' + parseFloat(res.fee).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    $('#admin-226-fee-preview-amount').text(amount);
+                    $('#admin-226-fee-preview-label').text('— ' + (res.fee_label || ''));
+                    $('#admin-226-fee-preview').show();
+                } else {
+                    $('#admin-226-fee-preview').hide();
+                }
+            }).fail(function() {
+                $('#admin-226-fee-preview').hide();
+            });
+        }
+
+        $(document).on('change', '#s226-course, #s226-session, #s226-centre', function() {
+            fetchAdmin226FeePreview();
+        });
+
+        // ── Batch months (batch_schedule_22_26) for department + course + session ──
+        function loadAdmin226BatchMonths() {
+            var dept = $('#s226-course-department').val();
+            var course = $('#s226-course').val();
+            var session = $('#s226-session').val();
+            if (!dept || !course || !session) {
+                $('#s226-months').html('<option value="">Choose Months</option>');
+                return;
+            }
+            $.ajax({
+                url: "{{ route('admin-student-226-batch-months') }}",
+                method: 'GET',
+                data: { department: dept, course: course, session: session },
+                success: function(response) {
+                    if (response.status == 200 && response.month && response.month.length) {
+                        $('#s226-months').html('<option value="">Choose Months</option>');
+                        $.each(response.month, function(index, value) {
+                            $('#s226-months').append(`
+                                    <option value="${value}" class="text-capitalize main-font fze">${value}</option>
+                                `);
+                        });
+                    } else {
+                        $('#s226-months').html('<option value="" class="text-capitalize main-font fze">No batch found</option>');
+                    }
+                }
+            });
+        }
+        $(document).on('change', '#s226-session, #s226-course', function() { loadAdmin226BatchMonths(); populateYearFromSessionSelect('#s226-session', '#s226-year'); });
+
+        // ── Admission form submit (wallet cut from institute — approved or pending) ──
         $(document).on('submit', '#student-226-admission', function(e) {
             e.preventDefault();
             var form = $(this);
@@ -4121,7 +4178,9 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 success: function(response) {
                     if (response.status == 200) {
                         form.trigger('reset');
-                        form.find('.result-student-226-admission').html('<div class="alert alert-success fze alert-dismissible fade show" role="alert">' + response.message + '<button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        $('#admin-226-fee-preview').hide();
+                        const alertClass = response.wallet_warning ? 'alert-warning' : 'alert-success';
+                        form.find('.result-student-226-admission').html('<div class="alert ' + alertClass + ' fze alert-dismissible fade show" role="alert">' + response.message + '<button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
                     }
                 },
                 error: function(xhr) {
@@ -4324,6 +4383,16 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#inst-s226-view-std-caste').text(s.old_caste || '—');
                     $('#inst-s226-view-std-religion').text(s.old_religion || '—');
                     $('#inst-s226-view-std-blood').text(s.old_blood_grp || '—');
+                    $('#inst-s226-view-std-centre').text(s.old_centre || '—');
+                    $('#inst-s226-view-std-serial').text(s.serial_no || '—');
+                    $('#inst-s226-view-std-barcode').text(s.bar_code || '—');
+                    $('#inst-s226-view-std-phy').text(s.old_physicallychallenged || '—');
+
+                    if (s.legacy_clg_admission_id) {
+                        $('#inst-s226-view-std-legacy-badge').show();
+                    } else {
+                        $('#inst-s226-view-std-legacy-badge').hide();
+                    }
 
                     var addr = [s.old_village, s.old_post, s.old_city, s.old_district, s.old_state].filter(Boolean).join(', ');
                     if (s.old_zip) addr += ' - ' + s.old_zip;
@@ -4334,6 +4403,13 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     var badgeText = status === 'approved' ? 'Approved' : (status === 'rejected' || status === 'reject' ? 'Rejected' : 'Pending');
                     $('#inst-s226-view-std-status-badge').text(badgeText).css('background-color', badgeColor);
                     $('#inst-s226-student-modal-subtitle').text('App #' + (s.application_no || '') + ' — ' + badgeText);
+
+                    if (status === 'rejected' || status === 'reject') {
+                        $('#inst-s226-view-std-reject-card').show();
+                        $('#inst-s226-view-std-reject-reason').text(s.reject_reason || '—');
+                    } else {
+                        $('#inst-s226-view-std-reject-card').hide();
+                    }
 
                     if (s.old_profile_img) {
                         $('#inst-s226-view-std-profile-link').attr('href', oldStuFileUrl(s.old_profile_img)).show();
@@ -6054,6 +6130,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#edit-institute-date').val(editDate);
                     $('#edit-institute-years').val(inst.institute_years || '');
                     $('#edit-center-fee-type').val(inst.center_fee_type || '');
+                    $('#edit-old-fee-type').val(inst.old_center_fee_type || '');
+                    $('#edit-226-fee-type').val(inst.fee_226_type || '');
                     $('#edit-head-name').val(inst.head_name || '');
                     $('#edit-head-position').val(inst.head_position || '');
 
@@ -6111,6 +6189,15 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     }
 
                     calculateEndDate('edit-institute-date', 'edit-institute-years', 'edit-institute-end-date');
+                    // Legacy/imported institutes may have no "years" set — show their
+                    // existing end date so it stays visible and is preserved on update.
+                    // Parse the Y-m-d portion directly (timezone-safe, no day-off-by-one).
+                    if (!inst.institute_years && inst.institute_end_date) {
+                        var edStr = String(inst.institute_end_date).substring(0, 10).split('-');
+                        if (edStr.length === 3) {
+                            $('#edit-institute-end-date').val(edStr[2] + '/' + edStr[1] + '/' + edStr[0]);
+                        }
+                    }
                     new bootstrap.Modal(document.getElementById('editInstituteModal')).show();
                 }
             }).fail(function() {
@@ -6167,25 +6254,58 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 contentType: false,
                 success: function(response) {
                     let instId = $('#edit-institute-id').val();
-                    let row = $('tr[data-institute-id="' + instId + '"]');
 
-                    // Update row cells from form values (client-side update)
-                    let name = $('#edit-institute-name').val();
-                    let code = $('#edit-institute-code').val();
-                    let email = $('#edit-institute-email').val();
-                    let phone = $('#edit-institute-phone').val() || '—';
-                    let date = $('#edit-institute-date').val();
-                    let years = $('#edit-institute-years').val();
-                    let endDate = $('#edit-institute-end-date').val() || '—';
-                    let yearsHtml = years ? '<span class="badge bg-info text-white fze">' + years + ' Yr</span>' : '<span class="fze main-font text-muted">—</span>';
+                    // Reload the saved record and re-render the row from the server so it
+                    // matches the server-rendered table exactly (the view table has a
+                    // center-fee column, so form values can't be written by fixed indexes).
+                    $.get("{{ route('get-institute', '') }}/" + instId, function(res) {
+                        if (res.status !== 200) return;
+                        let inst = res.institute;
+                        let row = $('tr[data-institute-id="' + instId + '"]');
+                        if (!row.length) return;
 
-                    row.find('td').eq(2).html(`<span class="fze main-font text-capitalize">${name}</span>`);
-                    row.find('td').eq(3).html(`<span class="fze main-font text-uppercase">${code}</span>`);
-                    row.find('td').eq(4).html(`<span class="fze main-font">${email}</span>`);
-                    row.find('td').eq(5).html(`<span class="fze main-font">${phone}</span>`);
-                    row.find('td').eq(6).html(`<span class="fze main-font text-capitalize">${date}</span>`);
-                    row.find('td').eq(7).html(`<span class="fze main-font text-capitalize">${endDate}</span>`);
-                    row.find('td').eq(8).html(`<span class="fze text-center">${yearsHtml}</span>`);
+                        let logoHtml = inst.institute_logo
+                            ? '<img src="/storage/' + inst.institute_logo + '" alt="logo" width="42" height="42" class="rounded-circle" style="object-fit:cover; border:2px solid #ffcbc8;">'
+                            : '<span class="fze main-font text-muted small">No Logo</span>';
+                        let feeLabel = inst.center_fee_type === 'center1' ? 'Fee 1'
+                            : inst.center_fee_type === 'center2' ? 'Fee 2'
+                            : inst.center_fee_type === 'center3' ? 'Fee 3' : '—';
+                        let feeHtml = '<span class="badge rounded-pill ' + (feeLabel !== '—' ? 'bg-info text-white' : 'bg-secondary') + ' fze px-3 py-1">' + feeLabel + '</span>';
+                        let yearsHtml = inst.institute_years
+                            ? '<span class="badge rounded-pill bg-info text-white fze px-3 py-1">' + inst.institute_years + ' Yr</span>'
+                            : '<span class="fze main-font text-muted">—</span>';
+                        let statusHtml = (inst.institute_status || 'active') === 'active'
+                            ? '<span class="badge rounded-pill bg-success fze text-capitalize status-badge px-3 py-1">active</span>'
+                            : '<span class="badge rounded-pill bg-danger fze text-capitalize status-badge px-3 py-1">inactive</span>';
+                        let fmtDate = function(v) {
+                            if (!v) return '—';
+                            let s = String(v).substring(0, 10).split('-');
+                            return s.length === 3 ? s[2] + '/' + s[1] + '/' + s[0] : '—';
+                        };
+
+                        // NOTE: find('td') excludes the leading <th> (Sr. No.), so
+                        // eq(0)=logo, eq(1)=name, eq(2)=fee, eq(3)=start, eq(4)=end,
+                        // eq(5)=years, eq(6)=head name, eq(7)=status.
+                        row.find('td').eq(0).html(logoHtml);
+                        row.find('td').eq(1).html(`<span class="fze main-font text-capitalize fw-semibold">${inst.institute_name}</span>`);
+                        row.find('td').eq(2).html(feeHtml);
+                        row.find('td').eq(3).html(`<span class="fze main-font text-center">${fmtDate(inst.institute_date)}</span>`);
+                        row.find('td').eq(4).html(`<span class="fze main-font text-center">${fmtDate(inst.institute_end_date)}</span>`);
+                        row.find('td').eq(5).html(`<span class="fze main-font text-center">${yearsHtml}</span>`);
+                        row.find('td').eq(6).html(`<span class="fze main-font text-capitalize text-center">${inst.head_name || '—'}</span>`);
+                        row.find('td').eq(7).html(statusHtml);
+
+                        // Keep the View button's data attributes in sync too
+                        row.find('.view-institute-btn')
+                            .attr('data-start', inst.institute_date || '')
+                            .attr('data-end', inst.institute_end_date || '—')
+                            .attr('data-years', inst.institute_years || '—')
+                            .attr('data-fee', feeLabel)
+                            .attr('data-head-name', inst.head_name || '—')
+                            .attr('data-head-position', inst.head_position || '—');
+                    }).fail(function() {
+                        // Data is already saved server-side; leave the row as-is.
+                    });
 
                     // Show success and close modal
                     $('.result-institute-edit').html(`
@@ -7269,31 +7389,107 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             });
         });
 
+        // Admin old-student admission — department → course from the ACADEMIC OLD module
+        // (clg_skill_development, via academics-old-fetch-courses-by-dept).
         $(this).on('change', '#old-course-department', function() {
             let val = $(this).val();
+            $('#old-course').html('<option value="">Choose Course</option>');
+            $('#old-months').html('<option value="">Choose Months</option>');
+            if (!val) return;
             $.ajax({
-                url: "{{ route('course-fetch') }}",
+                url: "{{ route('academics-old-fetch-courses-by-dept') }}",
                 method: 'POST',
                 data: {
                     _token: '{{ csrf_token() }}',
                     department: val
                 },
                 success: function(response) {
-                    if (response.status == 200) {
-                        $('#old-course').empty();
+                    if (response.courses && response.courses.length) {
                         $('#old-course').html('<option value="">Choose Course</option>');
-                        $.each(response.course, function(index, value) {
+                        $.each(response.courses, function(index, value) {
                             $('#old-course').append(`
-                                    <option value="${value.academic_course_name}" class="text-capitalize main-font fze">${value.academic_course_name}</option>
+                                    <option value="${value.course}" class="text-capitalize main-font fze">${value.course}</option>
                                 `);
                         });
                     } else {
-                        $('#old-course').append(`
-                                    <option value="" class="text-capitalize main-font fze">Choose Department first!</option>
-                                `);
+                        $('#old-course').html('<option value="" class="text-capitalize main-font fze">No course found</option>');
                     }
                 }
             });
+        });
+
+        // Admin old-student admission — batch months (batch_schedule_old) for course + session
+        function loadAdminOldBatchMonths() {
+            var dept = $('#old-course-department').val();
+            var course = $('#old-course').val();
+            var session = $('#old-session').val();
+            if (!dept || !course || !session) {
+                $('#old-months').html('<option value="">Choose Months</option>');
+                return;
+            }
+            $.ajax({
+                url: "{{ route('admin-old-batch-months-fetch') }}",
+                method: 'GET',
+                data: { department: dept, course: course, session: session },
+                success: function(response) {
+                    if (response.status == 200 && response.month && response.month.length) {
+                        $('#old-months').html('<option value="">Choose Months</option>');
+                        $.each(response.month, function(index, value) {
+                            $('#old-months').append(`
+                                    <option value="${value}" class="text-capitalize main-font fze">${value}</option>
+                                `);
+                        });
+                    } else {
+                        $('#old-months').html('<option value="" class="text-capitalize main-font fze">No batch found</option>');
+                    }
+                }
+            });
+        }
+        // Year dropdown mirrors the session (2025-2026 → 2025, 2026) — like the new admission form
+        function populateYearFromSessionSelect(sessionSelector, yearSelector) {
+            const session = $(sessionSelector).val();
+            if (!session) {
+                $(yearSelector).html('<option value="" class="main-font fze text-capitalize">Choose Year</option>');
+                return;
+            }
+            const parts = session.split('-');
+            let opts = '<option value="" class="main-font fze text-capitalize">Choose Year</option>';
+            if (parts.length === 2 && parts[0] && parts[1]) {
+                opts += '<option value="' + parts[0].trim() + '" class="main-font fze text-capitalize">' + parts[0].trim() + '</option>';
+                opts += '<option value="' + parts[1].trim() + '" class="main-font fze text-capitalize">' + parts[1].trim() + '</option>';
+            }
+            $(yearSelector).html(opts);
+        }
+
+        $(document).on('change', '#old-session, #old-course', function() { loadAdminOldBatchMonths(); populateYearFromSessionSelect('#old-session', '#old-year'); });
+
+        // Admin old student admission — show the old center fee allotted to the selected
+        // institute (old_center_fee_type → old_center_fees), not session based.
+        function fetchAdminOldFeePreview() {
+            const course = $('#old-course').val();
+            const centre = $('#old-centre').val();
+            if (!course || !centre) {
+                $('#admin-old-fee-preview').hide();
+                return;
+            }
+            $.get("{{ route('admin-old-student-resolve-fee') }}", { course: course, centre: centre }, function(res) {
+                if (res.status === 200 && res.has_center_fee) {
+                    const amount = '\u20B9' + parseFloat(res.fee).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    $('#admin-old-fee-preview-amount').text(amount);
+                    $('#admin-old-fee-preview-label').text('— ' + (res.fee_label || ''));
+                    $('#admin-old-fee-preview').show();
+                } else {
+                    $('#admin-old-fee-preview-amount').text('\u20B90.00');
+                    $('#admin-old-fee-preview-label').text('— ' + (res.fee_label || 'No fee configured'));
+                    $('#admin-old-fee-preview').show();
+                }
+            }).fail(function() {
+                $('#admin-old-fee-preview').hide();
+            });
+        }
+
+        $(document).on('change', '#old-course, #old-centre', function() {
+            fetchAdminOldFeePreview();
         });
 
         $(this).on('submit', '#old-student-admission', function(e) {
@@ -7308,8 +7504,10 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 success: function(response) {
                     if (response.status == 200) {
                         form.trigger('reset');
+                        $('#admin-old-fee-preview').hide();
+                        const alertClass = response.wallet_warning ? 'alert-warning' : 'alert-success';
                         form.find('.result-old-student-admission').html(`
-                            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+                            <div class="alert ${alertClass} fze alert-dismissible fade show" role="alert">
                                 ${response.message}
                                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
@@ -11963,7 +12161,7 @@ function dsFormatDisplay(dateStr) {
         function loadAcademicsOldSessions() {
             var tbody = $('#academics-old-session-tbody');
             var empty = $('#academics-old-session-empty');
-            tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            tbody.html('<tr><td colspan="6" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
             empty.hide();
             $.ajax({
                 url: '{{ route("academics-old-fetch-sessions") }}',
@@ -11973,9 +12171,6 @@ function dsFormatDisplay(dateStr) {
                     if (res.data && res.data.length > 0) {
                         $.each(res.data, function(i, item) {
                             var statusBadge = item.status == 'active' ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>';
-                            var currentBadge = item.is_current
-                                ? '<span class="badge text-white fze px-2 py-1" style="background-color:#7a0202;"><i class="bi bi-check-circle-fill me-1"></i>Current</span>'
-                                : '<button class="btn btn-sm btn-outline-secondary fze set-old-current-session-btn" data-id="' + item.id + '" data-name="' + (item.session_name || '') + '" data-status="' + (item.status || '') + '"><i class="bi bi-toggle-off me-1"></i>Set Current</button>';
                             tbody.append(
                                 '<tr>' +
                                 '<td class="fze main-font text-center">' + (i + 1) + '</td>' +
@@ -11983,7 +12178,6 @@ function dsFormatDisplay(dateStr) {
                                 '<td class="fze main-font text-center">' + (item.start_date || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.end_date || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + statusBadge + '</td>' +
-                                '<td class="fze main-font text-center">' + currentBadge + '</td>' +
                                 '<td class="fze main-font text-center">' +
                                     '<button class="btn btn-sm btn-outline-primary fze me-1 edit-old-session-btn" type="button"' +
                                         ' data-id="' + item.id + '"' +
@@ -12112,44 +12306,8 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
-        // Set Current Session
-        $(document).on('click', '.set-old-current-session-btn', function() {
-            var btn = $(this);
-            var id = btn.data('id');
-            var status = btn.data('status');
-
-            if (status === 'inactive') {
-                if (typeof showLiveToast === 'function') {
-                    showLiveToast('danger', 'Invalid Session', 'Inactive sessions cannot be set as current.');
-                } else {
-                    alert('Inactive sessions cannot be set as current.');
-                }
-                return;
-            }
-
-            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split"></i>');
-            $.ajax({
-                url: '{{ route("academics-old-set-current-session", ["id" => "__ID__"]) }}'.replace('__ID__', id),
-                method: 'PATCH',
-                data: { _token: '{{ csrf_token() }}' },
-                success: function(r) {
-                    loadAcademicsOldSessions();
-                    if (r.status === 'success' && typeof showLiveToast === 'function') {
-                        showLiveToast('success', 'Current Session', r.message);
-                    }
-                },
-                error: function(xhr) {
-                    btn.prop('disabled', false).html('<i class="bi bi-toggle-off me-1"></i>Set Current');
-                    var msg = 'Could not update current session.';
-                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
-                    if (typeof showLiveToast === 'function') {
-                        showLiveToast('danger', 'Error', msg);
-                    } else {
-                        alert(msg);
-                    }
-                }
-            });
-        });
+        // (Set Current removed from the old academic session — old student money cut is
+        // now based on the institute's allotted old fee tier, not on the session.)
 
         // ── Academics Old: Occupied ──
         function loadAcademicsOldOccupied() {

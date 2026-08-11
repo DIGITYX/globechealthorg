@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('eligibility', function (Blueprint $table) {
-            $table->tinyInteger('qualification_level')->default(1)->after('duration')->comment('1=10th only, 2=10th+12th, 3=10th+12th+Diploma');
+            $table->tinyInteger('qualification_level')->default(1)->comment('1=10th only, 2=10th+12th, 3=10th+12th+Diploma');
         });
     }
 

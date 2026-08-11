@@ -70,6 +70,17 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="academics-22-26-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-journal-code me-2"></i>
+                                                academics 22-26
+                                            </div>
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="students-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
@@ -86,6 +97,17 @@
                                             <div class="align-items-center d-flex justify-content-start">
                                                 <i class="bi bi-duffle me-2"></i>
                                                 old students
+                                            </div>
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="student-22-26-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-people me-2"></i>
+                                                student 22-26
                                             </div>
                                             <i class="fa-solid fa-angle-right"></i>
                                         </div>
@@ -700,6 +722,33 @@
                                     </div>
                                     <div class="academics-old-center-fee-view-view" style="display:none;">
                                         @include('components.academics-old-center-fee-view')
+                                    </div>
+                                    <div class="academics-22-26-department-add-view" style="display:none;">
+                                        @include('components.academics-22-26-department-add')
+                                    </div>
+                                    <div class="academics-22-26-course-add-view" style="display:none;">
+                                        @include('components.academics-22-26-course-add')
+                                    </div>
+                                    <div class="academics-22-26-view-course-view" style="display:none;">
+                                        @include('components.academics-22-26-view-course')
+                                    </div>
+                                    <div class="academics-22-26-batch-schedule-view" style="display:none;">
+                                        @include('components.academics-22-26-batch-schedule')
+                                    </div>
+                                    <div class="academics-22-26-session-view" style="display:none;">
+                                        @include('components.academics-22-26-session')
+                                    </div>
+                                    <div class="academics-22-26-occupied-view" style="display:none;">
+                                        @include('components.academics-22-26-occupied')
+                                    </div>
+                                    <div class="academics-22-26-exam-held-view" style="display:none;">
+                                        @include('components.academics-22-26-exam-held')
+                                    </div>
+                                    <div class="academics-22-26-center-fee-add-view" style="display:none;">
+                                        @include('components.academics-22-26-center-fee-add')
+                                    </div>
+                                    <div class="academics-22-26-center-fee-view-view" style="display:none;">
+                                        @include('components.academics-22-26-center-fee-view')
                                     </div>
                                     <div class="career-path-content-view-data">
                                         <div class="container-fluid">
@@ -1820,6 +1869,14 @@
                                     <div class="nav-old-subjects-view" style="display:none;">
                                         <x-old-subjects-view />
                                     </div>
+                                    {{-- Student 22-26: Admission Form --}}
+                                    <div class="nav-student-226-admission-view" style="display:none;">
+                                        <x-student-226-admission :department-view="$student226Departments" :session-view="$student226Sessions" :institute-view="$institutesdata" />
+                                    </div>
+                                    {{-- Student 22-26: Syllabus --}}
+                                    <div class="nav-student-226-syllabus-view" style="display:none;">
+                                        <x-student-226-syllabus-view />
+                                    </div>
                                     {{-- Institute Admission: Pending --}}
                                     <div class="nav-institute-admission-pending-view h-100">
                                         <div class="card border-0 bg-light shadow w-100">
@@ -2061,8 +2118,127 @@
                                         </div>
                                     </div>
 
+                                    {{-- Student 22-26 Admission: Pending --}}
+                                    <div class="nav-student-226-admission-pending-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-hourglass-split me-2"></i>Student 22-26 Admission Pending</h5>
+                                                    <div class="d-flex gap-2 flex-wrap">
+                                                        <select id="s226-inst-pending-filter" class="form-select shadow-none fze main-font" style="width:180px;">
+                                                            <option value="">-- All Institutes --</option>
+                                                            @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <input id="s226-inst-pending-search" type="text" class="form-control shadow-none fze main-font" style="width:200px;" placeholder="Search name / app no">
+                                                    </div>
+                                                </div>
+                                                <div class="result-s226-centre-admission-table mb-2"></div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0 old-application-student-table">
+                                                        <thead style="background-color:#ffcbc8;">
+                                                            <tr>
+                                                                <th class="fze" style="color:#7a0202;">#</th>
+                                                                <th class="fze" style="color:#7a0202;">App No</th>
+                                                                <th class="fze" style="color:#7a0202;">Name</th>
+                                                                <th class="fze" style="color:#7a0202;">Institute</th>
+                                                                <th class="fze" style="color:#7a0202;">Course</th>
+                                                                <th class="fze" style="color:#7a0202;">Session</th>
+                                                                <th class="fze text-center" style="color:#7a0202;">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="s226-inst-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Student 22-26 Admission: Approved --}}
+                                    <div class="nav-student-226-admission-approved-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-check-circle me-2"></i>Student 22-26 Admission Approved</h5>
+                                                    <div class="d-flex gap-2">
+                                                        <select id="s226-inst-approved-filter" class="form-select shadow-none fze main-font" style="width:200px;">
+                                                            <option value="">-- All Institutes --</option>
+                                                            @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <select id="s226-inst-approved-legacy" class="form-select shadow-none fze main-font" style="width:170px;">
+                                                            <option value="">All Students</option>
+                                                            <option value="1">Old Data</option>
+                                                            <option value="0">New (Admissions)</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0 old-application-student-table">
+                                                        <thead style="background-color:#d1e7dd;">
+                                                            <tr>
+                                                                <th class="fze text-center">Sl. No.</th>
+                                                                <th class="fze text-center">Photo</th>
+                                                                <th class="fze">Name</th>
+                                                                <th class="fze">Father's Name</th>
+                                                                <th class="fze text-center">DOB</th>
+                                                                <th class="fze">Enrollment</th>
+                                                                <th class="fze">Course</th>
+                                                                <th class="fze text-center">Session</th>
+                                                                <th class="fze text-center">Month</th>
+                                                                <th class="fze text-center">Action</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="s226-inst-approved-tbody"><tr><td colspan="10" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Student 22-26 Admission: Rejected --}}
+                                    <div class="nav-student-226-admission-rejected-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-x-circle me-2"></i>Student 22-26 Admission Rejected</h5>
+                                                    <div class="d-flex gap-2">
+                                                        <select id="s226-inst-rejected-filter" class="form-select shadow-none fze main-font" style="width:200px;">
+                                                            <option value="">-- All Institutes --</option>
+                                                            @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <input id="s226-inst-rejected-search" type="text" class="form-control shadow-none fze main-font" style="width:200px;" placeholder="Search name">
+                                                    </div>
+                                                </div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0 old-application-student-table">
+                                                        <thead style="background-color:#f8d7da;">
+                                                            <tr>
+                                                                <th class="fze">#</th>
+                                                                <th class="fze">App No</th>
+                                                                <th class="fze">Name</th>
+                                                                <th class="fze">Institute</th>
+                                                                <th class="fze">Course</th>
+                                                                <th class="fze">Session</th>
+                                                                <th class="fze">Reason</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="s226-inst-rejected-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     {{-- Old Student View Details Modal — full detail view (shared with institute panel) --}}
                                     <x-institute-old-student-view-modal />
+
+                                    {{-- Student 22-26 View Details Modal — full detail view (shared with institute panel) --}}
+                                    <x-institute-226-student-view-modal />
 
                                     <x-old-student-admission-view :new-oldstudents="$instituteOldStudents" />
                                     <x-nav-institute-old-student-date-entry :new-oldstudents="$instituteOldStudents" />

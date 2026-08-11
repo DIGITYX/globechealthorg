@@ -15,7 +15,7 @@
                 <label class="form-label fze main-font text-capitalize">department</label>
                 <select class="form-select shadow-none fze main-font" id="academics-old-batch-dept" name="department">
                     <option value="">-- Select Department --</option>
-                    @foreach(\App\Models\ClgDepartmentOld::where('deleted', 0)->where('status', 1)->get() as $dept)
+                    @foreach(\App\Models\ClgDepartmentOld::where('deleted', 0)->get() as $dept)
                     <option value="{{ $dept->department }}">{{ $dept->department }}</option>
                     @endforeach
                 </select>

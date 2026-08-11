@@ -37,6 +37,18 @@ use App\Models\ClgSessionOld;
 use App\Models\ClgBatchScheduleOld;
 use App\Models\ClgOccupiedOld;
 use App\Models\ClgExamHeldOld;
+use App\Models\ClgDepartment226;
+use App\Models\ClgSkillDevelopment226;
+use App\Models\ClgAdmission226;
+use App\Models\ClgSubject;
+use App\Models\OldStudentfromNew226;
+use App\Models\OldStudentfromInstituteNew226;
+use App\Models\ClgSubject226;
+use App\Models\ClgSession226;
+use App\Models\ClgBatchSchedule226;
+use App\Models\ClgOccupied226;
+use App\Models\ClgExamHeld226;
+use App\Models\OldCenterFee226;
 use App\Models\OnlineApplication;
 use App\Services\ClgOldStudentViewService;
 use App\Services\OldMarksheetNumberService;
@@ -155,6 +167,10 @@ class AdminController extends Controller
         $courseView = CreateCourse::all();
         $allSessions = AcademicSession::where('status', 'active')->orderBy('session_name')->get();
 
+        // Student 22-26 module: departments & sessions come from the academic 22-26 module
+        $student226Departments = \App\Models\ClgDepartment226::where('deleted', 0)->orderBy('department')->get();
+        $student226Sessions = \App\Models\ClgSession226::orderBy('session_name')->get();
+
         // Calculate next auto-generated institute code (SDI10101 format)
         $nextInstituteCode = 'SDI10101';
         $lastInst = AddInstitute::where('institute_code', 'LIKE', 'SDI%')
@@ -190,6 +206,8 @@ class AdminController extends Controller
                 "courseView",
                 "allSessions",
                 "nextInstituteCode",
+                "student226Departments",
+                "student226Sessions",
             ),
         );
     }
@@ -6653,12 +6671,13 @@ class AdminController extends Controller
                 return $batch->course . '_' . $batch->session;
             })->map(function($group) {
                 $first = $group->first();
+                $orderedMonths = $this->sortMonthsByCalendar($group->pluck('batch_month')->toArray());
                 return [
                     'course' => $first->course,
                     'session' => $first->session,
                     'department' => $first->department,
-                    'batch_months' => $group->pluck('batch_month')->join(', '),
-                    'batch_type' => $this->calculateBatchType($group->pluck('batch_month')->toArray()),
+                    'batch_months' => implode(', ', $orderedMonths),
+                    'batch_type' => $this->calculateBatchType($orderedMonths),
                     'status' => $first->status,
                     'records' => $group->map(fn($b) => ['id' => $b->id, 'month' => $b->batch_month])->toArray()
                 ];
@@ -6668,6 +6687,25 @@ class AdminController extends Controller
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
         }
+    }
+
+    /**
+     * Sort month names in calendar order (January → December), accepting both
+     * full and short month names (Jan, Feb, …). Unknown values sink to the end.
+     */
+    private function sortMonthsByCalendar(array $months): array
+    {
+        $monthOrder = [
+            'January' => 1, 'February' => 2, 'March' => 3, 'April' => 4,
+            'May' => 5, 'June' => 6, 'July' => 7, 'August' => 8,
+            'September' => 9, 'October' => 10, 'November' => 11, 'December' => 12,
+            'Jan' => 1, 'Feb' => 2, 'Mar' => 3, 'Apr' => 4,
+            'Jun' => 6, 'Jul' => 7, 'Aug' => 8, 'Sep' => 9, 'Oct' => 10, 'Nov' => 11, 'Dec' => 12,
+        ];
+
+        usort($months, fn($a, $b) => ($monthOrder[$a] ?? 99) - ($monthOrder[$b] ?? 99));
+
+        return array_values($months);
     }
 
     private function calculateBatchType($batchMonths)
@@ -9608,10 +9646,7 @@ class AdminController extends Controller
                 }
             });
             
-            $months = $query->pluck('batch_month')
-                ->unique()
-                ->sort()
-                ->values();
+            $months = $this->sortMonthsByCalendar($query->pluck('batch_month')->unique()->values()->toArray());
 
             // Get months already configured in occupied_old for this course+session
             $configuredMonths = ClgOccupiedOld::where('course', $course)
@@ -9688,12 +9723,14 @@ class AdminController extends Controller
                     }
                 }
                 
+                $orderedMonths = $this->sortMonthsByCalendar($group->pluck('batch_month')->toArray());
+
                 return [
                     'course' => $courseName,
                     'session' => $first->session,
                     'department' => $first->department,
-                    'batch_months' => $group->pluck('batch_month')->join(', '),
-                    'batch_type' => $this->calculateBatchType($group->pluck('batch_month')->toArray()),
+                    'batch_months' => implode(', ', $orderedMonths),
+                    'batch_type' => $this->calculateBatchType($orderedMonths),
                     'status' => $first->status,
                     'records' => $group->map(fn($b) => ['id' => $b->id, 'month' => $b->batch_month])->toArray()
                 ];
@@ -9705,10 +9742,18 @@ class AdminController extends Controller
         }
     }
 
-    public function DeleteOldBatchSchedule($id)
+    public function DeleteOldBatchSchedule(Request $request)
     {
-        ClgBatchScheduleOld::findOrFail($id)->delete();
-        return response()->json(['status' => 'success', 'message' => 'Deleted successfully!']);
+        $request->validate([
+            'course'  => 'required',
+            'session' => 'required',
+        ]);
+
+        $deleted = ClgBatchScheduleOld::where('course', $request->course)
+            ->where('session', $request->session)
+            ->delete();
+
+        return response()->json(['status' => 'success', 'message' => "Deleted {$deleted} record(s)!"]);
     }
 
     public function ToggleOldBatchScheduleStatus(Request $request)
@@ -9980,5 +10025,1044 @@ class AdminController extends Controller
 
         $sessions = $query->orderBy('session_name')->get();
         return response()->json($sessions);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Academics 22-26: Department (clg_department_22_26)
+    // ─────────────────────────────────────────────────────────────────────
+
+    /**
+     * Paginated department list for the 22-26 department view.
+     */
+    public function Fetch226Departments(Request $request)
+    {
+        $perPage = $request->get('per_page', 20);
+        $query = ClgDepartment226::where('deleted', 0);
+
+        if ($request->filled('search')) {
+            $search = $request->get('search');
+            $query->where('department', 'LIKE', "%{$search}%");
+        }
+        if ($request->filled('status')) {
+            $isVisible = $request->get('status') == '1' ? 1 : 0;
+            $query->where('is_visible', $isVisible);
+        }
+
+        $departments = $query->orderBy('id', 'desc')->paginate($perPage);
+        return response()->json($departments);
+    }
+
+    /**
+     * Paginated course list for the 22-26 view course page.
+     */
+    public function Fetch226Courses(Request $request)
+    {
+        $perPage = $request->get('per_page', 20);
+        $query = ClgSkillDevelopment226::where('deleted', 0);
+
+        if ($request->filled('search')) {
+            $search = $request->get('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('short_name', 'LIKE', "%{$search}%")
+                  ->orWhere('course', 'LIKE', "%{$search}%");
+            });
+        }
+        if ($request->filled('department')) {
+            $query->where('department', $request->get('department'));
+        }
+
+        $courses = $query->orderBy('id', 'asc')->paginate($perPage);
+        return response()->json($courses);
+    }
+
+    public function Add226ClgDepartment(Request $request)
+    {
+        $request->validate([
+            'department' => 'required|unique:clg_department_22_26,department',
+        ]);
+
+        ClgDepartment226::create([
+            'department' => $request->department,
+            'department_content' => $request->department_content,
+            'status' => 1,
+            'is_visible' => $request->has('is_visible') ? 1 : 0,
+            'deleted' => 0,
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Department added successfully!']);
+    }
+
+    public function Update226ClgDepartment(Request $request)
+    {
+        $dept = ClgDepartment226::findOrFail($request->id);
+        $dept->update([
+            'department' => $request->department,
+            'department_content' => $request->department_content,
+            'is_visible' => $request->has('is_visible') ? 1 : 0,
+        ]);
+        return response()->json(['status' => 'success', 'message' => 'Department updated!']);
+    }
+
+    public function Delete226ClgDepartment(Request $request)
+    {
+        $dept = ClgDepartment226::findOrFail($request->id);
+        $dept->update(['deleted' => 1]);
+        return response()->json(['status' => 'success', 'message' => 'Department deleted!']);
+    }
+
+    public function Fetch226ClgDepartments()
+    {
+        $depts = ClgDepartment226::where('deleted', 0)->orderBy('id', 'desc')->get();
+        return response()->json($depts);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Academics 22-26: Course (clg_skill_development_22_26)
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function Add226ClgCourse(Request $request)
+    {
+        $request->validate([
+            'short_name' => 'required',
+            'course' => 'required',
+            'student_fees' => 'nullable|numeric',
+        ]);
+
+        ClgSkillDevelopment226::create([
+            'short_name' => $request->short_name,
+            'department' => $request->department,
+            'course' => $request->course,
+            'duration' => $request->duration,
+            'eligibility' => $request->eligibility,
+            'student_fees' => $request->student_fees,
+            'center_new_student_fees' => $request->center_new_student_fees,
+            'center_old_student_fees' => $request->center_old_student_fees,
+            'consultant_fees' => $request->consultant_fees,
+            'deleted' => 0,
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Course added successfully!']);
+    }
+
+    public function Update226ClgCourse(Request $request)
+    {
+        $course = ClgSkillDevelopment226::findOrFail($request->id);
+        $course->update([
+            'short_name' => $request->short_name,
+            'department' => $request->department,
+            'course' => $request->course,
+            'duration' => $request->duration,
+            'eligibility' => $request->eligibility,
+            'student_fees' => $request->student_fees,
+            'center_new_student_fees' => $request->center_new_student_fees,
+            'center_old_student_fees' => $request->center_old_student_fees,
+            'consultant_fees' => $request->consultant_fees,
+        ]);
+        return response()->json(['status' => 'success', 'message' => 'Course updated successfully!']);
+    }
+
+    public function Delete226ClgCourse(Request $request)
+    {
+        $course = ClgSkillDevelopment226::findOrFail($request->id);
+        $course->update(['deleted' => 1]);
+        return response()->json(['status' => 'success', 'message' => 'Course deleted!']);
+    }
+
+    public function Fetch226CoursesByDepartment(Request $request)
+    {
+        $department = $request->get('department');
+
+        if ($department) {
+            $courses = ClgSkillDevelopment226::where('deleted', 0)
+                ->where(function ($q) use ($department) {
+                    $q->where('department', $department)
+                      ->orWhereHas('subjects', function ($sq) use ($department) {
+                          $sq->where('department', $department)->where('deleted', 0);
+                      });
+                })
+                ->orderBy('id', 'asc')
+                ->get();
+        } else {
+            $courses = collect();
+        }
+
+        return response()->json(['courses' => $courses]);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Academics 22-26: Session (session_22_26)
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function Add226AcademicSession(Request $request)
+    {
+        $request->validate([
+            'session_name' => 'required|unique:session_22_26,session_name',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after:start_date',
+        ]);
+
+        ClgSession226::create([
+            'session_name' => $request->session_name,
+            'start_date' => $request->start_date,
+            'end_date' => $request->end_date,
+            'status' => 'active',
+            'is_current' => false,
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Session added successfully!']);
+    }
+
+    public function Fetch226AcademicSessions()
+    {
+        $sessions = ClgSession226::orderBy('id', 'desc')->paginate(50);
+        return response()->json($sessions);
+    }
+
+    public function Toggle226AcademicSessionStatus($id)
+    {
+        $session = ClgSession226::findOrFail($id);
+        $session->status = $session->status === 'active' ? 'inactive' : 'active';
+        $session->save();
+        return response()->json(['status' => 'success', 'message' => 'Status updated!']);
+    }
+
+    public function Set226CurrentSession($id)
+    {
+        ClgSession226::where('is_current', true)->update(['is_current' => false]);
+        $session = ClgSession226::findOrFail($id);
+        $session->is_current = true;
+        $session->save();
+        return response()->json(['status' => 'success', 'message' => 'Current session updated!']);
+    }
+
+    public function Update226AcademicSession($id, Request $request)
+    {
+        $session = ClgSession226::findOrFail($id);
+        $session->update($request->only(['session_name', 'start_date', 'end_date', 'status', 'is_current']));
+        return response()->json(['status' => 'success', 'message' => 'Session updated!']);
+    }
+
+    public function Delete226AcademicSession($id)
+    {
+        ClgSession226::findOrFail($id)->delete();
+        return response()->json(['status' => 'success', 'message' => 'Session deleted!']);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Academics 22-26: Occupied (occupied_22_26)
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function Fetch226Occupied(Request $request)
+    {
+        $query = ClgOccupied226::orderBy('id', 'desc');
+
+        if ($request->filled('department')) {
+            $query->where('department', $request->department);
+        }
+        if ($request->filled('session')) {
+            $query->where('session', $request->session);
+        }
+
+        $occupied = $query->get()->map(function ($item) {
+            $item->occupied = $item->filled_seats ?? 0;
+            $item->available = ($item->total_seats ?? 0) - ($item->filled_seats ?? 0);
+            $item->is_full = $item->available <= 0;
+            $item->department = $item->department ? ucfirst($item->department) : '-';
+            $item->course = $item->course ? ucfirst($item->course) : '-';
+            $item->session = $item->session ? ucfirst($item->session) : '-';
+            $item->month = $item->month ? ucfirst($item->month) : '-';
+            return $item;
+        });
+
+        return response()->json(['status' => 200, 'data' => $occupied]);
+    }
+
+    public function Add226Occupied(Request $request)
+    {
+        $request->validate([
+            'department' => 'required',
+            'course' => 'required',
+            'session' => 'required',
+            'year' => 'nullable',
+            'month' => 'required',
+            'total_seats' => 'required|integer|min:1',
+        ]);
+
+        ClgOccupied226::create([
+            'department' => $request->department,
+            'course' => $request->course,
+            'session' => $request->session,
+            'year' => $request->year,
+            'month' => $request->month,
+            'total_seats' => $request->total_seats,
+            'filled_seats' => 0,
+            'status' => 'active',
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Seat configuration saved successfully!']);
+    }
+
+    public function Update226Occupied($id, Request $request)
+    {
+        $occupied = ClgOccupied226::findOrFail($id);
+        $occupied->update($request->only(['department', 'course', 'session', 'year', 'month', 'total_seats', 'filled_seats', 'status']));
+        return response()->json(['status' => 'success', 'message' => 'Updated successfully!']);
+    }
+
+    public function Delete226Occupied($id)
+    {
+        ClgOccupied226::findOrFail($id)->delete();
+        return response()->json(['status' => 'success', 'message' => 'Deleted successfully!']);
+    }
+
+    public function Check226SeatAvailability(Request $request)
+    {
+        $course = $request->query('course');
+        $session = $request->query('session');
+        $month = $request->query('month');
+
+        $query = ClgOccupied226::where('course', $course);
+        if ($session) $query->where('session', $session);
+        if ($month) $query->where('month', $month);
+
+        $record = $query->first();
+
+        if (!$record) {
+            return response()->json([
+                'total' => null,
+                'occupied' => 0,
+                'available' => 0,
+                'is_full' => false,
+                'message' => 'No seat limit configured for this course.'
+            ]);
+        }
+
+        $available = ($record->total_seats ?? 0) - ($record->filled_seats ?? 0);
+
+        return response()->json([
+            'total' => $record->total_seats,
+            'occupied' => $record->filled_seats ?? 0,
+            'available' => max(0, $available),
+            'is_full' => $available <= 0,
+            'message' => $available <= 0
+                ? 'All seats are filled for this configuration.'
+                : ($record->total_seats - ($record->filled_seats ?? 0)) . ' seat(s) available of ' . $record->total_seats
+        ]);
+    }
+
+    public function Get226BatchMonths(Request $request)
+    {
+        $course = $request->query('course');
+        $session = $request->query('session');
+
+        $months = collect();
+        $configuredMonths = collect();
+        if ($course && $session) {
+            $query = ClgBatchSchedule226::where('session', $session)
+                ->where('status', 'active');
+
+            $query->where(function ($q) use ($course) {
+                $q->where('course', $course);
+                $courseRec = ClgSkillDevelopment226::where('course', $course)->first();
+                if ($courseRec) {
+                    $q->orWhere('course', (string) $courseRec->id);
+                }
+            });
+
+            $months = $this->sortMonthsByCalendar($query->pluck('batch_month')->unique()->values()->toArray());
+
+            $configuredMonths = ClgOccupied226::where('course', $course)
+                ->where('session', $session)
+                ->pluck('month')
+                ->unique()
+                ->values();
+        }
+
+        return response()->json([
+            'success' => true,
+            'batches' => $months,
+            'configured_months' => $configuredMonths,
+        ]);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Academics 22-26: Batch Schedule (batch_schedule_22_26)
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function Add226BatchSchedule(Request $request)
+    {
+        $request->validate([
+            'department' => 'required',
+            'course' => 'required',
+            'session' => 'required',
+            'batch-months-for-form' => 'required|json',
+        ]);
+
+        try {
+            $department = $request->department;
+            $course = $request->course;
+            $session = $request->session;
+            $batchMonths = json_decode($request->input('batch-months-for-form'), true) ?: [];
+
+            if (empty($batchMonths)) {
+                return response()->json(['status' => 'error', 'message' => 'Select at least one batch month'], 400);
+            }
+
+            ClgBatchSchedule226::where('course', $course)
+                ->where('session', $session)
+                ->delete();
+
+            foreach ($batchMonths as $month) {
+                ClgBatchSchedule226::create([
+                    'department' => $department,
+                    'course' => $course,
+                    'session' => $session,
+                    'batch_month' => $month,
+                    'status' => 'active',
+                ]);
+            }
+
+            return response()->json(['status' => 'success', 'message' => 'Batch schedule added successfully!']);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function Fetch226BatchSchedules()
+    {
+        try {
+            $batches = ClgBatchSchedule226::orderBy('department')->orderBy('course')->orderBy('session')->get();
+
+            $grouped = $batches->groupBy(function ($batch) {
+                return $batch->course . '_' . $batch->session;
+            })->map(function ($group) {
+                $first = $group->first();
+
+                $courseName = $first->course;
+                if (is_numeric($courseName)) {
+                    $course = ClgSkillDevelopment226::find($courseName);
+                    if ($course) {
+                        $courseName = $course->course ?: $course->short_name ?: $courseName;
+                    }
+                }
+
+                $orderedMonths = $this->sortMonthsByCalendar($group->pluck('batch_month')->toArray());
+
+                return [
+                    'course' => $courseName,
+                    'session' => $first->session,
+                    'department' => $first->department,
+                    'batch_months' => implode(', ', $orderedMonths),
+                    'batch_type' => $this->calculateBatchType($orderedMonths),
+                    'status' => $first->status,
+                    'records' => $group->map(fn($b) => ['id' => $b->id, 'month' => $b->batch_month])->toArray()
+                ];
+            });
+
+            return response()->json(['success' => true, 'data' => $grouped]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function Delete226BatchSchedule(Request $request)
+    {
+        $request->validate([
+            'course'  => 'required',
+            'session' => 'required',
+        ]);
+
+        $deleted = ClgBatchSchedule226::where('course', $request->course)
+            ->where('session', $request->session)
+            ->delete();
+
+        return response()->json(['status' => 'success', 'message' => "Deleted {$deleted} record(s)!"]);
+    }
+
+    public function Toggle226BatchScheduleStatus(Request $request)
+    {
+        $request->validate([
+            'course' => 'required',
+            'session' => 'required',
+        ]);
+
+        $batch = ClgBatchSchedule226::where('course', $request->course)
+            ->where('session', $request->session)
+            ->first();
+
+        if (!$batch) {
+            return response()->json(['status' => 'error', 'message' => 'Batch not found'], 404);
+        }
+
+        $newStatus = $batch->status === 'active' ? 'inactive' : 'active';
+
+        ClgBatchSchedule226::where('course', $request->course)
+            ->where('session', $request->session)
+            ->update(['status' => $newStatus]);
+
+        return response()->json([
+            'status' => 'success',
+            'new_status' => $newStatus,
+            'message' => 'Batch status changed to ' . ($newStatus === 'active' ? 'Active' : 'Inactive')
+        ]);
+    }
+
+    public function Update226BatchSchedule($id, Request $request)
+    {
+        $batch = ClgBatchSchedule226::findOrFail($id);
+        $batch->update($request->only(['department', 'course', 'session', 'batch_month', 'status']));
+        return response()->json(['status' => 'success', 'message' => 'Batch schedule updated!']);
+    }
+
+    public function Fetch226SessionsForBatch(Request $request)
+    {
+        $course = $request->query('course');
+        $source = $request->query('source', 'batch');
+
+        $query = ClgSession226::where('status', 'active');
+
+        if ($course) {
+            if ($source === 'occupied') {
+                $sessions = $query->orderBy('session_name')->get();
+                return response()->json($sessions);
+            } else {
+                $configuredSessions = ClgBatchSchedule226::where('course', $course)
+                    ->pluck('session')
+                    ->unique()
+                    ->toArray();
+
+                if (count($configuredSessions) > 0) {
+                    $query->whereNotIn('session_name', $configuredSessions);
+                }
+
+                $sessions = $query->orderBy('session_name')->get();
+                return response()->json($sessions);
+            }
+        }
+
+        $sessions = $query->orderBy('session_name')->get();
+        return response()->json($sessions);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Academics 22-26: Exam Held (exam_held_22_26)
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function Add226ExamHeld(Request $request)
+    {
+        $request->validate([
+            'department' => 'required',
+            'course' => 'required',
+            'session' => 'required',
+        ]);
+
+        ClgExamHeld226::create($request->only([
+            'department', 'course', 'session', 'year', 'semester',
+            'batch', 'exam_held', 'date_of_publication', 'date_of_issue'
+        ]));
+
+        return response()->json(['status' => 'success', 'message' => 'Exam held record added successfully!']);
+    }
+
+    public function Fetch226ExamHeldYearSems(Request $request)
+    {
+        $department = $request->input('department');
+        $course = $request->input('course');
+
+        $rows = ClgSubject226::where('department', $department)
+            ->where('courseName', $course)
+            ->where('deleted', 0)
+            ->where(function ($q) {
+                $q->whereNotNull('years')->orWhereNotNull('term');
+            })
+            ->select('years', 'term')
+            ->distinct()
+            ->orderByRaw('FIELD(COALESCE(NULLIF(years, ""), term), "First Year", "Second Year", "Third Year", "1st Year", "2nd Year", "3rd Year", "First Semester", "Second Semester", "Third Semester", "Fourth Semester", "Fifth Semester", "Sixth Semester")')
+            ->get();
+
+        $options = $rows->map(function ($r) {
+            $year = trim((string) $r->years);
+            $term = trim((string) $r->term);
+            $yearNorm = $this->normalizeOldTerm($year);
+            $termNorm = $this->normalizeOldTerm($term);
+            if ($year !== '' && $term !== '') {
+                $label    = $yearNorm . ' — Sem ' . $termNorm;
+                $yearVal  = $yearNorm;
+                $semester = $termNorm;
+            } elseif ($year !== '') {
+                $label    = $yearNorm;
+                $yearVal  = $yearNorm;
+                $semester = '';
+            } elseif ($term !== '') {
+                $label    = $termNorm;
+                $yearVal  = $termNorm;
+                $semester = '';
+            } else {
+                $label    = 'Final';
+                $yearVal  = '';
+                $semester = '';
+            }
+            return [
+                'label'    => $label,
+                'year'     => $yearVal,
+                'semester' => $semester,
+            ];
+        })->values();
+
+        return response()->json(['status' => 200, 'options' => $options]);
+    }
+
+    public function Fetch226ExamHeld()
+    {
+        $exams = ClgExamHeld226::orderBy('id', 'desc')->paginate(20);
+        return response()->json($exams);
+    }
+
+    public function Delete226ExamHeld($id)
+    {
+        ClgExamHeld226::findOrFail($id)->delete();
+        return response()->json(['status' => 'success', 'message' => 'Deleted successfully!']);
+    }
+
+    public function Update226ExamHeld($id, Request $request)
+    {
+        $exam = ClgExamHeld226::findOrFail($id);
+        $exam->update($request->only([
+            'department', 'course', 'session', 'year', 'semester',
+            'batch', 'exam_held', 'date_of_publication', 'date_of_issue'
+        ]));
+        return response()->json(['status' => 'success', 'message' => 'Exam held updated!']);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Academics 22-26: Center Fee (old_center_fees_22_26)
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function Fetch226CenterFees(Request $request)
+    {
+        $query = OldCenterFee226::query();
+        if ($request->filled('department')) {
+            $query->where('department', $request->department);
+        }
+        $fees = $query->orderBy('department')->orderBy('course')->get();
+        return response()->json(['status' => 200, 'data' => $fees]);
+    }
+
+    public function Save226CenterFee(Request $request)
+    {
+        $validated = $request->validate([
+            'department'     => 'required|string',
+            'course'         => 'required|string',
+            'old_fee1'       => 'required|numeric|min:0',
+            'old_fee2'       => 'required|numeric|min:0',
+            'old_fee3'       => 'required|numeric|min:0',
+            'new_fee'        => 'required|numeric|min:0',
+            'consultant_fee' => 'required|numeric|min:0',
+        ], [
+            'department.required'     => 'Please select a department.',
+            'course.required'         => 'Please select a course.',
+            'old_fee1.required'       => 'Old Fee 1 is required.',
+            'old_fee2.required'       => 'Old Fee 2 is required.',
+            'old_fee3.required'       => 'Old Fee 3 is required.',
+            'new_fee.required'        => 'New fee is required.',
+            'consultant_fee.required' => 'Consultant fee is required.',
+        ]);
+
+        $fee = OldCenterFee226::updateOrCreate(
+            ['department' => $validated['department'], 'course' => $validated['course']],
+            [
+                'old_fee1'       => $validated['old_fee1'],
+                'old_fee2'       => $validated['old_fee2'],
+                'old_fee3'       => $validated['old_fee3'],
+                'new_fee'        => $validated['new_fee'],
+                'consultant_fee' => $validated['consultant_fee'],
+            ]
+        );
+
+        return response()->json(['status' => 200, 'message' => 'Center fee saved successfully.', 'data' => $fee]);
+    }
+
+    public function Delete226CenterFee($id)
+    {
+        $fee = OldCenterFee226::findOrFail($id);
+        $fee->delete();
+        return response()->json(['status' => 200, 'message' => 'Center fee deleted successfully.']);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Student 22-26 — mirror of the old-student module (marks logic skipped)
+    //   oldstudents_fromnew_22_26           → admin direct admission (approved)
+    //   oldstudents_fromnew_institute_22_26 → institute + imported old data
+    //   syllabus lives in the raw clg_subject table, related through the
+    //   academic 22-26 module (departments / courses / sessions)
+    // ─────────────────────────────────────────────────────────────────────
+
+    /**
+     * Admin direct 22-26 admission — approved immediately (mirrors OldStudentAdmission).
+     */
+    public function Student226Admission(Request $request)
+    {
+        $request->validate([
+            's226-name' => 'required',
+            's226-fathername' => 'required',
+            's226-mothername' => 'required',
+            's226-email' => 'required|email',
+            's226-mobile-number' => 'required|digits:10',
+            's226-aadhaar-no' => 'required|digits:12',
+            's226-caste' => 'required',
+            's226-gender' => 'required',
+            's226-religion' => 'required',
+            's226-physicallychallenged' => 'required',
+            's226-blood-grp' => 'required',
+            's226-course-department' => 'required',
+            's226-course' => 'required',
+            's226-session' => 'required',
+            's226-months' => 'required',
+            's226-nationality' => 'required',
+            's226-centre' => 'required',
+            's226-dob' => 'required|date',
+            's226-profile-img' => 'required|mimes:jpg,jpeg,png,gif|max:300',
+            's226-aadhaar-img' => 'required|mimes:pdf',
+            's226-village' => 'required',
+            's226-post' => 'required',
+            's226-city' => 'required',
+            's226-district' => 'required',
+            's226-zip' => 'required|digits:6',
+            's226-state' => 'required',
+            's226-class-tenschoolorinstitution' => 'nullable',
+            's226-class-tenboardorcouncil' => 'nullable',
+            's226-class-tenfullmarks' => 'nullable',
+            's226-class-tenmarksobtained' => 'nullable',
+            's226-class-tensupporteddocument' => 'nullable|mimes:pdf',
+            's226-class-professionalinstitution' => 'nullable',
+            's226-class-professionalboard' => 'nullable',
+            's226-class-professionalfullmarks' => 'nullable',
+            's226-class-professionalmarksobtained' => 'nullable',
+            's226-class-professionalsupporteddocument' => 'nullable|mimes:pdf',
+            's226-class-twschoolinstitution' => 'nullable',
+            's226-class-twboardorcouncil' => 'nullable',
+            's226-class-twfullmarks' => 'nullable',
+            's226-class-twmarksobtained' => 'nullable',
+            's226-class-twsupporteddocument' => 'nullable|mimes:pdf',
+        ]);
+
+        $matchData = [
+            'old_name' => $request['s226-name'],
+            'old_fathername' => $request['s226-fathername'],
+            'old_mothername' => $request['s226-mothername'],
+            'old_email' => $request['s226-email'],
+            'old_mobile_number' => $request['s226-mobile-number'],
+            'old_aadhaar_no' => $request['s226-aadhaar-no'],
+            'old_caste' => $request['s226-caste'],
+            'old_gender' => $request['s226-gender'],
+            'old_religion' => $request['s226-religion'],
+            'old_physicallychallenged' => $request['s226-physicallychallenged'],
+            'old_blood_grp' => $request['s226-blood-grp'],
+            'old_course_department' => $request['s226-course-department'],
+            'old_course' => $request['s226-course'],
+            'old_session' => $request['s226-session'],
+            'old_months' => $request['s226-months'],
+            'old_nationality' => $request['s226-nationality'],
+            'old_centre' => $request['s226-centre'],
+            'old_dob' => $request['s226-dob'],
+            'old_village' => $request['s226-village'],
+            'old_post' => $request['s226-post'],
+            'old_city' => $request['s226-city'],
+            'old_district' => $request['s226-district'],
+            'old_zip' => $request['s226-zip'],
+            'old_state' => $request['s226-state'],
+            'old_class_tenschoolorinstitution' => $request['s226-class-tenschoolorinstitution'],
+            'old_class_tenboardorcouncil' => $request['s226-class-tenboardorcouncil'],
+            'old_class_tenfullmarks' => $request['s226-class-tenfullmarks'],
+            'old_class_tenmarksobtained' => $request['s226-class-tenmarksobtained'],
+            'old_class_professionalinstitution' => $request['s226-class-professionalinstitution'],
+            'old_class_professionalboard' => $request['s226-class-professionalboard'],
+            'old_class_professionalfullmarks' => $request['s226-class-professionalfullmarks'],
+            'old_class_professionalmarksobtained' => $request['s226-class-professionalmarksobtained'],
+            'applicant_transaction_id' => $request['s226-transaction-id'] ?? null,
+            'bar_code' => rand(1000000000, 9999999999),
+            'serial_no' => 'R50' . rand(100, 999),
+            'application_no' => rand(1000000000, 9999999999),
+            'password' => $this->generateStrongPassword(8),
+            'enrollment_no' => $this->oldStudentEnrollmentNumber($request['s226-session'] ?? null),
+            'old_class_twschoolinstitution' => $request['s226-class-twschoolinstitution'],
+            'old_class_twboardorcouncil' => $request['s226-class-twboardorcouncil'],
+            'old_class_twfullmarks' => $request['s226-class-twfullmarks'],
+            'old_class_twmarksobtained' => $request['s226-class-twmarksobtained'],
+        ];
+
+        foreach ([
+            's226-profile-img' => 'old_profile_img',
+            's226-aadhaar-img' => 'old_aadhaar_img',
+            's226-class-tensupporteddocument' => 'old_class_tensupporteddocument',
+            's226-class-professionalsupporteddocument' => 'old_class_professionalsupporteddocument',
+            's226-class-twsupporteddocument' => 'old_class_twsupporteddocument',
+        ] as $input => $column) {
+            if ($request->hasFile($input)) {
+                $matchData[$column] = $request->file($input)->store('studentdetails', 'public');
+            }
+        }
+
+        $matchData['status'] = 'approved';
+        $result = OldStudentfromNew226::create($matchData);
+        if ($result) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Student Data Successfully Added',
+            ]);
+        }
+        return response()->json(['status' => 500, 'message' => 'Something went wrong!']);
+    }
+
+    /**
+     * All 22-26 institute applications with status / legacy / institute / search filters.
+     */
+    public function Fetch226StudentInstituteApps(Request $request)
+    {
+        $query = OldStudentfromInstituteNew226::select(
+            'id', 'application_no', 'enrollment_no', 'old_name', 'old_fathername', 'old_mothername',
+            'old_mobile_number', 'old_email', 'old_dob', 'old_gender', 'old_religion',
+            'old_caste', 'old_physicallychallenged', 'old_blood_grp',
+            'old_aadhaar_no', 'old_profile_img', 'old_aadhaar_img',
+            'old_nationality', 'old_district', 'old_city', 'old_state', 'old_zip', 'old_village', 'old_post',
+            'old_course_department', 'old_course', 'old_months',
+            'old_session', 'old_centre', 'status', 'reject_reason', 'legacy_clg_admission_id'
+        );
+
+        if ($request->filled('legacy')) {
+            if ((string) $request->legacy === '1') {
+                $query->whereNotNull('legacy_clg_admission_id');
+            } else {
+                $query->whereNull('legacy_clg_admission_id');
+            }
+        }
+
+        if ($request->filled('institute')) {
+            $query->where('old_centre', $request->institute);
+        }
+        if ($request->filled('session')) {
+            $query->where('old_session', $request->session);
+        }
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('application_no', 'like', "%{$s}%")
+                  ->orWhere('enrollment_no', 'like', "%{$s}%")
+                  ->orWhere('old_name', 'like', "%{$s}%");
+            });
+        }
+        if ($request->filled('status')) {
+            $status = strtolower($request->status);
+            if ($status === 'pending') {
+                $query->where(function ($q) {
+                    $q->whereNull('status')
+                      ->orWhere('status', '')
+                      ->orWhereRaw('LOWER(status) = ?', ['pending']);
+                });
+            } elseif ($status === 'rejected') {
+                $query->where(function ($q) {
+                    $q->whereRaw('LOWER(status) = ?', ['rejected'])
+                      ->orWhereRaw('LOWER(status) = ?', ['reject']);
+                });
+            } else {
+                $query->whereRaw('LOWER(status) = ?', [$status]);
+            }
+        }
+
+        return response()->json($query->orderByDesc('id')->get());
+    }
+
+    /**
+     * Approve a pending 22-26 admission (wallet debit mirrors the old-student flow,
+     * using the 22-26 fee resolver).
+     */
+    public function Approve226StudentAdmission(Request $request)
+    {
+        $request->validate(['id' => 'required|integer']);
+
+        $student = OldStudentfromInstituteNew226::findOrFail($request->id);
+
+        if (strtolower((string) $student->status) === 'approved') {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Student admission is already approved.',
+            ]);
+        }
+
+        $institute = \App\Models\AddInstitute::where('institute_name', $student->old_centre)->first();
+
+        if ($institute) {
+            $courseFees = \App\Models\ClgSkillDevelopment226::resolve226FeeForAdmission(
+                $student->old_course,
+                $student->old_session ?? null
+            );
+
+            if ($courseFees > 0) {
+                $walletService = new \App\Services\WalletService();
+                if (!$walletService->hasSufficientBalance($institute->id, $courseFees)) {
+                    $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                    return response()->json([
+                        'status' => 'insufficient_wallet',
+                        'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Please top-up first.",
+                    ], 422);
+                }
+
+                try {
+                    $walletService->debit(
+                        $institute->id,
+                        $courseFees,
+                        'student_226_admission_institute',
+                        $student->enrollment_no ?: $student->application_no,
+                        'admin',
+                        Auth::guard('admin')->id(),
+                    );
+                } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+                    $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                    return response()->json([
+                        'status' => 'insufficient_wallet',
+                        'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Approval was not saved.",
+                    ], 422);
+                }
+            }
+        }
+
+        $student->status = 'approved';
+        $student->updated_at = now();
+        if (!$student->enrollment_no) {
+            $student->enrollment_no = $this->oldStudentEnrollmentNumber($student->old_session);
+        }
+        $student->save();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Student admission approved successfully!',
+        ]);
+    }
+
+    public function Reject226StudentAdmission(Request $request)
+    {
+        $request->validate([
+            'id' => 'required',
+            'val' => 'required|string',
+        ]);
+
+        $student = OldStudentfromInstituteNew226::findOrFail($request->id);
+        $student->status = 'rejected';
+        $student->reject_reason = $request->val;
+        $student->save();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Student admission rejected successfully!',
+        ]);
+    }
+
+    /**
+     * Full 22-26 student record for the admin View modal.
+     */
+    public function Get226StudentDetailsAdmin($id)
+    {
+        $student = OldStudentfromInstituteNew226::findOrFail($id);
+
+        return response()->json([
+            'status' => 200,
+            'student' => $student,
+            'dob_raw' => $student->getRawOriginal('old_dob'),
+        ]);
+    }
+
+    /**
+     * Syllabus view for Student 22-26 — reads the raw clg_subject table (the data
+     * the user imported). Related to the academic 22-26 module via department/course.
+     */
+    public function Fetch226Subjects(Request $request)
+    {
+        $perPage = $request->get('per_page', 20);
+        $query = ClgSubject::where('deleted', 0);
+
+        if ($request->filled('search')) {
+            $search = $request->get('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('subject', 'LIKE', "%{$search}%")
+                  ->orWhere('subject_code', 'LIKE', "%{$search}%");
+            });
+        }
+        if ($request->filled('department')) {
+            $query->where('department', $request->get('department'));
+        }
+        if ($request->filled('course')) {
+            $query->where('courseName', $request->get('course'));
+        }
+        if ($request->filled('term')) {
+            $normalized = $this->normalizeOldTerm((string) $request->get('term'));
+            $variants = ClgSubject::where('deleted', 0)
+                ->select('term')->distinct()->get()
+                ->pluck('term')
+                ->filter(fn ($t) => $this->normalizeOldTerm((string) $t) === $normalized)
+                ->values()->all();
+            $query->whereIn('term', $variants ?: [$request->get('term')]);
+        }
+
+        $subjects = $query->orderBy('id', 'desc')->paginate($perPage);
+        $subjects->getCollection()->transform(function ($item) {
+            $item->term = $this->normalizeOldTerm((string) $item->term);
+            return $item;
+        });
+        return response()->json($subjects);
+    }
+
+    /**
+     * Add a syllabus subject to the raw clg_subject table (department + course come
+     * from the academic 22-26 module).
+     */
+    public function Add226Subject(Request $request)
+    {
+        $request->validate([
+            'subject' => 'required',
+            'subject_code' => 'nullable',
+            'department' => 'required',
+            'course' => 'required',
+            'term' => 'required',
+            'duration' => 'nullable',
+            'years' => 'nullable',
+            'theory_maximum_marks' => 'nullable|integer|min:0',
+            'practical_maximum_marks' => 'nullable|integer|min:0',
+            'theory_maximum_hours' => 'nullable|integer|min:0',
+            'practical_maximum_hours' => 'nullable|integer|min:0',
+            'topic' => 'nullable',
+        ]);
+
+        // The add-modal sends the course id; the imported clg_subject rows store the
+        // skill_development id in `course` and the course name in `courseName`.
+        $courseObj = \App\Models\ClgSkillDevelopment226::where('deleted', 0)
+            ->where(function ($q) use ($request) {
+                $q->where('course', $request->course)
+                  ->orWhere('id', $request->course);
+            })
+            ->first();
+
+        $subject = ClgSubject::create([
+            'subject' => $request->subject,
+            'subject_code' => $request->subject_code,
+            'department' => $request->department,
+            'course' => (string) ($courseObj?->id ?: $request->course),
+            'courseName' => $courseObj?->course ?: $request->course,
+            'term' => $request->term,
+            'duration' => $request->duration,
+            'years' => $request->years,
+            'theory_maximum_marks' => $request->theory_maximum_marks,
+            'practical_maximum_marks' => $request->practical_maximum_marks,
+            'theory_maximum_hours' => $request->theory_maximum_hours,
+            'practical_maximum_hours' => $request->practical_maximum_hours,
+            'topic' => $request->topic,
+            'status' => 1,
+            'deleted' => 0,
+        ]);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Syllabus subject added successfully!',
+            'subject' => $subject,
+        ]);
     }
 }

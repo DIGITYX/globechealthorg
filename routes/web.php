@@ -355,6 +355,15 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/old-courses", "FetchOldCourses")->name("admin-old-courses");
         Route::get("admin/old-subjects", "FetchOldSubjects")->name("admin-old-subjects");
 
+        // Student 22-26
+        Route::post("student-22-26-admission", "Student226Admission")->name("student-226-admission");
+        Route::get("admin/student-22-26-apps", "Fetch226StudentInstituteApps")->name("admin-student-226-apps");
+        Route::post("admin/student-22-26-admission/approve", "Approve226StudentAdmission")->name("admin-student-226-admission-approve");
+        Route::post("admin/student-22-26-admission/reject", "Reject226StudentAdmission")->name("admin-student-226-admission-reject");
+        Route::get("admin/student-22-26-details/{id}", "Get226StudentDetailsAdmin")->name("admin-student-226-details");
+        Route::get("admin/student-22-26-subjects", "Fetch226Subjects")->name("admin-student-226-subjects");
+        Route::post("admin/student-22-26-subject/add", "Add226Subject")->name("admin-student-226-subject-add");
+
         Route::get("fetch-landing-statistics", "FetchLandingStatistics")->name("fetch-landing-statistics");
         // Career Path
         Route::post("create-career-path-content", "CreateCareerPathContent")->name("create-career-path-content");
@@ -459,7 +468,7 @@ Route::middleware("auth:admin")->group(function () {
         // Academics Old - Batch Schedule (using batch_schedule_old table)
         Route::post("/academics-old/batches", "AddOldBatchSchedule")->name("academics-old-add-batch");
         Route::get("/academics-old/batches/fetch", "FetchOldBatchSchedules")->name("academics-old-fetch-batches");
-        Route::delete("/academics-old/batches/{id}", "DeleteOldBatchSchedule")->name("academics-old-delete-batch");
+        Route::delete("/academics-old/batches/delete", "DeleteOldBatchSchedule")->name("academics-old-delete-batch");
         Route::patch("/academics-old/batches/toggle-status", "ToggleOldBatchScheduleStatus")->name("academics-old-toggle-batch-status");
         Route::patch("/academics-old/batches/{id}", "UpdateOldBatchSchedule")->name("academics-old-update-batch");
         Route::get("/academics-old/sessions/fetch", "FetchOldSessionsForBatch")->name("academics-old-fetch-sessions-for-batch");
@@ -487,6 +496,59 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("academics-old/center-fees", "FetchOldCenterFees")->name("academics-old-center-fees-fetch");
         Route::post("academics-old/center-fees", "SaveOldCenterFee")->name("academics-old-center-fees-save");
         Route::delete("academics-old/center-fees/{id}", "DeleteOldCenterFee")->name("academics-old-center-fees-delete");
+
+        // ====================== Academics 22-26 ======================
+        // Session (session_22_26)
+        Route::post("academics-22-26/session", "Add226AcademicSession")->name("academics-22-26-add-session");
+        Route::get("academics-22-26/session", "Fetch226AcademicSessions")->name("academics-22-26-fetch-sessions");
+        Route::patch("academics-22-26/session/{id}/toggle-status", "Toggle226AcademicSessionStatus")->name("academics-22-26-toggle-session-status");
+        Route::patch("academics-22-26/session/{id}/set-current", "Set226CurrentSession")->name("academics-22-26-set-current-session");
+        Route::patch("academics-22-26/session/{id}", "Update226AcademicSession")->name("academics-22-26-update-session");
+        Route::delete("academics-22-26/session/{id}", "Delete226AcademicSession")->name("academics-22-26-delete-session");
+
+        // Occupied (occupied_22_26)
+        Route::get("academics-22-26/occupied", "Fetch226Occupied")->name("academics-22-26-fetch-occupied");
+        Route::post("academics-22-26/occupied", "Add226Occupied")->name("academics-22-26-add-occupied");
+        Route::get("academics-22-26/occupied/check-seat", "Check226SeatAvailability")->name("academics-22-26-check-seat");
+        Route::get("academics-22-26/occupied/batch-months", "Get226BatchMonths")->name("academics-22-26-get-batch-months");
+        Route::patch("academics-22-26/occupied/{id}", "Update226Occupied")->name("academics-22-26-update-occupied");
+        Route::delete("academics-22-26/occupied/{id}", "Delete226Occupied")->name("academics-22-26-delete-occupied");
+
+        // Batch Schedule (batch_schedule_22_26)
+        Route::post("/academics-22-26/batches", "Add226BatchSchedule")->name("academics-22-26-add-batch");
+        Route::get("/academics-22-26/batches/fetch", "Fetch226BatchSchedules")->name("academics-22-26-fetch-batches");
+        Route::delete("/academics-22-26/batches/delete", "Delete226BatchSchedule")->name("academics-22-26-delete-batch");
+        Route::patch("/academics-22-26/batches/toggle-status", "Toggle226BatchScheduleStatus")->name("academics-22-26-toggle-batch-status");
+        Route::patch("/academics-22-26/batches/{id}", "Update226BatchSchedule")->name("academics-22-26-update-batch");
+        Route::get("/academics-22-26/sessions/fetch", "Fetch226SessionsForBatch")->name("academics-22-26-fetch-sessions-for-batch");
+
+        // Exam Held (exam_held_22_26)
+        Route::post("academics-22-26/exam-held/year-sems", "Fetch226ExamHeldYearSems")->name("academics-22-26-exam-held-year-sems");
+        Route::post("academics-22-26/exam-held", "Add226ExamHeld")->name("academics-22-26-add-exam-held");
+        Route::get("academics-22-26/exam-held", "Fetch226ExamHeld")->name("academics-22-26-fetch-exam-held");
+        Route::delete("academics-22-26/exam-held/{id}", "Delete226ExamHeld")->name("academics-22-26-delete-exam-held");
+        Route::patch("academics-22-26/exam-held/{id}", "Update226ExamHeld")->name("academics-22-26-update-exam-held");
+
+        // Department (clg_department_22_26)
+        Route::post("academics-22-26/add-department", "Add226ClgDepartment")->name("academics-22-26-add-department");
+        Route::post("academics-22-26/update-department", "Update226ClgDepartment")->name("academics-22-26-update-department");
+        Route::post("academics-22-26/delete-department", "Delete226ClgDepartment")->name("academics-22-26-delete-department");
+        Route::get("academics-22-26/fetch-departments", "Fetch226ClgDepartments")->name("academics-22-26-fetch-departments");
+
+        // Course (clg_skill_development_22_26)
+        Route::post("academics-22-26/add-course", "Add226ClgCourse")->name("academics-22-26-add-course");
+        Route::post("academics-22-26/update-course", "Update226ClgCourse")->name("academics-22-26-update-course");
+        Route::post("academics-22-26/delete-course", "Delete226ClgCourse")->name("academics-22-26-delete-course");
+        Route::post("academics-22-26/fetch-course-details", "Fetch226CoursesByDepartment")->name("academics-22-26-fetch-courses-by-dept");
+
+        // Center Fee Management (old_center_fees_22_26)
+        Route::get("academics-22-26/center-fees", "Fetch226CenterFees")->name("academics-22-26-center-fees-fetch");
+        Route::post("academics-22-26/center-fees", "Save226CenterFee")->name("academics-22-26-center-fees-save");
+        Route::delete("academics-22-26/center-fees/{id}", "Delete226CenterFee")->name("academics-22-26-center-fees-delete");
+
+        // Paginated lists for 22-26 views
+        Route::get("admin/226-departments", "Fetch226Departments")->name("admin-226-departments");
+        Route::get("admin/226-courses", "Fetch226Courses")->name("admin-226-courses");
 
         // Wallet
         Route::get("admin/wallet", "WalletIndex")->name("admin-wallet-index");
@@ -769,6 +831,34 @@ Route::middleware("auth:center")->group(function () {
                 "institute/update-old-student",
                 "UpdateOldStudentApplication",
             )->name("institute-update-old-student");
+            Route::post(
+                "institute/student-22-26-admission",
+                "Institute226StudentAdmission",
+            )->name("institute-226-student-admission");
+            Route::get(
+                "institute/student-22-26-applications",
+                "FetchMy226StudentApplications",
+            )->name("institute-226-student-applications");
+            Route::get(
+                "institute/226-courses",
+                "Fetch226CoursesForInstitute",
+            )->name("institute-226-courses-fetch");
+            Route::get(
+                "institute/226-batch-months",
+                "Fetch226BatchMonthsForInstitute",
+            )->name("institute-226-batch-months-fetch");
+            Route::get(
+                "institute/resolve-226-fee",
+                "Resolve226Fee",
+            )->name("institute-resolve-226-fee");
+            Route::get(
+                "institute/student-22-26-details/{id}",
+                "Get226StudentDetails",
+            )->name("institute-226-student-details");
+            Route::post(
+                "institute/update-226-student",
+                "Update226StudentApplication",
+            )->name("institute-update-226-student");
             Route::get(
                 "edit-institute-old-marksheet/{enrollmentno}",
                 "EditInstituteOldMarksheet",

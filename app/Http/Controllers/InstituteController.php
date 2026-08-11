@@ -12,7 +12,11 @@ use App\Models\MarksheetSubmit;
 use App\Models\OldMarksheetSemester;
 use App\Models\OldMarksheetSubmit;
 use App\Models\OldStudentfromInstituteNew;
+use App\Models\OldStudentfromInstituteNew226;
 use App\Models\ClgSubjectOld;
+use App\Models\ClgDepartment226;
+use App\Models\ClgSkillDevelopment226;
+use App\Models\ClgSession226;
 use App\Models\ClgSkillDevelopment;
 use App\Models\ClgDepartmentOld;
 use App\Models\ClgSessionOld;
@@ -109,6 +113,11 @@ class InstituteController extends Controller
         $oldDepartments = ClgDepartmentOld::where('is_visible', 1)->where('deleted', 0)->orderBy('department')->get();
         $oldSessions = ClgSessionOld::where('status', 'active')->orderBy('session_name')->get();
 
+        // Student 22-26 module: departments & sessions come from the academic 22-26 module
+        $oldDepartments226 = ClgDepartment226::where('is_visible', 1)->where('deleted', 0)->orderBy('department')->get();
+        $oldSessions226 = ClgSession226::where('status', 'active')->orderBy('session_name')->get();
+        $student226Students = OldStudentfromInstituteNew226::where('old_centre', $currentInstitute->institute_name)->get();
+
         // Departments actually present in this institute's old-student records
         // (used to populate the old approved/rejected filter dropdowns)
         $oldInstituteDepartments = OldStudentfromInstituteNew::where('old_centre', $currentInstitute->institute_name)
@@ -197,6 +206,7 @@ class InstituteController extends Controller
             'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'oldstudents',
             'newoldStudents', 'oldMarksEntryStudents', 'oldResultStudents', 'allSessions', 'oldInstituteDepartments',
             'oldDepartments', 'oldSessions',
+            'oldDepartments226', 'oldSessions226', 'student226Students',
             'renewalDaysRemaining', 'isExpired',
             'pendingMarksheetWarnings', 'instituteAffiliations',
             'clgStudentCount'
@@ -471,6 +481,396 @@ class InstituteController extends Controller
         return response()->json([
             'status' => 200,
             'message' => 'Old student application updated successfully!',
+        ]);
+    }
+
+    // ═══════════════════════════════════════════════════════════════════
+    // STUDENT 22-26 (mirror of the old-student module — marks logic skipped)
+    // ═══════════════════════════════════════════════════════════════════
+
+    /**
+     * Institute-submitted 22-26 admission → pending (admin approves).
+     */
+    public function Institute226StudentAdmission(Request $request)
+    {
+        $request->validate([
+            's226-name' => 'required',
+            's226-fathername' => 'required',
+            's226-mothername' => 'required',
+            's226-email' => 'required|email',
+            's226-mobile-number' => 'required|digits:10',
+            's226-aadhaar-no' => 'required|digits:12',
+            's226-caste' => 'required',
+            's226-gender' => 'required',
+            's226-religion' => 'required',
+            's226-physicallychallenged' => 'required',
+            's226-blood-grp' => 'required',
+            's226-course-department' => 'required',
+            's226-course' => 'required',
+            's226-session' => 'required',
+            's226-months' => 'required',
+            's226-nationality' => 'required',
+            's226-centre' => 'required',
+            's226-dob' => 'required|date',
+            's226-profile-img' => 'required|mimes:jpg,jpeg,png,gif|max:300',
+            's226-aadhaar-img' => 'required|mimes:pdf',
+            's226-village' => 'required',
+            's226-post' => 'required',
+            's226-city' => 'required',
+            's226-district' => 'required',
+            's226-zip' => 'required|digits:6',
+            's226-state' => 'required',
+            's226-class-tenschoolorinstitution' => 'nullable',
+            's226-class-tenboardorcouncil' => 'nullable',
+            's226-class-tenfullmarks' => 'nullable',
+            's226-class-tenmarksobtained' => 'nullable',
+            's226-class-tensupporteddocument' => 'nullable|mimes:pdf',
+            's226-class-professionalinstitution' => 'nullable',
+            's226-class-professionalboard' => 'nullable',
+            's226-class-professionalfullmarks' => 'nullable',
+            's226-class-professionalmarksobtained' => 'nullable',
+            's226-class-professionalsupporteddocument' => 'nullable|mimes:pdf',
+            's226-class-twschoolinstitution' => 'nullable',
+            's226-class-twboardorcouncil' => 'nullable',
+            's226-class-twfullmarks' => 'nullable',
+            's226-class-twmarksobtained' => 'nullable',
+            's226-class-twsupporteddocument' => 'nullable|mimes:pdf',
+        ], [
+            's226-name.required' => 'Please Enter Students Name',
+            's226-fathername.required' => 'Please Enter Students Father Name',
+            's226-mothername.required' => 'Please Enter Students Mother Name',
+            's226-email.required' => 'Please Enter Students Email',
+            's226-email.email' => 'Please Enter Valid Email',
+            's226-mobile-number.required' => 'Please Enter Students Mobile Number',
+            's226-mobile-number.digits' => 'Please Enter 10 Digit Mobile Number',
+            's226-aadhaar-no.required' => 'Please Enter Aadhaar Number',
+            's226-aadhaar-no.digits' => 'Please Enter 12 Digit Aadhaar Number',
+            's226-caste.required' => 'Please Select Students Caste',
+            's226-gender.required' => 'Please Select Students Gender',
+            's226-religion.required' => 'Please Select Students Religion',
+            's226-physicallychallenged.required' => 'Please Select Students Physically Challenged',
+            's226-blood-grp.required' => 'Please Select Students Blood Group',
+            's226-course-department.required' => 'Please Select Students Course Department',
+            's226-course.required' => 'Please Select Students Course',
+            's226-session.required' => 'Please Select Students Session',
+            's226-months.required' => 'Please Select Students Months',
+            's226-nationality.required' => 'Please Select Students Nationality',
+            's226-centre.required' => 'Please Select Students Centre',
+            's226-dob.required' => 'Please Enter Students Date of Birth',
+            's226-profile-img.required' => 'Please Upload Students Profile Image',
+            's226-profile-img.mimes' => 'Please Upload Only Image File',
+            's226-profile-img.max' => 'Profile image must be less than 300KB',
+            's226-aadhaar-img.required' => 'Please Upload Students Aadhaar Image',
+            's226-aadhaar-img.mimes' => 'Please Upload Only PDF File',
+            's226-village.required' => 'Please Enter Students Village',
+            's226-post.required' => 'Please Enter Students Post',
+            's226-city.required' => 'Please Enter Students City',
+            's226-district.required' => 'Please Enter Students District',
+            's226-zip.required' => 'Please Enter Students Zip',
+            's226-zip.digits' => 'Pin code must be 6 digits long.',
+            's226-state.required' => 'Please Enter Students State',
+        ]);
+
+        $matchData = [
+            'old_name' => $request['s226-name'],
+            'old_fathername' => $request['s226-fathername'],
+            'old_mothername' => $request['s226-mothername'],
+            'old_email' => $request['s226-email'],
+            'old_mobile_number' => $request['s226-mobile-number'],
+            'old_aadhaar_no' => $request['s226-aadhaar-no'],
+            'old_caste' => $request['s226-caste'],
+            'old_gender' => $request['s226-gender'],
+            'old_religion' => $request['s226-religion'],
+            'old_physicallychallenged' => $request['s226-physicallychallenged'],
+            'old_blood_grp' => $request['s226-blood-grp'],
+            'old_course_department' => $request['s226-course-department'],
+            'old_course' => $request['s226-course'],
+            'old_session' => $request['s226-session'],
+            'old_months' => $request['s226-months'],
+            'old_nationality' => $request['s226-nationality'],
+            'old_centre' => $request['s226-centre'],
+            'old_dob' => $request['s226-dob'],
+            'old_village' => $request['s226-village'],
+            'old_post' => $request['s226-post'],
+            'old_city' => $request['s226-city'],
+            'old_district' => $request['s226-district'],
+            'old_zip' => $request['s226-zip'],
+            'old_state' => $request['s226-state'],
+            'old_class_tenschoolorinstitution' => $request['s226-class-tenschoolorinstitution'],
+            'old_class_tenboardorcouncil' => $request['s226-class-tenboardorcouncil'],
+            'old_class_tenfullmarks' => $request['s226-class-tenfullmarks'],
+            'old_class_tenmarksobtained' => $request['s226-class-tenmarksobtained'],
+            'old_class_professionalinstitution' => $request['s226-class-professionalinstitution'],
+            'old_class_professionalboard' => $request['s226-class-professionalboard'],
+            'old_class_professionalfullmarks' => $request['s226-class-professionalfullmarks'],
+            'old_class_professionalmarksobtained' => $request['s226-class-professionalmarksobtained'],
+            'bar_code' => rand(1000000000, 9999999999),
+            'serial_no' => 'R50' . rand(100, 999),
+            'application_no' => rand(1000000000, 9999999999),
+            'password' => $this->generateStrongPassword(8),
+            'enrollment_no' => $this->oldStudentEnrollmentNumber($request['s226-session'] ?? null),
+            'old_class_twschoolinstitution' => $request['s226-class-twschoolinstitution'],
+            'old_class_twboardorcouncil' => $request['s226-class-twboardorcouncil'],
+            'old_class_twfullmarks' => $request['s226-class-twfullmarks'],
+            'old_class_twmarksobtained' => $request['s226-class-twmarksobtained'],
+        ];
+
+        foreach ([
+            's226-profile-img' => 'old_profile_img',
+            's226-aadhaar-img' => 'old_aadhaar_img',
+            's226-class-tensupporteddocument' => 'old_class_tensupporteddocument',
+            's226-class-professionalsupporteddocument' => 'old_class_professionalsupporteddocument',
+            's226-class-twsupporteddocument' => 'old_class_twsupporteddocument',
+        ] as $input => $column) {
+            if ($request->hasFile($input)) {
+                $matchData[$column] = $request->file($input)->store('studentdetails', 'public');
+            }
+        }
+
+        // Submission is always allowed even with zero wallet balance — the wallet
+        // is checked (and blocked) at admin approval time, same as old students.
+        $matchData['status'] = 'pending';
+        $result = OldStudentfromInstituteNew226::create($matchData);
+        if ($result) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Student Data Successfully Added',
+            ]);
+        }
+        return response()->json(['status' => 500, 'message' => 'Something went wrong!']);
+    }
+
+    /**
+     * This institute's own 22-26 applications (pending / approved / rejected).
+     */
+    public function FetchMy226StudentApplications(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+        $query = OldStudentfromInstituteNew226::where('old_centre', $institute->institute_name)
+            ->select('id', 'application_no', 'enrollment_no', 'old_name', 'old_fathername',
+                     'old_dob', 'old_profile_img', 'old_course',
+                     'old_session', 'old_months', 'old_course_department',
+                     'status', 'reject_reason', 'legacy_clg_admission_id');
+
+        if ($request->filled('legacy')) {
+            if ((string) $request->legacy === '1') {
+                $query->whereNotNull('legacy_clg_admission_id');
+            } else {
+                $query->whereNull('legacy_clg_admission_id');
+            }
+        }
+
+        if ($request->filled('department')) {
+            $query->where('old_course_department', $request->department);
+        }
+        if ($request->filled('course')) {
+            $query->where('old_course', $request->course);
+        }
+        if ($request->filled('session')) {
+            $query->where('old_session', $request->session);
+        }
+        if ($request->filled('batch')) {
+            $query->where('old_months', $request->batch);
+        }
+
+        if ($request->filled('status')) {
+            $status = strtolower($request->status);
+            if ($status === 'rejected') {
+                $query->where(function ($q) {
+                    $q->whereRaw('LOWER(status) = ?', ['rejected'])
+                      ->orWhereRaw('LOWER(status) = ?', ['reject']);
+                });
+            } elseif ($status === 'pending') {
+                $query->where(function ($q) {
+                    $q->whereNull('status')
+                      ->orWhere('status', '')
+                      ->orWhereRaw('LOWER(status) = ?', ['pending']);
+                });
+            } else {
+                $query->whereRaw('LOWER(status) = ?', [$status]);
+            }
+        }
+        return response()->json($query->orderByDesc('id')->get());
+    }
+
+    public function Get226StudentDetails($id)
+    {
+        $institute = Auth::guard('center')->user();
+        $student = OldStudentfromInstituteNew226::where('id', $id)
+            ->where('old_centre', $institute->institute_name)
+            ->firstOrFail();
+
+        return response()->json([
+            'status' => 200,
+            'student' => $student,
+            'dob_raw' => $student->getRawOriginal('old_dob'),
+        ]);
+    }
+
+    public function Update226StudentApplication(Request $request)
+    {
+        $institute = Auth::guard('center')->user();
+        $id = $request->input('s226-student-id');
+
+        $student = OldStudentfromInstituteNew226::where('id', $id)
+            ->where('old_centre', $institute->institute_name)
+            ->firstOrFail();
+
+        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending') {
+            return response()->json([
+                'status' => 400,
+                'message' => 'Cannot edit an application that has already been processed.',
+            ], 400);
+        }
+
+        $validated = $request->validate([
+            's226-name' => 'required|min:2',
+            's226-fathername' => 'required|min:2',
+            's226-mothername' => 'required|min:2',
+            's226-email' => 'required|email',
+            's226-mobile-number' => 'required|numeric|digits:10',
+            's226-aadhaar-no' => 'nullable|numeric|digits:12',
+            's226-caste' => 'required',
+            's226-gender' => 'required',
+            's226-religion' => 'required',
+            's226-blood-grp' => 'nullable',
+            's226-course-department' => 'required',
+            's226-course' => 'required',
+            's226-session' => 'required',
+            's226-months' => 'required',
+            's226-nationality' => 'nullable',
+            's226-village' => 'required',
+            's226-post' => 'required',
+            's226-city' => 'required',
+            's226-district' => 'required',
+            's226-state' => 'required',
+            's226-zip' => 'required|digits:6',
+            's226-dob' => 'required|date',
+        ]);
+
+        $updateData = [
+            'old_name' => $validated['s226-name'],
+            'old_fathername' => $validated['s226-fathername'],
+            'old_mothername' => $validated['s226-mothername'],
+            'old_email' => $validated['s226-email'],
+            'old_mobile_number' => $validated['s226-mobile-number'],
+            'old_aadhaar_no' => $validated['s226-aadhaar-no'],
+            'old_caste' => $validated['s226-caste'],
+            'old_gender' => $validated['s226-gender'],
+            'old_religion' => $validated['s226-religion'],
+            'old_blood_grp' => $validated['s226-blood-grp'],
+            'old_course_department' => $validated['s226-course-department'],
+            'old_course' => $validated['s226-course'],
+            'old_session' => $validated['s226-session'],
+            'old_months' => $validated['s226-months'],
+            'old_nationality' => $validated['s226-nationality'],
+            'old_village' => $validated['s226-village'],
+            'old_post' => $validated['s226-post'],
+            'old_city' => $validated['s226-city'],
+            'old_district' => $validated['s226-district'],
+            'old_state' => $validated['s226-state'],
+            'old_zip' => $validated['s226-zip'],
+            'old_dob' => $validated['s226-dob'],
+        ];
+
+        $student->update($updateData);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Student 22-26 application updated successfully!',
+        ]);
+    }
+
+    /**
+     * 22-26 academics cascade: courses for the selected department
+     * (clg_skill_development_22_26, with subject-based fallback like academic-old).
+     */
+    public function Fetch226CoursesForInstitute(Request $request)
+    {
+        $request->validate(['department' => 'required|string']);
+
+        $courses = ClgSkillDevelopment226::where('deleted', 0)
+            ->where(function ($q) use ($request) {
+                $q->where('department', $request->department)
+                  ->orWhereHas('subjects', function ($sq) use ($request) {
+                      $sq->where('department', $request->department)->where('deleted', 0);
+                  });
+            })
+            ->orderBy('course')
+            ->get(['id', 'course', 'short_name']);
+
+        return response()->json([
+            'status' => 200,
+            'course' => $courses,
+        ]);
+    }
+
+    /**
+     * 22-26 academics cascade: batch months for course + session (batch_schedule_22_26).
+     */
+    public function Fetch226BatchMonthsForInstitute(Request $request)
+    {
+        $request->validate([
+            'department' => 'required|string',
+            'course'     => 'required|string',
+            'session'    => 'required|string',
+        ]);
+
+        $course = ClgSkillDevelopment226::where('course', $request->course)
+            ->where('deleted', 0)
+            ->first();
+        $courseId = $course ? $course->id : null;
+
+        $courseMatch = function ($q) use ($request, $courseId) {
+            $q->where('course', $request->course);
+            if ($courseId) {
+                $q->orWhere('course', (string) $courseId);
+            }
+        };
+
+        $months = ClgBatchSchedule226::where('department', $request->department)
+            ->where('session', $request->session)
+            ->where('status', 'active')
+            ->where($courseMatch)
+            ->distinct()
+            ->orderBy('batch_month')
+            ->pluck('batch_month')
+            ->values();
+
+        if ($months->isEmpty()) {
+            $months = ClgBatchSchedule226::where('session', $request->session)
+                ->where('status', 'active')
+                ->where($courseMatch)
+                ->distinct()
+                ->orderBy('batch_month')
+                ->pluck('batch_month')
+                ->values();
+        }
+
+        return response()->json([
+            'status' => 200,
+            'month'  => $months,
+        ]);
+    }
+
+    /**
+     * 22-26 fee preview for the institute admission form.
+     */
+    public function Resolve226Fee(Request $request)
+    {
+        $request->validate([
+            'course'  => 'required|string',
+            'session' => 'nullable|string',
+        ]);
+
+        $info = ClgSkillDevelopment226::resolve226FeeInfo($request->course, $request->session);
+
+        return response()->json([
+            'status'             => 200,
+            'fee'                => $info['fee'],
+            'fee_label'          => $info['fee_label'],
+            'is_current_session' => $info['is_current_session'],
+            'has_center_fee'     => $info['has_center_fee'],
         ]);
     }
 

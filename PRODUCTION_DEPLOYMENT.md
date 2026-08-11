@@ -1,11 +1,14 @@
-# PRODUCTION DEPLOYMENT — Old Student Integration (34 Legacy Students)
+# PRODUCTION DEPLOYMENT — Old Student Integration (34 Legacy Students) + Academic 22-26
 
 > **Read this BEFORE touching production.** This document is the exact, ordered checklist to
-> push the old-student feature from local (`globalc` DB, branch `old`) to production **without
-> breaking the flow**.
+> push the old-student feature **and the Academic 22-26 menu** from local (`globalc` DB, branch
+> `old`) to production **without breaking the flow**.
 >
 > Companion doc: [`OLD_STUDENT_INTEGRATION.md`](./OLD_STUDENT_INTEGRATION.md) — explains the
 > architecture, field mapping and the import commands in detail.
+>
+> 🖥️ **You work on the production server via Putty (SSH).** All `php artisan ...` and `mysql ...`
+> commands below are run from the project root after logging in with Putty.
 
 ---
 
@@ -23,6 +26,12 @@ commands were built for. Option B is fine **if** you follow the table list and g
 > Do NOT import, dump, truncate or modify those tables. The admin "old students view - old"
 > and institute "old students view" tabs keep reading them exactly as they work today.
 
+**Academic 22-26 scope (this deploy):** new admin menu "Academics 22-26" (copy of academic old)
+with 9 submenus. Data comes from the **same 2 SQL files** already used by academic-old
+(`clg_department_old.sql` + `clg_skill_development.sql`), imported into 2 new tables
+(`clg_department_22_26`, `clg_skill_development_22_26`) via `php artisan academic:import-226`.
+The other 6 `_22_26` tables are UI-managed (no SQL file) — see §5 for the dump path.
+
 ---
 
 ## 1. What to push (code) — `git add + commit + push` on branch `old`
@@ -31,7 +40,7 @@ Run locally:
 
 ```bash
 git add -A
-git commit -m "Old student integration + marksheet flow fixes"
+git commit -m "Old student integration + marksheet flow fixes + academic 22-26"
 git push origin old
 ```
 
@@ -39,12 +48,12 @@ git push origin old
 
 | Area | Files |
 |---|---|
-| Import commands | `app/Console/Commands/ImportClgOldAdmissions.php`, `ImportClgOldMarksheets.php`, `ImportClgInstitutes.php`, `ImportClgCertificateImages.php`, `ImportClgAdmissionImages.php` |
-| Migrations | `2026_08_06_000001_create_institute_legacy_data_table.php`, `2026_08_06_000002_add_legacy_clg_admission_id_to_oldstudents_fromnew_institute_table.php`, `2026_08_06_000003_create_legacy_marksheet_data_table.php`, `2026_08_06_000004_add_row_key_to_legacy_marksheet_data_table.php` |
+| Import commands | `app/Console/Commands/ImportClgOldAdmissions.php`, `ImportClgOldMarksheets.php`, `ImportClgInstitutes.php`, `ImportClgCertificateImages.php`, `ImportClgAdmissionImages.php`, **`ImportAcademic226.php` (NEW — `academic:import-226`)** |
+| Migrations | `2026_08_06_000001_create_institute_legacy_data_table.php`, `2026_08_06_000002_add_legacy_clg_admission_id_to_oldstudents_fromnew_institute_table.php`, `2026_08_06_000003_create_legacy_marksheet_data_table.php`, `2026_08_06_000004_add_row_key_to_legacy_marksheet_data_table.php`, **`2026_08_10_170241_create_academic_226_tables.php` (NEW — creates all 8 `_22_26` tables)**, `2026_08_10_180000_add_new_fee_to_old_center_fees_22_26.php` (NEW — adds `new_fee` column to `old_center_fees_22_26`) |
 | Services | `app/Services/OldMarksheetNumberService.php` (new), `app/Services/ClgOldStudentViewService.php` |
-| Models | `app/Models/ClgOnlineVerification.php`, `InstituteLegacyData.php`, edits to `OldStudentfromInstituteNew.php` |
+| Models | `app/Models/ClgOnlineVerification.php`, `InstituteLegacyData.php`, edits to `OldStudentfromInstituteNew.php`, **`ClgDepartment226.php`, `ClgSkillDevelopment226.php`, `ClgSession226.php`, `ClgBatchSchedule226.php`, `ClgOccupied226.php`, `ClgExamHeld226.php`, `ClgSubject226.php`, `OldCenterFee226.php` (NEW — 22-26)** |
 | Controllers | `app/Http/Controllers/AdminController.php`, `InstituteController.php`, `Controller.php` |
-| Views/JS | `resources/views/admindashboard/*` (dashboard, admin-js, admin-navsubmenu, admin-old-marksheet-edit), `resources/views/institute/*` (dashboard, institute-js, old-marksheet-semester-view), `resources/views/components/*` (old-student-view, new-old-students-view, old-marksentry-certificategenerate), `routes/web.php` |
+| Views/JS | `resources/views/admindashboard/*` (dashboard, admin-js, admin-navsubmenu, admin-old-marksheet-edit), `resources/views/institute/*` (dashboard, institute-js, old-marksheet-semester-view), `resources/views/components/*` (old-student-view, new-old-students-view, old-marksentry-certificategenerate, **`academics-22-26-*.blade.php` (9 files) + `departments-226-view.blade.php` (NEW)**), `routes/web.php` |
 | Docs | `OLD_STUDENT_INTEGRATION.md`, `PRODUCTION_DEPLOYMENT.md` |
 
 > 💡 The 16 `.sql` data files in root are **untracked** (`git status` shows them as `??`) —
@@ -59,9 +68,9 @@ Upload these to the **same folder as `artisan`** (project root) on the server:
 
 ```
 clg_admission_old.sql              ← 34 legacy students (source)
-clg_department_old.sql             ← academic-old departments
+clg_department_old.sql             ← academic-old departments (ALSO feeds 22-26)
 clg_subject_old.sql                ← academic-old subjects
-clg_skill_development.sql          ← academic-old courses
+clg_skill_development.sql          ← academic-old courses (ALSO feeds 22-26)
 clg_old_marksheet_data_first.sql   ← marksheet headers 1st year
 clg_old_marksheet_detail_first.sql ← subject marks 1st year
 clg_old_marksheet_data_second.sql
@@ -99,7 +108,10 @@ composer install --no-dev --optimize-autoloader    # first deploy
 # 3) Verify .env database credentials point to the prod DB
 
 # 4) Run migrations (creates: institute_legacy_data, legacy_marksheet_data,
-#    adds legacy_clg_admission_id to oldstudents_fromnew_institute, adds row_key)
+#    adds legacy_clg_admission_id to oldstudents_fromnew_institute, adds row_key,
+#    and the 8 academic 22-26 tables: clg_department_22_26, clg_skill_development_22_26,
+#    session_22_26, batch_schedule_22_26, occupied_22_26, exam_held_22_26,
+#    old_center_fees_22_26, clg_subject_22_26)
 php artisan migrate --force
 
 # 5) Storage link (needed for student photos served from /storage/old_student/...)
@@ -112,7 +124,7 @@ php artisan view:clear
 ```
 
 **Expected after migrate:** `legacy_marksheet_data`, `institute_legacy_data` tables exist;
-`oldstudents_fromnew_institute.legacy_clg_admission_id` column exists.
+`oldstudents_fromnew_institute.legacy_clg_admission_id` column exists; all 8 `_22_26` tables exist.
 
 ---
 
@@ -170,7 +182,26 @@ php artisan clg:import-student-images             # reads student.zip → storag
 php artisan clg:import-institutes                 # needs clg_centerlist.sql in root
 ```
 
-### Step A6 — Verify (see §7)
+### Step A6 — Import Academic 22-26 data (departments + courses)
+
+> ⚠️ This command is **NOT idempotent** — if you re-run it, pass `--clean` first or it will
+> error on duplicate ids.
+
+```bash
+# Reads the 2 SQL files from the project root (clg_department_old.sql + clg_skill_development.sql)
+# → fills clg_department_22_26 (1 row) + clg_skill_development_22_26 (241 rows)
+php artisan academic:import-226
+```
+
+| Flag | Effect |
+|---|---|
+| *(none)* | Import departments + courses (explicit ids from the SQL) |
+| `--clean` | **Truncate `clg_department_22_26` + `clg_skill_development_22_26` first**, then re-import fresh |
+
+> The other 6 `_22_26` tables (session, batch, occupied, exam held, center fees, subjects) have
+> **no SQL file** — they are UI/DB-managed. If prod needs their data, use Option B (§5).
+
+### Step A7 — Verify (see §7)
 
 ---
 
@@ -206,6 +237,13 @@ DB::table('oldstudents_fromnew')->delete(); // admin-side dummy old students (em
 
 > ⚠️ Run this only on the **local test DB**. Expected after clean: **34 legacy students, 0 dummy**.
 
+**Academic 22-26 (Optional B1):** re-import the SQL-sourced tables fresh to wipe local test edits:
+```bash
+php artisan academic:import-226 --clean    # wipes + re-imports clg_department_22_26 + clg_skill_development_22_26
+```
+> The other 6 `_22_26` tables have no SQL source — if you added test rows to them locally,
+> delete them manually (tinker/phpMyAdmin) before dumping, or they will carry into prod.
+
 ### Step B2 — Verify local counts (§7) before dumping
 
 ### Step B3 — Dump the EXACT tables (NOT the whole DB!)
@@ -230,6 +268,22 @@ mysqldump -u root -p globalc \
   session_old batch_schedule_old occupied_old exam_held_old \
   > academic_old_ref_prod_upload.sql
 ```
+
+**Academic 22-26 tables** (all 8 — dump these if prod needs the UI-managed data too):
+```bash
+mysqldump -u root -p globalc \
+  clg_department_22_26 \
+  clg_skill_development_22_26 \
+  session_22_26 \
+  batch_schedule_22_26 \
+  occupied_22_26 \
+  exam_held_22_26 \
+  old_center_fees_22_26 \
+  clg_subject_22_26 \
+  > academic_226_prod_upload.sql
+```
+> If you only need the SQL-sourced data (dept + courses), just dump the first two tables — or
+> use Option A (`academic:import-226` on prod).
 
 **If you need the legacy institutes too** (SMEG EDULABS, code `RAHSC/KL/101`, id=4, plus ids 5–6):
 
@@ -270,6 +324,7 @@ SQL
 mysql -u USER -p DBNAME < academic_old_ref_prod_upload.sql      # exam_held_old etc. FIRST
 mysql -u USER -p DBNAME < institutes_prod_upload.sql            # add_institute BEFORE institute_legacy_data
 mysql -u USER -p DBNAME < old_student_prod_upload.sql           # students, semesters, subjects, archive
+mysql -u USER -p DBNAME < academic_226_prod_upload.sql          # 22-26 tables (if you created this dump)
 
 mysql -u USER -p DBNAME -e "SET FOREIGN_KEY_CHECKS=1;"
 ```
@@ -302,6 +357,14 @@ php artisan storage:link
 | `legacy_marksheet_data` | 368 | `clg:import-old-marksheets` (archive) | Command (§4.A3) or dump |
 | `add_institute` | 5 | existing + `clg:import-institutes` | Only the new rows (SMEG id=4 etc.) |
 | `institute_legacy_data` | 22 | `clg:import-institutes` | Dump or command (needs clg_centerlist.sql) |
+| `clg_department_22_26` | 1 | `clg_department_old.sql` | `academic:import-226` (§4.A6) or dump (§5.B3) |
+| `clg_skill_development_22_26` | 241 | `clg_skill_development.sql` | `academic:import-226` (§4.A6) or dump (§5.B3) |
+| `session_22_26` | UI-managed | admin panel (academics 22-26 → session) | **Dump from local** (no SQL file) |
+| `batch_schedule_22_26` | UI-managed | admin panel (batch schedule) | **Dump from local** (no SQL file) |
+| `occupied_22_26` | UI-managed | admin panel (occupied) | **Dump from local** (no SQL file) |
+| `exam_held_22_26` | UI-managed | admin panel (exam held) | **Dump from local** (no SQL file) |
+| `old_center_fees_22_26` | UI-managed | admin panel (add/view center fee) | **Dump from local** (no SQL file) |
+| `clg_subject_22_26` | UI-managed | (reserved — future syllabus view) | **Dump from local** (no SQL file) |
 | `clg_certificate` / `clg_online_verification` | 678 / 769 | **762-section — OUT OF SCOPE** | **Do NOT touch** |
 
 > After cleaning dummy rows locally the expected numbers are exactly:
@@ -323,6 +386,16 @@ echo 'source students: ' . DB::table('clg_admission_old')->count() . PHP_EOL;
 
 **Expected (prod, clean):** `34 / 58 / 310 / 368 / 43`.
 
+**Academic 22-26 counts:**
+```bash
+php artisan tinker --execute="
+echo '22-26 departments: ' . DB::table('clg_department_22_26')->count() . PHP_EOL;
+echo '22-26 courses: ' . DB::table('clg_skill_development_22_26')->count() . PHP_EOL;
+"
+```
+
+**Expected (Option A):** `1 / 241`.
+
 UI smoke tests:
 - **Admin → academic old → old student admission (approved):** 34 rows, all with **Legacy** badge.
 - **Admin → old marksheet approved:** 58 semester rows (1st + 2nd Year), each with Exam Held + View.
@@ -330,6 +403,11 @@ UI smoke tests:
 - **Institute login (SMEG EDULABS) → old student view (approved):** 34 students, no Certificate button.
 - **Institute → old marks entry / old result:** marksheets visible; Exam Held dropdown is filtered by course + year + session.
 - Photos: `yourdomain.com/storage/old_student/<filename>` loads (proves storage:link + image upload).
+- **Admin → Academics 22-26 → add department:** form works; list shows "Skill Development Courses".
+- **Admin → Academics 22-26 → view course:** 241 courses, paginated, search + dept filter work.
+- **Admin → Academics 22-26 → add course:** department dropdown populated; add succeeds.
+- **Admin → Academics 22-26 → session / batch / occupied / exam held / center fee:** each page loads and accepts entries (UI-managed tables).
+- **Academic Old menus still work** (same 2 SQL files are shared).
 
 ---
 
@@ -337,8 +415,9 @@ UI smoke tests:
 
 | Situation | Action |
 |---|---|
-| Command ran twice | No duplicates — all imports are idempotent |
+| Command ran twice | No duplicates — all `clg:` imports are idempotent. ⚠️ **`academic:import-226` is NOT** — re-run it with `--clean` |
 | Wrong data imported | `php artisan clg:import-old-admissions --clean` and `php artisan clg:import-old-marksheets --clean`, then re-import |
+| Wrong 22-26 data imported | `php artisan academic:import-226 --clean` (re-imports dept + courses fresh from SQL) |
 | Need to abort mid-test | Run §5 Step B1 cleanup; DB returns to pre-feature state (migrations stay) |
 | Prod issue after Option B dump | The 16 SQL files + `legacy_marksheet_data` are the insurance — data is recoverable |
 | Before any prod DB work | **Take a full prod DB backup first:** `mysqldump -u USER -p DBNAME > backup_before_oldstudent.sql` |
@@ -366,6 +445,14 @@ UI smoke tests:
    — drop those tables first if they already exist on prod.
 8. **After Option B, run `php artisan migrate --force` on prod** if migrations haven't run yet —
    the dump contains data, not schema.
+9. **`academic:import-226` reads the 2 SQL files from the project root — do NOT import them into
+   MySQL as tables.** (Unlike `clg_admission_old.sql`, these files are parsed by the command.)
+10. **`academic:import-226` is NOT idempotent.** Re-run with `--clean` or you'll get duplicate-key errors.
+11. **6 of the 8 `_22_26` tables have no SQL source** (session, batch, occupied, exam held, center
+    fees, subjects) — they only exist if created in the admin UI. Carry them via Option B dump if
+    prod needs them.
+12. **The same 2 SQL files also feed academic-old** (`clg_department_old`, `clg_skill_development`).
+    The 22-26 command only writes to `_22_26` tables, so academic-old is untouched.
 
 ---
 
@@ -374,9 +461,9 @@ UI smoke tests:
 | File(s) in root | Goes where | After a SUCCESSFUL import + verification (§7) you can… |
 |---|---|---|
 | `clg_admission_old.sql` | imported **into DB** (table `clg_admission_old`) | delete the file — table stays in DB |
-| `clg_department_old.sql` | imported **into DB** | delete the file |
+| `clg_department_old.sql` | imported **into DB** (academic-old) **AND read from root** by `academic:import-226` (22-26) | ⚠️ delete only **after** both imports verified; keep a backup copy |
 | `clg_subject_old.sql` | imported **into DB** | delete the file |
-| `clg_skill_development.sql` | imported **into DB** | delete the file |
+| `clg_skill_development.sql` | imported **into DB** (academic-old) **AND read from root** by `academic:import-226` (22-26) | ⚠️ delete only **after** both imports verified; keep a backup copy |
 | 12 marksheet files (`clg_old_marksheet_data_*` / `detail_*`) | read **from root** by `clg:import-old-marksheets` | ⚠️ **KEEP them** — the `--clean` re-import needs them. Keep a backup copy if you must delete from root |
 | `clg_centerlist.sql` (if restored) | read **from root** by `clg:import-institutes` | delete after institutes verified (data is in `add_institute` + `institute_legacy_data`) |
 | `student.zip` (686 MB) | read **from root** by `clg:import-student-images` | delete after photos verified (images are in `storage/app/public/old_student*`) |
@@ -384,4 +471,5 @@ UI smoke tests:
 **Rule of thumb:** once the data is safely in the DB and you see the correct counts (§7), the
 `.sql` files are no longer needed *in the project root* — but **keep the 12 marksheet files**
 (and ideally everything) in a **backup folder outside the repo** so a future `--clean` + re-import
-is always possible.
+is always possible. In particular `clg_department_old.sql` + `clg_skill_development.sql` are
+needed **from root** every time you re-run `academic:import-226 --clean` (and by academic-old).

@@ -179,6 +179,14 @@
 
 
 
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-admission-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-admisiion-view" type="button" role="tab" aria-controls="v-pills-students-226-admisiion-view" aria-selected="false">student 22-26 admission</button>
+
+
+
+                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-applications-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-applications-view" type="button" role="tab" aria-controls="v-pills-students-226-applications-view" aria-selected="false">student 22-26 applications</button>
+
+
+
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-marks-entry-table-view" type="button" role="tab" aria-controls="v-pills-old-students-marks-entry-table-view" aria-selected="false">old marks entry</button>
 
 
@@ -3164,6 +3172,30 @@
 
 
 
+                    <div class="tab-pane fade" id="v-pills-students-226-admisiion-view" role="tabpanel" aria-labelledby="v-pills-student-226-admission-tab" tabindex="0">
+
+
+
+                        @include('institute.student-226-admission')
+
+
+
+                    </div>
+
+
+
+                    <div class="tab-pane fade" id="v-pills-students-226-applications-view" role="tabpanel" aria-labelledby="v-pills-student-226-applications-tab" tabindex="0">
+
+
+
+                        @include('institute.student-226-applications')
+
+
+
+                    </div>
+
+
+
                     <div class="tab-pane fade" id="v-pills-old-students-marks-entry-table-view" role="tabpanel" aria-labelledby="v-pills-old-student-marks-entry-tab" tabindex="0">
 
 
@@ -5910,6 +5942,8 @@
         <x-institute-student-edit-modal :allDepartments="$allDepartments" :allSessions="$allSessions" />
         <x-institute-old-student-view-modal />
         <x-institute-old-student-edit-modal :allDepartments="$allDepartments" :allSessions="$allSessions" />
+        <x-institute-226-student-view-modal />
+        <x-institute-226-student-edit-modal :old-departments-226="$oldDepartments226" :old-sessions-226="$oldSessions226" />
 
 
 

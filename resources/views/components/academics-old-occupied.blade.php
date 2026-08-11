@@ -16,7 +16,7 @@
                     <label class="form-label fze main-font text-capitalize">department</label>
                     <select class="form-select shadow-none fze main-font" id="academics-old-occ-dept" name="department">
                         <option value="">Choose Department</option>
-                        @foreach(\App\Models\ClgDepartmentOld::where('deleted', 0)->where('status', 1)->get() as $dept)
+                        @foreach(\App\Models\ClgDepartmentOld::where('deleted', 0)->get() as $dept)
                         <option value="{{ $dept->department }}">{{ $dept->department }}</option>
                         @endforeach
                     </select>
@@ -63,7 +63,7 @@
                 <label class="form-label fze main-font text-capitalize">filter by department</label>
                 <select class="form-select shadow-none fze main-font" id="academics-old-occ-dept-filter">
                     <option value="">All Departments</option>
-                    @foreach(\App\Models\ClgDepartmentOld::where('deleted', 0)->where('status', 1)->get() as $dept)
+                    @foreach(\App\Models\ClgDepartmentOld::where('deleted', 0)->get() as $dept)
                     <option value="{{ $dept->department }}">{{ $dept->department }}</option>
                     @endforeach
                 </select>

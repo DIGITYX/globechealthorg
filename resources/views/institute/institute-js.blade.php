@@ -3028,4 +3028,494 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             });
             window.open('{{ route("institute-datesheet-pdf") }}?' + params, '_blank');
         });
+
+        // ═══════════════════════════════════════════════════════════════════
+        // STUDENT 22-26 (institute panel) — admission form + applications
+        // ═══════════════════════════════════════════════════════════════════
+
+        // Department → Course cascade (clg_skill_development_22_26)
+        $(document).on('change', '#s226-course-department', function() {
+            let val = $(this).val();
+            $('#s226-course').html('<option value="">Choose Course</option>');
+            $('#s226-months').html('<option value="">Choose Months</option>');
+            $('#s226-fee-preview').hide();
+            if (!val) return;
+            $.ajax({
+                url: "{{ route('institute-226-courses-fetch') }}",
+                method: 'GET',
+                data: { department: val },
+                success: function(response) {
+                    if (response.status == 200 && response.course && response.course.length) {
+                        $('#s226-course').html('<option value="">Choose Course</option>');
+                        $.each(response.course, function(index, value) {
+                            $('#s226-course').append(`
+                                    <option value="${value.course}" class="text-capitalize main-font fze">${value.course}</option>
+                                `);
+                        });
+                    } else {
+                        $('#s226-course').html('<option value="" class="text-capitalize main-font fze">No course found</option>');
+                    }
+                }
+            });
+        });
+
+        // Session → batch months cascade (batch_schedule_22_26)
+        function loadS226BatchMonths() {
+            var dept = $('#s226-course-department').val();
+            var course = $('#s226-course').val();
+            var session = $('#s226-session').val();
+            if (!dept || !course || !session) {
+                $('#s226-months').html('<option value="">Choose Months</option>');
+                return;
+            }
+            $.ajax({
+                url: "{{ route('institute-226-batch-months-fetch') }}",
+                method: 'GET',
+                data: { department: dept, course: course, session: session },
+                success: function(response) {
+                    if (response.status == 200 && response.month && response.month.length) {
+                        $('#s226-months').html('<option value="">Choose Months</option>');
+                        $.each(response.month, function(index, value) {
+                            $('#s226-months').append(`
+                                    <option value="${value}" class="text-capitalize main-font fze">${value}</option>
+                                `);
+                        });
+                    } else {
+                        $('#s226-months').html('<option value="" class="text-capitalize main-font fze">No batch found</option>');
+                    }
+                }
+            });
+        }
+
+        // Fee preview (center new/old fee from 22-26 course)
+        function fetchS226FeePreview() {
+            const course = $('#s226-course').val();
+            const session = $('#s226-session').val();
+            if (!course || !session) {
+                $('#s226-fee-preview').hide();
+                return;
+            }
+            $.get("{{ route('institute-resolve-226-fee') }}", { course: course, session: session }, function(res) {
+                if (res.status === 200) {
+                    const amount = '\u20B9' + parseFloat(res.fee).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    const alertClass = res.is_current_session ? 'alert-success' : 'alert-warning';
+                    $('#s226-fee-preview-amount').text(amount);
+                    $('#s226-fee-preview-label').text('— ' + res.fee_label);
+                    $('#s226-fee-preview-alert').removeClass('alert-success alert-warning alert-info').addClass(alertClass);
+                    $('#s226-fee-preview').show();
+                }
+            }).fail(function() {
+                $('#s226-fee-preview').hide();
+            });
+        }
+
+        $(document).on('change', '#s226-session', function() {
+            loadS226BatchMonths();
+            fetchS226FeePreview();
+        });
+        $(document).on('change', '#s226-course', function() {
+            loadS226BatchMonths();
+            fetchS226FeePreview();
+        });
+
+        // Submit 22-26 admission form
+        $(document).on('submit', '#student-226-admission', function(e) {
+            e.preventDefault();
+            let form = $(this);
+            $.ajax({
+                url: "{{ route('institute-226-student-admission') }}",
+                method: 'POST',
+                data: new FormData(this),
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.status == 200) {
+                        form.trigger('reset');
+                        $('#s226-fee-preview').hide();
+                        $('#s226-months').html('<option value="">Choose Months</option>');
+                        $('#s226-course').html('<option value="">Choose Department First</option>');
+                        form.find('.result-student-226-admission').html(`
+                            <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+                                ${response.message}
+                                <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        `);
+                    }
+                },
+                error: function(xhr) {
+                    let message = 'Something went wrong. Please try again.';
+                    if (xhr.status === 422) {
+                        const errors = (xhr.responseJSON && xhr.responseJSON.errors) ? xhr.responseJSON.errors : null;
+                        if (errors) {
+                            message = '<ul>';
+                            for (const key in errors) {
+                                if (errors.hasOwnProperty(key)) {
+                                    message += `<li>${errors[key][0]}</li>`;
+                                }
+                            }
+                            message += '</ul>';
+                        } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                            message = xhr.responseJSON.message;
+                        }
+                    } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                        message = xhr.responseJSON.message;
+                    }
+
+                    form.find('.result-student-226-admission').html(`
+                        <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                            ${message}
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                }
+            });
+        });
+
+        // ─── 22-26 Applications (pending / approved / rejected) ────────────
+        function renderInstituteS226Applications(status, students) {
+            var $tbody = $('#inst-s226-' + status + '-tbody');
+            if (!students.length) {
+                $tbody.html('<tr><td colspan="8" class="text-center fze text-muted py-3">No ' + status + ' applications.</td></tr>');
+                return;
+            }
+            var rows = '';
+            $.each(students, function(i, s) {
+                var _oldName = (s.old_name || '—');
+                if (s.legacy_clg_admission_id) {
+                    _oldName += ' <span class="badge bg-dark text-white fze ms-1" title="Imported old student">Old</span>';
+                }
+                var photoHtml = '';
+                if (s.old_profile_img) {
+                    photoHtml = '<img src="' + oldStuFileUrl(s.old_profile_img) + '" alt="Photo" class="border" style="width:50px;height:50px;object-fit:cover;" onerror="oldStuImgFallback(this, \'' + s.old_profile_img + '\')">';
+                } else {
+                    photoHtml = '<i class="bi bi-person-circle text-secondary" style="font-size:2.2rem;"></i>';
+                }
+
+                if (status === 'approved') {
+                    rows += '<tr>';
+                    rows += '<td class="fze text-center">' + (i + 1) + '</td>';
+                    rows += '<td class="fze text-center">' + photoHtml + '</td>';
+                    rows += '<td class="fze text-capitalize">' + _oldName + '</td>';
+                    rows += '<td class="fze text-capitalize">' + (s.old_fathername || '-') + '</td>';
+                    rows += '<td class="fze text-center">' + (s.old_dob || '-') + '</td>';
+                    rows += '<td class="fze">' + (s.enrollment_no || '-') + '</td>';
+                    rows += '<td class="fze text-capitalize">' + (s.old_course || '-') + '</td>';
+                    rows += '<td class="fze">' + (s.old_session || '-') + '</td>';
+                    rows += '<td class="fze">' + (s.old_months || '-') + '</td>';
+                    rows += '<td class="fze text-center">';
+                    rows += '<button class="btn btn-sm inst-s226-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
+                    rows += '</td>';
+                    rows += '</tr>';
+                } else {
+                    rows += '<tr>';
+                    rows += '<td class="fze">' + (i + 1) + '</td>';
+                    rows += '<td class="fze">' + (s.application_no || '-') + '</td>';
+                    rows += '<td class="fze text-capitalize">' + _oldName + '</td>';
+                    rows += '<td class="fze text-capitalize">' + (s.old_course || '-') + '</td>';
+                    rows += '<td class="fze">' + (s.old_session || '-') + '</td>';
+                    rows += '<td class="fze">' + (s.old_months || '-') + '</td>';
+                    if (status === 'rejected') {
+                        rows += '<td class="fze">' + (s.reject_reason || '-') + '</td>';
+                    } else {
+                        rows += '<td class="fze text-center">';
+                        rows += '<div class="d-flex justify-content-center align-items-center gap-1">';
+                        rows += '<button class="btn btn-sm inst-s226-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
+                        if (status === 'pending') {
+                            rows += '<button class="btn btn-sm btn-primary inst-s226-edit-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="Edit Application"><i class="bi bi-pencil-square"></i></button>';
+                        }
+                        rows += '</div>';
+                        rows += '</td>';
+                    }
+                    rows += '</tr>';
+                }
+            });
+            $tbody.html(rows);
+            paginateOldTables();
+        }
+
+        function loadInstituteS226StudentApplications() {
+            $.ajax({
+                url: "{{ route('institute-226-student-applications') }}",
+                method: 'GET',
+                dataType: 'json',
+                cache: false,
+                success: function(data) {
+                    let students = Array.isArray(data) ? data : [];
+                    let pending = students.filter(function(s) {
+                        return s.status === 'pending' || s.status === null || s.status === '';
+                    });
+                    let approved = students.filter(function(s) { return s.status === 'approved'; });
+                    let rejected = students.filter(function(s) {
+                        return s.status === 'rejected' || s.status === 'reject';
+                    });
+
+                    $('#inst-s226-pending-count').text(pending.length);
+                    $('#inst-s226-approved-count').text(approved.length);
+                    $('#inst-s226-rejected-count').text(rejected.length);
+
+                    renderInstituteS226Applications('pending', pending);
+                    renderInstituteS226Applications('approved', approved);
+                    renderInstituteS226Applications('rejected', rejected);
+                },
+                error: function() {
+                    $('#inst-s226-pending-count').text('0');
+                    $('#inst-s226-approved-count').text('0');
+                    $('#inst-s226-rejected-count').text('0');
+                    $('#inst-s226-pending-tbody').html('<tr><td colspan="7" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                    $('#inst-s226-approved-tbody').html('<tr><td colspan="10" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                    $('#inst-s226-rejected-tbody').html('<tr><td colspan="7" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                }
+            });
+        }
+
+        $('#v-pills-student-226-applications-tab').on('shown.bs.tab', function() {
+            loadInstituteS226StudentApplications();
+        });
+
+        // ─── View 22-26 Student Details Modal ─────────────────────────────
+        $(document).on('click', '.inst-s226-view-std-btn', function() {
+            var id = $(this).data('id');
+            $('#instS226StudentViewModal').modal('show');
+            $('#inst-s226-student-modal-body-content').hide();
+            $('#inst-s226-student-modal-loading').show();
+
+            $.get('{{ route("institute-226-student-details", "") }}/' + id, function(response) {
+                if (response.status === 200) {
+                    var s = response.student;
+                    var name = s.old_name || '—';
+
+                    if (s.old_profile_img) {
+                        var _pfImg = $('#inst-s226-view-std-profile-img');
+                        delete _pfImg[0].dataset.fb;
+                        _pfImg.attr('src', oldStuFileUrl(s.old_profile_img)).show();
+                        _pfImg.off('error').on('error', function() { oldStuImgFallback(this, s.old_profile_img); });
+                    } else {
+                        $('#inst-s226-view-std-profile-img').hide();
+                    }
+
+                    $('#inst-s226-view-std-name').text(name);
+                    $('#inst-s226-view-std-enrollment').text(s.enrollment_no || '—');
+                    $('#inst-s226-view-std-father').text(s.old_fathername || '—');
+                    $('#inst-s226-view-std-mother').text(s.old_mothername || '—');
+                    $('#inst-s226-view-std-dob').text(s.old_dob || '—');
+                    $('#inst-s226-view-std-mobile').text(s.old_mobile_number || '—');
+                    $('#inst-s226-view-std-email').text(s.old_email || '—');
+                    $('#inst-s226-view-std-app-no').text(s.application_no || '—');
+                    $('#inst-s226-view-std-dept').text(s.old_course_department || '—');
+                    $('#inst-s226-view-std-course').text(s.old_course || '—');
+                    $('#inst-s226-view-std-session').text(s.old_session || '—');
+                    $('#inst-s226-view-std-month').text(s.old_months || '—');
+                    $('#inst-s226-view-std-nationality').text(s.old_nationality || '—');
+                    $('#inst-s226-view-std-aadhaar').text(s.old_aadhaar_no || '—');
+                    $('#inst-s226-view-std-gender').text(s.old_gender || '—');
+                    $('#inst-s226-view-std-caste').text(s.old_caste || '—');
+                    $('#inst-s226-view-std-religion').text(s.old_religion || '—');
+                    $('#inst-s226-view-std-blood').text(s.old_blood_grp || '—');
+
+                    var addr = [s.old_village, s.old_post, s.old_city, s.old_district, s.old_state].filter(Boolean).join(', ');
+                    if (s.old_zip) addr += ' - ' + s.old_zip;
+                    $('#inst-s226-view-std-address').text(addr || '—');
+
+                    var status = s.status || 'pending';
+                    var badgeColor = status === 'approved' ? '#28a745' : (status === 'rejected' || status === 'reject' ? '#dc3545' : '#ffc107');
+                    var badgeText = status === 'approved' ? 'Approved' : (status === 'rejected' || status === 'reject' ? 'Rejected' : 'Pending');
+                    $('#inst-s226-view-std-status-badge').text(badgeText).css('background-color', badgeColor);
+                    $('#inst-s226-student-modal-subtitle').text('App #' + (s.application_no || '') + ' — ' + badgeText);
+
+                    if (s.old_profile_img) {
+                        $('#inst-s226-view-std-profile-link').attr('href', oldStuFileUrl(s.old_profile_img)).show();
+                        $('#inst-s226-view-std-no-profile-doc').hide();
+                    } else {
+                        $('#inst-s226-view-std-profile-link').hide();
+                        $('#inst-s226-view-std-no-profile-doc').show();
+                    }
+                    if (s.old_aadhaar_img) {
+                        $('#inst-s226-view-std-aadhaar-link').attr('href', oldStuFileUrl(s.old_aadhaar_img)).show();
+                        $('#inst-s226-view-std-no-aadhaar-doc').hide();
+                    } else {
+                        $('#inst-s226-view-std-aadhaar-link').hide();
+                        $('#inst-s226-view-std-no-aadhaar-doc').show();
+                    }
+
+                    // Academic details (Class 10 / 12 / Professional) — same as old student modal.
+                    // Docs are bare filenames in old_student/ (extracted from student.zip).
+                    function fmtS226Acad(v) { return (v === null || v === undefined || v === '') ? '—' : v; }
+                    function setS226AcademicDoc(linkSel, noSel, doc) {
+                        if (doc) { $(linkSel).attr('href', oldStuFileUrl(doc)).show(); $(noSel).hide(); }
+                        else { $(linkSel).hide(); $(noSel).show(); }
+                    }
+                    $('#inst-s226-view-std-ten-school').text(fmtS226Acad(s.old_class_tenschoolorinstitution));
+                    $('#inst-s226-view-std-ten-board').text(fmtS226Acad(s.old_class_tenboardorcouncil));
+                    $('#inst-s226-view-std-ten-fullmarks').text(fmtS226Acad(s.old_class_tenfullmarks));
+                    $('#inst-s226-view-std-ten-obtained').text(fmtS226Acad(s.old_class_tenmarksobtained));
+                    setS226AcademicDoc('#inst-s226-view-std-ten-doc-link', '#inst-s226-view-std-no-ten-doc', s.old_class_tensupporteddocument);
+                    $('#inst-s226-view-std-tw-school').text(fmtS226Acad(s.old_class_twschoolinstitution));
+                    $('#inst-s226-view-std-tw-board').text(fmtS226Acad(s.old_class_twboardorcouncil));
+                    $('#inst-s226-view-std-tw-fullmarks').text(fmtS226Acad(s.old_class_twfullmarks));
+                    $('#inst-s226-view-std-tw-obtained').text(fmtS226Acad(s.old_class_twmarksobtained));
+                    setS226AcademicDoc('#inst-s226-view-std-tw-doc-link', '#inst-s226-view-std-no-tw-doc', s.old_class_twsupporteddocument);
+                    $('#inst-s226-view-std-prof-institution').text(fmtS226Acad(s.old_class_professionalinstitution));
+                    $('#inst-s226-view-std-prof-board').text(fmtS226Acad(s.old_class_professionalboard));
+                    $('#inst-s226-view-std-prof-fullmarks').text(fmtS226Acad(s.old_class_professionalfullmarks));
+                    $('#inst-s226-view-std-prof-obtained').text(fmtS226Acad(s.old_class_professionalmarksobtained));
+                    setS226AcademicDoc('#inst-s226-view-std-prof-doc-link', '#inst-s226-view-std-no-prof-doc', s.old_class_professionalsupporteddocument);
+
+                    $('#inst-s226-student-modal-loading').hide();
+                    $('#inst-s226-student-modal-body-content').show();
+                } else {
+                    $('#inst-s226-student-modal-loading').hide();
+                    $('#inst-s226-student-modal-body-content').show();
+                }
+            }).fail(function() {
+                $('#inst-s226-student-modal-loading').html('<div class="alert alert-danger fze text-center m-4">Failed to load student details.</div>');
+            });
+        });
+
+        // ─── Edit 22-26 Application (Modal) ───────────────────────────────
+        function loadInstS226EditCourses(dept, selectedCourse, thenLoadMonths) {
+            if (!dept) {
+                $('#inst-s226-edit-course').html('<option value="">Select Department First</option>');
+                return;
+            }
+            $.ajax({
+                url: "{{ route('institute-226-courses-fetch') }}",
+                method: 'GET',
+                data: { department: dept },
+                success: function(response) {
+                    var $sel = $('#inst-s226-edit-course');
+                    $sel.empty().html('<option value="">Select Course</option>');
+                    if (response.status == 200 && response.course) {
+                        $.each(response.course, function(idx, val) {
+                            var selected = val.course === selectedCourse ? ' selected' : '';
+                            $sel.append('<option value="' + val.course + '"' + selected + '>' + val.course + '</option>');
+                        });
+                    }
+                    if (thenLoadMonths) thenLoadMonths();
+                }
+            });
+        }
+
+        function loadInstS226EditMonths() {
+            var dept = $('#inst-s226-edit-department').val();
+            var course = $('#inst-s226-edit-course').val();
+            var session = $('#inst-s226-edit-session').val();
+            if (!dept || !course || !session) {
+                $('#inst-s226-edit-batch').html('<option value="">Select Batch</option>');
+                return;
+            }
+            $.ajax({
+                url: "{{ route('institute-226-batch-months-fetch') }}",
+                method: 'GET',
+                data: { department: dept, course: course, session: session },
+                success: function(response) {
+                    var $sel = $('#inst-s226-edit-batch');
+                    $sel.empty().html('<option value="">Select Batch</option>');
+                    if (response.status == 200 && response.month) {
+                        $.each(response.month, function(idx, val) {
+                            $sel.append('<option value="' + val + '">' + val + '</option>');
+                        });
+                    }
+                }
+            });
+        }
+
+        $(document).on('change', '#inst-s226-edit-department', function() {
+            loadInstS226EditCourses($(this).val(), '');
+        });
+        $(document).on('change', '#inst-s226-edit-course', function() { loadInstS226EditMonths(); });
+        $(document).on('change', '#inst-s226-edit-session', function() { loadInstS226EditMonths(); });
+
+        $(document).on('click', '.inst-s226-edit-std-btn', function() {
+            var id = $(this).data('id');
+            if (!id) {
+                alert('Cannot edit: Student ID missing.');
+                return;
+            }
+            $('#instS226StudentEditModal').modal('show');
+            $('#inst-s226-edit-modal-body-content').hide();
+            $('#inst-s226-edit-modal-loading').show();
+            $('.edit-s226-student-result').html('');
+            $('#inst-s226-edit-student-submit-btn').prop('disabled', false)
+                .html('<i class="bi bi-check-lg me-1"></i> Save Changes');
+
+            $.get('{{ route("institute-226-student-details", "") }}/' + id, function(response) {
+                if (response.status === 200) {
+                    var s = response.student;
+                    $('#inst-s226-edit-student-id').val(s.id);
+                    $('#inst-s226-edit-name').val(s.old_name || '');
+                    $('#inst-s226-edit-fathername').val(s.old_fathername || '');
+                    $('#inst-s226-edit-mothername').val(s.old_mothername || '');
+                    $('#inst-s226-edit-mobile').val(s.old_mobile_number || '');
+                    $('#inst-s226-edit-email').val(s.old_email || '');
+                    $('#inst-s226-edit-aadhaar').val(s.old_aadhaar_no || '');
+                    $('#inst-s226-edit-dob').val(response.dob_raw || '');
+                    $('#inst-s226-edit-gender').val(s.old_gender || '');
+                    $('#inst-s226-edit-caste').val(s.old_caste || '');
+                    $('#inst-s226-edit-religion').val(s.old_religion || '');
+                    $('#inst-s226-edit-blood').val(s.old_blood_grp || '');
+
+                    var dept = s.old_course_department || '';
+                    $('#inst-s226-edit-department').val(dept);
+
+                    $('#inst-s226-edit-session').val(s.old_session || '');
+                    loadInstS226EditCourses(dept, s.old_course || '', function() { loadInstS226EditMonths(); });
+                    $('#inst-s226-edit-nationality').val(s.old_nationality || '');
+                    $('#inst-s226-edit-village').val(s.old_village || '');
+                    $('#inst-s226-edit-post').val(s.old_post || '');
+                    $('#inst-s226-edit-city').val(s.old_city || '');
+                    $('#inst-s226-edit-district').val(s.old_district || '');
+                    $('#inst-s226-edit-state').val(s.old_state || '');
+                    $('#inst-s226-edit-zip').val(s.old_zip || '');
+
+                    var status = s.status || 'pending';
+                    var badgeText = status === 'approved' ? 'Approved' : (status === 'rejected' || status === 'reject' ? 'Rejected' : 'Pending');
+                    $('#inst-s226-edit-modal-subtitle').text((s.old_name || '') + ' — App #' + (s.application_no || '') + ' (' + badgeText + ')');
+
+                    $('#inst-s226-edit-modal-loading').hide();
+                    $('#inst-s226-edit-modal-body-content').show();
+                } else {
+                    alert('Could not load student details.');
+                    $('#instS226StudentEditModal').modal('hide');
+                }
+            }).fail(function() {
+                alert('Failed to load student details.');
+                $('#instS226StudentEditModal').modal('hide');
+            });
+        });
+
+        // ─── Save edited 22-26 application ────────────────────────────────
+        $(document).on('submit', '#inst-s226-edit-student-form', function(e) {
+            e.preventDefault();
+            var btn = $('#inst-s226-edit-student-submit-btn');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Saving...');
+
+            $.ajax({
+                url: "{{ route('institute-update-226-student') }}",
+                method: 'POST',
+                data: $(this).serialize(),
+                success: function(response) {
+                    if (response.status === 200) {
+                        $('.edit-s226-student-result').html('<div class="alert alert-success alert-dismissible fade show fze" role="alert"><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        setTimeout(function() {
+                            $('#instS226StudentEditModal').modal('hide');
+                            loadInstituteS226StudentApplications();
+                        }, 1200);
+                    } else {
+                        $('.edit-s226-student-result').html('<div class="alert alert-danger alert-dismissible fade show fze" role="alert"><strong>' + (response.message || 'Update failed.') + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i> Save Changes');
+                    }
+                },
+                error: function(xhr) {
+                    var msg = 'Something went wrong. Please try again.';
+                    if (xhr.responseJSON && xhr.responseJSON.errors) {
+                        var errs = Object.values(xhr.responseJSON.errors).flat();
+                        msg = errs.join('<br>');
+                    } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                        msg = xhr.responseJSON.message;
+                    }
+                    $('.edit-s226-student-result').html('<div class="alert alert-danger alert-dismissible fade show fze" role="alert"><strong>' + msg + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                    btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i> Save Changes');
+                }
+            });
+        });
 </script>

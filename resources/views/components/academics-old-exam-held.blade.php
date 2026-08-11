@@ -22,7 +22,7 @@
                     </label>
                     <select id="academics-old-eh-dept" class="form-select shadow-none fze main-font" required>
                         <option value="">Choose Department</option>
-                        @foreach(\App\Models\ClgDepartmentOld::where('deleted', 0)->where('status', 1)->get() as $dept)
+                        @foreach(\App\Models\ClgDepartmentOld::where('deleted', 0)->get() as $dept)
                             <option value="{{ $dept->department }}" class="text-capitalize">{{ $dept->department }}</option>
                         @endforeach
                     </select>

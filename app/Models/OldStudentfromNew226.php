@@ -27,6 +27,30 @@ class OldStudentfromNew226 extends Model
         'bar_code', 'serial_no', 'application_no', 'password', 'enrollment_no', 'status', 'reject_reason',
     ];
 
+    public function marksheets226()
+    {
+        return $this->hasMany(OldMarksheetSubmit226::class, 'enrollment_no', 'enrollment_no');
+    }
+
+    public function semesterStatuses226()
+    {
+        return $this->hasMany(OldMarksheetSemester226::class, 'enrollment_no', 'enrollment_no');
+    }
+
+    /**
+     * True while the student still has a marksheet that needs work (see the
+     * same helper on OldStudentfromInstituteNew226 for the rationale).
+     */
+    public function hasPendingMarksheets226(): bool
+    {
+        $statuses = $this->semesterStatuses226;
+
+        if ($statuses->isEmpty()) {
+            return true;
+        }
+        return $statuses->contains(fn ($s) => $s->marksheet_status !== 'approved');
+    }
+
     public function institute()
     {
         return $this->belongsTo(AddInstitute::class, 'old_centre', 'institute_name');

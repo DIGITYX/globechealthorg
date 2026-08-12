@@ -11,9 +11,12 @@ use App\Models\InstituteStudentPersonalDetails;
 use App\Models\MarksheetSubmit;
 use App\Models\OldMarksheetSemester;
 use App\Models\OldMarksheetSubmit;
+use App\Models\OldMarksheetSemester226;
+use App\Models\OldMarksheetSubmit226;
 use App\Models\OldStudentfromInstituteNew;
 use App\Models\OldStudentfromInstituteNew226;
 use App\Models\ClgSubjectOld;
+use App\Models\ClgSubject226;
 use App\Models\ClgDepartment226;
 use App\Models\ClgSkillDevelopment226;
 use App\Models\ClgSession226;
@@ -32,6 +35,7 @@ use App\Models\Datesheet;
 use App\Models\InstituteWallet;
 use App\Services\ClgOldStudentViewService;
 use App\Services\OldMarksheetNumberService;
+use App\Services\OldMarksheetNumberService226;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\WalletTransaction;
 use App\Models\WalletCreditRequest;
@@ -117,7 +121,33 @@ class InstituteController extends Controller
         // Student 22-26 module: departments & sessions come from the academic 22-26 module
         $oldDepartments226 = ClgDepartment226::where('is_visible', 1)->where('deleted', 0)->orderBy('department')->get();
         $oldSessions226 = ClgSession226::where('status', 'active')->orderBy('session_name')->get();
-        $student226Students = OldStudentfromInstituteNew226::where('old_centre', $currentInstitute->institute_name)->get();
+        $student226Students = OldStudentfromInstituteNew226::where('old_centre', $currentInstitute->institute_name)
+            ->with('semesterStatuses226')
+            ->get();
+
+        // 22-26 marks entry list: approved students who still have at least one
+        // non-approved semester marksheet (same rule as the old-student module).
+        $latestActivity226 = function ($s) {
+            $latest = $s->semesterStatuses226->max(fn ($sem) => max(
+                (int) (strtotime((string) $sem->submitted_at) ?: 0),
+                (int) (strtotime((string) $sem->updated_at) ?: 0)
+            ));
+            if ($latest) {
+                return $latest;
+            }
+            return $s->created_at ? (int) strtotime($s->created_at) : 0;
+        };
+
+        $student226MarksEntryStudents = $student226Students
+            ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets226())
+            ->sortByDesc($latestActivity226)
+            ->values();
+
+        // 22-26 result list: all approved 22-26 students (including fully-approved ones)
+        $student226ResultStudents = $student226Students
+            ->filter(fn ($s) => $s->status === 'approved')
+            ->sortByDesc($latestActivity226)
+            ->values();
 
         // Departments actually present in this institute's old-student records
         // (used to populate the old approved/rejected filter dropdowns)
@@ -208,6 +238,7 @@ class InstituteController extends Controller
             'newoldStudents', 'oldMarksEntryStudents', 'oldResultStudents', 'allSessions', 'oldInstituteDepartments',
             'oldDepartments', 'oldSessions',
             'oldDepartments226', 'oldSessions226', 'student226Students',
+            'student226MarksEntryStudents', 'student226ResultStudents',
             'renewalDaysRemaining', 'isExpired',
             'pendingMarksheetWarnings', 'instituteAffiliations',
             'clgStudentCount'
@@ -2308,6 +2339,177 @@ class InstituteController extends Controller
     public function GetOldSemesterStatuses($enrollmentno)
     {
         $statuses = OldMarksheetSemester::where('enrollment_no', $enrollmentno)
+            ->get(['syllabus_year', 'marksheet_status', 'submitted_at', 'approved_at', 'rejected_at', 'rejected_reason', 'exam_held_date', 'date_of_issue']);
+        return response()->json(['status' => 200, 'semesters' => $statuses]);
+    }
+
+    // ═══════════════════════════════════════════════════════════════════
+    // STUDENT 22-26 MARKSHEET (mirror of the old-student marksheet module)
+    // ═══════════════════════════════════════════════════════════════════
+
+    /**
+     * Show 22-26 semester marksheet for institute panel
+     */
+    public function View226SemesterMarksheet($enrollmentno, $syllabus_year)
+    {
+        $studentsprofile = OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentno)->firstOrFail();
+        $students        = $studentsprofile->marksheets226->where('syllabus_year', $syllabus_year);
+        $courseName      = $studentsprofile->old_course;
+        $student         = $students->first();
+        $semSem          = OldMarksheetSemester226::where('enrollment_no', $enrollmentno)
+            ->where('syllabus_year', $syllabus_year)->first();
+        $sign            = AddSign::first();
+        return view('institute.226-marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'courseName', 'sign', 'syllabus_year', 'semSem'));
+    }
+
+    /**
+     * Institute edit page for a 22-26 student's marksheet (semester-based, same
+     * pattern as the old-student edit page but against the 22-26 tables).
+     */
+    public function EditInstitute226Marksheet(string $enrollmentno)
+    {
+        $data = OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentno)->first();
+        if (!$data) { abort(404, 'Student not found.'); }
+        $previousResult = $data->marksheets226;
+
+        // Load subjects from ClgSubject226 (22-26 syllabus)
+        $courses = ClgSubject226::where('deleted', 0)
+            ->where('courseName', $data->old_course)
+            ->when($data->old_course_department, function ($q, $dept) {
+                return $q->where('department', $dept);
+            })
+            ->orderByRaw('FIELD(term, "First Year", "Second Year", "Third Year", "First Semester", "Second Semester", "Third Semester", "Fourth Semester", "Fifth Semester", "Sixth Semester")')
+            ->orderBy('id')
+            ->get()
+            ->groupBy('term');
+
+        $semesterStatuses = OldMarksheetSemester226::where('enrollment_no', $enrollmentno)
+            ->get()->keyBy('syllabus_year');
+        return view('institute.226-marksheet-edit-page', compact('data', 'courses', 'previousResult', 'semesterStatuses'));
+    }
+
+    /**
+     * AJAX: Save 22-26 semester marks (mirror of SaveOldSemesterMarks)
+     */
+    public function Save226SemesterMarks(Request $request)
+    {
+        $enrollmentNo = $request->input('enrollment_no');
+        $syllabusYear = $request->input('syllabus_year');
+
+        $semSem = OldMarksheetSemester226::firstOrNew([
+            'enrollment_no' => $enrollmentNo,
+            'syllabus_year' => $syllabusYear,
+        ]);
+        if ($semSem->marksheet_status === 'approved') {
+            return response()->json(['status' => 400, 'message' => 'Cannot edit — semester marksheet is already approved.'], 400);
+        }
+        if ($semSem->marksheet_status === 'submitted') {
+            return response()->json(['status' => 400, 'message' => 'Cannot edit — semester is awaiting admin review.'], 400);
+        }
+
+        $studentName  = $request->input('student_name');
+        $fatherName   = $request->input('father_name');
+        $courseName   = $request->input('course_name');
+        $subjects     = $request->input('subjects', []);
+        $theoryMax    = $request->input('theory_max_marks', []);
+        $practicalMax = $request->input('practical_max_marks', []);
+        $theoryMarks  = $request->input('theory_marks', []);
+        $practicalMks = $request->input('practical_marks', []);
+        $totalMarks   = $request->input('total_marks', []);
+        $results      = $request->input('result', []);
+        $grades       = $request->input('grade', []);
+        $gradePoints  = $request->input('grade_point', []);
+
+        // One serial + one barcode per semester marksheet, shared by every subject row
+        [$serialNo, $barCode] = app(OldMarksheetNumberService226::class)->resolve($enrollmentNo, $syllabusYear);
+
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            if (empty($theoryMarks[$idx]) && empty($practicalMks[$idx]) && empty($totalMarks[$idx])) continue;
+
+            OldMarksheetSubmit226::updateOrCreate(
+                [
+                    'enrollment_no' => $enrollmentNo,
+                    'syllabus_year' => $syllabusYear,
+                    'subject_name'  => $subject,
+                ],
+                [
+                    'student_name'        => $studentName,
+                    'father_name'         => $fatherName,
+                    'course_name'         => $courseName,
+                    'theory_max_marks'    => $theoryMax[$idx] ?? null,
+                    'practical_max_marks' => $practicalMax[$idx] ?? null,
+                    'theory_marks'        => $theoryMarks[$idx] ?? null,
+                    'practical_marks'     => $practicalMks[$idx] ?? null,
+                    'total_marks'         => $totalMarks[$idx] ?? null,
+                    'result'              => $results[$idx] ?? null,
+                    'grade'               => $grades[$idx] ?? null,
+                    'grade_point'         => $gradePoints[$idx] ?? null,
+                    'serial_no'           => $serialNo,
+                    'bar_code'            => $barCode,
+                ]
+            );
+        }
+
+        $semSem->semester_label = $syllabusYear;
+        $semSem->marksheet_status = 'saved';
+        $semSem->rejected_reason = null;
+        $semSem->save();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Semester marks saved successfully!',
+            'semester_status' => 'saved',
+        ]);
+    }
+
+    /**
+     * AJAX: Submit 22-26 semester for admin approval
+     */
+    public function Submit226SemesterForApproval(Request $request)
+    {
+        $enrollmentNo = $request->input('enrollment_no');
+        $syllabusYear = $request->input('syllabus_year');
+
+        $semSem = OldMarksheetSemester226::where('enrollment_no', $enrollmentNo)
+            ->where('syllabus_year', $syllabusYear)
+            ->first();
+
+        if (!$semSem) {
+            return response()->json(['status' => 400, 'message' => 'No marks saved for this semester. Please save marks first.'], 400);
+        }
+
+        if ($semSem->marksheet_status === 'submitted') {
+            return response()->json(['status' => 400, 'message' => 'Already submitted for admin review.'], 400);
+        }
+        if ($semSem->marksheet_status === 'approved') {
+            return response()->json(['status' => 400, 'message' => 'Already approved.'], 400);
+        }
+
+        $marksCount = OldMarksheetSubmit226::where('enrollment_no', $enrollmentNo)
+            ->where('syllabus_year', $syllabusYear)
+            ->count();
+        if ($marksCount === 0) {
+            return response()->json(['status' => 400, 'message' => 'No marks found for this semester.'], 400);
+        }
+
+        $semSem->marksheet_status = 'submitted';
+        $semSem->submitted_at = now();
+        $semSem->save();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Semester submitted for admin approval successfully!',
+            'semester_status' => 'submitted',
+        ]);
+    }
+
+    /**
+     * Get 22-26 semester statuses for a student (JSON)
+     */
+    public function Get226SemesterStatuses($enrollmentno)
+    {
+        $statuses = OldMarksheetSemester226::where('enrollment_no', $enrollmentno)
             ->get(['syllabus_year', 'marksheet_status', 'submitted_at', 'approved_at', 'rejected_at', 'rejected_reason', 'exam_held_date', 'date_of_issue']);
         return response()->json(['status' => 200, 'semesters' => $statuses]);
     }

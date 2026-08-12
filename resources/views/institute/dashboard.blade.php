@@ -189,6 +189,8 @@
                         <div class="collapse" id="sidebar-group-226">
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-admission-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-admisiion-view" type="button" role="tab" aria-controls="v-pills-students-226-admisiion-view" aria-selected="false">admission form</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-applications-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-applications-view" type="button" role="tab" aria-controls="v-pills-students-226-applications-view" aria-selected="false">application status</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-marks-entry-view" type="button" role="tab" aria-controls="v-pills-students-226-marks-entry-view" aria-selected="false">marks entry</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-result-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-result-view" type="button" role="tab" aria-controls="v-pills-students-226-result-view" aria-selected="false">results</button>
                         </div>
                     </div>
 
@@ -3159,6 +3161,30 @@
 
 
                         @include('institute.student-226-applications')
+
+
+
+                    </div>
+
+
+
+                    <div class="tab-pane fade" id="v-pills-students-226-marks-entry-view" role="tabpanel" aria-labelledby="v-pills-student-226-marks-entry-tab" tabindex="0">
+
+
+
+                        @include('institute.student-226-marks-entry')
+
+
+
+                    </div>
+
+
+
+                    <div class="tab-pane fade" id="v-pills-students-226-result-view" role="tabpanel" aria-labelledby="v-pills-student-226-result-tab" tabindex="0">
+
+
+
+                        @include('institute.student-226-result')
 
 
 

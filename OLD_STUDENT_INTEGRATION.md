@@ -282,6 +282,48 @@ composer dump-autoload -o
 
 ---
 
+---
+
+## 9b. Student 22-26 marksheets (the `clg_new_marksheet_*` files)
+
+The **22-26 batch** gets the same marksheet machinery as the old-student module, but
+kept in separate tables (like the 22-26 admission tables):
+
+| Table | Role |
+|---|---|
+| `old_marksheet_semesters_22_26` | One row per 22-26 student + year, `marksheet_status` (pending/saved/submitted/approved/rejected) |
+| `old_marksheet_submits_22_26` | One row per subject (theory/practical marks, max marks, result, grade) |
+| `legacy_marksheet_data_22_26` | Raw JSON archive of every imported row (insurance, keyed per row) |
+
+Source files (project root): `clg_new_marksheet.sql` (student header — name/father/course
+per enrolment) + `clg_new_marksheet_data_first…sixth.sql` + `clg_new_marksheet_detail_first…sixth.sql`.
+The master `clg_new_marksheet_data.sql` / `clg_new_marksheet_detail.sql` files are empty
+(structure only) and are not imported. Only 1st–4th year contain data.
+
+### `php artisan clg:import-new-marksheets`
+
+Parses the 12 year-wise SQL files (+ the header file) into `old_marksheet_semesters_22_26`,
+`old_marksheet_submits_22_26` and the `legacy_marksheet_data_22_26` archive — all imported
+semesters are marked **approved**. Student names come from `oldstudents_fromnew_institute_22_26`
+by enrollment no (falling back to the `clg_new_marksheet` header rows).
+
+| Flag | Effect |
+|---|---|
+| *(none)* | Import (idempotent — re-running never duplicates) |
+| `--dry-run` | Show counts without writing |
+| `--clean` | Delete the imported 22-26 legacy marksheet rows + archive, then re-import fresh |
+
+Verified local result (2026-08-12): **1367 approved semesters, 8440 subject rows,
+9815 archived rows** (1st–4th year; 5th/6th files are empty). 45 marksheet-only
+enrollments have no student record (harmless, same as the old import).
+
+Institute flow: `Old Student 22-26` group → **marks entry** (students with pending
+semesters) / **results** (approved semester marksheets). Admin flow: `Student 22-26`
+→ **marksheet pending / marksheet approved** with approve/reject + auto-approve marks
+entry, mirroring the old-student module end to end.
+
+---
+
 ## 9. Rollback / safety
 
 | Situation | Action |

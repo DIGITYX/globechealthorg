@@ -102,6 +102,9 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-admission-pending"><i class="bi bi-hourglass-split me-2"></i>admission pending</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-admission-approved"><i class="bi bi-check-circle me-2"></i>admission approved</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-admission-rejected"><i class="bi bi-x-circle me-2"></i>admission rejected</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-226-marksentry"><i class="bi bi-file-invoice me-2"></i>admin marks entry</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-marksheet-pending"><i class="bi bi-hourglass-split me-2"></i>marksheet pending</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-marksheet-approved"><i class="bi bi-check-circle me-2"></i>marksheet approved</li>
         </ul>
     </div>
 

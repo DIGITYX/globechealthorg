@@ -610,6 +610,16 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("admin/old-marksheet/semester/reject", "RejectOldSemester")->name("admin-old-marksheet-semester-reject");
         Route::get("admin/old-marksheet/semester/view/{semesterId}", "ViewOldSemesterMarksheet")->name("admin-old-marksheet-semester-view");
         Route::get("admin/old-marksheet/semester/download/{semesterId}", "DownloadOldSemesterMarksheetPdf")->name("admin-old-marksheet-download-pdf");
+        Route::get("admin/student-226-marksheet/edit/{enrollmentno}", "Admin226MarksheetEdit")->name("admin-226-marksheet-edit");
+        Route::post("admin/student-226-marksheet/semester/ajax-save", "Admin226MarksheetSemesterSave")->name("admin-226-marksheet-semester-save");
+        Route::get("admin/student-226-marksheet/pending", "Fetch226PendingMarksheets")->name("admin-226-marksheet-pending");
+        Route::get("admin/student-226-marksheet/approved", "Fetch226ApprovedMarksheets")->name("admin-226-marksheet-approved");
+        Route::get("admin/student-226-marksheet/approved/months", "Fetch226ApprovedMarksheetMonths")->name("admin-226-marksheet-approved-months");
+        Route::get("admin/student-226-marksheet/exam-held-options/{semesterId}", "Fetch226ExamHeldForSemester")->name("admin-226-marksheet-exam-held-options");
+        Route::post("admin/student-226-marksheet/semester/approve", "Approve226Semester")->name("admin-226-marksheet-semester-approve");
+        Route::post("admin/student-226-marksheet/semester/reject", "Reject226Semester")->name("admin-226-marksheet-semester-reject");
+        Route::get("admin/student-226-marksheet/semester/view/{semesterId}", "View226SemesterMarksheet")->name("admin-226-marksheet-semester-view");
+        Route::get("admin/student-226-marksheet/semester/download/{semesterId}", "Download226SemesterMarksheetPdf")->name("admin-226-marksheet-download-pdf");
 
         // Admit Cards
         Route::get("admin/admit-cards", "FetchAdmitCards")->name("admin-admit-cards");
@@ -885,6 +895,26 @@ Route::middleware("auth:center")->group(function () {
                 "institute/old-marksheet/semester-status/{enrollmentno}",
                 "GetOldSemesterStatuses",
             )->name("institute-old-marksheet-semester-status");
+            Route::get(
+                "226-marksheet-institute/{enrollmentno}/semester/{syllabus_year}",
+                "View226SemesterMarksheet",
+            )->name("226-marksheet-show-institute-semester");
+            Route::get(
+                "edit-institute-226-marksheet/{enrollmentno}",
+                "EditInstitute226Marksheet",
+            )->name("institute-226-marksheet-edit");
+            Route::post(
+                "institute/226-marksheet/semester/save",
+                "Save226SemesterMarks",
+            )->name("institute-226-marksheet-semester-save");
+            Route::post(
+                "institute/226-marksheet/semester/submit",
+                "Submit226SemesterForApproval",
+            )->name("institute-226-marksheet-semester-submit");
+            Route::get(
+                "institute/226-marksheet/semester-status/{enrollmentno}",
+                "Get226SemesterStatuses",
+            )->name("institute-226-marksheet-semester-status");
 
             Route::get("institute/passout", "InstitutePassoutIndex");
             Route::get("institute/passout/check/{enrollmentNo}", "InstituteEligibilityCheck");

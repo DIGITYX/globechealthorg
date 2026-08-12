@@ -29,6 +29,34 @@ class OldStudentfromInstituteNew226 extends Model
         'legacy_clg_admission_id',
     ];
 
+    public function marksheets226()
+    {
+        return $this->hasMany(OldMarksheetSubmit226::class, 'enrollment_no', 'enrollment_no');
+    }
+
+    public function semesterStatuses226()
+    {
+        return $this->hasMany(OldMarksheetSemester226::class, 'enrollment_no', 'enrollment_no');
+    }
+
+    /**
+     * True while the student still has a marksheet that needs work. The 22-26
+     * syllabus (clg_subject_22_26) is not reliably populated for every course,
+     * so this is status-based: pending when there is no approved semester yet or
+     * any semester is pending/saved/submitted/rejected. Imported 22-26 legacy
+     * students (all semesters approved) land in the result list, new admissions
+     * land in the marks-entry list.
+     */
+    public function hasPendingMarksheets226(): bool
+    {
+        $statuses = $this->semesterStatuses226;
+
+        if ($statuses->isEmpty()) {
+            return true;
+        }
+        return $statuses->contains(fn ($s) => $s->marksheet_status !== 'approved');
+    }
+
     public function institute()
     {
         return $this->belongsTo(AddInstitute::class, 'old_centre', 'institute_name');

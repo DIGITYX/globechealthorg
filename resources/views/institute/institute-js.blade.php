@@ -141,7 +141,7 @@
             });
         }
         $(document).ready(paginateOldTables);
-        $(document).on('click', '#v-pills-old-result-tab, #v-pills-old-student-marks-entry-tab, #v-pills-old-student-admission-tab, #v-pills-old-students-clg-tab, #v-pills-old-marksheet-review-tab', function() {
+        $(document).on('click', '#v-pills-old-result-tab, #v-pills-old-student-marks-entry-tab, #v-pills-old-student-admission-tab, #v-pills-old-students-clg-tab, #v-pills-old-marksheet-review-tab, #v-pills-student-226-marks-entry-tab, #v-pills-student-226-result-tab', function() {
             setTimeout(paginateOldTables, 100);
         });
 

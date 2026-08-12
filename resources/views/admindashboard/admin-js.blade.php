@@ -849,6 +849,18 @@
             {
                 nav: '.nav-student-226-admission-rejected',
                 view: '.nav-student-226-admission-rejected-view'
+            },
+            {
+                nav: '.nav-admin-226-marksentry',
+                view: '.nav-admin-226-marksentry-view'
+            },
+            {
+                nav: '.nav-student-226-marksheet-pending',
+                view: '.nav-student-226-marksheet-pending-view'
+            },
+            {
+                nav: '.nav-student-226-marksheet-approved',
+                view: '.nav-student-226-marksheet-approved-view'
             }];
         navItems.forEach(item => {
             Viewdashboarddata(item.nav, item.view);
@@ -3925,7 +3937,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             });
         }
         $(document).ready(paginateOldTables);
-        $(document).on('click', '.nav-old-students, .nav-admin-old-marksentry, .nav-institute-old-student, .nav-institute-old-student-all-download, .nav-institute-old-student-date-entry, .nav-old-student-marksheet-pending, .nav-old-student-marksheet-approved', paginateOldTables);
+        $(document).on('click', '.nav-old-students, .nav-admin-old-marksentry, .nav-institute-old-student, .nav-institute-old-student-all-download, .nav-institute-old-student-date-entry, .nav-old-student-marksheet-pending, .nav-old-student-marksheet-approved, .nav-admin-226-marksentry, .nav-student-226-marksheet-pending, .nav-student-226-marksheet-approved', paginateOldTables);
 
         window.loadOldInstPending = function() {
             const institute = $('#old-inst-pending-filter').val();
@@ -6948,6 +6960,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
         initDataTableOnShow('.nav-admin-marksentry', '.admin-application-table');
         initDataTableOnShow('.nav-admin-old-marksentry', '.old-admin-application-table');
+        initDataTableOnShow('.nav-admin-226-marksentry', '.old-admin-application-table');
         initDataTableOnShow('.nav-admin-all-download', '.admin-download-table');
         initDataTableOnShow('.nav-institute-add', '.institute-table');
         initDataTableOnShow('.nav-institute-view', '.institute-view-table');
@@ -10940,7 +10953,9 @@ function dsFormatDisplay(dateStr) {
 
         const url = context === 'old'
             ? '{{ route("admin-old-marksheet-semester-approve") }}'
-            : '{{ route("admin-marksheet-semester-approve") }}';
+            : (context === '226'
+                ? '{{ route("admin-226-marksheet-semester-approve") }}'
+                : '{{ route("admin-marksheet-semester-approve") }}');
 
         $.ajax({
             url: url,
@@ -10951,11 +10966,13 @@ function dsFormatDisplay(dateStr) {
                 if (response.status === 200) {
                     toastr.success(response.message, 'Success');
                     bootstrap.Modal.getInstance(document.getElementById('approveSemesterModal')).hide();
-                    // Reload both new and old tables
+                    // Reload new, old and 22-26 tables
                     loadMarksheetPendingTable();
                     loadMarksheetApprovedTable();
                     loadOldMarksheetPendingTable();
                     loadOldMarksheetApprovedTable();
+                    load226MarksheetPendingTable();
+                    load226MarksheetApprovedTable();
                 } else {
                     $('#approve-semester-modal-msg').html('<div class="alert alert-danger fze">' + response.message + '</div>');
                 }
@@ -10984,7 +11001,9 @@ function dsFormatDisplay(dateStr) {
 
         const url = context === 'old'
             ? '{{ route("admin-old-marksheet-semester-reject") }}'
-            : '{{ route("admin-marksheet-semester-reject") }}';
+            : (context === '226'
+                ? '{{ route("admin-226-marksheet-semester-reject") }}'
+                : '{{ route("admin-marksheet-semester-reject") }}');
 
         $.ajax({
             url: url,
@@ -10997,6 +11016,7 @@ function dsFormatDisplay(dateStr) {
                     bootstrap.Modal.getInstance(document.getElementById('rejectSemesterModal')).hide();
                     loadMarksheetPendingTable();
                     loadOldMarksheetPendingTable();
+                    load226MarksheetPendingTable();
                 } else {
                     $('.reject-semester-modal-result').html('<div class="alert alert-danger fze">' + response.message + '</div>');
                 }
@@ -15254,6 +15274,188 @@ function dsFormatDisplay(dateStr) {
         $('#reject-semester-reason').val('');
         $('.reject-semester-modal-result').html('');
         $('#confirm-reject-sem-btn').data('context', 'old');
+        new bootstrap.Modal(document.getElementById('rejectSemesterModal')).show();
+    });
+
+    // ========== STUDENT 22-26 MARKSHEET PENDING/APPROVED ==========
+
+    // Load 22-26 marksheet pending table
+    function load226MarksheetPendingTable() {
+        const institute = $('#stu226-marksheet-pending-institute-filter').val();
+        const search = $('#stu226-marksheet-pending-search-input').val();
+
+        $.ajax({
+            url: '{{ route("admin-226-marksheet-pending") }}',
+            type: 'GET',
+            data: { institute: institute, search: search },
+            success: function(response) {
+                if (response.status === 200 && response.students && response.students.length > 0) {
+                    let html = '';
+                    response.students.forEach(function(stu, index) {
+                        const fullName = (stu.old_name || '-');
+                        html += '<tr>';
+                        html += '<td class="text-center fze">' + (index + 1) + '</td>';
+                        html += '<td class="fze">' + stu.enrollment_no + '</td>';
+                        html += '<td class="fze">' + fullName + '</td>';
+                        html += '<td class="fze">' + (stu.old_centre || '-') + '</td>';
+                        html += '<td class="fze">' + (stu.old_course || '-') + '</td>';
+                        html += '<td>';
+                        html += '<div class="d-flex flex-column align-items-center gap-1" style="min-width:240px;">';
+                        stu.semesters.forEach(function(sem) {
+                            const subAt = sem.submitted_at ? new Date(sem.submitted_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+                            html += '<div class="d-flex justify-content-center align-items-center gap-1 flex-wrap">';
+                            html += '<span class="badge bg-info text-dark fze" title="Semester">' + sem.syllabus_year + '</span>';
+                            html += '<a href="{{ url("admin/student-226-marksheet/semester/view") }}/' + sem.semester_id + '" target="_blank" class="btn btn-sm btn-info fze" title="View ' + sem.syllabus_year + ' marksheet | Submitted: ' + subAt + '"><i class="bi bi-eye"></i></a>';
+                            html += '<button class="btn btn-sm btn-success fze approve-226-sem-btn" data-semester-id="' + sem.semester_id + '" title="Approve ' + sem.syllabus_year + '"><i class="bi bi-check-circle me-1"></i>Approve</button>';
+                            html += '<button class="btn btn-sm btn-danger fze reject-226-sem-btn" data-semester-id="' + sem.semester_id + '" title="Reject ' + sem.syllabus_year + '"><i class="bi bi-x-circle me-1"></i>Reject</button>';
+                            html += '</div>';
+                        });
+                        html += '</div>';
+                        html += '</td></tr>';
+                    });
+                    $('#stu226-marksheet-pending-tbody').html(html);
+                    $('#stu226-marksheet-pending-empty').hide();
+                    paginateOldTables();
+                } else {
+                    $('#stu226-marksheet-pending-tbody').html('');
+                    $('#stu226-marksheet-pending-empty').show();
+                    paginateOldTables();
+                }
+            }
+        });
+    }
+
+    // Load 22-26 marksheet approved table
+    function load226MarksheetApprovedTable() {
+        const institute = $('#stu226-marksheet-approved-institute-filter').val();
+        const search = $('#stu226-marksheet-approved-search-input').val();
+        const month = $('#stu226-marksheet-approved-month-filter').val();
+
+        $.ajax({
+            url: '{{ route("admin-226-marksheet-approved") }}',
+            type: 'GET',
+            data: { institute: institute, search: search, month: month },
+            success: function(response) {
+                if (response.status === 200 && response.students && response.students.length > 0) {
+                    let html = '';
+                    response.students.forEach(function(stu, index) {
+                        const fullName = (stu.old_name || '-');
+                        html += '<tr>';
+                        html += '<td class="text-center fze">' + (index + 1) + '</td>';
+                        html += '<td class="fze">' + stu.enrollment_no + '</td>';
+                        html += '<td class="fze">' + fullName + '</td>';
+                        html += '<td class="fze">' + (stu.old_centre || '-') + '</td>';
+                        html += '<td class="fze">' + (stu.old_course || '-') + '</td>';
+                        html += '<td class="text-center">';
+                        html += '<div class="d-flex justify-content-center gap-3 flex-wrap">';
+                        stu.semesters.forEach(function(sem) {
+                            const tip = 'Statement of Marks — ' + sem.syllabus_year
+                                + (sem.exam_held_date ? ' | Exam: ' + sem.exam_held_date : '')
+                                + (sem.date_of_issue ? ' | Issue: ' + sem.date_of_issue : '');
+                            html += '<div class="d-flex flex-column align-items-center gap-1">';
+                            html += '<span class="badge bg-success fze" title="' + tip + '">' + sem.syllabus_year
+                                + (sem.exam_held_date ? ' — Exam: ' + sem.exam_held_date : '') + '</span>';
+                            html += '<a href="{{ url("admin/student-226-marksheet/semester/view") }}/' + sem.semester_id + '" target="_blank" class="btn btn-sm btn-success shadow-none fze" title="' + tip + '"><i class="bi bi-file-text me-1"></i> View Result</a>';
+                            html += '</div>';
+                        });
+                        html += '</div>';
+                        html += '</td></tr>';
+                    });
+                    $('#stu226-marksheet-approved-tbody').html(html);
+                    $('#stu226-marksheet-approved-empty').hide();
+                    paginateOldTables();
+                } else {
+                    $('#stu226-marksheet-approved-tbody').html('');
+                    $('#stu226-marksheet-approved-empty').show();
+                    paginateOldTables();
+                }
+            }
+        });
+    }
+
+    // Load 22-26 marksheet approved months
+    function load226MarksheetApprovedMonths() {
+        $.get('{{ route("admin-226-marksheet-approved-months") }}', function(resp) {
+            if (resp.status === 200 && resp.months) {
+                const $sel = $('#stu226-marksheet-approved-month-filter');
+                const currentVal = $sel.val();
+                $sel.find('option[value!=""][value!="all"]').remove();
+                resp.months.forEach(function(m) {
+                    $sel.append('<option value="' + m.value + '">' + m.label + '</option>');
+                });
+                $sel.val(currentVal);
+            }
+        });
+    }
+
+    // Nav click: 22-26 marksheet pending
+    $(document).on('click', '.nav-student-226-marksheet-pending', function() {
+        load226MarksheetPendingTable();
+    });
+
+    // Nav click: 22-26 marksheet approved
+    $(document).on('click', '.nav-student-226-marksheet-approved', function() {
+        load226MarksheetApprovedMonths();
+        load226MarksheetApprovedTable();
+    });
+
+    // Filter handlers for 22-26 marksheet pending
+    $(document).on('change keyup', '#stu226-marksheet-pending-institute-filter, #stu226-marksheet-pending-search-input', function() {
+        load226MarksheetPendingTable();
+    });
+
+    // Filter handlers for 22-26 marksheet approved
+    $(document).on('change keyup', '#stu226-marksheet-approved-institute-filter, #stu226-marksheet-approved-search-input, #stu226-marksheet-approved-month-filter', function() {
+        load226MarksheetApprovedTable();
+    });
+
+    // 22-26 approve semester — open exam held selection modal (reuse same modal)
+    $(document).on('click', '.approve-226-sem-btn', function() {
+        const semesterId = $(this).data('semester-id');
+        $('#approve-semester-id').val(semesterId);
+        $('#approve-exam-held-select').html('<option value="">Loading exam held records...</option>');
+        $('#approve-semester-modal-msg').html('');
+        $('#approve-confirm-btn').prop('disabled', true);
+
+        $.ajax({
+            url: '{{ url("admin/student-226-marksheet/exam-held-options") }}/' + semesterId,
+            type: 'GET',
+            success: function(response) {
+                var records = response.exam_held_options || response.records || [];
+                if (response.status === 200 && records.length > 0) {
+                    let opts = '<option value="">-- Select Exam Held --</option>';
+                    records.forEach(function(r) {
+                        opts += '<option value="' + r.id + '">';
+                        opts += 'Exam: ' + r.exam_held;
+                        if (r.date_of_publication) opts += ' | Pub: ' + r.date_of_publication;
+                        if (r.date_of_issue) opts += ' | Issue: ' + r.date_of_issue;
+                        opts += '</option>';
+                    });
+                    $('#approve-exam-held-select').html(opts);
+                    $('#approve-confirm-btn').prop('disabled', false);
+                } else {
+                    $('#approve-exam-held-select').html('<option value="">No Exam Held records found. Create one in Academics > Exam Held (22-26) first.</option>');
+                    $('#approve-confirm-btn').prop('disabled', true);
+                }
+            },
+            error: function() {
+                $('#approve-exam-held-select').html('<option value="">Error loading exam held records.</option>');
+                $('#approve-semester-modal-msg').html('<div class="alert alert-danger fze">Failed to load exam held records.</div>');
+            }
+        });
+
+        // Store context for approve confirmation
+        $('#approve-confirm-btn').data('context', '226');
+        new bootstrap.Modal(document.getElementById('approveSemesterModal')).show();
+    });
+
+    // 22-26 reject semester button
+    $(document).on('click', '.reject-226-sem-btn', function() {
+        const semesterId = $(this).data('semester-id');
+        $('#reject-semester-id').val(semesterId);
+        $('#reject-semester-reason').val('');
+        $('.reject-semester-modal-result').html('');
+        $('#confirm-reject-sem-btn').data('context', '226');
         new bootstrap.Modal(document.getElementById('rejectSemesterModal')).show();
     });
 

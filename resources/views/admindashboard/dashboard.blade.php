@@ -2608,6 +2608,104 @@
                                         </div>
                                     </div>
 
+                                    {{-- 22-26 Admin Marks Entry (auto-approve) --}}
+                                    <x-admin-226-marks-entry :newold-students="$admin226MarksEntryStudents" />
+
+                                    {{-- 22-26 Marksheet Pending Review (per-semester) --}}
+                                    <div class="nav-student-226-marksheet-pending-view">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-hourglass-split me-2"></i>22-26 Marksheet Pending Review</h5>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">filter by institute</label>
+                                                    <select class="form-select shadow-none fze main-font" id="stu226-marksheet-pending-institute-filter">
+                                                        <option value="">-- All Institutes --</option>
+                                                        @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">search by enrollment/name</label>
+                                                    <input type="text" class="form-control shadow-none fze main-font" id="stu226-marksheet-pending-search-input" placeholder="Enter enrollment no or name...">
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped table-hover mb-0 old-admin-application-table" id="stu226-marksheet-pending-table">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action (per semester)</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="stu226-marksheet-pending-tbody"></tbody>
+                                                </table>
+                                            </div>
+                                            <div id="stu226-marksheet-pending-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                <i class="bi bi-info-circle me-2"></i>No 22-26 marksheets pending review.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- 22-26 Marksheet Approved (per-semester) --}}
+                                    <div class="nav-student-226-marksheet-approved-view">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-check-circle me-2"></i>22-26 Marksheet Approved</h5>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-3">
+                                                    <label class="form-label fze main-font text-capitalize">filter by month</label>
+                                                    <select class="form-select shadow-none fze main-font" id="stu226-marksheet-approved-month-filter">
+                                                        <option value="">-- Current Month --</option>
+                                                        <option value="all">-- All Months --</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label class="form-label fze main-font text-capitalize">filter by institute</label>
+                                                    <select class="form-select shadow-none fze main-font" id="stu226-marksheet-approved-institute-filter">
+                                                        <option value="">-- All Institutes --</option>
+                                                        @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">search by enrollment/name</label>
+                                                    <input type="text" class="form-control shadow-none fze main-font" id="stu226-marksheet-approved-search-input" placeholder="Enter enrollment no or name...">
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped table-hover mb-0 old-admin-application-table" id="stu226-marksheet-approved-table">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action (per semester)</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="stu226-marksheet-approved-tbody"></tbody>
+                                                </table>
+                                            </div>
+                                            <div id="stu226-marksheet-approved-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                <i class="bi bi-info-circle me-2"></i>No approved 22-26 marksheets yet.
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     {{-- Old Student Certificate (all course marksheets approved by admin) --}}
                                     <div class="nav-old-student-certificate-view">
                                         <div class="container-fluid">

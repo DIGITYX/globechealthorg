@@ -141,91 +141,61 @@
 
                 <div class="nav flex-column nav-pills px-4" id="v-pills-tab" role="tablist" aria-orientation="vertical" data-expired="{{ $isExpired ? 'true' : 'false' }}">
 
+                    <button class="nav-link font-500 active text-capitalize main-font fze" id="v-pills-dashboard-tab" data-bs-toggle="pill" data-bs-target="#v-pills-dashboard" type="button" role="tab" aria-controls="v-pills-dashboard" aria-selected="true"><i class="bi bi-speedometer2 me-1"></i>dashboard</button>
 
+                    {{-- NEW STUDENT GROUP --}}
+                    <div class="sidebar-group mt-2">
+                        <button class="btn btn-link text-decoration-none w-100 text-start sidebar-group-header p-0 border-0 shadow-none d-flex justify-content-between align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-group-new" aria-expanded="false">
+                            <span class="font-500 text-uppercase main-font fze"><i class="bi bi-mortarboard me-1"></i>New Student</span>
+                            <i class="bi bi-chevron-down group-chevron fze"></i>
+                        </button>
+                        <div class="collapse" id="sidebar-group-new">
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students" type="button" role="tab" aria-controls="v-pills-new-students" aria-selected="false">admission form</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-applications-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-applications" type="button" role="tab" aria-controls="v-pills-student-applications" aria-selected="false">application status</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students-marks-entry-view" type="button" role="tab" aria-controls="v-pills-new-students-marks-entry-view" aria-selected="false">marks entry</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-download-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students-download-view" type="button" role="tab" aria-controls="v-pills-new-students-download-view" aria-selected="false">results</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-marksheet-review-tab" data-bs-toggle="pill" data-bs-target="#v-pills-marksheet-review" type="button" role="tab" aria-controls="v-pills-marksheet-review" aria-selected="false">rejected marksheet</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-institute-syllabus-tab" data-bs-toggle="pill" data-bs-target="#v-pills-institute-syllabus-view" type="button" role="tab" aria-controls="v-pills-institute-syllabus-view" aria-selected="false"><i class="bi bi-journal-text me-1"></i>syllabus</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-institute-datesheet-tab" data-bs-toggle="pill" data-bs-target="#v-pills-institute-datesheet-view" type="button" role="tab" aria-controls="v-pills-institute-datesheet-view" aria-selected="false"><i class="bi bi-calendar2-week me-1"></i>datesheet</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-admit-card-tab" data-bs-toggle="pill" data-bs-target="#v-pills-admit-card-view" type="button" role="tab" aria-controls="v-pills-admit-card-view" aria-selected="false"><i class="bi bi-person-vcard me-1"></i>admit card</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-id-card-tab" data-bs-toggle="pill" data-bs-target="#v-pills-id-card-view" type="button" role="tab" aria-controls="v-pills-id-card-view" aria-selected="false"><i class="bi bi-person-badge me-1"></i>id card</button>
+                        </div>
+                    </div>
 
-                    <button class="nav-link font-500 active text-capitalize main-font fze" id="v-pills-dashboard-tab" data-bs-toggle="pill" data-bs-target="#v-pills-dashboard" type="button" role="tab" aria-controls="v-pills-dashboard" aria-selected="true">dashboard</button>
+                    {{-- OLD STUDENT GROUP --}}
+                    <div class="sidebar-group mt-2">
+                        <button class="btn btn-link text-decoration-none w-100 text-start sidebar-group-header p-0 border-0 shadow-none d-flex justify-content-between align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-group-old" aria-expanded="false">
+                            <span class="font-500 text-uppercase main-font fze"><i class="bi bi-clock-history me-1"></i>Old Student</span>
+                            <i class="bi bi-chevron-down group-chevron fze"></i>
+                        </button>
+                        <div class="collapse" id="sidebar-group-old">
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-site-old-student-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-site-old-students-view" type="button" role="tab" aria-controls="v-pills-old-site-old-students-view" aria-selected="false">application status</button>
+                            @if($clgStudentCount > 0)
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-students-clg-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-clg-view" type="button" role="tab" aria-controls="v-pills-old-students-clg-view" aria-selected="false">old students view</button>
+                            @endif
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-admission-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-admisiion-view" type="button" role="tab" aria-controls="v-pills-old-students-admisiion-view" aria-selected="false">admission form</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-marks-entry-table-view" type="button" role="tab" aria-controls="v-pills-old-students-marks-entry-table-view" aria-selected="false">marks entry</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-marksheet-review-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-marksheet-review-view" type="button" role="tab" aria-controls="v-pills-old-marksheet-review-view" aria-selected="false">rejected marksheet</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-result-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-result-view" type="button" role="tab" aria-controls="v-pills-old-result-view" aria-selected="false">results</button>
+                        </div>
+                    </div>
 
+                    {{-- OLD STUDENT 22-26 GROUP --}}
+                    <div class="sidebar-group mt-2">
+                        <button class="btn btn-link text-decoration-none w-100 text-start sidebar-group-header p-0 border-0 shadow-none d-flex justify-content-between align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-group-226" aria-expanded="false">
+                            <span class="font-500 text-uppercase main-font fze"><i class="bi bi-calendar4-range me-1"></i>Old Student 22-26</span>
+                            <i class="bi bi-chevron-down group-chevron fze"></i>
+                        </button>
+                        <div class="collapse" id="sidebar-group-226">
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-admission-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-admisiion-view" type="button" role="tab" aria-controls="v-pills-students-226-admisiion-view" aria-selected="false">admission form</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-applications-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-applications-view" type="button" role="tab" aria-controls="v-pills-students-226-applications-view" aria-selected="false">application status</button>
+                        </div>
+                    </div>
 
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students" type="button" role="tab" aria-controls="v-pills-new-students" aria-selected="false">new student admission</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-applications-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-applications" type="button" role="tab" aria-controls="v-pills-student-applications" aria-selected="false">student applications</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students-marks-entry-view" type="button" role="tab" aria-controls="v-pills-new-students-marks-entry-view" aria-selected="false">marks entry</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-marksheet-review-tab" data-bs-toggle="pill" data-bs-target="#v-pills-marksheet-review" type="button" role="tab" aria-controls="v-pills-marksheet-review" aria-selected="false">marksheet review</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-download-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students-download-view" type="button" role="tab" aria-controls="v-pills-new-students-download-view" aria-selected="false">Result</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-site-old-student-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-site-old-students-view" type="button" role="tab" aria-controls="v-pills-old-site-old-students-view" aria-selected="false">old site old student view</button>
-
-                    @if($clgStudentCount > 0)
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-students-clg-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-clg-view" type="button" role="tab" aria-controls="v-pills-old-students-clg-view" aria-selected="false">old students view</button>
-                    @endif
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-admission-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-admisiion-view" type="button" role="tab" aria-controls="v-pills-old-students-admisiion-view" aria-selected="false">old students admission</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-admission-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-admisiion-view" type="button" role="tab" aria-controls="v-pills-students-226-admisiion-view" aria-selected="false">student 22-26 admission</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-applications-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-applications-view" type="button" role="tab" aria-controls="v-pills-students-226-applications-view" aria-selected="false">student 22-26 applications</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-marks-entry-table-view" type="button" role="tab" aria-controls="v-pills-old-students-marks-entry-table-view" aria-selected="false">old marks entry</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-marksheet-review-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-marksheet-review-view" type="button" role="tab" aria-controls="v-pills-old-marksheet-review-view" aria-selected="false">old marksheet review</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-result-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-result-view" type="button" role="tab" aria-controls="v-pills-old-result-view" aria-selected="false">old result</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-passout-students-tab" data-bs-toggle="pill" data-bs-target="#v-pills-passout-students-view" type="button" role="tab" aria-controls="v-pills-passout-students-view" aria-selected="false">passout students</button>
-
-
-
+                    <button class="nav-link font-500 text-capitalize main-font fze mt-2" id="v-pills-passout-students-tab" data-bs-toggle="pill" data-bs-target="#v-pills-passout-students-view" type="button" role="tab" aria-controls="v-pills-passout-students-view" aria-selected="false">passout students</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-wallet-tab" data-bs-toggle="pill" data-bs-target="#v-pills-wallet-view" type="button" role="tab" aria-controls="v-pills-wallet-view" aria-selected="false">wallet</button>
-
-
-
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-renewal-tab" data-bs-toggle="pill" data-bs-target="#v-pills-renewal-view" type="button" role="tab" aria-controls="v-pills-renewal-view" aria-selected="false"><i class="bi bi-arrow-repeat me-1"></i>renewal</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-institute-syllabus-tab" data-bs-toggle="pill" data-bs-target="#v-pills-institute-syllabus-view" type="button" role="tab" aria-controls="v-pills-institute-syllabus-view" aria-selected="false"><i class="bi bi-journal-text me-1"></i>syllabus</button>
-
-
-
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-center-fee-tab" data-bs-toggle="pill" data-bs-target="#v-pills-center-fee-view" type="button" role="tab" aria-controls="v-pills-center-fee-view" aria-selected="false"><i class="bi bi-currency-rupee me-1"></i>center fee</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-institute-datesheet-tab" data-bs-toggle="pill" data-bs-target="#v-pills-institute-datesheet-view" type="button" role="tab" aria-controls="v-pills-institute-datesheet-view" aria-selected="false"><i class="bi bi-calendar2-week me-1"></i>datesheet</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-admit-card-tab" data-bs-toggle="pill" data-bs-target="#v-pills-admit-card-view" type="button" role="tab" aria-controls="v-pills-admit-card-view" aria-selected="false"><i class="bi bi-person-vcard me-1"></i>admit card</button>
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-id-card-tab" data-bs-toggle="pill" data-bs-target="#v-pills-id-card-view" type="button" role="tab" aria-controls="v-pills-id-card-view" aria-selected="false"><i class="bi bi-person-badge me-1"></i>id card</button>
-
                     <button class="nav-link d-none" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile-view" type="button" role="tab" aria-controls="v-pills-profile-view"></button>
 
 
@@ -6157,16 +6127,61 @@
 
     <style>
 
-
-
         .nav .active {
-
-
-
             background-color: #FFCBC8 !important;
+            color: #7a0202 !important;
+        }
 
+        /* Sidebar pills — theme colors, no Bootstrap blue */
+        #v-pills-tab.nav-pills .nav-link {
+            color: #7a0202;
+            background-color: transparent !important;
+            border-radius: 6px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        #v-pills-tab.nav-pills .nav-link:hover {
+            background-color: #FFF9F9 !important;
+            color: #7a0202 !important;
+        }
+        #v-pills-tab.nav-pills .nav-link.active {
+            background-color: #ffcbc8 !important;
+            color: #7a0202 !important;
+        }
 
-
+        .sidebar-group-header {
+            color: #7a0202 !important;
+            letter-spacing: 0.04em;
+            font-size: 0.78rem;
+            border-bottom: 1px solid #f0c9c7 !important;
+            padding-bottom: 6px !important;
+            margin-bottom: 4px !important;
+            border-radius: 0 !important;
+            transition: color 0.2s ease;
+        }
+        .sidebar-group-header:hover {
+            color: #a51212 !important;
+        }
+        .sidebar-group-header .group-chevron {
+            transition: transform 0.25s ease;
+            font-size: 0.7rem;
+        }
+        .sidebar-group-header[aria-expanded="false"] .group-chevron {
+            transform: rotate(-90deg);
+        }
+        .sidebar-group .collapse.show {
+            transition: all 0.2s ease;
+        }
+        /* Gap between each submenu item inside a group */
+        .sidebar-group .collapse .nav-link {
+            margin-bottom: 4px;
+        }
+        .sidebar-group .collapse .nav-link:last-child {
+            margin-bottom: 0;
+        }
+        /* More air between the groups */
+        .sidebar-group {
+            margin-top: 1.25rem !important;
         }
 
 
@@ -6196,6 +6211,18 @@
 
 
         .nav-pills[data-expired="true"] .nav-link:not(#v-pills-dashboard-tab):not(#v-pills-wallet-tab):not(#v-pills-renewal-tab) {
+
+
+
+            display: none !important;
+
+
+
+        }
+
+
+
+        .nav-pills[data-expired="true"] .sidebar-group {
 
 
 

@@ -116,8 +116,8 @@
                                 <label class="form-label fze main-font text-capitalize">department</label>
                                 <select class="form-select shadow-none fze main-font" id="inst-old-edit-department" name="old-course-department">
                                     <option value="">Select Department</option>
-                                    @forelse($allDepartments as $dept)
-                                    <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+                                    @forelse($oldDepartments as $dept)
+                                    <option value="{{ $dept->department }}">{{ $dept->department }}</option>
                                     @empty
                                     @endforelse
                                 </select>
@@ -132,7 +132,7 @@
                                 <label class="form-label fze main-font text-capitalize">session</label>
                                 <select class="form-select shadow-none fze main-font" id="inst-old-edit-session" name="old-session">
                                     <option value="">Select Session</option>
-                                    @forelse($allSessions as $sess)
+                                    @forelse($oldSessions as $sess)
                                     <option value="{{ $sess->session_name }}">{{ $sess->session_name }}</option>
                                     @empty
                                     @endforelse
@@ -167,6 +167,72 @@
                                 </select>
                             </div>
                         </div>
+
+                        <h6 class="fze main-font fw-bold mb-3 text-capitalize" style="color:#0d6efd;"><i class="bi bi-mortarboard me-2"></i>academic details</h6>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 10th school/institution</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-old-edit-ten-school" name="old-class-tenschoolorinstitution">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 10th board/council</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-old-edit-ten-board" name="old-class-tenboardorcouncil">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 10th full marks</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-old-edit-ten-fullmarks" name="old-class-tenfullmarks">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 10th marks obtained</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-old-edit-ten-obtained" name="old-class-tenmarksobtained">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 12th school/institution</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-old-edit-tw-school" name="old-class-twschoolinstitution">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 12th board/council</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-old-edit-tw-board" name="old-class-twboardorcouncil">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 12th full marks</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-old-edit-tw-fullmarks" name="old-class-twfullmarks">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 12th marks obtained</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-old-edit-tw-obtained" name="old-class-twmarksobtained">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">graduation/professional institution</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-old-edit-prof-institution" name="old-class-professionalinstitution">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">university/board/council</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-old-edit-prof-board" name="old-class-professionalboard">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">full marks</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-old-edit-prof-fullmarks" name="old-class-professionalfullmarks">
+                            </div>                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">marks obtained</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-old-edit-prof-obtained" name="old-class-professionalmarksobtained">
+                            </div>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label fze main-font text-capitalize">class 10th supported document</label>
+                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none fze main-font" id="inst-old-edit-ten-doc" name="old-class-tensupporteddocument">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fze main-font text-capitalize">class 12th supported document</label>
+                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none fze main-font" id="inst-old-edit-tw-doc" name="old-class-twsupporteddocument">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fze main-font text-capitalize">graduation/professional supported document</label>
+                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none fze main-font" id="inst-old-edit-prof-doc" name="old-class-professionalsupporteddocument">
+                            </div>
+                        </div>
+
 
                         <h6 class="fze main-font fw-bold mb-3 text-capitalize" style="color:#F59B29;"><i class="bi bi-geo-alt me-2"></i>address details</h6>
                         <div class="row g-3 mb-3">

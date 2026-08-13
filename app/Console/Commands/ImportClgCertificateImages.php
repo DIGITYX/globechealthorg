@@ -6,6 +6,7 @@ use App\Models\ClgAdmissionOld;
 use App\Models\ClgCertificate;
 use App\Models\ClgOnlineVerification;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use ZipArchive;
 
@@ -91,6 +92,15 @@ class ImportClgCertificateImages extends Command
             ->pluck('profile_image')
             ->toArray();
         $totalMatched += $this->extractFromZip($zip, $targetDir, 'clg_admission_old (profile_image)', $admissionProfileImgCol);
+
+        // ── Process clg_marksheet table (profile_image — old-view marksheet photos) ──
+        $marksheetProfileImages = DB::table('clg_marksheet')
+            ->whereNotNull('profile_image')
+            ->where('profile_image', '!=', '')
+            ->pluck('profile_image')
+            ->unique()
+            ->toArray();
+        $totalMatched += $this->extractFromZip($zip, $targetDir, 'clg_marksheet (profile_image)', $marksheetProfileImages);
 
         // ── Also sync to public/storage/old_student/ (Windows/XAMPP: public disk root) ──
         $publicStorage = public_path('storage/old_student');

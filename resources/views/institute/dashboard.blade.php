@@ -3287,7 +3287,7 @@
                                                 <th scope="col" class="text-capitalize fze main-font text-center">semester marksheets</th>
                                             </tr>
                                         </thead>
-                                        <tbody>
+                                        <tbody id="inst-old-result-tbody">
                                             @forelse($oldResultStudents as $oldStu)
                                             @php
                                                 $semStatuses = $oldStu->semesterStatuses;
@@ -5937,7 +5937,7 @@
         <x-institute-student-view-modal />
         <x-institute-student-edit-modal :allDepartments="$allDepartments" :allSessions="$allSessions" />
         <x-institute-old-student-view-modal />
-        <x-institute-old-student-edit-modal :allDepartments="$allDepartments" :allSessions="$allSessions" />
+        <x-institute-old-student-edit-modal :oldDepartments="$oldDepartments" :oldSessions="$oldSessions" />
         <x-institute-226-student-view-modal />
         <x-institute-226-student-edit-modal :old-departments-226="$oldDepartments226" :old-sessions-226="$oldSessions226" />
 

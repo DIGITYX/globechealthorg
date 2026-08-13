@@ -156,6 +156,72 @@
                             </div>
                         </div>
 
+                        <h6 class="fze main-font fw-bold mb-3 text-capitalize" style="color:#0d6efd;"><i class="bi bi-mortarboard me-2"></i>academic details</h6>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 10th school/institution</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-s226-edit-ten-school" name="s226-class-tenschoolorinstitution">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 10th board/council</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-s226-edit-ten-board" name="s226-class-tenboardorcouncil">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 10th full marks</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-s226-edit-ten-fullmarks" name="s226-class-tenfullmarks">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 10th marks obtained</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-s226-edit-ten-obtained" name="s226-class-tenmarksobtained">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 12th school/institution</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-s226-edit-tw-school" name="s226-class-twschoolinstitution">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 12th board/council</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-s226-edit-tw-board" name="s226-class-twboardorcouncil">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 12th full marks</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-s226-edit-tw-fullmarks" name="s226-class-twfullmarks">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">class 12th marks obtained</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-s226-edit-tw-obtained" name="s226-class-twmarksobtained">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">graduation/professional institution</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-s226-edit-prof-institution" name="s226-class-professionalinstitution">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">university/board/council</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-s226-edit-prof-board" name="s226-class-professionalboard">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">full marks</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-s226-edit-prof-fullmarks" name="s226-class-professionalfullmarks">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fze main-font text-capitalize">marks obtained</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="inst-s226-edit-prof-obtained" name="s226-class-professionalmarksobtained">
+                            </div>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label fze main-font text-capitalize">class 10th supported document</label>
+                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none fze main-font" id="inst-s226-edit-ten-doc" name="s226-class-tensupporteddocument">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fze main-font text-capitalize">class 12th supported document</label>
+                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none fze main-font" id="inst-s226-edit-tw-doc" name="s226-class-twsupporteddocument">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fze main-font text-capitalize">graduation/professional supported document</label>
+                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none fze main-font" id="inst-s226-edit-prof-doc" name="s226-class-professionalsupporteddocument">
+                            </div>
+                        </div>
+
                         <h6 class="fze main-font fw-bold mb-3 text-capitalize" style="color:#F59B29;"><i class="bi bi-geo-alt me-2"></i>address details</h6>
                         <div class="row g-3 mb-3">
                             <div class="col-md-3">

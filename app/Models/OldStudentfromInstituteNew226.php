@@ -40,6 +40,35 @@ class OldStudentfromInstituteNew226 extends Model
     }
 
     /**
+     * Expected semester terms for this student's course, taken from the 22-26
+     * syllabus (clg_subject_22_26.term). Matches the terms used by the marksheet
+     * edit pages, so "all year marksheets approved" means every expected term
+     * has an approved old_marksheet_semesters_22_26 row.
+     *
+     * Results are cached per (course, department) for the lifetime of the
+     * request so dashboard loops over many students don't repeat the query.
+     */
+    protected static array $expectedTerms226Cache = [];
+
+    public function expectedSemesterTerms226(): \Illuminate\Support\Collection
+    {
+        $key = ($this->old_course ?? '') . '|' . ($this->old_course_department ?? '');
+
+        if (!array_key_exists($key, self::$expectedTerms226Cache)) {
+            self::$expectedTerms226Cache[$key] = ClgSubject226::where('deleted', 0)
+                ->where('courseName', $this->old_course)
+                ->when($this->old_course_department, function ($q, $dept) {
+                    return $q->where('department', $dept);
+                })
+                ->pluck('term')
+                ->unique()
+                ->values();
+        }
+
+        return self::$expectedTerms226Cache[$key];
+    }
+
+    /**
      * True while the student still has a marksheet that needs work. The 22-26
      * syllabus (clg_subject_22_26) is not reliably populated for every course,
      * so this is status-based: pending when there is no approved semester yet or

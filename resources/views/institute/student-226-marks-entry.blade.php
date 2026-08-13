@@ -12,7 +12,7 @@
                         <th scope="col" class="fze text-capitalize main-font text-center">action</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="inst-s226-marks-entry-tbody">
                     @forelse($student226MarksEntryStudents as $oldStudent)
                     @php
                         $semStatuses = $oldStudent->semesterStatuses226;

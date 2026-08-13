@@ -43,7 +43,7 @@
                     <label class="form-label fze main-font fw-semibold text-capitalize">
                         Year / Semester
                     </label>
-                    <select id="academics-old-eh-year-sem" class="form-select shadow-none fze main-font" disabled>
+                    <select id="academics-old-eh-year-sem" class="form-select shadow-none fze main-font" disabled required>
                         <option value="">Choose Year / Sem</option>
                     </select>
                 </div>
@@ -83,17 +83,17 @@
                 {{-- Date of Publication --}}
                 <div class="col-md-2">
                     <label class="form-label fze main-font fw-semibold text-capitalize">
-                        Date of Publication
+                        Date of Publication <span class="text-danger">*</span>
                     </label>
-                    <input type="date" id="academics-old-eh-date-publication" class="form-control shadow-none fze main-font">
+                    <input type="date" id="academics-old-eh-date-publication" class="form-control shadow-none fze main-font" required>
                 </div>
 
                 {{-- Date of Issue --}}
                 <div class="col-md-2">
                     <label class="form-label fze main-font fw-semibold text-capitalize">
-                        Date of Issue
+                        Date of Issue <span class="text-danger">*</span>
                     </label>
-                    <input type="date" id="academics-old-eh-date-issue" class="form-control shadow-none fze main-font">
+                    <input type="date" id="academics-old-eh-date-issue" class="form-control shadow-none fze main-font" required>
                 </div>
 
             </div>

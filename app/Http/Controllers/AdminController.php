@@ -3773,7 +3773,163 @@ class AdminController extends Controller
         }
 
         $certificates = $query->orderBy('id', 'desc')->paginate($perPage);
+
+        // Flag students who have marksheet rows in clg_marksheet (linked by
+        // enrolment number), so the old-students view can show a "Marksheet"
+        // button only for those students.
+        $marksheetEnrolments = \DB::table('clg_marksheet')
+            ->where('marksheet_deleted', 0)
+            ->whereNotNull('enrolmentno')
+            ->where('enrolmentno', '!=', '')
+            ->pluck('enrolmentno')
+            ->map(fn ($e) => trim((string) $e))
+            ->unique();
+
+        $certificates->getCollection()->transform(function ($s) use ($marksheetEnrolments) {
+            $s->has_marksheet = $marksheetEnrolments->contains(trim((string) $s->enrollment_no));
+            return $s;
+        });
+
         return response()->json($certificates);
+    }
+
+    /**
+     * View a merged old-student's marksheet built from the new legacy tables
+     * (clg_marksheet + clg_marksheet_detail), rendered with the old-student
+     * marksheet front design.
+     */
+    public function ViewClgMarksheet($enrolmentno)
+    {
+        $marksheets = \DB::table('clg_marksheet')
+            ->where('enrolmentno', $enrolmentno)
+            ->where('marksheet_deleted', 0)
+            ->orderBy('marksheet_date')
+            ->get();
+
+        if ($marksheets->isEmpty()) {
+            abort(404, 'Marksheet not found.');
+        }
+
+        $first = $marksheets->first();
+        $ids = $marksheets->pluck('marksheet_id');
+
+        // Subject rows across every year of this student's marksheets.
+        $details = \DB::table('clg_marksheet_detail')
+            ->whereIn('marksheet_id', $ids)
+            ->where('marksheet_detail_deleted', 0)
+            ->orderBy('marksheet_detail_id')
+            ->get();
+
+        // ── Student data (old-marksheet-front design expects this shape) ──
+        $studentData = (object) [
+            'student_name'  => $first->student_name ?? '',
+            'father_name'   => $first->fathers_name ?? '',
+            'mother_name'   => $first->mothers_name ?? '',
+            'dob'           => $first->dob ?? '',
+            'centre'        => $first->center_school_name ?? '',
+            'course'        => $first->course_name ?? '',
+            'profile_image' => $first->profile_image ?? '',
+        ];
+
+        $semSem = (object) ['enrollment_no' => $first->enrolmentno ?? $enrolmentno];
+        $centreCode = $first->center_school_code ?? '';
+        $serialNo = $first->serial_no ?? '';
+
+        // Subject code map (details already carry their own code).
+        $subjectCodes = [];
+        foreach ($details as $d) {
+            if ($d->subject && $d->code) {
+                $subjectCodes[$d->subject] = $d->code;
+            }
+        }
+
+        // Exam info line = the course_years label of the first marksheet
+        // (e.g. "1st Year Examination, December-2021").
+        $examInfo = $first->course_years ?? '';
+
+        // Date of issue = marksheet date (d-m-Y).
+        $issueDate = $first->marksheet_date ?? '';
+        if ($issueDate) {
+            try {
+                $issueDate = \Carbon\Carbon::parse($issueDate)->format('d-m-Y');
+            } catch (\Throwable $e) {
+                // keep raw
+            }
+        }
+
+        // Real dynamic barcode (Picqer) from the serial no.
+        $barcodeImg = null;
+        if ($serialNo !== '' && $serialNo !== null) {
+            try {
+                $barcodeImg = base64_encode((new \Picqer\Barcode\BarcodeGeneratorPNG())->getBarcode(
+                    $serialNo,
+                    \Picqer\Barcode\BarcodeGeneratorPNG::TYPE_CODE_128,
+                    2,
+                    45
+                ));
+            } catch (\Throwable $e) {
+                $barcodeImg = null;
+            }
+        }
+
+        // ── Year summary (one column per clg_marksheet row = per course year) ──
+        $ordinals = [1 => 'First', 2 => 'Second', 3 => 'Third', 4 => 'Fourth', 5 => 'Fifth', 6 => 'Sixth'];
+        $yearData = [];
+        foreach ($marksheets as $ms) {
+            $yearDetails = $details->where('marksheet_id', $ms->marksheet_id);
+            $full = 0;
+            $obtained = 0;
+            foreach ($yearDetails as $m) {
+                $full += (int) ($m->maximum_marks ?? 0);
+                $obtained += (int) ($m->total_marks ?? 0);
+            }
+            $num = 0;
+            if (preg_match('/(\d+)/', (string) $ms->course_years, $m)) {
+                $num = (int) $m[1];
+            }
+            $yearData[] = [
+                'label'    => $num > 0 ? ($ordinals[$num] ?? 'Year ' . $num) : trim((string) $ms->course_years),
+                'term'     => $ms->course_years,
+                'full'     => $full > 0 ? $full : null,
+                'obtained' => $obtained > 0 ? $obtained : null,
+            ];
+        }
+
+        $totalFull = 0;
+        $totalObtained = 0;
+        foreach ($yearData as $y) {
+            $totalFull += (int) ($y['full'] ?? 0);
+            $totalObtained += (int) ($y['obtained'] ?? 0);
+        }
+
+        // Overall grade + grade point (same mapping as the other marksheets).
+        $overallGrade = 'N/A';
+        $overallGradePoint = 'N/A';
+        if ($totalFull > 0) {
+            $pct = round(($totalObtained / $totalFull) * 100, 2);
+            if ($pct >= 90) {
+                $overallGrade = 'A+'; $overallGradePoint = '10';
+            } elseif ($pct >= 80) {
+                $overallGrade = 'A'; $overallGradePoint = '9';
+            } elseif ($pct >= 70) {
+                $overallGrade = 'B+'; $overallGradePoint = '8';
+            } elseif ($pct >= 60) {
+                $overallGrade = 'B'; $overallGradePoint = '7';
+            } elseif ($pct >= 50) {
+                $overallGrade = 'C'; $overallGradePoint = '6';
+            } else {
+                $overallGrade = 'F'; $overallGradePoint = '0';
+            }
+        }
+
+        $sign = AddSign::first();
+
+        return view('admindashboard.clg-marksheet', compact(
+            'marksheets', 'details', 'studentData', 'semSem', 'centreCode',
+            'serialNo', 'subjectCodes', 'examInfo', 'issueDate', 'barcodeImg',
+            'yearData', 'totalFull', 'totalObtained', 'overallGrade',
+            'overallGradePoint', 'sign',
+        ));
     }
 
     public function FetchClgAdmissionOld(Request $request)
@@ -7981,6 +8137,78 @@ class AdminController extends Controller
     }
 
     /**
+     * 22-26 marksheet back side (admin only) — standalone A4 sheet, exact copy
+     * of the institute marksheet approved back design (pdf/marksheet-back).
+     */
+    public function View226MarksheetBack()
+    {
+        return view('admindashboard.226-marksheet-back');
+    }
+
+    /**
+     * View / generate certificate for a 22-26 student (every course marksheet
+     * approved) — uses the INSTITUTE MENU certificate design
+     * (institute-student-certificate), with 22-26 data.
+     */
+    public function View226Certificate($enrollmentno)
+    {
+        $student = OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentno)->first();
+        if (!$student) {
+            $student = OldStudentfromNew226::where('enrollment_no', $enrollmentno)->first();
+        }
+        if (!$student) {
+            abort(404, 'Student not found.');
+        }
+        $sign = AddSign::first();
+        $marksheets = $student->marksheets226;
+        $firstMarksheet = $marksheets->first();
+        $institute = $student->institute;
+
+        // Duration: same pattern as the old student certificate — the course's
+        // duration lives in the 22-26 academic course table
+        // (clg_skill_development_22_26.duration), NOT clg_subject_22_26 (which is
+        // empty for many legacy courses). Fall back to the syllabus row only when
+        // the course record has no duration.
+        $duration = \App\Models\ClgSkillDevelopment226::where('course', $student->old_course)
+                ->whereNotNull('duration')
+                ->where('duration', '!=', '')
+                ->value('duration')
+            ?: ClgSubject226::where('courseName', $student->old_course)
+                ->where('deleted', 0)
+                ->whereNotNull('duration')
+                ->where('duration', '!=', '')
+                ->value('duration')
+            ?: '';
+
+        // Certificate no. + serial + barcode (same pattern as the institute certificate).
+        $serialNo = $student->serial_no ?: ($firstMarksheet?->serial_no ?? '');
+        $barcodeValue = $student->bar_code ?: $student->enrollment_no;
+        $certificateNo = $serialNo ? 'CERT/' . date('Y') . '/' . $serialNo : '';
+
+        // Date of issue: first semester's date_of_issue -> date_of_publication -> approved_at.
+        $semStatuses = $student->semesterStatuses226;
+        $dates = $semStatuses->sortBy('approved_at')->first() ?: $semStatuses->first();
+
+        // Institute menu certificate design expects applicant_* shaped fields.
+        $nameParts = preg_split('/\s+/', trim((string) $student->old_name), 2);
+        $firstName = $nameParts[0] ?? '';
+        $lastName = $nameParts[1] ?? '';
+        $student = (object) [
+            'applicant_first_name'    => $firstName,
+            'applicant_last_name'     => $lastName,
+            'applicant_father_name'   => $student->old_fathername ?? '',
+            'applicant_course'        => $student->old_course ?? '',
+            'applicant_enrollment_no' => $student->enrollment_no ?? '',
+            'institute_name'          => $institute?->institute_name ?: ($student->old_centre ?? ''),
+        ];
+
+        return view(
+            "admindashboard.226-institute-certificate",
+            compact("student", "sign", "serialNo", "barcodeValue", "certificateNo", "dates", "duration"),
+        );
+    }
+
+    /**
      * Fetch distinct months (YYYY-MM) that have approved marksheet records.
      * Used to populate the month filter dropdown dynamically.
      */
@@ -8171,12 +8399,16 @@ class AdminController extends Controller
         $semesterStatuses = OldMarksheetSemester::where('enrollment_no', $enrollmentno)
             ->get()->keyBy('syllabus_year');
 
-        // Exam-held records for this student's course/session only — same strict
-        // filter as the marksheet pending section (never show all records). If the
-        // admin needs one, they create it in Academics > Exam Held (Old) first.
+        // Exam-held records for this student's course/session/batch-month only —
+        // same strict filter as the marksheet pending section (never show all
+        // records). The batch month (old_months) must match the exam-held record's
+        // batch so only the admission's own exam held appears in the dropdown.
         $examHeldOptions = ClgExamHeldOld::where('department', $data->old_course_department)
             ->where('course', $data->old_course)
             ->where('session', $data->old_session)
+            ->when($data->old_months, function ($q, $months) {
+                return $q->where('batch', $months);
+            })
             ->orderBy('id', 'desc')
             ->get();
 
@@ -8354,6 +8586,29 @@ class AdminController extends Controller
     }
 
     /**
+     * Fetch the admin old-student marks entry list (approved students with at least
+     * one non-approved semester marksheet). Mirrors the server-rendered
+     * $adminOldMarksEntryStudents dashboard list so the tab can refresh via AJAX.
+     */
+    public function FetchOldMarksEntryList(Request $request)
+    {
+        $students = OldStudentfromInstituteNew::with('semesterStatuses')
+            ->orderByRaw('legacy_clg_admission_id IS NOT NULL ASC')
+            ->orderByDesc('id')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets())
+            ->values()
+            ->map(fn ($s) => [
+                'enrollment_no' => $s->enrollment_no,
+                'old_name'      => $s->old_name,
+                'old_course'    => $s->old_course,
+                'old_centre'    => $s->old_centre,
+            ]);
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
      * Fetch approved old marksheets (status = 'approved')
      */
     public function FetchOldApprovedMarksheets(Request $request)
@@ -8470,10 +8725,13 @@ class AdminController extends Controller
         $examHeldOptions = collect();
         if ($student) {
             // Only exam-held records matching this student's dept + course + session
-            // (same strict filter as the admin mark entry page).
+            // + batch month (same strict filter as the admin mark entry page).
             $examHeldQuery = ClgExamHeldOld::where('department', $student->old_course_department)
                 ->where('course', $student->old_course)
                 ->where('session', $student->old_session);
+            if ($student->old_months) {
+                $examHeldQuery->where('batch', $student->old_months);
+            }
             $examHeldRecords = $examHeldQuery->orderBy('id', 'desc')->get();
             $examHeldOptions = $examHeldRecords->map(function ($ex) {
                 return [
@@ -8883,10 +9141,15 @@ class AdminController extends Controller
         $semesterStatuses = OldMarksheetSemester226::where('enrollment_no', $enrollmentno)
             ->get()->keyBy('syllabus_year');
 
-        // Exam-held records for this student's course/session only (exam_held_22_26)
+        // Exam-held records for this student's course/session/batch-month only
+        // (exam_held_22_26). The batch month (old_months) must match the exam-held
+        // record's batch so only the admission's own exam held appears.
         $examHeldOptions = ClgExamHeld226::where('department', $data->old_course_department)
             ->where('course', $data->old_course)
             ->where('session', $data->old_session)
+            ->when($data->old_months, function ($q, $months) {
+                return $q->where('batch', $months);
+            })
             ->orderBy('id', 'desc')
             ->get();
 
@@ -9053,6 +9316,28 @@ class AdminController extends Controller
     }
 
     /**
+     * Fetch the admin 22-26 marks entry list (approved students with at least
+     * one non-approved semester marksheet). Mirrors the server-rendered
+     * $admin226MarksEntryStudents dashboard list so the tab can refresh via AJAX.
+     */
+    public function Fetch226MarksEntryList(Request $request)
+    {
+        $students = OldStudentfromInstituteNew226::with('semesterStatuses226')
+            ->orderByDesc('id')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets226())
+            ->values()
+            ->map(fn ($s) => [
+                'enrollment_no' => $s->enrollment_no,
+                'old_name'      => $s->old_name,
+                'old_course'    => $s->old_course,
+                'old_centre'    => $s->old_centre,
+            ]);
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
      * Fetch approved 22-26 marksheets (status = 'approved')
      */
     public function Fetch226ApprovedMarksheets(Request $request)
@@ -9166,6 +9451,11 @@ class AdminController extends Controller
             $examHeldQuery = ClgExamHeld226::where('department', $student->old_course_department)
                 ->where('course', $student->old_course)
                 ->where('session', $student->old_session);
+            // Only exam-held records matching this student's batch month too, so a
+            // 2024-2026 January admission only sees January exam-held records.
+            if ($student->old_months) {
+                $examHeldQuery->where('batch', $student->old_months);
+            }
             $examHeldOptions = $examHeldQuery->orderBy('id', 'desc')->get()->map(function ($ex) {
                 return [
                     'id' => $ex->id,
@@ -9264,7 +9554,8 @@ class AdminController extends Controller
     }
 
     /**
-     * Admin view of a 22-26 semester marksheet
+     * Admin view of a 22-26 semester marksheet (design from 'student 22-26'
+     * folder, converted to blade — all data dynamic).
      */
     public function View226SemesterMarksheet($semesterId)
     {
@@ -9274,11 +9565,225 @@ class AdminController extends Controller
             ->where('syllabus_year', $semSem->syllabus_year)
             ->get();
 
-        $sign = AddSign::first();
+        // AddSign record that actually carries the marksheet signs
+        // (PREPARED BY / CHECKED BY / CONTROLLER OF EXAMINATION) from the
+        // Add Sign modal — not blindly the first row.
+        $sign = AddSign::orderByRaw("(COALESCE(prepared_by, '') <> '') + (COALESCE(checked_by, '') <> '') + (COALESCE(examination_controller, '') <> '') DESC")
+            ->first() ?: AddSign::first();
         $syllabusYear = $semSem->syllabus_year;
         $instituteName = $this->get226StudentInstituteName($semSem->enrollment_no);
 
-        return view('admindashboard.226-marksheet-semester-view', compact('marks', 'semSem', 'sign', 'syllabusYear', 'instituteName'));
+        // ── Front marksheet design data ──
+        // Student profile from the 22-26 admission tables (institute or admin source).
+        $student = OldStudentfromInstituteNew226::where('enrollment_no', $semSem->enrollment_no)->first()
+            ?: OldStudentfromNew226::where('enrollment_no', $semSem->enrollment_no)->first();
+
+        // Marksheet serial no + barcode from the marksheet submit rows.
+        $firstMark = $marks->first();
+        $serialNo = $firstMark?->serial_no ?: ($student->serial_no ?? '');
+        $barcodeNo = $firstMark?->bar_code ?: ($student->bar_code ?? '');
+
+        // Real dynamic barcode image (Picqer) as base64 PNG so it renders in
+        // browser, print/PDF and JPG (no external chart service needed).
+        $barcodeImg = null;
+        if ($barcodeNo !== '' && $barcodeNo !== null) {
+            try {
+                $barcodeImg = base64_encode((new \Picqer\Barcode\BarcodeGeneratorPNG())->getBarcode(
+                    $barcodeNo,
+                    \Picqer\Barcode\BarcodeGeneratorPNG::TYPE_CODE_128,
+                    2,
+                    45
+                ));
+            } catch (\Throwable $e) {
+                $barcodeImg = null;
+            }
+        }
+
+        // Subject codes from the 22-26 syllabus (clg_subject_22_26.subject_code).
+        $subjectCodes = [];
+        if ($student && $student->old_course) {
+            $subjectCodes = ClgSubject226::where('courseName', $student->old_course)
+                ->where('deleted', 0)
+                ->pluck('subject_code', 'subject')
+                ->toArray();
+        }
+
+        // Exam held date: normalise every stored layout ("YYYY-MM", "MM/YYYY",
+        // a full date, ...) to the design's "F, Y" (e.g. January, 2026) and the
+        // year shown under STATEMENT OF MARKS.
+        $examHeld = '';
+        $year = '';
+        $rawExamHeld = $semSem->exam_held_date;
+        if ($firstMark) {
+            $rawExamHeld = $firstMark->getRawOriginal('main_examheld')
+                ?: $firstMark->getRawOriginal('exam_held_date') ?: $rawExamHeld;
+        }
+        if ($rawExamHeld) {
+            try {
+                $examDate = \Carbon\Carbon::parse($rawExamHeld);
+                $examHeld = $examDate->format('F, Y');
+                $year = $examDate->format('Y');
+            } catch (\Throwable $e) {
+                $examHeld = $rawExamHeld;
+            }
+        }
+
+        // Date of issue (RESULT DECLARED): marksheet main_dateofissue ->
+        // date_of_issue -> semester -> exam held date (never blank).
+        $issueDate = $firstMark ? ($firstMark->getRawOriginal('main_dateofissue') ?: $firstMark->getRawOriginal('date_of_issue')) : null;
+        $issueDate = $issueDate ?: $semSem->date_of_issue;
+        $issueDate = $issueDate ?: ($firstMark ? $firstMark->getRawOriginal('exam_held_date') : null);
+        $issueDate = $issueDate ?: $semSem->exam_held_date;
+        if ($issueDate) {
+            try {
+                $issueDate = \Carbon\Carbon::parse($issueDate)->format('d-m-Y');
+            } catch (\Throwable $e) {
+                // keep raw
+            }
+        }
+
+        // Course duration from the 22-26 syllabus (e.g. "2 Years").
+        $courseDuration = '';
+        if ($student && $student->old_course) {
+            $courseDuration = ClgSubject226::where('courseName', $student->old_course)
+                ->where('deleted', 0)
+                ->whereNotNull('duration')
+                ->where('duration', '!=', '')
+                ->value('duration') ?: '';
+        }
+
+        // ── Semester summary (dynamic columns) ──────────────────────────────
+        // The course's term list comes from the 22-26 syllabus terms
+        // (clg_subject_22_26.term: "Term 1", "Term 2", ...). For each term we
+        // pull that term's marksheet submit rows for this student and total the
+        // full marks / obtained marks.
+        $yearTerms = [];
+        if ($student && $student->old_course) {
+            $yearTerms = ClgSubject226::where('courseName', $student->old_course)
+                ->where('deleted', 0)
+                ->whereNotNull('term')
+                ->where('term', '!=', '')
+                ->distinct()
+                ->orderBy('term')
+                ->pluck('term')
+                ->values()
+                ->toArray();
+        }
+        if (empty($yearTerms)) {
+            $yearTerms = OldMarksheetSubmit226::where('enrollment_no', $semSem->enrollment_no)
+                ->distinct()
+                ->orderBy('syllabus_year')
+                ->pluck('syllabus_year')
+                ->values()
+                ->toArray();
+        }
+        if (!in_array($syllabusYear, $yearTerms, true)) {
+            $yearTerms[] = $syllabusYear;
+        }
+        usort($yearTerms, function ($a, $b) {
+            return (int) preg_replace('/\D/', '', (string) $a) <=> (int) preg_replace('/\D/', '', (string) $b);
+        });
+
+        // Only show terms UP TO the term currently being viewed.
+        $currentYearNum = (int) preg_replace('/\D/', '', (string) $syllabusYear);
+        if ($currentYearNum < 1) {
+            $currentYearNum = PHP_INT_MAX;
+        }
+        $yearData = [];
+        foreach ($yearTerms as $term) {
+            $num = (int) preg_replace('/\D/', '', (string) $term);
+            if ($num > $currentYearNum) {
+                continue;
+            }
+            $yearRows = OldMarksheetSubmit226::where('enrollment_no', $semSem->enrollment_no)
+                ->where('syllabus_year', $term)
+                ->get();
+            $full = 0;
+            $obtained = 0;
+            foreach ($yearRows as $m) {
+                $full += (int) ($m->theory_max_marks ?? 0) + (int) ($m->practical_max_marks ?? 0);
+                $obtained += (int) ($m->theory_marks ?? 0) + (int) ($m->practical_marks ?? 0);
+            }
+            $yearData[] = [
+                'label'    => trim((string) $term),
+                'term'     => $term,
+                'full'     => $full > 0 ? $full : null,
+                'obtained' => $obtained > 0 ? $obtained : null,
+            ];
+        }
+
+        // Grand totals across every term that has data.
+        $totalFull = 0;
+        $totalObtained = 0;
+        foreach ($yearData as $y) {
+            $totalFull += (int) ($y['full'] ?? 0);
+            $totalObtained += (int) ($y['obtained'] ?? 0);
+        }
+
+        // Percentage, result, division, qualitative value (same mappings as the rest of the app).
+        $percentage = $totalFull > 0 ? round(($totalObtained / $totalFull) * 100, 2) : 0;
+        $result = $percentage >= 33 ? 'Pass' : 'Fail';
+        if ($percentage >= 60) {
+            $division = '1st Division';
+        } elseif ($percentage >= 45) {
+            $division = '2nd Division';
+        } elseif ($percentage >= 33) {
+            $division = '3rd Division';
+        } else {
+            $division = 'Fail';
+        }
+        if ($percentage >= 90) {
+            $qualitativeValue = 'Outstanding';
+        } elseif ($percentage >= 80) {
+            $qualitativeValue = 'Excellent';
+        } elseif ($percentage >= 70) {
+            $qualitativeValue = 'Very Good';
+        } elseif ($percentage >= 60) {
+            $qualitativeValue = 'Good';
+        } elseif ($percentage >= 50) {
+            $qualitativeValue = 'Fair';
+        } else {
+            $qualitativeValue = 'Poor';
+        }
+
+        // Overall grade + grade point across the grand totals.
+        $overallGrade = 'N/A';
+        $overallGradePoint = 'N/A';
+        if ($totalFull > 0) {
+            $pct = round(($totalObtained / $totalFull) * 100, 2);
+            if ($pct >= 90) {
+                $overallGrade = 'A+';
+                $overallGradePoint = '10';
+            } elseif ($pct >= 80) {
+                $overallGrade = 'A';
+                $overallGradePoint = '9';
+            } elseif ($pct >= 70) {
+                $overallGrade = 'B+';
+                $overallGradePoint = '8';
+            } elseif ($pct >= 60) {
+                $overallGrade = 'B';
+                $overallGradePoint = '7';
+            } elseif ($pct >= 50) {
+                $overallGrade = 'C';
+                $overallGradePoint = '6';
+            } else {
+                $overallGrade = 'F';
+                $overallGradePoint = '0';
+            }
+        }
+
+        $studentName = strtoupper(trim((string) ($student->old_name ?? ''))) ?: '—';
+        $fatherName = $student->old_fathername ?? '';
+        $courseName = $student->old_course ?? ($firstMark->course_name ?? '');
+
+        return view('admindashboard.226-marksheet-front', compact(
+            'marks', 'semSem', 'sign', 'syllabusYear', 'instituteName', 'student',
+            'serialNo', 'barcodeNo', 'barcodeImg', 'subjectCodes',
+            'examHeld', 'year', 'issueDate', 'courseDuration',
+            'yearData', 'totalFull', 'totalObtained', 'percentage', 'result',
+            'division', 'qualitativeValue', 'overallGrade', 'overallGradePoint',
+            'studentName', 'fatherName', 'courseName',
+        ));
     }
 
     /**
@@ -9565,6 +10070,64 @@ class AdminController extends Controller
                     }
                     if ($expectedCount <= 0 && $approved === 0) {
                         continue; // nothing to verify against — not certificate-ready
+                    }
+                }
+
+                $result[] = [
+                    'enrollment_no'   => $std->enrollment_no,
+                    'student_name'    => $std->old_name,
+                    'institute_name'  => $std->old_centre,
+                    'course'          => $std->old_course,
+                    'total_semesters' => $total,
+                    'approved_count'  => $approved,
+                ];
+            }
+
+            return response()->json(['status' => 200, 'students' => $result]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Fetch 22-26 students whose EVERY course marksheet (year/semester-wise) is
+     * approved — mirror of FetchOldStudentCertificateReady for the 22-26 module.
+     */
+    public function Fetch226StudentCertificateReady(Request $request)
+    {
+        try {
+            $query = OldStudentfromInstituteNew226::with('semesterStatuses226')
+                ->whereRaw('LOWER(status) = ?', ['approved']);
+
+            if ($request->filled('institute')) {
+                $query->where('old_centre', $request->institute);
+            }
+
+            $students = $query->get();
+            $result = [];
+
+            foreach ($students as $std) {
+                $expectedTerms = $std->expectedSemesterTerms226();
+                $semStatuses = $std->semesterStatuses226;
+                $total = $semStatuses->count();
+                $approved = $semStatuses->where('marksheet_status', 'approved')->count();
+
+                if ($expectedTerms->isNotEmpty()) {
+                    // Every expected 22-26 syllabus term must have an approved marksheet.
+                    $approvedYears = $semStatuses
+                        ->where('marksheet_status', 'approved')
+                        ->pluck('syllabus_year');
+                    if ($expectedTerms->diff($approvedYears)->isNotEmpty()) {
+                        continue;
+                    }
+                } else {
+                    // No syllabus term data — fall back to the status-based check,
+                    // and never treat a student with zero approved marksheets as ready.
+                    if ($std->hasPendingMarksheets226()) {
+                        continue;
+                    }
+                    if ($approved === 0) {
+                        continue;
                     }
                 }
 
@@ -10255,6 +10818,42 @@ class AdminController extends Controller
         return view('idcard.institute-id-card', $data);
     }
 
+    /**
+     * Student 22-26 ID card — uses the 22-26 id card design (id-card-bg.png).
+     * Stamp comes from public/assets/images/stamp.png, director signature from
+     * the Add Sign modal, and the rest of the data from the student + institute.
+     */
+    public function Generate226StudentIdCard($enrollmentNo)
+    {
+        $student = OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentNo)->first();
+        if (!$student) {
+            $student = OldStudentfromNew226::where('enrollment_no', $enrollmentNo)->first();
+        }
+        if (!$student) {
+            abort(404, 'Student not found');
+        }
+
+        $institute = $student->old_centre
+            ? AddInstitute::where('institute_name', $student->old_centre)->first()
+            : null;
+        // Pick the Add Sign record that actually carries the director signature
+        // (plain first() can return an empty row).
+        $sign = AddSign::whereNotNull('director_academics')
+            ->where('director_academics', '!=', '')
+            ->latest('id')
+            ->first() ?? AddSign::first();
+
+        return view('idcard.student-226-id-card', [
+            'student'             => $student,
+            'institute'           => $institute,
+            'institute_name'      => $institute->institute_name ?? ($student->old_centre ?: 'Institute'),
+            'institute_address'   => $institute->institute_address ?? '',
+            'institute_code'      => $institute->institute_code ?? '',
+            'director_signature'  => $sign->director_academics ?? null,
+            'adminInfo'           => \App\Models\AdminInfo::first(),
+        ]);
+    }
+
     // ═══════════════════════════════════════════════════════════════════
     // ACADEMICS OLD - CRUD Methods using old tables
     // ═══════════════════════════════════════════════════════════════════
@@ -10439,12 +11038,26 @@ class AdminController extends Controller
                     ->values()
                     ->all()
             );
+
+            // Months already recorded in exam_held_old for this course+session
+            // (so the exam held filter can hide batches that are already added).
+            $examHeldMonths = \App\Support\MonthHelper::calendarSort(
+                ClgExamHeldOld::where('course', $course)
+                    ->where('session', $session)
+                    ->whereNotNull('batch')
+                    ->where('batch', '!=', '')
+                    ->pluck('batch')
+                    ->unique()
+                    ->values()
+                    ->all()
+            );
         }
         
         return response()->json([
             'success' => true,
             'batches' => $months,
             'configured_months' => $configuredMonths,
+            'exam_held_months' => $examHeldMonths ?? [],
         ]);
     }
 
@@ -10583,6 +11196,10 @@ class AdminController extends Controller
             'department' => 'required',
             'course' => 'required',
             'session' => 'required',
+            'batch' => 'required',
+            'exam_held' => 'required',
+            'date_of_publication' => 'required|date',
+            'date_of_issue' => 'required|date',
         ]);
 
         ClgExamHeldOld::create($request->only([
@@ -11202,12 +11819,26 @@ class AdminController extends Controller
                     ->values()
                     ->all()
             );
+
+            // Months already recorded in exam_held_22_26 for this course+session
+            // (so the exam held filter can hide batches that are already added).
+            $examHeldMonths = \App\Support\MonthHelper::calendarSort(
+                ClgExamHeld226::where('course', $course)
+                    ->where('session', $session)
+                    ->whereNotNull('batch')
+                    ->where('batch', '!=', '')
+                    ->pluck('batch')
+                    ->unique()
+                    ->values()
+                    ->all()
+            );
         }
 
         return response()->json([
             'success' => true,
             'batches' => $months,
             'configured_months' => $configuredMonths,
+            'exam_held_months' => $examHeldMonths ?? [],
         ]);
     }
 
@@ -11380,6 +12011,10 @@ class AdminController extends Controller
             'department' => 'required',
             'course' => 'required',
             'session' => 'required',
+            'batch' => 'required',
+            'exam_held' => 'required',
+            'date_of_publication' => 'required|date',
+            'date_of_issue' => 'required|date',
         ]);
 
         ClgExamHeld226::create($request->only([

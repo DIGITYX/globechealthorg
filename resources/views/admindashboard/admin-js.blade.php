@@ -69,6 +69,11 @@
     }
 
     $(document).ready(function() {
+        // Never serve a cached AJAX GET in the admin panel — lists fetched after
+        // approve/reject/marks actions must always reflect the current DB state
+        // (fixes rows that kept showing until a manual page refresh).
+        $.ajaxSetup({ cache: false });
+
         const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
         const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
 
@@ -861,6 +866,10 @@
             {
                 nav: '.nav-student-226-marksheet-approved',
                 view: '.nav-student-226-marksheet-approved-view'
+            },
+            {
+                nav: '.nav-student-226-certificate',
+                view: '.nav-student-226-certificate-view'
             }];
         navItems.forEach(item => {
             Viewdashboarddata(item.nav, item.view);
@@ -3297,14 +3306,29 @@
         studentapplicationBody('.online-application-view-data .list-group .payment-details-li', '.online-application-view-data .payment-details-form');
 
         $(document).find('.class-tenthdetails-form, .class-twelvethdetails-form, .professional-course-form').hide();
-        $(document).find('.class-tenthdetails, .class-twelvethdetails, .professional-course').hide();
+        // Old-student / 22-26 admission academic sections use toggle buttons
+        // (the online admission form shows its sections via #admin-last-qualification
+        // instead — it has no buttons). Keep the buttons visible and wire the toggles.
+        $(document).on('click', '.class-tenthdetails', function() {
+            $(this).next('.class-tenthdetails-form').slideToggle();
+        });
+        $(document).on('click', '.class-twelvethdetails', function() {
+            $(this).next('.class-twelvethdetails-form').slideToggle();
+        });
+        $(document).on('click', '.professional-course', function() {
+            $(this).next('.professional-course-form').slideToggle();
+        });
 
         function updateAdminAcademicFields() {
             const lastQualification = $('#admin-last-qualification').val();
-            const $tenth = $('.class-tenthdetails-form');
-            const $twelfth = $('.class-twelvethdetails-form');
-            const $diploma = $('.professional-course-form');
-            const $master = $('.master-course-form');
+            // Scope to the online admission view only — the old-student / 22-26
+            // admission forms have their own toggle buttons and must not be hidden
+            // when the online admission's qualification select changes.
+            const scope = '.online-application-view-data';
+            const $tenth = $(scope + ' .class-tenthdetails-form');
+            const $twelfth = $(scope + ' .class-twelvethdetails-form');
+            const $diploma = $(scope + ' .professional-course-form');
+            const $master = $(scope + ' .master-course-form');
 
             $tenth.hide().find('input').prop('required', false);
             $twelfth.hide().find('input').prop('required', false);
@@ -4193,6 +4217,9 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         $('#admin-226-fee-preview').hide();
                         const alertClass = response.wallet_warning ? 'alert-warning' : 'alert-success';
                         form.find('.result-student-226-admission').html('<div class="alert ' + alertClass + ' fze alert-dismissible fade show" role="alert">' + response.message + '<button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        // Refresh the marks-entry list so the new student appears there
+                        // without a page reload (the table is server-rendered at load).
+                        loadAdmin226MarksEntryTable();
                     }
                 },
                 error: function(xhr) {
@@ -4268,6 +4295,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     html += '<td class="fze text-center">' + (s.old_months || '-') + '</td>';
                     html += '<td class="text-center">';
                     html += '<button class="btn btn-sm btn-info fze s226-inst-view-btn" data-id="' + s.id + '" data-application="' + (s.application_no || '') + '" data-enrollment="' + (s.enrollment_no || '') + '" data-name="' + (s.old_name || '') + '" data-institute="' + (s.old_centre || '') + '" data-course="' + (s.old_course || '') + '" data-session="' + (s.old_session || '') + '" data-months="' + (s.old_months || '') + '" data-status="' + (s.status || 'approved') + '" title="View"><i class="bi bi-eye"></i></button>';
+                    html += (s.enrollment_no ? '<a href="{{ url("admin/student-22-26/id-card") }}/' + s.enrollment_no + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary fze ms-1" title="ID Card"><i class="bi bi-person-vcard"></i></a>' : '');
                     html += '</td></tr>';
                 });
                 $('#s226-inst-approved-tbody').html(html);
@@ -4751,7 +4779,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     // Academic details (Class 10 / 12 / Professional)
                     function fmtOldAcad(v) { return (v === null || v === undefined || v === '') ? '—' : v; }
                     function setOldAcademicDoc(linkSel, noSel, doc) {
-                        if (doc) { $(linkSel).attr('href', baseUrl + doc).show(); $(noSel).hide(); }
+                        if (doc) { $(linkSel).attr('href', oldStuFileUrl(doc)).show(); $(noSel).hide(); }
                         else { $(linkSel).hide(); $(noSel).show(); }
                     }
                     $('#inst-old-view-std-ten-school').text(fmtOldAcad(s.old_class_tenschoolorinstitution));
@@ -7525,6 +7553,9 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         `);
+                        // Refresh the marks-entry list so the new student appears there
+                        // without a page reload (the table is server-rendered at load).
+                        loadAdminOldMarksEntryTable();
                     }
                 },
                 error: function(xhr) {
@@ -9217,10 +9248,14 @@ function dsFormatDisplay(dateStr) {
         function updateAdminAcademicFields() {
             const lastQualification = $('#admin-last-qualification').val();
             const level = (typeof eligibilityLevels !== 'undefined' && eligibilityLevels[lastQualification]) ? eligibilityLevels[lastQualification] : 0;
-            const $tenth = $('.class-tenthdetails-form');
-            const $twelfth = $('.class-twelvethdetails-form');
-            const $diploma = $('.professional-course-form');
-            const $master = $('.master-course-form');
+            // Scope to the online admission view only — the old-student / 22-26
+            // admission forms have their own toggle buttons and must not be hidden
+            // when the online admission's qualification select changes.
+            const scope = '.online-application-view-data';
+            const $tenth = $(scope + ' .class-tenthdetails-form');
+            const $twelfth = $(scope + ' .class-twelvethdetails-form');
+            const $diploma = $(scope + ' .professional-course-form');
+            const $master = $(scope + ' .master-course-form');
 
             $tenth.hide().find('input').prop('required', false);
             $twelfth.hide().find('input').prop('required', false);
@@ -10824,7 +10859,7 @@ function dsFormatDisplay(dateStr) {
         $.ajax({
             url: '{{ route("admin-marksheet-pending") }}',
             type: 'GET',
-            data: { institute: institute, search: search },
+            data: { institute: institute, search: search, _t: Date.now() },
             success: function(response) {
                 if (response.status === 200 && response.semesters && response.semesters.length > 0) {
                     let html = '';
@@ -10872,7 +10907,7 @@ function dsFormatDisplay(dateStr) {
         $.ajax({
             url: '{{ route("admin-marksheet-approved") }}',
             type: 'GET',
-            data: { institute: institute, search: search, month: month },
+            data: { institute: institute, search: search, month: month, _t: Date.now() },
             success: function(response) {
                 if (response.status === 200 && response.semesters && response.semesters.length > 0) {
                     let html = '';
@@ -11076,7 +11111,7 @@ function dsFormatDisplay(dateStr) {
         $.ajax({
             url: '{{ route("admin-institute-certificate-ready") }}',
             type: 'GET',
-            data: { institute: institute, search: search },
+            data: { institute: institute, search: search, _t: Date.now() },
             success: function(response) {
                 if (response.status === 200 && response.students && response.students.length > 0) {
                     let html = '';
@@ -11120,7 +11155,7 @@ function dsFormatDisplay(dateStr) {
         $.ajax({
             url: '{{ route("admin-old-student-certificate-ready") }}',
             type: 'GET',
-            data: { institute: institute },
+            data: { institute: institute, _t: Date.now() },
             success: function(response) {
                 if (response.status === 200 && response.students && response.students.length > 0) {
                     let html = '';
@@ -11149,6 +11184,48 @@ function dsFormatDisplay(dateStr) {
     }
 
     $('#old-certificate-institute-filter').on('change', loadOldStudentCertificateTable);
+
+    // Nav click: student 22-26 certificate (all course marksheets approved)
+    $(document).on('click', '.nav-student-226-certificate', function() {
+        load226StudentCertificateTable();
+    });
+
+    // Load 22-26 students whose every course marksheet is approved by admin
+    function load226StudentCertificateTable() {
+        const institute = $('#stu226-certificate-institute-filter').val();
+
+        $.ajax({
+            url: '{{ route("admin-226-student-certificate-ready") }}',
+            type: 'GET',
+            data: { institute: institute, _t: Date.now() },
+            success: function(response) {
+                if (response.status === 200 && response.students && response.students.length > 0) {
+                    let html = '';
+                    response.students.forEach(function(std, index) {
+                        html += '<tr>';
+                        html += '<td class="text-center fze">' + (index + 1) + '</td>';
+                        html += '<td class="fze">' + std.enrollment_no + '</td>';
+                        html += '<td class="fze text-capitalize">' + (std.student_name || '-') + '</td>';
+                        html += '<td class="fze text-capitalize">' + (std.institute_name || '-') + '</td>';
+                        html += '<td class="fze text-capitalize">' + (std.course || '-') + '</td>';
+                        html += '<td class="fze text-center"><span class="badge bg-success">' + std.approved_count + '/' + std.total_semesters + '</span></td>';
+                        html += '<td class="text-center">';
+                        html += '<a href="{{ url("226-certificate") }}/' + std.enrollment_no + '" target="_blank" class="btn btn-sm btn-success fze" title="View Certificate"><i class="bi bi-file-earmark-medical me-1"></i>Certificate</a>';
+                        html += '</td></tr>';
+                    });
+                    $('#stu226-certificate-tbody').html(html);
+                    $('#stu226-certificate-empty').hide();
+                    paginateOldTables();
+                } else {
+                    $('#stu226-certificate-tbody').html('');
+                    $('#stu226-certificate-empty').show();
+                    paginateOldTables(); // destroy any stale DataTable so the empty state shows cleanly
+                }
+            }
+        });
+    }
+
+    $('#stu226-certificate-institute-filter').on('change', load226StudentCertificateTable);
 
     // Nav click: marksheet pending
     $(document).on('click', '.nav-institute-marksheet-pending', function() {
@@ -12673,9 +12750,22 @@ function dsFormatDisplay(dateStr) {
                 data: { course: course, session: session },
                 success: function(res) {
                     if (res.success && res.batches && res.batches.length > 0) {
+                        // Hide months that already have an exam held record for this course+session
+                        var recorded = res.exam_held_months || [];
+                        var available = 0;
+                        var opts = '<option value="">Choose Batch</option>';
                         $.each(res.batches, function(_, b) {
-                            $('#academics-old-eh-batch').append('<option value="' + b + '">' + b + '</option>');
+                            if (recorded.indexOf(b) === -1) {
+                                opts += '<option value="' + b + '">' + b + '</option>';
+                                available++;
+                            }
                         });
+                        if (available === 0) {
+                            $('#academics-old-eh-batch').html('<option value="">Choose Batch</option>');
+                            $('#academics-old-eh-filter-msg').html('<div class="alert alert-success fze py-2 mb-0"><i class="bi bi-check-circle me-2"></i>All months added for this course &amp; session.</div>');
+                        } else {
+                            $('#academics-old-eh-batch').html(opts);
+                        }
                     } else {
                         $('#academics-old-eh-filter-msg').html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-info-circle me-2"></i>No batches found. Please configure batches first.</div>');
                     }
@@ -12744,11 +12834,12 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '#academics-old-eh-save-btn', function() {
             var dept = $('#academics-old-eh-dept').val(), course = $('#academics-old-eh-course').val(),
                 yearSem = $('#academics-old-eh-year-sem').val(), session = $('#academics-old-eh-session').val(),
-                batch = $('#academics-old-eh-batch').val(), examHeld = $('#academics-old-eh-exam-held').val();
+                batch = $('#academics-old-eh-batch').val(), examHeld = $('#academics-old-eh-exam-held').val(),
+                pubDate = $('#academics-old-eh-date-publication').val(), issueDate = $('#academics-old-eh-date-issue').val();
             var sel = $('#academics-old-eh-year-sem option:selected');
             var year = sel.data('year') || '', semester = sel.data('sem') || '';
 
-            if (!dept || !course || !yearSem || !session || !batch || !examHeld) {
+            if (!dept || !course || !yearSem || !session || !batch || !examHeld || !pubDate || !issueDate) {
                 $('#academics-old-eh-save-msg').html('<div class="alert alert-warning fze py-2 mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Please fill all required fields.</div>');
                 return;
             }
@@ -12763,15 +12854,21 @@ function dsFormatDisplay(dateStr) {
                 data: JSON.stringify({ _token: '{{ csrf_token() }}', department: dept, course: course,
                     year: year, semester: semester, session: session, batch: batch,
                     exam_held: examHeld,
-                    date_of_publication: $('#academics-old-eh-date-publication').val(),
-                    date_of_issue: $('#academics-old-eh-date-issue').val() }),
+                    date_of_publication: pubDate,
+                    date_of_issue: issueDate }),
                 success: function(r) {
                     btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Save Exam Held');
                     if (r.status === 'success') {
                         $('#academics-old-eh-save-msg').html('<div class="alert alert-success fze py-2 mb-0"><i class="bi bi-check-circle me-2"></i>' + (r.message || 'Saved successfully!') + '</div>');
                         setTimeout(function() { $('#academics-old-eh-save-msg').html(''); }, 3000);
                         loadAcademicsOldExamHeld();
-                        $('#academics-old-eh-date-publication, #academics-old-eh-date-issue').val('');
+                        // Reset the whole form after a successful save
+                        ehOldResetFrom(1);
+                        $('#academics-old-eh-dept').val('');
+                        $('#academics-old-eh-session').val('');
+                        $('#academics-old-eh-exam-held').val('');
+                        $('#academics-old-eh-date-publication').val('');
+                        $('#academics-old-eh-date-issue').val('');
                     }
                 },
                 error: function(xhr) {
@@ -14636,9 +14733,22 @@ function dsFormatDisplay(dateStr) {
                 data: { course: course, session: session },
                 success: function(res) {
                     if (res.success && res.batches && res.batches.length > 0) {
+                        // Hide months that already have an exam held record for this course+session
+                        var recorded = res.exam_held_months || [];
+                        var available = 0;
+                        var opts = '<option value="">Choose Batch</option>';
                         $.each(res.batches, function(_, b) {
-                            $('#academics-22-26-eh-batch').append('<option value="' + b + '">' + b + '</option>');
+                            if (recorded.indexOf(b) === -1) {
+                                opts += '<option value="' + b + '">' + b + '</option>';
+                                available++;
+                            }
                         });
+                        if (available === 0) {
+                            $('#academics-22-26-eh-batch').html('<option value="">Choose Batch</option>');
+                            $('#academics-22-26-eh-filter-msg').html('<div class="alert alert-success fze py-2 mb-0"><i class="bi bi-check-circle me-2"></i>All months added for this course &amp; session.</div>');
+                        } else {
+                            $('#academics-22-26-eh-batch').html(opts);
+                        }
                     } else {
                         $('#academics-22-26-eh-filter-msg').html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-info-circle me-2"></i>No batches found. Please configure batches first.</div>');
                     }
@@ -14707,11 +14817,12 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '#academics-22-26-eh-save-btn', function() {
             var dept = $('#academics-22-26-eh-dept').val(), course = $('#academics-22-26-eh-course').val(),
                 yearSem = $('#academics-22-26-eh-year-sem').val(), session = $('#academics-22-26-eh-session').val(),
-                batch = $('#academics-22-26-eh-batch').val(), examHeld = $('#academics-22-26-eh-exam-held').val();
+                batch = $('#academics-22-26-eh-batch').val(), examHeld = $('#academics-22-26-eh-exam-held').val(),
+                pubDate = $('#academics-22-26-eh-date-publication').val(), issueDate = $('#academics-22-26-eh-date-issue').val();
             var sel = $('#academics-22-26-eh-year-sem option:selected');
             var year = sel.data('year') || '', semester = sel.data('sem') || '';
 
-            if (!dept || !course || !yearSem || !session || !batch || !examHeld) {
+            if (!dept || !course || !yearSem || !session || !batch || !examHeld || !pubDate || !issueDate) {
                 $('#academics-22-26-eh-save-msg').html('<div class="alert alert-warning fze py-2 mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Please fill all required fields.</div>');
                 return;
             }
@@ -14726,15 +14837,21 @@ function dsFormatDisplay(dateStr) {
                 data: JSON.stringify({ _token: '{{ csrf_token() }}', department: dept, course: course,
                     year: year, semester: semester, session: session, batch: batch,
                     exam_held: examHeld,
-                    date_of_publication: $('#academics-22-26-eh-date-publication').val(),
-                    date_of_issue: $('#academics-22-26-eh-date-issue').val() }),
+                    date_of_publication: pubDate,
+                    date_of_issue: issueDate }),
                 success: function(r) {
                     btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Save Exam Held');
                     if (r.status === 'success') {
                         $('#academics-22-26-eh-save-msg').html('<div class="alert alert-success fze py-2 mb-0"><i class="bi bi-check-circle me-2"></i>' + (r.message || 'Saved successfully!') + '</div>');
                         setTimeout(function() { $('#academics-22-26-eh-save-msg').html(''); }, 3000);
                         loadAcademics226ExamHeld();
-                        $('#academics-22-26-eh-date-publication, #academics-22-26-eh-date-issue').val('');
+                        // Reset the whole form after a successful save
+                        eh226ResetFrom(1);
+                        $('#academics-22-26-eh-dept').val('');
+                        $('#academics-22-26-eh-session').val('');
+                        $('#academics-22-26-eh-exam-held').val('');
+                        $('#academics-22-26-eh-date-publication').val('');
+                        $('#academics-22-26-eh-date-issue').val('');
                     }
                 },
                 error: function(xhr) {
@@ -15155,6 +15272,35 @@ function dsFormatDisplay(dateStr) {
 
     // ========== OLD STUDENT MARKSHEET PENDING/APPROVED ==========
 
+    // Load the admin old-student marks entry list (approved students still pending
+    // marks entry). Refreshes the server-rendered table so a student whose marks
+    // were just entered (auto-approved) disappears without a page reload.
+    function loadAdminOldMarksEntryTable() {
+        $.get('{{ route("admin-old-marks-entry-list") }}', { _t: Date.now() }, function(response) { // _t busts browser cache
+            if (response.status === 200 && response.students) {
+                let html = '';
+                if (response.students.length > 0) {
+                    response.students.forEach(function(stu, index) {
+                        html += '<tr>';
+                        html += '<th scope="row" class="text-capitalize fze main-font">' + (index + 1) + '</th>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + stu.enrollment_no + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_name || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_course || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_centre || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">';
+                        html += '<a href="{{ route("admin-old-marksheet-edit", "") }}/' + stu.enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Enter Marks (Auto-Approved)"><i class="fa-solid fa-file-invoice me-1"></i>Enter Marks</a>';
+                        html += '</td>';
+                        html += '</tr>';
+                    });
+                } else {
+                    html = '<tr><td colspan="6" class="text-center text-muted fze py-4">No old students pending marks entry — all marksheets approved.</td></tr>';
+                }
+                $('#admin-old-marks-entry-tbody').html(html);
+                paginateOldTables();
+            }
+        });
+    }
+
     // Load old marksheet pending table
     function loadOldMarksheetPendingTable() {
         const institute = $('#old-stu-marksheet-pending-institute-filter').val();
@@ -15165,7 +15311,7 @@ function dsFormatDisplay(dateStr) {
         $.ajax({
             url: '{{ route("admin-old-marksheet-pending") }}',
             type: 'GET',
-            data: { institute: institute, search: search },
+            data: { institute: institute, search: search, _t: Date.now() },
             success: function(response) {
                 if (response.status === 200 && response.students && response.students.length > 0) {
                     let html = '';
@@ -15218,7 +15364,7 @@ function dsFormatDisplay(dateStr) {
         $.ajax({
             url: '{{ route("admin-old-marksheet-approved") }}',
             type: 'GET',
-            data: { institute: institute, search: search, month: month },
+            data: { institute: institute, search: search, month: month, _t: Date.now() },
             success: function(response) {
                 if (response.status === 200 && response.students && response.students.length > 0) {
                     let html = '';
@@ -15275,6 +15421,11 @@ function dsFormatDisplay(dateStr) {
             }
         });
     }
+
+    // Nav click: old marks entry (refresh server-rendered list)
+    $(document).on('click', '.nav-admin-old-marksentry', function() {
+        loadAdminOldMarksEntryTable();
+    });
 
     // Nav click: old marksheet pending
     $(document).on('click', '.nav-old-student-marksheet-pending', function() {
@@ -15350,6 +15501,35 @@ function dsFormatDisplay(dateStr) {
 
     // ========== STUDENT 22-26 MARKSHEET PENDING/APPROVED ==========
 
+    // Load the admin 22-26 marks entry list (approved students still pending
+    // marks entry). Refreshes the server-rendered table so a student whose marks
+    // were just entered (auto-approved) disappears without a page reload.
+    function loadAdmin226MarksEntryTable() {
+        $.get('{{ route("admin-226-marks-entry-list") }}', { _t: Date.now() }, function(response) { // _t busts browser cache
+            if (response.status === 200 && response.students) {
+                let html = '';
+                if (response.students.length > 0) {
+                    response.students.forEach(function(stu, index) {
+                        html += '<tr>';
+                        html += '<th scope="row" class="text-capitalize fze main-font">' + (index + 1) + '</th>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + stu.enrollment_no + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_name || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_course || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_centre || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">';
+                        html += '<a href="{{ route("admin-226-marksheet-edit", "") }}/' + stu.enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Enter Marks (Auto-Approved)"><i class="fa-solid fa-file-invoice me-1"></i>Enter Marks</a>';
+                        html += '</td>';
+                        html += '</tr>';
+                    });
+                } else {
+                    html = '<tr><td colspan="6" class="text-center text-muted fze py-4">No 22-26 students pending marks entry — all marksheets approved.</td></tr>';
+                }
+                $('#admin-226-marks-entry-tbody').html(html);
+                paginateOldTables();
+            }
+        });
+    }
+
     // Load 22-26 marksheet pending table
     function load226MarksheetPendingTable() {
         const institute = $('#stu226-marksheet-pending-institute-filter').val();
@@ -15360,7 +15540,7 @@ function dsFormatDisplay(dateStr) {
         $.ajax({
             url: '{{ route("admin-226-marksheet-pending") }}',
             type: 'GET',
-            data: { institute: institute, search: search },
+            data: { institute: institute, search: search, _t: Date.now() },
             success: function(response) {
                 if (response.status === 200 && response.students && response.students.length > 0) {
                     let html = '';
@@ -15413,7 +15593,7 @@ function dsFormatDisplay(dateStr) {
         $.ajax({
             url: '{{ route("admin-226-marksheet-approved") }}',
             type: 'GET',
-            data: { institute: institute, search: search, month: month },
+            data: { institute: institute, search: search, month: month, _t: Date.now() },
             success: function(response) {
                 if (response.status === 200 && response.students && response.students.length > 0) {
                     let html = '';
@@ -15472,6 +15652,11 @@ function dsFormatDisplay(dateStr) {
     }
 
     // Nav click: 22-26 marksheet pending
+    // Nav click: 22-26 marks entry (refresh server-rendered list)
+    $(document).on('click', '.nav-admin-226-marksentry', function() {
+        loadAdmin226MarksEntryTable();
+    });
+
     $(document).on('click', '.nav-student-226-marksheet-pending', function() {
         load226MarksheetPendingTable();
     });

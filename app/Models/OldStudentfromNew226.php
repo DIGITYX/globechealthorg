@@ -38,6 +38,31 @@ class OldStudentfromNew226 extends Model
     }
 
     /**
+     * Expected semester terms for this student's course, taken from the 22-26
+     * syllabus (clg_subject_22_26.term). See the same helper on
+     * OldStudentfromInstituteNew226 for the rationale.
+     */
+    protected static array $expectedTerms226Cache = [];
+
+    public function expectedSemesterTerms226(): \Illuminate\Support\Collection
+    {
+        $key = ($this->old_course ?? '') . '|' . ($this->old_course_department ?? '');
+
+        if (!array_key_exists($key, self::$expectedTerms226Cache)) {
+            self::$expectedTerms226Cache[$key] = ClgSubject226::where('deleted', 0)
+                ->where('courseName', $this->old_course)
+                ->when($this->old_course_department, function ($q, $dept) {
+                    return $q->where('department', $dept);
+                })
+                ->pluck('term')
+                ->unique()
+                ->values();
+        }
+
+        return self::$expectedTerms226Cache[$key];
+    }
+
+    /**
      * True while the student still has a marksheet that needs work (see the
      * same helper on OldStudentfromInstituteNew226 for the rationale).
      */

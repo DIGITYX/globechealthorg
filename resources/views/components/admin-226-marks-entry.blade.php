@@ -12,7 +12,7 @@
                         <th scope="col" class="text-capitalize fze main-font text-center">action</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="admin-226-marks-entry-tbody">
                     @forelse($newoldStudents as $student)
                     <tr>
                         <th scope="row" class="text-capitalize fze main-font">{{ $loop->iteration }}</th>

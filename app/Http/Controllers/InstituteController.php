@@ -481,6 +481,21 @@ class InstituteController extends Controller
             'old-state' => 'required',
             'old-zip' => 'required|digits:6',
             'old-dob' => 'required|date',
+            'old-class-tenschoolorinstitution' => 'nullable',
+            'old-class-tenboardorcouncil' => 'nullable',
+            'old-class-tenfullmarks' => 'nullable',
+            'old-class-tenmarksobtained' => 'nullable',
+            'old-class-twschoolinstitution' => 'nullable',
+            'old-class-twboardorcouncil' => 'nullable',
+            'old-class-twfullmarks' => 'nullable',
+            'old-class-twmarksobtained' => 'nullable',
+            'old-class-professionalinstitution' => 'nullable',
+            'old-class-professionalboard' => 'nullable',
+            'old-class-professionalfullmarks' => 'nullable',
+            'old-class-professionalmarksobtained' => 'nullable',
+            'old-class-tensupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
+            'old-class-twsupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
+            'old-class-professionalsupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
         ]);
 
         $updateData = [
@@ -506,7 +521,30 @@ class InstituteController extends Controller
             'old_state' => $validated['old-state'],
             'old_zip' => $validated['old-zip'],
             'old_dob' => $validated['old-dob'],
+            'old_class_tenschoolorinstitution' => $validated['old-class-tenschoolorinstitution'] ?? null,
+            'old_class_tenboardorcouncil' => $validated['old-class-tenboardorcouncil'] ?? null,
+            'old_class_tenfullmarks' => $validated['old-class-tenfullmarks'] ?? null,
+            'old_class_tenmarksobtained' => $validated['old-class-tenmarksobtained'] ?? null,
+            'old_class_twschoolinstitution' => $validated['old-class-twschoolinstitution'] ?? null,
+            'old_class_twboardorcouncil' => $validated['old-class-twboardorcouncil'] ?? null,
+            'old_class_twfullmarks' => $validated['old-class-twfullmarks'] ?? null,
+            'old_class_twmarksobtained' => $validated['old-class-twmarksobtained'] ?? null,
+            'old_class_professionalinstitution' => $validated['old-class-professionalinstitution'] ?? null,
+            'old_class_professionalboard' => $validated['old-class-professionalboard'] ?? null,
+            'old_class_professionalfullmarks' => $validated['old-class-professionalfullmarks'] ?? null,
+            'old_class_professionalmarksobtained' => $validated['old-class-professionalmarksobtained'] ?? null,
         ];
+
+        // Academic supported documents — only overwrite when a new file is uploaded
+        foreach ([
+            'old-class-tensupporteddocument' => 'old_class_tensupporteddocument',
+            'old-class-twsupporteddocument' => 'old_class_twsupporteddocument',
+            'old-class-professionalsupporteddocument' => 'old_class_professionalsupporteddocument',
+        ] as $input => $column) {
+            if ($request->hasFile($input)) {
+                $updateData[$column] = $request->file($input)->store('studentdetails', 'public');
+            }
+        }
 
         $student->update($updateData);
 
@@ -663,12 +701,26 @@ class InstituteController extends Controller
 
         // Submission is always allowed even with zero wallet balance — the wallet
         // is checked (and blocked) at admin approval time, same as old students.
+        // Still warn the institute up front if its wallet can't cover this course.
+        $walletWarning = null;
+        $institute = Auth::guard('center')->user();
+        $feeInfo = \App\Models\OldCenterFee226::resolveInfo(
+            $institute,
+            $request['s226-course'],
+            $request['s226-session'] ?? null
+        );
+        if ($feeInfo['fee'] > 0 && !$this->walletService->hasSufficientBalance($institute->id, $feeInfo['fee'])) {
+            $currentBalance = $this->walletService->getOrCreateWallet($institute->id)->balance;
+            $walletWarning = "Your institute wallet balance is insufficient for this course (Balance: ₹{$currentBalance}, Required: ₹{$feeInfo['fee']}). The application has been submitted, but approval will be blocked until you top up your wallet.";
+        }
+
         $matchData['status'] = 'pending';
         $result = OldStudentfromInstituteNew226::create($matchData);
         if ($result) {
             return response()->json([
                 'status' => 200,
                 'message' => 'Student Data Successfully Added',
+                'wallet_warning' => $walletWarning,
             ]);
         }
         return response()->json(['status' => 500, 'message' => 'Something went wrong!']);
@@ -727,6 +779,111 @@ class InstituteController extends Controller
         return response()->json($query->orderByDesc('id')->get());
     }
 
+    /**
+     * Institute marks-entry list (old student): approved students who still have
+     * at least one non-approved semester marksheet, with their semester statuses.
+     * Mirrors the server-rendered $oldMarksEntryStudents on the dashboard so the
+     * table can be refreshed via AJAX without a page reload.
+     */
+    public function FetchInstituteOldMarksEntryList()
+    {
+        $institute = Auth::guard('center')->user();
+        $students = OldStudentfromInstituteNew::where('old_centre', $institute->institute_name)
+            ->with('semesterStatuses')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets())
+            ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
+            ->values()
+            ->map(fn ($s) => [
+                'enrollment_no'    => $s->enrollment_no,
+                'old_name'         => $s->old_name,
+                'old_course'       => $s->old_course,
+                'semester_statuses' => $s->semesterStatuses->map(fn ($sem) => [
+                    'syllabus_year'  => $sem->syllabus_year,
+                    'marksheet_status' => $sem->marksheet_status,
+                ])->values(),
+            ]);
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
+     * Institute marks-entry list (22-26 student) — same rule as old student.
+     */
+    public function FetchInstitute226MarksEntryList()
+    {
+        $institute = Auth::guard('center')->user();
+        $students = OldStudentfromInstituteNew226::where('old_centre', $institute->institute_name)
+            ->with('semesterStatuses226')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets226())
+            ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
+            ->values()
+            ->map(fn ($s) => [
+                'enrollment_no'    => $s->enrollment_no,
+                'old_name'         => $s->old_name,
+                'old_course'       => $s->old_course,
+                'semester_statuses' => $s->semesterStatuses226->map(fn ($sem) => [
+                    'syllabus_year'  => $sem->syllabus_year,
+                    'marksheet_status' => $sem->marksheet_status,
+                ])->values(),
+            ]);
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
+     * Institute result list (old student): all approved students with their
+     * semester marksheet statuses, so newly approved marksheets appear without
+     * a page reload.
+     */
+    public function FetchInstituteOldResultList()
+    {
+        $institute = Auth::guard('center')->user();
+        $students = OldStudentfromInstituteNew::where('old_centre', $institute->institute_name)
+            ->with('semesterStatuses')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved')
+            ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
+            ->values()
+            ->map(fn ($s) => [
+                'enrollment_no'    => $s->enrollment_no,
+                'old_name'         => $s->old_name,
+                'old_course'       => $s->old_course,
+                'semester_statuses' => $s->semesterStatuses->map(fn ($sem) => [
+                    'syllabus_year'  => $sem->syllabus_year,
+                    'marksheet_status' => $sem->marksheet_status,
+                ])->values(),
+            ]);
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
+     * Institute result list (22-26 student) — same rule as old student.
+     */
+    public function FetchInstitute226ResultList()
+    {
+        $institute = Auth::guard('center')->user();
+        $students = OldStudentfromInstituteNew226::where('old_centre', $institute->institute_name)
+            ->with('semesterStatuses226')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved')
+            ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
+            ->values()
+            ->map(fn ($s) => [
+                'enrollment_no'    => $s->enrollment_no,
+                'old_name'         => $s->old_name,
+                'old_course'       => $s->old_course,
+                'semester_statuses' => $s->semesterStatuses226->map(fn ($sem) => [
+                    'syllabus_year'  => $sem->syllabus_year,
+                    'marksheet_status' => $sem->marksheet_status,
+                ])->values(),
+            ]);
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
     public function Get226StudentDetails($id)
     {
         $institute = Auth::guard('center')->user();
@@ -781,6 +938,21 @@ class InstituteController extends Controller
             's226-state' => 'required',
             's226-zip' => 'required|digits:6',
             's226-dob' => 'required|date',
+            's226-class-tenschoolorinstitution' => 'nullable',
+            's226-class-tenboardorcouncil' => 'nullable',
+            's226-class-tenfullmarks' => 'nullable',
+            's226-class-tenmarksobtained' => 'nullable',
+            's226-class-twschoolinstitution' => 'nullable',
+            's226-class-twboardorcouncil' => 'nullable',
+            's226-class-twfullmarks' => 'nullable',
+            's226-class-twmarksobtained' => 'nullable',
+            's226-class-professionalinstitution' => 'nullable',
+            's226-class-professionalboard' => 'nullable',
+            's226-class-professionalfullmarks' => 'nullable',
+            's226-class-professionalmarksobtained' => 'nullable',
+            's226-class-tensupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
+            's226-class-twsupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
+            's226-class-professionalsupporteddocument' => 'nullable|mimes:pdf,jpg,jpeg,png',
         ]);
 
         $updateData = [
@@ -806,7 +978,30 @@ class InstituteController extends Controller
             'old_state' => $validated['s226-state'],
             'old_zip' => $validated['s226-zip'],
             'old_dob' => $validated['s226-dob'],
+            'old_class_tenschoolorinstitution' => $validated['s226-class-tenschoolorinstitution'] ?? null,
+            'old_class_tenboardorcouncil' => $validated['s226-class-tenboardorcouncil'] ?? null,
+            'old_class_tenfullmarks' => $validated['s226-class-tenfullmarks'] ?? null,
+            'old_class_tenmarksobtained' => $validated['s226-class-tenmarksobtained'] ?? null,
+            'old_class_twschoolinstitution' => $validated['s226-class-twschoolinstitution'] ?? null,
+            'old_class_twboardorcouncil' => $validated['s226-class-twboardorcouncil'] ?? null,
+            'old_class_twfullmarks' => $validated['s226-class-twfullmarks'] ?? null,
+            'old_class_twmarksobtained' => $validated['s226-class-twmarksobtained'] ?? null,
+            'old_class_professionalinstitution' => $validated['s226-class-professionalinstitution'] ?? null,
+            'old_class_professionalboard' => $validated['s226-class-professionalboard'] ?? null,
+            'old_class_professionalfullmarks' => $validated['s226-class-professionalfullmarks'] ?? null,
+            'old_class_professionalmarksobtained' => $validated['s226-class-professionalmarksobtained'] ?? null,
         ];
+
+        // Academic supported documents — only overwrite when a new file is uploaded
+        foreach ([
+            's226-class-tensupporteddocument' => 'old_class_tensupporteddocument',
+            's226-class-twsupporteddocument' => 'old_class_twsupporteddocument',
+            's226-class-professionalsupporteddocument' => 'old_class_professionalsupporteddocument',
+        ] as $input => $column) {
+            if ($request->hasFile($input)) {
+                $updateData[$column] = $request->file($input)->store('studentdetails', 'public');
+            }
+        }
 
         $student->update($updateData);
 
@@ -2103,12 +2298,22 @@ class InstituteController extends Controller
 
         // Submission is always allowed even with zero wallet balance — the wallet
         // is checked (and blocked) at admin approval time, same as new admission.
+        // Still warn the institute up front if its wallet can't cover this course.
+        $walletWarning = null;
+        $institute = Auth::guard('center')->user();
+        $feeInfo = \App\Models\OldCenterFee::resolveInfo($institute, $request['old-course']);
+        if ($feeInfo['fee'] > 0 && !$this->walletService->hasSufficientBalance($institute->id, $feeInfo['fee'])) {
+            $currentBalance = $this->walletService->getOrCreateWallet($institute->id)->balance;
+            $walletWarning = "Your institute wallet balance is insufficient for this course (Balance: ₹{$currentBalance}, Required: ₹{$feeInfo['fee']}). The application has been submitted, but approval will be blocked until you top up your wallet.";
+        }
+
         $matchData['status'] = 'pending';
         $result = OldStudentfromInstituteNew::create($matchData);
         if ($result) {
             return response()->json([
                 'status' => 200,
                 'message' => 'Student Data Successfully Added',
+                'wallet_warning' => $walletWarning,
             ]);
         } else {
             return response()->json([

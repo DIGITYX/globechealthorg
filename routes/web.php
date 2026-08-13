@@ -281,6 +281,9 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("old-certificate/{enrollmentno}", "OldCertificate")->name(
             "old-certificate",
         );
+        Route::get("226-certificate/{enrollmentno}", "View226Certificate")->name(
+            "226-certificate",
+        );
         Route::post(
             "approved-center-admission",
             "ApprovecenterAdmission",
@@ -344,10 +347,12 @@ Route::middleware("auth:admin")->group(function () {
         // Clg Admission - Old Students View
         Route::get("admin/clg-admissions", "FetchClgAdmissions")->name("admin-clg-admissions");
         Route::get("admin/clg-certificates", "FetchClgCertificates")->name("admin-clg-certificates");
+        Route::get("admin/clg-marksheet/{enrolmentno}", "ViewClgMarksheet")->name("admin-clg-marksheet");
         Route::post("admin/clg-student-update", "UpdateClgStudentDetails")->name("admin-clg-student-update");
         Route::get("admin/clg-admission-old", "FetchClgAdmissionOld")->name("admin-clg-admission-old");
         Route::get("admin/old-student-institute-apps", "FetchOldStudentInstituteApps")->name("admin-old-student-institute-apps");
         Route::get("admin/old-student-certificate-ready", "FetchOldStudentCertificateReady")->name("admin-old-student-certificate-ready");
+        Route::get("admin/student-226-certificate-ready", "Fetch226StudentCertificateReady")->name("admin-226-student-certificate-ready");
         Route::post("admin/old-student-admission/approve", "ApproveOldStudentAdmission")->name("admin-old-student-admission-approve");
         Route::post("admin/old-student-admission/reject", "RejectOldStudentAdmission")->name("admin-old-student-admission-reject");
         Route::get("admin/old-student-details/{id}", "GetOldStudentDetailsAdmin")->name("admin-old-student-details");
@@ -594,6 +599,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("admin/institute-marksheet/semester/approve", "ApproveSemester")->name("admin-marksheet-semester-approve");
         Route::get("admin/marksheet-back", "MarksheetBack")->name("admin-marksheet-back");
         Route::get("admin/old-marksheet/back", "OldMarksheetBack")->name("admin-old-marksheet-back");
+        Route::get("admin/student-226-marksheet/back", "View226MarksheetBack")->name("admin-226-marksheet-back");
         // Admin Institute Marksheet Entry (Auto-Approve)
         Route::get("admin/institute-marksheet/edit/{enrollmentno}", "AdminInstituteMarksheetEdit")->name("admin-institute-marksheet-edit");
         Route::post("admin/institute-marksheet/save", "AdminInstituteMarksheetSave")->name("admin-institute-marksheet-save");
@@ -605,6 +611,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/old-marksheet/edit/{enrollmentno}", "AdminInstituteOldMarksheetEdit")->name("admin-old-marksheet-edit");
         Route::post("admin/old-marksheet/semester/ajax-save", "AdminInstituteOldMarksheetSemesterSave")->name("admin-old-marksheet-semester-save");
         Route::get("admin/old-marksheet/pending", "FetchOldPendingMarksheets")->name("admin-old-marksheet-pending");
+        Route::get("admin/old-marks-entry/list", "FetchOldMarksEntryList")->name("admin-old-marks-entry-list");
         Route::get("admin/old-marksheet/approved", "FetchOldApprovedMarksheets")->name("admin-old-marksheet-approved");
         Route::get("admin/old-marksheet/approved/months", "FetchOldApprovedMarksheetMonths")->name("admin-old-marksheet-approved-months");
         Route::get("admin/old-marksheet/exam-held-options/{semesterId}", "FetchOldExamHeldForSemester")->name("admin-old-marksheet-exam-held-options");
@@ -615,6 +622,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/student-226-marksheet/edit/{enrollmentno}", "Admin226MarksheetEdit")->name("admin-226-marksheet-edit");
         Route::post("admin/student-226-marksheet/semester/ajax-save", "Admin226MarksheetSemesterSave")->name("admin-226-marksheet-semester-save");
         Route::get("admin/student-226-marksheet/pending", "Fetch226PendingMarksheets")->name("admin-226-marksheet-pending");
+        Route::get("admin/student-226-marks-entry/list", "Fetch226MarksEntryList")->name("admin-226-marks-entry-list");
         Route::get("admin/student-226-marksheet/approved", "Fetch226ApprovedMarksheets")->name("admin-226-marksheet-approved");
         Route::get("admin/student-226-marksheet/approved/months", "Fetch226ApprovedMarksheetMonths")->name("admin-226-marksheet-approved-months");
         Route::get("admin/student-226-marksheet/exam-held-options/{semesterId}", "Fetch226ExamHeldForSemester")->name("admin-226-marksheet-exam-held-options");
@@ -630,6 +638,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/admit-card/pdf/{studentId}", "GenerateAdmitCardPdf")->name("admin-admit-card-pdf");
         Route::get("admin/id-card/{enrollmentNo}", "GenerateIdCard")->name("admin-id-card");
         Route::get("admin/institute/id-card/{id}", "GenerateInstituteIdCard")->name("admin-institute-id-card");
+        Route::get("admin/student-22-26/id-card/{enrollmentNo}", "Generate226StudentIdCard")->name("admin-226-student-id-card");
         // Admit Card Cascade Filters
         Route::get("admin/admit-cards/sessions", "FetchAdmitCardSessions")->name("admin-admit-cards-sessions");
         Route::get("admin/admit-cards/years-sems", "FetchAdmitCardYearsSems")->name("admin-admit-cards-years-sems");
@@ -917,6 +926,22 @@ Route::middleware("auth:center")->group(function () {
                 "institute/226-marksheet/semester-status/{enrollmentno}",
                 "Get226SemesterStatuses",
             )->name("institute-226-marksheet-semester-status");
+            Route::get(
+                "institute/old-marks-entry/list",
+                "FetchInstituteOldMarksEntryList",
+            )->name("institute-old-marks-entry-list");
+            Route::get(
+                "institute/226-marks-entry/list",
+                "FetchInstitute226MarksEntryList",
+            )->name("institute-226-marks-entry-list");
+            Route::get(
+                "institute/old-result/list",
+                "FetchInstituteOldResultList",
+            )->name("institute-old-result-list");
+            Route::get(
+                "institute/226-result/list",
+                "FetchInstitute226ResultList",
+            )->name("institute-226-result-list");
 
             Route::get("institute/passout", "InstitutePassoutIndex");
             Route::get("institute/passout/check/{enrollmentNo}", "InstituteEligibilityCheck");

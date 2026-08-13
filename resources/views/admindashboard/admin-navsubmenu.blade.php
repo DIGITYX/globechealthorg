@@ -105,6 +105,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-226-marksentry"><i class="bi bi-file-invoice me-2"></i>admin marks entry</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-marksheet-pending"><i class="bi bi-hourglass-split me-2"></i>marksheet pending</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-marksheet-approved"><i class="bi bi-check-circle me-2"></i>marksheet approved</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-certificate"><i class="bi bi-file-earmark-medical me-2"></i>certificate</li>
         </ul>
     </div>
 

@@ -13,6 +13,9 @@ return new class extends Migration
             $table->string('examination_controller');
             $table->string('prepared_by');
             $table->string('checked_by');
+            $table->string('verified_by')->nullable();
+            $table->string('director_academics')->nullable();
+            $table->string('stamp_pic')->nullable();
             $table->timestamps();
         });
     }

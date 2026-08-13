@@ -2563,6 +2563,7 @@
                                             <div class="card border-0 shadow-sm mb-3">
                                                 <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
                                                     <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-check-circle me-2"></i>Old Marksheet Approved</h5>
+                                                    <a href="{{ route('admin-old-marksheet-back') }}" target="_blank" class="btn btn-sm btn-secondary fze shadow-none"><i class="bi bi-file-earmark me-1"></i>Back Side</a>
                                                 </div>
                                             </div>
                                             <div class="row mb-3">

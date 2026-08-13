@@ -10807,10 +10807,19 @@ function dsFormatDisplay(dateStr) {
 
     // ========== INSTITUTE MARKSHEET APPROVAL FLOW (Per-Semester) ==========
 
+    // Show a spinner row in a marksheet table tbody while the API fetch is in
+    // progress (used by the pending/approved tabs of all three marksheet modules).
+    function showMarksheetTableLoading(tbodySel, emptySel, colspan) {
+        $(tbodySel).html('<tr><td colspan="' + colspan + '" class="text-center fze py-4"><div class="spinner-border spinner-border-sm text-primary me-2"></div><span class="text-muted">Loading marksheets...</span></td></tr>');
+        $(emptySel).hide();
+    }
+
     // Load pending semester marksheets
     function loadMarksheetPendingTable() {
         const institute = $('#marksheet-pending-institute-filter').val();
         const search = $('#marksheet-pending-search-input').val();
+
+        showMarksheetTableLoading('#marksheet-pending-tbody', '#marksheet-pending-empty', 8);
 
         $.ajax({
             url: '{{ route("admin-marksheet-pending") }}',
@@ -10844,6 +10853,10 @@ function dsFormatDisplay(dateStr) {
                     $('#marksheet-pending-empty').show();
                     paginateOldTables(); // destroy any stale DataTable so the custom empty state shows cleanly
                 }
+            },
+            error: function() {
+                $('#marksheet-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load pending marksheets.</td></tr>');
+                $('#marksheet-pending-empty').hide();
             }
         });
     }
@@ -10853,6 +10866,8 @@ function dsFormatDisplay(dateStr) {
         const institute = $('#marksheet-approved-institute-filter').val();
         const search = $('#marksheet-approved-search-input').val();
         const month = $('#marksheet-approved-month-filter').val();
+
+        showMarksheetTableLoading('#marksheet-approved-tbody', '#marksheet-approved-empty', 8);
 
         $.ajax({
             url: '{{ route("admin-marksheet-approved") }}',
@@ -10883,6 +10898,10 @@ function dsFormatDisplay(dateStr) {
                     $('#marksheet-approved-empty').show();
                     paginateOldTables(); // destroy any stale DataTable so the custom empty state shows cleanly
                 }
+            },
+            error: function() {
+                $('#marksheet-approved-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load approved marksheets.</td></tr>');
+                $('#marksheet-approved-empty').hide();
             }
         });
     }
@@ -14108,6 +14127,14 @@ function dsFormatDisplay(dateStr) {
                 type: 'GET',
                 success: function(res) {
                     tbody.empty();
+                    // Enable "Disable All Current Sessions" only when some session is current
+                    var hasCurrent = false;
+                    if (res.data) {
+                        $.each(res.data, function(i, item) {
+                            if (item.is_current) hasCurrent = true;
+                        });
+                    }
+                    $('#clear-226-current-sessions-btn').prop('disabled', !hasCurrent);
                     if (res.data && res.data.length > 0) {
                         $.each(res.data, function(i, item) {
                             var statusBadge = item.status == 'active' ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>';
@@ -14285,6 +14312,38 @@ function dsFormatDisplay(dateStr) {
                     } else {
                         alert(msg);
                     }
+                }
+            });
+        });
+
+        // Disable ALL current sessions (22-26) — no session marked current → old fee applies
+        $(document).on('click', '#clear-226-current-sessions-btn', function() {
+            var btn = $(this);
+            if (!confirm('Disable ALL current sessions? 22-26 admissions will then use the allotted old fee for every session.')) {
+                return;
+            }
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Disabling...');
+            $.ajax({
+                url: '{{ route("academics-22-26-clear-current-session") }}',
+                method: 'PATCH',
+                data: { _token: '{{ csrf_token() }}' },
+                success: function(r) {
+                    loadAcademics226Sessions();
+                    if (typeof showLiveToast === 'function') {
+                        showLiveToast('success', 'Current Sessions', r.message || 'Current sessions updated.');
+                    }
+                },
+                error: function(xhr) {
+                    var msg = 'Could not disable current sessions.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    if (typeof showLiveToast === 'function') {
+                        showLiveToast('danger', 'Error', msg);
+                    } else {
+                        alert(msg);
+                    }
+                },
+                complete: function() {
+                    btn.prop('disabled', false).html('<i class="bi bi-toggle-off me-1"></i>Disable All Current Sessions');
                 }
             });
         });
@@ -15101,6 +15160,8 @@ function dsFormatDisplay(dateStr) {
         const institute = $('#old-stu-marksheet-pending-institute-filter').val();
         const search = $('#old-stu-marksheet-pending-search-input').val();
 
+        showMarksheetTableLoading('#old-stu-marksheet-pending-tbody', '#old-stu-marksheet-pending-empty', 6);
+
         $.ajax({
             url: '{{ route("admin-old-marksheet-pending") }}',
             type: 'GET',
@@ -15138,6 +15199,10 @@ function dsFormatDisplay(dateStr) {
                     $('#old-stu-marksheet-pending-empty').show();
                     paginateOldTables(); // destroy any stale DataTable so the custom empty state shows cleanly
                 }
+            },
+            error: function() {
+                $('#old-stu-marksheet-pending-tbody').html('<tr><td colspan="6" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load old marksheets.</td></tr>');
+                $('#old-stu-marksheet-pending-empty').hide();
             }
         });
     }
@@ -15147,6 +15212,8 @@ function dsFormatDisplay(dateStr) {
         const institute = $('#old-stu-marksheet-approved-institute-filter').val();
         const search = $('#old-stu-marksheet-approved-search-input').val();
         const month = $('#old-stu-marksheet-approved-month-filter').val();
+
+        showMarksheetTableLoading('#old-stu-marksheet-approved-tbody', '#old-stu-marksheet-approved-empty', 6);
 
         $.ajax({
             url: '{{ route("admin-old-marksheet-approved") }}',
@@ -15186,6 +15253,10 @@ function dsFormatDisplay(dateStr) {
                     $('#old-stu-marksheet-approved-empty').show();
                     paginateOldTables(); // destroy any stale DataTable so the custom empty state shows cleanly
                 }
+            },
+            error: function() {
+                $('#old-stu-marksheet-approved-tbody').html('<tr><td colspan="6" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load approved old marksheets.</td></tr>');
+                $('#old-stu-marksheet-approved-empty').hide();
             }
         });
     }
@@ -15284,6 +15355,8 @@ function dsFormatDisplay(dateStr) {
         const institute = $('#stu226-marksheet-pending-institute-filter').val();
         const search = $('#stu226-marksheet-pending-search-input').val();
 
+        showMarksheetTableLoading('#stu226-marksheet-pending-tbody', '#stu226-marksheet-pending-empty', 6);
+
         $.ajax({
             url: '{{ route("admin-226-marksheet-pending") }}',
             type: 'GET',
@@ -15321,6 +15394,10 @@ function dsFormatDisplay(dateStr) {
                     $('#stu226-marksheet-pending-empty').show();
                     paginateOldTables();
                 }
+            },
+            error: function() {
+                $('#stu226-marksheet-pending-tbody').html('<tr><td colspan="6" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load 22-26 marksheets.</td></tr>');
+                $('#stu226-marksheet-pending-empty').hide();
             }
         });
     }
@@ -15330,6 +15407,8 @@ function dsFormatDisplay(dateStr) {
         const institute = $('#stu226-marksheet-approved-institute-filter').val();
         const search = $('#stu226-marksheet-approved-search-input').val();
         const month = $('#stu226-marksheet-approved-month-filter').val();
+
+        showMarksheetTableLoading('#stu226-marksheet-approved-tbody', '#stu226-marksheet-approved-empty', 6);
 
         $.ajax({
             url: '{{ route("admin-226-marksheet-approved") }}',
@@ -15369,6 +15448,10 @@ function dsFormatDisplay(dateStr) {
                     $('#stu226-marksheet-approved-empty').show();
                     paginateOldTables();
                 }
+            },
+            error: function() {
+                $('#stu226-marksheet-approved-tbody').html('<tr><td colspan="6" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load approved 22-26 marksheets.</td></tr>');
+                $('#stu226-marksheet-approved-empty').hide();
             }
         });
     }

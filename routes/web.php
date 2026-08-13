@@ -509,6 +509,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("academics-22-26/session", "Fetch226AcademicSessions")->name("academics-22-26-fetch-sessions");
         Route::patch("academics-22-26/session/{id}/toggle-status", "Toggle226AcademicSessionStatus")->name("academics-22-26-toggle-session-status");
         Route::patch("academics-22-26/session/{id}/set-current", "Set226CurrentSession")->name("academics-22-26-set-current-session");
+        Route::patch("academics-22-26/session/clear-current", "Clear226CurrentSession")->name("academics-22-26-clear-current-session");
         Route::patch("academics-22-26/session/{id}", "Update226AcademicSession")->name("academics-22-26-update-session");
         Route::delete("academics-22-26/session/{id}", "Delete226AcademicSession")->name("academics-22-26-delete-session");
 
@@ -592,6 +593,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/institute-marksheet/exam-held-options/{semesterId}", "FetchExamHeldForSemester")->name("admin-marksheet-exam-held-options");
         Route::post("admin/institute-marksheet/semester/approve", "ApproveSemester")->name("admin-marksheet-semester-approve");
         Route::get("admin/marksheet-back", "MarksheetBack")->name("admin-marksheet-back");
+        Route::get("admin/old-marksheet/back", "OldMarksheetBack")->name("admin-old-marksheet-back");
         // Admin Institute Marksheet Entry (Auto-Approve)
         Route::get("admin/institute-marksheet/edit/{enrollmentno}", "AdminInstituteMarksheetEdit")->name("admin-institute-marksheet-edit");
         Route::post("admin/institute-marksheet/save", "AdminInstituteMarksheetSave")->name("admin-institute-marksheet-save");

@@ -1,7 +1,12 @@
 <div class="academics-22-26-session-view h-100">
-    <h5 class="main-font fw-bold mb-3 fze text-capitalize" style="color:#7a0202;">
-        <i class="bi bi-calendar-range me-2"></i>Session (22-26)
-    </h5>
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h5 class="main-font fw-bold mb-0 fze text-capitalize" style="color:#7a0202;">
+            <i class="bi bi-calendar-range me-2"></i>Session (22-26)
+        </h5>
+        <button type="button" id="clear-226-current-sessions-btn" class="btn btn-outline-danger fze shadow-none" disabled title="Unset the current session flag on every session. 22-26 admissions will then use the allotted old fee.">
+            <i class="bi bi-toggle-off me-1"></i>Disable All Current Sessions
+        </button>
+    </div>
     <form id="academics-22-26-add-session-form" class="p-3 shadow-sm bg-light rounded-2 mb-4">
         @csrf
         <div class="academics-22-26-add-session-result mb-3"></div>

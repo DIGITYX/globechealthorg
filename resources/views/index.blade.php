@@ -223,6 +223,19 @@
             border-bottom: none !important;
         }
         /* latest-notifications end */
+
+        /* Important-notices ticker: seamless upward auto-scroll. Replaces <marquee>,
+           which scrolled the notices off the top and left the box empty for a few
+           seconds before looping (the "notices vanish" bug). The track holds two
+           identical copies of the notices and animates to translateY(-50%), so a
+           copy is always on screen — no empty gap. */
+        .notice-scroll-viewport { overflow: hidden; position: relative; }
+        .notice-scroll-track.is-animated { animation: noticeScrollUp linear infinite; }
+        .notice-scroll-viewport:hover .notice-scroll-track.is-animated { animation-play-state: paused; }
+        @keyframes noticeScrollUp {
+            from { transform: translateY(0); }
+            to   { transform: translateY(-50%); }
+        }
     </style>
     @endsection
     {{--main content start--}}
@@ -332,9 +345,14 @@
                         </div>
                     </div>
                     <div class="card border-0 shadow-sm rounded-2 overflow-hidden" style="height: 50vh !important; background-color: #fbd13a;">
-                        <div class="card-body">
-                            <marquee behavior="scroll" direction="up" class="h-100 w-100 notice-body" onmouseenter="this.stop();" onmouseleave="this.start();">
-                            </marquee>
+                        {{-- min-height: 0 lets the card-body shrink to the card's 50vh,
+                             so the viewport's h-100 clips the notices and the ticker
+                             actually overflows (otherwise the box grows to fit every
+                             notice and nothing ever scrolls). --}}
+                        <div class="card-body" style="min-height: 0;">
+                            <div class="notice-scroll-viewport h-100 w-100">
+                                <div class="notice-body notice-scroll-track"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1126,7 +1144,19 @@
                     }).join('') :
                     '<p>No content found.</p>';
 
-                $('.notice-body').html(content);
+                const $track = $('.notice-body');
+                const $viewport = $track.closest('.notice-scroll-viewport');
+                // Reset, render one copy, then measure.
+                $track.removeClass('is-animated').css('animation-duration', '').html(content);
+                // Only auto-scroll when the notices actually overflow the box; otherwise
+                // leave them static and fully visible (never vanishing). When they do
+                // overflow, duplicate the content so the -50% loop is seamless.
+                if (response.length && $track.prop('scrollHeight') > $viewport.height() + 4) {
+                    const copyHeight = $track.prop('scrollHeight');
+                    $track.html(content + content);
+                    const seconds = Math.max(12, Math.round(copyHeight / 30)); // ~30px/sec
+                    $track.css('animation-duration', seconds + 's').addClass('is-animated');
+                }
             }).fail(() => alert('An error occurred while fetching data.'));
 
             // Fetch and display latest notifications section (from latest_news table)

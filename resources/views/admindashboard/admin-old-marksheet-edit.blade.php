@@ -253,12 +253,15 @@
                 success: function(res) {
                     msgBox.html('<div class="alert alert-success alert-dismissible fade show fze py-2 mb-2"><strong>' + res.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
                     card.find('.semester-status-badge').removeClass('bg-secondary bg-info text-dark bg-warning text-dark bg-danger').addClass('bg-success').text('Approved');
-                    // Update header color
+                    // Update header color; re-enable the button (corrections can still be
+                    // re-saved) — no page reload, the badge above shows the approved state.
                     card.find('.card-header').css('background-color', '#d4edda');
-                    // Refresh page after short delay to show updated status
-                    setTimeout(function() {
-                        location.reload();
-                    }, 1500);
+                    btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i> Save &amp; Auto-Approve ' + semester);
+                    // Signal the dashboard tab so its old-student "marks entry" list drops
+                    // this now-approved student — without reloading either page. This page
+                    // is opened from the list via target="_blank", so it's a separate tab;
+                    // a localStorage write fires a 'storage' event in the dashboard tab.
+                    try { localStorage.setItem('gahsc_marks_entry_saved', 'old:' + Date.now()); } catch (e) {}
                 },
                 error: function(xhr) {
                     var msg = 'Error saving marks.';

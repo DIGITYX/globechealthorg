@@ -2056,7 +2056,13 @@
         }
 
         function fetchNoticesContent() {
-            $.get('{{ route("fetch-notice-content") }}', (response) => {
+            // cache: false appends a timestamp, so the browser never serves a stale
+            // cached response after an update — the table always shows fresh data.
+            $.ajax({
+                url: '{{ route("fetch-notice-content") }}',
+                method: 'GET',
+                cache: false,
+                success: (response) => {
                 const content = response.length ?
                     response.map((item, index) => {
                         const NoticeFileUrl = '{{ asset("storage") }}/' + item.notice_file;
@@ -2098,7 +2104,9 @@
                 if (response.length) {
                     $noticesTable.DataTable({ pageLength: 10, ordering: false, lengthChange: false, searching: false });
                 }
-            }).fail(() => alert('An error occurred while fetching data.'));
+                },
+                error: () => alert('An error occurred while fetching data.')
+            });
         }
 
         function fetchCoursesContent() {
@@ -2695,7 +2703,6 @@
                                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
                             `);
-                        fetchNoticesContent();
                         $('#update-notice-modal-form')[0].reset();
                         setTimeout(() => {
                             $('#update-notice-modal .btn-close').click();
@@ -2721,6 +2728,13 @@
                     }, 2000);
                 }
             });
+        });
+
+        // After the update modal finishes closing, refetch the notices API so the
+        // table reflects the saved changes (refresh happens on close, not while the
+        // modal is still open).
+        $('#update-notice-modal').on('hidden.bs.modal', function() {
+            fetchNoticesContent();
         });
 
         $(document).on('submit', '.course-delete', function(e) {
@@ -3962,7 +3976,18 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         window.paginateOldTables = function() {
             $(document).find('table.old-application-student-table, table.old-admin-application-table').each(function() {
                 var $t = $(this);
-                if ($.fn.DataTable.isDataTable($t[0])) { $t.DataTable().destroy(); }
+                if ($.fn.DataTable.isDataTable($t[0])) {
+                    // DataTables' destroy() restores the tbody to the rows it cached
+                    // when it was first initialised — which would wipe out the fresh
+                    // rows a reload (e.g. after Approve/Reject) just inserted via
+                    // .html(), making the approved row reappear until a full page
+                    // refresh. Capture the current (fresh) tbody, destroy, then put
+                    // the fresh rows back so the re-init reads the updated data.
+                    var $tbody = $t.children('tbody').first();
+                    var freshBody = $tbody.html();
+                    $t.DataTable().destroy();
+                    $t.children('tbody').first().html(freshBody);
+                }
                 if ($t.find('tbody tr').length && $t.find('tbody tr:first td').length > 1) {
                     // data-dt-search="0" opts a table out of the built-in DataTables search box
                     // (used where a view already has its own server-side search input).
@@ -15436,6 +15461,20 @@ function dsFormatDisplay(dateStr) {
     // Nav click: old marks entry (refresh server-rendered list)
     $(document).on('click', '.nav-admin-old-marksentry', function() {
         loadAdminOldMarksEntryTable();
+    });
+
+    // Cross-tab refresh: the admin marks-entry edit pages open in a NEW TAB and,
+    // on Save & Auto-Approve, write 'gahsc_marks_entry_saved' to localStorage. That
+    // fires a 'storage' event in THIS (dashboard) tab, so we refresh the matching
+    // "marks entry" list and the just-approved student drops off — no page reload.
+    window.addEventListener('storage', function(e) {
+        if (e.key !== 'gahsc_marks_entry_saved' || !e.newValue) return;
+        var val = String(e.newValue);
+        if (val.indexOf('old:') === 0 && typeof loadAdminOldMarksEntryTable === 'function') {
+            loadAdminOldMarksEntryTable();
+        } else if (val.indexOf('226:') === 0 && typeof loadAdmin226MarksEntryTable === 'function') {
+            loadAdmin226MarksEntryTable();
+        }
     });
 
     // Nav click: old marksheet pending

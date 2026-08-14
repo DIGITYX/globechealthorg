@@ -8306,9 +8306,26 @@ class AdminController extends Controller
             'institute_name'          => $institute?->institute_name ?: ($student->old_centre ?? ''),
         ];
 
+        // QR as an inline base64 PNG — the external quickchart QR is dropped by
+        // html2canvas (the JPG download), so it must be a raster data URI.
+        $qrImg = null;
+        try {
+            $qrText = 'NAME: ' . trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? ''))
+                . ', ENROLLMENT NO: ' . ($student->applicant_enrollment_no ?? '')
+                . ', COURSE NAME: ' . ($student->applicant_course ?? '');
+            $qrOptions = new \chillerlan\QRCode\QROptions([
+                'outputInterface' => \chillerlan\QRCode\Output\QRGdImagePNG::class,
+                'outputBase64'    => false,
+                'scale'           => 5,
+            ]);
+            $qrImg = base64_encode((new \chillerlan\QRCode\QRCode($qrOptions))->render($qrText));
+        } catch (\Throwable $e) {
+            $qrImg = null;
+        }
+
         return view(
             "admindashboard.226-institute-certificate",
-            compact("student", "sign", "serialNo", "barcodeValue", "certificateNo", "dates", "duration", "examMonthYear", "barcodeImg"),
+            compact("student", "sign", "serialNo", "barcodeValue", "certificateNo", "dates", "duration", "examMonthYear", "barcodeImg", "qrImg"),
         );
     }
 

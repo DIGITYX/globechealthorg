@@ -16,13 +16,24 @@
         @media print {
             @page {
                 size: A4 landscape;
-                margin-left: 0px;
-                margin-right: 0px;
-                margin-top: 0px;
-                margin-bottom: 0px;
                 margin: 0;
                 -webkit-print-color-adjust: exact;
             }
+
+            /* Fit the certificate to exactly ONE A4 landscape page. The sheet is
+               already A4-landscape sized (297mm wide x ~790px tall); the 2nd page
+               came from the body's default margin, the 800px wrapper and the
+               on-screen buttons. Reset those for print. */
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 297mm;
+                height: 210mm;
+                overflow: hidden;
+                background: #fff;
+            }
+            #certWrapper { height: auto !important; }
+            center, form, #download { display: none !important; }
 
             .bg {
                 visibility: visible;
@@ -74,7 +85,7 @@
 
 <body>
 
-    <div style="height: 800px;">
+    <div id="certWrapper" style="height: 800px;">
         <div style="background-position: center;max-width: 297mm;min-width:297mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg" id="printabledownloadArea">
             <div style="background-image: url('/assets/images/certificate2226.png'); background-position: center;background-size: 100% 100%;max-height:790px;min-height: 790px;max-width: 297mm;min-width:297mm; border-collapse:collapse;margin: 0px auto;font-weight:400; padding: 45px;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg">
                 <div style="display: flex; justify-content: space-between;">
@@ -94,8 +105,14 @@
                     <div style="margin-right: 15px;">
                         <p class="col fw-bold mb-1" style="margin-top: 20px; color: #7A0202;  font-family: serif;">SL NO. {{ $serialNo ?? '' }}</p>
 
-                        <img src="https://quickchart.io/qr?text=NAME: {{ $student->applicant_first_name }} {{ $student->applicant_last_name }}, ENROLLMENT NO: {{ $student->applicant_enrollment_no }}, COURSE NAME: {{ $student->applicant_course }}"
-                             alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
+                        @if(!empty($qrImg))
+                            {{-- Inline raster PNG: renders in browser, print AND the html2canvas JPG. --}}
+                            <img src="data:image/png;base64,{{ $qrImg }}"
+                                 alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
+                        @else
+                            <img src="https://quickchart.io/qr?text=NAME: {{ $student->applicant_first_name }} {{ $student->applicant_last_name }}, ENROLLMENT NO: {{ $student->applicant_enrollment_no }}, COURSE NAME: {{ $student->applicant_course }}"
+                                 alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
+                        @endif
 
                     </div>
                 </div>
@@ -147,7 +164,7 @@
                     </div>
                     <div>
                         @if($sign && $sign->examination_controller)
-                            <img src="{{ url('storage') . '/' . $sign->examination_controller }}" alt="signature" style="height: 30px; text-align: center; margin-right: 100px;">
+                            <img src="{{ url('storage') . '/' . $sign->examination_controller }}" alt="signature" style="height: 60px; text-align: center; margin-right: 100px;">
                         @endif
                     </div>
                 </div>

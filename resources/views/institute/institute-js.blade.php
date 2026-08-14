@@ -1097,17 +1097,20 @@
                 $('#inst-old-edit-course').html('<option value="">Select Department First</option>');
                 return;
             }
+            // OLD-student courses live in clg_skill_development (via clg_department_old),
+            // NOT create_courses — same endpoint the old-student admission form uses.
             $.ajax({
-                url: "{{ route('course-fetch-institute') }}",
-                method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept },
+                url: "{{ route('institute-old-courses-fetch') }}",
+                method: 'GET',
+                data: { department: dept },
                 success: function(response) {
                     var $sel = $('#inst-old-edit-course');
                     $sel.empty().html('<option value="">Select Course</option>');
                     if (response.status == 200 && response.course) {
                         $.each(response.course, function(idx, val) {
-                            var selected = val.course === selectedCourse ? ' selected' : '';
-                            $sel.append('<option value="' + val.course + '"' + selected + '>' + val.course + '</option>');
+                            var name = val.course || val.academic_course_name || '';
+                            var selected = name === selectedCourse ? ' selected' : '';
+                            $sel.append('<option value="' + name + '"' + selected + '>' + name + '</option>');
                         });
                     }
                 }

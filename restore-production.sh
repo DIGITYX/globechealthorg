@@ -3,11 +3,11 @@
 # restore-production.sh — Phase 2: wipe local/prod DB and restore REAL data.
 #
 #   Wipes ALL tables, imports your production backup, re-runs migrations,
-#   imports the 9 legacy SQL files, then runs every import command so the
+#   imports the 10 legacy SQL files, then runs every import command so the
 #   app tables are populated from the legacy data (and files are extracted
 #   from the zips).
 #
-#   The 9 SQL files imported here are the REAL legacy files. If you tested
+#   The 10 SQL files imported here are the REAL legacy files. If you tested
 #   with dummy copies, point --sql-dir at a folder containing the real ones
 #   (e.g. production-sql/). NEVER let dummy files ride along.
 #
@@ -15,7 +15,7 @@
 #   bash restore-production.sh /path/to/prod_backup.sql [options]
 #
 # OPTIONS:
-#   --sql-dir DIR   Folder containing the 9 legacy SQL files (default: project root)
+#   --sql-dir DIR   Folder containing the 10 legacy SQL files (default: project root)
 #   --skip-backup   Skip the drop + backup import (already restored manually)
 #   --skip-migrate  Skip `php artisan migrate`
 #   --skip-files    Skip the zip file-extraction commands (storage restored from file backup)
@@ -74,12 +74,18 @@ if [[ -z "$PHP" ]]; then
     done
 fi
 
-# The 9 legacy raw tables imported directly (NOT created by migrations).
-# NOTE: clg_department_old.sql + clg_skill_development.sql are DUAL-ROLE — they
-# are imported here for the OLD academic module (clg_department_old /
-# clg_skill_development tables read by the app) AND also stay in the project
-# root so `academic:import-226` can parse them into the 22-26 academic tables.
+# The 10 legacy raw tables imported directly (NOT created by migrations).
+# NOTE — DUAL-ROLE files: these are imported here to create the raw tables the
+# app reads directly AND also stay in the project root so an artisan command
+# can parse them:
+#   • clg_admission.sql        → raw clg_admission (admissions list view + clg:import-images)
+#                                + parsed by student226:import-admissions → clg_admission_22_26
+#   • clg_department_old.sql   → raw clg_department_old (Academics Old section)
+#                                + parsed by academic:import-226 → clg_department_22_26
+#   • clg_skill_development.sql→ raw clg_skill_development (old courses)
+#                                + parsed by academic:import-226 → clg_skill_development_22_26
 LEGACY_SQL_FILES=(
+    "clg_admission.sql"
     "clg_admission_old.sql"
     "clg_certificate.sql"
     "clg_online_verification.sql"
@@ -164,17 +170,18 @@ else
     step "1-2/6 Skipping drop + backup import (--skip-backup)"
 fi
 
-# ── 2. Migrate (creates any app tables missing from the old backup) ─────────
-if [[ $SKIP_MIGRATE -eq 0 ]]; then
-    step "3/6 Running php artisan migrate"
-    run "\"$PHP\" artisan migrate --force"
-else
-    step "3/6 Skipping migrate (--skip-migrate)"
-fi
-
-# ── 3. Import the 9 legacy SQL files ────────────────────────────────────────
-step "4/6 Importing the 9 legacy SQL files (from $SQL_DIR)"
+# ── 2. Import the 10 legacy SQL files ──────────────────────────────────────
+#    IMPORTANT: this runs BEFORE `php artisan migrate`. Several migrations add
+#    columns to these raw tables (e.g. clg_department_old.department_content /
+#    is_visible, clg_skill_development.department, dropping certification_body)
+#    — those only apply if the tables already exist when migrate runs. So the
+#    SQL import must come first, then migrate patches the columns.
+step "3/6 Importing the 10 legacy SQL files (from $SQL_DIR)"
 for f in "${LEGACY_SQL_FILES[@]}"; do
+    # Idempotency: drop the raw table first so re-runs never hit "table already
+    # exists" (safe — the SQL file is the source of truth for legacy data).
+    table="${f%.sql}"
+    mysql_exec "DROP TABLE IF EXISTS \`$table\`;"
     if [[ $DRY_RUN -eq 1 ]]; then
         printf '   \033[90m[dry-run] mysql < %s/%s\033[0m\n' "$SQL_DIR" "$f"
     else
@@ -182,6 +189,14 @@ for f in "${LEGACY_SQL_FILES[@]}"; do
         MYSQL_PWD="$DB_PASS" "$MYSQL" -h"$DB_HOST" -P"$DB_PORT" -u"$DB_USER" "$DB_NAME" < "$SQL_DIR/$f"
     fi
 done
+
+# ── 3. Migrate (creates app tables AND patches the legacy raw tables) ──────
+if [[ $SKIP_MIGRATE -eq 0 ]]; then
+    step "4/6 Running php artisan migrate"
+    run "\"$PHP\" artisan migrate --force"
+else
+    step "4/6 Skipping migrate (--skip-migrate)"
+fi
 
 # ── 4. Run the import commands ──────────────────────────────────────────────
 step "5/6 Running import commands"

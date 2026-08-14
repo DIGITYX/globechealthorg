@@ -94,6 +94,9 @@
         }
 
         function loadInstituteStudentApplications() {
+            // Background tabs must not poll — each request opens a MySQL connection
+            // and hammered the shared-hosting max_connections_per_hour quota.
+            if (document.hidden) return;
             $.ajax({
                 url: "{{ route('institute-my-students') }}",
                 method: 'GET',
@@ -134,7 +137,7 @@
         $('#v-pills-student-applications-tab').on('shown.bs.tab', function() {
             loadInstituteStudentApplications();
             if (instStudentRefreshTimer) clearInterval(instStudentRefreshTimer);
-            instStudentRefreshTimer = setInterval(loadInstituteStudentApplications, 15000);
+            instStudentRefreshTimer = setInterval(loadInstituteStudentApplications, 60000);
         });
 
         $('#v-pills-student-applications-tab').on('hide.bs.tab', function() {
@@ -294,6 +297,8 @@
         var instOldStudentRefreshTimer = null;
 
         function instOldStudentSilentRefresh() {
+            // Background tabs must not poll — see loadInstituteStudentApplications.
+            if (document.hidden) return;
             // If the user has filters active on the approved/rejected tables, a full
             // re-render would wipe their filtered view. Refresh only the pending list
             // + status badges instead, and leave the filtered tables untouched.
@@ -325,7 +330,7 @@
         $('#v-pills-old-site-old-student-tab').on('shown.bs.tab', function() {
             loadInstituteOldStudentApplications();
             if (instOldStudentRefreshTimer) clearInterval(instOldStudentRefreshTimer);
-            instOldStudentRefreshTimer = setInterval(instOldStudentSilentRefresh, 15000);
+            instOldStudentRefreshTimer = setInterval(instOldStudentSilentRefresh, 60000);
         });
 
         $('#v-pills-old-site-old-student-tab').on('hide.bs.tab', function() {
@@ -3331,6 +3336,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         }
 
         function loadInstituteS226StudentApplications() {
+            // Background tabs must not poll — see loadInstituteStudentApplications.
+            if (document.hidden) return;
             $.ajax({
                 url: "{{ route('institute-226-student-applications') }}",
                 method: 'GET',
@@ -3401,7 +3408,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $('#v-pills-student-226-applications-tab').on('shown.bs.tab', function() {
             loadInstituteS226StudentApplications();
             if (instS226RefreshTimer) clearInterval(instS226RefreshTimer);
-            instS226RefreshTimer = setInterval(loadInstituteS226StudentApplications, 15000);
+            instS226RefreshTimer = setInterval(loadInstituteS226StudentApplications, 60000);
         });
 
         $('#v-pills-student-226-applications-tab').on('hide.bs.tab', function() {
@@ -3422,6 +3429,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
 
         // ─── Old Student Marks Entry table (AJAX refresh) ───────────────────
         function loadInstituteOldMarksEntryTable() {
+            // Background tabs must not poll — see loadInstituteStudentApplications.
+            if (document.hidden) return;
             $.ajax({
                 url: "{{ route('institute-old-marks-entry-list') }}",
                 method: 'GET',
@@ -3466,6 +3475,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
 
         // ─── 22-26 Marks Entry table (AJAX refresh) ─────────────────────────
         function loadInstitute226MarksEntryTable() {
+            // Background tabs must not poll — see loadInstituteStudentApplications.
+            if (document.hidden) return;
             $.ajax({
                 url: "{{ route('institute-226-marks-entry-list') }}",
                 method: 'GET',
@@ -3510,6 +3521,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
 
         // ─── Old Student Result table (AJAX refresh) ────────────────────────
         function loadInstituteOldResultTable() {
+            // Background tabs must not poll — see loadInstituteStudentApplications.
+            if (document.hidden) return;
             $.ajax({
                 url: "{{ route('institute-old-result-list') }}",
                 method: 'GET',
@@ -3554,6 +3567,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
 
         // ─── 22-26 Result table (AJAX refresh) ──────────────────────────────
         function loadInstitute226ResultTable() {
+            // Background tabs must not poll — see loadInstituteStudentApplications.
+            if (document.hidden) return;
             $.ajax({
                 url: "{{ route('institute-226-result-list') }}",
                 method: 'GET',
@@ -3614,7 +3629,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             }
             if (start && loadFn) {
                 loadFn();
-                instTablePollers[key] = setInterval(loadFn, 15000);
+                instTablePollers[key] = setInterval(loadFn, 60000);
             }
         }
 

@@ -4,26 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Statement of Marks - {{ $semSem->enrollment_no }}</title>
+    {{-- Project font (Montserrat), same as the admin panel --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Times New Roman', Times, serif;
+            font-family: "Montserrat", Arial, sans-serif;
             background: #d9d9d9;
             padding: 20px;
             font-weight: bold;
         }
 
+        /* These three header lines stay in Roman (serif), everything else uses the
+           project font (Montserrat). */
+        .subtitle, .main-title, .year {
+            font-family: 'Times New Roman', Times, serif;
+        }
+
         .a4-container, .a4-container * { font-weight: bold; }
 
+        /* Authored at 255mm wide. min-height is set to the A4 ratio at that width
+           (255 * 297/210 = 360.6mm) so the sheet — and therefore the html2canvas
+           JPG — is exactly A4 proportioned. Print scales the whole 255mm sheet down
+           to a 210mm A4 page (see @media print), so PDF and JPG match. */
         .a4-container {
             width: 255mm;
-            min-height: 297mm;
+            min-height: 360.6mm;
             margin: 0 auto;
             position: relative;
             background-color: #fdfaf3;
             background-image: url("{{ asset('assets/images/marksheetback.png') }}");
-            background-size: cover;
+            background-size: 100% 100%;
             background-position: center top;
             background-repeat: no-repeat;
             padding: 15mm;
@@ -76,10 +90,10 @@
         .subtitle {
             text-align: center;
             color: red;
-            font-size: 15px;
-            font-style: italic;
+            font-size: 16px;
             margin-bottom: 15px;
             margin-left: 50px;
+            font-weight: 500;
         }
 
         .title-section {
@@ -197,27 +211,27 @@
         .barcode { width: 260px; height: auto; justify-self: center; display: block; }
         .qr-code { width: 85px; height: 85px; justify-self: end; display: block; }
 
+        /* Print → one A4 portrait page. The sheet keeps its authored 255mm layout and
+           is scaled DOWN to A4 width (210/255 = 0.8235) as one uniform layer, so the
+           hacky margins never reflow/break. 255mm*0.8235 = 210mm; 360.6mm*0.8235 =
+           297mm. body is clipped to A4 so nothing spills to a 2nd page. */
         @media print {
-            body { background: white; padding: 0; margin: 0; }
-            .a4-container { width: 210mm; min-height: 297mm; margin: 0; padding: 15mm; box-shadow: none; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            @page { size: A4; margin: 0; }
+            @page { size: A4 portrait; margin: 0; }
+            html, body {
+                background: #fff; margin: 0; padding: 0;
+                display: block; width: 210mm; height: 297mm; overflow: hidden;
+            }
+            .a4-container {
+                width: 255mm;
+                min-height: 360.6mm;
+                transform: scale(0.8235);
+                transform-origin: top left;
+                margin: 0;
+                box-shadow: none;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
             .no-print { display: none !important; }
-        }
-
-        @media screen and (max-width: 900px) {
-            .a4-container { width: 100%; min-height: auto; padding: 10mm; background-size: cover; }
-        }
-
-        @media screen and (max-width: 768px) {
-            .header { flex-direction: column; gap: 12px; }
-            .council-name { font-size: 17px; padding: 8px 22px; }
-            .main-title { font-size: 26px; }
-            .title-section { flex-direction: column; align-items: center; gap: 15px; }
-            .student-photo { width: 110px; height: 130px; }
-            .info-section { grid-template-columns: 1fr; gap: 12px; }
-            .footer-section { grid-template-columns: 1fr; gap: 20px; }
-            .marks-table, .summary-table { font-size: 11px; }
-            .marks-table th, .marks-table td, .summary-table th, .summary-table td { padding: 5px 3px; }
         }
 
         /* Action buttons styled like the other converted marksheet views */
@@ -315,7 +329,7 @@
 
                 <div class="header-center">
                     <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 24px; font-weight: 800 !important;">GLOBE ALLIED</h5>
-                            <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important; border-radius: 20px;padding: 10px 7px 10px 5px;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
+                            <p style="background-color: #F59B29; font-size: 15px; font-weight: 800 !important; border-radius: 20px;padding: 10px 12px; white-space: nowrap;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
                 </div>
 
                 <div class="serial-no">Sr No.: {{ $serialNo }}</div>
@@ -502,12 +516,8 @@
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
     <script>
     function printCertificate() {
-        var pageContents = document.querySelector(".a4-container").outerHTML;
-        var originalContents = document.body.innerHTML;
-        document.body.innerHTML = pageContents;
+        // @media print scales the sheet to one A4 page and hides the buttons.
         window.print();
-        document.body.innerHTML = originalContents;
-        location.reload();
     }
 
     function downloadImage() {

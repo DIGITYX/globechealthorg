@@ -17,11 +17,11 @@ class ClgSkillDevelopment226 extends Model
     public $timestamps = false;
 
     /**
-     * A course has many subjects (via clg_subject_22_26.course which stores the skill_development id).
+     * A course has many subjects (via clg_subject.course which stores the skill_development id).
      */
     public function subjects()
     {
-        return $this->hasMany(ClgSubject226::class, 'course', 'id');
+        return $this->hasMany(ClgSubject::class, 'course', 'id');
     }
 
     /**
@@ -31,11 +31,11 @@ class ClgSkillDevelopment226 extends Model
     {
         return $this->hasOneThrough(
             ClgDepartment226::class,
-            ClgSubject226::class,
-            'course',          // Foreign key on clg_subject_22_26
+            ClgSubject::class,
+            'course',          // Foreign key on clg_subject
             'department',      // Local key on clg_department_22_26 (column name)
             'id',              // Local key on clg_skill_development_22_26
-            'department'       // Foreign key on clg_subject_22_26 (department name)
+            'department'       // Foreign key on clg_subject (department name)
         );
     }
 

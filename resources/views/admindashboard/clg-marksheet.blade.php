@@ -28,6 +28,10 @@
         .certificate-container {
             width: 1000px;
             min-height: 1414px;
+            /* Never let the flex parent shrink the sheet below 1000px on narrow
+               screens — shrinking reflows the content taller and breaks both the
+               on-screen layout and the html2canvas JPG capture. */
+            flex-shrink: 0;
             position: relative;
             border: 3px solid #2c3e50;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
@@ -90,7 +94,7 @@
 
         .main-title {
             color: #a93226;
-            font-size: 18px;
+            font-size: 21px;
             font-weight: bold;
             letter-spacing: 1px;
             text-transform: uppercase;
@@ -99,7 +103,7 @@
 
         .sub-title {
             color: #a93226;
-            font-size: 12.5px;
+            font-size: 14.5px;
             margin-top: 3px;
             letter-spacing: 0.5px;
             text-transform: uppercase;
@@ -117,7 +121,10 @@
         .photo-container img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            /* contain (not cover): show the WHOLE photo, uncropped, in browser, JPG
+               and print/PDF. cover crops the top & bottom when printed. */
+            object-fit: contain;
+            object-position: center;
         }
 
         /* Banner Section - Dark Blue Background with Yellow Text */
@@ -154,15 +161,25 @@
             margin-right: 46px;
         }
 
+        /* Single-line border technique (border-collapse: separate + each cell owns
+           only its right & bottom edge, the table owns the top & left). Under
+           html2canvas a collapsed border is drawn by BOTH adjacent cells, so inner
+           lines came out dark/doubled while the outer edge looked faint. One owner
+           per edge makes every line the same 2px #333 in the JPG, matching print. */
         .info-table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-top: 2px solid #333;
+            border-left: 2px solid #333;
             background-color: transparent;
         }
 
         .info-table th,
         .info-table td {
-            border: 2px solid #333;
+            border: 0;
+            border-right: 2px solid #333;
+            border-bottom: 2px solid #333;
             padding: 8px 12px;
             text-align: center;
             font-size: 14px;
@@ -225,7 +242,10 @@
 
         .marks-table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-top: 2px solid #333;
+            border-left: 2px solid #333;
             background-color: transparent;
             font-size: 13px;
         }
@@ -237,7 +257,9 @@
 
         .marks-table th,
         .marks-table td {
-            border: 2px solid #333;
+            border: 0;
+            border-right: 2px solid #333;
+            border-bottom: 2px solid #333;
             padding: 6px 8px;
             text-align: center;
             background-color: transparent;
@@ -290,14 +312,19 @@
 
         .year-table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-top: 2px solid #333;
+            border-left: 2px solid #333;
             background-color: transparent;
             font-size: 14px;
         }
 
         .year-table th,
         .year-table td {
-            border: 2px solid #333;
+            border: 0;
+            border-right: 2px solid #333;
+            border-bottom: 2px solid #333;
             padding: 8px 12px;
             text-align: center;
             background-color: transparent;
@@ -472,13 +499,32 @@
             height: 36px;
         }
 
-        /* Certificate-style print (A4 portrait) */
+        /* Certificate-style print → exactly ONE A4 portrait page.
+           The sheet is a fixed 1000 x 1414px (A4's 1:1.414 ratio), scaled to A4
+           width. transform:scale (NOT zoom) is used because zoom scales each border
+           box independently — at 0.7937 a 2px border rounds to 1px on some cells and
+           2px on others, so tables print with uneven, faint lines. transform scales
+           the whole sheet as one layer, keeping every border crisp and even. body is
+           clipped to A4 so the unscaled 1000px box can't spill to a second page. */
         @media print {
-            body {
-                background: #fff;
+            @page {
+                margin: 0;
+                size: A4 portrait;
+            }
+            html, body {
+                margin: 0;
                 padding: 0;
+                background: #fff;
+                display: block;
+                width: 210mm;
+                height: 297mm;
+                overflow: hidden;
             }
             .certificate-container {
+                width: 1000px;
+                transform: scale(0.7937);
+                transform-origin: top left;
+                margin: 0;
                 box-shadow: none;
                 border: none;
                 -webkit-print-color-adjust: exact !important;
@@ -486,10 +532,6 @@
             }
             .no-print {
                 display: none !important;
-            }
-            @page {
-                margin: 0;
-                size: A4 portrait;
             }
         }
         .certificate-container {
@@ -755,7 +797,12 @@
                     @php
                         $qrText = 'NAME: ' . ($studentData->student_name ?? '') . ', ENROLLMENT NO: ' . ($semSem->enrollment_no ?? '') . ', COURSE: ' . ($studentData->course ?? '') . ', SR.NO: ' . ($serialNo ?? '') . ', DOB: ' . ($studentData->dob ?? '') . ', DATE OF ISSUE: ' . ($issueDate ?? '');
                     @endphp
-                    <img src="https://quickchart.io/qr?text={{ urlencode($qrText) }}" alt="QR Code">
+                    @if(!empty($qrImg))
+                        {{-- Inline raster PNG: renders in browser, print AND the html2canvas JPG. --}}
+                        <img src="data:image/png;base64,{{ $qrImg }}" alt="QR Code">
+                    @else
+                        <img src="https://quickchart.io/qr?text={{ urlencode($qrText) }}" alt="QR Code">
+                    @endif
                 </div>
 
                 <!-- Center: Signature/Controller of Examination from add_sign modal -->
@@ -781,13 +828,13 @@
             <div class="bottom-info">
                 <div>
                     <div class="date-issue">Date of Issue: {{ $issueDate }}</div>
-                    <div class="barcode-container">
+                    <!-- <div class="barcode-container">
                         @if($barcodeImg)
                             <img class="barcode" src="data:image/png;base64,{{ $barcodeImg }}" alt="Barcode">
                         @else
                             <div class="barcode"></div>
                         @endif
-                    </div>
+                    </div> -->
                 </div>
                 <div class="contact-info">
                     Website - http://rahsc-india.org / Email - info.rahscindia@gmail.com
@@ -806,12 +853,9 @@
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
     <script>
     function printCertificate() {
-        var pageContents = document.querySelector(".certificate-container").outerHTML;
-        var originalContents = document.body.innerHTML;
-        document.body.innerHTML = pageContents;
+        // The @media print rules hide the buttons and scale the sheet to one A4
+        // page, so a plain print keeps the exact design (no body-swap/reload hack).
         window.print();
-        document.body.innerHTML = originalContents;
-        location.reload();
     }
 
     function downloadImage() {

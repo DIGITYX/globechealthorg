@@ -16,7 +16,7 @@ use App\Models\OldMarksheetSubmit226;
 use App\Models\OldStudentfromInstituteNew;
 use App\Models\OldStudentfromInstituteNew226;
 use App\Models\ClgSubjectOld;
-use App\Models\ClgSubject226;
+use App\Models\ClgSubject;
 use App\Models\ClgDepartment226;
 use App\Models\ClgSkillDevelopment226;
 use App\Models\ClgSession226;
@@ -2577,8 +2577,8 @@ class InstituteController extends Controller
         if (!$data) { abort(404, 'Student not found.'); }
         $previousResult = $data->marksheets226;
 
-        // Load subjects from ClgSubject226 (22-26 syllabus)
-        $courses = ClgSubject226::where('deleted', 0)
+        // Load subjects from ClgSubject (clg_subject syllabus)
+        $courses = ClgSubject::where('deleted', 0)
             ->where('courseName', $data->old_course)
             ->when($data->old_course_department, function ($q, $dept) {
                 return $q->where('department', $dept);

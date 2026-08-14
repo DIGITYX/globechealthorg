@@ -68,15 +68,26 @@
   .sig-box .sig-line { border-top:1.5px solid #333; margin:2px 10px 4px; }
   .sig-box .sig-title { font-size:12px; font-weight:700; color:#7a1010; line-height:1.3; }
 
+  /* Print → exactly ONE A4 portrait page. The certificate is a fixed 876 x 1238px
+     canvas (already A4's 1:1.414 ratio). The old rule set @page to that raw pixel
+     size, so the PDF came out at a non-standard ~9.1in x 12.9in page instead of A4.
+     Scale the whole canvas to A4 width with transform (one uniform layer = crisp
+     text/lines); 876px * 0.906 = 210mm, 1238px * 0.906 = 296.8mm ≈ one A4 page.
+     body is clipped to A4 so the unscaled 876px box can't spill to a 2nd page. */
   @media print {
-    body { background:#fff; }
+    @page { margin:0; size:A4 portrait; }
+    html, body {
+      margin:0; padding:0; background:#fff;
+      display:block; width:210mm; height:297mm; overflow:hidden;
+    }
     .cert {
+      transform:scale(0.906);
+      transform-origin:top left;
       box-shadow:none;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
     .no-print { display:none !important; }
-    @page { margin:0; size:876px 1238px; }
   }
   .cert {
     -webkit-print-color-adjust: exact;
@@ -262,13 +273,9 @@
 <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
 <script>
 function printCertificate() {
-    // Use outerHTML so the .cert container (with CSS background) is preserved
-    var pageContents = document.querySelector(".cert").outerHTML;
-    var originalContents = document.body.innerHTML;
-    document.body.innerHTML = pageContents;
+    // The @media print rules hide the buttons and scale the canvas to one A4 page,
+    // so a plain print keeps the exact design (no body-swap/reload hack).
     window.print();
-    document.body.innerHTML = originalContents;
-    location.reload();
 }
 
 function downloadImage() {

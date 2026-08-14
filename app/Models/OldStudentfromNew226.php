@@ -49,7 +49,7 @@ class OldStudentfromNew226 extends Model
         $key = ($this->old_course ?? '') . '|' . ($this->old_course_department ?? '');
 
         if (!array_key_exists($key, self::$expectedTerms226Cache)) {
-            self::$expectedTerms226Cache[$key] = ClgSubject226::where('deleted', 0)
+            self::$expectedTerms226Cache[$key] = ClgSubject::where('deleted', 0)
                 ->where('courseName', $this->old_course)
                 ->when($this->old_course_department, function ($q, $dept) {
                     return $q->where('department', $dept);

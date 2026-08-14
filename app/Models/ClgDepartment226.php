@@ -25,7 +25,7 @@ class ClgDepartment226 extends Model
      */
     public function subjects()
     {
-        return $this->hasMany(ClgSubject226::class, 'department', 'department');
+        return $this->hasMany(ClgSubject::class, 'department', 'department');
     }
 
     /**
@@ -35,11 +35,11 @@ class ClgDepartment226 extends Model
     {
         return $this->hasManyThrough(
             ClgSkillDevelopment226::class,
-            ClgSubject226::class,
-            'department',      // Foreign key on clg_subject_22_26
+            ClgSubject::class,
+            'department',      // Foreign key on clg_subject
             'id',              // Foreign key on clg_skill_development_22_26
             'department',      // Local key on clg_department_22_26
-            'course'           // Local key on clg_subject_22_26 (references clg_skill_development_22_26.id)
+            'course'           // Local key on clg_subject (references clg_skill_development_22_26.id)
         );
     }
 }

@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Globe Allied Healthcare Skill Council - Student ID Card (22-26)</title>
+    {{-- Project font (same as the admin panel: Montserrat) --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -17,7 +21,7 @@
             align-items: center;
             min-height: 100vh;
             background-color: #e0e0e0;
-            font-family: 'Arial', 'Segoe UI', sans-serif;
+            font-family: "Montserrat", 'Segoe UI', Arial, sans-serif;
         }
 
         /* Main Card Container - matches id-card-bg.png proportions */
@@ -51,8 +55,11 @@
 
         .logo img {
             width: 100%;
-            height: 100%;
-            object-fit: contain;
+            height: auto;
+            max-height: 100%;
+            /* height:auto (not height:100% + object-fit) — html2canvas ignores
+               object-fit and stretches the logo to fill the square box, making it
+               look horizontally extended in the JPG. Natural aspect fixes it. */
             opacity: 0.92;
         }
 
@@ -76,11 +83,13 @@
             background-color: rgba(255, 230, 150, 0.78);
             padding: 4px 9px;
             border-radius: 28px;
+            white-space: nowrap;
         }
 
         .healthcare-pill span {
-            font-size: 14px;
+            font-size: 12px;
             font-weight: 700;
+            letter-spacing: -0.2px;
             color: rgba(120, 20, 20, 0.9);
         }
 
@@ -226,44 +235,54 @@
             bottom: 0;
             left: 0;
             right: 0;
-            padding: 10px 13px;
+            padding: 10px 10px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
         }
 
         .footer-label {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
             color: rgba(55, 12, 12, 0.88);
             white-space: nowrap;
         }
 
+        /* Sized so each half of the address (split by the explicit <br>) stays on a
+           single line — Montserrat is wider than the original Arial, so the first
+           half was wrapping "Road," onto a 3rd line. */
         .footer-address {
-            font-size: 11.5px;
+            font-size: 10px;
             font-weight: 600;
+            letter-spacing: -0.2px;
             color: rgba(55, 12, 12, 0.84);
-            line-height: 1.2;
+            line-height: 1.25;
+            white-space: nowrap;
         }
 
         /* ===== PRINT: locks to a portrait ID-1 card (54 x 85.6 mm) ===== */
         .print-page{ width:auto; height:auto; }
 
+        /* Print → one card-sized page that the 435x680px design fills edge to edge.
+           The page height (84.4mm) matches the card's aspect (54 * 680/435), so the
+           card fills it with no white strip. transform maps 435px → 54mm: 54mm is
+           204.1px at 96dpi, so scale = 204.1/435 ≈ 0.4692. (The old 0.1241 treated
+           54mm as 54px, printing the card at a quarter size in the corner.) */
         @media print {
             @page{
-                size: 54mm 85.6mm;
+                size: 54mm 84.4mm;
                 margin: 0;
             }
             html, body{
                 margin:0; padding:0;
-                width:54mm; height:85.6mm;
+                width:54mm; height:84.4mm;
                 display:block;
                 background:transparent;
                 -webkit-print-color-adjust:exact;
                 print-color-adjust:exact;
             }
             .print-page{
-                width:54mm; height:85.6mm;
+                width:54mm; height:84.4mm;
                 overflow:hidden;
                 position:relative;
                 background:transparent;
@@ -273,7 +292,7 @@
             .id-card{
                 position:absolute;
                 top:0; left:0;
-                transform: scale(0.1241);
+                transform: scale(0.4692);
                 transform-origin: top left;
                 box-shadow:none;
                 background-image: url('{{ asset("assets/images/id-card-bg.png") }}') !important;

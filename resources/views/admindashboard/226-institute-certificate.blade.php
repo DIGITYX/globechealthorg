@@ -114,7 +114,7 @@
                     </div>
                 </div>
                 <div class="pt-2 fs-5" style="line-height: normal; font-family: serif;">
-                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase">{{ $student->applicant_first_name }} {{ $student->applicant_last_name }}</strong><br>Son/Daughter of <strong class="text-uppercase">{{ $student->applicant_father_name }}</strong><br>has successfully completed <strong class="text-uppercase">{{ $student->applicant_course }}</strong><br>from <strong class="text-uppercase">{{ $student->institute_name }}</strong><br>He/She completed all requirements and criteria for
+                    <p class="mb-0" style="color: #7A0202;">This is to certify that Mr./ Ms. <strong class="text-uppercase">{{ $student->applicant_first_name }} {{ $student->applicant_last_name }}</strong><br>Son/Daughter of <strong class="text-uppercase">{{ $student->applicant_father_name }}</strong><br>has passed <strong class="text-uppercase">{{ $student->applicant_course }}</strong><br>in <strong>{{ $examMonthYear ?: 'Apr,2026' }}</strong> Examination bearing Enrollment no. <strong> {{ $student->applicant_enrollment_no }} </strong><br>He/She completed all requirements and criteria for
                         the said certification <br>through examination. <br>His/Her conduct as per our official record is
                         satisfactory.
                     </p>
@@ -138,7 +138,12 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; padding: 0px 150px 0px 120px; margin-top: 15px;">
                     <div>
-                        <img src="https://quickchart.io/barcode?type=code39&text={{ $barcodeValue ?? $student->applicant_enrollment_no }}" alt="barcode" style="height: 40px; width: 100%;">
+                        @if(!empty($barcodeImg))
+                            {{-- Inline raster PNG: renders in browser, print AND the html2canvas JPG. --}}
+                            <img src="data:image/png;base64,{{ $barcodeImg }}" alt="barcode" style="height: 60px; width: 220px;">
+                        @else
+                            <img src="https://quickchart.io/barcode?type=code39&text={{ $barcodeValue ?? $student->applicant_enrollment_no }}" alt="barcode" style="height: 60px; width: 220px;">
+                        @endif
                     </div>
                     <div>
                         @if($sign && $sign->examination_controller)

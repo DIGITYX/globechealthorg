@@ -45,7 +45,6 @@ use App\Models\ClgAdmission226;
 use App\Models\ClgSubject;
 use App\Models\OldStudentfromNew226;
 use App\Models\OldStudentfromInstituteNew226;
-use App\Models\ClgSubject226;
 use App\Models\ClgSession226;
 use App\Models\ClgBatchSchedule226;
 use App\Models\ClgOccupied226;
@@ -3690,9 +3689,12 @@ class AdminController extends Controller
     }
 
     /**
-     * Normalize an old-syllabus term/year label so that all variants of the
-     * same year display identically (e.g. "First Year", "1 Year", "1st Year"
-     * all become "1st Year"). Unrecognized values pass through unchanged.
+     * Normalize a term/year label so that every spelling of the same semester
+     * maps to one canonical label: "First Year", "1 Year", "1st Year" and
+     * "Term 1" all become "1st Year" (same for 2nd..6th). The 22-26 syllabus
+     * stores terms as "Term 1" while imported marksheet semesters are stored
+     * as "1st Year", so comparisons must normalize both sides. Unrecognized
+     * values pass through trimmed unchanged.
      */
     private function normalizeOldTerm(string $term): string
     {
@@ -3703,16 +3705,79 @@ class AdminController extends Controller
             '1 year'     => '1st Year',
             '1st'        => '1st Year',
             '1'          => '1st Year',
+            'term 1'     => '1st Year',
+            'term1'      => '1st Year',
+            'first semester' => '1st Year',
+            '1st semester'   => '1st Year',
+            '1 semester'     => '1st Year',
+            '1st sem'        => '1st Year',
+            'semester 1'     => '1st Year',
+            'sem 1'          => '1st Year',
             'second year' => '2nd Year',
             '2nd year'   => '2nd Year',
             '2 year'     => '2nd Year',
             '2nd'        => '2nd Year',
             '2'          => '2nd Year',
+            'term 2'     => '2nd Year',
+            'term2'      => '2nd Year',
+            'second semester' => '2nd Year',
+            '2nd semester'    => '2nd Year',
+            '2 semester'      => '2nd Year',
+            '2nd sem'         => '2nd Year',
+            'semester 2'      => '2nd Year',
+            'sem 2'           => '2nd Year',
             'third year' => '3rd Year',
             '3rd year'   => '3rd Year',
             '3 year'     => '3rd Year',
             '3rd'        => '3rd Year',
             '3'          => '3rd Year',
+            'term 3'     => '3rd Year',
+            'term3'      => '3rd Year',
+            'third semester' => '3rd Year',
+            '3rd semester'   => '3rd Year',
+            '3 semester'     => '3rd Year',
+            '3rd sem'        => '3rd Year',
+            'semester 3'     => '3rd Year',
+            'sem 3'          => '3rd Year',
+            'fourth year' => '4th Year',
+            '4th year'   => '4th Year',
+            '4 year'     => '4th Year',
+            '4th'        => '4th Year',
+            '4'          => '4th Year',
+            'term 4'     => '4th Year',
+            'term4'      => '4th Year',
+            'fourth semester' => '4th Year',
+            '4th semester'    => '4th Year',
+            '4 semester'      => '4th Year',
+            '4th sem'         => '4th Year',
+            'semester 4'      => '4th Year',
+            'sem 4'           => '4th Year',
+            'fifth year' => '5th Year',
+            '5th year'   => '5th Year',
+            '5 year'     => '5th Year',
+            '5th'        => '5th Year',
+            '5'          => '5th Year',
+            'term 5'     => '5th Year',
+            'term5'      => '5th Year',
+            'fifth semester' => '5th Year',
+            '5th semester'   => '5th Year',
+            '5 semester'     => '5th Year',
+            '5th sem'        => '5th Year',
+            'semester 5'     => '5th Year',
+            'sem 5'          => '5th Year',
+            'sixth year' => '6th Year',
+            '6th year'   => '6th Year',
+            '6 year'     => '6th Year',
+            '6th'        => '6th Year',
+            '6'          => '6th Year',
+            'term 6'     => '6th Year',
+            'term6'      => '6th Year',
+            'sixth semester' => '6th Year',
+            '6th semester'   => '6th Year',
+            '6 semester'     => '6th Year',
+            '6th sem'        => '6th Year',
+            'semester 6'     => '6th Year',
+            'sem 6'          => '6th Year',
         ];
         return $map[$key] ?? trim($term);
     }
@@ -8173,7 +8238,7 @@ class AdminController extends Controller
                 ->whereNotNull('duration')
                 ->where('duration', '!=', '')
                 ->value('duration')
-            ?: ClgSubject226::where('courseName', $student->old_course)
+            ?: ClgSubject::where('courseName', $student->old_course)
                 ->where('deleted', 0)
                 ->whereNotNull('duration')
                 ->where('duration', '!=', '')
@@ -8183,11 +8248,50 @@ class AdminController extends Controller
         // Certificate no. + serial + barcode (same pattern as the institute certificate).
         $serialNo = $student->serial_no ?: ($firstMarksheet?->serial_no ?? '');
         $barcodeValue = $student->bar_code ?: $student->enrollment_no;
-        $certificateNo = $serialNo ? 'CERT/' . date('Y') . '/' . $serialNo : '';
+
+        // Certificate no: for legacy (old) students use the certificate_no archived
+        // in the admission table (e.g. "01095"); otherwise generate CERT/YYYY/serial.
+        $legacyCertNo = '';
+        if (!empty($student->legacy_clg_admission_id)) {
+            $legacyCertNo = trim((string) (\App\Models\ClgAdmission226::find($student->legacy_clg_admission_id)?->certificate_no ?? ''));
+        }
+        $certificateNo = $legacyCertNo !== ''
+            ? $legacyCertNo
+            : ($serialNo ? 'CERT/' . date('Y') . '/' . $serialNo : '');
 
         // Date of issue: first semester's date_of_issue -> date_of_publication -> approved_at.
         $semStatuses = $student->semesterStatuses226;
         $dates = $semStatuses->sortBy('approved_at')->first() ?: $semStatuses->first();
+
+        // Exam month/year shown on the certificate body ("Apr,2026") — from the
+        // marksheet exam held date, dynamic per student.
+        $examMonthYear = '';
+        $examDate = $firstMarksheet?->getRawOriginal('exam_held_date')
+            ?: $firstMarksheet?->exam_held_date
+            ?: ($dates->exam_held_date ?? '');
+        if ($examDate) {
+            try {
+                $examMonthYear = \Carbon\Carbon::parse($examDate)->format('M,Y');
+            } catch (\Throwable $e) {
+                $examMonthYear = '';
+            }
+        }
+
+        // Real barcode image (Picqer) as base64 PNG so it renders in browser,
+        // print/PDF and JPG (same pattern as the marksheet front view).
+        $barcodeImg = null;
+        if ($barcodeValue !== '' && $barcodeValue !== null) {
+            try {
+                $barcodeImg = base64_encode((new \Picqer\Barcode\BarcodeGeneratorPNG())->getBarcode(
+                    $barcodeValue,
+                    \Picqer\Barcode\BarcodeGeneratorPNG::TYPE_CODE_128,
+                    2,
+                    45
+                ));
+            } catch (\Throwable $e) {
+                $barcodeImg = null;
+            }
+        }
 
         // Institute menu certificate design expects applicant_* shaped fields.
         $nameParts = preg_split('/\s+/', trim((string) $student->old_name), 2);
@@ -8204,7 +8308,7 @@ class AdminController extends Controller
 
         return view(
             "admindashboard.226-institute-certificate",
-            compact("student", "sign", "serialNo", "barcodeValue", "certificateNo", "dates", "duration"),
+            compact("student", "sign", "serialNo", "barcodeValue", "certificateNo", "dates", "duration", "examMonthYear", "barcodeImg"),
         );
     }
 
@@ -9127,8 +9231,8 @@ class AdminController extends Controller
 
         $previousResult = $data->marksheets226;
 
-        // Load subjects from ClgSubject226 (22-26 syllabus) — same as the institute edit page
-        $courses = ClgSubject226::where('deleted', 0)
+        // Load subjects from ClgSubject (clg_subject syllabus) — same as the institute edit page
+        $courses = ClgSubject::where('deleted', 0)
             ->where('courseName', $data->old_course)
             ->when($data->old_course_department, function ($q, $dept) {
                 return $q->where('department', $dept);
@@ -9599,10 +9703,10 @@ class AdminController extends Controller
             }
         }
 
-        // Subject codes from the 22-26 syllabus (clg_subject_22_26.subject_code).
+        // Subject codes from the 22-26 syllabus (clg_subject.subject_code).
         $subjectCodes = [];
         if ($student && $student->old_course) {
-            $subjectCodes = ClgSubject226::where('courseName', $student->old_course)
+            $subjectCodes = ClgSubject::where('courseName', $student->old_course)
                 ->where('deleted', 0)
                 ->pluck('subject_code', 'subject')
                 ->toArray();
@@ -9645,7 +9749,7 @@ class AdminController extends Controller
         // Course duration from the 22-26 syllabus (e.g. "2 Years").
         $courseDuration = '';
         if ($student && $student->old_course) {
-            $courseDuration = ClgSubject226::where('courseName', $student->old_course)
+            $courseDuration = ClgSubject::where('courseName', $student->old_course)
                 ->where('deleted', 0)
                 ->whereNotNull('duration')
                 ->where('duration', '!=', '')
@@ -9653,22 +9757,19 @@ class AdminController extends Controller
         }
 
         // ── Semester summary (dynamic columns) ──────────────────────────────
-        // The course's term list comes from the 22-26 syllabus terms
-        // (clg_subject_22_26.term: "Term 1", "Term 2", ...). For each term we
-        // pull that term's marksheet submit rows for this student and total the
-        // full marks / obtained marks.
-        $yearTerms = [];
-        if ($student && $student->old_course) {
-            $yearTerms = ClgSubject226::where('courseName', $student->old_course)
-                ->where('deleted', 0)
-                ->whereNotNull('term')
-                ->where('term', '!=', '')
-                ->distinct()
-                ->orderBy('term')
-                ->pluck('term')
-                ->values()
-                ->toArray();
-        }
+        // Year columns come from the student's OWN semester rows
+        // (old_marksheet_semesters_22_26.syllabus_year: "1st Year", "2nd Year",
+        // ...) so the labels always match the marksheet submit rows. The
+        // syllabus term labels ("1st Semester", "Term 1") do NOT match the
+        // stored syllabus_year values, which previously left the earlier-year
+        // columns empty. For each year we pull that year's submit rows for this
+        // student and total the full marks / obtained marks.
+        $yearTerms = OldMarksheetSemester226::where('enrollment_no', $semSem->enrollment_no)
+            ->distinct()
+            ->orderBy('syllabus_year')
+            ->pluck('syllabus_year')
+            ->values()
+            ->toArray();
         if (empty($yearTerms)) {
             $yearTerms = OldMarksheetSubmit226::where('enrollment_no', $semSem->enrollment_no)
                 ->distinct()
@@ -10114,10 +10215,21 @@ class AdminController extends Controller
 
                 if ($expectedTerms->isNotEmpty()) {
                     // Every expected 22-26 syllabus term must have an approved marksheet.
+                    // The syllabus stores terms as "Term 1" but imported marksheet
+                    // semesters use "1st Year" — normalize both sides before comparing
+                    // so e.g. a student with an approved "1st Year" marksheet satisfies
+                    // the syllabus' "Term 1" requirement.
+                    $expectedNormalized = $expectedTerms
+                        ->map(fn ($t) => $this->normalizeOldTerm((string) $t))
+                        ->unique()
+                        ->values();
                     $approvedYears = $semStatuses
                         ->where('marksheet_status', 'approved')
-                        ->pluck('syllabus_year');
-                    if ($expectedTerms->diff($approvedYears)->isNotEmpty()) {
+                        ->pluck('syllabus_year')
+                        ->map(fn ($y) => $this->normalizeOldTerm((string) $y))
+                        ->unique()
+                        ->values();
+                    if ($expectedNormalized->diff($approvedYears)->isNotEmpty()) {
                         continue;
                     }
                 } else {
@@ -12030,7 +12142,7 @@ class AdminController extends Controller
         $department = $request->input('department');
         $course = $request->input('course');
 
-        $rows = ClgSubject226::where('department', $department)
+        $rows = ClgSubject::where('department', $department)
             ->where('courseName', $course)
             ->where('deleted', 0)
             ->where(function ($q) {

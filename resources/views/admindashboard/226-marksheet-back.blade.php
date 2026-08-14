@@ -19,9 +19,14 @@
             position: relative;
         }
 
+        /* A4 sheet — same width as the FRONT (255mm) so both pages match. min-height
+           is the A4 ratio at that width (255 * 297/210 = 360.6mm), so the sheet — and
+           the html2canvas JPG — is exactly A4 proportioned. Print scales the whole
+           255mm sheet down to a 210mm A4 page (see @media print). Was width:auto,
+           which stretched the sheet to the full window width (not A4). */
         .container {
-            width: auto;
-            height: 287mm;
+            width: 255mm;
+            min-height: 360.6mm;
             margin: 0 auto;
             background-image: url("{{ asset('assets/images/marksheetback.png') }}");
             background-size: 100% 100%;
@@ -143,23 +148,27 @@
             width: 80px;
         }
 
+        /* Print → one A4 portrait page. The 255mm sheet is scaled to A4 width as one
+           uniform layer (210/255 = 0.8235); 255mm*0.8235 = 210mm, 360.6mm*0.8235 =
+           297mm. body is clipped to A4 so nothing spills to a 2nd page. */
         @media print {
-            body {
-                background: #fff;
-                padding: 0;
-                margin: 0;
+            @page { margin: 0; size: A4 portrait; }
+            html, body {
+                background: #fff; margin: 0; padding: 0;
+                display: block; width: 210mm; height: 297mm; overflow: hidden;
             }
             .container {
+                width: 255mm;
+                min-height: 360.6mm;
+                transform: scale(0.8235);
+                transform-origin: top left;
                 margin: 0;
+                box-shadow: none;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
             .no-print {
                 display: none !important;
-            }
-            @page {
-                margin: 0;
-                size: A4 portrait;
             }
         }
         .container {
@@ -368,12 +377,8 @@
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
     <script>
     function printCertificate() {
-        var pageContents = document.querySelector(".container").outerHTML;
-        var originalContents = document.body.innerHTML;
-        document.body.innerHTML = pageContents;
+        // @media print scales the sheet to one A4 page and hides the buttons.
         window.print();
-        document.body.innerHTML = originalContents;
-        location.reload();
     }
 
     function downloadImage() {

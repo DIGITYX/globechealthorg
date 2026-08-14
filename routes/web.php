@@ -248,6 +248,9 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("old-student-admission", "OldStudentAdmission")->name(
             "old-student-admission",
         );
+        Route::get("admin/old-student/resolve-fee", "ResolveOldFeeAdmin")->name(
+            "admin-old-student-resolve-fee",
+        );
         Route::get("certificate/{enrollmentno}", "certificate")->name(
             "certificate-view",
         );
@@ -277,6 +280,9 @@ Route::middleware("auth:admin")->group(function () {
         )->name("old-marksheet-show-fourth");
         Route::get("old-certificate/{enrollmentno}", "OldCertificate")->name(
             "old-certificate",
+        );
+        Route::get("226-certificate/{enrollmentno}", "View226Certificate")->name(
+            "226-certificate",
         );
         Route::post(
             "approved-center-admission",
@@ -341,13 +347,33 @@ Route::middleware("auth:admin")->group(function () {
         // Clg Admission - Old Students View
         Route::get("admin/clg-admissions", "FetchClgAdmissions")->name("admin-clg-admissions");
         Route::get("admin/clg-certificates", "FetchClgCertificates")->name("admin-clg-certificates");
+        Route::get("admin/clg-marksheet/{enrolmentno}", "ViewClgMarksheet")->name("admin-clg-marksheet");
+        Route::post("admin/clg-student-update", "UpdateClgStudentDetails")->name("admin-clg-student-update");
         Route::get("admin/clg-admission-old", "FetchClgAdmissionOld")->name("admin-clg-admission-old");
+        Route::get("admin/old-student-institute-apps", "FetchOldStudentInstituteApps")->name("admin-old-student-institute-apps");
+        Route::get("admin/old-student-certificate-ready", "FetchOldStudentCertificateReady")->name("admin-old-student-certificate-ready");
+        Route::get("admin/student-226-certificate-ready", "Fetch226StudentCertificateReady")->name("admin-226-student-certificate-ready");
+        Route::post("admin/old-student-admission/approve", "ApproveOldStudentAdmission")->name("admin-old-student-admission-approve");
+        Route::post("admin/old-student-admission/reject", "RejectOldStudentAdmission")->name("admin-old-student-admission-reject");
+        Route::get("admin/old-student-details/{id}", "GetOldStudentDetailsAdmin")->name("admin-old-student-details");
         Route::get("rahsc-certificate/{id}", "RahscCertificate")->name("rahsc-certificate");
 
         // Old Department / Course / Subject views
         Route::get("admin/old-departments", "FetchOldDepartments")->name("admin-old-departments");
         Route::get("admin/old-courses", "FetchOldCourses")->name("admin-old-courses");
+        Route::get("admin/old-batch-months", "FetchOldBatchMonthsAdmin")->name("admin-old-batch-months-fetch");
         Route::get("admin/old-subjects", "FetchOldSubjects")->name("admin-old-subjects");
+
+        // Student 22-26
+        Route::post("student-22-26-admission", "Student226Admission")->name("student-226-admission");
+        Route::get("admin/student-22-26/resolve-fee", "Resolve226FeeAdmin")->name("admin-student-226-resolve-fee");
+        Route::get("admin/student-22-26/batch-months", "Fetch226BatchMonthsAdmin")->name("admin-student-226-batch-months");
+        Route::get("admin/student-22-26-apps", "Fetch226StudentInstituteApps")->name("admin-student-226-apps");
+        Route::post("admin/student-22-26-admission/approve", "Approve226StudentAdmission")->name("admin-student-226-admission-approve");
+        Route::post("admin/student-22-26-admission/reject", "Reject226StudentAdmission")->name("admin-student-226-admission-reject");
+        Route::get("admin/student-22-26-details/{id}", "Get226StudentDetailsAdmin")->name("admin-student-226-details");
+        Route::get("admin/student-22-26-subjects", "Fetch226Subjects")->name("admin-student-226-subjects");
+        Route::post("admin/student-22-26-subject/add", "Add226Subject")->name("admin-student-226-subject-add");
 
         Route::get("fetch-landing-statistics", "FetchLandingStatistics")->name("fetch-landing-statistics");
         // Career Path
@@ -434,6 +460,108 @@ Route::middleware("auth:admin")->group(function () {
         // Course Details API
         Route::get('/academics/course-details', 'GetCourseDetails')->name('academics-course-details');
 
+        // Academics Old - Session (using session_old table)
+        Route::post("academics-old/session", "AddOldAcademicSession")->name("academics-old-add-session");
+        Route::get("academics-old/session", "FetchOldAcademicSessions")->name("academics-old-fetch-sessions");
+        Route::patch("academics-old/session/{id}/toggle-status", "ToggleOldAcademicSessionStatus")->name("academics-old-toggle-session-status");
+        // Set-current removed — old student money cut is by institute's allotted fee tier, not session.
+        Route::patch("academics-old/session/{id}", "UpdateOldAcademicSession")->name("academics-old-update-session");
+        Route::delete("academics-old/session/{id}", "DeleteOldAcademicSession")->name("academics-old-delete-session");
+
+        // Academics Old - Occupied (using occupied_old table)
+        Route::get("academics-old/occupied", "FetchOldOccupied")->name("academics-old-fetch-occupied");
+        Route::post("academics-old/occupied", "AddOldOccupied")->name("academics-old-add-occupied");
+        Route::get("academics-old/occupied/check-seat", "CheckOldSeatAvailability")->name("academics-old-check-seat");
+        Route::get("academics-old/occupied/batch-months", "GetOldBatchMonths")->name("academics-old-get-batch-months");
+        Route::patch("academics-old/occupied/{id}", "UpdateOldOccupied")->name("academics-old-update-occupied");
+        Route::delete("academics-old/occupied/{id}", "DeleteOldOccupied")->name("academics-old-delete-occupied");
+
+        // Academics Old - Batch Schedule (using batch_schedule_old table)
+        Route::post("/academics-old/batches", "AddOldBatchSchedule")->name("academics-old-add-batch");
+        Route::get("/academics-old/batches/fetch", "FetchOldBatchSchedules")->name("academics-old-fetch-batches");
+        Route::delete("/academics-old/batches/delete", "DeleteOldBatchSchedule")->name("academics-old-delete-batch");
+        Route::patch("/academics-old/batches/toggle-status", "ToggleOldBatchScheduleStatus")->name("academics-old-toggle-batch-status");
+        Route::patch("/academics-old/batches/{id}", "UpdateOldBatchSchedule")->name("academics-old-update-batch");
+        Route::get("/academics-old/sessions/fetch", "FetchOldSessionsForBatch")->name("academics-old-fetch-sessions-for-batch");
+
+        // Academics Old - Exam Held (using exam_held_old table)
+        Route::post("academics-old/exam-held/year-sems", "FetchOldExamHeldYearSems")->name("academics-old-exam-held-year-sems");
+        Route::post("academics-old/exam-held", "AddOldExamHeld")->name("academics-old-add-exam-held");
+        Route::get("academics-old/exam-held", "FetchOldExamHeld")->name("academics-old-fetch-exam-held");
+        Route::delete("academics-old/exam-held/{id}", "DeleteOldExamHeld")->name("academics-old-delete-exam-held");
+        Route::patch("academics-old/exam-held/{id}", "UpdateOldExamHeld")->name("academics-old-update-exam-held");
+
+        // Academics Old - Add Department (using clg_department_old)
+        Route::post("academics-old/add-department", "AddOldClgDepartment")->name("academics-old-add-department");
+        Route::post("academics-old/update-department", "UpdateOldClgDepartment")->name("academics-old-update-department");
+        Route::post("academics-old/delete-department", "DeleteOldClgDepartment")->name("academics-old-delete-department");
+        Route::get("academics-old/fetch-departments", "FetchOldClgDepartments")->name("academics-old-fetch-departments");
+
+        // Academics Old - Add Course (using clg_skill_development)
+        Route::post("academics-old/add-course", "AddOldClgCourse")->name("academics-old-add-course");
+        Route::post("academics-old/update-course", "UpdateOldClgCourse")->name("academics-old-update-course");
+        Route::post("academics-old/delete-course", "DeleteOldClgCourse")->name("academics-old-delete-course");
+        Route::post("academics-old/fetch-course-details", "FetchOldCoursesByDepartment")->name("academics-old-fetch-courses-by-dept");
+
+        // Academics Old - Center Fee Management (old_center_fees)
+        Route::get("academics-old/center-fees", "FetchOldCenterFees")->name("academics-old-center-fees-fetch");
+        Route::post("academics-old/center-fees", "SaveOldCenterFee")->name("academics-old-center-fees-save");
+        Route::delete("academics-old/center-fees/{id}", "DeleteOldCenterFee")->name("academics-old-center-fees-delete");
+
+        // ====================== Academics 22-26 ======================
+        // Session (session_22_26)
+        Route::post("academics-22-26/session", "Add226AcademicSession")->name("academics-22-26-add-session");
+        Route::get("academics-22-26/session", "Fetch226AcademicSessions")->name("academics-22-26-fetch-sessions");
+        Route::patch("academics-22-26/session/{id}/toggle-status", "Toggle226AcademicSessionStatus")->name("academics-22-26-toggle-session-status");
+        Route::patch("academics-22-26/session/{id}/set-current", "Set226CurrentSession")->name("academics-22-26-set-current-session");
+        Route::patch("academics-22-26/session/clear-current", "Clear226CurrentSession")->name("academics-22-26-clear-current-session");
+        Route::patch("academics-22-26/session/{id}", "Update226AcademicSession")->name("academics-22-26-update-session");
+        Route::delete("academics-22-26/session/{id}", "Delete226AcademicSession")->name("academics-22-26-delete-session");
+
+        // Occupied (occupied_22_26)
+        Route::get("academics-22-26/occupied", "Fetch226Occupied")->name("academics-22-26-fetch-occupied");
+        Route::post("academics-22-26/occupied", "Add226Occupied")->name("academics-22-26-add-occupied");
+        Route::get("academics-22-26/occupied/check-seat", "Check226SeatAvailability")->name("academics-22-26-check-seat");
+        Route::get("academics-22-26/occupied/batch-months", "Get226BatchMonths")->name("academics-22-26-get-batch-months");
+        Route::patch("academics-22-26/occupied/{id}", "Update226Occupied")->name("academics-22-26-update-occupied");
+        Route::delete("academics-22-26/occupied/{id}", "Delete226Occupied")->name("academics-22-26-delete-occupied");
+
+        // Batch Schedule (batch_schedule_22_26)
+        Route::post("/academics-22-26/batches", "Add226BatchSchedule")->name("academics-22-26-add-batch");
+        Route::get("/academics-22-26/batches/fetch", "Fetch226BatchSchedules")->name("academics-22-26-fetch-batches");
+        Route::delete("/academics-22-26/batches/delete", "Delete226BatchSchedule")->name("academics-22-26-delete-batch");
+        Route::patch("/academics-22-26/batches/toggle-status", "Toggle226BatchScheduleStatus")->name("academics-22-26-toggle-batch-status");
+        Route::patch("/academics-22-26/batches/{id}", "Update226BatchSchedule")->name("academics-22-26-update-batch");
+        Route::get("/academics-22-26/sessions/fetch", "Fetch226SessionsForBatch")->name("academics-22-26-fetch-sessions-for-batch");
+
+        // Exam Held (exam_held_22_26)
+        Route::post("academics-22-26/exam-held/year-sems", "Fetch226ExamHeldYearSems")->name("academics-22-26-exam-held-year-sems");
+        Route::post("academics-22-26/exam-held", "Add226ExamHeld")->name("academics-22-26-add-exam-held");
+        Route::get("academics-22-26/exam-held", "Fetch226ExamHeld")->name("academics-22-26-fetch-exam-held");
+        Route::delete("academics-22-26/exam-held/{id}", "Delete226ExamHeld")->name("academics-22-26-delete-exam-held");
+        Route::patch("academics-22-26/exam-held/{id}", "Update226ExamHeld")->name("academics-22-26-update-exam-held");
+
+        // Department (clg_department_22_26)
+        Route::post("academics-22-26/add-department", "Add226ClgDepartment")->name("academics-22-26-add-department");
+        Route::post("academics-22-26/update-department", "Update226ClgDepartment")->name("academics-22-26-update-department");
+        Route::post("academics-22-26/delete-department", "Delete226ClgDepartment")->name("academics-22-26-delete-department");
+        Route::get("academics-22-26/fetch-departments", "Fetch226ClgDepartments")->name("academics-22-26-fetch-departments");
+
+        // Course (clg_skill_development_22_26)
+        Route::post("academics-22-26/add-course", "Add226ClgCourse")->name("academics-22-26-add-course");
+        Route::post("academics-22-26/update-course", "Update226ClgCourse")->name("academics-22-26-update-course");
+        Route::post("academics-22-26/delete-course", "Delete226ClgCourse")->name("academics-22-26-delete-course");
+        Route::post("academics-22-26/fetch-course-details", "Fetch226CoursesByDepartment")->name("academics-22-26-fetch-courses-by-dept");
+
+        // Center Fee Management (old_center_fees_22_26)
+        Route::get("academics-22-26/center-fees", "Fetch226CenterFees")->name("academics-22-26-center-fees-fetch");
+        Route::post("academics-22-26/center-fees", "Save226CenterFee")->name("academics-22-26-center-fees-save");
+        Route::delete("academics-22-26/center-fees/{id}", "Delete226CenterFee")->name("academics-22-26-center-fees-delete");
+
+        // Paginated lists for 22-26 views
+        Route::get("admin/226-departments", "Fetch226Departments")->name("admin-226-departments");
+        Route::get("admin/226-courses", "Fetch226Courses")->name("admin-226-courses");
+
         // Wallet
         Route::get("admin/wallet", "WalletIndex")->name("admin-wallet-index");
         Route::post("admin/wallet/topup", "DirectTopUp")->name("admin-wallet-topup");
@@ -470,12 +598,38 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/institute-marksheet/exam-held-options/{semesterId}", "FetchExamHeldForSemester")->name("admin-marksheet-exam-held-options");
         Route::post("admin/institute-marksheet/semester/approve", "ApproveSemester")->name("admin-marksheet-semester-approve");
         Route::get("admin/marksheet-back", "MarksheetBack")->name("admin-marksheet-back");
+        Route::get("admin/old-marksheet/back", "OldMarksheetBack")->name("admin-old-marksheet-back");
+        Route::get("admin/student-226-marksheet/back", "View226MarksheetBack")->name("admin-226-marksheet-back");
         // Admin Institute Marksheet Entry (Auto-Approve)
         Route::get("admin/institute-marksheet/edit/{enrollmentno}", "AdminInstituteMarksheetEdit")->name("admin-institute-marksheet-edit");
         Route::post("admin/institute-marksheet/save", "AdminInstituteMarksheetSave")->name("admin-institute-marksheet-save");
         Route::post("admin/institute-marksheet/semester/reject", "RejectSemester")->name("admin-marksheet-semester-reject");
         Route::post("admin/institute-marksheet/semester/ajax-save", "AdminInstituteMarksheetSemesterSave")->name("admin-institute-marksheet-semester-save");
         Route::get("admin/institute-marksheet/semester/view/{semesterId}", "ViewSemesterMarksheet")->name("admin-marksheet-semester-view");
+
+        // ─── Admin Old Marksheet (semester-based for old students) ───
+        Route::get("admin/old-marksheet/edit/{enrollmentno}", "AdminInstituteOldMarksheetEdit")->name("admin-old-marksheet-edit");
+        Route::post("admin/old-marksheet/semester/ajax-save", "AdminInstituteOldMarksheetSemesterSave")->name("admin-old-marksheet-semester-save");
+        Route::get("admin/old-marksheet/pending", "FetchOldPendingMarksheets")->name("admin-old-marksheet-pending");
+        Route::get("admin/old-marks-entry/list", "FetchOldMarksEntryList")->name("admin-old-marks-entry-list");
+        Route::get("admin/old-marksheet/approved", "FetchOldApprovedMarksheets")->name("admin-old-marksheet-approved");
+        Route::get("admin/old-marksheet/approved/months", "FetchOldApprovedMarksheetMonths")->name("admin-old-marksheet-approved-months");
+        Route::get("admin/old-marksheet/exam-held-options/{semesterId}", "FetchOldExamHeldForSemester")->name("admin-old-marksheet-exam-held-options");
+        Route::post("admin/old-marksheet/semester/approve", "ApproveOldSemester")->name("admin-old-marksheet-semester-approve");
+        Route::post("admin/old-marksheet/semester/reject", "RejectOldSemester")->name("admin-old-marksheet-semester-reject");
+        Route::get("admin/old-marksheet/semester/view/{semesterId}", "ViewOldSemesterMarksheet")->name("admin-old-marksheet-semester-view");
+        Route::get("admin/old-marksheet/semester/download/{semesterId}", "DownloadOldSemesterMarksheetPdf")->name("admin-old-marksheet-download-pdf");
+        Route::get("admin/student-226-marksheet/edit/{enrollmentno}", "Admin226MarksheetEdit")->name("admin-226-marksheet-edit");
+        Route::post("admin/student-226-marksheet/semester/ajax-save", "Admin226MarksheetSemesterSave")->name("admin-226-marksheet-semester-save");
+        Route::get("admin/student-226-marksheet/pending", "Fetch226PendingMarksheets")->name("admin-226-marksheet-pending");
+        Route::get("admin/student-226-marks-entry/list", "Fetch226MarksEntryList")->name("admin-226-marks-entry-list");
+        Route::get("admin/student-226-marksheet/approved", "Fetch226ApprovedMarksheets")->name("admin-226-marksheet-approved");
+        Route::get("admin/student-226-marksheet/approved/months", "Fetch226ApprovedMarksheetMonths")->name("admin-226-marksheet-approved-months");
+        Route::get("admin/student-226-marksheet/exam-held-options/{semesterId}", "Fetch226ExamHeldForSemester")->name("admin-226-marksheet-exam-held-options");
+        Route::post("admin/student-226-marksheet/semester/approve", "Approve226Semester")->name("admin-226-marksheet-semester-approve");
+        Route::post("admin/student-226-marksheet/semester/reject", "Reject226Semester")->name("admin-226-marksheet-semester-reject");
+        Route::get("admin/student-226-marksheet/semester/view/{semesterId}", "View226SemesterMarksheet")->name("admin-226-marksheet-semester-view");
+        Route::get("admin/student-226-marksheet/semester/download/{semesterId}", "Download226SemesterMarksheetPdf")->name("admin-226-marksheet-download-pdf");
 
         // Admit Cards
         Route::get("admin/admit-cards", "FetchAdmitCards")->name("admin-admit-cards");
@@ -484,6 +638,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/admit-card/pdf/{studentId}", "GenerateAdmitCardPdf")->name("admin-admit-card-pdf");
         Route::get("admin/id-card/{enrollmentNo}", "GenerateIdCard")->name("admin-id-card");
         Route::get("admin/institute/id-card/{id}", "GenerateInstituteIdCard")->name("admin-institute-id-card");
+        Route::get("admin/student-22-26/id-card/{enrollmentNo}", "Generate226StudentIdCard")->name("admin-226-student-id-card");
         // Admit Card Cascade Filters
         Route::get("admin/admit-cards/sessions", "FetchAdmitCardSessions")->name("admin-admit-cards-sessions");
         Route::get("admin/admit-cards/years-sems", "FetchAdmitCardYearsSems")->name("admin-admit-cards-years-sems");
@@ -659,10 +814,78 @@ Route::middleware("auth:center")->group(function () {
                 "marksheet-institute/{enrollmentno}/semester/{syllabus_year}",
                 "ViewSemesterMarksheet",
             )->name("marksheet-show-institute-semester");
+            Route::get(
+                "old-marksheet-institute/{enrollmentno}/semester/{syllabus_year}",
+                "ViewOldSemesterMarksheet",
+            )->name("old-marksheet-show-institute-semester");
             Route::post(
                 "institute-old-student-admission",
                 "InstituteOldStudentAdmission",
             )->name("institute-old-student-admission");
+            Route::get(
+                "institute/old-courses",
+                "FetchOldCoursesForInstitute",
+            )->name("institute-old-courses-fetch");
+            Route::get(
+                "institute/old-batch-months",
+                "FetchOldBatchMonthsForInstitute",
+            )->name("institute-old-batch-months-fetch");
+            Route::get(
+                "institute/resolve-old-fee",
+                "ResolveOldFee",
+            )->name("institute-resolve-old-fee");
+            Route::get(
+                "institute/old-student-applications",
+                "FetchMyOldStudentApplications",
+            )->name("institute-old-student-applications");
+            Route::get(
+                "institute/clg-certificates",
+                "FetchInstituteClgCertificates",
+            )->name("institute-clg-certificates");
+            Route::get(
+                "institute/old-student-filter-courses",
+                "FetchMyOldFilterCourses",
+            )->name("institute-old-student-filter-courses");
+            Route::get(
+                "institute/old-student-filter-sessions",
+                "FetchMyOldFilterSessions",
+            )->name("institute-old-student-filter-sessions");
+            Route::get(
+                "institute/old-student-details/{id}",
+                "GetOldStudentDetails",
+            )->name("institute-old-student-details");
+            Route::post(
+                "institute/update-old-student",
+                "UpdateOldStudentApplication",
+            )->name("institute-update-old-student");
+            Route::post(
+                "institute/student-22-26-admission",
+                "Institute226StudentAdmission",
+            )->name("institute-226-student-admission");
+            Route::get(
+                "institute/student-22-26-applications",
+                "FetchMy226StudentApplications",
+            )->name("institute-226-student-applications");
+            Route::get(
+                "institute/226-courses",
+                "Fetch226CoursesForInstitute",
+            )->name("institute-226-courses-fetch");
+            Route::get(
+                "institute/226-batch-months",
+                "Fetch226BatchMonthsForInstitute",
+            )->name("institute-226-batch-months-fetch");
+            Route::get(
+                "institute/resolve-226-fee",
+                "Resolve226Fee",
+            )->name("institute-resolve-226-fee");
+            Route::get(
+                "institute/student-22-26-details/{id}",
+                "Get226StudentDetails",
+            )->name("institute-226-student-details");
+            Route::post(
+                "institute/update-226-student",
+                "Update226StudentApplication",
+            )->name("institute-update-226-student");
             Route::get(
                 "edit-institute-old-marksheet/{enrollmentno}",
                 "EditInstituteOldMarksheet",
@@ -671,6 +894,54 @@ Route::middleware("auth:center")->group(function () {
                 "institute-entry-old-marksheet-data",
                 "OldMarksheetEntryInstitute",
             )->name("institute-old-marksheet-submit");
+            Route::post(
+                "institute/old-marksheet/semester/save",
+                "SaveOldSemesterMarks",
+            )->name("institute-old-marksheet-semester-save");
+            Route::post(
+                "institute/old-marksheet/semester/submit",
+                "SubmitOldSemesterForApproval",
+            )->name("institute-old-marksheet-semester-submit");
+            Route::get(
+                "institute/old-marksheet/semester-status/{enrollmentno}",
+                "GetOldSemesterStatuses",
+            )->name("institute-old-marksheet-semester-status");
+            Route::get(
+                "226-marksheet-institute/{enrollmentno}/semester/{syllabus_year}",
+                "View226SemesterMarksheet",
+            )->name("226-marksheet-show-institute-semester");
+            Route::get(
+                "edit-institute-226-marksheet/{enrollmentno}",
+                "EditInstitute226Marksheet",
+            )->name("institute-226-marksheet-edit");
+            Route::post(
+                "institute/226-marksheet/semester/save",
+                "Save226SemesterMarks",
+            )->name("institute-226-marksheet-semester-save");
+            Route::post(
+                "institute/226-marksheet/semester/submit",
+                "Submit226SemesterForApproval",
+            )->name("institute-226-marksheet-semester-submit");
+            Route::get(
+                "institute/226-marksheet/semester-status/{enrollmentno}",
+                "Get226SemesterStatuses",
+            )->name("institute-226-marksheet-semester-status");
+            Route::get(
+                "institute/old-marks-entry/list",
+                "FetchInstituteOldMarksEntryList",
+            )->name("institute-old-marks-entry-list");
+            Route::get(
+                "institute/226-marks-entry/list",
+                "FetchInstitute226MarksEntryList",
+            )->name("institute-226-marks-entry-list");
+            Route::get(
+                "institute/old-result/list",
+                "FetchInstituteOldResultList",
+            )->name("institute-old-result-list");
+            Route::get(
+                "institute/226-result/list",
+                "FetchInstitute226ResultList",
+            )->name("institute-226-result-list");
 
             Route::get("institute/passout", "InstitutePassoutIndex");
             Route::get("institute/passout/check/{enrollmentNo}", "InstituteEligibilityCheck");

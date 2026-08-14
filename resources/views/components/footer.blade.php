@@ -1,10 +1,24 @@
 @php
     // Self-contained so the counter is correct on every page that renders the
     // footer, honouring the static/dynamic toggle from landing_statistics.
-    $__visitorStat = \App\Models\LandingStatistic::where('stat_key', 'unique_visitors')->first();
-    $uniqueVisitors = $__visitorStat
+    $__visitorStat = \App\Models\LandingStatistic::where('stat_key', 'unique_visitors')->first();        $uniqueVisitors = $__visitorStat
         ? ($__visitorStat->use_dynamic ? \App\Models\VisitorLog::count() : $__visitorStat->stat_value)
         : \App\Models\VisitorLog::count();
+
+    // Admin info (address / phone / email / social links) comes from the admin
+    // panel "Home → Admin Info" section when it is active; otherwise fall back
+    // to the static defaults below.
+    $useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
+    $footAddress   = $useInfo && $useInfo->address ? $useInfo->address : 'Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel, Dumdum, Kolkata-700074';
+    $footPhone     = $useInfo && $useInfo->phone ? $useInfo->phone : '+91 9432 719 713';
+    $footEmail     = $useInfo && $useInfo->email ? $useInfo->email : 'globechealth@gmail.com';
+    $footFacebook  = $useInfo && $useInfo->facebook ? $useInfo->facebook : 'javascript:void(0)';
+    $footTwitter   = $useInfo && $useInfo->twitter ? $useInfo->twitter : 'javascript:void(0)';
+    $footLinkedin  = $useInfo && $useInfo->linkedin ? $useInfo->linkedin : 'javascript:void(0)';
+    $footInstagram = $useInfo && $useInfo->instagram ? $useInfo->instagram : 'javascript:void(0)';
+    $footYoutube   = $useInfo && $useInfo->youtube ? $useInfo->youtube : 'javascript:void(0)';
+    $footThread    = $useInfo && $useInfo->thread ? $useInfo->thread : 'https://www.threads.net/@globechealth';
+    $footTel       = preg_replace('/[^0-9+]/', '', $footPhone);
 @endphp
 <section id="all-courses-pannel-area">
     <div class="container-fluid">
@@ -31,27 +45,22 @@
                         </h4>
                         <h6 class="fze text-capitalize web-font-2 mb-4 d-flex">
                             <i class="bi bi-pin-map-fill me-2"></i>
-                            <span class="text-light">Ground Flr Right Side Blk, 4 Debinibas Road, Motijheel,
-                                Dumdum, Kolkata-700074</span>
+                            <span class="text-light">{{ $footAddress }}</span>
                         </h6>
-                        <a href="tel:+919432719713">
-@php
-$useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
-$footPhone = $useInfo && $useInfo->phone ? $useInfo->phone : '+91 9432 719 713';
-@endphp
+                        <a href="tel:{{ $footTel }}">
                             <h6 class="fze text-capitalize web-font-2 mb-4"><i class="bi bi-telephone-plus-fill me-2"></i><span class="text-light">{{ $footPhone }}</span></h6>
                         </a>
-                        <a href="mailto:globechealth@gmail.com">
-                            <h6 class="fze web-font-2 mb-5"><i class="bi bi-envelope-at-fill me-2"></i><span class="text-light">globechealth@gmail.com</span></h6>
+                        <a href="mailto:{{ $footEmail }}">
+                            <h6 class="fze web-font-2 mb-5"><i class="bi bi-envelope-at-fill me-2"></i><span class="text-light">{{ $footEmail }}</span></h6>
                         </a>
                         <h5 class="text-capitalize fze-1 text-light mb-2">follow us:</h5>
                         <div class="d-flex align-items-center mb-5">
-                            <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #1877F2;"><i class="bi bi-facebook"></i></a>
-                            <a href="javascript:void(0)" class="me-2 fze _links rounded-circle text-black" style="background-color: #fbd13a;"><i class="bi bi-twitter-x"></i></a>
-                            <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #0077B5;"><i class="bi bi-linkedin"></i></a>
-                            <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: rgb(188, 42, 141)"><i class="bi bi-instagram"></i></a>
-                            <a href="javascript:void(0)" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #FF0000;"><i class="bi bi-youtube"></i></a>
-                            <a href="https://www.threads.net/@globechealth" target="_blank" class="fze _links rounded-circle text-black" style="background-color: #fbd13a;"><i class="bi bi-threads"></i></a>
+                            <a href="{{ $footFacebook }}" target="_blank" rel="noopener" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #1877F2;"><i class="bi bi-facebook"></i></a>
+                            <a href="{{ $footTwitter }}" target="_blank" rel="noopener" class="me-2 fze _links rounded-circle text-black" style="background-color: #fbd13a;"><i class="bi bi-twitter-x"></i></a>
+                            <a href="{{ $footLinkedin }}" target="_blank" rel="noopener" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #0077B5;"><i class="bi bi-linkedin"></i></a>
+                            <a href="{{ $footInstagram }}" target="_blank" rel="noopener" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: rgb(188, 42, 141)"><i class="bi bi-instagram"></i></a>
+                            <a href="{{ $footYoutube }}" target="_blank" rel="noopener" class="me-2 fze _links rounded-circle" style="background-color: #fbd13a; color: #FF0000;"><i class="bi bi-youtube"></i></a>
+                            <a href="{{ $footThread }}" target="_blank" rel="noopener" class="fze _links rounded-circle text-black" style="background-color: #fbd13a;"><i class="bi bi-threads"></i></a>
                         </div>
                         <div class="d-flex align-items-center" style="margin-top: 4vh;">
                             <h4 class="text-light text-capitalize fze-1 font-500 me-2">website visitors</h4>

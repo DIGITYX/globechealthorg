@@ -19,19 +19,41 @@ use App\Models\LandingContents;
 use App\Models\ExamHeld;
 use App\Models\MarksheetSemester;
 use App\Models\MarksheetSubmit;
+use App\Models\OldMarksheetSemester;
+use App\Models\OldMarksheetSemester226;
 use App\Models\MemberContent;
 use App\Models\NoticeContent;
 use App\Models\OldMarksheetSubmit;
+use App\Models\OldMarksheetSubmit226;
 use App\Models\OldStudentfromInstituteNew;
 use App\Models\OldStudentfromNew;
 use App\Models\OldStudents;
 use App\Models\ClgAdmission;
-use App\Models\ClgCertificate;
 use App\Models\ClgAdmissionOld;
+use App\Models\ClgCertificate;
+use App\Models\ClgOnlineVerification;
 use App\Models\ClgDepartmentOld;
 use App\Models\ClgSkillDevelopment;
 use App\Models\ClgSubjectOld;
+use App\Models\ClgSessionOld;
+use App\Models\ClgBatchScheduleOld;
+use App\Models\ClgOccupiedOld;
+use App\Models\ClgExamHeldOld;
+use App\Models\ClgDepartment226;
+use App\Models\ClgSkillDevelopment226;
+use App\Models\ClgAdmission226;
+use App\Models\ClgSubject;
+use App\Models\OldStudentfromNew226;
+use App\Models\OldStudentfromInstituteNew226;
+use App\Models\ClgSession226;
+use App\Models\ClgBatchSchedule226;
+use App\Models\ClgOccupied226;
+use App\Models\ClgExamHeld226;
+use App\Models\OldCenterFee226;
 use App\Models\OnlineApplication;
+use App\Services\ClgOldStudentViewService;
+use App\Services\OldMarksheetNumberService;
+use App\Services\OldMarksheetNumberService226;
 use App\Models\PassoutStudent;
 use App\Models\PassoutDocumentAccessLog;
 use App\Models\PlacementpartnerContent;
@@ -57,7 +79,6 @@ use App\Services\StudentDocumentService;
 use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
-use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -116,7 +137,29 @@ class AdminController extends Controller
             $oldstudents = collect();
             $oldStudentsConnectionError = true;
         }
-        $newoldStudents = OldStudentfromNew::all();
+        // Live admissions first, newest on top; the 34 legacy-imported rows sit below.
+        // (The marks entry list and old students view - new both show this order.)
+        $newoldStudents = OldStudentfromInstituteNew::orderByRaw('legacy_clg_admission_id IS NOT NULL ASC')
+            ->orderByDesc('id')
+            ->get();
+
+        // Admin old marks entry list: only students who still have at least one
+        // non-approved semester marksheet. Once ALL their year marksheets are
+        // approved, they disappear from here (the result views still show them).
+        $adminOldMarksEntryStudents = OldStudentfromInstituteNew::with('semesterStatuses')
+            ->orderByRaw('legacy_clg_admission_id IS NOT NULL ASC')
+            ->orderByDesc('id')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets())
+            ->values();
+
+        // Admin 22-26 marks entry list: only students who still have at least one
+        // non-approved semester marksheet (same rule as the old-student list above).
+        $admin226MarksEntryStudents = OldStudentfromInstituteNew226::with('semesterStatuses226')
+            ->orderByDesc('id')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets226())
+            ->values();
         $clgAdmissions = ClgAdmission::paginate(15);
         $signdata = AddSign::all();
         $institutestudents = InstituteStudentPersonalDetails::all();
@@ -133,6 +176,10 @@ class AdminController extends Controller
         $courseView = CreateCourse::all();
         $allSessions = AcademicSession::where('status', 'active')->orderBy('session_name')->get();
 
+        // Student 22-26 module: departments & sessions come from the academic 22-26 module
+        $student226Departments = \App\Models\ClgDepartment226::where('deleted', 0)->orderBy('department')->get();
+        $student226Sessions = \App\Models\ClgSession226::orderBy('session_name')->get();
+
         // Calculate next auto-generated institute code (SDI10101 format)
         $nextInstituteCode = 'SDI10101';
         $lastInst = AddInstitute::where('institute_code', 'LIKE', 'SDI%')
@@ -142,6 +189,11 @@ class AdminController extends Controller
             $lastNum = (int) substr($lastInst->institute_code, 3);
             $nextInstituteCode = sprintf('SDI%05d', $lastNum + 1);
         }
+
+        // Academic OLD dropdown data for the old-student admission form
+        // (departments + sessions come from the academic old module).
+        $oldDepartments = ClgDepartmentOld::where('is_visible', 1)->where('deleted', 0)->orderBy('department')->get();
+        $oldSessions = ClgSessionOld::where('status', 'active')->orderBy('session_name')->get();
 
         return view(
             "admindashboard.dashboard",
@@ -156,6 +208,8 @@ class AdminController extends Controller
                 "oldstudents",
                 "oldStudentsConnectionError",
                 "newoldStudents",
+                "adminOldMarksEntryStudents",
+                "admin226MarksEntryStudents",
                 "clgAdmissions",
                 "signdata",
                 "institutestudents",
@@ -167,6 +221,10 @@ class AdminController extends Controller
                 "courseView",
                 "allSessions",
                 "nextInstituteCode",
+                "student226Departments",
+                "student226Sessions",
+                "oldDepartments",
+                "oldSessions",
             ),
         );
     }
@@ -1847,7 +1905,7 @@ class AdminController extends Controller
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
                 return response()->json([
                     'status' => 'insufficient_wallet',
-                    'message' => "Institute wallet has insufficient balance. Current balance: \u20B9{$currentBalance}, Required: \u20B9{$courseFees}",
+                    'message' => "Institute wallet has insufficient balance. Current balance: ₹{$currentBalance}, Required: ₹{$courseFees}",
                 ], 422);
             }
         }
@@ -1873,7 +1931,7 @@ class AdminController extends Controller
             $currentBalance = $institute ? $walletService->getOrCreateWallet($institute->id)->balance : 0;
             return response()->json([
                 'status' => 'insufficient_wallet',
-                'message' => "Institute wallet has insufficient balance. Current balance: \u20B9{$currentBalance}, Required: \u20B9{$courseFees}. Admission was not saved.",
+                'message' => "Institute wallet has insufficient balance. Current balance: ₹{$currentBalance}, Required: ₹{$courseFees}. Admission was not saved.",
             ], 422);
         }
 
@@ -2282,7 +2340,7 @@ class AdminController extends Controller
                 $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
                 return response()->json([
                     "status" => "insufficient_wallet",
-                    "message" => "Institute wallet has insufficient balance. Current: \u20B9{$currentBalance}, Required: \u20B9{$courseFees}. Please top-up first.",
+                    "message" => "Institute wallet has insufficient balance. Current: ₹{$currentBalance}, Required: ₹{$courseFees}. Please top-up first.",
                 ], 422);
             }
         }
@@ -2316,7 +2374,7 @@ class AdminController extends Controller
             $currentBalance = $institute ? $walletService->getOrCreateWallet($institute->id)->balance : 0;
             return response()->json([
                 "status" => "insufficient_wallet",
-                "message" => "Institute wallet has insufficient balance. Current: \u20B9{$currentBalance}, Required: \u20B9{$courseFees}. Approval was not saved.",
+                "message" => "Institute wallet has insufficient balance. Current: ₹{$currentBalance}, Required: ₹{$courseFees}. Approval was not saved.",
             ], 422);
         }
 
@@ -3432,40 +3490,512 @@ class AdminController extends Controller
         return response()->json($admissions);
     }
 
+    // ── Old Student Institute Applications: Fetch (pending/approved/rejected) ──
+    public function FetchOldStudentInstituteApps(Request $request)
+    {
+        $query = OldStudentfromInstituteNew::select(
+            'id', 'application_no', 'enrollment_no', 'old_name', 'old_fathername', 'old_mothername',
+            'old_mobile_number', 'old_email', 'old_dob', 'old_gender', 'old_religion',
+            'old_caste', 'old_physicallychallenged', 'old_blood_grp',
+            'old_aadhaar_no', 'old_profile_img', 'old_aadhaar_img',
+            'old_nationality', 'old_district', 'old_city', 'old_state', 'old_zip', 'old_village', 'old_post',
+            'old_course_department', 'old_course', 'old_months',
+            'old_session', 'old_centre', 'status', 'reject_reason', 'legacy_clg_admission_id'
+        );
+
+        if ($request->filled('legacy')) {
+            if ((string) $request->legacy === '1') {
+                $query->whereNotNull('legacy_clg_admission_id');
+            } else {
+                $query->whereNull('legacy_clg_admission_id');
+            }
+        }
+
+        if ($request->filled('institute')) {
+            $query->where('old_centre', $request->institute);
+        }
+        if ($request->filled('session')) {
+            $query->where('old_session', $request->session);
+        }
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('application_no', 'like', "%{$s}%")
+                  ->orWhere('enrollment_no', 'like', "%{$s}%")
+                  ->orWhere('old_name', 'like', "%{$s}%");
+            });
+        }
+        if ($request->filled('status')) {
+            $status = strtolower($request->status);
+            if ($status === 'pending') {
+                $query->where(function ($q) use ($status) {
+                    $q->whereNull('status')
+                      ->orWhere('status', '')
+                      ->orWhereRaw('LOWER(status) = ?', [$status]);
+                });
+            } elseif ($status === 'rejected') {
+                $query->where(function ($q) use ($status) {
+                    $q->whereRaw('LOWER(status) = ?', [$status])
+                      ->orWhereRaw('LOWER(status) = ?', ['reject']);
+                });
+            } else {
+                $query->whereRaw('LOWER(status) = ?', [$status]);
+            }
+        }
+
+        return response()->json($query->orderByDesc('id')->get());
+    }
+
+    // ── Old Student Institute Admission: Approve ──
+    public function ApproveOldStudentAdmission(Request $request)
+    {
+        $request->validate(['id' => 'required|integer']);
+
+        $student = OldStudentfromInstituteNew::findOrFail($request->id);
+
+        // Already approved → return early (prevents double-debit when the approve
+        // button is clicked twice or retried after a top-up).
+        if (strtolower((string) $student->status) === 'approved') {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Student admission is already approved.',
+            ]);
+        }
+
+        // Resolve institute and course fee for wallet debit (mirrors ApprovecenterAdmission).
+        // Old student fee comes from the institute's allotted old fee tier
+        // (old_center_fee_type → old_center_fees), NOT from the session.
+        $institute = \App\Models\AddInstitute::where('institute_name', $student->old_centre)->first();
+
+        if ($institute) {
+            $courseFees = \App\Models\OldCenterFee::resolveForAdmission(
+                $institute,
+                $student->old_course
+            );
+
+            if ($courseFees > 0) {
+                $walletService = new \App\Services\WalletService();
+                if (!$walletService->hasSufficientBalance($institute->id, $courseFees)) {
+                    $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                    return response()->json([
+                        'status' => 'insufficient_wallet',
+                        'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Please top-up first.",
+                    ], 422);
+                }
+
+                try {
+                    $walletService->debit(
+                        $institute->id,
+                        $courseFees,
+                        'old_student_admission_institute',
+                        $student->enrollment_no ?: $student->application_no,
+                        'admin',
+                        Auth::guard('admin')->id(),
+                    );
+                } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+                    $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                    return response()->json([
+                        'status' => 'insufficient_wallet',
+                        'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Approval was not saved.",
+                    ], 422);
+                }
+            }
+        }
+
+        $student->status = 'approved';
+        $student->updated_at = now();
+        if (!$student->enrollment_no) {
+            $student->enrollment_no = $this->oldStudentEnrollmentNumber($student->old_session);
+        }
+        $student->save();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Student admission approved successfully!',
+        ]);
+    }
+
+    // ── Old Student Institute Admission: Reject ──
+    public function RejectOldStudentAdmission(Request $request)
+    {
+        $request->validate([
+            'id' => 'required',
+            'val' => 'required|string',
+        ]);
+
+        $student = OldStudentfromInstituteNew::findOrFail($request->id);
+        $student->status = 'rejected';
+        $student->reject_reason = $request->val;
+        $student->save();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Student admission rejected successfully!',
+        ]);
+    }
+
+    /**
+     * Full old-student record for the admin panel's View modal (pending/approved
+     * admission lists). Mirrors InstituteController::GetOldStudentDetails but is
+     * NOT scoped to a logged-in institute — admin can view any student.
+     */
+    public function GetOldStudentDetailsAdmin($id)
+    {
+        $student = OldStudentfromInstituteNew::findOrFail($id);
+
+        return response()->json([
+            'status' => 200,
+            'student' => $student,
+            'dob_raw' => $student->getRawOriginal('old_dob'),
+        ]);
+    }
+
     public function FetchOldDepartments(Request $request)
     {
         $perPage = $request->get('per_page', 20);
-        $departments = ClgDepartmentOld::where('deleted', 0)
-            ->orderBy('id', 'desc')
-            ->paginate($perPage);
+        $query = ClgDepartmentOld::where('deleted', 0);
+
+        if ($request->filled('search')) {
+            $search = $request->get('search');
+            $query->where('department', 'LIKE', "%{$search}%");
+        }
+        if ($request->filled('status')) {
+            $isVisible = $request->get('status') == '1' ? 1 : 0;
+            $query->where('is_visible', $isVisible);
+        }
+
+        $departments = $query->orderBy('id', 'desc')->paginate($perPage);
         return response()->json($departments);
     }
 
     public function FetchOldCourses(Request $request)
     {
         $perPage = $request->get('per_page', 20);
-        $courses = ClgSkillDevelopment::where('deleted', 0)
-            ->orderBy('id', 'desc')
-            ->paginate($perPage);
+        $query = ClgSkillDevelopment::where('deleted', 0);
+
+        if ($request->filled('search')) {
+            $search = $request->get('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('short_name', 'LIKE', "%{$search}%")
+                  ->orWhere('course', 'LIKE', "%{$search}%");
+            });
+        }
+        if ($request->filled('department')) {
+            $query->where('department', $request->get('department'));
+        }
+
+        $courses = $query->orderBy('id', 'asc')->paginate($perPage);
         return response()->json($courses);
+    }
+
+    /**
+     * Normalize a term/year label so that every spelling of the same semester
+     * maps to one canonical label: "First Year", "1 Year", "1st Year" and
+     * "Term 1" all become "1st Year" (same for 2nd..6th). The 22-26 syllabus
+     * stores terms as "Term 1" while imported marksheet semesters are stored
+     * as "1st Year", so comparisons must normalize both sides. Unrecognized
+     * values pass through trimmed unchanged.
+     */
+    private function normalizeOldTerm(string $term): string
+    {
+        $key = strtolower(trim($term));
+        $map = [
+            'first year' => '1st Year',
+            '1st year'   => '1st Year',
+            '1 year'     => '1st Year',
+            '1st'        => '1st Year',
+            '1'          => '1st Year',
+            'term 1'     => '1st Year',
+            'term1'      => '1st Year',
+            'first semester' => '1st Year',
+            '1st semester'   => '1st Year',
+            '1 semester'     => '1st Year',
+            '1st sem'        => '1st Year',
+            'semester 1'     => '1st Year',
+            'sem 1'          => '1st Year',
+            'second year' => '2nd Year',
+            '2nd year'   => '2nd Year',
+            '2 year'     => '2nd Year',
+            '2nd'        => '2nd Year',
+            '2'          => '2nd Year',
+            'term 2'     => '2nd Year',
+            'term2'      => '2nd Year',
+            'second semester' => '2nd Year',
+            '2nd semester'    => '2nd Year',
+            '2 semester'      => '2nd Year',
+            '2nd sem'         => '2nd Year',
+            'semester 2'      => '2nd Year',
+            'sem 2'           => '2nd Year',
+            'third year' => '3rd Year',
+            '3rd year'   => '3rd Year',
+            '3 year'     => '3rd Year',
+            '3rd'        => '3rd Year',
+            '3'          => '3rd Year',
+            'term 3'     => '3rd Year',
+            'term3'      => '3rd Year',
+            'third semester' => '3rd Year',
+            '3rd semester'   => '3rd Year',
+            '3 semester'     => '3rd Year',
+            '3rd sem'        => '3rd Year',
+            'semester 3'     => '3rd Year',
+            'sem 3'          => '3rd Year',
+            'fourth year' => '4th Year',
+            '4th year'   => '4th Year',
+            '4 year'     => '4th Year',
+            '4th'        => '4th Year',
+            '4'          => '4th Year',
+            'term 4'     => '4th Year',
+            'term4'      => '4th Year',
+            'fourth semester' => '4th Year',
+            '4th semester'    => '4th Year',
+            '4 semester'      => '4th Year',
+            '4th sem'         => '4th Year',
+            'semester 4'      => '4th Year',
+            'sem 4'           => '4th Year',
+            'fifth year' => '5th Year',
+            '5th year'   => '5th Year',
+            '5 year'     => '5th Year',
+            '5th'        => '5th Year',
+            '5'          => '5th Year',
+            'term 5'     => '5th Year',
+            'term5'      => '5th Year',
+            'fifth semester' => '5th Year',
+            '5th semester'   => '5th Year',
+            '5 semester'     => '5th Year',
+            '5th sem'        => '5th Year',
+            'semester 5'     => '5th Year',
+            'sem 5'          => '5th Year',
+            'sixth year' => '6th Year',
+            '6th year'   => '6th Year',
+            '6 year'     => '6th Year',
+            '6th'        => '6th Year',
+            '6'          => '6th Year',
+            'term 6'     => '6th Year',
+            'term6'      => '6th Year',
+            'sixth semester' => '6th Year',
+            '6th semester'   => '6th Year',
+            '6 semester'     => '6th Year',
+            '6th sem'        => '6th Year',
+            'semester 6'     => '6th Year',
+            'sem 6'          => '6th Year',
+        ];
+        return $map[$key] ?? trim($term);
     }
 
     public function FetchOldSubjects(Request $request)
     {
         $perPage = $request->get('per_page', 20);
-        $subjects = ClgSubjectOld::where('deleted', 0)
-            ->orderBy('id', 'desc')
-            ->paginate($perPage);
+        $query = ClgSubjectOld::where('deleted', 0);
+
+        if ($request->filled('search')) {
+            $search = $request->get('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('subject', 'LIKE', "%{$search}%")
+                  ->orWhere('subject_code', 'LIKE', "%{$search}%");
+            });
+        }
+        if ($request->filled('department')) {
+            $query->where('department', $request->get('department'));
+        }
+        if ($request->filled('course')) {
+            $query->where('courseName', $request->get('course'));
+        }
+        if ($request->filled('term')) {
+            // Match every DB spelling that normalizes to the selected label,
+            // so filtering by "1st Year" also returns rows stored as "First Year".
+            $normalized = $this->normalizeOldTerm((string) $request->get('term'));
+            $variants = ClgSubjectOld::where('deleted', 0)
+                ->select('term')->distinct()->get()
+                ->pluck('term')
+                ->filter(fn ($t) => $this->normalizeOldTerm((string) $t) === $normalized)
+                ->values()->all();
+            $query->whereIn('term', $variants ?: [$request->get('term')]);
+        }
+
+        $subjects = $query->orderBy('id', 'desc')->paginate($perPage);
+        $subjects->getCollection()->transform(function ($item) {
+            $item->term = $this->normalizeOldTerm((string) $item->term);
+            return $item;
+        });
         return response()->json($subjects);
     }
+
+    /**
+     * Merged old-student SQL (clg_certificate + clg_online_verification) is shared
+     * with the institute-scoped copy of this view via ClgOldStudentViewService.
+     */
 
     public function FetchClgCertificates(Request $request)
     {
         $perPage = $request->get('per_page', 15);
-        $certificates = ClgCertificate::where('deleted', 0)
-            ->orderBy('id', 'desc')
-            ->paginate($perPage);
+        $search = trim((string) $request->get('search', ''));
+
+        $query = DB::table(DB::raw(ClgOldStudentViewService::mergedSql()))
+            ->where('deleted', 0);
+
+        if ($search !== '') {
+            $query = ClgOldStudentViewService::applySearch($query, $search);
+        }
+
+        $certificates = $query->orderBy('id', 'desc')->paginate($perPage);
+
+        // Flag students who have marksheet rows in clg_marksheet (linked by
+        // enrolment number), so the old-students view can show a "Marksheet"
+        // button only for those students.
+        $marksheetEnrolments = \DB::table('clg_marksheet')
+            ->where('marksheet_deleted', 0)
+            ->whereNotNull('enrolmentno')
+            ->where('enrolmentno', '!=', '')
+            ->pluck('enrolmentno')
+            ->map(fn ($e) => trim((string) $e))
+            ->unique();
+
+        $certificates->getCollection()->transform(function ($s) use ($marksheetEnrolments) {
+            $s->has_marksheet = $marksheetEnrolments->contains(trim((string) $s->enrollment_no));
+            return $s;
+        });
+
         return response()->json($certificates);
+    }
+
+    /**
+     * View a merged old-student's marksheet built from the new legacy tables
+     * (clg_marksheet + clg_marksheet_detail), rendered with the old-student
+     * marksheet front design.
+     */
+    public function ViewClgMarksheet($enrolmentno)
+    {
+        $marksheets = \DB::table('clg_marksheet')
+            ->where('enrolmentno', $enrolmentno)
+            ->where('marksheet_deleted', 0)
+            ->orderBy('marksheet_date')
+            ->get();
+
+        if ($marksheets->isEmpty()) {
+            abort(404, 'Marksheet not found.');
+        }
+
+        $first = $marksheets->first();
+        $ids = $marksheets->pluck('marksheet_id');
+
+        // Subject rows across every year of this student's marksheets.
+        $details = \DB::table('clg_marksheet_detail')
+            ->whereIn('marksheet_id', $ids)
+            ->where('marksheet_detail_deleted', 0)
+            ->orderBy('marksheet_detail_id')
+            ->get();
+
+        // ── Student data (old-marksheet-front design expects this shape) ──
+        $studentData = (object) [
+            'student_name'  => $first->student_name ?? '',
+            'father_name'   => $first->fathers_name ?? '',
+            'mother_name'   => $first->mothers_name ?? '',
+            'dob'           => $first->dob ?? '',
+            'centre'        => $first->center_school_name ?? '',
+            'course'        => $first->course_name ?? '',
+            'profile_image' => $first->profile_image ?? '',
+        ];
+
+        $semSem = (object) ['enrollment_no' => $first->enrolmentno ?? $enrolmentno];
+        $centreCode = $first->center_school_code ?? '';
+        $serialNo = $first->serial_no ?? '';
+
+        // Subject code map (details already carry their own code).
+        $subjectCodes = [];
+        foreach ($details as $d) {
+            if ($d->subject && $d->code) {
+                $subjectCodes[$d->subject] = $d->code;
+            }
+        }
+
+        // Exam info line = the course_years label of the first marksheet
+        // (e.g. "1st Year Examination, December-2021").
+        $examInfo = $first->course_years ?? '';
+
+        // Date of issue = marksheet date (d-m-Y).
+        $issueDate = $first->marksheet_date ?? '';
+        if ($issueDate) {
+            try {
+                $issueDate = \Carbon\Carbon::parse($issueDate)->format('d-m-Y');
+            } catch (\Throwable $e) {
+                // keep raw
+            }
+        }
+
+        // Real dynamic barcode (Picqer) from the serial no.
+        $barcodeImg = null;
+        if ($serialNo !== '' && $serialNo !== null) {
+            try {
+                $barcodeImg = base64_encode((new \Picqer\Barcode\BarcodeGeneratorPNG())->getBarcode(
+                    $serialNo,
+                    \Picqer\Barcode\BarcodeGeneratorPNG::TYPE_CODE_128,
+                    2,
+                    45
+                ));
+            } catch (\Throwable $e) {
+                $barcodeImg = null;
+            }
+        }
+
+        // ── Year summary (one column per clg_marksheet row = per course year) ──
+        $ordinals = [1 => 'First', 2 => 'Second', 3 => 'Third', 4 => 'Fourth', 5 => 'Fifth', 6 => 'Sixth'];
+        $yearData = [];
+        foreach ($marksheets as $ms) {
+            $yearDetails = $details->where('marksheet_id', $ms->marksheet_id);
+            $full = 0;
+            $obtained = 0;
+            foreach ($yearDetails as $m) {
+                $full += (int) ($m->maximum_marks ?? 0);
+                $obtained += (int) ($m->total_marks ?? 0);
+            }
+            $num = 0;
+            if (preg_match('/(\d+)/', (string) $ms->course_years, $m)) {
+                $num = (int) $m[1];
+            }
+            $yearData[] = [
+                'label'    => $num > 0 ? ($ordinals[$num] ?? 'Year ' . $num) : trim((string) $ms->course_years),
+                'term'     => $ms->course_years,
+                'full'     => $full > 0 ? $full : null,
+                'obtained' => $obtained > 0 ? $obtained : null,
+            ];
+        }
+
+        $totalFull = 0;
+        $totalObtained = 0;
+        foreach ($yearData as $y) {
+            $totalFull += (int) ($y['full'] ?? 0);
+            $totalObtained += (int) ($y['obtained'] ?? 0);
+        }
+
+        // Overall grade + grade point (same mapping as the other marksheets).
+        $overallGrade = 'N/A';
+        $overallGradePoint = 'N/A';
+        if ($totalFull > 0) {
+            $pct = round(($totalObtained / $totalFull) * 100, 2);
+            if ($pct >= 90) {
+                $overallGrade = 'A+'; $overallGradePoint = '10';
+            } elseif ($pct >= 80) {
+                $overallGrade = 'A'; $overallGradePoint = '9';
+            } elseif ($pct >= 70) {
+                $overallGrade = 'B+'; $overallGradePoint = '8';
+            } elseif ($pct >= 60) {
+                $overallGrade = 'B'; $overallGradePoint = '7';
+            } elseif ($pct >= 50) {
+                $overallGrade = 'C'; $overallGradePoint = '6';
+            } else {
+                $overallGrade = 'F'; $overallGradePoint = '0';
+            }
+        }
+
+        $sign = AddSign::first();
+
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document', compact(
+            'marksheets', 'details', 'studentData', 'semSem', 'centreCode',
+            'serialNo', 'subjectCodes', 'examInfo', 'issueDate', 'barcodeImg',
+            'yearData', 'totalFull', 'totalObtained', 'overallGrade',
+            'overallGradePoint', 'sign',
+        ));
     }
 
     public function FetchClgAdmissionOld(Request $request)
@@ -3481,8 +4011,162 @@ class AdminController extends Controller
 
     public function RahscCertificate($id)
     {
-        $studentData = ClgCertificate::where('id', $id)->where('deleted', 0)->firstOrFail();
-        return view("admindashboard.rahsc-certificate", compact("studentData"));
+        $studentData = DB::table(DB::raw(ClgOldStudentViewService::mergedSql()))
+            ->where('id', $id)
+            ->where('deleted', 0)
+            ->first();
+
+        if (!$studentData) {
+            abort(404);
+        }
+
+        $sign = AddSign::first();
+
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view("admindashboard.dummy-document", compact("studentData", "sign"));
+    }
+
+    /**
+     * Update a merged old-student row (profile image + serial no) directly on the
+     * two source tables (clg_certificate / clg_online_verification). No new table.
+     *
+     * - id > 0 → certificate row: serial_no + profile_image on clg_certificate,
+     *            profile mirrored to its clg_online_verification row (the merged
+     *            view prefers v.profile, so both stay in sync).
+     * - id < 0 → verification-only row: profile updated on clg_online_verification
+     *            (these have no certificate / serial no).
+     */
+    public function UpdateClgStudentDetails(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'serial_no' => 'nullable|string|max:255',
+            'profile_image' => 'nullable|image|mimes:jpeg,jpg,png|max:4096',
+        ]);
+
+        $id = (int) $request->id;
+        $serialNo = trim((string) $request->input('serial_no', ''));
+
+        // Serial no. (= certificate no.) must not be duplicated across students.
+        // Positive id → ignore the certificate row being edited; negative id → new record, check all.
+        if ($serialNo !== '') {
+            $duplicate = ClgCertificate::where('serial_no', $serialNo)
+                ->where('deleted', 0)
+                ->when($id > 0, fn ($q) => $q->where('id', '!=', $id))
+                ->exists();
+            if ($duplicate) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => "Serial No. {$serialNo} already belongs to another student.",
+                ], 422);
+            }
+        }
+
+        // Optional photo upload → old_student/ (public disk root)
+        $savedFilename = null;
+        if ($request->hasFile('profile_image')) {
+            $file = $request->file('profile_image');
+            $original = preg_replace('/[^A-Za-z0-9._-]/', '_', $file->getClientOriginalName());
+            $savedFilename = time() . '_' . bin2hex(random_bytes(4)) . '_' . $original;
+            $file->storeAs('old_student', $savedFilename, 'public');
+        }
+
+        if ($id > 0) {
+            // ── Certificate row ──
+            $cert = ClgCertificate::where('id', $id)->where('deleted', 0)->first();
+            if (!$cert) {
+                return response()->json(['status' => 'error', 'message' => 'Student not found.'], 404);
+            }
+
+            $changed = false;
+            if ($serialNo !== '' && $serialNo !== $cert->serial_no) {
+                $cert->serial_no = $serialNo;
+                $changed = true;
+            }
+            if ($savedFilename && $savedFilename !== $cert->profile_image) {
+                $cert->profile_image = $savedFilename;
+                $changed = true;
+            }
+
+            if ($changed) {
+                DB::transaction(function () use ($cert, $id, $savedFilename) {
+                    $cert->save();
+                    // Mirror the new image to the linked verification row so the merged view shows it
+                    if ($savedFilename) {
+                        ClgOnlineVerification::where('certificate_id', $id)->update(['profile' => $savedFilename]);
+                    }
+                });
+            }
+
+            return response()->json([
+                'status' => 'success',
+                'message' => $changed ? 'Student updated successfully.' : 'No changes were made.',
+            ]);
+        }
+
+        // ── Verification-only row (negative merged id) ──
+        // Serial no. == certificate no. — same as for other students it is saved on
+        // clg_certificate. These students have no certificate record yet, so entering
+        // a serial no. creates one (copying their verification data) and links it.
+        $ver = ClgOnlineVerification::where('id', abs($id))->where('deleted', 0)->first();
+        if (!$ver) {
+            return response()->json(['status' => 'error', 'message' => 'Student not found.'], 404);
+        }
+
+        $changed = false;
+        if ($savedFilename && $savedFilename !== $ver->profile) {
+            $ver->profile = $savedFilename;
+            $ver->save();
+            $changed = true;
+        }
+
+        if ($serialNo !== '') {
+            DB::transaction(function () use ($ver, $serialNo, $savedFilename) {
+                // Already linked to an existing certificate? Just update its serial no.
+                if ($ver->certificate_id > 0 && ClgCertificate::where('id', $ver->certificate_id)->exists()) {
+                    ClgCertificate::where('id', $ver->certificate_id)->update([
+                        'serial_no' => $serialNo,
+                        'profile_image' => $savedFilename ?: $ver->profile,
+                    ]);
+                    return;
+                }
+
+                // No certificate record yet (or a dangling reference) → create one.
+                // Serial no. = certificate no.; date columns normalized for MySQL strict mode.
+                $dob = date('Y-m-d', strtotime($ver->dob));
+                $issueDate = date('Y-m-d', strtotime($ver->certificate_issue_date));
+                $cert = ClgCertificate::create([
+                    'serial_no' => $serialNo,
+                    'student_name' => $ver->student_name,
+                    'father_name' => $ver->father_name,
+                    'dob' => $dob && $dob !== '1970-01-01' ? $dob : null,
+                    'result_status' => $ver->result_status,
+                    'enrollment_no' => $ver->enrolment_no,
+                    'course' => $ver->course,
+                    'duration' => $ver->duration,
+                    'center_name' => '',
+                    'center_code' => '',
+                    'exam_month' => '',
+                    'date_of_issue' => $issueDate && $issueDate !== '1970-01-01' ? $issueDate : null,
+                    'grade' => '',
+                    'profile_image' => $savedFilename ?: $ver->profile,
+                    'status' => $ver->status,
+                    'deleted' => $ver->deleted,
+                ]);
+
+                $ver->certificate_id = $cert->id;
+                if ($savedFilename) {
+                    $ver->profile = $savedFilename;
+                }
+                $ver->save();
+            });
+            $changed = true;
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => $changed ? 'Student updated successfully.' : 'No changes were made.',
+        ]);
     }
 
     private function generateStrongPassword($length = 8)
@@ -3540,6 +4224,8 @@ class AdminController extends Controller
                 "institute-years" => "nullable|integer|in:1,2,3,5,10",
                 "institute-password" => "required|min:8|regex:/[a-z]/|regex:/[A-Z]/|regex:/[0-9]/",
                 "center-fee-type" => "nullable|in:center1,center2,center3",
+                "old-fee-type" => "nullable|in:old_fee1,old_fee2,old_fee3,consultant_fee",
+                "fee-226-type" => "nullable|in:old_fee1,old_fee2,old_fee3,new_fee,consultant_fee",
                 "head-name" => "nullable|string|max:255",
                 "head-aadhaar" => "nullable|mimes:pdf,jpg,jpeg,png|max:512",
                 "head-pan" => "nullable|mimes:pdf,jpg,jpeg,png|max:512",
@@ -3569,6 +4255,14 @@ class AdminController extends Controller
         $endDate = null;
         if ($request->has('institute-years') && $request['institute-years']) {
             $endDate = \Carbon\Carbon::createFromFormat('d/m/Y', $request['institute-date'])->addYears((int)$request['institute-years'])->subDay()->toDateString();
+        } elseif ($request->filled('institute-end-date')) {
+            $endDate = $request['institute-end-date'];
+        } else {
+            // Match Laravel's ValidationException shape so the add-form JS renders it.
+            return response()->json([
+                'status' => 422,
+                'errors' => ['institute-years' => ['Please select validity years — end date cannot be empty']],
+            ], 422);
         }
 
         $logoPath = null;
@@ -3600,9 +4294,11 @@ class AdminController extends Controller
             "institute_logo" => $logoPath,
             "institute_phone" => $request["institute-phone"] ?? null,
             "institute_address" => $request["institute-address"] ?? null,
-            "institute_years" => $request["institute-years"] ?? null,
+            "institute_years" => $request->filled('institute-years') ? $request['institute-years'] : null,
             "institute_status" => 'active',
             "center_fee_type" => $request["center-fee-type"] ?? null,
+            "old_center_fee_type" => $request["old-fee-type"] ?? null,
+            "fee_226_type" => $request["fee-226-type"] ?? null,
             "head_name" => $request["head-name"] ?? null,
             "head_aadhaar" => $headAadhaarPath,
             "head_pan" => $headPanPath,
@@ -3645,6 +4341,8 @@ class AdminController extends Controller
             "password" => "nullable|min:8|regex:/[a-z]/|regex:/[A-Z]/|regex:/[0-9]/",
             "institute-logo" => "nullable|mimes:jpg,png,jpeg|max:1024",
             "center-fee-type" => "nullable|in:center1,center2,center3",
+            "old-fee-type" => "nullable|in:old_fee1,old_fee2,old_fee3,consultant_fee",
+            "fee-226-type" => "nullable|in:old_fee1,old_fee2,old_fee3,new_fee,consultant_fee",
             "head-name" => "nullable|string|max:255",
             "head-aadhaar" => "nullable|mimes:pdf,jpg,jpeg,png|max:512",
             "head-pan" => "nullable|mimes:pdf,jpg,jpeg,png|max:512",
@@ -3655,6 +4353,14 @@ class AdminController extends Controller
         $endDate = null;
         if ($request->has('institute-years') && $request['institute-years']) {
             $endDate = \Carbon\Carbon::createFromFormat('d/m/Y', $request['institute-date'])->addYears((int)$request['institute-years'])->subDay()->toDateString();
+        }
+
+        // If no years were submitted, never wipe the end date — keep the form's
+        // auto-calculated value if present, otherwise the institute's current one.
+        if (!$endDate) {
+            $endDate = $request->filled('institute-end-date')
+                ? $request['institute-end-date']
+                : $institute->institute_end_date;
         }
 
         $logoPath = $institute->institute_logo;
@@ -3696,8 +4402,10 @@ class AdminController extends Controller
             "institute_logo" => $logoPath,
             "institute_phone" => $request["institute-phone"] ?? null,
             "institute_address" => $request["institute-address"] ?? null,
-            "institute_years" => $request["institute-years"] ?? null,
+            "institute_years" => $request->filled('institute-years') ? $request['institute-years'] : $institute->institute_years,
             "center_fee_type" => $request["center-fee-type"] ?? null,
+            "old_center_fee_type" => $request["old-fee-type"] ?? null,
+            "fee_226_type" => $request["fee-226-type"] ?? null,
             "head_name" => $request["head-name"] ?? null,
             "head_aadhaar" => $headAadhaarPath,
             "head_pan" => $headPanPath,
@@ -3828,6 +4536,65 @@ class AdminController extends Controller
         $fee = \App\Models\CenterFee::findOrFail($id);
         $fee->delete();
         return response()->json(['status' => 200, 'message' => 'Center fee deleted successfully.']);
+    }
+
+    // ─── Old Academic: Old Center Fee Management (old_center_fees) ───────────
+
+    /**
+     * Fetch all old center fee rows, optionally filtered by department.
+     */
+    public function FetchOldCenterFees(Request $request)
+    {
+        $query = \App\Models\OldCenterFee::query();
+        if ($request->filled('department')) {
+            $query->where('department', $request->department);
+        }
+        $fees = $query->orderBy('department')->orderBy('course')->get();
+        return response()->json(['status' => 200, 'data' => $fees]);
+    }
+
+    /**
+     * Create or update an old center fee row for a course.
+     */
+    public function SaveOldCenterFee(Request $request)
+    {
+        $validated = $request->validate([
+            'department'     => 'required|string',
+            'course'         => 'required|string',
+            'old_fee1'       => 'required|numeric|min:0',
+            'old_fee2'       => 'required|numeric|min:0',
+            'old_fee3'       => 'required|numeric|min:0',
+            'consultant_fee' => 'required|numeric|min:0',
+        ], [
+            'department.required'     => 'Please select a department.',
+            'course.required'         => 'Please select a course.',
+            'old_fee1.required'       => 'Old Fee 1 is required.',
+            'old_fee2.required'       => 'Old Fee 2 is required.',
+            'old_fee3.required'       => 'Old Fee 3 is required.',
+            'consultant_fee.required' => 'Consultant fee is required.',
+        ]);
+
+        $fee = \App\Models\OldCenterFee::updateOrCreate(
+            ['department' => $validated['department'], 'course' => $validated['course']],
+            [
+                'old_fee1'       => $validated['old_fee1'],
+                'old_fee2'       => $validated['old_fee2'],
+                'old_fee3'       => $validated['old_fee3'],
+                'consultant_fee' => $validated['consultant_fee'],
+            ]
+        );
+
+        return response()->json(['status' => 200, 'message' => 'Old center fee saved successfully.', 'data' => $fee]);
+    }
+
+    /**
+     * Delete an old center fee row by id.
+     */
+    public function DeleteOldCenterFee($id)
+    {
+        $fee = \App\Models\OldCenterFee::findOrFail($id);
+        $fee->delete();
+        return response()->json(['status' => 200, 'message' => 'Old center fee deleted successfully.']);
     }
 
     // ─── Institute Affiliation Options (master entities) ─────────────────────
@@ -4142,7 +4909,8 @@ class AdminController extends Controller
                 $enrollmentno,
             )->first();
         }
-        return view("admindashboard.idCard", compact("StudentDetails"));
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view("admindashboard.dummy-document", compact("StudentDetails"));
     }
 
     public function MarksheetEntry(Request $request)
@@ -4449,6 +5217,20 @@ class AdminController extends Controller
             );
         }
 
+        // Always send ALL columns so the NOT NULL fields (examination_controller,
+        // prepared_by, checked_by) are never missing on the first INSERT.
+        // Existing values are preserved so an update does not wipe signatures
+        // that were not re-uploaded in this request.
+        $existing = AddSign::find(1);
+        $matchData = [
+            "examination_controller" => $existing->examination_controller ?? '',
+            "prepared_by"            => $existing->prepared_by ?? '',
+            "checked_by"             => $existing->checked_by ?? '',
+            "verified_by"            => $existing->verified_by ?? '',
+            "director_academics"     => $existing->director_academics ?? '',
+            "stamp_pic"              => $existing->stamp_pic ?? '',
+        ];
+
         if ($request->hasFile("examination-controller")) {
             $matchData["examination_controller"] = $request
                 ->file("examination-controller")
@@ -4552,38 +5334,34 @@ class AdminController extends Controller
                 "old-course" => "required",
                 "old-session" => "required",
                 "old-months" => "required",
+                "year" => "required",
                 "old-nationality" => "required",
                 "old-centre" => "required",
                 "old-dob" => "required|date",
-                "old-profile-img" => "required|mimes:jpg,jpeg,png,gif|max:25",
-                "old-aadhaar-img" => "required|mimes:pdf|max:80",
+                "old-profile-img" => "required|mimes:jpg,jpeg,png,gif|max:300",
+                "old-aadhaar-img" => "required|mimes:pdf",
                 "old-village" => "required",
                 "old-post" => "required",
                 "old-city" => "required",
                 "old-district" => "required",
-                "old-zip" => "required",
+                "old-zip" => "required|digits:6",
                 "old-state" => "required",
                 "old-class-tenschoolorinstitution" => "nullable",
                 "old-class-tenboardorcouncil" => "nullable",
                 "old-class-tenfullmarks" => "nullable",
                 "old-class-tenmarksobtained" => "nullable",
-                "old-class-tensupporteddocument" => "nullable|mimes:pdf|max:80",
+                "old-class-tensupporteddocument" => "nullable|mimes:pdf",
                 "old-class-professionalinstitution" => "nullable",
                 "old-class-professionalboard" => "nullable",
                 "old-class-professionalfullmarks" => "nullable",
                 "old-class-professionalmarksobtained" => "nullable",
                 "old-class-professionalsupporteddocument" =>
-                    "nullable|mimes:pdf|max:80",
-                "applicant-transaction-id" => "nullable",
-                "applicant-transaction-supported-document" =>
-                    "nullable|mimes:pdf|max:80",
-                "applicant-transaction-supported-document-offline" =>
-                    "nullable|mimes:pdf|max:80",
+                    "nullable|mimes:pdf",
                 "old-class-twschoolinstitution" => "nullable",
                 "old-class-twboardorcouncil" => "nullable",
                 "old-class-twfullmarks" => "nullable",
                 "old-class-twmarksobtained" => "nullable",
-                "old-class-twsupporteddocument" => "nullable|mimes:pdf|max:80",
+                "old-class-twsupporteddocument" => "nullable|mimes:pdf",
             ],
             [
                 "old-name.required" => "Please Enter Students Name",
@@ -4619,16 +5397,16 @@ class AdminController extends Controller
                 "old-profile-img.required" =>
                     "Please Upload Students Profile Image",
                 "old-profile-img.mimes" => "Please Upload Only Image File",
-                "old-profile-img.max" => "Please Upload Only Image File",
+                "old-profile-img.max" => "Profile image must be less than 300KB",
                 "old-aadhaar-img.required" =>
                     "Please Upload Students Aadhaar Image",
                 "old-aadhaar-img.mimes" => "Please Upload Only PDF File",
-                "old-aadhaar-img.max" => "PDF must be less than 80KB",
                 "old-village.required" => "Please Enter Students Village",
                 "old-post.required" => "Please Enter Students Post",
                 "old-city.required" => "Please Enter Students City",
                 "old-district.required" => "Please Enter Students District",
                 "old-zip.required" => "Please Enter Students Zip",
+                "old-zip.digits" => "Pin code must be 6 digits long.",
                 "old-state.required" => "Please Enter Students State",
             ],
         );
@@ -4649,6 +5427,7 @@ class AdminController extends Controller
             "old_course" => $request["old-course"],
             "old_session" => $request["old-session"],
             "old_months" => $request["old-months"],
+            "year" => $request["year"] ?? null,
             "old_nationality" => $request["old-nationality"],
             "old_centre" => $request["old-centre"],
             "old_dob" => $request["old-dob"],
@@ -4673,12 +5452,11 @@ class AdminController extends Controller
                 $request["old-class-professionalfullmarks"],
             "old_class_professionalmarksobtained" =>
                 $request["old-class-professionalmarksobtained"],
-            "applicant_transaction_id" => $request["applicant-transaction-id"],
             "bar_code" => rand(1000000000, 9999999999),
             "serial_no" => "R50" . rand(100, 999),
             "application_no" => rand(1000000000, 9999999999),
             "password" => $this->generateStrongPassword(8),
-            "enrollment_no" => "R1" . rand(10000000, 99999999),
+            "enrollment_no" => $this->oldStudentEnrollmentNumber($request["old-session"] ?? null),
             "old_class_twschoolinstitution" =>
                 $request["old-class-twschoolinstitution"],
             "old_class_twboardorcouncil" =>
@@ -4712,35 +5490,66 @@ class AdminController extends Controller
                 ->store("studentdetails", "public");
         }
 
-        if ($request->hasFile("applicant-transaction-supported-document")) {
-            $matchData["applicant_transaction_supported_document"] = $request
-                ->file("applicant-transaction-supported-document")
-                ->store("studentdetails", "public");
-        }
-
-        if (
-            $request->hasFile(
-                "applicant-transaction-supported-document-offline",
-            )
-        ) {
-            $matchData[
-                "applicant_transaction_supported_document_offline"
-            ] = $request
-                ->file("applicant-transaction-supported-document-offline")
-                ->store("studentdetails", "public");
-        }
-
         if ($request->hasFile("old-class-twsupporteddocument")) {
             $matchData["old_class_twsupporteddocument"] = $request
                 ->file("old-class-twsupporteddocument")
                 ->store("studentdetails", "public");
         }
 
-        $result = OldStudentfromNew::create($matchData);
+        // The admin applies for the student on behalf of an institute — the course
+        // amount is cut from the institute's wallet. No payment section in the form.
+        //   • Sufficient balance  → directly approved + wallet debit
+        //   • Insufficient balance → saved as PENDING + error shown to admin
+        // (The record is saved in both cases so it can be approved later.)
+        $institute = \App\Models\AddInstitute::where('institute_name', $matchData['old_centre'])->first();
+        $courseFees = $institute
+            ? \App\Models\OldCenterFee::resolveForAdmission($institute, $matchData['old_course'])
+            : 0;
+
+        $walletWarning = null;
+        $walletService = new \App\Services\WalletService();
+
+        if ($institute && $courseFees > 0 && !$walletService->hasSufficientBalance($institute->id, $courseFees)) {
+            $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+            $matchData['status'] = 'pending';
+            $walletWarning = "Application saved as PENDING. Institute wallet has insufficient balance: ₹{$currentBalance} available, ₹{$courseFees} required. Please ask the institute to top-up, then approve from the pending tab.";
+        } else {
+            $matchData['status'] = 'approved';
+        }
+
+        try {
+            $result = DB::transaction(function () use ($matchData, $institute, $courseFees, $walletService) {
+                $student = OldStudentfromInstituteNew::create($matchData);
+
+                // Only debit when the admission is approved (insufficient balance → saved pending, no cut)
+                if (($matchData['status'] ?? '') === 'approved' && $institute && $courseFees > 0) {
+                    $walletService->debit(
+                        $institute->id,
+                        $courseFees,
+                        'old_student_admission_admin',
+                        $student->enrollment_no ?: $student->application_no,
+                        'admin',
+                        Auth::guard('admin')->id(),
+                    );
+                }
+
+                return $student;
+            });
+        } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+            $currentBalance = $institute ? $walletService->getOrCreateWallet($institute->id)->balance : 0;
+            return response()->json([
+                "status" => 422,
+                "message" => "Application could not be approved: institute wallet has insufficient balance. Current: ₹{$currentBalance}, Required: ₹{$courseFees}. Please top-up first.",
+            ], 422);
+        }
+
         if ($result) {
             return response()->json([
                 "status" => 200,
-                "message" => "Student Data Successfully Added",
+                "message" => $walletWarning
+                    ? "Student data saved. " . $walletWarning
+                    : "Student Data Successfully Added and Approved",
+                "wallet_warning" => (bool) $walletWarning,
             ]);
         } else {
             return response()->json([
@@ -4748,6 +5557,40 @@ class AdminController extends Controller
                 "message" => "Something went wrong!",
             ]);
         }
+    }
+
+    /**
+     * Fee preview for the ADMIN old-student admission form — shows the old center
+     * fee tier allotted to the selected institute (old_center_fee_type → old_center_fees).
+     */
+    public function ResolveOldFeeAdmin(Request $request)
+    {
+        $request->validate([
+            'course' => 'required|string',
+            'centre' => 'nullable|string',
+        ]);
+
+        $institute = $request->centre
+            ? \App\Models\AddInstitute::where('institute_name', $request->centre)->first()
+            : null;
+
+        if (!$institute) {
+            return response()->json([
+                'status'        => 200,
+                'fee'           => 0,
+                'fee_label'     => 'Select an institute to see the allotted fee',
+                'has_center_fee' => false,
+            ]);
+        }
+
+        $info = \App\Models\OldCenterFee::resolveInfo($institute, $request->course);
+
+        return response()->json([
+            'status'        => 200,
+            'fee'           => $info['fee'],
+            'fee_label'     => $info['fee_label'],
+            'has_center_fee' => $info['has_center_fee'],
+        ]);
     }
 
     public function certificate($enrollmentno)
@@ -4854,6 +5697,10 @@ class AdminController extends Controller
                 "edit-student-exam-held-by-year.$semester",
             );
 
+            // One serial + one barcode per semester marksheet, shared by every subject row
+            // (same behaviour as the modern flow). Generated/kept stable per student.
+            [$serialNo, $barCode] = app(OldMarksheetNumberService::class)->resolve($enrollmentNo, $semester);
+
             foreach ($subjects as $index => $subject) {
                 if (empty($subject)) {
                     continue;
@@ -4869,18 +5716,6 @@ class AdminController extends Controller
                 ) {
                     continue;
                 }
-
-                $existing = OldMarksheetSubmit::where(
-                    "enrollment_no",
-                    $enrollmentNo,
-                )
-                    ->where("syllabus_year", $semester)
-                    ->where("subject_name", $subject)
-                    ->first();
-
-                $serialNo = $existing->serial_no ?? rand(10000, 99999);
-                $barCode =
-                    $existing->bar_code ?? rand(100000000000, 999999999999);
 
                 OldMarksheetSubmit::updateOrCreate(
                     [
@@ -4909,6 +5744,7 @@ class AdminController extends Controller
                         "exam_held_date" => $examHeldBySem,
                         "date_of_issue" => $dateOfIssueBySem,
                         "serial_no" => $serialNo,
+
                         "bar_code" => $barCode,
                     ],
                 );
@@ -5052,29 +5888,96 @@ class AdminController extends Controller
 
     public function OldCertificate($enrollmentno)
     {
-        $studentData = OldStudentfromNew::where(
+        $student = OldStudentfromNew::where(
             "enrollment_no",
             $enrollmentno,
         )->first();
-        if (!$studentData) {
-            $studentData = OldStudentfromInstituteNew::where(
+        if (!$student) {
+            $student = OldStudentfromInstituteNew::where(
                 "enrollment_no",
                 $enrollmentno,
             )->first();
         }
+        if (!$student) {
+            abort(404, 'Student not found.');
+        }
         $sign = AddSign::first();
-        $students = $studentData->marksheets->first();
-        $duration = $studentData->course;
-        $institutecode = $studentData->institute;
+        $marksheets = $student->marksheets;
+        $firstMarksheet = $marksheets->first();
+        $course = $student->course;
+        $institute = $student->institute;
+
+        // Overall grade across every marksheet row (same mapping as marksheet views).
+        $grade = 'N/A';
+        $totalFull = 0;
+        $totalObtained = 0;
+        foreach ($marksheets as $m) {
+            $totalFull += (int) ($m->theory_max_marks ?? 0) + (int) ($m->practical_max_marks ?? 0);
+            $totalObtained += (int) ($m->theory_marks ?? 0) + (int) ($m->practical_marks ?? 0);
+        }
+        if ($totalFull > 0) {
+            $pct = round(($totalObtained / $totalFull) * 100, 2);
+            $grade = 'F';
+            if ($pct >= 90) {
+                $grade = 'A+';
+            } elseif ($pct >= 80) {
+                $grade = 'A';
+            } elseif ($pct >= 70) {
+                $grade = 'B+';
+            } elseif ($pct >= 60) {
+                $grade = 'B';
+            } elseif ($pct >= 50) {
+                $grade = 'C';
+            }
+        }
+
+        // Exam month: aggregate "main_examheld", else the marksheet exam_held_date.
+        $examMonth = $firstMarksheet?->main_examheld ?: $firstMarksheet?->exam_held_date;
+
+        // Date of issue (blade formats it as dd/mm/yyyy): main_dateofissue ->
+        // date_of_issue -> semester date_of_issue/date_of_publication -> approved_at.
+        $issueDate = $firstMarksheet?->main_dateofissue ?: $firstMarksheet?->date_of_issue;
+        if (!$issueDate && method_exists($student, 'semesterStatuses')) {
+            $semStatuses = $student->semesterStatuses;
+            $issueDate = $semStatuses->pluck('date_of_issue')->filter()->first()
+                ?: $semStatuses->pluck('date_of_publication')->filter()->first()
+                ?: $semStatuses->max('approved_at');
+        }
+
+        // Build the same data shape the RAHSC certificate blade expects, so the
+        // old-student certificate reuses that exact blade design.
+        //
+        // Duration: old students' courses live in the OLD academic module
+        // (clg_skill_development.duration, e.g. "3 Months"), NOT in create_courses
+        // (the NEW module). The course() relationship resolves against
+        // create_courses and returns null for old-batch courses, which left the
+        // certificate duration empty. Mirror the old-view certificate behaviour:
+        // read the duration from the old academic course record first, and fall
+        // back to the new-module choose_duration only when no old record exists.
+        $duration = \App\Models\ClgSkillDevelopment::where('course', $student->old_course)
+                ->where('deleted', 0)
+                ->value('duration')
+            ?: $course?->choose_duration
+            ?: '';
+        $studentData = (object) [
+            'student_name' => $student->old_name ?? '',
+            'serial_no' => $student->serial_no ?: ($firstMarksheet?->serial_no ?? ''),
+            'profile_image' => $student->old_profile_img ?? '',
+            'enrollment_no' => $student->enrollment_no ?? '',
+            'course' => $student->old_course ?? '',
+            'duration' => $duration,
+            'grade' => $grade,
+            'center_name' => $institute?->institute_name ?? '',
+            'center_code' => $institute?->institute_code ?? '',
+            'exam_month' => $examMonth ?? '',
+            'date_of_issue' => $issueDate ?? '',
+            'dob' => $student->old_dob ?? '',
+        ];
+
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
         return view(
-            "admindashboard.old-certificate",
-            compact(
-                "studentData",
-                "sign",
-                "students",
-                "duration",
-                "institutecode",
-            ),
+            "admindashboard.dummy-document",
+            compact("studentData", "sign"),
         );
     }
 
@@ -5670,7 +6573,6 @@ class AdminController extends Controller
                 "session-start-date" => "required|date",
                 "session-end-date" => "required|date|after:session-start-date",
                 "session-status" => "required|in:active,inactive",
-                "session-student-type" => "required|in:new_student,old_student",
             ],
             [
                 "session-name.required" => "Please enter session name.",
@@ -5679,7 +6581,6 @@ class AdminController extends Controller
                 "session-end-date.after" =>
                     "End date must be after start date.",
                 "session-status.required" => "Please select status.",
-                "session-student-type.required" => "Please select student type.",
             ],
         );
 
@@ -5688,7 +6589,6 @@ class AdminController extends Controller
             "start_date" => $request["session-start-date"],
             "end_date" => $request["session-end-date"],
             "status" => $request["session-status"],
-            "student_type" => $request["session-student-type"],
         ]);
 
         return response()->json([
@@ -5706,22 +6606,24 @@ class AdminController extends Controller
 
         if ($course) {
             if ($source === 'occupied') {
-                // Get session names that already have seat configurations for this course
-                $configuredSessions = \App\Models\CourseSeat::where('course', $course)
-                    ->pluck('session')
-                    ->unique()
-                    ->toArray();
+                // For occupied: return all sessions — months are filtered later
+                // in GetCourseBatchMonths (hides already-configured months from the dropdown)
+                $sessions = $query->get();
+                return response()->json($sessions);
             } else {
                 // Get session names that already have batch configurations for this course
                 $configuredSessions = \App\Models\CourseBatch::where('course', $course)
                     ->pluck('session')
                     ->unique()
                     ->toArray();
-            }
 
-            // Return only sessions NOT already configured for this course
-            if (count($configuredSessions) > 0) {
-                $query->whereNotIn('session_name', $configuredSessions);
+                // Return only sessions NOT already configured for this course
+                if (count($configuredSessions) > 0) {
+                    $query->whereNotIn('session_name', $configuredSessions);
+                }
+
+                $sessions = $query->get();
+                return response()->json($sessions);
             }
         }
 
@@ -5737,7 +6639,6 @@ class AdminController extends Controller
                 "session-start-date" => "required|date",
                 "session-end-date" => "required|date|after:session-start-date",
                 "session-status" => "required|in:active,inactive",
-                "session-student-type" => "required|in:new_student,old_student",
             ],
             [
                 "session-name.required" => "Please enter session name.",
@@ -5746,7 +6647,6 @@ class AdminController extends Controller
                 "session-end-date.after" =>
                     "End date must be after start date.",
                 "session-status.required" => "Please select status.",
-                "session-student-type.required" => "Please select student type.",
             ],
         );
 
@@ -5763,7 +6663,6 @@ class AdminController extends Controller
             "start_date" => $request["session-start-date"],
             "end_date" => $request["session-end-date"],
             "status" => $request["session-status"],
-            "student_type" => $request["session-student-type"],
         ]);
 
         return response()->json([
@@ -5995,15 +6894,6 @@ class AdminController extends Controller
             if (empty($batches)) {
                 $batches = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
             } else {
-                $monthOrder = [
-                    'January' => 1, 'February' => 2, 'March' => 3, 'April' => 4,
-                    'May' => 5, 'June' => 6, 'July' => 7, 'August' => 8,
-                    'September' => 9, 'October' => 10, 'November' => 11, 'December' => 12,
-                    'Jan' => 1, 'Feb' => 2, 'Mar' => 3, 'Apr' => 4,
-                    'May' => 5, 'Jun' => 6, 'Jul' => 7, 'Aug' => 8,
-                    'Sep' => 9, 'Oct' => 10, 'Nov' => 11, 'Dec' => 12
-                ];
-
                 $batches = array_map(function($month) {
                     $map = [
                         'Jan' => 'January', 'Feb' => 'February', 'Mar' => 'March', 'Apr' => 'April',
@@ -6016,9 +6906,7 @@ class AdminController extends Controller
                     return $map[$month] ?? $month;
                 }, $batches);
 
-                usort($batches, function($a, $b) use ($monthOrder) {
-                    return ($monthOrder[$a] ?? 99) - ($monthOrder[$b] ?? 99);
-                });
+                $batches = \App\Support\MonthHelper::calendarSort($batches);
             }
 
             // Filter out batches that already have datesheets for this combination
@@ -6050,9 +6938,20 @@ class AdminController extends Controller
                 $batches = $filtered;
             }
 
+            // Get months already configured in CourseSeat (occupied) for this course+session
+            $seatConfiguredMonths = \App\Support\MonthHelper::calendarSort(
+                \App\Models\CourseSeat::where('course', $course)
+                    ->where('session', $session)
+                    ->pluck('month')
+                    ->unique()
+                    ->values()
+                    ->all()
+            );
+
             return response()->json([
                 'success' => true,
-                'batches' => $batches
+                'batches' => $batches,
+                'configured_months' => $seatConfiguredMonths,
             ]);
         } catch (\Exception $e) {
             return response()->json([
@@ -6119,12 +7018,13 @@ class AdminController extends Controller
                 return $batch->course . '_' . $batch->session;
             })->map(function($group) {
                 $first = $group->first();
+                $orderedMonths = $this->sortMonthsByCalendar($group->pluck('batch_month')->toArray());
                 return [
                     'course' => $first->course,
                     'session' => $first->session,
                     'department' => $first->department,
-                    'batch_months' => $group->pluck('batch_month')->join(', '),
-                    'batch_type' => $this->calculateBatchType($group->pluck('batch_month')->toArray()),
+                    'batch_months' => implode(', ', $orderedMonths),
+                    'batch_type' => $this->calculateBatchType($orderedMonths),
                     'status' => $first->status,
                     'records' => $group->map(fn($b) => ['id' => $b->id, 'month' => $b->batch_month])->toArray()
                 ];
@@ -6134,6 +7034,15 @@ class AdminController extends Controller
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
         }
+    }
+
+    /**
+     * Sort month names in calendar order (January → December), accepting both
+     * full and short month names (Jan, Feb, …). Unknown values sink to the end.
+     */
+    private function sortMonthsByCalendar(array $months): array
+    {
+        return \App\Support\MonthHelper::calendarSort($months);
     }
 
     private function calculateBatchType($batchMonths)
@@ -7285,6 +8194,149 @@ class AdminController extends Controller
     }
 
     /**
+     * Old-student marksheet back side (admin only) — standalone A4 sheet built
+     * from the 'old student back marksheet' design. The Director signature is
+     * dynamic and comes from the Add Sign modal (add_sign.director_academics).
+     */
+    public function OldMarksheetBack()
+    {
+        $sign = AddSign::first();
+
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document', compact('sign'));
+    }
+
+    /**
+     * 22-26 marksheet back side (admin only) — standalone A4 sheet, exact copy
+     * of the institute marksheet approved back design (pdf/marksheet-back).
+     */
+    public function View226MarksheetBack()
+    {
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document');
+    }
+
+    /**
+     * View / generate certificate for a 22-26 student (every course marksheet
+     * approved) — uses the INSTITUTE MENU certificate design
+     * (institute-student-certificate), with 22-26 data.
+     */
+    public function View226Certificate($enrollmentno)
+    {
+        $student = OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentno)->first();
+        if (!$student) {
+            $student = OldStudentfromNew226::where('enrollment_no', $enrollmentno)->first();
+        }
+        if (!$student) {
+            abort(404, 'Student not found.');
+        }
+        $sign = AddSign::first();
+        $marksheets = $student->marksheets226;
+        $firstMarksheet = $marksheets->first();
+        $institute = $student->institute;
+
+        // Duration: same pattern as the old student certificate — the course's
+        // duration lives in the 22-26 academic course table
+        // (clg_skill_development_22_26.duration), NOT clg_subject_22_26 (which is
+        // empty for many legacy courses). Fall back to the syllabus row only when
+        // the course record has no duration.
+        $duration = \App\Models\ClgSkillDevelopment226::where('course', $student->old_course)
+                ->whereNotNull('duration')
+                ->where('duration', '!=', '')
+                ->value('duration')
+            ?: ClgSubject::where('courseName', $student->old_course)
+                ->where('deleted', 0)
+                ->whereNotNull('duration')
+                ->where('duration', '!=', '')
+                ->value('duration')
+            ?: '';
+
+        // Certificate no. + serial + barcode (same pattern as the institute certificate).
+        $serialNo = $student->serial_no ?: ($firstMarksheet?->serial_no ?? '');
+        $barcodeValue = $student->bar_code ?: $student->enrollment_no;
+
+        // Certificate no: for legacy (old) students use the certificate_no archived
+        // in the admission table (e.g. "01095"); otherwise generate CERT/YYYY/serial.
+        $legacyCertNo = '';
+        if (!empty($student->legacy_clg_admission_id)) {
+            $legacyCertNo = trim((string) (\App\Models\ClgAdmission226::find($student->legacy_clg_admission_id)?->certificate_no ?? ''));
+        }
+        $certificateNo = $legacyCertNo !== ''
+            ? $legacyCertNo
+            : ($serialNo ? 'CERT/' . date('Y') . '/' . $serialNo : '');
+
+        // Date of issue: first semester's date_of_issue -> date_of_publication -> approved_at.
+        $semStatuses = $student->semesterStatuses226;
+        $dates = $semStatuses->sortBy('approved_at')->first() ?: $semStatuses->first();
+
+        // Exam month/year shown on the certificate body ("Apr,2026") — from the
+        // marksheet exam held date, dynamic per student.
+        $examMonthYear = '';
+        $examDate = $firstMarksheet?->getRawOriginal('exam_held_date')
+            ?: $firstMarksheet?->exam_held_date
+            ?: ($dates->exam_held_date ?? '');
+        if ($examDate) {
+            try {
+                $examMonthYear = \Carbon\Carbon::parse($examDate)->format('M,Y');
+            } catch (\Throwable $e) {
+                $examMonthYear = '';
+            }
+        }
+
+        // Real barcode image (Picqer) as base64 PNG so it renders in browser,
+        // print/PDF and JPG (same pattern as the marksheet front view).
+        $barcodeImg = null;
+        if ($barcodeValue !== '' && $barcodeValue !== null) {
+            try {
+                $barcodeImg = base64_encode((new \Picqer\Barcode\BarcodeGeneratorPNG())->getBarcode(
+                    $barcodeValue,
+                    \Picqer\Barcode\BarcodeGeneratorPNG::TYPE_CODE_128,
+                    2,
+                    45
+                ));
+            } catch (\Throwable $e) {
+                $barcodeImg = null;
+            }
+        }
+
+        // Institute menu certificate design expects applicant_* shaped fields.
+        $nameParts = preg_split('/\s+/', trim((string) $student->old_name), 2);
+        $firstName = $nameParts[0] ?? '';
+        $lastName = $nameParts[1] ?? '';
+        $student = (object) [
+            'applicant_first_name'    => $firstName,
+            'applicant_last_name'     => $lastName,
+            'applicant_father_name'   => $student->old_fathername ?? '',
+            'applicant_course'        => $student->old_course ?? '',
+            'applicant_enrollment_no' => $student->enrollment_no ?? '',
+            'institute_name'          => $institute?->institute_name ?: ($student->old_centre ?? ''),
+        ];
+
+        // QR as an inline base64 PNG — the external quickchart QR is dropped by
+        // html2canvas (the JPG download), so it must be a raster data URI.
+        $qrImg = null;
+        try {
+            $qrText = 'NAME: ' . trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? ''))
+                . ', ENROLLMENT NO: ' . ($student->applicant_enrollment_no ?? '')
+                . ', COURSE NAME: ' . ($student->applicant_course ?? '');
+            $qrOptions = new \chillerlan\QRCode\QROptions([
+                'outputInterface' => \chillerlan\QRCode\Output\QRGdImagePNG::class,
+                'outputBase64'    => false,
+                'scale'           => 5,
+            ]);
+            $qrImg = base64_encode((new \chillerlan\QRCode\QRCode($qrOptions))->render($qrText));
+        } catch (\Throwable $e) {
+            $qrImg = null;
+        }
+
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view(
+            "admindashboard.dummy-document",
+            compact("student", "sign", "serialNo", "barcodeValue", "certificateNo", "dates", "duration", "examMonthYear", "barcodeImg", "qrImg"),
+        );
+    }
+
+    /**
      * Fetch distinct months (YYYY-MM) that have approved marksheet records.
      * Used to populate the month filter dropdown dynamically.
      */
@@ -7356,11 +8408,8 @@ class AdminController extends Controller
 
             $examHeld = ExamHeld::findOrFail($request->exam_held_id);
 
-            // Convert exam_held (mm/yyyy string) to proper date for date columns
-            $examHeldDate = null;
-            if ($examHeld->exam_held && preg_match('#^\d{2}/\d{4}$#', $examHeld->exam_held)) {
-                $examHeldDate = \Carbon\Carbon::createFromFormat('m/Y', $examHeld->exam_held)->startOfMonth()->toDateString();
-            }
+            // Convert exam_held ("MM/YYYY" like 07/2026 OR "YYYY-MM" like 2026-07) to a proper date
+            $examHeldDate = $this->parseExamHeldDate($examHeld->exam_held);
 
             $semSem->update([
                 'marksheet_status' => 'approved',
@@ -7444,6 +8493,1443 @@ class AdminController extends Controller
         $documentQr = $documentService->qrImagePng($document);
 
         return view('admindashboard.marksheet-semester-view', compact('marks', 'student', 'semSem', 'sign', 'syllabusYear', 'document', 'documentBarcode', 'documentQr'));
+    }
+
+    // ========== OLD MARKSHEET (SEMESTER-BASED) ==========
+
+    /**
+     * Admin edit page for an old student's marksheet (auto-approve mode)
+     * Mirrors the institute edit page but saves are auto-approved.
+     */
+    public function AdminInstituteOldMarksheetEdit(string $enrollmentno)
+    {
+        $data = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentno)->first();
+        if (!$data) {
+            $data = OldStudentfromNew::where('enrollment_no', $enrollmentno)->first();
+        }
+        if (!$data) {
+            abort(404, 'Student not found.');
+        }
+
+        $previousResult = $data->marksheets;
+
+        // Load subjects from ClgSubjectOld (old syllabus) — same as the institute edit page
+        $courses = ClgSubjectOld::where('deleted', 0)
+            ->where('courseName', $data->old_course)
+            ->when($data->old_course_department, function ($q, $dept) {
+                return $q->where('department', $dept);
+            })
+            ->orderByRaw('FIELD(term, "First Year", "Second Year", "Third Year", "First Semester", "Second Semester", "Third Semester", "Fourth Semester", "Fifth Semester", "Sixth Semester")')
+            ->orderBy('id')
+            ->get()
+            ->groupBy('term');
+
+        $semesterStatuses = OldMarksheetSemester::where('enrollment_no', $enrollmentno)
+            ->get()->keyBy('syllabus_year');
+
+        // Exam-held records for this student's course/session/batch-month only —
+        // same strict filter as the marksheet pending section (never show all
+        // records). The batch month (old_months) must match the exam-held record's
+        // batch so only the admission's own exam held appears in the dropdown.
+        $examHeldOptions = ClgExamHeldOld::where('department', $data->old_course_department)
+            ->where('course', $data->old_course)
+            ->where('session', $data->old_session)
+            ->when($data->old_months, function ($q, $months) {
+                return $q->where('batch', $months);
+            })
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return view('admindashboard.admin-old-marksheet-edit', compact('data', 'courses', 'previousResult', 'semesterStatuses', 'examHeldOptions'));
+    }
+
+    /**
+     * Admin save + auto-approve old semester marks
+     */
+    public function AdminInstituteOldMarksheetSemesterSave(Request $request)
+    {
+        $enrollmentNo = $request->input('enrollment_no');
+        $syllabusYear = $request->input('syllabus_year');
+
+        $studentName  = $request->input('student_name');
+        $fatherName   = $request->input('father_name', '');
+        $courseName   = $request->input('course_name');
+        $subjects     = $request->input('subjects', []);
+        $theoryMax    = $request->input('theory_max_marks', []);
+        $practicalMax = $request->input('practical_max_marks', []);
+        $theoryMarks  = $request->input('theory_marks', []);
+        $practicalMks = $request->input('practical_marks', []);
+        $totalMarks   = $request->input('total_marks', []);
+        $results      = $request->input('result', []);
+        $grades       = $request->input('grade', []);
+        $gradePoints  = $request->input('grade_point', []);
+
+        // Exam-held picked on the edit page next to Save & Auto-Approve.
+        // - If one is picked, use it (and it will be re-stamped everywhere).
+        // - If not picked but the semester already has one, keep the existing one
+        //   so a plain re-save of marks never wipes the exam-held data.
+        // - If not picked and the semester has none, refuse to auto-approve.
+        $examHeldId = (int) $request->input('exam_held_id', 0);
+        $examHeld = $examHeldId ? ClgExamHeldOld::find($examHeldId) : null;
+        if (!$examHeld) {
+            $existingSem = OldMarksheetSemester::where('enrollment_no', $enrollmentNo)
+                ->where('syllabus_year', $syllabusYear)
+                ->first();
+            if ($existingSem && $existingSem->exam_held_id) {
+                $examHeld = ClgExamHeldOld::find($existingSem->exam_held_id);
+            } else {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Please select an Exam Held before saving & auto-approving this semester.',
+                ], 422);
+            }
+        }
+
+        // One serial + one barcode per semester marksheet, shared by every subject row
+        // (same behaviour as the modern flow). Generated/kept stable per student.
+        [$serialNo, $barCode] = app(OldMarksheetNumberService::class)->resolve($enrollmentNo, $syllabusYear);
+
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            if (empty($theoryMarks[$idx]) && empty($practicalMks[$idx]) && empty($totalMarks[$idx])) continue;
+
+            OldMarksheetSubmit::updateOrCreate(
+                [
+                    'enrollment_no' => $enrollmentNo,
+                    'syllabus_year' => $syllabusYear,
+                    'subject_name'  => $subject,
+                ],
+                [
+                    'student_name'        => $studentName,
+                    'father_name'         => $fatherName,
+                    'course_name'         => $courseName,
+                    'theory_max_marks'    => $theoryMax[$idx] ?? null,
+                    'practical_max_marks' => $practicalMax[$idx] ?? null,
+                    'theory_marks'        => $theoryMarks[$idx] ?? null,
+                    'practical_marks'     => $practicalMks[$idx] ?? null,
+                    'total_marks'         => $totalMarks[$idx] ?? null,
+                    'result'              => $results[$idx] ?? null,
+                    'grade'               => $grades[$idx] ?? null,
+                    'grade_point'         => $gradePoints[$idx] ?? null,
+                    'serial_no'           => $serialNo,
+                    'bar_code'            => $barCode,
+                    'exam_held_date'      => $examHeld ? $this->parseExamHeldDate($examHeld->exam_held) : null,
+                    'date_of_issue'       => $examHeld?->date_of_issue,
+                    'main_dateofissue'    => $examHeld?->date_of_issue,
+                    'main_examheld'       => $examHeld ? $this->parseExamHeldDate($examHeld->exam_held) : null,
+                ]
+            );
+        }
+
+        OldMarksheetSemester::updateOrCreate(
+            [
+                'enrollment_no' => $enrollmentNo,
+                'syllabus_year' => $syllabusYear,
+            ],
+            [
+                'semester_label'       => $syllabusYear,
+                'marksheet_status'     => 'approved',
+                'approved_at'          => now(),
+                'rejected_reason'      => null,
+                'exam_held_id'         => $examHeld?->id,
+                'exam_held_date'       => $examHeld?->exam_held,
+                'date_of_publication'  => $examHeld?->date_of_publication,
+                'date_of_issue'        => $examHeld?->date_of_issue,
+            ]
+        );
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Semester marks saved and auto-approved successfully!',
+            'semester_status' => 'approved',
+        ]);
+    }
+
+    /**
+     * Fetch pending old marksheets (status = 'submitted')
+     */
+    public function FetchOldPendingMarksheets(Request $request)
+    {
+        $query = OldMarksheetSemester::where('old_marksheet_semesters.marksheet_status', 'submitted')
+            ->leftJoin('oldstudents_fromnew_institute', 'old_marksheet_semesters.enrollment_no', '=', 'oldstudents_fromnew_institute.enrollment_no')
+            ->leftJoin('oldstudents_fromnew', 'old_marksheet_semesters.enrollment_no', '=', 'oldstudents_fromnew.enrollment_no')
+            ->select(
+                'old_marksheet_semesters.id as semester_id',
+                'old_marksheet_semesters.enrollment_no',
+                'old_marksheet_semesters.syllabus_year',
+                'old_marksheet_semesters.semester_label',
+                'old_marksheet_semesters.submitted_at',
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.old_name, oldstudents_fromnew.old_name) as old_name'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.old_centre, oldstudents_fromnew.old_centre) as old_centre'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.old_centre, oldstudents_fromnew.old_centre) as institute_name'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.old_course, oldstudents_fromnew.old_course) as old_course'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.old_session, oldstudents_fromnew.old_session) as course_session'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.old_months, oldstudents_fromnew.old_months) as course_month'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.old_course_department, oldstudents_fromnew.old_course_department) as course_department')
+            );
+
+        // If oldstudents_fromnew_institute is null, COALESCE falls back to oldstudents_fromnew.
+        // Exclude orphan semesters whose student no longer exists in either table
+        // (prevents ghost rows with blank names from appearing in the list).
+        $query->where(function ($q) {
+            $q->whereNotNull('oldstudents_fromnew_institute.id')
+              ->orWhereNotNull('oldstudents_fromnew.id');
+        });
+
+        if ($request->filled('institute')) {
+            $query->where('oldstudents_fromnew_institute.old_centre', $request->institute);
+        }
+
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('old_marksheet_semesters.enrollment_no', 'like', "%{$s}%")
+                  ->orWhere('oldstudents_fromnew_institute.old_name', 'like', "%{$s}%")
+                  ->orWhere('oldstudents_fromnew.old_name', 'like', "%{$s}%");
+            });
+        }
+
+        $semesters = $query->orderBy('old_marksheet_semesters.submitted_at', 'desc')->get();
+
+        // Group by student — one row per student with all their pending semesters
+        // together (same style as the institute old result view).
+        $students = $semesters->groupBy('enrollment_no')->map(function ($group) {
+            $first = $group->first();
+            return [
+                'enrollment_no' => $first->enrollment_no,
+                'old_name'      => $first->old_name,
+                'old_centre'    => $first->old_centre,
+                'old_course'    => $first->old_course,
+                'semesters'     => $group->map(function ($s) {
+                    return [
+                        'semester_id'   => $s->semester_id,
+                        'syllabus_year' => $s->syllabus_year,
+                        'submitted_at'  => $s->submitted_at,
+                    ];
+                })->values(),
+            ];
+        })->values();
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
+     * Fetch the admin old-student marks entry list (approved students with at least
+     * one non-approved semester marksheet). Mirrors the server-rendered
+     * $adminOldMarksEntryStudents dashboard list so the tab can refresh via AJAX.
+     */
+    public function FetchOldMarksEntryList(Request $request)
+    {
+        $students = OldStudentfromInstituteNew::with('semesterStatuses')
+            ->orderByRaw('legacy_clg_admission_id IS NOT NULL ASC')
+            ->orderByDesc('id')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets())
+            ->values()
+            ->map(fn ($s) => [
+                'enrollment_no' => $s->enrollment_no,
+                'old_name'      => $s->old_name,
+                'old_course'    => $s->old_course,
+                'old_centre'    => $s->old_centre,
+            ]);
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
+     * Fetch approved old marksheets (status = 'approved')
+     */
+    public function FetchOldApprovedMarksheets(Request $request)
+    {
+        $query = OldMarksheetSemester::where('old_marksheet_semesters.marksheet_status', 'approved')
+            ->leftJoin('oldstudents_fromnew_institute', 'old_marksheet_semesters.enrollment_no', '=', 'oldstudents_fromnew_institute.enrollment_no')
+            ->leftJoin('oldstudents_fromnew', 'old_marksheet_semesters.enrollment_no', '=', 'oldstudents_fromnew.enrollment_no')
+            ->select(
+                'old_marksheet_semesters.id as semester_id',
+                'old_marksheet_semesters.enrollment_no',
+                'old_marksheet_semesters.syllabus_year',
+                'old_marksheet_semesters.semester_label',
+                'old_marksheet_semesters.approved_at',
+                'old_marksheet_semesters.exam_held_date',
+                'old_marksheet_semesters.date_of_issue',
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.old_name, oldstudents_fromnew.old_name) as old_name'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.old_centre, oldstudents_fromnew.old_centre) as old_centre'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.old_centre, oldstudents_fromnew.old_centre) as institute_name'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.old_course, oldstudents_fromnew.old_course) as old_course'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.old_session, oldstudents_fromnew.old_session) as course_session')
+            );
+
+        // Exclude orphan semesters whose student no longer exists in either table
+        // (prevents ghost rows with blank names from appearing in the list).
+        $query->where(function ($q) {
+            $q->whereNotNull('oldstudents_fromnew_institute.id')
+              ->orWhereNotNull('oldstudents_fromnew.id');
+        });
+
+        if ($request->filled('institute')) {
+            $query->where('oldstudents_fromnew_institute.old_centre', $request->institute);
+        }
+
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('old_marksheet_semesters.enrollment_no', 'like', "%{$s}%")
+                  ->orWhere('oldstudents_fromnew_institute.old_name', 'like', "%{$s}%")
+                  ->orWhere('oldstudents_fromnew.old_name', 'like', "%{$s}%");
+            });
+        }
+
+        if ($request->filled('month') && $request->month !== 'all') {
+            $monthParts = explode('-', $request->month);
+            if (count($monthParts) === 2) {
+                $query->whereYear('old_marksheet_semesters.approved_at', $monthParts[0])
+                      ->whereMonth('old_marksheet_semesters.approved_at', $monthParts[1]);
+            }
+        } elseif (!$request->filled('month') || $request->month === '') {
+            $query->whereYear('old_marksheet_semesters.approved_at', now()->year)
+                  ->whereMonth('old_marksheet_semesters.approved_at', now()->month);
+        }
+
+        $semesters = $query->orderBy('old_marksheet_semesters.approved_at', 'desc')->get();
+
+        // Group by student — one row per student with all their approved semesters
+        // together (same style as the institute old result view).
+        $students = $semesters->groupBy('enrollment_no')->map(function ($group) {
+            $first = $group->first();
+            return [
+                'enrollment_no' => $first->enrollment_no,
+                'old_name'      => $first->old_name,
+                'old_centre'    => $first->old_centre,
+                'old_course'    => $first->old_course,
+                'semesters'     => $group->map(function ($s) {
+                    return [
+                        'semester_id'    => $s->semester_id,
+                        'syllabus_year'  => $s->syllabus_year,
+                        'exam_held_date' => $s->exam_held_date,
+                        'date_of_issue'  => $s->date_of_issue,
+                    ];
+                })->values(),
+            ];
+        })->values();
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
+     * Fetch distinct months with approved old marksheets
+     */
+    public function FetchOldApprovedMarksheetMonths(Request $request)
+    {
+        $query = OldMarksheetSemester::where('marksheet_status', 'approved')
+            ->selectRaw('DISTINCT YEAR(approved_at) as yr, MONTH(approved_at) as mo')
+            ->whereNotNull('approved_at')
+            ->orderBy('yr', 'desc')
+            ->orderBy('mo', 'desc');
+
+        $months = $query->get()->map(function ($row) {
+            $date = \Carbon\Carbon::create($row->yr, $row->mo, 1);
+            return [
+                'value' => sprintf('%04d-%02d', $row->yr, $row->mo),
+                'label' => $date->format('F Y'),
+            ];
+        });
+
+        return response()->json(['status' => 200, 'months' => $months]);
+    }
+
+    /**
+     * Fetch exam held options for an old semester (for admin approval modal)
+     */
+    public function FetchOldExamHeldForSemester($semesterId)
+    {
+        $semSem = OldMarksheetSemester::findOrFail($semesterId);
+
+        // Get student info to query relevant exam_held_old options
+        $student = OldStudentfromInstituteNew::where('enrollment_no', $semSem->enrollment_no)->first();
+        if (!$student) {
+            $student = OldStudentfromNew::where('enrollment_no', $semSem->enrollment_no)->first();
+        }
+
+        $examHeldOptions = collect();
+        if ($student) {
+            // Only exam-held records matching this student's dept + course + session
+            // + batch month (same strict filter as the admin mark entry page).
+            $examHeldQuery = ClgExamHeldOld::where('department', $student->old_course_department)
+                ->where('course', $student->old_course)
+                ->where('session', $student->old_session);
+            if ($student->old_months) {
+                $examHeldQuery->where('batch', $student->old_months);
+            }
+            $examHeldRecords = $examHeldQuery->orderBy('id', 'desc')->get();
+            $examHeldOptions = $examHeldRecords->map(function ($ex) {
+                return [
+                    'id' => $ex->id,
+                    'exam_held' => $ex->exam_held,
+                    'date_of_publication' => $ex->date_of_publication,
+                    'date_of_issue' => $ex->date_of_issue,
+                ];
+            });
+        }
+
+        return response()->json([
+            'status' => 200,
+            'exam_held_options' => $examHeldOptions,
+            'semester' => [
+                'enrollment_no' => $semSem->enrollment_no,
+                'syllabus_year' => $semSem->syllabus_year,
+            ],
+        ]);
+    }
+
+    /**
+     * Approve old semester marksheet
+     */
+    public function ApproveOldSemester(Request $request)
+    {
+        try {
+            $request->validate([
+                'semester_id' => 'required|exists:old_marksheet_semesters,id',
+                'exam_held_id' => 'required|exists:exam_held_old,id',
+            ]);
+
+            $semSem = OldMarksheetSemester::findOrFail($request->semester_id);
+            if ($semSem->marksheet_status !== 'submitted') {
+                return response()->json(['status' => 400, 'message' => 'Semester is not in submitted status'], 400);
+            }
+
+            $examHeld = ClgExamHeldOld::findOrFail($request->exam_held_id);
+
+            $examHeldDate = $this->parseExamHeldDate($examHeld->exam_held);
+
+            $semSem->update([
+                'marksheet_status' => 'approved',
+                'approved_at' => now(),
+                'rejected_reason' => null,
+                'exam_held_id' => $examHeld->id,
+                'exam_held_date' => $examHeld->exam_held,
+                'date_of_publication' => $examHeld->date_of_publication,
+                'date_of_issue' => $examHeld->date_of_issue,
+            ]);
+
+            OldMarksheetSubmit::where('enrollment_no', $semSem->enrollment_no)
+                ->where('syllabus_year', $semSem->syllabus_year)
+                ->update([
+                    'exam_held_date' => $examHeldDate,
+                    'date_of_issue' => $examHeld->date_of_issue,
+                    'main_dateofissue' => $examHeld->date_of_issue,
+                    'main_examheld' => $examHeldDate,
+                ]);
+
+            return response()->json(['status' => 200, 'message' => 'Semester marksheet approved successfully!']);
+        } catch (ValidationException $e) {
+            return response()->json(['status' => 422, 'message' => 'Validation error', 'errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Parse an exam-held value that may be stored as "MM/YYYY" (07/2026) OR
+     * "YYYY-MM" (2026-07) into a date string. Returns null when unparseable.
+     */
+    private function parseExamHeldDate(?string $value): ?string
+    {
+        $value = trim((string) $value);
+        if ($value === '') {
+            return null;
+        }
+        foreach (['m/Y', 'Y-m', 'm-Y', 'Y/m'] as $fmt) {
+            try {
+                return \Carbon\Carbon::createFromFormat($fmt, $value)->startOfMonth()->toDateString();
+            } catch (\Throwable $e) {
+                // try next format
+            }
+        }
+        try {
+            return \Carbon\Carbon::parse($value)->startOfMonth()->toDateString();
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
+    /**
+     * Reject old semester marksheet with reason
+     */
+    public function RejectOldSemester(Request $request)
+    {
+        try {
+            $request->validate([
+                'semester_id' => 'required|exists:old_marksheet_semesters,id',
+                'reason' => 'required|string|min:5',
+            ]);
+
+            $semSem = OldMarksheetSemester::findOrFail($request->semester_id);
+            if ($semSem->marksheet_status !== 'submitted') {
+                return response()->json(['status' => 400, 'message' => 'Semester is not in submitted status'], 400);
+            }
+
+            $semSem->update([
+                'marksheet_status' => 'rejected',
+                'rejected_at' => now(),
+                'rejected_reason' => $request->reason,
+            ]);
+
+            return response()->json(['status' => 200, 'message' => 'Semester marksheet rejected.']);
+        } catch (ValidationException $e) {
+            return response()->json(['status' => 422, 'message' => 'Validation error', 'errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Admin view of an old semester marksheet
+     */
+    /**
+     * Look up institute name from old student record.
+     */
+    private function getOldStudentInstituteName($enrollmentNo): string
+    {
+        $student = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentNo)->first();
+        if ($student && $student->old_centre) {
+            return $student->old_centre;
+        }
+        $adminStudent = OldStudentfromNew::where('enrollment_no', $enrollmentNo)->first();
+        return $adminStudent->old_centre ?? '';
+    }
+
+    public function ViewOldSemesterMarksheet($semesterId)
+    {
+        $semSem = OldMarksheetSemester::findOrFail($semesterId);
+
+        $marks = OldMarksheetSubmit::where('enrollment_no', $semSem->enrollment_no)
+            ->where('syllabus_year', $semSem->syllabus_year)
+            ->get();
+
+        $sign = AddSign::first();
+        $syllabusYear = $semSem->syllabus_year;
+        $instituteName = $this->getOldStudentInstituteName($semSem->enrollment_no);
+
+        // ── Front marksheet design data (admin side only) ──
+        // Student profile from the old-student admission tables (institute or admin source).
+        $student = OldStudentfromInstituteNew::where('enrollment_no', $semSem->enrollment_no)->first()
+            ?: OldStudentfromNew::where('enrollment_no', $semSem->enrollment_no)->first();
+
+        // Institute code for "Centre/School Code" (e.g. RAHSC/KL/101).
+        $institute = $instituteName
+            ? AddInstitute::where('institute_name', $instituteName)->first()
+            : null;
+        $centreCode = $institute?->institute_code ?: '';
+
+        // Marksheet serial no + barcode from the marksheet submit rows.
+        $firstMark = $marks->first();
+        $serialNo = $firstMark?->serial_no ?: ($student->serial_no ?? '');
+        $barcodeNo = $firstMark?->bar_code ?: ($student->bar_code ?? '');
+
+        // Real dynamic barcode image (Picqer) as base64 PNG so it renders in
+        // browser, print/PDF and JPG (no external chart service needed).
+        $barcodeImg = null;
+        if ($barcodeNo !== '' && $barcodeNo !== null) {
+            try {
+                $barcodeImg = base64_encode((new \Picqer\Barcode\BarcodeGeneratorPNG())->getBarcode(
+                    $barcodeNo,
+                    \Picqer\Barcode\BarcodeGeneratorPNG::TYPE_CODE_128,
+                    2,
+                    45
+                ));
+            } catch (\Throwable $e) {
+                $barcodeImg = null;
+            }
+        }
+
+        // Subject codes from the old syllabus (clg_subject_old.subject_code).
+        $subjectCodes = [];
+        if ($student && $student->old_course) {
+            $subjectCodes = ClgSubjectOld::where('courseName', $student->old_course)
+                ->where('deleted', 0)
+                ->pluck('subject_code', 'subject')
+                ->toArray();
+        }
+
+        // Exam info line: "1st Year Examination, December-2016".
+        // Use the raw stored values (accessors reformat to different layouts) and
+        // normalise every source to the design's "F-Y" (e.g. December-2016) format.
+        $examMonth = null;
+        if ($firstMark) {
+            $rawExamHeld = $firstMark->getRawOriginal('main_examheld')
+                ?: $firstMark->getRawOriginal('exam_held_date');
+            if ($rawExamHeld) {
+                try {
+                    $examMonth = \Carbon\Carbon::parse($rawExamHeld)->format('F-Y');
+                } catch (\Throwable $e) {
+                    $examMonth = $rawExamHeld;
+                }
+            }
+        }
+        $examInfo = trim(($syllabusYear ?: '') . ' Examination, ' . ($examMonth ?: ''));
+
+        // Date of issue: marksheet main_dateofissue -> date_of_issue -> semester
+        // -> exam held date (so it is never blank, e.g. imported rows where only
+        // exam_held_date is present). Raw values are read — the model accessors
+        // already format them to d-m-Y.
+        $issueDate = $firstMark ? ($firstMark->getRawOriginal('main_dateofissue') ?: $firstMark->getRawOriginal('date_of_issue')) : null;
+        $issueDate = $issueDate ?: $semSem->date_of_issue;
+        $issueDate = $issueDate ?: ($firstMark ? $firstMark->getRawOriginal('exam_held_date') : null);
+        $issueDate = $issueDate ?: $semSem->exam_held_date;
+        if ($issueDate) {
+            try {
+                $issueDate = \Carbon\Carbon::parse($issueDate)->format('d-m-Y');
+            } catch (\Throwable $e) {
+                // keep raw
+            }
+        }
+
+        // ── Year-wise summary (dynamic columns) ─────────────────────────────
+        // The course's year list comes from the old syllabus terms
+        // (clg_subject_old.term: "1st Year", "2nd Year", ...). For each year we
+        // pull that year's marksheet submit rows for this student and total the
+        // full marks / obtained marks, so e.g. a 2nd-year marksheet also shows
+        // the 1st-year totals, and a 1-year course shows only one column.
+        $yearTerms = [];
+        if ($student && $student->old_course) {
+            $yearTerms = ClgSubjectOld::where('courseName', $student->old_course)
+                ->where('deleted', 0)
+                ->whereNotNull('term')
+                ->where('term', '!=', '')
+                ->distinct()
+                ->orderBy('term')
+                ->pluck('term')
+                ->values()
+                ->toArray();
+        }
+        if (empty($yearTerms)) {
+            $yearTerms = OldMarksheetSubmit::where('enrollment_no', $semSem->enrollment_no)
+                ->distinct()
+                ->orderBy('syllabus_year')
+                ->pluck('syllabus_year')
+                ->values()
+                ->toArray();
+        }
+        // Make sure the current semester's year is always present, then sort
+        // numerically so "10th Year" can never sort before "2nd Year".
+        if (!in_array($syllabusYear, $yearTerms, true)) {
+            $yearTerms[] = $syllabusYear;
+        }
+        usort($yearTerms, function ($a, $b) {
+            return (int) preg_replace('/\D/', '', (string) $a) <=> (int) preg_replace('/\D/', '', (string) $b);
+        });
+
+        // Stable year label + ordinal for sorting (1st Year -> First, ...).
+        $ordinals = [1 => 'First', 2 => 'Second', 3 => 'Third', 4 => 'Fourth', 5 => 'Fifth', 6 => 'Sixth'];
+        // Only show years UP TO the year currently being viewed: a 1st-year
+        // marksheet shows only Year 1, a 2nd-year marksheet shows Year 1 + Year 2.
+        $currentYearNum = (int) preg_replace('/\D/', '', (string) $syllabusYear);
+        if ($currentYearNum < 1) {
+            // Unparseable year -> fall back to showing every year.
+            $currentYearNum = PHP_INT_MAX;
+        }
+        $yearData = [];
+        foreach ($yearTerms as $term) {
+            $num = (int) preg_replace('/\D/', '', (string) $term);
+            if ($num > $currentYearNum) {
+                continue;
+            }
+            $yearRows = OldMarksheetSubmit::where('enrollment_no', $semSem->enrollment_no)
+                ->where('syllabus_year', $term)
+                ->get();
+            $full = 0;
+            $obtained = 0;
+            foreach ($yearRows as $m) {
+                $full += (int) ($m->theory_max_marks ?? 0) + (int) ($m->practical_max_marks ?? 0);
+                $obtained += (int) ($m->theory_marks ?? 0) + (int) ($m->practical_marks ?? 0);
+            }
+            $yearData[] = [
+                // label is the ordinal word only ("First", "Second", ...) — the
+                // blade renders it as "First<br>Year".
+                'label'    => ($ordinals[$num] ?? ucfirst(trim((string) $term))),
+                'term'     => $term,
+                'full'     => $full > 0 ? $full : null,
+                'obtained' => $obtained > 0 ? $obtained : null,
+            ];
+        }
+
+        // Grand totals across every year that has data.
+        $totalFull = 0;
+        $totalObtained = 0;
+        foreach ($yearData as $y) {
+            $totalFull += (int) ($y['full'] ?? 0);
+            $totalObtained += (int) ($y['obtained'] ?? 0);
+        }
+
+        // Overall grade + grade point across the grand totals (same mapping as marksheet views).
+        $overallGrade = 'N/A';
+        $overallGradePoint = 'N/A';
+        if ($totalFull > 0) {
+            $pct = round(($totalObtained / $totalFull) * 100, 2);
+            if ($pct >= 90) {
+                $overallGrade = 'A+';
+                $overallGradePoint = '10';
+            } elseif ($pct >= 80) {
+                $overallGrade = 'A';
+                $overallGradePoint = '9';
+            } elseif ($pct >= 70) {
+                $overallGrade = 'B+';
+                $overallGradePoint = '8';
+            } elseif ($pct >= 60) {
+                $overallGrade = 'B';
+                $overallGradePoint = '7';
+            } elseif ($pct >= 50) {
+                $overallGrade = 'C';
+                $overallGradePoint = '6';
+            } else {
+                $overallGrade = 'F';
+                $overallGradePoint = '0';
+            }
+        }
+
+        $studentData = (object) [
+            'student_name'  => $student?->old_name ?? '',
+            'father_name'   => $student?->old_fathername ?? '',
+            'mother_name'   => $student?->old_mothername ?? '',
+            'dob'           => $student?->old_dob ?? '',
+            'centre'        => $instituteName,
+            'course'        => $student?->old_course ?? '',
+            'profile_image' => $student?->old_profile_img ?? '',
+        ];
+
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document', compact(
+            'marks', 'semSem', 'sign', 'syllabusYear', 'studentData',
+            'centreCode', 'serialNo', 'barcodeNo', 'barcodeImg', 'subjectCodes',
+            'examInfo', 'issueDate', 'yearData', 'totalFull', 'totalObtained',
+            'overallGrade', 'overallGradePoint',
+        ));
+    }
+
+    /**
+     * Generate & download old semester marksheet as PDF
+     */
+    public function DownloadOldSemesterMarksheetPdf($semesterId)
+    {
+        $semSem = OldMarksheetSemester::findOrFail($semesterId);
+        $marks = OldMarksheetSubmit::where('enrollment_no', $semSem->enrollment_no)
+            ->where('syllabus_year', $semSem->syllabus_year)
+            ->get();
+        $sign = AddSign::first();
+        $syllabusYear = $semSem->syllabus_year;
+        $instituteName = $this->getOldStudentInstituteName($semSem->enrollment_no);
+
+        $filename = 'old-marksheet-' . $semSem->enrollment_no . '-' . str_replace('/', '-', $syllabusYear) . '.pdf';
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.old-marksheet-semester', compact('marks', 'semSem', 'sign', 'syllabusYear', 'instituteName'));
+        return $pdf->stream($filename);
+    }
+
+    // ========== STUDENT 22-26 MARKSHEET (mirror of the old-student module) ==========
+
+    /**
+     * Look up institute name from a 22-26 student record.
+     */
+    private function get226StudentInstituteName($enrollmentNo): string
+    {
+        $student = OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentNo)->first();
+        if ($student && $student->old_centre) {
+            return $student->old_centre;
+        }
+        $adminStudent = OldStudentfromNew226::where('enrollment_no', $enrollmentNo)->first();
+        return $adminStudent->old_centre ?? '';
+    }
+
+    /**
+     * Admin edit page for a 22-26 student's marksheet (auto-approve mode)
+     * Mirrors the institute 22-26 edit page but saves are auto-approved.
+     */
+    public function Admin226MarksheetEdit(string $enrollmentno)
+    {
+        $data = OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentno)->first();
+        if (!$data) {
+            $data = OldStudentfromNew226::where('enrollment_no', $enrollmentno)->first();
+        }
+        if (!$data) {
+            abort(404, 'Student not found.');
+        }
+
+        $previousResult = $data->marksheets226;
+
+        // Load subjects from ClgSubject (clg_subject syllabus) — same as the institute edit page
+        $courses = ClgSubject::where('deleted', 0)
+            ->where('courseName', $data->old_course)
+            ->when($data->old_course_department, function ($q, $dept) {
+                return $q->where('department', $dept);
+            })
+            ->orderByRaw('FIELD(term, "First Year", "Second Year", "Third Year", "First Semester", "Second Semester", "Third Semester", "Fourth Semester", "Fifth Semester", "Sixth Semester")')
+            ->orderBy('id')
+            ->get()
+            ->groupBy('term');
+
+        $semesterStatuses = OldMarksheetSemester226::where('enrollment_no', $enrollmentno)
+            ->get()->keyBy('syllabus_year');
+
+        // Exam-held records for this student's course/session/batch-month only
+        // (exam_held_22_26). The batch month (old_months) must match the exam-held
+        // record's batch so only the admission's own exam held appears.
+        $examHeldOptions = ClgExamHeld226::where('department', $data->old_course_department)
+            ->where('course', $data->old_course)
+            ->where('session', $data->old_session)
+            ->when($data->old_months, function ($q, $months) {
+                return $q->where('batch', $months);
+            })
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return view('admindashboard.admin-226-marksheet-edit', compact('data', 'courses', 'previousResult', 'semesterStatuses', 'examHeldOptions'));
+    }
+
+    /**
+     * Admin save + auto-approve 22-26 semester marks
+     */
+    public function Admin226MarksheetSemesterSave(Request $request)
+    {
+        $enrollmentNo = $request->input('enrollment_no');
+        $syllabusYear = $request->input('syllabus_year');
+
+        $studentName  = $request->input('student_name');
+        $fatherName   = $request->input('father_name', '');
+        $courseName   = $request->input('course_name');
+        $subjects     = $request->input('subjects', []);
+        $theoryMax    = $request->input('theory_max_marks', []);
+        $practicalMax = $request->input('practical_max_marks', []);
+        $theoryMarks  = $request->input('theory_marks', []);
+        $practicalMks = $request->input('practical_marks', []);
+        $totalMarks   = $request->input('total_marks', []);
+        $results      = $request->input('result', []);
+        $grades       = $request->input('grade', []);
+        $gradePoints  = $request->input('grade_point', []);
+
+        $examHeldId = (int) $request->input('exam_held_id', 0);
+        $examHeld = $examHeldId ? ClgExamHeld226::find($examHeldId) : null;
+        if (!$examHeld) {
+            $existingSem = OldMarksheetSemester226::where('enrollment_no', $enrollmentNo)
+                ->where('syllabus_year', $syllabusYear)
+                ->first();
+            if ($existingSem && $existingSem->exam_held_id) {
+                $examHeld = ClgExamHeld226::find($existingSem->exam_held_id);
+            } else {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Please select an Exam Held before saving & auto-approving this semester.',
+                ], 422);
+            }
+        }
+
+        // One serial + one barcode per semester marksheet, shared by every subject row
+        [$serialNo, $barCode] = app(OldMarksheetNumberService226::class)->resolve($enrollmentNo, $syllabusYear);
+
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            if (empty($theoryMarks[$idx]) && empty($practicalMks[$idx]) && empty($totalMarks[$idx])) continue;
+
+            OldMarksheetSubmit226::updateOrCreate(
+                [
+                    'enrollment_no' => $enrollmentNo,
+                    'syllabus_year' => $syllabusYear,
+                    'subject_name'  => $subject,
+                ],
+                [
+                    'student_name'        => $studentName,
+                    'father_name'         => $fatherName,
+                    'course_name'         => $courseName,
+                    'theory_max_marks'    => $theoryMax[$idx] ?? null,
+                    'practical_max_marks' => $practicalMax[$idx] ?? null,
+                    'theory_marks'        => $theoryMarks[$idx] ?? null,
+                    'practical_marks'     => $practicalMks[$idx] ?? null,
+                    'total_marks'         => $totalMarks[$idx] ?? null,
+                    'result'              => $results[$idx] ?? null,
+                    'grade'               => $grades[$idx] ?? null,
+                    'grade_point'         => $gradePoints[$idx] ?? null,
+                    'serial_no'           => $serialNo,
+                    'bar_code'            => $barCode,
+                    'exam_held_date'      => $examHeld ? $this->parseExamHeldDate($examHeld->exam_held) : null,
+                    'date_of_issue'       => $examHeld?->date_of_issue,
+                    'main_dateofissue'    => $examHeld?->date_of_issue,
+                    'main_examheld'       => $examHeld ? $this->parseExamHeldDate($examHeld->exam_held) : null,
+                ]
+            );
+        }
+
+        OldMarksheetSemester226::updateOrCreate(
+            [
+                'enrollment_no' => $enrollmentNo,
+                'syllabus_year' => $syllabusYear,
+            ],
+            [
+                'semester_label'       => $syllabusYear,
+                'marksheet_status'     => 'approved',
+                'approved_at'          => now(),
+                'rejected_reason'      => null,
+                'exam_held_id'         => $examHeld?->id,
+                'exam_held_date'       => $examHeld?->exam_held,
+                'date_of_publication'  => $examHeld?->date_of_publication,
+                'date_of_issue'        => $examHeld?->date_of_issue,
+            ]
+        );
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Semester marks saved and auto-approved successfully!',
+            'semester_status' => 'approved',
+        ]);
+    }
+
+    /**
+     * Fetch pending 22-26 marksheets (status = 'submitted')
+     */
+    public function Fetch226PendingMarksheets(Request $request)
+    {
+        $query = OldMarksheetSemester226::where('old_marksheet_semesters_22_26.marksheet_status', 'submitted')
+            ->leftJoin('oldstudents_fromnew_institute_22_26', 'old_marksheet_semesters_22_26.enrollment_no', '=', 'oldstudents_fromnew_institute_22_26.enrollment_no')
+            ->leftJoin('oldstudents_fromnew_22_26', 'old_marksheet_semesters_22_26.enrollment_no', '=', 'oldstudents_fromnew_22_26.enrollment_no')
+            ->select(
+                'old_marksheet_semesters_22_26.id as semester_id',
+                'old_marksheet_semesters_22_26.enrollment_no',
+                'old_marksheet_semesters_22_26.syllabus_year',
+                'old_marksheet_semesters_22_26.semester_label',
+                'old_marksheet_semesters_22_26.submitted_at',
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_name, oldstudents_fromnew_22_26.old_name) as old_name'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_centre, oldstudents_fromnew_22_26.old_centre) as old_centre'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_centre, oldstudents_fromnew_22_26.old_centre) as institute_name'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_course, oldstudents_fromnew_22_26.old_course) as old_course'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_session, oldstudents_fromnew_22_26.old_session) as course_session'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_months, oldstudents_fromnew_22_26.old_months) as course_month'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_course_department, oldstudents_fromnew_22_26.old_course_department) as course_department')
+            );
+
+        $query->where(function ($q) {
+            $q->whereNotNull('oldstudents_fromnew_institute_22_26.id')
+              ->orWhereNotNull('oldstudents_fromnew_22_26.id');
+        });
+
+        if ($request->filled('institute')) {
+            $query->where('oldstudents_fromnew_institute_22_26.old_centre', $request->institute);
+        }
+
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('old_marksheet_semesters_22_26.enrollment_no', 'like', "%{$s}%")
+                  ->orWhere('oldstudents_fromnew_institute_22_26.old_name', 'like', "%{$s}%")
+                  ->orWhere('oldstudents_fromnew_22_26.old_name', 'like', "%{$s}%");
+            });
+        }
+
+        $semesters = $query->orderBy('old_marksheet_semesters_22_26.submitted_at', 'desc')->get();
+
+        $students = $semesters->groupBy('enrollment_no')->map(function ($group) {
+            $first = $group->first();
+            return [
+                'enrollment_no' => $first->enrollment_no,
+                'old_name'      => $first->old_name,
+                'old_centre'    => $first->old_centre,
+                'old_course'    => $first->old_course,
+                'semesters'     => $group->map(function ($s) {
+                    return [
+                        'semester_id'   => $s->semester_id,
+                        'syllabus_year' => $s->syllabus_year,
+                        'submitted_at'  => $s->submitted_at,
+                    ];
+                })->values(),
+            ];
+        })->values();
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
+     * Fetch the admin 22-26 marks entry list (approved students with at least
+     * one non-approved semester marksheet). Mirrors the server-rendered
+     * $admin226MarksEntryStudents dashboard list so the tab can refresh via AJAX.
+     */
+    public function Fetch226MarksEntryList(Request $request)
+    {
+        $students = OldStudentfromInstituteNew226::with('semesterStatuses226')
+            ->orderByDesc('id')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets226())
+            ->values()
+            ->map(fn ($s) => [
+                'enrollment_no' => $s->enrollment_no,
+                'old_name'      => $s->old_name,
+                'old_course'    => $s->old_course,
+                'old_centre'    => $s->old_centre,
+            ]);
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
+     * Fetch approved 22-26 marksheets (status = 'approved')
+     */
+    public function Fetch226ApprovedMarksheets(Request $request)
+    {
+        $query = OldMarksheetSemester226::where('old_marksheet_semesters_22_26.marksheet_status', 'approved')
+            ->leftJoin('oldstudents_fromnew_institute_22_26', 'old_marksheet_semesters_22_26.enrollment_no', '=', 'oldstudents_fromnew_institute_22_26.enrollment_no')
+            ->leftJoin('oldstudents_fromnew_22_26', 'old_marksheet_semesters_22_26.enrollment_no', '=', 'oldstudents_fromnew_22_26.enrollment_no')
+            ->select(
+                'old_marksheet_semesters_22_26.id as semester_id',
+                'old_marksheet_semesters_22_26.enrollment_no',
+                'old_marksheet_semesters_22_26.syllabus_year',
+                'old_marksheet_semesters_22_26.semester_label',
+                'old_marksheet_semesters_22_26.approved_at',
+                'old_marksheet_semesters_22_26.exam_held_date',
+                'old_marksheet_semesters_22_26.date_of_issue',
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_name, oldstudents_fromnew_22_26.old_name) as old_name'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_centre, oldstudents_fromnew_22_26.old_centre) as old_centre'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_centre, oldstudents_fromnew_22_26.old_centre) as institute_name'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_course, oldstudents_fromnew_22_26.old_course) as old_course'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_session, oldstudents_fromnew_22_26.old_session) as course_session')
+            );
+
+        $query->where(function ($q) {
+            $q->whereNotNull('oldstudents_fromnew_institute_22_26.id')
+              ->orWhereNotNull('oldstudents_fromnew_22_26.id');
+        });
+
+        if ($request->filled('institute')) {
+            $query->where('oldstudents_fromnew_institute_22_26.old_centre', $request->institute);
+        }
+
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('old_marksheet_semesters_22_26.enrollment_no', 'like', "%{$s}%")
+                  ->orWhere('oldstudents_fromnew_institute_22_26.old_name', 'like', "%{$s}%")
+                  ->orWhere('oldstudents_fromnew_22_26.old_name', 'like', "%{$s}%");
+            });
+        }
+
+        if ($request->filled('month') && $request->month !== 'all') {
+            $monthParts = explode('-', $request->month);
+            if (count($monthParts) === 2) {
+                $query->whereYear('old_marksheet_semesters_22_26.approved_at', $monthParts[0])
+                      ->whereMonth('old_marksheet_semesters_22_26.approved_at', $monthParts[1]);
+            }
+        } elseif (!$request->filled('month') || $request->month === '') {
+            $query->whereYear('old_marksheet_semesters_22_26.approved_at', now()->year)
+                  ->whereMonth('old_marksheet_semesters_22_26.approved_at', now()->month);
+        }
+
+        $semesters = $query->orderBy('old_marksheet_semesters_22_26.approved_at', 'desc')->get();
+
+        $students = $semesters->groupBy('enrollment_no')->map(function ($group) {
+            $first = $group->first();
+            return [
+                'enrollment_no' => $first->enrollment_no,
+                'old_name'      => $first->old_name,
+                'old_centre'    => $first->old_centre,
+                'old_course'    => $first->old_course,
+                'semesters'     => $group->map(function ($s) {
+                    return [
+                        'semester_id'    => $s->semester_id,
+                        'syllabus_year'  => $s->syllabus_year,
+                        'exam_held_date' => $s->exam_held_date,
+                        'date_of_issue'  => $s->date_of_issue,
+                    ];
+                })->values(),
+            ];
+        })->values();
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
+     * Fetch distinct months with approved 22-26 marksheets
+     */
+    public function Fetch226ApprovedMarksheetMonths(Request $request)
+    {
+        $query = OldMarksheetSemester226::where('marksheet_status', 'approved')
+            ->selectRaw('DISTINCT YEAR(approved_at) as yr, MONTH(approved_at) as mo')
+            ->whereNotNull('approved_at')
+            ->orderBy('yr', 'desc')
+            ->orderBy('mo', 'desc');
+
+        $months = $query->get()->map(function ($row) {
+            $date = \Carbon\Carbon::create($row->yr, $row->mo, 1);
+            return [
+                'value' => sprintf('%04d-%02d', $row->yr, $row->mo),
+                'label' => $date->format('F Y'),
+            ];
+        });
+
+        return response()->json(['status' => 200, 'months' => $months]);
+    }
+
+    /**
+     * Fetch exam held options for a 22-26 semester (for admin approval modal)
+     */
+    public function Fetch226ExamHeldForSemester($semesterId)
+    {
+        $semSem = OldMarksheetSemester226::findOrFail($semesterId);
+
+        $student = OldStudentfromInstituteNew226::where('enrollment_no', $semSem->enrollment_no)->first();
+        if (!$student) {
+            $student = OldStudentfromNew226::where('enrollment_no', $semSem->enrollment_no)->first();
+        }
+
+        $examHeldOptions = collect();
+        if ($student) {
+            $examHeldQuery = ClgExamHeld226::where('department', $student->old_course_department)
+                ->where('course', $student->old_course)
+                ->where('session', $student->old_session);
+            // Only exam-held records matching this student's batch month too, so a
+            // 2024-2026 January admission only sees January exam-held records.
+            if ($student->old_months) {
+                $examHeldQuery->where('batch', $student->old_months);
+            }
+            $examHeldOptions = $examHeldQuery->orderBy('id', 'desc')->get()->map(function ($ex) {
+                return [
+                    'id' => $ex->id,
+                    'exam_held' => $ex->exam_held,
+                    'date_of_publication' => $ex->date_of_publication,
+                    'date_of_issue' => $ex->date_of_issue,
+                ];
+            });
+        }
+
+        return response()->json([
+            'status' => 200,
+            'exam_held_options' => $examHeldOptions,
+            'semester' => [
+                'enrollment_no' => $semSem->enrollment_no,
+                'syllabus_year' => $semSem->syllabus_year,
+            ],
+        ]);
+    }
+
+    /**
+     * Approve 22-26 semester marksheet
+     */
+    public function Approve226Semester(Request $request)
+    {
+        try {
+            $request->validate([
+                'semester_id' => 'required|exists:old_marksheet_semesters_22_26,id',
+                'exam_held_id' => 'required|exists:exam_held_22_26,id',
+            ]);
+
+            $semSem = OldMarksheetSemester226::findOrFail($request->semester_id);
+            if ($semSem->marksheet_status !== 'submitted') {
+                return response()->json(['status' => 400, 'message' => 'Semester is not in submitted status'], 400);
+            }
+
+            $examHeld = ClgExamHeld226::findOrFail($request->exam_held_id);
+
+            $examHeldDate = $this->parseExamHeldDate($examHeld->exam_held);
+
+            $semSem->update([
+                'marksheet_status' => 'approved',
+                'approved_at' => now(),
+                'rejected_reason' => null,
+                'exam_held_id' => $examHeld->id,
+                'exam_held_date' => $examHeld->exam_held,
+                'date_of_publication' => $examHeld->date_of_publication,
+                'date_of_issue' => $examHeld->date_of_issue,
+            ]);
+
+            OldMarksheetSubmit226::where('enrollment_no', $semSem->enrollment_no)
+                ->where('syllabus_year', $semSem->syllabus_year)
+                ->update([
+                    'exam_held_date' => $examHeldDate,
+                    'date_of_issue' => $examHeld->date_of_issue,
+                    'main_dateofissue' => $examHeld->date_of_issue,
+                    'main_examheld' => $examHeldDate,
+                ]);
+
+            return response()->json(['status' => 200, 'message' => 'Semester marksheet approved successfully!']);
+        } catch (ValidationException $e) {
+            return response()->json(['status' => 422, 'message' => 'Validation error', 'errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Reject 22-26 semester marksheet with reason
+     */
+    public function Reject226Semester(Request $request)
+    {
+        try {
+            $request->validate([
+                'semester_id' => 'required|exists:old_marksheet_semesters_22_26,id',
+                'reason' => 'required|string|min:5',
+            ]);
+
+            $semSem = OldMarksheetSemester226::findOrFail($request->semester_id);
+            if ($semSem->marksheet_status !== 'submitted') {
+                return response()->json(['status' => 400, 'message' => 'Semester is not in submitted status'], 400);
+            }
+
+            $semSem->update([
+                'marksheet_status' => 'rejected',
+                'rejected_at' => now(),
+                'rejected_reason' => $request->reason,
+            ]);
+
+            return response()->json(['status' => 200, 'message' => 'Semester marksheet rejected.']);
+        } catch (ValidationException $e) {
+            return response()->json(['status' => 422, 'message' => 'Validation error', 'errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Admin view of a 22-26 semester marksheet (design from 'student 22-26'
+     * folder, converted to blade — all data dynamic).
+     */
+    public function View226SemesterMarksheet($semesterId)
+    {
+        $semSem = OldMarksheetSemester226::findOrFail($semesterId);
+
+        $marks = OldMarksheetSubmit226::where('enrollment_no', $semSem->enrollment_no)
+            ->where('syllabus_year', $semSem->syllabus_year)
+            ->get();
+
+        // AddSign record that actually carries the marksheet signs
+        // (PREPARED BY / CHECKED BY / CONTROLLER OF EXAMINATION) from the
+        // Add Sign modal — not blindly the first row.
+        $sign = AddSign::orderByRaw("(COALESCE(prepared_by, '') <> '') + (COALESCE(checked_by, '') <> '') + (COALESCE(examination_controller, '') <> '') DESC")
+            ->first() ?: AddSign::first();
+        $syllabusYear = $semSem->syllabus_year;
+        $instituteName = $this->get226StudentInstituteName($semSem->enrollment_no);
+
+        // ── Front marksheet design data ──
+        // Student profile from the 22-26 admission tables (institute or admin source).
+        $student = OldStudentfromInstituteNew226::where('enrollment_no', $semSem->enrollment_no)->first()
+            ?: OldStudentfromNew226::where('enrollment_no', $semSem->enrollment_no)->first();
+
+        // Marksheet serial no + barcode from the marksheet submit rows.
+        $firstMark = $marks->first();
+        $serialNo = $firstMark?->serial_no ?: ($student->serial_no ?? '');
+        $barcodeNo = $firstMark?->bar_code ?: ($student->bar_code ?? '');
+
+        // Real dynamic barcode image (Picqer) as base64 PNG so it renders in
+        // browser, print/PDF and JPG (no external chart service needed).
+        $barcodeImg = null;
+        if ($barcodeNo !== '' && $barcodeNo !== null) {
+            try {
+                $barcodeImg = base64_encode((new \Picqer\Barcode\BarcodeGeneratorPNG())->getBarcode(
+                    $barcodeNo,
+                    \Picqer\Barcode\BarcodeGeneratorPNG::TYPE_CODE_128,
+                    2,
+                    45
+                ));
+            } catch (\Throwable $e) {
+                $barcodeImg = null;
+            }
+        }
+
+        // Subject codes from the 22-26 syllabus (clg_subject.subject_code).
+        $subjectCodes = [];
+        if ($student && $student->old_course) {
+            $subjectCodes = ClgSubject::where('courseName', $student->old_course)
+                ->where('deleted', 0)
+                ->pluck('subject_code', 'subject')
+                ->toArray();
+        }
+
+        // Exam held date: normalise every stored layout ("YYYY-MM", "MM/YYYY",
+        // a full date, ...) to the design's "F, Y" (e.g. January, 2026) and the
+        // year shown under STATEMENT OF MARKS.
+        $examHeld = '';
+        $year = '';
+        $rawExamHeld = $semSem->exam_held_date;
+        if ($firstMark) {
+            $rawExamHeld = $firstMark->getRawOriginal('main_examheld')
+                ?: $firstMark->getRawOriginal('exam_held_date') ?: $rawExamHeld;
+        }
+        if ($rawExamHeld) {
+            try {
+                $examDate = \Carbon\Carbon::parse($rawExamHeld);
+                $examHeld = $examDate->format('F, Y');
+                $year = $examDate->format('Y');
+            } catch (\Throwable $e) {
+                $examHeld = $rawExamHeld;
+            }
+        }
+
+        // Date of issue (RESULT DECLARED): marksheet main_dateofissue ->
+        // date_of_issue -> semester -> exam held date (never blank).
+        $issueDate = $firstMark ? ($firstMark->getRawOriginal('main_dateofissue') ?: $firstMark->getRawOriginal('date_of_issue')) : null;
+        $issueDate = $issueDate ?: $semSem->date_of_issue;
+        $issueDate = $issueDate ?: ($firstMark ? $firstMark->getRawOriginal('exam_held_date') : null);
+        $issueDate = $issueDate ?: $semSem->exam_held_date;
+        if ($issueDate) {
+            try {
+                $issueDate = \Carbon\Carbon::parse($issueDate)->format('d-m-Y');
+            } catch (\Throwable $e) {
+                // keep raw
+            }
+        }
+
+        // Course duration from the 22-26 syllabus (e.g. "2 Years").
+        $courseDuration = '';
+        if ($student && $student->old_course) {
+            $courseDuration = ClgSubject::where('courseName', $student->old_course)
+                ->where('deleted', 0)
+                ->whereNotNull('duration')
+                ->where('duration', '!=', '')
+                ->value('duration') ?: '';
+        }
+
+        // ── Semester summary (dynamic columns) ──────────────────────────────
+        // Year columns come from the student's OWN semester rows
+        // (old_marksheet_semesters_22_26.syllabus_year: "1st Year", "2nd Year",
+        // ...) so the labels always match the marksheet submit rows. The
+        // syllabus term labels ("1st Semester", "Term 1") do NOT match the
+        // stored syllabus_year values, which previously left the earlier-year
+        // columns empty. For each year we pull that year's submit rows for this
+        // student and total the full marks / obtained marks.
+        $yearTerms = OldMarksheetSemester226::where('enrollment_no', $semSem->enrollment_no)
+            ->distinct()
+            ->orderBy('syllabus_year')
+            ->pluck('syllabus_year')
+            ->values()
+            ->toArray();
+        if (empty($yearTerms)) {
+            $yearTerms = OldMarksheetSubmit226::where('enrollment_no', $semSem->enrollment_no)
+                ->distinct()
+                ->orderBy('syllabus_year')
+                ->pluck('syllabus_year')
+                ->values()
+                ->toArray();
+        }
+        if (!in_array($syllabusYear, $yearTerms, true)) {
+            $yearTerms[] = $syllabusYear;
+        }
+        usort($yearTerms, function ($a, $b) {
+            return (int) preg_replace('/\D/', '', (string) $a) <=> (int) preg_replace('/\D/', '', (string) $b);
+        });
+
+        // Only show terms UP TO the term currently being viewed.
+        $currentYearNum = (int) preg_replace('/\D/', '', (string) $syllabusYear);
+        if ($currentYearNum < 1) {
+            $currentYearNum = PHP_INT_MAX;
+        }
+        $yearData = [];
+        foreach ($yearTerms as $term) {
+            $num = (int) preg_replace('/\D/', '', (string) $term);
+            if ($num > $currentYearNum) {
+                continue;
+            }
+            $yearRows = OldMarksheetSubmit226::where('enrollment_no', $semSem->enrollment_no)
+                ->where('syllabus_year', $term)
+                ->get();
+            $full = 0;
+            $obtained = 0;
+            foreach ($yearRows as $m) {
+                $full += (int) ($m->theory_max_marks ?? 0) + (int) ($m->practical_max_marks ?? 0);
+                $obtained += (int) ($m->theory_marks ?? 0) + (int) ($m->practical_marks ?? 0);
+            }
+            $yearData[] = [
+                'label'    => trim((string) $term),
+                'term'     => $term,
+                'full'     => $full > 0 ? $full : null,
+                'obtained' => $obtained > 0 ? $obtained : null,
+            ];
+        }
+
+        // Grand totals across every term that has data.
+        $totalFull = 0;
+        $totalObtained = 0;
+        foreach ($yearData as $y) {
+            $totalFull += (int) ($y['full'] ?? 0);
+            $totalObtained += (int) ($y['obtained'] ?? 0);
+        }
+
+        // Percentage, result, division, qualitative value (same mappings as the rest of the app).
+        $percentage = $totalFull > 0 ? round(($totalObtained / $totalFull) * 100, 2) : 0;
+        $result = $percentage >= 33 ? 'Pass' : 'Fail';
+        if ($percentage >= 60) {
+            $division = '1st Division';
+        } elseif ($percentage >= 45) {
+            $division = '2nd Division';
+        } elseif ($percentage >= 33) {
+            $division = '3rd Division';
+        } else {
+            $division = 'Fail';
+        }
+        if ($percentage >= 90) {
+            $qualitativeValue = 'Outstanding';
+        } elseif ($percentage >= 80) {
+            $qualitativeValue = 'Excellent';
+        } elseif ($percentage >= 70) {
+            $qualitativeValue = 'Very Good';
+        } elseif ($percentage >= 60) {
+            $qualitativeValue = 'Good';
+        } elseif ($percentage >= 50) {
+            $qualitativeValue = 'Fair';
+        } else {
+            $qualitativeValue = 'Poor';
+        }
+
+        // Overall grade + grade point across the grand totals.
+        $overallGrade = 'N/A';
+        $overallGradePoint = 'N/A';
+        if ($totalFull > 0) {
+            $pct = round(($totalObtained / $totalFull) * 100, 2);
+            if ($pct >= 90) {
+                $overallGrade = 'A+';
+                $overallGradePoint = '10';
+            } elseif ($pct >= 80) {
+                $overallGrade = 'A';
+                $overallGradePoint = '9';
+            } elseif ($pct >= 70) {
+                $overallGrade = 'B+';
+                $overallGradePoint = '8';
+            } elseif ($pct >= 60) {
+                $overallGrade = 'B';
+                $overallGradePoint = '7';
+            } elseif ($pct >= 50) {
+                $overallGrade = 'C';
+                $overallGradePoint = '6';
+            } else {
+                $overallGrade = 'F';
+                $overallGradePoint = '0';
+            }
+        }
+
+        $studentName = strtoupper(trim((string) ($student->old_name ?? ''))) ?: '—';
+        $fatherName = $student->old_fathername ?? '';
+        $courseName = $student->old_course ?? ($firstMark->course_name ?? '');
+
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document', compact(
+            'marks', 'semSem', 'sign', 'syllabusYear', 'instituteName', 'student',
+            'serialNo', 'barcodeNo', 'barcodeImg', 'subjectCodes',
+            'examHeld', 'year', 'issueDate', 'courseDuration',
+            'yearData', 'totalFull', 'totalObtained', 'percentage', 'result',
+            'division', 'qualitativeValue', 'overallGrade', 'overallGradePoint',
+            'studentName', 'fatherName', 'courseName',
+        ));
+    }
+
+    /**
+     * Generate & download 22-26 semester marksheet as PDF
+     */
+    public function Download226SemesterMarksheetPdf($semesterId)
+    {
+        $semSem = OldMarksheetSemester226::findOrFail($semesterId);
+        $marks = OldMarksheetSubmit226::where('enrollment_no', $semSem->enrollment_no)
+            ->where('syllabus_year', $semSem->syllabus_year)
+            ->get();
+        $sign = AddSign::first();
+        $syllabusYear = $semSem->syllabus_year;
+        $instituteName = $this->get226StudentInstituteName($semSem->enrollment_no);
+
+        $filename = '226-marksheet-' . $semSem->enrollment_no . '-' . str_replace('/', '-', $syllabusYear) . '.pdf';
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.226-marksheet-semester', compact('marks', 'semSem', 'sign', 'syllabusYear', 'instituteName'));
+        return $pdf->stream($filename);
     }
 
     // ========== INSTITUTE RENEWAL MANAGEMENT ==========
@@ -7662,6 +10148,135 @@ class AdminController extends Controller
                         'certificate_issued' => $certIssued,
                     ];
                 }
+            }
+
+            return response()->json(['status' => 200, 'students' => $result]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Old students whose EVERY expected marksheet for their course is approved by
+     * the admin — only these are certificate-ready. Expected terms come from the
+     * old syllabus (year-wise: 1st/2nd/3rd Year; semester-wise: 4 semesters, etc.),
+     * so e.g. a 3-year course needs all 3 marksheets approved before the student
+     * appears here.
+     */
+    public function FetchOldStudentCertificateReady(Request $request)
+    {
+        try {
+            $query = OldStudentfromInstituteNew::with('semesterStatuses')
+                ->whereRaw('LOWER(status) = ?', ['approved']);
+
+            if ($request->filled('institute')) {
+                $query->where('old_centre', $request->institute);
+            }
+
+            $students = $query->get();
+            $result = [];
+
+            foreach ($students as $std) {
+                // hasPendingMarksheets() === false → every expected marksheet term is approved
+                if ($std->hasPendingMarksheets()) {
+                    continue;
+                }
+
+                $semStatuses = $std->semesterStatuses;
+                $total = $semStatuses->count();
+                $approved = $semStatuses->where('marksheet_status', 'approved')->count();
+
+                // Extra guard for courses with no old-syllabus term data: fall back to
+                // the course's configured duration (choose_sem_or_year_count) so a
+                // 3-year student with only 2 approved marksheets never gets a certificate.
+                if ($std->expectedSemesterTerms()->isEmpty()) {
+                    $course = $std->course; // CreateCourse via old_course
+                    $expectedCount = $course ? (int) $course->choose_sem_or_year_count : 0;
+                    if ($expectedCount > 0 && $approved < $expectedCount) {
+                        continue;
+                    }
+                    if ($expectedCount <= 0 && $approved === 0) {
+                        continue; // nothing to verify against — not certificate-ready
+                    }
+                }
+
+                $result[] = [
+                    'enrollment_no'   => $std->enrollment_no,
+                    'student_name'    => $std->old_name,
+                    'institute_name'  => $std->old_centre,
+                    'course'          => $std->old_course,
+                    'total_semesters' => $total,
+                    'approved_count'  => $approved,
+                ];
+            }
+
+            return response()->json(['status' => 200, 'students' => $result]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Fetch 22-26 students whose EVERY course marksheet (year/semester-wise) is
+     * approved — mirror of FetchOldStudentCertificateReady for the 22-26 module.
+     */
+    public function Fetch226StudentCertificateReady(Request $request)
+    {
+        try {
+            $query = OldStudentfromInstituteNew226::with('semesterStatuses226')
+                ->whereRaw('LOWER(status) = ?', ['approved']);
+
+            if ($request->filled('institute')) {
+                $query->where('old_centre', $request->institute);
+            }
+
+            $students = $query->get();
+            $result = [];
+
+            foreach ($students as $std) {
+                $expectedTerms = $std->expectedSemesterTerms226();
+                $semStatuses = $std->semesterStatuses226;
+                $total = $semStatuses->count();
+                $approved = $semStatuses->where('marksheet_status', 'approved')->count();
+
+                if ($expectedTerms->isNotEmpty()) {
+                    // Every expected 22-26 syllabus term must have an approved marksheet.
+                    // The syllabus stores terms as "Term 1" but imported marksheet
+                    // semesters use "1st Year" — normalize both sides before comparing
+                    // so e.g. a student with an approved "1st Year" marksheet satisfies
+                    // the syllabus' "Term 1" requirement.
+                    $expectedNormalized = $expectedTerms
+                        ->map(fn ($t) => $this->normalizeOldTerm((string) $t))
+                        ->unique()
+                        ->values();
+                    $approvedYears = $semStatuses
+                        ->where('marksheet_status', 'approved')
+                        ->pluck('syllabus_year')
+                        ->map(fn ($y) => $this->normalizeOldTerm((string) $y))
+                        ->unique()
+                        ->values();
+                    if ($expectedNormalized->diff($approvedYears)->isNotEmpty()) {
+                        continue;
+                    }
+                } else {
+                    // No syllabus term data — fall back to the status-based check,
+                    // and never treat a student with zero approved marksheets as ready.
+                    if ($std->hasPendingMarksheets226()) {
+                        continue;
+                    }
+                    if ($approved === 0) {
+                        continue;
+                    }
+                }
+
+                $result[] = [
+                    'enrollment_no'   => $std->enrollment_no,
+                    'student_name'    => $std->old_name,
+                    'institute_name'  => $std->old_centre,
+                    'course'          => $std->old_course,
+                    'total_semesters' => $total,
+                    'approved_count'  => $approved,
+                ];
             }
 
             return response()->json(['status' => 200, 'students' => $result]);
@@ -7943,7 +10558,7 @@ class AdminController extends Controller
             $batches = $query2->pluck('applicant_course_month')->filter()->values();
         }
 
-        return response()->json(['status' => 200, 'batches' => $batches]);
+        return response()->json(['status' => 200, 'batches' => \App\Support\MonthHelper::calendarSort($batches->all())]);
     }
 
 // ===== ADMIT CARDS =====
@@ -8302,7 +10917,8 @@ class AdminController extends Controller
         // PNG (raster) QR so it survives html2canvas export to image (SVG-in-<img> does not).
         $data['id_card_qr'] = $documentService->qrImagePng($idCardDocument);
 
-        return view('idcard.student-id-card', $data);
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document', $data);
     }
 
     /**
@@ -8338,6 +10954,1849 @@ class AdminController extends Controller
             'qr_code_base64' => $qrCodeBase64,
         ];
 
-        return view('idcard.institute-id-card', $data);
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document', $data);
+    }
+
+    /**
+     * Student 22-26 ID card — uses the 22-26 id card design (id-card-bg.png).
+     * Stamp comes from public/assets/images/stamp.png, director signature from
+     * the Add Sign modal, and the rest of the data from the student + institute.
+     */
+    public function Generate226StudentIdCard($enrollmentNo)
+    {
+        $student = OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentNo)->first();
+        if (!$student) {
+            $student = OldStudentfromNew226::where('enrollment_no', $enrollmentNo)->first();
+        }
+        if (!$student) {
+            abort(404, 'Student not found');
+        }
+
+        $institute = $student->old_centre
+            ? AddInstitute::where('institute_name', $student->old_centre)->first()
+            : null;
+        // Pick the Add Sign record that actually carries the director signature
+        // (plain first() can return an empty row).
+        $sign = AddSign::whereNotNull('director_academics')
+            ->where('director_academics', '!=', '')
+            ->latest('id')
+            ->first() ?? AddSign::first();
+
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document', [
+            'student'             => $student,
+            'institute'           => $institute,
+            'institute_name'      => $institute->institute_name ?? ($student->old_centre ?: 'Institute'),
+            'institute_address'   => $institute->institute_address ?? '',
+            'institute_code'      => $institute->institute_code ?? '',
+            'director_signature'  => $sign->director_academics ?? null,
+            'adminInfo'           => \App\Models\AdminInfo::first(),
+        ]);
+    }
+
+    // ═══════════════════════════════════════════════════════════════════
+    // ACADEMICS OLD - CRUD Methods using old tables
+    // ═══════════════════════════════════════════════════════════════════
+
+    // ── Academics Old: Session ──
+    public function AddOldAcademicSession(Request $request)
+    {
+        $request->validate([
+            'session_name' => 'required|unique:session_old,session_name',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after:start_date',
+        ]);
+
+        ClgSessionOld::create([
+            'session_name' => $request->session_name,
+            'start_date' => $request->start_date,
+            'end_date' => $request->end_date,
+            'status' => 'active',
+            'is_current' => false,
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Session added successfully!']);
+    }
+
+    public function FetchOldAcademicSessions()
+    {
+        $sessions = ClgSessionOld::orderBy('id', 'desc')->paginate(50);
+        return response()->json($sessions);
+    }
+
+    public function ToggleOldAcademicSessionStatus($id)
+    {
+        $session = ClgSessionOld::findOrFail($id);
+        $session->status = $session->status === 'active' ? 'inactive' : 'active';
+        $session->save();
+        return response()->json(['status' => 'success', 'message' => 'Status updated!']);
+    }
+
+    public function UpdateOldAcademicSession($id, Request $request)
+    {
+        // is_current is no longer settable from the UI — old student money cut is
+        // based on the institute's allotted old fee tier, not on the session.
+        $session = ClgSessionOld::findOrFail($id);
+        $session->update($request->only(['session_name', 'start_date', 'end_date', 'status']));
+        return response()->json(['status' => 'success', 'message' => 'Session updated!']);
+    }
+
+    public function DeleteOldAcademicSession($id)
+    {
+        ClgSessionOld::findOrFail($id)->delete();
+        return response()->json(['status' => 'success', 'message' => 'Session deleted!']);
+    }
+
+    // ── Academics Old: Occupied ──
+    public function FetchOldOccupied(Request $request)
+    {
+        $query = ClgOccupiedOld::orderBy('id', 'desc');
+        
+        if ($request->filled('department')) {
+            $query->where('department', $request->department);
+        }
+        if ($request->filled('session')) {
+            $query->where('session', $request->session);
+        }
+        
+        $occupied = $query->get()->map(function($item) {
+            $item->occupied = $item->filled_seats ?? 0;
+            $item->available = ($item->total_seats ?? 0) - ($item->filled_seats ?? 0);
+            $item->is_full = $item->available <= 0;
+            $item->department = $item->department ? ucfirst($item->department) : '-';
+            $item->course = $item->course ? ucfirst($item->course) : '-';
+            $item->session = $item->session ? ucfirst($item->session) : '-';
+            $item->month = $item->month ? ucfirst($item->month) : '-';
+            return $item;
+        });
+        
+        return response()->json(['status' => 200, 'data' => $occupied]);
+    }
+
+    public function AddOldOccupied(Request $request)
+    {
+        $request->validate([
+            'department' => 'required',
+            'course' => 'required',
+            'session' => 'required',
+            'year' => 'nullable',
+            'month' => 'required',
+            'total_seats' => 'required|integer|min:1',
+        ]);
+
+        ClgOccupiedOld::create([
+            'department' => $request->department,
+            'course' => $request->course,
+            'session' => $request->session,
+            'year' => $request->year,
+            'month' => $request->month,
+            'total_seats' => $request->total_seats,
+            'filled_seats' => 0,
+            'status' => 'active',
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Seat configuration saved successfully!']);
+    }
+
+    public function UpdateOldOccupied($id, Request $request)
+    {
+        $occupied = ClgOccupiedOld::findOrFail($id);
+        $occupied->update($request->only(['department', 'course', 'session', 'year', 'month', 'total_seats', 'filled_seats', 'status']));
+        return response()->json(['status' => 'success', 'message' => 'Updated successfully!']);
+    }
+
+    public function DeleteOldOccupied($id)
+    {
+        ClgOccupiedOld::findOrFail($id)->delete();
+        return response()->json(['status' => 'success', 'message' => 'Deleted successfully!']);
+    }
+
+    public function CheckOldSeatAvailability(Request $request)
+    {
+        $course = $request->query('course');
+        $session = $request->query('session');
+        $month = $request->query('month');
+        
+        $query = ClgOccupiedOld::where('course', $course);
+        if ($session) $query->where('session', $session);
+        if ($month) $query->where('month', $month);
+        
+        $record = $query->first();
+        
+        if (!$record) {
+            return response()->json([
+                'total' => null,
+                'occupied' => 0,
+                'available' => 0,
+                'is_full' => false,
+                'message' => 'No seat limit configured for this course.'
+            ]);
+        }
+        
+        $available = ($record->total_seats ?? 0) - ($record->filled_seats ?? 0);
+        
+        return response()->json([
+            'total' => $record->total_seats,
+            'occupied' => $record->filled_seats ?? 0,
+            'available' => max(0, $available),
+            'is_full' => $available <= 0,
+            'message' => $available <= 0 
+                ? 'All seats are filled for this configuration.'
+                : ($record->total_seats - ($record->filled_seats ?? 0)) . ' seat(s) available of ' . $record->total_seats
+        ]);
+    }
+
+    public function GetOldBatchMonths(Request $request)
+    {
+        $course = $request->query('course');
+        $session = $request->query('session');
+        
+        $months = collect();
+        $configuredMonths = collect();
+        if ($course && $session) {
+            $query = ClgBatchScheduleOld::where('session', $session)
+                ->where('status', 'active');
+            
+            // Try matching by course name first
+            $query->where(function($q) use ($course) {
+                $q->where('course', $course);
+                // Also try matching by numeric ID if the course value looks like a name
+                $courseRec = ClgSkillDevelopment::where('course', $course)->first();
+                if ($courseRec) {
+                    $q->orWhere('course', (string)$courseRec->id);
+                }
+            });
+            
+            $months = $this->sortMonthsByCalendar($query->pluck('batch_month')->unique()->values()->toArray());
+
+            // Get months already configured in occupied_old for this course+session
+            $configuredMonths = \App\Support\MonthHelper::calendarSort(
+                ClgOccupiedOld::where('course', $course)
+                    ->where('session', $session)
+                    ->pluck('month')
+                    ->unique()
+                    ->values()
+                    ->all()
+            );
+
+            // Months already recorded in exam_held_old for this course+session
+            // (so the exam held filter can hide batches that are already added).
+            $examHeldMonths = \App\Support\MonthHelper::calendarSort(
+                ClgExamHeldOld::where('course', $course)
+                    ->where('session', $session)
+                    ->whereNotNull('batch')
+                    ->where('batch', '!=', '')
+                    ->pluck('batch')
+                    ->unique()
+                    ->values()
+                    ->all()
+            );
+        }
+        
+        return response()->json([
+            'success' => true,
+            'batches' => $months,
+            'configured_months' => $configuredMonths,
+            'exam_held_months' => $examHeldMonths ?? [],
+        ]);
+    }
+
+    // ── Academics Old: Batch Schedule (matched to academic batch logic) ──
+    public function AddOldBatchSchedule(Request $request)
+    {
+        $request->validate([
+            'department' => 'required',
+            'course' => 'required',
+            'session' => 'required',
+            'batch-months-for-form' => 'required|json',
+        ]);
+
+        try {
+            $department = $request->department;
+            $course = $request->course;
+            $session = $request->session;
+            $batchMonths = json_decode($request->input('batch-months-for-form'), true) ?: [];
+
+            if (empty($batchMonths)) {
+                return response()->json(['status' => 'error', 'message' => 'Select at least one batch month'], 400);
+            }
+
+            // Delete existing records for this course+session (like academic batch)
+            ClgBatchScheduleOld::where('course', $course)
+                ->where('session', $session)
+                ->delete();
+
+            foreach ($batchMonths as $month) {
+                ClgBatchScheduleOld::create([
+                    'department' => $department,
+                    'course' => $course,
+                    'session' => $session,
+                    'batch_month' => $month,
+                    'status' => 'active',
+                ]);
+            }
+
+            return response()->json(['status' => 'success', 'message' => 'Batch schedule added successfully!']);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function FetchOldBatchSchedules()
+    {
+        try {
+            $batches = ClgBatchScheduleOld::orderBy('department')->orderBy('course')->orderBy('session')->get();
+
+            $grouped = $batches->groupBy(function($batch) {
+                return $batch->course . '_' . $batch->session;
+            })->map(function($group) {
+                $first = $group->first();
+                
+                // Resolve course name — stored value might be numeric ID or name
+                $courseName = $first->course;
+                if (is_numeric($courseName)) {
+                    $course = ClgSkillDevelopment::find($courseName);
+                    if ($course) {
+                        $courseName = $course->course ?: $course->short_name ?: $courseName;
+                    }
+                }
+                
+                $orderedMonths = $this->sortMonthsByCalendar($group->pluck('batch_month')->toArray());
+
+                return [
+                    'course' => $courseName,
+                    'session' => $first->session,
+                    'department' => $first->department,
+                    'batch_months' => implode(', ', $orderedMonths),
+                    'batch_type' => $this->calculateBatchType($orderedMonths),
+                    'status' => $first->status,
+                    'records' => $group->map(fn($b) => ['id' => $b->id, 'month' => $b->batch_month])->toArray()
+                ];
+            });
+
+            return response()->json(['success' => true, 'data' => $grouped]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function DeleteOldBatchSchedule(Request $request)
+    {
+        $request->validate([
+            'course'  => 'required',
+            'session' => 'required',
+        ]);
+
+        $deleted = ClgBatchScheduleOld::where('course', $request->course)
+            ->where('session', $request->session)
+            ->delete();
+
+        return response()->json(['status' => 'success', 'message' => "Deleted {$deleted} record(s)!"]);
+    }
+
+    public function ToggleOldBatchScheduleStatus(Request $request)
+    {
+        $request->validate([
+            'course' => 'required',
+            'session' => 'required',
+        ]);
+
+        $batch = ClgBatchScheduleOld::where('course', $request->course)
+            ->where('session', $request->session)
+            ->first();
+
+        if (!$batch) {
+            return response()->json(['status' => 'error', 'message' => 'Batch not found'], 404);
+        }
+
+        $newStatus = $batch->status === 'active' ? 'inactive' : 'active';
+
+        ClgBatchScheduleOld::where('course', $request->course)
+            ->where('session', $request->session)
+            ->update(['status' => $newStatus]);
+
+        return response()->json([
+            'status' => 'success',
+            'new_status' => $newStatus,
+            'message' => 'Batch status changed to ' . ($newStatus === 'active' ? 'Active' : 'Inactive')
+        ]);
+    }
+
+    public function UpdateOldBatchSchedule($id, Request $request)
+    {
+        $batch = ClgBatchScheduleOld::findOrFail($id);
+        $batch->update($request->only(['department', 'course', 'session', 'batch_month', 'status']));
+        return response()->json(['status' => 'success', 'message' => 'Batch schedule updated!']);
+    }
+
+    // ── Academics Old: Exam Held ──
+    public function AddOldExamHeld(Request $request)
+    {
+        $request->validate([
+            'department' => 'required',
+            'course' => 'required',
+            'session' => 'required',
+            'batch' => 'required',
+            'exam_held' => 'required',
+            'date_of_publication' => 'required|date',
+            'date_of_issue' => 'required|date',
+        ]);
+
+        ClgExamHeldOld::create($request->only([
+            'department', 'course', 'session', 'year', 'semester',
+            'batch', 'exam_held', 'date_of_publication', 'date_of_issue'
+        ]));
+
+        return response()->json(['status' => 'success', 'message' => 'Exam held record added successfully!']);
+    }
+
+    public function FetchOldExamHeldYearSems(Request $request)
+    {
+        $department = $request->input('department');
+        $course = $request->input('course');
+
+        $rows = ClgSubjectOld::where('department', $department)
+            ->where('courseName', $course)
+            ->where('deleted', 0)
+            ->where(function ($q) {
+                $q->whereNotNull('years')->orWhereNotNull('term');
+            })
+            ->select('years', 'term')
+            ->distinct()
+            ->orderByRaw('FIELD(COALESCE(NULLIF(years, ""), term), "First Year", "Second Year", "Third Year", "1st Year", "2nd Year", "3rd Year", "First Semester", "Second Semester", "Third Semester", "Fourth Semester", "Fifth Semester", "Sixth Semester")')
+            ->get();
+
+        $options = $rows->map(function ($r) {
+            $year = trim((string) $r->years);
+            $term = trim((string) $r->term);
+            $yearNorm = $this->normalizeOldTerm($year);
+            $termNorm = $this->normalizeOldTerm($term);
+            if ($year !== '' && $term !== '') {
+                $label    = $yearNorm . ' — Sem ' . $termNorm;
+                $yearVal  = $yearNorm;
+                $semester = $termNorm;
+            } elseif ($year !== '') {
+                $label    = $yearNorm;
+                $yearVal  = $yearNorm;
+                $semester = '';
+            } elseif ($term !== '') {
+                $label    = $termNorm;
+                $yearVal  = $termNorm;
+                $semester = '';
+            } else {
+                $label    = 'Final';
+                $yearVal  = '';
+                $semester = '';
+            }
+            return [
+                'label'    => $label,
+                'year'     => $yearVal,
+                'semester' => $semester,
+            ];
+        })->values();
+
+        return response()->json(['status' => 200, 'options' => $options]);
+    }
+
+    public function FetchOldExamHeld()
+    {
+        $exams = ClgExamHeldOld::orderBy('id', 'desc')->paginate(20);
+        return response()->json($exams);
+    }
+
+    public function DeleteOldExamHeld($id)
+    {
+        ClgExamHeldOld::findOrFail($id)->delete();
+        return response()->json(['status' => 'success', 'message' => 'Deleted successfully!']);
+    }
+
+    public function UpdateOldExamHeld($id, Request $request)
+    {
+        $exam = ClgExamHeldOld::findOrFail($id);
+        $exam->update($request->only([
+            'department', 'course', 'session', 'year', 'semester',
+            'batch', 'exam_held', 'date_of_publication', 'date_of_issue'
+        ]));
+        return response()->json(['status' => 'success', 'message' => 'Exam held updated!']);
+    }
+
+    // ── Academics Old: Add Department (clg_department_old) ──
+    public function AddOldClgDepartment(Request $request)
+    {
+        $request->validate([
+            'department' => 'required|unique:clg_department_old,department',
+        ]);
+
+        ClgDepartmentOld::create([
+            'department' => $request->department,
+            'department_content' => $request->department_content,
+            'status' => 1,
+            'is_visible' => $request->has('is_visible') ? 1 : 0,
+            'deleted' => 0,
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Department added successfully!']);
+    }
+
+    public function UpdateOldClgDepartment(Request $request)
+    {
+        $dept = ClgDepartmentOld::findOrFail($request->id);
+        $dept->update([
+            'department' => $request->department,
+            'department_content' => $request->department_content,
+            'is_visible' => $request->has('is_visible') ? 1 : 0,
+        ]);
+        return response()->json(['status' => 'success', 'message' => 'Department updated!']);
+    }
+
+    public function DeleteOldClgDepartment(Request $request)
+    {
+        $dept = ClgDepartmentOld::findOrFail($request->id);
+        $dept->update(['deleted' => 1]);
+        return response()->json(['status' => 'success', 'message' => 'Department deleted!']);
+    }
+
+    public function FetchOldClgDepartments()
+    {
+        $depts = ClgDepartmentOld::where('deleted', 0)->orderBy('id', 'desc')->get();
+        return response()->json($depts);
+    }
+
+    // ── Academics Old: Add Course (clg_skill_development) ──
+    public function AddOldClgCourse(Request $request)
+    {
+        $request->validate([
+            'short_name' => 'required',
+            'course' => 'required',
+            'student_fees' => 'nullable|numeric',
+        ]);
+
+        ClgSkillDevelopment::create([
+            'short_name' => $request->short_name,
+            'department' => $request->department,
+            'course' => $request->course,
+            'duration' => $request->duration,
+            'eligibility' => $request->eligibility,
+            'student_fees' => $request->student_fees,
+            'center_new_student_fees' => $request->center_new_student_fees,
+            'center_old_student_fees' => $request->center_old_student_fees,
+            'consultant_fees' => $request->consultant_fees,
+            'deleted' => 0,
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Course added successfully!']);
+    }
+
+    public function UpdateOldClgCourse(Request $request)
+    {
+        $course = ClgSkillDevelopment::findOrFail($request->id);
+        $course->update([
+            'short_name' => $request->short_name,
+            'department' => $request->department,
+            'course' => $request->course,
+            'duration' => $request->duration,
+            'eligibility' => $request->eligibility,
+            'student_fees' => $request->student_fees,
+            'center_new_student_fees' => $request->center_new_student_fees,
+            'center_old_student_fees' => $request->center_old_student_fees,
+            'consultant_fees' => $request->consultant_fees,
+        ]);
+        return response()->json(['status' => 'success', 'message' => 'Course updated successfully!']);
+    }
+
+    public function DeleteOldClgCourse(Request $request)
+    {
+        $course = ClgSkillDevelopment::findOrFail($request->id);
+        $course->update(['deleted' => 1]);
+        return response()->json(['status' => 'success', 'message' => 'Course deleted!']);
+    }
+
+    public function FetchOldCoursesByDepartment(Request $request)
+    {
+        $department = $request->get('department');
+        
+        if ($department) {
+            // Courses whose own department column matches, OR that have syllabus
+            // subjects (clg_subject_old) registered under the selected department.
+            $courses = ClgSkillDevelopment::where('deleted', 0)
+                ->where(function ($q) use ($department) {
+                    $q->where('department', $department)
+                      ->orWhereHas('subjects', function ($sq) use ($department) {
+                          $sq->where('department', $department)->where('deleted', 0);
+                      });
+                })
+                ->orderBy('id', 'asc')
+                ->get();
+        } else {
+            // No department selected — return empty
+            $courses = collect();
+        }
+        
+        return response()->json(['courses' => $courses]);
+    }
+
+    /**
+     * Admin-side copy of the institute old-student batch months fetch:
+     * batch months (batch_schedule_old) for department + course + session.
+     */
+    public function FetchOldBatchMonthsAdmin(Request $request)
+    {
+        $request->validate([
+            'department' => 'required|string',
+            'course'     => 'required|string',
+            'session'    => 'required|string',
+        ]);
+
+        $months = ClgBatchScheduleOld::activeMonthsFor(
+            $request->department,
+            $request->course,
+            $request->session
+        );
+
+        return response()->json([
+            'status' => 200,
+            'month'  => $months,
+        ]);
+    }
+
+    public function FetchOldSessionsForBatch(Request $request)
+    {
+        $course = $request->query('course');
+        $source = $request->query('source', 'batch'); // 'batch' or 'occupied'
+
+        $query = ClgSessionOld::where('status', 'active');
+
+        if ($course) {
+            if ($source === 'occupied') {
+                // For occupied: just return all active sessions — months are filtered later
+                // in GetOldBatchMonths (hides already-configured months from the dropdown)
+                $sessions = $query->orderBy('session_name')->get();
+                return response()->json($sessions);
+            } else {
+                // Get session names that already have batch configs for this course
+                $configuredSessions = ClgBatchScheduleOld::where('course', $course)
+                    ->pluck('session')
+                    ->unique()
+                    ->toArray();
+
+                // Return only sessions NOT already configured for this course
+                if (count($configuredSessions) > 0) {
+                    $query->whereNotIn('session_name', $configuredSessions);
+                }
+
+                $sessions = $query->orderBy('session_name')->get();
+                return response()->json($sessions);
+            }
+        }
+
+        $sessions = $query->orderBy('session_name')->get();
+        return response()->json($sessions);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Academics 22-26: Department (clg_department_22_26)
+    // ─────────────────────────────────────────────────────────────────────
+
+    /**
+     * Paginated department list for the 22-26 department view.
+     */
+    public function Fetch226Departments(Request $request)
+    {
+        $perPage = $request->get('per_page', 20);
+        $query = ClgDepartment226::where('deleted', 0);
+
+        if ($request->filled('search')) {
+            $search = $request->get('search');
+            $query->where('department', 'LIKE', "%{$search}%");
+        }
+        if ($request->filled('status')) {
+            $isVisible = $request->get('status') == '1' ? 1 : 0;
+            $query->where('is_visible', $isVisible);
+        }
+
+        $departments = $query->orderBy('id', 'desc')->paginate($perPage);
+        return response()->json($departments);
+    }
+
+    /**
+     * Paginated course list for the 22-26 view course page.
+     */
+    public function Fetch226Courses(Request $request)
+    {
+        $perPage = $request->get('per_page', 20);
+        $query = ClgSkillDevelopment226::where('deleted', 0);
+
+        if ($request->filled('search')) {
+            $search = $request->get('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('short_name', 'LIKE', "%{$search}%")
+                  ->orWhere('course', 'LIKE', "%{$search}%");
+            });
+        }
+        if ($request->filled('department')) {
+            $query->where('department', $request->get('department'));
+        }
+
+        $courses = $query->orderBy('id', 'asc')->paginate($perPage);
+        return response()->json($courses);
+    }
+
+    public function Add226ClgDepartment(Request $request)
+    {
+        $request->validate([
+            'department' => 'required|unique:clg_department_22_26,department',
+        ]);
+
+        ClgDepartment226::create([
+            'department' => $request->department,
+            'department_content' => $request->department_content,
+            'status' => 1,
+            'is_visible' => $request->has('is_visible') ? 1 : 0,
+            'deleted' => 0,
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Department added successfully!']);
+    }
+
+    public function Update226ClgDepartment(Request $request)
+    {
+        $dept = ClgDepartment226::findOrFail($request->id);
+        $dept->update([
+            'department' => $request->department,
+            'department_content' => $request->department_content,
+            'is_visible' => $request->has('is_visible') ? 1 : 0,
+        ]);
+        return response()->json(['status' => 'success', 'message' => 'Department updated!']);
+    }
+
+    public function Delete226ClgDepartment(Request $request)
+    {
+        $dept = ClgDepartment226::findOrFail($request->id);
+        $dept->update(['deleted' => 1]);
+        return response()->json(['status' => 'success', 'message' => 'Department deleted!']);
+    }
+
+    public function Fetch226ClgDepartments()
+    {
+        $depts = ClgDepartment226::where('deleted', 0)->orderBy('id', 'desc')->get();
+        return response()->json($depts);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Academics 22-26: Course (clg_skill_development_22_26)
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function Add226ClgCourse(Request $request)
+    {
+        $request->validate([
+            'short_name' => 'required',
+            'course' => 'required',
+            'student_fees' => 'nullable|numeric',
+        ]);
+
+        ClgSkillDevelopment226::create([
+            'short_name' => $request->short_name,
+            'department' => $request->department,
+            'course' => $request->course,
+            'duration' => $request->duration,
+            'eligibility' => $request->eligibility,
+            'student_fees' => $request->student_fees,
+            'center_new_student_fees' => $request->center_new_student_fees,
+            'center_old_student_fees' => $request->center_old_student_fees,
+            'consultant_fees' => $request->consultant_fees,
+            'deleted' => 0,
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Course added successfully!']);
+    }
+
+    public function Update226ClgCourse(Request $request)
+    {
+        $course = ClgSkillDevelopment226::findOrFail($request->id);
+        $course->update([
+            'short_name' => $request->short_name,
+            'department' => $request->department,
+            'course' => $request->course,
+            'duration' => $request->duration,
+            'eligibility' => $request->eligibility,
+            'student_fees' => $request->student_fees,
+            'center_new_student_fees' => $request->center_new_student_fees,
+            'center_old_student_fees' => $request->center_old_student_fees,
+            'consultant_fees' => $request->consultant_fees,
+        ]);
+        return response()->json(['status' => 'success', 'message' => 'Course updated successfully!']);
+    }
+
+    public function Delete226ClgCourse(Request $request)
+    {
+        $course = ClgSkillDevelopment226::findOrFail($request->id);
+        $course->update(['deleted' => 1]);
+        return response()->json(['status' => 'success', 'message' => 'Course deleted!']);
+    }
+
+    public function Fetch226CoursesByDepartment(Request $request)
+    {
+        $department = $request->get('department');
+
+        if ($department) {
+            $courses = ClgSkillDevelopment226::where('deleted', 0)
+                ->where(function ($q) use ($department) {
+                    $q->where('department', $department)
+                      ->orWhereHas('subjects', function ($sq) use ($department) {
+                          $sq->where('department', $department)->where('deleted', 0);
+                      });
+                })
+                ->orderBy('id', 'asc')
+                ->get();
+        } else {
+            $courses = collect();
+        }
+
+        return response()->json(['courses' => $courses]);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Academics 22-26: Session (session_22_26)
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function Add226AcademicSession(Request $request)
+    {
+        $request->validate([
+            'session_name' => 'required|unique:session_22_26,session_name',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after:start_date',
+        ]);
+
+        ClgSession226::create([
+            'session_name' => $request->session_name,
+            'start_date' => $request->start_date,
+            'end_date' => $request->end_date,
+            'status' => 'active',
+            'is_current' => false,
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Session added successfully!']);
+    }
+
+    public function Fetch226AcademicSessions()
+    {
+        $sessions = ClgSession226::orderBy('id', 'desc')->paginate(50);
+        return response()->json($sessions);
+    }
+
+    public function Toggle226AcademicSessionStatus($id)
+    {
+        $session = ClgSession226::findOrFail($id);
+        $session->status = $session->status === 'active' ? 'inactive' : 'active';
+        $session->save();
+        return response()->json(['status' => 'success', 'message' => 'Status updated!']);
+    }
+
+    public function Set226CurrentSession($id)
+    {
+        ClgSession226::where('is_current', true)->update(['is_current' => false]);
+        $session = ClgSession226::findOrFail($id);
+        $session->is_current = true;
+        $session->save();
+        return response()->json(['status' => 'success', 'message' => 'Current session updated!']);
+    }
+
+    /**
+     * Disable ALL "current session" flags for 22-26 (is_current = 0 everywhere).
+     * With no session marked current, 22-26 admissions fall back to the institute's
+     * allotted OLD fee (the "no set current" state).
+     */
+    public function Clear226CurrentSession()
+    {
+        ClgSession226::where('is_current', true)->update(['is_current' => false]);
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'All current sessions disabled. 22-26 admissions will now use the allotted old fee.',
+        ]);
+    }
+
+    public function Update226AcademicSession($id, Request $request)
+    {
+        $session = ClgSession226::findOrFail($id);
+        $session->update($request->only(['session_name', 'start_date', 'end_date', 'status', 'is_current']));
+        return response()->json(['status' => 'success', 'message' => 'Session updated!']);
+    }
+
+    public function Delete226AcademicSession($id)
+    {
+        ClgSession226::findOrFail($id)->delete();
+        return response()->json(['status' => 'success', 'message' => 'Session deleted!']);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Academics 22-26: Occupied (occupied_22_26)
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function Fetch226Occupied(Request $request)
+    {
+        $query = ClgOccupied226::orderBy('id', 'desc');
+
+        if ($request->filled('department')) {
+            $query->where('department', $request->department);
+        }
+        if ($request->filled('session')) {
+            $query->where('session', $request->session);
+        }
+
+        $occupied = $query->get()->map(function ($item) {
+            $item->occupied = $item->filled_seats ?? 0;
+            $item->available = ($item->total_seats ?? 0) - ($item->filled_seats ?? 0);
+            $item->is_full = $item->available <= 0;
+            $item->department = $item->department ? ucfirst($item->department) : '-';
+            $item->course = $item->course ? ucfirst($item->course) : '-';
+            $item->session = $item->session ? ucfirst($item->session) : '-';
+            $item->month = $item->month ? ucfirst($item->month) : '-';
+            return $item;
+        });
+
+        return response()->json(['status' => 200, 'data' => $occupied]);
+    }
+
+    public function Add226Occupied(Request $request)
+    {
+        $request->validate([
+            'department' => 'required',
+            'course' => 'required',
+            'session' => 'required',
+            'year' => 'nullable',
+            'month' => 'required',
+            'total_seats' => 'required|integer|min:1',
+        ]);
+
+        ClgOccupied226::create([
+            'department' => $request->department,
+            'course' => $request->course,
+            'session' => $request->session,
+            'year' => $request->year,
+            'month' => $request->month,
+            'total_seats' => $request->total_seats,
+            'filled_seats' => 0,
+            'status' => 'active',
+        ]);
+
+        return response()->json(['status' => 'success', 'message' => 'Seat configuration saved successfully!']);
+    }
+
+    public function Update226Occupied($id, Request $request)
+    {
+        $occupied = ClgOccupied226::findOrFail($id);
+        $occupied->update($request->only(['department', 'course', 'session', 'year', 'month', 'total_seats', 'filled_seats', 'status']));
+        return response()->json(['status' => 'success', 'message' => 'Updated successfully!']);
+    }
+
+    public function Delete226Occupied($id)
+    {
+        ClgOccupied226::findOrFail($id)->delete();
+        return response()->json(['status' => 'success', 'message' => 'Deleted successfully!']);
+    }
+
+    public function Check226SeatAvailability(Request $request)
+    {
+        $course = $request->query('course');
+        $session = $request->query('session');
+        $month = $request->query('month');
+
+        $query = ClgOccupied226::where('course', $course);
+        if ($session) $query->where('session', $session);
+        if ($month) $query->where('month', $month);
+
+        $record = $query->first();
+
+        if (!$record) {
+            return response()->json([
+                'total' => null,
+                'occupied' => 0,
+                'available' => 0,
+                'is_full' => false,
+                'message' => 'No seat limit configured for this course.'
+            ]);
+        }
+
+        $available = ($record->total_seats ?? 0) - ($record->filled_seats ?? 0);
+
+        return response()->json([
+            'total' => $record->total_seats,
+            'occupied' => $record->filled_seats ?? 0,
+            'available' => max(0, $available),
+            'is_full' => $available <= 0,
+            'message' => $available <= 0
+                ? 'All seats are filled for this configuration.'
+                : ($record->total_seats - ($record->filled_seats ?? 0)) . ' seat(s) available of ' . $record->total_seats
+        ]);
+    }
+
+    public function Get226BatchMonths(Request $request)
+    {
+        $course = $request->query('course');
+        $session = $request->query('session');
+
+        $months = collect();
+        $configuredMonths = collect();
+        if ($course && $session) {
+            $query = ClgBatchSchedule226::where('session', $session)
+                ->where('status', 'active');
+
+            $query->where(function ($q) use ($course) {
+                $q->where('course', $course);
+                $courseRec = ClgSkillDevelopment226::where('course', $course)->first();
+                if ($courseRec) {
+                    $q->orWhere('course', (string) $courseRec->id);
+                }
+            });
+
+            $months = $this->sortMonthsByCalendar($query->pluck('batch_month')->unique()->values()->toArray());
+
+            $configuredMonths = \App\Support\MonthHelper::calendarSort(
+                ClgOccupied226::where('course', $course)
+                    ->where('session', $session)
+                    ->pluck('month')
+                    ->unique()
+                    ->values()
+                    ->all()
+            );
+
+            // Months already recorded in exam_held_22_26 for this course+session
+            // (so the exam held filter can hide batches that are already added).
+            $examHeldMonths = \App\Support\MonthHelper::calendarSort(
+                ClgExamHeld226::where('course', $course)
+                    ->where('session', $session)
+                    ->whereNotNull('batch')
+                    ->where('batch', '!=', '')
+                    ->pluck('batch')
+                    ->unique()
+                    ->values()
+                    ->all()
+            );
+        }
+
+        return response()->json([
+            'success' => true,
+            'batches' => $months,
+            'configured_months' => $configuredMonths,
+            'exam_held_months' => $examHeldMonths ?? [],
+        ]);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Academics 22-26: Batch Schedule (batch_schedule_22_26)
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function Add226BatchSchedule(Request $request)
+    {
+        $request->validate([
+            'department' => 'required',
+            'course' => 'required',
+            'session' => 'required',
+            'batch-months-for-form' => 'required|json',
+        ]);
+
+        try {
+            $department = $request->department;
+            $course = $request->course;
+            $session = $request->session;
+            $batchMonths = json_decode($request->input('batch-months-for-form'), true) ?: [];
+
+            if (empty($batchMonths)) {
+                return response()->json(['status' => 'error', 'message' => 'Select at least one batch month'], 400);
+            }
+
+            ClgBatchSchedule226::where('course', $course)
+                ->where('session', $session)
+                ->delete();
+
+            foreach ($batchMonths as $month) {
+                ClgBatchSchedule226::create([
+                    'department' => $department,
+                    'course' => $course,
+                    'session' => $session,
+                    'batch_month' => $month,
+                    'status' => 'active',
+                ]);
+            }
+
+            return response()->json(['status' => 'success', 'message' => 'Batch schedule added successfully!']);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function Fetch226BatchSchedules()
+    {
+        try {
+            $batches = ClgBatchSchedule226::orderBy('department')->orderBy('course')->orderBy('session')->get();
+
+            $grouped = $batches->groupBy(function ($batch) {
+                return $batch->course . '_' . $batch->session;
+            })->map(function ($group) {
+                $first = $group->first();
+
+                $courseName = $first->course;
+                if (is_numeric($courseName)) {
+                    $course = ClgSkillDevelopment226::find($courseName);
+                    if ($course) {
+                        $courseName = $course->course ?: $course->short_name ?: $courseName;
+                    }
+                }
+
+                $orderedMonths = $this->sortMonthsByCalendar($group->pluck('batch_month')->toArray());
+
+                return [
+                    'course' => $courseName,
+                    'session' => $first->session,
+                    'department' => $first->department,
+                    'batch_months' => implode(', ', $orderedMonths),
+                    'batch_type' => $this->calculateBatchType($orderedMonths),
+                    'status' => $first->status,
+                    'records' => $group->map(fn($b) => ['id' => $b->id, 'month' => $b->batch_month])->toArray()
+                ];
+            });
+
+            return response()->json(['success' => true, 'data' => $grouped]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function Delete226BatchSchedule(Request $request)
+    {
+        $request->validate([
+            'course'  => 'required',
+            'session' => 'required',
+        ]);
+
+        $deleted = ClgBatchSchedule226::where('course', $request->course)
+            ->where('session', $request->session)
+            ->delete();
+
+        return response()->json(['status' => 'success', 'message' => "Deleted {$deleted} record(s)!"]);
+    }
+
+    public function Toggle226BatchScheduleStatus(Request $request)
+    {
+        $request->validate([
+            'course' => 'required',
+            'session' => 'required',
+        ]);
+
+        $batch = ClgBatchSchedule226::where('course', $request->course)
+            ->where('session', $request->session)
+            ->first();
+
+        if (!$batch) {
+            return response()->json(['status' => 'error', 'message' => 'Batch not found'], 404);
+        }
+
+        $newStatus = $batch->status === 'active' ? 'inactive' : 'active';
+
+        ClgBatchSchedule226::where('course', $request->course)
+            ->where('session', $request->session)
+            ->update(['status' => $newStatus]);
+
+        return response()->json([
+            'status' => 'success',
+            'new_status' => $newStatus,
+            'message' => 'Batch status changed to ' . ($newStatus === 'active' ? 'Active' : 'Inactive')
+        ]);
+    }
+
+    public function Update226BatchSchedule($id, Request $request)
+    {
+        $batch = ClgBatchSchedule226::findOrFail($id);
+        $batch->update($request->only(['department', 'course', 'session', 'batch_month', 'status']));
+        return response()->json(['status' => 'success', 'message' => 'Batch schedule updated!']);
+    }
+
+    public function Fetch226SessionsForBatch(Request $request)
+    {
+        $course = $request->query('course');
+        $source = $request->query('source', 'batch');
+
+        $query = ClgSession226::where('status', 'active');
+
+        if ($course) {
+            if ($source === 'occupied') {
+                $sessions = $query->orderBy('session_name')->get();
+                return response()->json($sessions);
+            } else {
+                $configuredSessions = ClgBatchSchedule226::where('course', $course)
+                    ->pluck('session')
+                    ->unique()
+                    ->toArray();
+
+                if (count($configuredSessions) > 0) {
+                    $query->whereNotIn('session_name', $configuredSessions);
+                }
+
+                $sessions = $query->orderBy('session_name')->get();
+                return response()->json($sessions);
+            }
+        }
+
+        $sessions = $query->orderBy('session_name')->get();
+        return response()->json($sessions);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Academics 22-26: Exam Held (exam_held_22_26)
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function Add226ExamHeld(Request $request)
+    {
+        $request->validate([
+            'department' => 'required',
+            'course' => 'required',
+            'session' => 'required',
+            'batch' => 'required',
+            'exam_held' => 'required',
+            'date_of_publication' => 'required|date',
+            'date_of_issue' => 'required|date',
+        ]);
+
+        ClgExamHeld226::create($request->only([
+            'department', 'course', 'session', 'year', 'semester',
+            'batch', 'exam_held', 'date_of_publication', 'date_of_issue'
+        ]));
+
+        return response()->json(['status' => 'success', 'message' => 'Exam held record added successfully!']);
+    }
+
+    public function Fetch226ExamHeldYearSems(Request $request)
+    {
+        $department = $request->input('department');
+        $course = $request->input('course');
+
+        $rows = ClgSubject::where('department', $department)
+            ->where('courseName', $course)
+            ->where('deleted', 0)
+            ->where(function ($q) {
+                $q->whereNotNull('years')->orWhereNotNull('term');
+            })
+            ->select('years', 'term')
+            ->distinct()
+            ->orderByRaw('FIELD(COALESCE(NULLIF(years, ""), term), "First Year", "Second Year", "Third Year", "1st Year", "2nd Year", "3rd Year", "First Semester", "Second Semester", "Third Semester", "Fourth Semester", "Fifth Semester", "Sixth Semester")')
+            ->get();
+
+        $options = $rows->map(function ($r) {
+            $year = trim((string) $r->years);
+            $term = trim((string) $r->term);
+            $yearNorm = $this->normalizeOldTerm($year);
+            $termNorm = $this->normalizeOldTerm($term);
+            if ($year !== '' && $term !== '') {
+                $label    = $yearNorm . ' — Sem ' . $termNorm;
+                $yearVal  = $yearNorm;
+                $semester = $termNorm;
+            } elseif ($year !== '') {
+                $label    = $yearNorm;
+                $yearVal  = $yearNorm;
+                $semester = '';
+            } elseif ($term !== '') {
+                $label    = $termNorm;
+                $yearVal  = $termNorm;
+                $semester = '';
+            } else {
+                $label    = 'Final';
+                $yearVal  = '';
+                $semester = '';
+            }
+            return [
+                'label'    => $label,
+                'year'     => $yearVal,
+                'semester' => $semester,
+            ];
+        })->values();
+
+        return response()->json(['status' => 200, 'options' => $options]);
+    }
+
+    public function Fetch226ExamHeld()
+    {
+        $exams = ClgExamHeld226::orderBy('id', 'desc')->paginate(20);
+        return response()->json($exams);
+    }
+
+    public function Delete226ExamHeld($id)
+    {
+        ClgExamHeld226::findOrFail($id)->delete();
+        return response()->json(['status' => 'success', 'message' => 'Deleted successfully!']);
+    }
+
+    public function Update226ExamHeld($id, Request $request)
+    {
+        $exam = ClgExamHeld226::findOrFail($id);
+        $exam->update($request->only([
+            'department', 'course', 'session', 'year', 'semester',
+            'batch', 'exam_held', 'date_of_publication', 'date_of_issue'
+        ]));
+        return response()->json(['status' => 'success', 'message' => 'Exam held updated!']);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Academics 22-26: Center Fee (old_center_fees_22_26)
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function Fetch226CenterFees(Request $request)
+    {
+        $query = OldCenterFee226::query();
+        if ($request->filled('department')) {
+            $query->where('department', $request->department);
+        }
+        $fees = $query->orderBy('department')->orderBy('course')->get();
+        return response()->json(['status' => 200, 'data' => $fees]);
+    }
+
+    public function Save226CenterFee(Request $request)
+    {
+        $validated = $request->validate([
+            'department'     => 'required|string',
+            'course'         => 'required|string',
+            'old_fee1'       => 'required|numeric|min:0',
+            'old_fee2'       => 'required|numeric|min:0',
+            'old_fee3'       => 'required|numeric|min:0',
+            'new_fee'        => 'required|numeric|min:0',
+            'consultant_fee' => 'required|numeric|min:0',
+        ], [
+            'department.required'     => 'Please select a department.',
+            'course.required'         => 'Please select a course.',
+            'old_fee1.required'       => 'Old Fee 1 is required.',
+            'old_fee2.required'       => 'Old Fee 2 is required.',
+            'old_fee3.required'       => 'Old Fee 3 is required.',
+            'new_fee.required'        => 'New fee is required.',
+            'consultant_fee.required' => 'Consultant fee is required.',
+        ]);
+
+        $fee = OldCenterFee226::updateOrCreate(
+            ['department' => $validated['department'], 'course' => $validated['course']],
+            [
+                'old_fee1'       => $validated['old_fee1'],
+                'old_fee2'       => $validated['old_fee2'],
+                'old_fee3'       => $validated['old_fee3'],
+                'new_fee'        => $validated['new_fee'],
+                'consultant_fee' => $validated['consultant_fee'],
+            ]
+        );
+
+        return response()->json(['status' => 200, 'message' => 'Center fee saved successfully.', 'data' => $fee]);
+    }
+
+    public function Delete226CenterFee($id)
+    {
+        $fee = OldCenterFee226::findOrFail($id);
+        $fee->delete();
+        return response()->json(['status' => 200, 'message' => 'Center fee deleted successfully.']);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Student 22-26 — mirror of the old-student module (marks logic skipped)
+    //   oldstudents_fromnew_22_26           → admin direct admission (approved)
+    //   oldstudents_fromnew_institute_22_26 → institute + imported old data
+    //   syllabus lives in the raw clg_subject table, related through the
+    //   academic 22-26 module (departments / courses / sessions)
+    // ─────────────────────────────────────────────────────────────────────
+
+    /**
+     * Admin direct 22-26 admission — approved immediately (mirrors OldStudentAdmission).
+     */
+    public function Student226Admission(Request $request)
+    {
+        $request->validate([
+            's226-name' => 'required',
+            's226-fathername' => 'required',
+            's226-mothername' => 'required',
+            's226-email' => 'required|email',
+            's226-mobile-number' => 'required|digits:10',
+            's226-aadhaar-no' => 'required|digits:12',
+            's226-caste' => 'required',
+            's226-gender' => 'required',
+            's226-religion' => 'required',
+            's226-physicallychallenged' => 'required',
+            's226-blood-grp' => 'required',
+            's226-course-department' => 'required',
+            's226-course' => 'required',
+            's226-session' => 'required',
+            's226-months' => 'required',
+            'year' => 'required',
+            's226-nationality' => 'required',
+            's226-centre' => 'required',
+            's226-dob' => 'required|date',
+            's226-profile-img' => 'required|mimes:jpg,jpeg,png,gif|max:300',
+            's226-aadhaar-img' => 'required|mimes:pdf',
+            's226-village' => 'required',
+            's226-post' => 'required',
+            's226-city' => 'required',
+            's226-district' => 'required',
+            's226-zip' => 'required|digits:6',
+            's226-state' => 'required',
+            's226-class-tenschoolorinstitution' => 'nullable',
+            's226-class-tenboardorcouncil' => 'nullable',
+            's226-class-tenfullmarks' => 'nullable',
+            's226-class-tenmarksobtained' => 'nullable',
+            's226-class-tensupporteddocument' => 'nullable|mimes:pdf',
+            's226-class-professionalinstitution' => 'nullable',
+            's226-class-professionalboard' => 'nullable',
+            's226-class-professionalfullmarks' => 'nullable',
+            's226-class-professionalmarksobtained' => 'nullable',
+            's226-class-professionalsupporteddocument' => 'nullable|mimes:pdf',
+            's226-class-twschoolinstitution' => 'nullable',
+            's226-class-twboardorcouncil' => 'nullable',
+            's226-class-twfullmarks' => 'nullable',
+            's226-class-twmarksobtained' => 'nullable',
+            's226-class-twsupporteddocument' => 'nullable|mimes:pdf',
+        ]);
+
+        $matchData = [
+            'old_name' => $request['s226-name'],
+            'old_fathername' => $request['s226-fathername'],
+            'old_mothername' => $request['s226-mothername'],
+            'old_email' => $request['s226-email'],
+            'old_mobile_number' => $request['s226-mobile-number'],
+            'old_aadhaar_no' => $request['s226-aadhaar-no'],
+            'old_caste' => $request['s226-caste'],
+            'old_gender' => $request['s226-gender'],
+            'old_religion' => $request['s226-religion'],
+            'old_physicallychallenged' => $request['s226-physicallychallenged'],
+            'old_blood_grp' => $request['s226-blood-grp'],
+            'old_course_department' => $request['s226-course-department'],
+            'old_course' => $request['s226-course'],
+            'old_session' => $request['s226-session'],
+            'old_months' => $request['s226-months'],
+            'year' => $request['year'] ?? null,
+            'old_nationality' => $request['s226-nationality'],
+            'old_centre' => $request['s226-centre'],
+            'old_dob' => $request['s226-dob'],
+            'old_village' => $request['s226-village'],
+            'old_post' => $request['s226-post'],
+            'old_city' => $request['s226-city'],
+            'old_district' => $request['s226-district'],
+            'old_zip' => $request['s226-zip'],
+            'old_state' => $request['s226-state'],
+            'old_class_tenschoolorinstitution' => $request['s226-class-tenschoolorinstitution'],
+            'old_class_tenboardorcouncil' => $request['s226-class-tenboardorcouncil'],
+            'old_class_tenfullmarks' => $request['s226-class-tenfullmarks'],
+            'old_class_tenmarksobtained' => $request['s226-class-tenmarksobtained'],
+            'old_class_professionalinstitution' => $request['s226-class-professionalinstitution'],
+            'old_class_professionalboard' => $request['s226-class-professionalboard'],
+            'old_class_professionalfullmarks' => $request['s226-class-professionalfullmarks'],
+            'old_class_professionalmarksobtained' => $request['s226-class-professionalmarksobtained'],
+            'applicant_transaction_id' => $request['s226-transaction-id'] ?? null,
+            'bar_code' => rand(1000000000, 9999999999),
+            'serial_no' => 'R50' . rand(100, 999),
+            'application_no' => rand(1000000000, 9999999999),
+            'password' => $this->generateStrongPassword(8),
+            'enrollment_no' => $this->oldStudentEnrollmentNumber($request['s226-session'] ?? null),
+            'old_class_twschoolinstitution' => $request['s226-class-twschoolinstitution'],
+            'old_class_twboardorcouncil' => $request['s226-class-twboardorcouncil'],
+            'old_class_twfullmarks' => $request['s226-class-twfullmarks'],
+            'old_class_twmarksobtained' => $request['s226-class-twmarksobtained'],
+        ];
+
+        foreach ([
+            's226-profile-img' => 'old_profile_img',
+            's226-aadhaar-img' => 'old_aadhaar_img',
+            's226-class-tensupporteddocument' => 'old_class_tensupporteddocument',
+            's226-class-professionalsupporteddocument' => 'old_class_professionalsupporteddocument',
+            's226-class-twsupporteddocument' => 'old_class_twsupporteddocument',
+        ] as $input => $column) {
+            if ($request->hasFile($input)) {
+                $matchData[$column] = $request->file($input)->store('studentdetails', 'public');
+            }
+        }
+
+        // The admin applies for the student on behalf of an institute — the course
+        // amount is cut from the institute's wallet. No payment section in the form.
+        //   • Sufficient balance  → directly approved + wallet debit
+        //   • Insufficient balance → saved as PENDING + warning shown to admin
+        //
+        // 22-26 fee logic (session based, "set current" optional):
+        //   - Selected session is marked "current" → NEW fee (old_center_fees_22_26.new_fee)
+        //   - Old session selected, or no session marked current → OLD fee = the
+        //     institute's allotted 22-26 tier (fee_226_type → old_center_fees_22_26)
+        $institute = \App\Models\AddInstitute::where('institute_name', $matchData['old_centre'])->first();
+        $courseFees = $institute
+            ? \App\Models\OldCenterFee226::resolveForAdmission($institute, $matchData['old_course'], $matchData['old_session'] ?? null)
+            : 0;
+
+        $walletWarning = null;
+        $walletService = new \App\Services\WalletService();
+
+        if ($institute && $courseFees > 0 && !$walletService->hasSufficientBalance($institute->id, $courseFees)) {
+            $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+            $matchData['status'] = 'pending';
+            $walletWarning = "Application saved as PENDING. Institute wallet has insufficient balance: ₹{$currentBalance} available, ₹{$courseFees} required. Please ask the institute to top-up, then approve from the pending tab.";
+        } else {
+            $matchData['status'] = 'approved';
+        }
+
+        try {
+            $result = DB::transaction(function () use ($matchData, $institute, $courseFees, $walletService) {
+                $student = OldStudentfromInstituteNew226::create($matchData);
+
+                // Only debit when the admission is approved (insufficient balance → saved pending, no cut)
+                if (($matchData['status'] ?? '') === 'approved' && $institute && $courseFees > 0) {
+                    $walletService->debit(
+                        $institute->id,
+                        $courseFees,
+                        'student_226_admission_admin',
+                        $student->enrollment_no ?: $student->application_no,
+                        'admin',
+                        Auth::guard('admin')->id(),
+                    );
+                }
+
+                return $student;
+            });
+        } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+            $currentBalance = $institute ? $walletService->getOrCreateWallet($institute->id)->balance : 0;
+            return response()->json([
+                'status' => 422,
+                'message' => "Application could not be approved: institute wallet has insufficient balance. Current: ₹{$currentBalance}, Required: ₹{$courseFees}. Please top-up first.",
+            ], 422);
+        }
+
+        if ($result) {
+            return response()->json([
+                'status' => 200,
+                'message' => $walletWarning
+                    ? "Student data saved. " . $walletWarning
+                    : "Student Data Successfully Added and Approved",
+                'wallet_warning' => (bool) $walletWarning,
+            ]);
+        }
+        return response()->json(['status' => 500, 'message' => 'Something went wrong!']);
+    }
+
+    /**
+     * All 22-26 institute applications with status / legacy / institute / search filters.
+     */
+    public function Fetch226StudentInstituteApps(Request $request)
+    {
+        $query = OldStudentfromInstituteNew226::select(
+            'id', 'application_no', 'enrollment_no', 'old_name', 'old_fathername', 'old_mothername',
+            'old_mobile_number', 'old_email', 'old_dob', 'old_gender', 'old_religion',
+            'old_caste', 'old_physicallychallenged', 'old_blood_grp',
+            'old_aadhaar_no', 'old_profile_img', 'old_aadhaar_img',
+            'old_nationality', 'old_district', 'old_city', 'old_state', 'old_zip', 'old_village', 'old_post',
+            'old_course_department', 'old_course', 'old_months',
+            'old_session', 'old_centre', 'status', 'reject_reason', 'legacy_clg_admission_id'
+        );
+
+        if ($request->filled('legacy')) {
+            if ((string) $request->legacy === '1') {
+                $query->whereNotNull('legacy_clg_admission_id');
+            } else {
+                $query->whereNull('legacy_clg_admission_id');
+            }
+        }
+
+        if ($request->filled('institute')) {
+            $query->where('old_centre', $request->institute);
+        }
+        if ($request->filled('session')) {
+            $query->where('old_session', $request->session);
+        }
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('application_no', 'like', "%{$s}%")
+                  ->orWhere('enrollment_no', 'like', "%{$s}%")
+                  ->orWhere('old_name', 'like', "%{$s}%");
+            });
+        }
+        if ($request->filled('status')) {
+            $status = strtolower($request->status);
+            if ($status === 'pending') {
+                $query->where(function ($q) {
+                    $q->whereNull('status')
+                      ->orWhere('status', '')
+                      ->orWhereRaw('LOWER(status) = ?', ['pending']);
+                });
+            } elseif ($status === 'rejected') {
+                $query->where(function ($q) {
+                    $q->whereRaw('LOWER(status) = ?', ['rejected'])
+                      ->orWhereRaw('LOWER(status) = ?', ['reject']);
+                });
+            } else {
+                $query->whereRaw('LOWER(status) = ?', [$status]);
+            }
+        }
+
+        return response()->json($query->orderByDesc('id')->get());
+    }
+
+    /**
+     * Approve a pending 22-26 admission (wallet debit mirrors the old-student flow,
+     * using the 22-26 fee resolver).
+     */
+    public function Approve226StudentAdmission(Request $request)
+    {
+        $request->validate(['id' => 'required|integer']);
+
+        $student = OldStudentfromInstituteNew226::findOrFail($request->id);
+
+        if (strtolower((string) $student->status) === 'approved') {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Student admission is already approved.',
+            ]);
+        }
+
+        $institute = \App\Models\AddInstitute::where('institute_name', $student->old_centre)->first();
+        $courseFees = $institute
+            ? \App\Models\OldCenterFee226::resolveForAdmission(
+                $institute,
+                $student->old_course,
+                $student->old_session ?? null
+            )
+            : 0;
+
+        $walletService = new \App\Services\WalletService();
+
+        // Wallet must have the funds BEFORE we mutate anything (mirrors old-student approve)
+        if ($institute && $courseFees > 0 && !$walletService->hasSufficientBalance($institute->id, $courseFees)) {
+            $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+            return response()->json([
+                'status' => 'insufficient_wallet',
+                'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Please top-up first.",
+            ], 422);
+        }
+
+        try {
+            DB::transaction(function () use ($student, $institute, $courseFees, $walletService) {
+                if ($institute && $courseFees > 0) {
+                    $walletService->debit(
+                        $institute->id,
+                        $courseFees,
+                        'student_226_admission_institute',
+                        $student->enrollment_no ?: $student->application_no,
+                        'admin',
+                        Auth::guard('admin')->id(),
+                    );
+                }
+
+                $student->status = 'approved';
+                $student->updated_at = now();
+                if (!$student->enrollment_no) {
+                    $student->enrollment_no = $this->oldStudentEnrollmentNumber($student->old_session);
+                }
+                $student->save();
+            });
+        } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+            $currentBalance = $institute ? $walletService->getOrCreateWallet($institute->id)->balance : 0;
+            return response()->json([
+                'status' => 'insufficient_wallet',
+                'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Approval was not saved.",
+            ], 422);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Approval failed: ' . $e->getMessage(),
+            ], 500);
+        }
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Student admission approved successfully!',
+        ]);
+    }
+
+    public function Reject226StudentAdmission(Request $request)
+    {
+        $request->validate([
+            'id' => 'required',
+            'val' => 'required|string',
+        ]);
+
+        $student = OldStudentfromInstituteNew226::findOrFail($request->id);
+        $student->status = 'rejected';
+        $student->reject_reason = $request->val;
+        $student->save();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Student admission rejected successfully!',
+        ]);
+    }
+
+    /**
+     * Fee preview for the ADMIN 22-26 admission form — session based.
+     *
+     *  - Session marked "current" → NEW fee (old_center_fees_22_26.new_fee)
+     *  - Old session / no current set → OLD fee from the institute's allotted
+     *    22-26 tier (fee_226_type → old_center_fees_22_26)
+     */
+    public function Resolve226FeeAdmin(Request $request)
+    {
+        $request->validate([
+            'course'  => 'required|string',
+            'centre'  => 'nullable|string',
+            'session' => 'nullable|string',
+        ]);
+
+        $institute = $request->centre
+            ? \App\Models\AddInstitute::where('institute_name', $request->centre)->first()
+            : null;
+
+        if (!$institute) {
+            return response()->json([
+                'status'             => 200,
+                'fee'                => 0,
+                'fee_label'          => 'Select an institute to see the allotted fee',
+                'is_current_session' => null,
+                'has_center_fee'     => false,
+            ]);
+        }
+
+        $info = \App\Models\OldCenterFee226::resolveInfo(
+            $institute,
+            $request->course,
+            $request->session ?? null
+        );
+
+        return response()->json([
+            'status'             => 200,
+            'fee'                => $info['fee'],
+            'fee_label'          => $info['fee_label'],
+            'is_current_session' => $info['is_current_session'],
+            'has_center_fee'     => $info['has_center_fee'],
+        ]);
+    }
+
+    /**
+     * Admin-side copy of the 22-26 admission batch months fetch
+     * (batch_schedule_22_26) for department + course + session.
+     */
+    public function Fetch226BatchMonthsAdmin(Request $request)
+    {
+        $request->validate([
+            'department' => 'required|string',
+            'course'     => 'required|string',
+            'session'    => 'required|string',
+        ]);
+
+        $months = ClgBatchSchedule226::activeMonthsFor(
+            $request->department,
+            $request->course,
+            $request->session
+        );
+
+        return response()->json([
+            'status' => 200,
+            'month'  => $months,
+        ]);
+    }
+
+    /**
+     * Full 22-26 student record for the admin View modal.
+     */
+    public function Get226StudentDetailsAdmin($id)
+    {
+        $student = OldStudentfromInstituteNew226::findOrFail($id);
+        $student->makeVisible('bar_code');
+
+        return response()->json([
+            'status' => 200,
+            'student' => $student,
+            'dob_raw' => $student->getRawOriginal('old_dob'),
+        ]);
+    }
+
+    /**
+     * Syllabus view for Student 22-26 — reads the raw clg_subject table (the data
+     * the user imported). Related to the academic 22-26 module via department/course.
+     */
+    public function Fetch226Subjects(Request $request)
+    {
+        $perPage = $request->get('per_page', 20);
+        $query = ClgSubject::where('deleted', 0);
+
+        if ($request->filled('search')) {
+            $search = $request->get('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('subject', 'LIKE', "%{$search}%")
+                  ->orWhere('subject_code', 'LIKE', "%{$search}%");
+            });
+        }
+        if ($request->filled('department')) {
+            $query->where('department', $request->get('department'));
+        }
+        if ($request->filled('course')) {
+            $query->where('courseName', $request->get('course'));
+        }
+        if ($request->filled('term')) {
+            $normalized = $this->normalizeOldTerm((string) $request->get('term'));
+            $variants = ClgSubject::where('deleted', 0)
+                ->select('term')->distinct()->get()
+                ->pluck('term')
+                ->filter(fn ($t) => $this->normalizeOldTerm((string) $t) === $normalized)
+                ->values()->all();
+            $query->whereIn('term', $variants ?: [$request->get('term')]);
+        }
+
+        $subjects = $query->orderBy('id', 'desc')->paginate($perPage);
+        $subjects->getCollection()->transform(function ($item) {
+            $item->term = $this->normalizeOldTerm((string) $item->term);
+            return $item;
+        });
+        return response()->json($subjects);
+    }
+
+    /**
+     * Add a syllabus subject to the raw clg_subject table (department + course come
+     * from the academic 22-26 module).
+     */
+    public function Add226Subject(Request $request)
+    {
+        $request->validate([
+            'subject' => 'required',
+            'subject_code' => 'nullable',
+            'department' => 'required',
+            'course' => 'required',
+            'term' => 'required',
+            'duration' => 'nullable',
+            'years' => 'nullable',
+            'theory_maximum_marks' => 'nullable|integer|min:0',
+            'practical_maximum_marks' => 'nullable|integer|min:0',
+            'theory_maximum_hours' => 'nullable|integer|min:0',
+            'practical_maximum_hours' => 'nullable|integer|min:0',
+            'topic' => 'nullable',
+        ]);
+
+        // The add-modal sends the course id; the imported clg_subject rows store the
+        // skill_development id in `course` and the course name in `courseName`.
+        $courseObj = \App\Models\ClgSkillDevelopment226::where('deleted', 0)
+            ->where(function ($q) use ($request) {
+                $q->where('course', $request->course)
+                  ->orWhere('id', $request->course);
+            })
+            ->first();
+
+        $subject = ClgSubject::create([
+            'subject' => $request->subject,
+            'subject_code' => $request->subject_code,
+            'department' => $request->department,
+            'course' => (string) ($courseObj?->id ?: $request->course),
+            'courseName' => $courseObj?->course ?: $request->course,
+            'term' => $request->term,
+            'duration' => $request->duration,
+            'years' => $request->years,
+            'theory_maximum_marks' => $request->theory_maximum_marks,
+            'practical_maximum_marks' => $request->practical_maximum_marks,
+            'theory_maximum_hours' => $request->theory_maximum_hours,
+            'practical_maximum_hours' => $request->practical_maximum_hours,
+            'topic' => $request->topic,
+            'status' => 1,
+            'deleted' => 0,
+        ]);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Syllabus subject added successfully!',
+            'subject' => $subject,
+        ]);
     }
 }

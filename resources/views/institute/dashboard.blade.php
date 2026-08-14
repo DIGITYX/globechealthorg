@@ -141,71 +141,63 @@
 
                 <div class="nav flex-column nav-pills px-4" id="v-pills-tab" role="tablist" aria-orientation="vertical" data-expired="{{ $isExpired ? 'true' : 'false' }}">
 
+                    <button class="nav-link font-500 active text-capitalize main-font fze" id="v-pills-dashboard-tab" data-bs-toggle="pill" data-bs-target="#v-pills-dashboard" type="button" role="tab" aria-controls="v-pills-dashboard" aria-selected="true"><i class="bi bi-speedometer2 me-1"></i>dashboard</button>
 
+                    {{-- NEW STUDENT GROUP --}}
+                    <div class="sidebar-group mt-2">
+                        <button class="btn btn-link text-decoration-none w-100 text-start sidebar-group-header p-0 border-0 shadow-none d-flex justify-content-between align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-group-new" aria-expanded="false">
+                            <span class="font-500 text-uppercase main-font fze"><i class="bi bi-mortarboard me-1"></i>New Student</span>
+                            <i class="bi bi-chevron-down group-chevron fze"></i>
+                        </button>
+                        <div class="collapse" id="sidebar-group-new">
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students" type="button" role="tab" aria-controls="v-pills-new-students" aria-selected="false">admission form</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-applications-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-applications" type="button" role="tab" aria-controls="v-pills-student-applications" aria-selected="false">application status</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students-marks-entry-view" type="button" role="tab" aria-controls="v-pills-new-students-marks-entry-view" aria-selected="false">marks entry</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-download-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students-download-view" type="button" role="tab" aria-controls="v-pills-new-students-download-view" aria-selected="false">results</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-marksheet-review-tab" data-bs-toggle="pill" data-bs-target="#v-pills-marksheet-review" type="button" role="tab" aria-controls="v-pills-marksheet-review" aria-selected="false">rejected marksheet</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-institute-syllabus-tab" data-bs-toggle="pill" data-bs-target="#v-pills-institute-syllabus-view" type="button" role="tab" aria-controls="v-pills-institute-syllabus-view" aria-selected="false"><i class="bi bi-journal-text me-1"></i>syllabus</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-institute-datesheet-tab" data-bs-toggle="pill" data-bs-target="#v-pills-institute-datesheet-view" type="button" role="tab" aria-controls="v-pills-institute-datesheet-view" aria-selected="false"><i class="bi bi-calendar2-week me-1"></i>datesheet</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-admit-card-tab" data-bs-toggle="pill" data-bs-target="#v-pills-admit-card-view" type="button" role="tab" aria-controls="v-pills-admit-card-view" aria-selected="false"><i class="bi bi-person-vcard me-1"></i>admit card</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-id-card-tab" data-bs-toggle="pill" data-bs-target="#v-pills-id-card-view" type="button" role="tab" aria-controls="v-pills-id-card-view" aria-selected="false"><i class="bi bi-person-badge me-1"></i>id card</button>
+                        </div>
+                    </div>
 
-                    <button class="nav-link font-500 active text-capitalize main-font fze" id="v-pills-dashboard-tab" data-bs-toggle="pill" data-bs-target="#v-pills-dashboard" type="button" role="tab" aria-controls="v-pills-dashboard" aria-selected="true">dashboard</button>
+                    {{-- OLD STUDENT GROUP --}}
+                    <div class="sidebar-group mt-2">
+                        <button class="btn btn-link text-decoration-none w-100 text-start sidebar-group-header p-0 border-0 shadow-none d-flex justify-content-between align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-group-old" aria-expanded="false">
+                            <span class="font-500 text-uppercase main-font fze"><i class="bi bi-clock-history me-1"></i>Old Student</span>
+                            <i class="bi bi-chevron-down group-chevron fze"></i>
+                        </button>
+                        <div class="collapse" id="sidebar-group-old">
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-site-old-student-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-site-old-students-view" type="button" role="tab" aria-controls="v-pills-old-site-old-students-view" aria-selected="false">application status</button>
+                            @if($clgStudentCount > 0)
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-students-clg-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-clg-view" type="button" role="tab" aria-controls="v-pills-old-students-clg-view" aria-selected="false">old students view</button>
+                            @endif
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-admission-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-admisiion-view" type="button" role="tab" aria-controls="v-pills-old-students-admisiion-view" aria-selected="false">admission form</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-marks-entry-table-view" type="button" role="tab" aria-controls="v-pills-old-students-marks-entry-table-view" aria-selected="false">marks entry</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-marksheet-review-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-marksheet-review-view" type="button" role="tab" aria-controls="v-pills-old-marksheet-review-view" aria-selected="false">rejected marksheet</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-result-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-result-view" type="button" role="tab" aria-controls="v-pills-old-result-view" aria-selected="false">results</button>
+                        </div>
+                    </div>
 
+                    {{-- OLD STUDENT 22-26 GROUP --}}
+                    <div class="sidebar-group mt-2">
+                        <button class="btn btn-link text-decoration-none w-100 text-start sidebar-group-header p-0 border-0 shadow-none d-flex justify-content-between align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-group-226" aria-expanded="false">
+                            <span class="font-500 text-uppercase main-font fze"><i class="bi bi-calendar4-range me-1"></i>Old Student 22-26</span>
+                            <i class="bi bi-chevron-down group-chevron fze"></i>
+                        </button>
+                        <div class="collapse" id="sidebar-group-226">
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-admission-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-admisiion-view" type="button" role="tab" aria-controls="v-pills-students-226-admisiion-view" aria-selected="false">admission form</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-applications-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-applications-view" type="button" role="tab" aria-controls="v-pills-students-226-applications-view" aria-selected="false">application status</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-marks-entry-view" type="button" role="tab" aria-controls="v-pills-students-226-marks-entry-view" aria-selected="false">marks entry</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-result-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-result-view" type="button" role="tab" aria-controls="v-pills-students-226-result-view" aria-selected="false">results</button>
+                        </div>
+                    </div>
 
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students" type="button" role="tab" aria-controls="v-pills-new-students" aria-selected="false">new student admission</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-applications-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-applications" type="button" role="tab" aria-controls="v-pills-student-applications" aria-selected="false">student applications</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students-marks-entry-view" type="button" role="tab" aria-controls="v-pills-new-students-marks-entry-view" aria-selected="false">marks entry</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-marksheet-review-tab" data-bs-toggle="pill" data-bs-target="#v-pills-marksheet-review" type="button" role="tab" aria-controls="v-pills-marksheet-review" aria-selected="false">marksheet review</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-new-students-download-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new-students-download-view" type="button" role="tab" aria-controls="v-pills-new-students-download-view" aria-selected="false">Result</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-site-old-student-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-site-old-students-view" type="button" role="tab" aria-controls="v-pills-old-site-old-students-view" aria-selected="false">old site old student view</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-admission-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-admisiion-view" type="button" role="tab" aria-controls="v-pills-old-students-admisiion-view" aria-selected="false">old students admission</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-old-student-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-old-students-marks-entry-table-view" type="button" role="tab" aria-controls="v-pills-old-students-marks-entry-table-view" aria-selected="false">old students marks entry</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-passout-students-tab" data-bs-toggle="pill" data-bs-target="#v-pills-passout-students-view" type="button" role="tab" aria-controls="v-pills-passout-students-view" aria-selected="false">passout students</button>
-
-
-
+                    <button class="nav-link font-500 text-capitalize main-font fze mt-2" id="v-pills-passout-students-tab" data-bs-toggle="pill" data-bs-target="#v-pills-passout-students-view" type="button" role="tab" aria-controls="v-pills-passout-students-view" aria-selected="false">passout students</button>
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-wallet-tab" data-bs-toggle="pill" data-bs-target="#v-pills-wallet-view" type="button" role="tab" aria-controls="v-pills-wallet-view" aria-selected="false">wallet</button>
-
-
-
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-renewal-tab" data-bs-toggle="pill" data-bs-target="#v-pills-renewal-view" type="button" role="tab" aria-controls="v-pills-renewal-view" aria-selected="false"><i class="bi bi-arrow-repeat me-1"></i>renewal</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-institute-syllabus-tab" data-bs-toggle="pill" data-bs-target="#v-pills-institute-syllabus-view" type="button" role="tab" aria-controls="v-pills-institute-syllabus-view" aria-selected="false"><i class="bi bi-journal-text me-1"></i>syllabus</button>
-
-
-
                     <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-center-fee-tab" data-bs-toggle="pill" data-bs-target="#v-pills-center-fee-view" type="button" role="tab" aria-controls="v-pills-center-fee-view" aria-selected="false"><i class="bi bi-currency-rupee me-1"></i>center fee</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-institute-datesheet-tab" data-bs-toggle="pill" data-bs-target="#v-pills-institute-datesheet-view" type="button" role="tab" aria-controls="v-pills-institute-datesheet-view" aria-selected="false"><i class="bi bi-calendar2-week me-1"></i>datesheet</button>
-
-
-
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-admit-card-tab" data-bs-toggle="pill" data-bs-target="#v-pills-admit-card-view" type="button" role="tab" aria-controls="v-pills-admit-card-view" aria-selected="false"><i class="bi bi-person-vcard me-1"></i>admit card</button>
-                    <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-id-card-tab" data-bs-toggle="pill" data-bs-target="#v-pills-id-card-view" type="button" role="tab" aria-controls="v-pills-id-card-view" aria-selected="false"><i class="bi bi-person-badge me-1"></i>id card</button>
-
                     <button class="nav-link d-none" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile-view" type="button" role="tab" aria-controls="v-pills-profile-view"></button>
 
 
@@ -3006,146 +2998,137 @@
                     </div>
 
                     <div class="tab-pane fade" id="v-pills-old-site-old-students-view" role="tabpanel" aria-labelledby="v-pills-old-site-old-student-tab" tabindex="0">
-
-
-
-                        <div class="card border-0 shadow bg-light">
-
-
-
-                            <div class="card-body">
-
-
-
-                                <table class="table table-bordered table-hover table-striped table-responsive old-application-student-table">
-
-
-
-                                    <thead>
-
-
-
-                                        <tr>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">sl. no.</th>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">admission number</th>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">enrollment number</th>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">profile</th>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">name</th>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">mobile no.</th>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">email</th>
-
-
-
-                                            <th scope="col" class="fze text-capitalize main-font text-center">action</th>
-
-
-
-                                        </tr>
-
-
-
-                                    </thead>
-
-
-
-                                    <tbody>
-
-
-
-                                        @foreach($oldstudents as $oldStudent)
-
-
-
-                                        <tr>
-
-
-
-                                            <th scope="row" class="fze text-capitalize main-font text-center">{{ $loop->iteration }}</th>
-
-
-
-                                            <td class="fze text-capitalize main-font text-center">{{ $oldStudent->admission_no }}</td>
-
-
-
-                                            <td class="fze text-capitalize main-font text-center">{{ $oldStudent->enrollment_number }}</td>
-
-
-
-                                            <td class="fze text-capitalize main-font text-center">
-
-
-
-                                                <a href="{{ 'https://globechealth.ac.in/assets/img/student/' . $oldStudent->profile }}" target="_blank"><i class="bi bi-person-square"></i></a>
-
-
-
-                                            </td>
-
-
-
-                                            <td class="fze text-capitalize main-font text-center">{{ $oldStudent->name }}</td>
-
-
-
-                                            <td class="fze text-capitalize main-font text-center">{{ $oldStudent->mobile_no }}</td>
-
-
-
-                                            <td class="fze main-font text-center">{{ $oldStudent->email_id }}</td>
-
-
-
-                                            <td class="fze text-capitalize main-font text-center"></td>
-
-
-
-                                        </tr>
-
-
-
-                                        @endforeach
-
-
-
-                                    </tbody>
-
-
-
-                                </table>
-
-
-
+                        <div class="container-fluid py-3">
+                            <ul class="nav nav-pills mb-3" id="inst-old-app-tabs" role="tablist">
+                                <li class="nav-item me-1">
+                                    <button class="nav-link active fze main-font text-capitalize" id="inst-old-app-pending-tab" data-bs-toggle="pill" data-bs-target="#inst-old-app-pending" type="button"><i class="bi bi-hourglass-split me-1"></i>Pending <span class="badge bg-warning text-dark ms-1" id="inst-old-pending-count">0</span></button>
+                                </li>
+                                <li class="nav-item me-1">
+                                    <button class="nav-link fze main-font text-capitalize" id="inst-old-app-approved-tab" data-bs-toggle="pill" data-bs-target="#inst-old-app-approved" type="button"><i class="bi bi-check-circle me-1"></i>Approved <span class="badge bg-success ms-1" id="inst-old-approved-count">0</span></button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link fze main-font text-capitalize" id="inst-old-app-rejected-tab" data-bs-toggle="pill" data-bs-target="#inst-old-app-rejected" type="button"><i class="bi bi-x-circle me-1"></i>Rejected <span class="badge bg-danger ms-1" id="inst-old-rejected-count">0</span></button>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="inst-old-app-pending">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-hover mb-0 old-application-student-table">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">#</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Batch</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-old-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-old-app-approved">
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-md-4">
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-old-approved-filter-dept">
+                                                <option value="">All Departments</option>
+                                                @forelse($oldInstituteDepartments as $dept)
+                                                <option value="{{ $dept }}">{{ $dept }}</option>
+                                                @empty
+                                                @endforelse
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-old-approved-filter-course">
+                                                <option value="">All Courses</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <select class="form-select shadow-none fze main-font" id="inst-old-approved-filter-session">
+                                                <option value="">All Sessions</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <select class="form-select shadow-none fze main-font" id="inst-old-approved-filter-legacy">
+                                                <option value="">All Students</option>
+                                                <option value="1">Old Data</option>
+                                                <option value="0">New (Admissions)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-hover mb-0 old-application-student-table">
+                                            <thead style="background-color:#d1e7dd;">
+                                                <tr>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Sl. No.</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Photo</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Father's Name</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">DOB</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Month</th>
+                                                    <th class="fze text-capitalize text-center" style="width:10%;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-old-approved-tbody"><tr><td colspan="10" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-old-app-rejected">
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-md-4">
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-old-rejected-filter-dept">
+                                                <option value="">All Departments</option>
+                                                @forelse($oldInstituteDepartments as $dept)
+                                                <option value="{{ $dept }}">{{ $dept }}</option>
+                                                @empty
+                                                @endforelse
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-old-rejected-filter-course">
+                                                <option value="">All Courses</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <select class="form-select shadow-none fze main-font" id="inst-old-rejected-filter-session">
+                                                <option value="">All Sessions</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-hover mb-0 old-application-student-table">
+                                            <thead style="background-color:#f8d7da;">
+                                                <tr>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">#</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Batch</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Reason</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-old-rejected-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                        </table>
+                                    </div>
+                                </div>
                             </div>
-
-
-
                         </div>
-
-
-
                     </div>
+
+
+
+                    @if($clgStudentCount > 0)
+                    {{-- ═══ OLD STUDENTS VIEW (clg_certificate + clg_online_verification, view-only) ═══ --}}
+                    <div class="tab-pane fade" id="v-pills-old-students-clg-view" role="tabpanel" aria-labelledby="v-pills-old-students-clg-tab" tabindex="0">
+                        <x-institute-clg-students-view />
+                    </div>
+                    @endif
 
 
 
@@ -3161,6 +3144,54 @@
 
 
 
+                    <div class="tab-pane fade" id="v-pills-students-226-admisiion-view" role="tabpanel" aria-labelledby="v-pills-student-226-admission-tab" tabindex="0">
+
+
+
+                        @include('institute.student-226-admission')
+
+
+
+                    </div>
+
+
+
+                    <div class="tab-pane fade" id="v-pills-students-226-applications-view" role="tabpanel" aria-labelledby="v-pills-student-226-applications-tab" tabindex="0">
+
+
+
+                        @include('institute.student-226-applications')
+
+
+
+                    </div>
+
+
+
+                    <div class="tab-pane fade" id="v-pills-students-226-marks-entry-view" role="tabpanel" aria-labelledby="v-pills-student-226-marks-entry-tab" tabindex="0">
+
+
+
+                        @include('institute.student-226-marks-entry')
+
+
+
+                    </div>
+
+
+
+                    <div class="tab-pane fade" id="v-pills-students-226-result-view" role="tabpanel" aria-labelledby="v-pills-student-226-result-tab" tabindex="0">
+
+
+
+                        @include('institute.student-226-result')
+
+
+
+                    </div>
+
+
+
                     <div class="tab-pane fade" id="v-pills-old-students-marks-entry-table-view" role="tabpanel" aria-labelledby="v-pills-old-student-marks-entry-tab" tabindex="0">
 
 
@@ -3169,6 +3200,138 @@
 
 
 
+                    </div>
+
+
+
+                    {{-- ═══ OLD MARKSHEET REVIEW TAB ═══ --}}
+                    <div class="tab-pane fade" id="v-pills-old-marksheet-review-view" role="tabpanel" aria-labelledby="v-pills-old-marksheet-review-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-header" style="background-color:#ffcbc8;">
+                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-arrow-repeat me-2"></i>Old Marksheet Review - Rejected by Admin</h5>
+                                </div>
+                            </div>
+                            <div class="alert fze main-font py-2" style="background-color:#f8d7da; border-left:4px solid #721c24;">
+                                <i class="bi bi-exclamation-triangle me-2" style="color:#721c24;"></i>
+                                <strong>Note:</strong> These old marksheets were rejected by the admin. Please review the rejection reason, edit your marksheet, and resubmit for approval.
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped table-hover mb-0 old-application-student-table">
+                                    <thead style="background-color:#ffcbc8;">
+                                        <tr>
+                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Semester</th>
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Rejection Reason</th>
+                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @php $oldRejectedCount = 0; @endphp
+                                        @forelse($newoldStudents as $oldStu)
+                                            @if($oldStu->status == 'approved')
+                                                @php
+                                                    $rejectedSems = $oldStu->semesterStatuses->where('marksheet_status', 'rejected');
+                                                @endphp
+                                                @foreach($rejectedSems as $rejSem)
+                                                    @php $oldRejectedCount++; @endphp
+                                                    <tr>
+                                                        <td class="text-center fze">{{ $oldRejectedCount }}</td>
+                                                        <td class="fze">{{ $oldStu->enrollment_no }}</td>
+                                                        <td class="fze">{{ $oldStu->old_name }}</td>
+                                                        <td class="fze">{{ $oldStu->old_course }}</td>
+                                                        <td class="fze">{{ $rejSem->syllabus_year }}</td>
+                                                        <td class="fze" title="{{ $rejSem->rejected_reason }}">
+                                                            <span class="text-truncate d-inline-block" style="max-width:200px;">
+                                                                {{ $rejSem->rejected_reason }}
+                                                            </span>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <a href="{{ route('institute-old-marksheet-edit', $oldStu->enrollment_no) }}" target="_blank" class="btn btn-outline-info shadow-none fze btn-sm">
+                                                                <i class="bi bi-pencil me-1"></i> Edit & Resubmit
+                                                            </a>
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            @endif
+                                        @empty
+                                        @endforelse
+                                        @if($oldRejectedCount === 0)
+                                        <tr>
+                                            <td colspan="7" class="text-center fze text-muted py-4">
+                                                <i class="bi bi-check-circle me-2"></i>No rejected old marksheets found.
+                                            </td>
+                                        </tr>
+                                        @endif
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- ═══ OLD RESULT TAB ═══ --}}
+                    <div class="tab-pane fade" id="v-pills-old-result-view" role="tabpanel" aria-labelledby="v-pills-old-result-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 bg-light shadow w-100">
+                                <div class="card-body">
+                                    <table class="table table-bordered table-hover table-striped table-responsive p-2 old-application-student-table">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col" class="text-capitalize fze main-font">sl. no.</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">enrollment no</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">name</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">course</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">semester marksheets</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="inst-old-result-tbody">
+                                            @forelse($oldResultStudents as $oldStu)
+                                            @php
+                                                $semStatuses = $oldStu->semesterStatuses;
+                                            @endphp
+                                            <tr>
+                                                <th scope="row" class="text-capitalize fze main-font">{{ $loop->iteration }}</th>
+                                                <td class="text-capitalize fze main-font text-center">{{ $oldStu->enrollment_no }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $oldStu->old_name }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $oldStu->old_course }}</td>
+                                                <td class="text-capitalize fze main-font text-center">
+                                                    @if($semStatuses->isNotEmpty())
+                                                        <div class="d-flex justify-content-center gap-2 flex-wrap">
+                                                        @foreach($semStatuses as $sem)
+                                                            @if($sem->marksheet_status === 'approved')
+                                                            <a href="{{ route('old-marksheet-show-institute-semester', ['enrollmentno' => $oldStu->enrollment_no, 'syllabus_year' => $sem->syllabus_year]) }}"
+                                                               target="_blank"
+                                                               class="btn btn-success shadow-none fze no-radius"
+                                                               data-bs-toggle="tooltip"
+                                                               data-bs-placement="top"
+                                                               title="STATEMENT OF MARKS — {{ $sem->syllabus_year }}">
+                                                                <i class="bi bi-file-text me-1"></i> View Result — {{ $sem->syllabus_year }}
+                                                            </a>
+                                                            @else
+                                                            <span class="btn btn-outline-secondary shadow-none fze no-radius disabled" data-bs-toggle="tooltip" title="Not available">
+                                                                <i class="bi bi-lock me-1"></i> {{ $sem->syllabus_year }}
+                                                            </span>
+                                                            @endif
+                                                        @endforeach
+                                                        </div>
+                                                    @else
+                                                        <span class="text-muted fze">No marksheets yet</span>
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                            @empty
+                                            <tr>
+                                                <td colspan="5" class="text-center text-muted fze py-4">No approved old students found.</td>
+                                            </tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
 
@@ -5773,6 +5936,10 @@
 
         <x-institute-student-view-modal />
         <x-institute-student-edit-modal :allDepartments="$allDepartments" :allSessions="$allSessions" />
+        <x-institute-old-student-view-modal />
+        <x-institute-old-student-edit-modal :oldDepartments="$oldDepartments" :oldSessions="$oldSessions" />
+        <x-institute-226-student-view-modal />
+        <x-institute-226-student-edit-modal :old-departments-226="$oldDepartments226" :old-sessions-226="$oldSessions226" />
 
 
 
@@ -5986,16 +6153,61 @@
 
     <style>
 
-
-
         .nav .active {
-
-
-
             background-color: #FFCBC8 !important;
+            color: #7a0202 !important;
+        }
 
+        /* Sidebar pills — theme colors, no Bootstrap blue */
+        #v-pills-tab.nav-pills .nav-link {
+            color: #7a0202;
+            background-color: transparent !important;
+            border-radius: 6px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        #v-pills-tab.nav-pills .nav-link:hover {
+            background-color: #FFF9F9 !important;
+            color: #7a0202 !important;
+        }
+        #v-pills-tab.nav-pills .nav-link.active {
+            background-color: #ffcbc8 !important;
+            color: #7a0202 !important;
+        }
 
-
+        .sidebar-group-header {
+            color: #7a0202 !important;
+            letter-spacing: 0.04em;
+            font-size: 0.78rem;
+            border-bottom: 1px solid #f0c9c7 !important;
+            padding-bottom: 6px !important;
+            margin-bottom: 4px !important;
+            border-radius: 0 !important;
+            transition: color 0.2s ease;
+        }
+        .sidebar-group-header:hover {
+            color: #a51212 !important;
+        }
+        .sidebar-group-header .group-chevron {
+            transition: transform 0.25s ease;
+            font-size: 0.7rem;
+        }
+        .sidebar-group-header[aria-expanded="false"] .group-chevron {
+            transform: rotate(-90deg);
+        }
+        .sidebar-group .collapse.show {
+            transition: all 0.2s ease;
+        }
+        /* Gap between each submenu item inside a group */
+        .sidebar-group .collapse .nav-link {
+            margin-bottom: 4px;
+        }
+        .sidebar-group .collapse .nav-link:last-child {
+            margin-bottom: 0;
+        }
+        /* More air between the groups */
+        .sidebar-group {
+            margin-top: 1.25rem !important;
         }
 
 
@@ -6025,6 +6237,18 @@
 
 
         .nav-pills[data-expired="true"] .nav-link:not(#v-pills-dashboard-tab):not(#v-pills-wallet-tab):not(#v-pills-renewal-tab) {
+
+
+
+            display: none !important;
+
+
+
+        }
+
+
+
+        .nav-pills[data-expired="true"] .sidebar-group {
 
 
 

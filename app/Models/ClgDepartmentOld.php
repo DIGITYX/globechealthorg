@@ -9,7 +9,11 @@ class ClgDepartmentOld extends Model
     protected $table = "clg_department_old";
 
     protected $fillable = [
-        'department', 'status', 'deleted',
+        'department', 'department_content', 'status', 'is_visible', 'deleted',
+    ];
+
+    protected $casts = [
+        'is_visible' => 'boolean',
     ];
 
     public $timestamps = true;

@@ -2,16 +2,18 @@
 
 namespace App\Console\Commands;
 
-use App\Models\ClgCertificate;
 use App\Models\ClgAdmissionOld;
+use App\Models\ClgCertificate;
+use App\Models\ClgOnlineVerification;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use ZipArchive;
 
 class ImportClgCertificateImages extends Command
 {
-    protected $signature = 'clg:import-student-images {zip? : Path to the student.zip file (defaults to student.zip in project root)}';
-    protected $description = 'Extract profile images from student.zip to storage/app/public/old_student/ for clg_certificate & clg_admission_old tables';
+    protected $signature = 'clg:import-student-images {zip? : Path to the student.zip file (defaults to student.zip in project root)} {--fresh : Clear old_student/ and old_student_new/ before extracting}';
+    protected $description = 'Extract profile images + student files (images, docs, PDFs) from student.zip into old_student/ for clg_certificate, clg_online_verification & clg_admission_old tables';
 
     private array $zipFiles = [];
 
@@ -47,21 +49,35 @@ class ImportClgCertificateImages extends Command
 
         $this->line("Total files in zip: " . count($this->zipFiles));
 
-        // ── Target directory: storage/app/public/old_student/ ──
+        // ── Target directory: public disk root / old_student/ ──
         $targetDir = Storage::disk('public')->path('old_student');
         if (!is_dir($targetDir)) {
             mkdir($targetDir, 0755, true);
         }
         $this->line("Target directory: {$targetDir}");
 
+        // ── Optional: remove all existing student files before rebuilding ──
+        if ($this->option('fresh')) {
+            $this->wipeDirectory($targetDir, 'old_student');
+            $newTargetDir = Storage::disk('public')->path('old_student_new');
+            $this->wipeDirectory($newTargetDir, 'old_student_new');
+        }
+
         $totalMatched = 0;
 
-        // ── Process clg_certificate table ──
+        // ── Process clg_certificate table (profile_image) ──
         $certImages = ClgCertificate::whereNotNull('profile_image')
             ->where('profile_image', '!=', '')
             ->pluck('profile_image')
             ->toArray();
         $totalMatched += $this->extractFromZip($zip, $targetDir, 'clg_certificate (profile_image)', $certImages);
+
+        // ── Process clg_online_verification table (profile) — image path taken from here ──
+        $verificationProfiles = ClgOnlineVerification::whereNotNull('profile')
+            ->where('profile', '!=', '')
+            ->pluck('profile')
+            ->toArray();
+        $totalMatched += $this->extractFromZip($zip, $targetDir, 'clg_online_verification (profile)', $verificationProfiles);
 
         // ── Process clg_admission_old table (profile field) ──
         $admissionProfileImages = ClgAdmissionOld::whereNotNull('profile')
@@ -77,7 +93,16 @@ class ImportClgCertificateImages extends Command
             ->toArray();
         $totalMatched += $this->extractFromZip($zip, $targetDir, 'clg_admission_old (profile_image)', $admissionProfileImgCol);
 
-        // ── Also sync to public/storage/old_student/ for Windows/XAMPP ──
+        // ── Process clg_marksheet table (profile_image — old-view marksheet photos) ──
+        $marksheetProfileImages = DB::table('clg_marksheet')
+            ->whereNotNull('profile_image')
+            ->where('profile_image', '!=', '')
+            ->pluck('profile_image')
+            ->unique()
+            ->toArray();
+        $totalMatched += $this->extractFromZip($zip, $targetDir, 'clg_marksheet (profile_image)', $marksheetProfileImages);
+
+        // ── Also sync to public/storage/old_student/ (Windows/XAMPP: public disk root) ──
         $publicStorage = public_path('storage/old_student');
         if (!is_dir($publicStorage)) {
             mkdir($publicStorage, 0755, true);
@@ -133,15 +158,19 @@ class ImportClgCertificateImages extends Command
 
         $zip->close();
         $this->newLine();
-        $this->info("Total profile images extracted: {$totalMatched}");
+        $this->info("Total student files extracted: {$totalMatched}");
         $this->info('Done!');
 
         return Command::SUCCESS;
     }
 
+    /**
+     * Copies every referenced file from the zip (any extension — images, docs,
+     * PDFs, etc.) into the target folder.
+     */
     private function extractFromZip(ZipArchive $zip, string $targetDir, string $label, array $filenames): int
     {
-        $this->line("\n--- {$label} (" . count($filenames) . " records with images) ---");
+        $this->line("\n--- {$label} (" . count($filenames) . " records with files) ---");
         $matched = 0;
         $notFound = [];
 
@@ -167,5 +196,25 @@ class ImportClgCertificateImages extends Command
         }
 
         return $matched;
+    }
+
+    /**
+     * Removes all files inside a folder (used by --fresh to rebuild old_student/).
+     */
+    private function wipeDirectory(string $dir, string $label): void
+    {
+        if (!is_dir($dir)) {
+            $this->line("  (folder {$label}/ not present — nothing to clear)");
+            return;
+        }
+        $files = glob($dir . '/*');
+        $removed = 0;
+        foreach ($files as $file) {
+            if (is_file($file)) {
+                unlink($file);
+                $removed++;
+            }
+        }
+        $this->line("  Cleared {$removed} existing files from {$label}/");
     }
 }

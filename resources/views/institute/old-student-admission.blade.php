@@ -85,8 +85,8 @@
                         <div class="col-md-6 pe-1 mb-2">
                             <select id="old-course-department" name="old-course-department" class="form-select shadow-none main-font fze">
                                 <option value="" class="main-font fze text-capitalize">Choose Department</option>
-                                @forelse($allDepartments as $department)
-                                <option value="{{ $department->academic_department_name }}" class="text-capitalize main-font fze">{{ $department->academic_department_name }}</option>
+                                @forelse($oldDepartments as $department)
+                                <option value="{{ $department->department }}" class="text-capitalize main-font fze">{{ $department->department }}</option>
                                 @empty
                                 <option value="" class="text-capitalize main-font fze">no department found</option>
                                 @endforelse
@@ -100,25 +100,31 @@
                         <div class="col-md-6 pe-1 mb-2">
                             <select id="old-session" name="old-session" class="form-select shadow-none main-font fze">
                                 <option value="" class="main-font fze text-capitalize">Choose Session</option>
-
-                                @php
-                                $currentYear = \Carbon\Carbon::now()->year - 4;
-                                $years = [];
-
-                                for ($year = 2014; $year <= $currentYear; $year++) {
-                                    $years[]=$year;
-                                    }
-                                    @endphp
-
-                                    @foreach($years as $year)
-                                    <option value="{{ $year }}" class="main-font fze text-capitalize">{{ $year }}</option>
-                                    @endforeach
+                                @forelse($oldSessions as $session)
+                                <option value="{{ $session->session_name }}" class="main-font fze text-capitalize">{{ $session->session_name }}</option>
+                                @empty
+                                <option value="" class="main-font fze text-capitalize">no session found</option>
+                                @endforelse
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-2 ps-1">
+                            <select id="old-year" name="year" class="form-select shadow-none main-font fze">
+                                <option value="" class="main-font fze text-capitalize">Choose Year</option>
                             </select>
                         </div>
                         <div class="col-md-6 mb-2 ps-1">
                             <select id="old-months" name="old-months" class="form-select shadow-none main-font fze">
                                 <option value="" class="main-font fze text-capitalize">Choose Months</option>
                             </select>
+                        </div>
+                        <div class="col-md-12 mb-2">
+                            <div id="old-fee-preview" class="mt-1" style="display:none;">
+                                <div class="alert mb-0 py-2 px-3 fze main-font" id="old-fee-preview-alert" role="alert">
+                                    <i class="bi bi-currency-rupee me-1"></i>
+                                    <strong>Course Fee: </strong>
+                                    <span id="old-fee-preview-amount"></span>
+                                </div>
+                            </div>
                         </div>
                         <div class="col-md-6 pe-1 mb-2">
                             <select id="old-nationality" name="old-nationality" class="form-select shadow-none main-font fze">
@@ -165,7 +171,7 @@
                                     <input type="text" class="form-control shadow-none fze main-font" placeholder="District" aria-label="District" id="old-district" name="old-district">
                                 </div>
                                 <div class="col-md-6 pe-1 mt-2">
-                                    <input type="text" class="form-control shadow-none fze main-font" placeholder="Pin" aria-label="Zip" id="old-zip" name="old-zip">
+                                    <input type="text" maxlength="6" class="form-control shadow-none fze main-font" placeholder="Pin" aria-label="Zip" id="old-zip" name="old-zip">
                                 </div>
                                 <div class="col-md-6 pe-1 mt-2">
                                     <select id="old-state" name="old-state" class="form-select shadow-none main-font fze">
@@ -306,54 +312,6 @@
                                             <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none" id="old-class-professionalsupporteddocument" name="old-class-professionalsupporteddocument">
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-3 row">
-                        <h3 class="text-uppercase fze main-font fw-semibold mb-3 text-decoration-underline">payment details<i class="bi bi-chevron-double-right me-2"></i></h3>
-                        <div class="col-md-12">
-                            <div class="card bg-transparent w-100">
-                                <div class="card-body d-flex justify-content-between align-items-center">
-                                    <p class="text-capitalize fze main-font">payment status</p>
-                                    <div class="d-flex justify-content-end align-items-center">
-                                        <button type="button" class="btn btn-success old-applicant-payment-done text-capitalize fze px-2 me-2 border-0 shadow-none">done</button>
-                                        <a href="javascript:void(0)" class="btn btn-warning text-capitalize fze px-2">pending</a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card old-applicant-payment-mode border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
-                                <div class="card-body">
-                                    <div class="row align-items-center">
-                                        <div class="col-md-6 pe-1">
-                                            <p class="text-capitalize fze main-font">payment mode</p>
-                                        </div>
-                                        <div class="col-md-6 ps-1">
-                                            <div class="float-end">
-                                                <button type="button" class="btn btn-info text-capitalize shadow-none border-0 fze me-2 old-applicant-payment-mode-online-form">online</button>
-                                                <button type="button" class="btn btn-primary shadow-none text-capitalize border-0 fze old-applicant-payment-mode-offline-form">offline</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card old-applicant-payment-mode-online border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
-                                <div class="card-body">
-                                    <div class="mb-3">
-                                        <label for="applicant-transaction-id" class="form-label text-capitalize fze main-font">transaction id</label>
-                                        <input type="text" class="form-control shadow-none" id="applicant-transaction-id" name="applicant-transaction-id">
-                                    </div>
-                                    <div>
-                                        <label for="applicant-transaction-supported-document" class="form-label text-capitalize fze main-font">supported document</label>
-                                        <input type="file" accept=".pdf" class="form-control" id="applicant-transaction-supported-document" name="applicant-transaction-supported-document">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card old-applicant-payment-mode-offline border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
-                                <div class="card-body">
-                                    <div class="applicant-payment-offline-show-result"></div>
-                                    <label for="applicant-transaction-supported-document-offline" class="form-label text-capitalize fze main-font">supported document</label>
-                                    <input type="file" accept=".pdf" class="form-control" id="applicant-transaction-supported-document-offline" name="applicant-transaction-supported-document-offline">
                                 </div>
                             </div>
                         </div>

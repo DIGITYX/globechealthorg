@@ -4,7 +4,7 @@
             <div class="card">
                 <div class="card-body py-1">
                     @php
-                    $subjectcode = $course->academic_course_short_name;
+                    $subjectcode = $course->academic_course_short_name ?? '';
                     $totalTheoryMarks = 0;
                     $totalPracticalMarks = 0;
                     $totalTheoryMax = 0;

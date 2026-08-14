@@ -618,13 +618,7 @@
                                 <option value="inactive">Inactive</option>
                             </select>
                         </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label fze main-font text-capitalize">student type</label>
-                            <select class="form-select shadow-none fze main-font" id="edit-session-student-type" name="edit-session-student-type" required>
-                                <option value="new_student">New Student</option>
-                                <option value="old_student">Old Student</option>
-                            </select>
-                        </div>
+
                         <div class="col-md-6 mb-3">
                             <label class="form-label fze main-font text-capitalize">start date</label>
                             <input type="text" class="form-control shadow-none fze main-font datepicker" id="edit-session-start-date" name="edit-session-start-date" placeholder="dd/mm/yyyy" required>

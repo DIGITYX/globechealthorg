@@ -2092,15 +2092,16 @@
                     }).join('') :
                     '<p>No content found.</p>';
 
-                $('#notices-content-view-data-table tbody').html(content);
-
-                // Paginate the notices table to 10 rows per page (DataTables).
-                // Destroy + re-init so every re-fetch (after add/update/delete)
-                // stays paginated instead of showing all rows again.
+                // Destroy any existing DataTable FIRST. DataTables' destroy() restores
+                // the tbody to the rows it cached when initialised, so destroying AFTER
+                // inserting the new rows would wipe them — leaving the table stale after
+                // an update/add/delete (the reported bug). Order: destroy → insert fresh
+                // rows → re-init.
                 const $noticesTable = $('#notices-content-view-data-table');
                 if ($.fn.DataTable.isDataTable($noticesTable[0])) {
                     $noticesTable.DataTable().destroy();
                 }
+                $('#notices-content-view-data-table tbody').html(content);
                 if (response.length) {
                     $noticesTable.DataTable({ pageLength: 10, ordering: false, lengthChange: false, searching: false });
                 }

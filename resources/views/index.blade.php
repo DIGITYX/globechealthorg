@@ -229,7 +229,12 @@
            seconds before looping (the "notices vanish" bug). The track holds two
            identical copies of the notices and animates to translateY(-50%), so a
            copy is always on screen — no empty gap. */
-        .notice-scroll-viewport { overflow: hidden; position: relative; }
+        /* Make the notice card-body a flex column so the viewport fills the card's
+           fixed 50vh height (height:100% doesn't resolve against a flex-sized parent,
+           which left the viewport as tall as its content — so it never clipped or
+           scrolled). flex + min-height:0 clamps it correctly. */
+        .notice-card-body { display: flex; flex-direction: column; min-height: 0; }
+        .notice-scroll-viewport { flex: 1 1 auto; min-height: 0; overflow: hidden; position: relative; }
         .notice-scroll-track.is-animated { animation: noticeScrollUp linear infinite; }
         .notice-scroll-viewport:hover .notice-scroll-track.is-animated { animation-play-state: paused; }
         @keyframes noticeScrollUp {
@@ -345,12 +350,13 @@
                         </div>
                     </div>
                     <div class="card border-0 shadow-sm rounded-2 overflow-hidden" style="height: 50vh !important; background-color: #fbd13a;">
-                        {{-- min-height: 0 lets the card-body shrink to the card's 50vh,
-                             so the viewport's h-100 clips the notices and the ticker
-                             actually overflows (otherwise the box grows to fit every
-                             notice and nothing ever scrolls). --}}
-                        <div class="card-body" style="min-height: 0;">
-                            <div class="notice-scroll-viewport h-100 w-100">
+                        {{-- notice-card-body is a flex column (see extracss) so the
+                             viewport fills the card's fixed 50vh via flex:1 and clips
+                             the notices — height:100% won't resolve against a
+                             flex-sized parent, which let the box grow to fit every
+                             notice so it never scrolled. --}}
+                        <div class="card-body notice-card-body">
+                            <div class="notice-scroll-viewport w-100">
                                 <div class="notice-body notice-scroll-track"></div>
                             </div>
                         </div>

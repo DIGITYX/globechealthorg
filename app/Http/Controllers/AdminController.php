@@ -3989,7 +3989,8 @@ class AdminController extends Controller
 
         $sign = AddSign::first();
 
-        return view('admindashboard.clg-marksheet', compact(
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document', compact(
             'marksheets', 'details', 'studentData', 'semSem', 'centreCode',
             'serialNo', 'subjectCodes', 'examInfo', 'issueDate', 'barcodeImg',
             'yearData', 'totalFull', 'totalObtained', 'overallGrade',
@@ -4021,7 +4022,8 @@ class AdminController extends Controller
 
         $sign = AddSign::first();
 
-        return view("admindashboard.rahsc-certificate", compact("studentData", "sign"));
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view("admindashboard.dummy-document", compact("studentData", "sign"));
     }
 
     /**
@@ -4907,7 +4909,8 @@ class AdminController extends Controller
                 $enrollmentno,
             )->first();
         }
-        return view("admindashboard.idCard", compact("StudentDetails"));
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view("admindashboard.dummy-document", compact("StudentDetails"));
     }
 
     public function MarksheetEntry(Request $request)
@@ -5971,8 +5974,9 @@ class AdminController extends Controller
             'dob' => $student->old_dob ?? '',
         ];
 
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
         return view(
-            "admindashboard.old-certificate",
+            "admindashboard.dummy-document",
             compact("studentData", "sign"),
         );
     }
@@ -8198,7 +8202,8 @@ class AdminController extends Controller
     {
         $sign = AddSign::first();
 
-        return view('admindashboard.old-marksheet-back', compact('sign'));
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document', compact('sign'));
     }
 
     /**
@@ -8207,7 +8212,8 @@ class AdminController extends Controller
      */
     public function View226MarksheetBack()
     {
-        return view('admindashboard.226-marksheet-back');
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document');
     }
 
     /**
@@ -8323,8 +8329,9 @@ class AdminController extends Controller
             $qrImg = null;
         }
 
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
         return view(
-            "admindashboard.226-institute-certificate",
+            "admindashboard.dummy-document",
             compact("student", "sign", "serialNo", "barcodeValue", "certificateNo", "dates", "duration", "examMonthYear", "barcodeImg", "qrImg"),
         );
     }
@@ -9190,7 +9197,8 @@ class AdminController extends Controller
             'profile_image' => $student?->old_profile_img ?? '',
         ];
 
-        return view('admindashboard.old-marksheet-front', compact(
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document', compact(
             'marks', 'semSem', 'sign', 'syllabusYear', 'studentData',
             'centreCode', 'serialNo', 'barcodeNo', 'barcodeImg', 'subjectCodes',
             'examInfo', 'issueDate', 'yearData', 'totalFull', 'totalObtained',
@@ -9894,7 +9902,8 @@ class AdminController extends Controller
         $fatherName = $student->old_fathername ?? '';
         $courseName = $student->old_course ?? ($firstMark->course_name ?? '');
 
-        return view('admindashboard.226-marksheet-front', compact(
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document', compact(
             'marks', 'semSem', 'sign', 'syllabusYear', 'instituteName', 'student',
             'serialNo', 'barcodeNo', 'barcodeImg', 'subjectCodes',
             'examHeld', 'year', 'issueDate', 'courseDuration',
@@ -10908,7 +10917,8 @@ class AdminController extends Controller
         // PNG (raster) QR so it survives html2canvas export to image (SVG-in-<img> does not).
         $data['id_card_qr'] = $documentService->qrImagePng($idCardDocument);
 
-        return view('idcard.student-id-card', $data);
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document', $data);
     }
 
     /**
@@ -10944,7 +10954,8 @@ class AdminController extends Controller
             'qr_code_base64' => $qrCodeBase64,
         ];
 
-        return view('idcard.institute-id-card', $data);
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document', $data);
     }
 
     /**
@@ -10972,7 +10983,8 @@ class AdminController extends Controller
             ->latest('id')
             ->first() ?? AddSign::first();
 
-        return view('idcard.student-226-id-card', [
+        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
+        return view('admindashboard.dummy-document', [
             'student'             => $student,
             'institute'           => $institute,
             'institute_name'      => $institute->institute_name ?? ($student->old_centre ?: 'Institute'),

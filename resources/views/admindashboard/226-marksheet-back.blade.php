@@ -70,7 +70,7 @@
         p {
             text-align: justify;
             color: #8B0000;
-            font-size: 13px;
+            font-size: 16px;
             line-height: 1.4;
             margin-bottom: 10px;
         }

@@ -369,6 +369,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/student-22-26/resolve-fee", "Resolve226FeeAdmin")->name("admin-student-226-resolve-fee");
         Route::get("admin/student-22-26/batch-months", "Fetch226BatchMonthsAdmin")->name("admin-student-226-batch-months");
         Route::get("admin/student-22-26-apps", "Fetch226StudentInstituteApps")->name("admin-student-226-apps");
+        Route::get("admin/students-multiple-courses", "FetchStudentsMultipleCourses")->name("admin-students-multiple-courses");
         Route::post("admin/student-22-26-admission/approve", "Approve226StudentAdmission")->name("admin-student-226-admission-approve");
         Route::post("admin/student-22-26-admission/reject", "Reject226StudentAdmission")->name("admin-student-226-admission-reject");
         Route::get("admin/student-22-26-details/{id}", "Get226StudentDetailsAdmin")->name("admin-student-226-details");

@@ -100,24 +100,27 @@
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             academics
                         </a>
-                        <x-Navmenu :menuitems="[
-                            ['linkName' => 'programs & courses', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'govt. approved courses', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'NIOS courses', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'MAKAUT Courses', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'skill development courses', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'university courses', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'NSDC courses', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'admission process', 'linkAddress' => route('online-application')],
-                            ['linkName' => 'Internationalization Strategy', 'linkAddress' => route('online-application')],
-                            ['linkName' => 'faculty & mentors', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Global Connect ', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'internships & practical training', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Research & Innovation ', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'Student Resources  ', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'certifications & examinations', 'linkAddress' => 'javascript:void(0)'],
-                            ['linkName' => 'alumni network', 'linkAddress' => 'javascript:void(0)'],
-                        ]" />
+                        <x-Navmenu :menuitems="array_merge(
+                            [
+                                ['linkName' => 'programs & courses', 'linkAddress' => 'javascript:void(0)'],
+                            ],
+                            $academicDepartments->map(fn($dept) => [
+                                'linkName' => $dept->academic_department_name,
+                                'linkAddress' => route('all-courses'),
+                            ])->values()->all(),
+                            [
+                                ['linkName' => 'NSDC courses', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'admission process', 'linkAddress' => route('online-application')],
+                                ['linkName' => 'Internationalization Strategy', 'linkAddress' => route('online-application')],
+                                ['linkName' => 'faculty & mentors', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'Global Connect ', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'internships & practical training', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'Research & Innovation ', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'Student Resources  ', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'certifications & examinations', 'linkAddress' => 'javascript:void(0)'],
+                                ['linkName' => 'alumni network', 'linkAddress' => 'javascript:void(0)'],
+                            ]
+                        )" />
                     </li>
                     <li class="nav-item _customdropdown">
                         <a class="nav-link main-font font-500 text-capitalize fze" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">

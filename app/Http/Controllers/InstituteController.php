@@ -692,7 +692,7 @@ class InstituteController extends Controller
             'old_class_professionalmarksobtained' => $request['s226-class-professionalmarksobtained'],
             'bar_code' => rand(1000000000, 9999999999),
             'serial_no' => 'R50' . rand(100, 999),
-            'application_no' => rand(1000000000, 9999999999),
+            'application_no' => $this->uniqueApplicationNo(),
             'password' => $this->generateStrongPassword(8),
             'enrollment_no' => $this->student226EnrollmentNumber($request['s226-session'] ?? null),
             'old_class_twschoolinstitution' => $request['s226-class-twschoolinstitution'],
@@ -1564,7 +1564,7 @@ class InstituteController extends Controller
         }
 
         $matchData = [
-            'application_no' => rand(1000000000, 9999999999),
+            'application_no' => $this->uniqueApplicationNo(),
             'applicant_first_name' => $getData['applicant-first-name'],
             'applicant_last_name' => $getData['applicant-last-name'],
             'applicant_father_name' => $getData['applicant-father-name'],
@@ -1870,6 +1870,26 @@ class InstituteController extends Controller
         $results      = $request->input('result', []);
         $grades       = $request->input('grade', []);
         $gradePoints  = $request->input('grade_point', []);
+
+        // Max-marks validation: marks must not exceed the subject's max (NA components skipped)
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            $tMaxRaw = $theoryMax[$idx] ?? null;
+            $pMaxRaw = $practicalMax[$idx] ?? null;
+            $tMarksRaw = $theoryMarks[$idx] ?? null;
+            $pMarksRaw = $practicalMks[$idx] ?? null;
+            $tMax = (is_numeric($tMaxRaw) && $tMaxRaw > 0) ? (float) $tMaxRaw : null;
+            $pMax = (is_numeric($pMaxRaw) && $pMaxRaw > 0) ? (float) $pMaxRaw : null;
+            $tMarks = is_numeric($tMarksRaw) ? (float) $tMarksRaw : null;
+            $pMarks = is_numeric($pMarksRaw) ? (float) $pMarksRaw : null;
+            if ($tMax !== null && $tMarks !== null && $tMarks > $tMax) {
+                return response()->json(['status' => 422, 'message' => "Theory marks for '{$subject}' cannot exceed {$tMax}."], 422);
+            }
+            if ($pMax !== null && $pMarks !== null && $pMarks > $pMax) {
+                return response()->json(['status' => 422, 'message' => "Practical marks for '{$subject}' cannot exceed {$pMax}."], 422);
+            }
+        }
+
         $document = app(StudentDocumentService::class)->issue(
             $enrollmentNo, 'institute', 'marksheet', (string) $syllabusYear, 'MS'
         );
@@ -2393,7 +2413,7 @@ class InstituteController extends Controller
             'old_class_professionalmarksobtained' => $request['old-class-professionalmarksobtained'],
             'bar_code' => rand(1000000000, 9999999999),
             'serial_no' => 'R50' . rand(100, 999),
-            'application_no' => rand(1000000000, 9999999999),
+            'application_no' => $this->uniqueApplicationNo(),
             'password' => $this->generateStrongPassword(8),
             'enrollment_no' => $this->oldStudentEnrollmentNumber($request['old-session'] ?? null),
             'old_class_twschoolinstitution' => $request['old-class-twschoolinstitution'],
@@ -2579,6 +2599,25 @@ class InstituteController extends Controller
         $grades       = $request->input('grade', []);
         $gradePoints  = $request->input('grade_point', []);
 
+        // Max-marks validation: marks must not exceed the subject's max (NA components skipped)
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            $tMaxRaw = $theoryMax[$idx] ?? null;
+            $pMaxRaw = $practicalMax[$idx] ?? null;
+            $tMarksRaw = $theoryMarks[$idx] ?? null;
+            $pMarksRaw = $practicalMks[$idx] ?? null;
+            $tMax = (is_numeric($tMaxRaw) && $tMaxRaw > 0) ? (float) $tMaxRaw : null;
+            $pMax = (is_numeric($pMaxRaw) && $pMaxRaw > 0) ? (float) $pMaxRaw : null;
+            $tMarks = is_numeric($tMarksRaw) ? (float) $tMarksRaw : null;
+            $pMarks = is_numeric($pMarksRaw) ? (float) $pMarksRaw : null;
+            if ($tMax !== null && $tMarks !== null && $tMarks > $tMax) {
+                return response()->json(['status' => 422, 'message' => "Theory marks for '{$subject}' cannot exceed {$tMax}."], 422);
+            }
+            if ($pMax !== null && $pMarks !== null && $pMarks > $pMax) {
+                return response()->json(['status' => 422, 'message' => "Practical marks for '{$subject}' cannot exceed {$pMax}."], 422);
+            }
+        }
+
         // One serial + one barcode per semester marksheet, shared by every subject row
         // (same behaviour as the modern flow). Generated/kept stable per student.
         [$serialNo, $barCode] = app(OldMarksheetNumberService::class)->resolve($enrollmentNo, $syllabusYear);
@@ -2750,6 +2789,25 @@ class InstituteController extends Controller
         $results      = $request->input('result', []);
         $grades       = $request->input('grade', []);
         $gradePoints  = $request->input('grade_point', []);
+
+        // Max-marks validation: marks must not exceed the subject's max (NA components skipped)
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            $tMaxRaw = $theoryMax[$idx] ?? null;
+            $pMaxRaw = $practicalMax[$idx] ?? null;
+            $tMarksRaw = $theoryMarks[$idx] ?? null;
+            $pMarksRaw = $practicalMks[$idx] ?? null;
+            $tMax = (is_numeric($tMaxRaw) && $tMaxRaw > 0) ? (float) $tMaxRaw : null;
+            $pMax = (is_numeric($pMaxRaw) && $pMaxRaw > 0) ? (float) $pMaxRaw : null;
+            $tMarks = is_numeric($tMarksRaw) ? (float) $tMarksRaw : null;
+            $pMarks = is_numeric($pMarksRaw) ? (float) $pMarksRaw : null;
+            if ($tMax !== null && $tMarks !== null && $tMarks > $tMax) {
+                return response()->json(['status' => 422, 'message' => "Theory marks for '{$subject}' cannot exceed {$tMax}."], 422);
+            }
+            if ($pMax !== null && $pMarks !== null && $pMarks > $pMax) {
+                return response()->json(['status' => 422, 'message' => "Practical marks for '{$subject}' cannot exceed {$pMax}."], 422);
+            }
+        }
 
         // One serial + one barcode per semester marksheet, shared by every subject row
         [$serialNo, $barCode] = app(OldMarksheetNumberService226::class)->resolve($enrollmentNo, $syllabusYear);

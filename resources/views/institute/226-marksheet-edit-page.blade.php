@@ -66,7 +66,9 @@
                     $isSubmitted = $statusCode === 'submitted';
                     $isRejected = $statusCode === 'rejected';
                     $canEdit = !$isApproved && !$isSubmitted;
-                    $canSubmit = $statusCode === 'saved';
+                    // Always show "Send for Approval" when the semester is editable —
+                    // clicking it auto-saves the current form data first, then submits.
+                    $canSubmit = $canEdit;
                 @endphp
                 <div class="card border-0 shadow-sm mb-4 semester-card" data-semester="{{ $semester }}">
                     <div class="card-header d-flex justify-content-between align-items-center flex-wrap py-3"
@@ -109,14 +111,14 @@
                                 @endphp
                                 <tr>
                                     <td><input type="text" class="form-control shadow-none text-capitalize fze main-font text-center subject-name" value="{{ $subject->subject }}" readonly></td>
-                                    <td><input type="number" class="form-control shadow-none fze main-font text-center theory-max" value="{{ $subject->theory_maximum_marks }}" readonly></td>
-                                    <td><input type="number" class="form-control shadow-none fze main-font text-center practical-max" value="{{ $subject->practical_maximum_marks }}" readonly></td>
-                                    <td><input type="number" class="form-control shadow-none fze main-font text-center theory-marks" value="{{ $existingMark->theory_marks ?? '' }}" {{ $canEdit ? '' : 'readonly' }}></td>
-                                    <td><input type="number" class="form-control shadow-none fze main-font text-center practical-marks" value="{{ $existingMark->practical_marks ?? '' }}" {{ $canEdit ? '' : 'readonly' }}></td>
-                                    <td><input type="number" class="form-control shadow-none fze main-font text-center total-marks" value="{{ $existingMark->total_marks ?? '' }}" readonly></td>
+                                    <td><input type="text" class="form-control shadow-none fze main-font text-center theory-max" value="{{ $subject->theory_maximum_marks }}" readonly></td>
+                                    <td><input type="text" class="form-control shadow-none fze main-font text-center practical-max" value="{{ $subject->practical_maximum_marks }}" readonly></td>
+                                    <td><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" class="form-control shadow-none fze main-font text-center theory-marks" value="{{ $existingMark->theory_marks ?? '' }}" {{ $canEdit ? '' : 'readonly' }}></td>
+                                    <td><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" class="form-control shadow-none fze main-font text-center practical-marks" value="{{ $existingMark->practical_marks ?? '' }}" {{ $canEdit ? '' : 'readonly' }}></td>
+                                    <td><input type="text" class="form-control shadow-none fze main-font text-center total-marks" value="{{ $existingMark->total_marks ?? '' }}" readonly></td>
                                     <td><input type="text" class="form-control shadow-none fze main-font text-center result-field" value="{{ $existingMark->result ?? '' }}" readonly></td>
                                     <td><input type="text" class="form-control shadow-none fze main-font text-center grade-field" value="{{ $existingMark->grade ?? '' }}" readonly></td>
-                                    <td><input type="number" class="form-control shadow-none fze main-font text-center grade-point-field" value="{{ $existingMark->grade_point ?? '' }}" readonly></td>
+                                    <td><input type="text" class="form-control shadow-none fze main-font text-center grade-point-field" value="{{ $existingMark->grade_point ?? '' }}" readonly></td>
                                 </tr>
                                 @endforeach
                             </tbody>
@@ -166,32 +168,81 @@
         try { localStorage.setItem('instMarksUpdated', String(Date.now())); } catch (e) {}
     }
     $(document).ready(function() {
-        // Auto-calculate grade/result on marks input
-        $(document).on('input', '.theory-marks, .practical-marks', function() {
-            var row = $(this).closest('tr');
-            var theory = parseFloat(row.find('.theory-marks').val()) || 0;
-            var practical = parseFloat(row.find('.practical-marks').val()) || 0;
-            var theoryMax = parseFloat(row.find('.theory-max').val()) || 0;
-            var practicalMax = parseFloat(row.find('.practical-max').val()) || 0;
-            var total = theory + practical;
-            var maxTotal = theoryMax + practicalMax;
+        // Marksheet validation — text fields, NA handling, max-cap and back-side
+        // grade/pass logic (50% in BOTH theory and practical separately).
+        function marksRowCalc(row) {
+            var tMaxRaw = row.find('.theory-max').val();
+            var pMaxRaw = row.find('.practical-max').val();
+            var tMax = parseFloat(tMaxRaw);
+            var pMax = parseFloat(pMaxRaw);
+            var tNA = tMaxRaw === '' || tMaxRaw == null || isNaN(tMax) || tMax <= 0 || /^(n\/?a|xx|na)$/i.test(String(tMaxRaw).trim());
+            var pNA = pMaxRaw === '' || pMaxRaw == null || isNaN(pMax) || pMax <= 0 || /^(n\/?a|xx|na)$/i.test(String(pMaxRaw).trim());
 
+            // NA component → field is read-only and shows NA
+            if (tNA) {
+                row.find('.theory-marks').val('NA').prop('readonly', true);
+            }
+            if (pNA) {
+                row.find('.practical-marks').val('NA').prop('readonly', true);
+            }
+
+            var tRaw = row.find('.theory-marks').val();
+            var pRaw = row.find('.practical-marks').val();
+            var theory = (tNA || tRaw === '' || tRaw == null || isNaN(parseFloat(tRaw))) ? 0 : parseFloat(tRaw);
+            var practical = (pNA || pRaw === '' || pRaw == null || isNaN(parseFloat(pRaw))) ? 0 : parseFloat(pRaw);
+
+            // Max-cap validation
+            var errMsg = '';
+            if (!tNA && theory > tMax) errMsg = 'Theory marks cannot exceed ' + tMax;
+            else if (!pNA && practical > pMax) errMsg = 'Practical marks cannot exceed ' + pMax;
+
+            if (errMsg) {
+                row.find('.result-field').val('Invalid');
+                row.find('.grade-field').val('');
+                row.find('.grade-point-field').val('');
+                row.find('.total-marks').val(theory + practical);
+                row.find('.theory-marks, .practical-marks').addClass('is-invalid');
+                var err = row.find('.marks-row-error');
+                if (!err.length) { err = $('<small class="text-danger d-block fze marks-row-error"></small>'); row.append(err); }
+                err.text(errMsg);
+                return;
+            }
+            row.find('.theory-marks, .practical-marks').removeClass('is-invalid');
+            row.find('.marks-row-error').remove();
+
+            var total = theory + practical;
+            var maxTotal = (tNA ? 0 : tMax) + (pNA ? 0 : pMax);
             row.find('.total-marks').val(total);
 
             if (maxTotal > 0) {
+                // Pass = 50% in theory AND 50% in practical (separately); NA side auto-passes
+                var passT = tNA || (theory >= tMax * 0.5);
+                var passP = pNA || (practical >= pMax * 0.5);
+                var passed = passT && passP;
                 var pct = (total / maxTotal) * 100;
                 var grade, gradePoint, result;
-                if (pct >= 90) { grade = 'A+'; gradePoint = 10; result = 'Pass'; }
-                else if (pct >= 80) { grade = 'A'; gradePoint = 9; result = 'Pass'; }
-                else if (pct >= 70) { grade = 'B+'; gradePoint = 8; result = 'Pass'; }
-                else if (pct >= 60) { grade = 'B'; gradePoint = 7; result = 'Pass'; }
-                else if (pct >= 50) { grade = 'C'; gradePoint = 6; result = 'Pass'; }
-                else { grade = 'F'; gradePoint = 0; result = 'Fail'; }
+                if (pct >= 90) { grade = 'A+'; gradePoint = 10; }
+                else if (pct >= 80) { grade = 'A'; gradePoint = 9; }
+                else if (pct >= 70) { grade = 'B+'; gradePoint = 8; }
+                else if (pct >= 60) { grade = 'B'; gradePoint = 7; }
+                else if (pct >= 50) { grade = 'C'; gradePoint = 6; }
+                else { grade = 'F'; gradePoint = 0; }
+                if (!passed) { grade = 'F'; gradePoint = 0; result = 'Fail'; }
+                else { result = 'Pass'; }
                 row.find('.grade-field').val(grade);
                 row.find('.grade-point-field').val(gradePoint);
                 row.find('.result-field').val(result);
+            } else {
+                row.find('.grade-field').val('');
+                row.find('.grade-point-field').val('');
+                row.find('.result-field').val('');
             }
+        }
+        $(document).on('input', '.theory-marks, .practical-marks', function() {
+            marksRowCalc($(this).closest('tr'));
         });
+        // Re-evaluate every row on load (locks NA fields, restores grades)
+        $('.semester-card tbody tr').each(function() { marksRowCalc($(this)); });
 
         // Helper to get message box for a semester
         function getMsgBox(card, semester) {
@@ -419,32 +470,81 @@
                 var statusBadge = card.find('.semester-status-badge');
                 var statusText = statusBadge.text().trim().toLowerCase();
 
-                // Only submit semesters that are in 'saved' status
-                if (statusText !== 'saved') {
-                    progressBox.html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-hourglass-split me-1"></i> Skipping ' + semester + ' (status: ' + statusText + ')... (' + (index+1) + '/' + total + ')</div>');
+                // Skip semesters already submitted/approved; everything else is
+                // auto-saved from the current form values before submitting.
+                if (statusText === 'approved' || statusText === 'submitted') {
+                    progressBox.html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-hourglass-split me-1"></i> Skipping ' + semester + ' (already ' + statusText + ')... (' + (index+1) + '/' + total + ')</div>');
                     processNext(index + 1);
                     return;
                 }
 
-                progressBox.html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-hourglass-split me-1"></i> Submitting ' + semester + '... (' + (index+1) + '/' + total + ')</div>');
+                progressBox.html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-hourglass-split me-1"></i> Saving & Submitting ' + semester + '... (' + (index+1) + '/' + total + ')</div>');
 
+                // Collect CURRENT form values (unsaved edits included)
+                var rows = card.find('tbody tr');
+                var subjects = [], theoryMarks = [], practicalMarks = [], totalMarks = [];
+                var results = [], grades = [], gradePoints = [], theoryMax = [], practicalMax = [];
+                rows.each(function() {
+                    var r = $(this);
+                    var subj = r.find('.subject-name').val();
+                    if (!subj) return;
+                    subjects.push(subj);
+                    theoryMax.push(r.find('.theory-max').val() || 0);
+                    practicalMax.push(r.find('.practical-max').val() || 0);
+                    theoryMarks.push(r.find('.theory-marks').val() || '');
+                    practicalMarks.push(r.find('.practical-marks').val() || '');
+                    totalMarks.push(r.find('.total-marks').val() || '');
+                    results.push(r.find('.result-field').val() || '');
+                    grades.push(r.find('.grade-field').val() || '');
+                    gradePoints.push(r.find('.grade-point-field').val() || '');
+                });
+
+                // Step 1: save current marks, then submit for approval
                 $.ajax({
-                    url: '{{ route("institute-226-marksheet-semester-submit") }}',
+                    url: '{{ route("institute-226-marksheet-semester-save") }}',
                     method: 'POST',
                     data: {
                         _token: '{{ csrf_token() }}',
                         enrollment_no: $('#enrollment-no').val(),
                         syllabus_year: semester,
+                        student_name: $('#student-name').val(),
+                        father_name: $('#father-name').val(),
+                        course_name: $('#course-name').val(),
+                        subjects: subjects,
+                        theory_max_marks: theoryMax,
+                        practical_max_marks: practicalMax,
+                        theory_marks: theoryMarks,
+                        practical_marks: practicalMarks,
+                        total_marks: totalMarks,
+                        result: results,
+                        grade: grades,
+                        grade_point: gradePoints,
                     },
-                    success: function(res) {
-                        successCount++;
-                        card.find('.semester-status-badge').removeClass('bg-info text-dark bg-secondary bg-danger').addClass('bg-warning text-dark').text('Submitted');
-                        instNotifyMarksUpdated();
-                        processNext(index + 1);
+                    success: function() {
+                        $.ajax({
+                            url: '{{ route("institute-226-marksheet-semester-submit") }}',
+                            method: 'POST',
+                            data: {
+                                _token: '{{ csrf_token() }}',
+                                enrollment_no: $('#enrollment-no').val(),
+                                syllabus_year: semester,
+                            },
+                            success: function(res) {
+                                successCount++;
+                                card.find('.semester-status-badge').removeClass('bg-info text-dark bg-secondary bg-danger').addClass('bg-warning text-dark').text('Submitted');
+                                instNotifyMarksUpdated();
+                                processNext(index + 1);
+                            },
+                            error: function(xhr) {
+                                failCount++;
+                                failReasons.push(semester + ': ' + (xhr.responseJSON?.message || 'Error'));
+                                processNext(index + 1);
+                            }
+                        });
                     },
                     error: function(xhr) {
                         failCount++;
-                        failReasons.push(semester + ': ' + (xhr.responseJSON?.message || 'Error'));
+                        failReasons.push(semester + ': save failed - ' + (xhr.responseJSON?.message || 'Error'));
                         processNext(index + 1);
                     }
                 });
@@ -453,7 +553,8 @@
             processNext(0);
         });
 
-        // Submit single semester for approval
+        // Submit single semester for approval — saves current marks first so any
+        // unsaved edits are persisted before the semester is sent for approval.
         $(document).on('click', '.btn-submit-semester', function() {
             var btn = $(this);
             var semester = btn.data('semester');
@@ -462,17 +563,66 @@
 
             if (!confirm('Submit "' + semester + '" marks for admin approval? This cannot be undone.')) return;
 
-            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Submitting...');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Saving & Submitting...');
 
+            // Collect the CURRENT form values (unsaved edits included)
+            var rows = card.find('tbody tr');
+            var subjects = [];
+            var theoryMarks = [];
+            var practicalMarks = [];
+            var totalMarks = [];
+            var results = [];
+            var grades = [];
+            var gradePoints = [];
+            var theoryMax = [];
+            var practicalMax = [];
+            rows.each(function() {
+                var r = $(this);
+                var subj = r.find('.subject-name').val();
+                if (!subj) return;
+                subjects.push(subj);
+                theoryMax.push(r.find('.theory-max').val() || 0);
+                practicalMax.push(r.find('.practical-max').val() || 0);
+                theoryMarks.push(r.find('.theory-marks').val() || '');
+                practicalMarks.push(r.find('.practical-marks').val() || '');
+                totalMarks.push(r.find('.total-marks').val() || '');
+                results.push(r.find('.result-field').val() || '');
+                grades.push(r.find('.grade-field').val() || '');
+                gradePoints.push(r.find('.grade-point-field').val() || '');
+            });
+
+            // Step 1: save the current marks to the DB
             $.ajax({
-                url: '{{ route("institute-226-marksheet-semester-submit") }}',
+                url: '{{ route("institute-226-marksheet-semester-save") }}',
                 method: 'POST',
                 data: {
                     _token: '{{ csrf_token() }}',
                     enrollment_no: $('#enrollment-no').val(),
                     syllabus_year: semester,
+                    student_name: $('#student-name').val(),
+                    father_name: $('#father-name').val(),
+                    course_name: $('#course-name').val(),
+                    subjects: subjects,
+                    theory_max_marks: theoryMax,
+                    practical_max_marks: practicalMax,
+                    theory_marks: theoryMarks,
+                    practical_marks: practicalMarks,
+                    total_marks: totalMarks,
+                    result: results,
+                    grade: grades,
+                    grade_point: gradePoints,
                 },
-                success: function(res) {
+                success: function() {
+                    // Step 2: send for approval
+                    $.ajax({
+                        url: '{{ route("institute-226-marksheet-semester-submit") }}',
+                        method: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            enrollment_no: $('#enrollment-no').val(),
+                            syllabus_year: semester,
+                        },
+                        success: function(res) {
                     msgBox.html('<div class="alert alert-success alert-dismissible fade show fze py-2 mb-2"><strong>' + res.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
                     card.find('.semester-status-badge').removeClass('bg-info text-dark bg-secondary bg-danger').addClass('bg-warning text-dark').text('Submitted');
                     instNotifyMarksUpdated();
@@ -486,6 +636,14 @@
                 },
                 error: function(xhr) {
                     var msg = 'Error submitting marks.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    msgBox.html('<div class="alert alert-danger alert-dismissible fade show fze py-2 mb-2"><strong>' + msg + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                    btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i> Send for Approval');
+                }
+            });
+                },
+                error: function(xhr) {
+                    var msg = 'Marks could not be saved before submit.';
                     if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
                     msgBox.html('<div class="alert alert-danger alert-dismissible fade show fze py-2 mb-2"><strong>' + msg + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
                     btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i> Send for Approval');

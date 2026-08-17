@@ -91,4 +91,37 @@ abstract class Controller extends \Illuminate\Routing\Controller
 
         return null;
     }
+
+    /**
+     * Generate a globally-unique 10-digit application number across ALL student
+     * tables — new / old / 22-26 in both the institute and admin panels — plus
+     * the website online-applications table. Loops until the number exists in
+     * none of them, so no two forms can ever share the same application number
+     * regardless of session, batch or course.
+     */
+    protected function uniqueApplicationNo(): int
+    {
+        $tables = [
+            [\App\Models\InstituteStudentPersonalDetails::class, 'application_no'],
+            [\App\Models\StudentPersonalDetails::class, 'application_no'],
+            [\App\Models\OldStudentfromInstituteNew::class, 'application_no'],
+            [\App\Models\OldStudentfromNew::class, 'application_no'],
+            [\App\Models\OldStudentfromInstituteNew226::class, 'application_no'],
+            [\App\Models\OldStudentfromNew226::class, 'application_no'],
+            [\App\Models\OnlineApplication::class, 'online_applicant_applicstion_no'],
+        ];
+
+        do {
+            $no = random_int(1000000000, 9999999999);
+            $exists = false;
+            foreach ($tables as [$model, $col]) {
+                if ($model::where($col, $no)->exists()) {
+                    $exists = true;
+                    break;
+                }
+            }
+        } while ($exists);
+
+        return $no;
+    }
 }

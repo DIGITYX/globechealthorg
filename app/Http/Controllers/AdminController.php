@@ -1855,7 +1855,7 @@ class AdminController extends Controller
         }
 
         $matchData = [
-            "application_no" => rand(1000000000, 9999999999),
+            "application_no" => $this->uniqueApplicationNo(),
             "applicant_enrollment_no" => "G" . rand(100000000, 999999999),
             "applicant_first_name" => $getData["applicant-first-name"],
             "applicant_last_name" => $getData["applicant-last-name"],
@@ -4003,8 +4003,7 @@ class AdminController extends Controller
 
         $sign = AddSign::first();
 
-        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
-        return view('admindashboard.dummy-document', compact(
+        return view('admindashboard.clg-marksheet', compact(
             'marksheets', 'details', 'studentData', 'semSem', 'centreCode',
             'serialNo', 'subjectCodes', 'examInfo', 'issueDate', 'barcodeImg',
             'yearData', 'totalFull', 'totalObtained', 'overallGrade',
@@ -4036,8 +4035,7 @@ class AdminController extends Controller
 
         $sign = AddSign::first();
 
-        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
-        return view("admindashboard.dummy-document", compact("studentData", "sign"));
+        return view("admindashboard.rahsc-certificate", compact("studentData", "sign"));
     }
 
     /**
@@ -4923,8 +4921,7 @@ class AdminController extends Controller
                 $enrollmentno,
             )->first();
         }
-        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
-        return view("admindashboard.dummy-document", compact("StudentDetails"));
+        return view("admindashboard.idCard", compact("StudentDetails"));
     }
 
     public function MarksheetEntry(Request $request)
@@ -5482,7 +5479,7 @@ class AdminController extends Controller
                 $request["old-class-professionalmarksobtained"],
             "bar_code" => rand(1000000000, 9999999999),
             "serial_no" => "R50" . rand(100, 999),
-            "application_no" => rand(1000000000, 9999999999),
+            "application_no" => $this->uniqueApplicationNo(),
             "password" => $this->generateStrongPassword(8),
             "enrollment_no" => $this->oldStudentEnrollmentNumber($request["old-session"] ?? null),
             "old_class_twschoolinstitution" =>
@@ -6002,9 +5999,8 @@ class AdminController extends Controller
             'dob' => $student->old_dob ?? '',
         ];
 
-        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
         return view(
-            "admindashboard.dummy-document",
+            "admindashboard.old-certificate",
             compact("studentData", "sign"),
         );
     }
@@ -8023,6 +8019,26 @@ class AdminController extends Controller
         $results      = $request->input('result', []);
         $grades       = $request->input('grade', []);
         $gradePoints  = $request->input('grade_point', []);
+
+        // Max-marks validation: marks must not exceed the subject's max (NA components skipped)
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            $tMaxRaw = $theoryMax[$idx] ?? null;
+            $pMaxRaw = $practicalMax[$idx] ?? null;
+            $tMarksRaw = $theoryMarks[$idx] ?? null;
+            $pMarksRaw = $practicalMks[$idx] ?? null;
+            $tMax = (is_numeric($tMaxRaw) && $tMaxRaw > 0) ? (float) $tMaxRaw : null;
+            $pMax = (is_numeric($pMaxRaw) && $pMaxRaw > 0) ? (float) $pMaxRaw : null;
+            $tMarks = is_numeric($tMarksRaw) ? (float) $tMarksRaw : null;
+            $pMarks = is_numeric($pMarksRaw) ? (float) $pMarksRaw : null;
+            if ($tMax !== null && $tMarks !== null && $tMarks > $tMax) {
+                return response()->json(['status' => 422, 'message' => "Theory marks for '{$subject}' cannot exceed {$tMax}."], 422);
+            }
+            if ($pMax !== null && $pMarks !== null && $pMarks > $pMax) {
+                return response()->json(['status' => 422, 'message' => "Practical marks for '{$subject}' cannot exceed {$pMax}."], 422);
+            }
+        }
+
         $document = app(StudentDocumentService::class)->issue(
             $enrollmentNo, 'institute', 'marksheet', (string) $syllabusYear, 'MS'
         );
@@ -8230,8 +8246,7 @@ class AdminController extends Controller
     {
         $sign = AddSign::first();
 
-        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
-        return view('admindashboard.dummy-document', compact('sign'));
+        return view('admindashboard.old-marksheet-back', compact('sign'));
     }
 
     /**
@@ -8240,8 +8255,7 @@ class AdminController extends Controller
      */
     public function View226MarksheetBack()
     {
-        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
-        return view('admindashboard.dummy-document');
+        return view('admindashboard.226-marksheet-back');
     }
 
     /**
@@ -8357,9 +8371,8 @@ class AdminController extends Controller
             $qrImg = null;
         }
 
-        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
         return view(
-            "admindashboard.dummy-document",
+            "admindashboard.226-institute-certificate",
             compact("student", "sign", "serialNo", "barcodeValue", "certificateNo", "dates", "duration", "examMonthYear", "barcodeImg", "qrImg"),
         );
     }
@@ -8591,6 +8604,25 @@ class AdminController extends Controller
         $results      = $request->input('result', []);
         $grades       = $request->input('grade', []);
         $gradePoints  = $request->input('grade_point', []);
+
+        // Max-marks validation: marks must not exceed the subject's max (NA components skipped)
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            $tMaxRaw = $theoryMax[$idx] ?? null;
+            $pMaxRaw = $practicalMax[$idx] ?? null;
+            $tMarksRaw = $theoryMarks[$idx] ?? null;
+            $pMarksRaw = $practicalMks[$idx] ?? null;
+            $tMax = (is_numeric($tMaxRaw) && $tMaxRaw > 0) ? (float) $tMaxRaw : null;
+            $pMax = (is_numeric($pMaxRaw) && $pMaxRaw > 0) ? (float) $pMaxRaw : null;
+            $tMarks = is_numeric($tMarksRaw) ? (float) $tMarksRaw : null;
+            $pMarks = is_numeric($pMarksRaw) ? (float) $pMarksRaw : null;
+            if ($tMax !== null && $tMarks !== null && $tMarks > $tMax) {
+                return response()->json(['status' => 422, 'message' => "Theory marks for '{$subject}' cannot exceed {$tMax}."], 422);
+            }
+            if ($pMax !== null && $pMarks !== null && $pMarks > $pMax) {
+                return response()->json(['status' => 422, 'message' => "Practical marks for '{$subject}' cannot exceed {$pMax}."], 422);
+            }
+        }
 
         // Exam-held picked on the edit page next to Save & Auto-Approve.
         // - If one is picked, use it (and it will be re-stamped everywhere).
@@ -9225,8 +9257,7 @@ class AdminController extends Controller
             'profile_image' => $student?->old_profile_img ?? '',
         ];
 
-        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
-        return view('admindashboard.dummy-document', compact(
+        return view('admindashboard.old-marksheet-front', compact(
             'marks', 'semSem', 'sign', 'syllabusYear', 'studentData',
             'centreCode', 'serialNo', 'barcodeNo', 'barcodeImg', 'subjectCodes',
             'examInfo', 'issueDate', 'yearData', 'totalFull', 'totalObtained',
@@ -9352,6 +9383,25 @@ class AdminController extends Controller
 
         // One serial + one barcode per semester marksheet, shared by every subject row
         [$serialNo, $barCode] = app(OldMarksheetNumberService226::class)->resolve($enrollmentNo, $syllabusYear);
+
+        // Max-marks validation: marks must not exceed the subject's max (NA components skipped)
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            $tMaxRaw = $theoryMax[$idx] ?? null;
+            $pMaxRaw = $practicalMax[$idx] ?? null;
+            $tMarksRaw = $theoryMarks[$idx] ?? null;
+            $pMarksRaw = $practicalMks[$idx] ?? null;
+            $tMax = (is_numeric($tMaxRaw) && $tMaxRaw > 0) ? (float) $tMaxRaw : null;
+            $pMax = (is_numeric($pMaxRaw) && $pMaxRaw > 0) ? (float) $pMaxRaw : null;
+            $tMarks = is_numeric($tMarksRaw) ? (float) $tMarksRaw : null;
+            $pMarks = is_numeric($pMarksRaw) ? (float) $pMarksRaw : null;
+            if ($tMax !== null && $tMarks !== null && $tMarks > $tMax) {
+                return response()->json(['status' => 422, 'message' => "Theory marks for '{$subject}' cannot exceed {$tMax}."], 422);
+            }
+            if ($pMax !== null && $pMarks !== null && $pMarks > $pMax) {
+                return response()->json(['status' => 422, 'message' => "Practical marks for '{$subject}' cannot exceed {$pMax}."], 422);
+            }
+        }
 
         foreach ($subjects as $idx => $subject) {
             if (empty($subject)) continue;
@@ -9930,8 +9980,7 @@ class AdminController extends Controller
         $fatherName = $student->old_fathername ?? '';
         $courseName = $student->old_course ?? ($firstMark->course_name ?? '');
 
-        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
-        return view('admindashboard.dummy-document', compact(
+        return view('admindashboard.226-marksheet-front', compact(
             'marks', 'semSem', 'sign', 'syllabusYear', 'instituteName', 'student',
             'serialNo', 'barcodeNo', 'barcodeImg', 'subjectCodes',
             'examHeld', 'year', 'issueDate', 'courseDuration',
@@ -10945,8 +10994,7 @@ class AdminController extends Controller
         // PNG (raster) QR so it survives html2canvas export to image (SVG-in-<img> does not).
         $data['id_card_qr'] = $documentService->qrImagePng($idCardDocument);
 
-        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
-        return view('admindashboard.dummy-document', $data);
+        return view('idcard.student-id-card', $data);
     }
 
     /**
@@ -10982,8 +11030,7 @@ class AdminController extends Controller
             'qr_code_base64' => $qrCodeBase64,
         ];
 
-        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
-        return view('admindashboard.dummy-document', $data);
+        return view('idcard.institute-id-card', $data);
     }
 
     /**
@@ -11011,8 +11058,7 @@ class AdminController extends Controller
             ->latest('id')
             ->first() ?? AddSign::first();
 
-        // TEMPORARY: dummy design while the real design is paused (see DESIGN_BLADES.md)
-        return view('admindashboard.dummy-document', [
+        return view('idcard.student-226-id-card', [
             'student'             => $student,
             'institute'           => $institute,
             'institute_name'      => $institute->institute_name ?? ($student->old_centre ?: 'Institute'),
@@ -12428,7 +12474,7 @@ class AdminController extends Controller
             'applicant_transaction_id' => $request['s226-transaction-id'] ?? null,
             'bar_code' => rand(1000000000, 9999999999),
             'serial_no' => 'R50' . rand(100, 999),
-            'application_no' => rand(1000000000, 9999999999),
+            'application_no' => $this->uniqueApplicationNo(),
             'password' => $this->generateStrongPassword(8),
             'enrollment_no' => $this->student226EnrollmentNumber($request['s226-session'] ?? null),
             'old_class_twschoolinstitution' => $request['s226-class-twschoolinstitution'],
@@ -12568,6 +12614,135 @@ class AdminController extends Controller
         }
 
         return response()->json($query->orderByDesc('id')->get());
+    }
+
+    /**
+     * Fetch students who have taken 2 or more admissions (identified by unique
+     * Aadhaar number) across all 6 student tables. Each admission counts when
+     * course / session / batch differs — same course in a different session or
+     * batch is still a separate admission. Rejected applications are excluded.
+     */
+    public function FetchStudentsMultipleCourses(Request $request)
+    {
+        // New-student tables use applicant_* columns, old/22-26 use old_*.
+        $newCols = [
+            'application_no', 'applicant_enrollment_no', 'applicant_first_name', 'applicant_last_name',
+            'applicant_father_name', 'applicant_mother_name', 'applicant_mobile_no', 'applicant_email_id',
+            'applicant_aadhaar_no', 'applicant_caste', 'applicant_gender', 'applicant_religion',
+            'applicant_physicallychallenged', 'applicant_blood_grp', 'applicant_course_department',
+            'applicant_course', 'applicant_course_month', 'applicant_course_session', 'applicant_nationality',
+            'applicant_district', 'applicant_village', 'applicant_post', 'applicant_state', 'applicant_city',
+            'applicant_zip', 'applicant_dob', 'institute_name', 'status',
+        ];
+        $oldCols = [
+            'application_no', 'enrollment_no', 'old_name', 'old_fathername', 'old_mothername',
+            'old_mobile_number', 'old_email', 'old_aadhaar_no', 'old_caste', 'old_gender', 'old_religion',
+            'old_physicallychallenged', 'old_blood_grp', 'old_course_department', 'old_course', 'old_months',
+            'old_session', 'old_nationality', 'old_district', 'old_village', 'old_post', 'old_state',
+            'old_city', 'old_zip', 'old_dob', 'old_centre', 'status',
+        ];
+
+        $tables = [
+            ['model' => InstituteStudentPersonalDetails::class, 'cols' => $newCols, 'type' => 'new'],
+            ['model' => StudentPersonalDetails::class, 'cols' => $newCols, 'type' => 'new'],
+            ['model' => OldStudentfromInstituteNew::class, 'cols' => $oldCols, 'type' => 'old'],
+            ['model' => OldStudentfromNew::class, 'cols' => $oldCols, 'type' => 'old'],
+            ['model' => OldStudentfromInstituteNew226::class, 'cols' => $oldCols, 'type' => '226'],
+            ['model' => OldStudentfromNew226::class, 'cols' => $oldCols, 'type' => '226'],
+        ];
+
+        $aadhaarCol = function ($type) {
+            return $type === 'new' ? 'applicant_aadhaar_no' : 'old_aadhaar_no';
+        };
+
+        $admissions = [];
+        foreach ($tables as $t) {
+            $rows = $t['model']::select($t['cols'])
+                ->where($aadhaarCol($t['type']), '!=', '')
+                ->whereNotNull($aadhaarCol($t['type']))
+                ->where(function ($q) {
+                    $q->whereNull('status')
+                      ->orWhere('status', '')
+                      ->orWhereRaw('LOWER(status) != ?', ['rejected']);
+                })
+                ->get();
+
+            foreach ($rows as $r) {
+                $isNew = $t['type'] === 'new';
+                $fullName = $isNew
+                    ? trim(($r->applicant_first_name ?? '') . ' ' . ($r->applicant_last_name ?? ''))
+                    : ($r->old_name ?? '');
+                $address = implode(', ', array_filter([
+                    $r->applicant_village ?? $r->old_village ?? '',
+                    $r->applicant_post ?? $r->old_post ?? '',
+                    $r->applicant_city ?? $r->old_city ?? '',
+                    $r->applicant_district ?? $r->old_district ?? '',
+                    $r->applicant_state ?? $r->old_state ?? '',
+                ]));
+                if (($r->applicant_zip ?? $r->old_zip ?? '')) {
+                    $address .= ' - ' . ($r->applicant_zip ?? $r->old_zip ?? '');
+                }
+
+                $admissions[] = [
+                    'aadhaar' => (string) ($r->applicant_aadhaar_no ?? $r->old_aadhaar_no ?? ''),
+                    'name' => $fullName,
+                    'type' => $t['type'],
+                    'status' => $r->status ?? '',
+                    'details' => [
+                        'application_no' => $r->application_no ?? '',
+                        'enrollment_no' => $r->applicant_enrollment_no ?? $r->enrollment_no ?? '',
+                        'father_name' => $r->applicant_father_name ?? $r->old_fathername ?? '',
+                        'mother_name' => $r->applicant_mother_name ?? $r->old_mothername ?? '',
+                        'dob' => $r->applicant_dob ?? $r->old_dob ?? '',
+                        'mobile' => $r->applicant_mobile_no ?? $r->old_mobile_number ?? '',
+                        'email' => $r->applicant_email_id ?? $r->old_email ?? '',
+                        'gender' => $r->applicant_gender ?? $r->old_gender ?? '',
+                        'religion' => $r->applicant_religion ?? $r->old_religion ?? '',
+                        'caste' => $r->applicant_caste ?? $r->old_caste ?? '',
+                        'blood_group' => $r->applicant_blood_grp ?? $r->old_blood_grp ?? '',
+                        'physically_challenged' => $r->applicant_physicallychallenged ?? $r->old_physicallychallenged ?? '',
+                        'nationality' => $r->applicant_nationality ?? $r->old_nationality ?? '',
+                        'department' => $r->applicant_course_department ?? $r->old_course_department ?? '',
+                        'course' => $r->applicant_course ?? $r->old_course ?? '',
+                        'session' => $r->applicant_course_session ?? $r->old_session ?? '',
+                        'batch' => $r->applicant_course_month ?? $r->old_months ?? '',
+                        'institute' => $r->institute_name ?? $r->old_centre ?? '',
+                        'address' => $address,
+                    ],
+                ];
+            }
+        }
+
+        // Group by Aadhaar, keep only students with 2 or more admissions
+        $grouped = collect($admissions)->groupBy('aadhaar')->filter(function ($group) {
+            return $group->count() >= 2;
+        })->values()->map(function ($group, $idx) {
+            return [
+                'sr_no' => $idx + 1,
+                'aadhaar' => $group->first()['aadhaar'],
+                'name' => $group->first()['name'],
+                'admission_count' => $group->count(),
+                'admissions' => $group->values()->map(function ($adm, $i) {
+                    return [
+                        'sr_no' => $i + 1,
+                        'type' => $adm['type'],
+                        'status' => $adm['status'],
+                        'course' => $adm['details']['course'],
+                        'session' => $adm['details']['session'],
+                        'batch' => $adm['details']['batch'],
+                        'institute' => $adm['details']['institute'],
+                        'enrollment' => $adm['details']['enrollment_no'],
+                        'details' => $adm['details'],
+                    ];
+                })->all(),
+            ];
+        })->all();
+
+        return response()->json([
+            'status' => 200,
+            'data' => $grouped,
+            'total' => count($grouped),
+        ]);
     }
 
     /**

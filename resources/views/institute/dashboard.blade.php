@@ -190,6 +190,7 @@
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-admission-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-admisiion-view" type="button" role="tab" aria-controls="v-pills-students-226-admisiion-view" aria-selected="false">admission form</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-applications-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-applications-view" type="button" role="tab" aria-controls="v-pills-students-226-applications-view" aria-selected="false">application status</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-marks-entry-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-marks-entry-view" type="button" role="tab" aria-controls="v-pills-students-226-marks-entry-view" aria-selected="false">marks entry</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-marksheet-review-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-226-marksheet-review-view" type="button" role="tab" aria-controls="v-pills-student-226-marksheet-review-view" aria-selected="false">rejected marksheet</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-result-tab" data-bs-toggle="pill" data-bs-target="#v-pills-students-226-result-view" type="button" role="tab" aria-controls="v-pills-students-226-result-view" aria-selected="false">results</button>
                         </div>
                     </div>
@@ -3176,6 +3177,76 @@
 
 
 
+                    </div>
+
+
+
+                    {{-- ═══ 22-26 MARKSHEET REVIEW TAB ═══ --}}
+                    <div class="tab-pane fade" id="v-pills-student-226-marksheet-review-view" role="tabpanel" aria-labelledby="v-pills-student-226-marksheet-review-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-header" style="background-color:#ffcbc8;">
+                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-arrow-repeat me-2"></i>22-26 Marksheet Review - Rejected by Admin</h5>
+                                </div>
+                            </div>
+                            <div class="alert fze main-font py-2" style="background-color:#f8d7da; border-left:4px solid #721c24;">
+                                <i class="bi bi-exclamation-triangle me-2" style="color:#721c24;"></i>
+                                <strong>Note:</strong> These 22-26 marksheets were rejected by the admin. Please review the rejection reason, edit your marksheet, and resubmit for approval.
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped table-hover mb-0 old-application-student-table">
+                                    <thead style="background-color:#ffcbc8;">
+                                        <tr>
+                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Semester</th>
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Rejection Reason</th>
+                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="inst-226-marksheet-review-tbody">
+                                        @php $student226RejectedCount = 0; @endphp
+                                        @forelse($student226Students as $student226)
+                                            @if($student226->status == 'approved')
+                                                @php
+                                                    $rejected226Sems = $student226->semesterStatuses226->where('marksheet_status', 'rejected');
+                                                @endphp
+                                                @foreach($rejected226Sems as $rej226Sem)
+                                                    @php $student226RejectedCount++; @endphp
+                                                    <tr>
+                                                        <td class="text-center fze">{{ $student226RejectedCount }}</td>
+                                                        <td class="fze">{{ $student226->enrollment_no }}</td>
+                                                        <td class="fze">{{ $student226->old_name }}</td>
+                                                        <td class="fze">{{ $student226->old_course }}</td>
+                                                        <td class="fze">{{ $rej226Sem->syllabus_year }}</td>
+                                                        <td class="fze" title="{{ $rej226Sem->rejected_reason }}">
+                                                            <span class="text-truncate d-inline-block" style="max-width:200px;">
+                                                                {{ $rej226Sem->rejected_reason }}
+                                                            </span>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <a href="{{ route('institute-226-marksheet-edit', $student226->enrollment_no) }}" target="_blank" class="btn btn-outline-info shadow-none fze btn-sm">
+                                                                <i class="bi bi-pencil me-1"></i> Edit & Resubmit
+                                                            </a>
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            @endif
+                                        @empty
+                                        @endforelse
+                                        @if($student226RejectedCount === 0)
+                                        <tr>
+                                            <td colspan="7" class="text-center fze text-muted py-4">
+                                                <i class="bi bi-check-circle me-2"></i>No rejected 22-26 marksheets found.
+                                            </td>
+                                        </tr>
+                                        @endif
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
 
 

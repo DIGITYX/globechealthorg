@@ -879,9 +879,183 @@
             {
                 nav: '.nav-student-226-certificate',
                 view: '.nav-student-226-certificate-view'
+            },
+            {
+                nav: '#students-multiple-courses-nav',
+                view: '.students-multiple-courses-view'
             }];
         navItems.forEach(item => {
             Viewdashboarddata(item.nav, item.view);
+        });
+
+        // ── Students Multiple Courses ──
+        var SMC_PAGE_SIZE = 10;
+        var smcRows = [];      // current fetched students (grouped by aadhaar)
+        var smcPage = 1;       // current page (1-based)
+
+        // Render the current page's slice of students (SMC_PAGE_SIZE students per
+        // page). Each student occupies one block: name/aadhaar/sr-no/view cells
+        // span (rowspan) across their admissions, each admission on its own row.
+        function renderSMCStudents() {
+            var tbody = $('#students-multiple-courses-tbody');
+            tbody.empty();
+
+            var total = smcRows.length;
+            var totalPages = Math.max(1, Math.ceil(total / SMC_PAGE_SIZE));
+            if (smcPage > totalPages) smcPage = totalPages;
+            if (smcPage < 1) smcPage = 1;
+
+            var start = (smcPage - 1) * SMC_PAGE_SIZE;
+            var pageStudents = smcRows.slice(start, start + SMC_PAGE_SIZE);
+
+            $.each(pageStudents, function(i, student) {
+                var serial = start + i + 1; // continuous numbering across pages
+                $.each(student.admissions, function(j, adm) {
+                    var row = '<tr>';
+                    if (j === 0) {
+                        row += '<td rowspan="' + student.admissions.length + '" class="text-center main-font fze">' + serial + '</td>';
+                        row += '<td rowspan="' + student.admissions.length + '" class="text-capitalize main-font fze">' + (student.name || '-') + '</td>';
+                        row += '<td rowspan="' + student.admissions.length + '" class="main-font fze">' + (student.aadhaar || '-') + '</td>';
+                    }
+                    row += '<td class="text-center main-font fze">' + adm.sr_no + '</td>';
+                    row += '<td class="text-capitalize main-font fze">' + (adm.course || '-') + '</td>';
+                    row += '<td class="main-font fze">' + (adm.session || '-') + '</td>';
+                    row += '<td class="text-capitalize main-font fze">' + (adm.batch || '-') + '</td>';
+                    row += '<td class="text-capitalize main-font fze">' + (adm.institute || '-') + '</td>';
+                    row += '<td class="text-capitalize main-font fze">' + (adm.status || '-') + '</td>';
+                    if (j === 0) {
+                        row += '<td rowspan="' + student.admissions.length + '" class="text-center align-middle">' +
+                               '<button class="btn btn-sm btn-info fze smc-view-btn" data-index="' + (start + i) + '" title="View"><i class="bi bi-eye"></i> View</button>' +
+                               '</td>';
+                    }
+                    row += '</tr>';
+                    tbody.append(row);
+                });
+            });
+
+            renderSMCPagination(total, start, pageStudents.length, totalPages);
+        }
+
+        // Build the pagination bar: "Showing X–Y of Z" + « prev, windowed page
+        // numbers, next ». No-op if the container is missing.
+        function renderSMCPagination(total, start, shown, totalPages) {
+            var $bar = $('#students-multiple-courses-pagination');
+            if (!$bar.length) return;
+            if (total === 0) { $bar.empty(); return; }
+
+            var html = '<span class="fze main-font me-3">Showing ' + (start + 1) + '–' + (start + shown) + ' of ' + total + '</span>';
+            html += '<ul class="pagination pagination-sm mb-0">';
+            html += '<li class="page-item ' + (smcPage === 1 ? 'disabled' : '') + '">'
+                  + '<a href="javascript:void(0)" class="page-link smc-page-link" data-page="' + (smcPage - 1) + '">&laquo;</a></li>';
+
+            var from = Math.max(1, smcPage - 3);
+            var to = Math.min(totalPages, from + 6);
+            from = Math.max(1, to - 6);
+            for (var p = from; p <= to; p++) {
+                html += '<li class="page-item ' + (p === smcPage ? 'active' : '') + '">'
+                      + '<a href="javascript:void(0)" class="page-link smc-page-link" data-page="' + p + '">' + p + '</a></li>';
+            }
+
+            html += '<li class="page-item ' + (smcPage === totalPages ? 'disabled' : '') + '">'
+                  + '<a href="javascript:void(0)" class="page-link smc-page-link" data-page="' + (smcPage + 1) + '">&raquo;</a></li>';
+            html += '</ul>';
+            $bar.html(html);
+        }
+
+        // Page navigation (delegated — the bar is re-rendered on every page change)
+        $(document).on('click', '.smc-page-link', function() {
+            var p = parseInt($(this).data('page'), 10);
+            var totalPages = Math.max(1, Math.ceil(smcRows.length / SMC_PAGE_SIZE));
+            if (isNaN(p) || p < 1 || p > totalPages || p === smcPage) return;
+            smcPage = p;
+            renderSMCStudents();
+        });
+
+        // View button → populate and open the details modal (data already loaded).
+        // Each admission is rendered as its own full-detail card, just like the
+        // admission-approved view modal.
+        function smcField(d, key) {
+            return (d && d[key] !== undefined && d[key] !== null && d[key] !== '') ? d[key] : '—';
+        }
+        $(document).on('click', '.smc-view-btn', function() {
+            var idx = parseInt($(this).data('index'), 10);
+            var student = smcRows[idx];
+            if (!student) return;
+
+            $('#smc-view-std-name').text(student.name || '—');
+            $('#smc-view-std-aadhaar').text(student.aadhaar || '—');
+            $('#smc-view-std-count').text(student.admission_count + ' Admissions');
+            $('#students-multiple-courses-modal-subtitle').text(student.name + ' — ' + student.admission_count + ' Admissions');
+
+            var container = $('#smc-view-admissions-container').empty();
+            $.each(student.admissions, function(i, adm) {
+                var d = adm.details || {};
+                var status = adm.status || '—';
+                var badgeColor = String(status).toLowerCase() === 'approved' ? '#28a745' : (String(status).toLowerCase() === 'rejected' || String(status).toLowerCase() === 'reject' ? '#dc3545' : '#ffc107');
+                var typeLabel = adm.type === 'new' ? 'New Student' : (adm.type === '226' ? 'Student 22-26' : 'Old Student');
+
+                var html = '<div class="card border-0 shadow-sm mb-3" style="background-color: white; border-radius: 10px; border-left: 4px solid #7a0202 !important;">';
+                html += '<div class="card-body py-3">';
+                html += '<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">';
+                html += '<h6 class="fze main-font fw-bold mb-0 text-capitalize" style="color:#7a0202;"><i class="bi bi-book me-1"></i>Admission #' + adm.sr_no + ' — ' + typeLabel + '</h6>';
+                html += '<span class="badge fze px-3 py-1" style="background-color:' + badgeColor + '; color:#fff;">' + status + '</span>';
+                html += '</div>';
+
+                html += '<div class="row g-2">';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Application No</small><p class="fze main-font fw-semibold mb-0">' + smcField(d, 'application_no') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Enrollment No</small><p class="fze main-font fw-semibold mb-0">' + smcField(d, 'enrollment_no') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Institute</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'institute') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Course</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'course') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Department</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'department') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Session</small><p class="fze main-font fw-semibold mb-0">' + smcField(d, 'session') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Batch Month</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'batch') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Date of Birth</small><p class="fze main-font fw-semibold mb-0">' + smcField(d, 'dob') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Mobile</small><p class="fze main-font fw-semibold mb-0">' + smcField(d, 'mobile') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Email</small><p class="fze main-font fw-semibold mb-0 text-truncate">' + smcField(d, 'email') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Father\'s Name</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'father_name') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Mother\'s Name</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'mother_name') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Gender</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'gender') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Religion</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'religion') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Caste</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'caste') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Blood Group</small><p class="fze main-font fw-semibold mb-0">' + smcField(d, 'blood_group') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Nationality</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'nationality') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Physically Challenged</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'physically_challenged') + '</p></div>';
+                html += '<div class="col-12"><small class="text-muted fze main-font d-block text-capitalize">Address</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'address') + '</p></div>';
+                html += '</div>';
+                html += '</div>';
+                html += '</div>';
+
+                container.append(html);
+            });
+
+            $('#studentsMultipleCoursesViewModal').modal('show');
+        });
+
+        function loadStudentsMultipleCourses() {
+            var tbody = $('#students-multiple-courses-tbody');
+            tbody.html('<tr><td colspan="10" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $.ajax({
+                url: "{{ route('admin-students-multiple-courses') }}",
+                method: 'GET',
+                success: function(r) {
+                    if (r.status == 200 && r.data && r.data.length) {
+                        smcRows = r.data;
+                        smcPage = 1;
+                        renderSMCStudents();
+                    } else {
+                        smcRows = [];
+                        tbody.html('<tr><td colspan="10" class="text-center fze text-muted py-3">No students found with multiple courses.</td></tr>');
+                        $('#students-multiple-courses-pagination').empty();
+                    }
+                },
+                error: function(xhr) {
+                    tbody.html('<tr><td colspan="10" class="text-center fze text-danger py-3">Something went wrong while loading data.</td></tr>');
+                    $('#students-multiple-courses-pagination').empty();
+                }
+            });
+        }
+        $(document).off('click', '#students-multiple-courses-nav').on('click', '#students-multiple-courses-nav', function() {
+            loadStudentsMultipleCourses();
         });
 
         // ── Audit Log: load, filter, pagination ──

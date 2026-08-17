@@ -942,6 +942,18 @@ Route::middleware("auth:center")->group(function () {
                 "institute/226-result/list",
                 "FetchInstitute226ResultList",
             )->name("institute-226-result-list");
+            Route::get(
+                "institute/new-marks-entry/list",
+                "FetchInstituteNewMarksEntryList",
+            )->name("institute-new-marks-entry-list");
+            Route::get(
+                "institute/new-result/list",
+                "FetchInstituteNewResultList",
+            )->name("institute-new-result-list");
+            Route::get(
+                "institute/old-marksheet-review/list",
+                "FetchInstituteOldMarksheetReviewList",
+            )->name("institute-old-marksheet-review-list");
 
             Route::get("institute/passout", "InstitutePassoutIndex");
             Route::get("institute/passout/check/{enrollmentNo}", "InstituteEligibilityCheck");

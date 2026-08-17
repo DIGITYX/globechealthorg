@@ -754,7 +754,7 @@
 
 
 
-                                                                <input type="number" class="form-control shadow-none main-font fze" id="applicant-mobile-no" name="applicant-mobile-no" placeholder="Enter Mobile No.">
+                                                                <input type="tel" class="form-control shadow-none main-font fze" id="applicant-mobile-no" name="applicant-mobile-no" placeholder="Enter Mobile No." maxlength="10" pattern="[0-9]{10}" inputmode="numeric">
 
 
 
@@ -782,7 +782,7 @@
 
 
 
-                                                                <input type="number" class="form-control shadow-none main-font fze" id="applicant-aadhaar-no" name="applicant-aadhaar-no" placeholder="Enter Aadhaar Number">
+                                                                <input type="tel" class="form-control shadow-none main-font fze" id="applicant-aadhaar-no" name="applicant-aadhaar-no" placeholder="Enter Aadhaar Number" maxlength="12" pattern="[0-9]{12}" inputmode="numeric">
 
 
 
@@ -2871,7 +2871,7 @@
                                                 <th scope="col" class="text-capitalize fze main-font text-center">action</th>
                                             </tr>
                                         </thead>
-                                        <tbody>
+                                        <tbody id="inst-new-marks-entry-tbody">
                                             @forelse($instituteStudents as $student)
                                             @if($student->status == 'approved')
                                             @php
@@ -2940,7 +2940,7 @@
                                             <th scope="col" class="text-capitalize fze main-font text-center">semester marksheets</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
+                                    <tbody id="inst-new-result-tbody">
                                         @forelse($instituteStudents as $student)
                                         @if($student->status == 'approved')
                                         @php
@@ -3229,7 +3229,7 @@
                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
+                                    <tbody id="inst-old-marksheet-review-tbody">
                                         @php $oldRejectedCount = 0; @endphp
                                         @forelse($newoldStudents as $oldStu)
                                             @if($oldStu->status == 'approved')
@@ -3976,143 +3976,106 @@
 
 
 
-                            <div class="alert fze main-font mb-3 py-2" style="background-color:#fff3cd; border-left:4px solid #7a0202;">
-
-
-
-                                <i class="bi bi-info-circle me-2" style="color:#7a0202;"></i>
-
-
-
-                                <strong>Your Fee Tier:</strong>
-
-
-
-                                <span id="inst-cf-tier-badge" class="ms-1 badge text-white" style="background-color:#7a0202;">Loading...</span>
-
-
-
-                                <span class="ms-2 text-muted small">Current session uses this tier. Past sessions use Old Fee.</span>
-
-
-
-                            </div>
-
-
-
-                            <div class="row mb-3">
-
-
-
-                                <div class="col-md-4">
-
-
-
-                                    <label class="form-label fze main-font text-capitalize">filter by department</label>
-
-
-
-                                    <select class="form-select shadow-none fze main-font" id="inst-cf-department">
-
-
-
-                                        <option value="">-- Select Department --</option>
-
-
-
-                                        @foreach($allDepartments as $dept)
-
-
-
-                                            <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
-
-
-
-                                        @endforeach
-
-
-
-                                    </select>
-
-
-
+                            <div id="inst-cf-table-wrapper">
+                                <ul class="nav nav-pills mb-3" id="inst-cf-tabs" role="tablist">
+                                    <li class="nav-item me-1">
+                                        <button class="nav-link active fze main-font text-capitalize" id="inst-cf-new-tab" data-bs-toggle="pill" data-bs-target="#inst-cf-new-pane" type="button"><i class="bi bi-person-plus me-1"></i>New Student</button>
+                                    </li>
+                                    <li class="nav-item me-1">
+                                        <button class="nav-link fze main-font text-capitalize" id="inst-cf-old-tab" data-bs-toggle="pill" data-bs-target="#inst-cf-old-pane" type="button"><i class="bi bi-person-check me-1"></i>Old Student</button>
+                                    </li>
+                                    <li class="nav-item">
+                                        <button class="nav-link fze main-font text-capitalize" id="inst-cf-s226-tab" data-bs-toggle="pill" data-bs-target="#inst-cf-s226-pane" type="button"><i class="bi bi-person-lines-fill me-1"></i>Student 22-26</button>
+                                    </li>
+                                </ul>
+                                <div class="tab-content">
+                                    <div class="tab-pane fade show active" id="inst-cf-new-pane" role="tabpanel">
+                                        <div class="row mb-3">
+                                            <div class="col-md-4">
+                                                <label class="form-label fze main-font text-capitalize">filter by department</label>
+                                                <select class="form-select shadow-none fze main-font" id="inst-cf-dept-new">
+                                                    <option value="">-- Select Department --</option>
+                                                    @foreach($allDepartments as $dept)
+                                                        <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered table-striped table-hover mb-0">
+                                                <thead style="background-color:#ffcbc8;">
+                                                    <tr>
+                                                        <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Current Session (₹)</th>
+                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Session (₹)</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="inst-cf-new-tbody"><tr><td colspan="3" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
+                                            </table>
+                                            <nav class="mt-2 d-flex justify-content-center" id="inst-cf-new-pagination" aria-label="New student fee table pagination"></nav>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="inst-cf-old-pane" role="tabpanel">
+                                        <div class="row mb-3">
+                                            <div class="col-md-4">
+                                                <label class="form-label fze main-font text-capitalize">filter by department</label>
+                                                <select class="form-select shadow-none fze main-font" id="inst-cf-dept-old">
+                                                    <option value="">-- Select Department --</option>
+                                                    @forelse($oldDepartments as $dept)
+                                                        <option value="{{ $dept->department }}">{{ $dept->department }}</option>
+                                                    @empty
+                                                        <option value="">No department found</option>
+                                                    @endforelse
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered table-striped table-hover mb-0">
+                                                <thead style="background-color:#d1e7dd;">
+                                                    <tr>
+                                                        <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="inst-cf-old-tbody"><tr><td colspan="2" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
+                                            </table>
+                                            <nav class="mt-2 d-flex justify-content-center" id="inst-cf-old-pagination" aria-label="Old student fee table pagination"></nav>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="inst-cf-s226-pane" role="tabpanel">
+                                        <div class="row mb-3">
+                                            <div class="col-md-4">
+                                                <label class="form-label fze main-font text-capitalize">filter by department</label>
+                                                <select class="form-select shadow-none fze main-font" id="inst-cf-dept-s226">
+                                                    <option value="">-- Select Department --</option>
+                                                    @forelse($oldDepartments226 as $dept)
+                                                        <option value="{{ $dept->department }}">{{ $dept->department }}</option>
+                                                    @empty
+                                                        <option value="">No department found</option>
+                                                    @endforelse
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered table-striped table-hover mb-0">
+                                                <thead style="background-color:#fff3cd;">
+                                                    <tr>
+                                                        <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Current Session (₹)</th>
+                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Session (₹)</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="inst-cf-s226-tbody"><tr><td colspan="3" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
+                                            </table>
+                                            <nav class="mt-2 d-flex justify-content-center" id="inst-cf-s226-pagination" aria-label="Student 22-26 fee table pagination"></nav>
+                                        </div>
+                                    </div>
                                 </div>
-
-
-
                             </div>
 
 
 
-                            <div id="inst-cf-table-wrapper" style="display:none;">
 
-
-
-                                <div class="table-responsive">
-
-
-
-                                    <table class="table table-bordered table-striped table-hover mb-0">
-
-
-
-                                        <thead style="background-color:#ffcbc8;">
-
-
-
-                                            <tr>
-
-
-
-                                                <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
-
-
-
-                                                <th class="fze text-capitalize text-center" style="color:#7a0202;" id="inst-cf-fee-col-header">Your Fee (₹)</th>
-
-
-
-                                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee (₹)</th>
-
-
-
-                                                <th class="fze text-capitalize text-center" style="color:#7a0202;">Consultant Fee (₹)</th>
-
-
-
-                                            </tr>
-
-
-
-                                        </thead>
-
-
-
-                                        <tbody id="inst-cf-tbody"></tbody>
-
-
-
-                                    </table>
-
-
-
-                                </div>
-
-
-
-                            </div>
-
-
-
-                            <div id="inst-cf-empty" class="text-center text-muted fze py-4" style="display:none;">
-
-
-
-                                <i class="bi bi-info-circle me-2"></i>No fee records found for this department.
-
-
-
-                            </div>
 
 
 
@@ -4834,7 +4797,7 @@
 
 
 
-                                    <tbody>
+                                    <tbody id="inst-new-marksheet-review-tbody">
 
 
 

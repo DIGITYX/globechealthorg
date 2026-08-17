@@ -642,6 +642,20 @@ class InstituteController extends Controller
             's226-state.required' => 'Please Enter Students State',
         ]);
 
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $request['s226-aadhaar-no'],
+            $request['s226-course'],
+            $request['s226-session'],
+            $request['s226-months']
+        );
+        if ($duplicate) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'A student with this Aadhaar number has already taken admission in this course, session and batch.',
+                'errors' => ['s226-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course, session and batch.']],
+            ], 422);
+        }
+
         $matchData = [
             'old_name' => $request['s226-name'],
             'old_fathername' => $request['s226-fathername'],
@@ -680,7 +694,7 @@ class InstituteController extends Controller
             'serial_no' => 'R50' . rand(100, 999),
             'application_no' => rand(1000000000, 9999999999),
             'password' => $this->generateStrongPassword(8),
-            'enrollment_no' => $this->oldStudentEnrollmentNumber($request['s226-session'] ?? null),
+            'enrollment_no' => $this->student226EnrollmentNumber($request['s226-session'] ?? null),
             'old_class_twschoolinstitution' => $request['s226-class-twschoolinstitution'],
             'old_class_twboardorcouncil' => $request['s226-class-twboardorcouncil'],
             'old_class_twfullmarks' => $request['s226-class-twfullmarks'],
@@ -878,6 +892,90 @@ class InstituteController extends Controller
                 'semester_statuses' => $s->semesterStatuses226->map(fn ($sem) => [
                     'syllabus_year'  => $sem->syllabus_year,
                     'marksheet_status' => $sem->marksheet_status,
+                ])->values(),
+            ]);
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
+     * Institute marks-entry list (new student): all approved new students with
+     * their semester marksheet statuses, so freshly entered marks and admin
+     * approvals appear without a page reload.
+     */
+    public function FetchInstituteNewMarksEntryList()
+    {
+        $institute = Auth::guard('center')->user();
+        $students = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
+            ->with('semesterStatuses')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved')
+            ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
+            ->values()
+            ->map(fn ($s) => [
+                'application_no'           => $s->application_no,
+                'applicant_enrollment_no'  => $s->applicant_enrollment_no,
+                'name'                     => trim(($s->applicant_first_name ?? '') . ' ' . ($s->applicant_last_name ?? '')),
+                'applicant_mobile_no'      => $s->applicant_mobile_no,
+                'applicant_course_department' => $s->applicant_course_department,
+                'applicant_course'         => $s->applicant_course,
+                'semester_statuses'        => $s->semesterStatuses->map(fn ($sem) => [
+                    'syllabus_year'   => $sem->syllabus_year,
+                    'marksheet_status' => $sem->marksheet_status,
+                ])->values(),
+            ]);
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
+     * Institute result list (new student): all approved new students with their
+     * semester marksheet statuses, so newly approved marksheets appear without a
+     * page reload.
+     */
+    public function FetchInstituteNewResultList()
+    {
+        $institute = Auth::guard('center')->user();
+        $students = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
+            ->with('semesterStatuses')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved')
+            ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
+            ->values()
+            ->map(fn ($s) => [
+                'applicant_enrollment_no'  => $s->applicant_enrollment_no,
+                'name'                     => trim(($s->applicant_first_name ?? '') . ' ' . ($s->applicant_last_name ?? '')),
+                'applicant_course'         => $s->applicant_course,
+                'semester_statuses'        => $s->semesterStatuses->map(fn ($sem) => [
+                    'syllabus_year'   => $sem->syllabus_year,
+                    'marksheet_status' => $sem->marksheet_status,
+                ])->values(),
+            ]);
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
+     * Old marksheet review list: approved old students who have at least one
+     * semester marksheet rejected by the admin, with the rejection reasons — so
+     * the review table refreshes without a page reload.
+     */
+    public function FetchInstituteOldMarksheetReviewList()
+    {
+        $institute = Auth::guard('center')->user();
+        $students = OldStudentfromInstituteNew::where('old_centre', $institute->institute_name)
+            ->with('semesterStatuses')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved' && $s->semesterStatuses->contains('marksheet_status', 'rejected'))
+            ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
+            ->values()
+            ->map(fn ($s) => [
+                'enrollment_no'      => $s->enrollment_no,
+                'old_name'           => $s->old_name,
+                'old_course'         => $s->old_course,
+                'rejected_semesters' => $s->semesterStatuses->filter(fn ($sem) => $sem->marksheet_status === 'rejected')->map(fn ($sem) => [
+                    'syllabus_year'   => $sem->syllabus_year,
+                    'rejected_reason' => $sem->rejected_reason,
                 ])->values(),
             ]);
 
@@ -1450,6 +1548,20 @@ class InstituteController extends Controller
                 'applicant-centre.required' => 'Please select student centre.',
             ]
         );
+
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $getData['applicant-aadhaar-no'],
+            $getData['applicant-course'],
+            $getData['applicant-session'],
+            $getData['applicant-months']
+        );
+        if ($duplicate) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'A student with this Aadhaar number has already taken admission in this course, session and batch.',
+                'errors' => ['applicant-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course, session and batch.']],
+            ], 422);
+        }
 
         $matchData = [
             'application_no' => rand(1000000000, 9999999999),
@@ -2230,6 +2342,20 @@ class InstituteController extends Controller
             'old-zip.digits' => 'Pin code must be 6 digits long.',
             'old-state.required' => 'Please Enter Students State',
         ]);
+
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $request['old-aadhaar-no'],
+            $request['old-course'],
+            $request['old-session'],
+            $request['old-months']
+        );
+        if ($duplicate) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'A student with this Aadhaar number has already taken admission in this course, session and batch.',
+                'errors' => ['old-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course, session and batch.']],
+            ], 422);
+        }
 
         $matchData = [
             'old_name' => $request['old-name'],
@@ -3462,42 +3588,62 @@ class InstituteController extends Controller
         $request->validate(['department' => 'required|string']);
 
         $institute = Auth::guard('center')->user();
-        $feeType   = $institute->center_fee_type;
 
-        $fees = \App\Models\CenterFee::where('department', $request->department)
+        // New student fees — the institute's allotted center tier applies to the
+        // current session, concluded sessions use the course's old fee.
+        $newFees = \App\Models\CenterFee::where('department', $request->department)
             ->orderBy('course')
             ->get()
-            ->map(function ($row) use ($feeType) {
+            ->map(function ($row) use ($institute) {
                 return [
-                    'id'             => $row->id,
-                    'course'         => $row->course,
-                    'center_fee'     => match ($feeType) {
+                    'course'      => $row->course,
+                    'current_fee' => match ($institute->center_fee_type) {
                         'center1' => (float) $row->center_fee1,
                         'center2' => (float) $row->center_fee2,
                         'center3' => (float) $row->center_fee3,
                         default   => null,
                     },
-                    'old_fee'        => (float) $row->old_fee,
-                    'consultant_fee' => (float) $row->consultant_fee,
-                    'fee_type_label' => match ($feeType) {
-                        'center1' => 'Center Fee 1',
-                        'center2' => 'Center Fee 2',
-                        'center3' => 'Center Fee 3',
-                        default   => 'N/A',
-                    },
+                    'old_fee'     => (float) $row->old_fee,
+                ];
+            });
+
+        // Old student fees — the institute's allotted old tier (not session based).
+        $oldFees = \App\Models\OldCenterFee::where('department', $request->department)
+            ->orderBy('course')
+            ->get()
+            ->map(function ($row) use ($institute) {
+                $type = $institute->old_center_fee_type;
+                return [
+                    'course' => $row->course,
+                    'fee'    => in_array($type, \App\Models\OldCenterFee::FEE_TYPES, true)
+                        ? (float) $row->{$type}
+                        : null,
+                ];
+            });
+
+        // 22-26 student fees — current session uses the new fee, other sessions
+        // use the institute's allotted 22-26 tier.
+        $s226Fees = \App\Models\OldCenterFee226::where('department', $request->department)
+            ->orderBy('course')
+            ->get()
+            ->map(function ($row) use ($institute) {
+                $type = $institute->fee_226_type;
+                return [
+                    'course'      => $row->course,
+                    'current_fee' => $row->new_fee !== null ? (float) $row->new_fee : null,
+                    'old_fee'     => in_array($type, \App\Models\OldCenterFee226::FEE_TYPES, true)
+                        ? (float) $row->{$type}
+                        : null,
                 ];
             });
 
         return response()->json([
-            'status'    => 200,
-            'data'      => $fees,
-            'fee_type'  => $feeType,
-            'fee_label' => match ($feeType) {
-                'center1' => 'Center Fee 1',
-                'center2' => 'Center Fee 2',
-                'center3' => 'Center Fee 3',
-                default   => 'Not Assigned',
-            },
+            'status' => 200,
+            'data'   => [
+                'new'  => $newFees,
+                'old'  => $oldFees,
+                's226' => $s226Fees,
+            ],
         ]);
     }
 

@@ -12,6 +12,15 @@
 <script>
     // Global toast helper (declared at top-level scope so all blocks — inside and
     // outside $(document).ready — can use it)
+    // Mobile & Aadhaar inputs — digits only, capped at 10 / 12 digits
+    // (works across all admission forms: new, old, 22-26).
+    $(document).on('input', '#applicant-mobile-no, #old-mobile-number, #s226-mobile-number', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 10);
+    });
+    $(document).on('input', '#applicant-aadhaar-no, #old-aadhaar-no, #s226-aadhaar-no', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 12);
+    });
+
     function showLiveToast(type, heading, message) {
         const toastEl = document.getElementById('liveToast');
         if (!toastEl) {
@@ -3504,6 +3513,27 @@
                         </div>
 
                     `);
+                showLiveToast('danger', 'Error', 'All fields are required!');
+                return;
+            }
+            if (!/^\d{10}$/.test(applicantMobileno)) {
+                $('#personal-details-form-show .personal-details-form-show-result').html(`
+                        <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
+                            <strong>Mobile number must be exactly 10 digits!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                showLiveToast('danger', 'Error', 'Mobile number must be exactly 10 digits!');
+                return;
+            }
+            if (!/^\d{12}$/.test(applicantAAdhaarno)) {
+                $('#personal-details-form-show .personal-details-form-show-result').html(`
+                        <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
+                            <strong>Aadhaar number must be exactly 12 digits!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
                 return;
             }
 
@@ -3526,6 +3556,7 @@
                             </div>
 
                         `);
+                        showLiveToast('success', 'Success', response.message);
                         $(document).find('#student-enrollment-no, #student-enrollment-no-two, #student-enrollment-no-three, #student-enrollment-no-four').val(response.enrollment_no || response.application_no);
                         $('.online-application-view-data .col-md-9 .academic-details-form').siblings().hide();
                         $('.online-application-view-data .col-md-9 .academic-details-form').show();
@@ -3582,6 +3613,7 @@
                         </div>
 
                         `);
+                    showLiveToast('danger', 'Error', String(errorMessages).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
 
                     setTimeout(() => {
                         $('#personal-details-form-show .btn-close').click();
@@ -4123,6 +4155,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 success: function(response) {
                     if (response.status == 200) {
                         $('.result-old-centre-admission-table').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                        showLiveToast('success', 'Approved', response.message);
                         window.loadOldInstPending();
                         window.loadOldInstApproved();
                         setTimeout(function() { $('.result-old-centre-admission-table .alert').alert('close'); }, 3000);
@@ -4132,6 +4165,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     let msg = 'Something went wrong. Please try again.';
                     if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
                     $('.result-old-centre-admission-table').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    showLiveToast('danger', 'Error', msg);
                     setTimeout(function() { $('.result-old-centre-admission-table .alert').alert('close'); }, 5000);
                 }
             });
@@ -4149,6 +4183,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 success: function(response) {
                     if (response.status === 200) {
                         $('.result-old-centre-admission-table').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                        showLiveToast('danger', 'Rejected', response.message);
                         window.loadOldInstPending();
                         window.loadOldInstRejected();
                         setTimeout(function() { $('.result-old-centre-admission-table .alert').alert('close'); }, 3000);
@@ -4242,6 +4277,18 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         $(document).on('submit', '#student-226-admission', function(e) {
             e.preventDefault();
             var form = $(this);
+            var s226Mobile = $('#s226-mobile-number').val();
+            var s226Aadhaar = $('#s226-aadhaar-no').val();
+            if (!/^\d{10}$/.test(s226Mobile)) {
+                form.find('.result-student-226-admission').html('<div class="alert alert-danger fze alert-dismissible fade show" role="alert"><strong>Mobile number must be exactly 10 digits!</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                showLiveToast('danger', 'Error', 'Mobile number must be exactly 10 digits!');
+                return;
+            }
+            if (!/^\d{12}$/.test(s226Aadhaar)) {
+                form.find('.result-student-226-admission').html('<div class="alert alert-danger fze alert-dismissible fade show" role="alert"><strong>Aadhaar number must be exactly 12 digits!</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
+                return;
+            }
             $.ajax({
                 url: "{{ route('student-226-admission') }}",
                 method: 'POST',
@@ -4254,6 +4301,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         $('#admin-226-fee-preview').hide();
                         const alertClass = response.wallet_warning ? 'alert-warning' : 'alert-success';
                         form.find('.result-student-226-admission').html('<div class="alert ' + alertClass + ' fze alert-dismissible fade show" role="alert">' + response.message + '<button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        showLiveToast(response.wallet_warning ? 'warning' : 'success', response.wallet_warning ? 'Insufficient Wallet' : 'Success', response.wallet_warning ? (response.message + ' ' + response.wallet_warning) : response.message);
                         // Refresh the marks-entry list so the new student appears there
                         // without a page reload (the table is server-rendered at load).
                         loadAdmin226MarksEntryTable();
@@ -4274,6 +4322,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         message = xhr.responseJSON.message;
                     }
                     form.find('.result-student-226-admission').html('<div class="alert alert-danger fze alert-dismissible fade show" role="alert">' + message + '<button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    showLiveToast('danger', 'Error', String(message).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
                 }
             });
         });
@@ -4388,6 +4437,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 success: function(response) {
                     if (response.status == 200) {
                         $('.result-s226-centre-admission-table').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                        showLiveToast('success', 'Approved', response.message);
                         window.loadS226InstPending();
                         window.loadS226InstApproved();
                         setTimeout(function() { $('.result-s226-centre-admission-table .alert').alert('close'); }, 3000);
@@ -4397,6 +4447,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     var msg = 'Something went wrong. Please try again.';
                     if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
                     $('.result-s226-centre-admission-table').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    showLiveToast('danger', 'Error', msg);
                     setTimeout(function() { $('.result-s226-centre-admission-table .alert').alert('close'); }, 5000);
                 }
             });
@@ -4414,6 +4465,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 success: function(response) {
                     if (response.status === 200) {
                         $('.result-s226-centre-admission-table').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                        showLiveToast('danger', 'Rejected', response.message);
                         window.loadS226InstPending();
                         window.loadS226InstRejected();
                         setTimeout(function() { $('.result-s226-centre-admission-table .alert').alert('close'); }, 3000);
@@ -7523,6 +7575,18 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 }
             });
         }
+        // Expand abbreviated years in a session: "2024-25" → "2024", "2025"
+        // (also handles the full "2024-2025" format). The century is taken from
+        // the first full 4-digit year in the session.
+        function instExpandSessionYear(p, baseYear) {
+            p = String(p || '').trim();
+            if (/^\d{2}$/.test(p)) {
+                var century = (/^\d{4}$/.test(String(baseYear || ''))) ? String(baseYear).slice(0, 2) : '20';
+                return century + p;
+            }
+            return p;
+        }
+
         // Year dropdown mirrors the session (2025-2026 → 2025, 2026) — like the new admission form
         function populateYearFromSessionSelect(sessionSelector, yearSelector) {
             const session = $(sessionSelector).val();
@@ -7533,8 +7597,10 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             const parts = session.split('-');
             let opts = '<option value="" class="main-font fze text-capitalize">Choose Year</option>';
             if (parts.length === 2 && parts[0] && parts[1]) {
-                opts += '<option value="' + parts[0].trim() + '" class="main-font fze text-capitalize">' + parts[0].trim() + '</option>';
-                opts += '<option value="' + parts[1].trim() + '" class="main-font fze text-capitalize">' + parts[1].trim() + '</option>';
+                var year1 = instExpandSessionYear(parts[0], parts[0]);
+                var year2 = instExpandSessionYear(parts[1], year1);
+                opts += '<option value="' + year1 + '" class="main-font fze text-capitalize">' + year1 + '</option>';
+                opts += '<option value="' + year2 + '" class="main-font fze text-capitalize">' + year2 + '</option>';
             }
             $(yearSelector).html(opts);
         }
@@ -7573,6 +7639,28 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         $(this).on('submit', '#old-student-admission', function(e) {
             e.preventDefault();
             let form = $(this);
+            let oldMobile = $('#old-mobile-number').val();
+            let oldAadhaar = $('#old-aadhaar-no').val();
+            if (!/^\d{10}$/.test(oldMobile)) {
+                form.find('.result-old-student-admission').html(`
+                    <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                        <strong>Mobile number must be exactly 10 digits!</strong>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
+                showLiveToast('danger', 'Error', 'Mobile number must be exactly 10 digits!');
+                return;
+            }
+            if (!/^\d{12}$/.test(oldAadhaar)) {
+                form.find('.result-old-student-admission').html(`
+                    <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                        <strong>Aadhaar number must be exactly 12 digits!</strong>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
+                showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
+                return;
+            }
             $.ajax({
                 url: "{{ route('old-student-admission') }}",
                 method: 'POST',
@@ -7590,6 +7678,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         `);
+                        showLiveToast(response.wallet_warning ? 'warning' : 'success', response.wallet_warning ? 'Insufficient Wallet' : 'Success', response.wallet_warning ? (response.message + ' ' + response.wallet_warning) : response.message);
                         // Refresh the marks-entry list so the new student appears there
                         // without a page reload (the table is server-rendered at load).
                         loadAdminOldMarksEntryTable();
@@ -7615,6 +7704,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                             <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                     `);
+                    showLiveToast('danger', 'Error', String(message).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
                 }
             });
         });
@@ -8066,8 +8156,11 @@ $(document).on('change', '#occupied-session', function() {
     var yrHtml = '<option value="">Choose Year</option>';
     if (session) {
         var parts = session.split('-');
+        // Expand abbreviated years: "2024-25" → "2024", "2025"
+        var base = '';
+        parts.forEach(function(p) { p = p.trim(); if (/^\d{4}$/.test(p)) { base = p; } });
         parts.forEach(function(p) {
-            p = p.trim();
+            p = instExpandSessionYear(p, base);
             if (/^\d{4}$/.test(p)) {
                 yrHtml += '<option value="' + p + '">' + p + '</option>';
             }
@@ -9355,8 +9448,9 @@ function dsFormatDisplay(dateStr) {
                 }
                 const parts = session.split('-');
                 if (parts.length === 2 && parts[0] && parts[1]) {
-                    const year1 = parts[0].trim();
-                    const year2 = parts[1].trim();
+                    // Expand abbreviated years: "2024-25" → "2024", "2025"
+                    const year1 = instExpandSessionYear(parts[0], parts[0]);
+                    const year2 = instExpandSessionYear(parts[1], year1);
                     let opts = '<option value="">Choose Year</option>';
                     opts += '<option value="' + year1 + '">' + year1 + '</option>';
                     opts += '<option value="' + year2 + '">' + year2 + '</option>';
@@ -13122,8 +13216,11 @@ function dsFormatDisplay(dateStr) {
             var yrHtml = '<option value="">Choose Year</option>';
             if (session) {
                 var parts = session.split('-');
+                // Expand abbreviated years: "2024-25" → "2024", "2025"
+                var base = '';
+                $.each(parts, function(i, p) { p = p.trim(); if (/^\d{4}$/.test(p)) { base = p; } });
                 $.each(parts, function(i, p) {
-                    p = p.trim();
+                    p = instExpandSessionYear(p, base);
                     if (/^\d{4}$/.test(p)) {
                         yrHtml += '<option value="' + p + '">' + p + '</option>';
                     }
@@ -15105,8 +15202,11 @@ function dsFormatDisplay(dateStr) {
             var yrHtml = '<option value="">Choose Year</option>';
             if (session) {
                 var parts = session.split('-');
+                // Expand abbreviated years: "2024-25" → "2024", "2025"
+                var base = '';
+                $.each(parts, function(i, p) { p = p.trim(); if (/^\d{4}$/.test(p)) { base = p; } });
                 $.each(parts, function(i, p) {
-                    p = p.trim();
+                    p = instExpandSessionYear(p, base);
                     if (/^\d{4}$/.test(p)) {
                         yrHtml += '<option value="' + p + '">' + p + '</option>';
                     }

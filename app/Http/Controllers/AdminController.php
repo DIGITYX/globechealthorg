@@ -1840,6 +1840,20 @@ class AdminController extends Controller
             ],
         );
 
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $getData["applicant-aadhaar-no"],
+            $getData["applicant-course"],
+            $getData["applicant-session"],
+            $getData["applicant-months"]
+        );
+        if ($duplicate) {
+            return response()->json([
+                "status" => 422,
+                "message" => "A student with this Aadhaar number has already taken admission in this course, session and batch.",
+                "errors" => ["applicant-aadhaar-no" => ["A student with this Aadhaar number has already taken admission in this course, session and batch."]],
+            ], 422);
+        }
+
         $matchData = [
             "application_no" => rand(1000000000, 9999999999),
             "applicant_enrollment_no" => "G" . rand(100000000, 999999999),
@@ -5410,6 +5424,20 @@ class AdminController extends Controller
                 "old-state.required" => "Please Enter Students State",
             ],
         );
+
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $request["old-aadhaar-no"],
+            $request["old-course"],
+            $request["old-session"],
+            $request["old-months"]
+        );
+        if ($duplicate) {
+            return response()->json([
+                "status" => 422,
+                "message" => "A student with this Aadhaar number has already taken admission in this course, session and batch.",
+                "errors" => ["old-aadhaar-no" => ["A student with this Aadhaar number has already taken admission in this course, session and batch."]],
+            ], 422);
+        }
 
         $matchData = [
             "old_name" => $request["old-name"],
@@ -12349,6 +12377,20 @@ class AdminController extends Controller
             's226-class-twsupporteddocument' => 'nullable|mimes:pdf',
         ]);
 
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $request['s226-aadhaar-no'],
+            $request['s226-course'],
+            $request['s226-session'],
+            $request['s226-months']
+        );
+        if ($duplicate) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'A student with this Aadhaar number has already taken admission in this course, session and batch.',
+                'errors' => ['s226-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course, session and batch.']],
+            ], 422);
+        }
+
         $matchData = [
             'old_name' => $request['s226-name'],
             'old_fathername' => $request['s226-fathername'],
@@ -12388,7 +12430,7 @@ class AdminController extends Controller
             'serial_no' => 'R50' . rand(100, 999),
             'application_no' => rand(1000000000, 9999999999),
             'password' => $this->generateStrongPassword(8),
-            'enrollment_no' => $this->oldStudentEnrollmentNumber($request['s226-session'] ?? null),
+            'enrollment_no' => $this->student226EnrollmentNumber($request['s226-session'] ?? null),
             'old_class_twschoolinstitution' => $request['s226-class-twschoolinstitution'],
             'old_class_twboardorcouncil' => $request['s226-class-twboardorcouncil'],
             'old_class_twfullmarks' => $request['s226-class-twfullmarks'],
@@ -12581,7 +12623,7 @@ class AdminController extends Controller
                 $student->status = 'approved';
                 $student->updated_at = now();
                 if (!$student->enrollment_no) {
-                    $student->enrollment_no = $this->oldStudentEnrollmentNumber($student->old_session);
+                    $student->enrollment_no = $this->student226EnrollmentNumber($student->old_session);
                 }
                 $student->save();
             });

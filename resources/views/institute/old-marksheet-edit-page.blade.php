@@ -160,6 +160,11 @@
 
     @section('extrajs')
     <script>
+    // Notify the institute dashboard (open in another tab) that marks were
+    // saved/submitted, so its marks-entry tables refresh without a page reload.
+    function instNotifyMarksUpdated() {
+        try { localStorage.setItem('instMarksUpdated', String(Date.now())); } catch (e) {}
+    }
     $(document).ready(function() {
         // Auto-calculate grade/result on marks input
         $(document).on('input', '.theory-marks, .practical-marks', function() {
@@ -257,6 +262,7 @@
                 success: function(res) {
                     msgBox.html('<div class="alert alert-success alert-dismissible fade show fze py-2 mb-2 alert-auto-dismiss"><strong>' + res.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
                     card.find('.semester-status-badge').removeClass('bg-secondary bg-danger').addClass('bg-info text-dark').text('Saved');
+                    instNotifyMarksUpdated();
                     // Re-add save + submit buttons
                     btn.remove();
                     card.find('.btn-submit-semester').remove();
@@ -365,6 +371,7 @@
                     success: function(res) {
                         successCount++;
                         card.find('.semester-status-badge').removeClass('bg-secondary bg-danger').addClass('bg-info text-dark').text('Saved');
+                        instNotifyMarksUpdated();
                         processNext(index + 1);
                     },
                     error: function(xhr) {
@@ -432,6 +439,7 @@
                     success: function(res) {
                         successCount++;
                         card.find('.semester-status-badge').removeClass('bg-info text-dark bg-secondary bg-danger').addClass('bg-warning text-dark').text('Submitted');
+                        instNotifyMarksUpdated();
                         processNext(index + 1);
                     },
                     error: function(xhr) {
@@ -467,6 +475,7 @@
                 success: function(res) {
                     msgBox.html('<div class="alert alert-success alert-dismissible fade show fze py-2 mb-2"><strong>' + res.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
                     card.find('.semester-status-badge').removeClass('bg-info text-dark bg-secondary bg-danger').addClass('bg-warning text-dark').text('Submitted');
+                    instNotifyMarksUpdated();
                     card.find('.btn-save-semester, .btn-submit-semester').remove();
                     var btnGroup = card.find('.card-body > .d-flex.gap-2.flex-wrap');
                     if (btnGroup.length) {

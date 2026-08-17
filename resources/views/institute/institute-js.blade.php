@@ -10,12 +10,39 @@
     .dataTables_filter input:focus { border-color: #7a0202; box-shadow: 0 0 0 .2rem rgba(122, 2, 2, .12); outline: 0; }
 </style>
 <script>
+    // Global toast helper (declared at top-level scope so all blocks — inside and
+    // outside $(document).ready — can use it). Pops the maroon #liveToast at the
+    // bottom-right of the page so submit results are visible even when the form
+    // itself is scrolled out of view.
+    function showLiveToast(type, heading, message) {
+        const toastEl = document.getElementById('liveToast');
+        if (!toastEl) {
+            console.warn('liveToast element not found');
+            return;
+        }
+        const headingEl = toastEl.querySelector('.heading-toast');
+        const bodyEl = toastEl.querySelector('.toast-body');
+        if (headingEl) headingEl.textContent = heading;
+        if (bodyEl) bodyEl.textContent = message;
+        const toast = new bootstrap.Toast(toastEl);
+        toast.show();
+    }
+
     $(document).ready(function() {
         // Never serve a cached AJAX GET in the institute panel — application
         // pending/approved lists and marks tables must always reflect the current
         // DB state after form submit / admin decisions (fixes stale rows until
         // a manual page refresh).
         $.ajaxSetup({ cache: false });
+
+        // Mobile & Aadhaar inputs — digits only, capped at 10 / 12 digits
+        // (works across all admission forms: new, old, 22-26).
+        $(document).on('input', '#applicant-mobile-no, #old-mobile-number, #s226-mobile-number', function () {
+            this.value = this.value.replace(/\D/g, '').slice(0, 10);
+        });
+        $(document).on('input', '#applicant-aadhaar-no, #old-aadhaar-no, #s226-aadhaar-no', function () {
+            this.value = this.value.replace(/\D/g, '').slice(0, 12);
+        });
 
         $('.online-application-view-data .col-md-9 .personal-details-form').siblings().hide();
 
@@ -130,21 +157,11 @@
             });
         }
 
-        // Poll quietly while the online student applications tab is open so
-        // admin approvals/rejections show up without a page reload.
-        var instStudentRefreshTimer = null;
-
+        // Fetch fresh data every time the tab is opened — no background polling
+        // (each poll opened a MySQL connection and hit the shared-hosting
+        // max_connections_per_hour quota).
         $('#v-pills-student-applications-tab').on('shown.bs.tab', function() {
             loadInstituteStudentApplications();
-            if (instStudentRefreshTimer) clearInterval(instStudentRefreshTimer);
-            instStudentRefreshTimer = setInterval(loadInstituteStudentApplications, 60000);
-        });
-
-        $('#v-pills-student-applications-tab').on('hide.bs.tab', function() {
-            if (instStudentRefreshTimer) {
-                clearInterval(instStudentRefreshTimer);
-                instStudentRefreshTimer = null;
-            }
         });
 
         loadInstituteStudentApplications();
@@ -291,53 +308,11 @@
             });
         }
 
-        // Silent AJAX refresh: while the old-site old-student view tab is open, keep
-        // polling the API quietly so approvals/rejections made by the admin appear here
-        // without any page reload.
-        var instOldStudentRefreshTimer = null;
-
-        function instOldStudentSilentRefresh() {
-            // Background tabs must not poll — see loadInstituteStudentApplications.
-            if (document.hidden) return;
-            // If the user has filters active on the approved/rejected tables, a full
-            // re-render would wipe their filtered view. Refresh only the pending list
-            // + status badges instead, and leave the filtered tables untouched.
-            var filtersActive = ['#inst-old-approved-filter-dept', '#inst-old-approved-filter-course',
-                '#inst-old-approved-filter-session', '#inst-old-approved-filter-legacy',
-                '#inst-old-rejected-filter-dept', '#inst-old-rejected-filter-course',
-                '#inst-old-rejected-filter-session'].some(function(sel) { return !!$(sel).val(); });
-
-            if (filtersActive) {
-                $.ajax({
-                    url: "{{ route('institute-old-student-applications') }}",
-                    method: 'GET',
-                    dataType: 'json',
-                    cache: false,
-                    success: function(data) {
-                        var oldStudents = Array.isArray(data) ? data : [];
-                        var pending = oldStudents.filter(function(s) {
-                            return s.status === 'pending' || s.status === null || s.status === '';
-                        });
-                        $('#inst-old-pending-count').text(pending.length);
-                        renderInstituteOldStudentApplications('pending', pending);
-                    }
-                });
-                return;
-            }
-            loadInstituteOldStudentApplications();
-        }
-
+        // Fetch fresh data every time the old-site old-student view tab is opened —
+        // no background polling (each poll opened a MySQL connection and hit the
+        // shared-hosting max_connections_per_hour quota).
         $('#v-pills-old-site-old-student-tab').on('shown.bs.tab', function() {
             loadInstituteOldStudentApplications();
-            if (instOldStudentRefreshTimer) clearInterval(instOldStudentRefreshTimer);
-            instOldStudentRefreshTimer = setInterval(instOldStudentSilentRefresh, 60000);
-        });
-
-        $('#v-pills-old-site-old-student-tab').on('hide.bs.tab', function() {
-            if (instOldStudentRefreshTimer) {
-                clearInterval(instOldStudentRefreshTimer);
-                instOldStudentRefreshTimer = null;
-            }
         });
 
         // ─── Old Student Filter logic for Approved / Rejected tables ────
@@ -1269,6 +1244,17 @@
             let formData = new FormData(this);
             if (applicantName == '' || applicantFatherName == '' || applicantMotherName == '' || applicantMobileno == '' || applicantEmail == '' || applicantAAdhaarno == '' || applicantCaste == '' || applicantGender == '' || applicantReligion == '' || applicantPhysical == '' || applicantBloodGrp == '' || applicantCourseDepartment == '' || applicantCourse == '' || applicantMonth == '' || applicantSession == '' || applicantNationality == '' || applicantDistrict == '' || applicantVillage == '' || applicantCity == '' || applicantZip == '' || applicantDob == '' || applicantPost == '' || applicantState == '' || !applicantProfile || !applicantAADHAR || !applicantSignature) {
                 $('#personal-details-form-show .personal-details-form-show-result').html('<div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert"><strong>All fields are required!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                showLiveToast('danger', 'Error', 'All fields are required!');
+                return;
+            }
+            if (!/^\d{10}$/.test(applicantMobileno)) {
+                $('#personal-details-form-show .personal-details-form-show-result').html('<div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert"><strong>Mobile number must be exactly 10 digits!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                showLiveToast('danger', 'Error', 'Mobile number must be exactly 10 digits!');
+                return;
+            }
+            if (!/^\d{12}$/.test(applicantAAdhaarno)) {
+                $('#personal-details-form-show .personal-details-form-show-result').html('<div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert"><strong>Aadhaar number must be exactly 12 digits!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
                 return;
             }
             $.post({
@@ -1279,6 +1265,7 @@
                     success: function(response) {
                         if (response.status == 'success') {
                             $('#personal-details-form-show').find('.personal-details-form-show-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                            showLiveToast('success', 'Success', response.message);
                             if (response.enrollment_no) {
                                 $('#student-enrollment-no').val(response.enrollment_no);
                                 $('#student-enrollment-no-two').val(response.enrollment_no);
@@ -1311,6 +1298,7 @@
                             errorMessages = 'Something went wrong. Please try again.';
                         }
                         $('#personal-details-form-show').find('.personal-details-form-show-result').html('<div class="alert alert-info alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-frown me-3"></i>' + errorMessages + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        showLiveToast('danger', 'Error', String(errorMessages).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
                         setTimeout(function() {
                             $('#personal-details-form-show .btn-close').click();
                         }, 4000);
@@ -1489,6 +1477,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 success: function(response) {
                     if (response.status === 'success') {
                         $('#academic-basic-details-form-view').html('<div class="alert alert-success text-center fze p-4 mb-0"><h5 class="fw-bold"><i class="bi bi-check-circle-fill me-2"></i>Form Submitted Successfully!</h5><p class="mb-1 fze-1">Application No: <strong>' + (response.application_no || '') + '</strong></p><p class="mb-0">' + response.message + '</p></div>');
+                        // New application was created — show it in the applications list
+                        loadInstituteStudentApplications();
                     }
                 },
                 error: function(xhr) {
@@ -1647,6 +1637,28 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $(this).on('submit', '#old-student-admission', function(e) {
             e.preventDefault();
             let form = $(this);
+            let oldMobile = $('#old-mobile-number').val();
+            let oldAadhaar = $('#old-aadhaar-no').val();
+            if (!/^\d{10}$/.test(oldMobile)) {
+                form.find('.result-old-student-admission').html(`
+                    <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                        <strong>Mobile number must be exactly 10 digits!</strong>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
+                showLiveToast('danger', 'Error', 'Mobile number must be exactly 10 digits!');
+                return;
+            }
+            if (!/^\d{12}$/.test(oldAadhaar)) {
+                form.find('.result-old-student-admission').html(`
+                    <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                        <strong>Aadhaar number must be exactly 12 digits!</strong>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
+                showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
+                return;
+            }
             $.ajax({
                 url: "{{ route('institute-old-student-admission') }}",
                 method: 'POST',
@@ -1664,6 +1676,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         `);
+                        showLiveToast('success', 'Success', response.message);
                         // If the institute wallet can't cover this course, warn about it
                         // alongside the success message (submission is still saved).
                         if (response.wallet_warning) {
@@ -1673,10 +1686,13 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
                             `);
+                            showLiveToast('warning', 'Insufficient Wallet', response.wallet_warning);
                         }
-                        // Silently re-fetch the applications so the new one appears
-                        // in the pending list without a full list reload
-                        instOldStudentSilentRefresh();
+                        // Re-fetch the applications so the new one appears
+                        // in the pending list without a page reload
+                        loadInstituteOldStudentApplications();
+                        // Admission fees come out of the wallet — refresh its balance too
+                        loadDashboardWalletBalance();
                     }
                 },
                 error: function(xhr) {
@@ -1704,6 +1720,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                     `);
+                    showLiveToast('danger', 'Error', String(message).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
                 }
             });
         });
@@ -1845,6 +1862,23 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             });
         });
 
+        // ─── Dashboard wallet balance (fetch on tab open / page load) ─────
+        function loadDashboardWalletBalance() {
+            if (document.hidden) return;
+            $.get("{{ route('institute-wallet-balance') }}", function(data) {
+                if (data && data.status === 200) {
+                    $('#dashboard-wallet-balance').text('\u20B9' + Number(data.balance).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+                }
+            });
+        }
+        $('#v-pills-dashboard-tab').on('shown.bs.tab', loadDashboardWalletBalance);
+        loadDashboardWalletBalance();
+
+        // ─── Renewal (fetch fresh info each time the sidebar tab is opened) ─
+        $('#v-pills-renewal-tab').on('shown.bs.tab', function() {
+            if (typeof window.loadRenewalInfo === 'function') window.loadRenewalInfo();
+        });
+
         // ─── Wallet JS ──────────────────────────────────────────
         (function() {
             function loadWalletData() {
@@ -1934,6 +1968,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         if (response.status === 200) {
                             $('.request-topup-result').html(`<div class="alert alert-success fze">${response.message}</div>`);
                             loadWalletData();
+                            loadDashboardWalletBalance();
                             setTimeout(function() { $('#requestTopupModal').modal('hide'); }, 2000);
                         }
                     },
@@ -2063,6 +2098,12 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         });
 
         })();
+
+        // Tab/sub-tab handlers later in this file live outside $(document).ready,
+        // so expose the loaders they call on window to avoid ReferenceErrors.
+        window.loadInstituteStudentApplications = loadInstituteStudentApplications;
+        window.loadInstituteOldStudentApplications = loadInstituteOldStudentApplications;
+        window.loadDashboardWalletBalance = loadDashboardWalletBalance;
 
     });
 
@@ -2203,8 +2244,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 if (sessionVal) {
                     var parts = sessionVal.split('-');
                     if (parts.length === 2 && parts[0] && parts[1]) {
-                        var year1 = parts[0].trim();
-                        var year2 = parts[1].trim();
+                        // Expand abbreviated years: "2024-25" → "2024", "2025"
+                        var year1 = instExpandSessionYear(parts[0], parts[0]);
+                        var year2 = instExpandSessionYear(parts[1], year1);
                         var opts = '<option value="">Choose Year</option>';
                         opts += '<option value="' + year1 + '">' + year1 + '</option>';
                         opts += '<option value="' + year2 + '">' + year2 + '</option>';
@@ -2306,6 +2348,15 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
     $(document).on('change', '#inst-syllabus-course', function() {
         loadInstituteSyllabus();
     });
+
+    // Re-run the syllabus query when the tab is opened, so newly published
+    // syllabi appear without a page reload. No polling.
+    document.getElementById('v-pills-institute-syllabus-tab').addEventListener('shown.bs.tab', function () {
+        if (typeof loadInstituteSyllabus === 'function' && $('#inst-syllabus-department').val()) {
+            loadInstituteSyllabus();
+        }
+    });
+
         // ─── Syllabus PDF download with loading spinner ──────────────────
         $(document).on('click', '#inst-download-syllabus-pdf', function() {
             var btn = $(this);
@@ -2424,9 +2475,11 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
     // CENTER FEE TAB — load tier badge + table on tab show
     // ═══════════════════════════════════════════════════════════════
     document.getElementById('v-pills-center-fee-tab').addEventListener('shown.bs.tab', function () {
-        // Load tier info from first API call with any dept (or just show badge from DOM)
-        // We'll show tier when department is selected
-        $('#inst-cf-tier-badge').text('Select a department to view fees');
+        // Each student-type section has its own department filter — re-run the
+        // fee fetch for any that already have a department selected.
+        ['new', 'old', 's226'].forEach(function (type) {
+            if ($('#inst-cf-dept-' + type).val()) loadInstCfFees(type);
+        });
     });
 
     // ═══════════════════════════════════════════════════════════════
@@ -2604,6 +2657,14 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         populateInstDsFilters();
     });
 
+    // Re-run the datesheet query when the tab is opened, so newly published
+    // datesheets appear without a page reload. No polling.
+    document.getElementById('v-pills-institute-datesheet-tab').addEventListener('shown.bs.tab', function () {
+        if (typeof loadInstituteDatesheet === 'function' && $('#inst-ds-department').val()) {
+            loadInstituteDatesheet();
+        }
+    });
+
     $(document).on('change', '#inst-ds-course', function() {
         populateInstDsFilters();
         loadInstituteDatesheet();
@@ -2613,51 +2674,130 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         loadInstituteDatesheet();
     });
 
-    $('#inst-cf-department').on('change', function () {
-        const dept = $(this).val();
+    function instCfMoney(v) {
+        return (v !== null && v !== undefined && !isNaN(parseFloat(v)))
+            ? '₹' + parseFloat(v).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+            : '<span class="text-muted small">N/A</span>';
+    }
+
+    // Center fee client-side pagination state (15 rows per page).
+    var instCfData = { 'new': [], 'old': [], 's226': [] };
+    var instCfPage = { 'new': 1, 'old': 1, 's226': 1 };
+    var INST_CF_PAGE_SIZE = 15;
+
+    function instCfRowHtml(f, useSessionCols) {
+        if (useSessionCols) {
+            return '<tr>'
+                + '<td class="fze main-font text-capitalize align-middle">' + f.course + '</td>'
+                + '<td class="fze main-font text-center align-middle fw-bold" style="color:#7a0202;">' + instCfMoney(f.current_fee) + '</td>'
+                + '<td class="fze main-font text-center align-middle">' + instCfMoney(f.old_fee) + '</td>'
+                + '</tr>';
+        }
+        return '<tr>'
+            + '<td class="fze main-font text-capitalize align-middle">' + f.course + '</td>'
+            + '<td class="fze main-font text-center align-middle fw-bold" style="color:#7a0202;">' + instCfMoney(f.fee) + '</td>'
+            + '</tr>';
+    }
+
+    // Render the current page of one student-type fee table (15 rows/page).
+    function renderInstCfPage(type) {
+        var useSessionCols = type !== 'old';
+        var colspan = useSessionCols ? 3 : 2;
+        var $tbody = $('#inst-cf-' + type + '-tbody');
+        var rows = instCfData[type] || [];
+        if (!rows.length) {
+            $tbody.html('<tr><td colspan="' + colspan + '" class="text-center fze text-muted py-3">No fee records found for this student type.</td></tr>');
+            $('#inst-cf-' + type + '-pagination').empty();
+            return;
+        }
+        var totalPages = Math.max(1, Math.ceil(rows.length / INST_CF_PAGE_SIZE));
+        if (instCfPage[type] > totalPages) instCfPage[type] = totalPages;
+        if (instCfPage[type] < 1) instCfPage[type] = 1;
+        var start = (instCfPage[type] - 1) * INST_CF_PAGE_SIZE;
+        var html = '';
+        rows.slice(start, start + INST_CF_PAGE_SIZE).forEach(function (f) {
+            html += instCfRowHtml(f, useSessionCols);
+        });
+        $tbody.html(html);
+        renderInstCfPagination(type, totalPages);
+    }
+
+    // Build the pagination nav for one student-type fee table.
+    function renderInstCfPagination(type, totalPages) {
+        var $nav = $('#inst-cf-' + type + '-pagination');
+        if (totalPages <= 1) { $nav.empty(); return; }
+        var current = instCfPage[type];
+        var html = '<nav><ul class="pagination pagination-sm justify-content-center mb-0">';
+        html += '<li class="page-item' + (current <= 1 ? ' disabled' : '') + '">'
+            + '<a class="page-link fze inst-cf-page-link" href="javascript:void(0)" data-type="' + type + '" data-page="' + (current - 1) + '">&laquo; Prev</a></li>';
+        var maxVisible = 7;
+        var startP = Math.max(1, current - Math.floor(maxVisible / 2));
+        var endP = Math.min(totalPages, startP + maxVisible - 1);
+        if (endP - startP < maxVisible - 1) startP = Math.max(1, endP - maxVisible + 1);
+        if (startP > 1) {
+            html += '<li class="page-item"><a class="page-link fze inst-cf-page-link" href="javascript:void(0)" data-type="' + type + '" data-page="1">1</a></li>';
+            if (startP > 2) html += '<li class="page-item disabled"><span class="page-link fze">...</span></li>';
+        }
+        for (var p = startP; p <= endP; p++) {
+            html += '<li class="page-item' + (p === current ? ' active' : '') + '">'
+                + '<a class="page-link fze inst-cf-page-link" href="javascript:void(0)" data-type="' + type + '" data-page="' + p + '">' + p + '</a></li>';
+        }
+        if (endP < totalPages) {
+            if (endP < totalPages - 1) html += '<li class="page-item disabled"><span class="page-link fze">...</span></li>';
+            html += '<li class="page-item"><a class="page-link fze inst-cf-page-link" href="javascript:void(0)" data-type="' + type + '" data-page="' + totalPages + '">' + totalPages + '</a></li>';
+        }
+        html += '<li class="page-item' + (current >= totalPages ? ' disabled' : '') + '">'
+            + '<a class="page-link fze inst-cf-page-link" href="javascript:void(0)" data-type="' + type + '" data-page="' + (current + 1) + '">Next &raquo;</a></li>';
+        html += '</ul></nav>';
+        $nav.html(html);
+    }
+
+    // Page-link click handler (delegated — table rows re-render on each page).
+    $(document).on('click', '.inst-cf-page-link', function (e) {
+        e.preventDefault();
+        var type = $(this).data('type');
+        var page = parseInt($(this).data('page'), 10);
+        if (!type || isNaN(page)) return;
+        var totalPages = Math.max(1, Math.ceil((instCfData[type] || []).length / INST_CF_PAGE_SIZE));
+        if (page < 1 || page > totalPages) return;
+        instCfPage[type] = page;
+        renderInstCfPage(type);
+    });
+
+    // Load fees for one student-type section using its own department filter.
+    function loadInstCfFees(type) {
+        var $dept = $('#inst-cf-dept-' + type);
+        var $tbody = $('#inst-cf-' + type + '-tbody');
+        var useSessionCols = type !== 'old';
+        var dept = $dept.val();
         if (!dept) {
-            $('#inst-cf-table-wrapper').hide();
-            $('#inst-cf-empty').hide();
+            $tbody.html('<tr><td colspan="' + (useSessionCols ? 3 : 2) + '" class="text-center fze text-muted py-3">Select a department to view fees</td></tr>');
+            $('#inst-cf-' + type + '-pagination').empty();
             return;
         }
         $.get("{{ route('institute-center-fees-fetch') }}", { department: dept }, function (res) {
-            if (!res.data || res.data.length === 0) {
-                $('#inst-cf-table-wrapper').hide();
-                $('#inst-cf-empty').show();
-                $('#inst-cf-tier-badge').text(res.fee_label || 'Not Assigned');
-                return;
-            }
-
-            // Update tier badge
-            $('#inst-cf-tier-badge').text(res.fee_label || 'Not Assigned');
-            $('#inst-cf-fee-col-header').text((res.fee_label || 'Your Fee') + ' (₹)');
-
-            let rows = '';
-            res.data.forEach(function (f) {
-                const centerFee = f.center_fee !== null
-                    ? '₹' + parseFloat(f.center_fee).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-                    : '<span class="text-muted small">N/A</span>';
-                rows += `
-                    <tr>
-                        <td class="fze main-font text-capitalize align-middle">${f.course}</td>
-                        <td class="fze main-font text-center align-middle fw-bold" style="color:#7a0202;">${centerFee}</td>
-                        <td class="fze main-font text-center align-middle">₹${parseFloat(f.old_fee).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-                        <td class="fze main-font text-center align-middle">₹${parseFloat(f.consultant_fee).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-                    </tr>`;
-            });
-
-            $('#inst-cf-tbody').html(rows);
-            $('#inst-cf-table-wrapper').show();
-            $('#inst-cf-empty').hide();
+            instCfData[type] = (res && res.data) ? (res.data[type] || []) : [];
+            instCfPage[type] = 1; // reset to page 1 on a fresh department load
+            renderInstCfPage(type);
         }).fail(function () {
-            $('#inst-cf-table-wrapper').hide();
-            $('#inst-cf-empty').show();
+            $tbody.html('<tr><td colspan="' + (useSessionCols ? 3 : 2) + '" class="text-center fze text-danger py-3">Failed to load fees.</td></tr>');
+            $('#inst-cf-' + type + '-pagination').empty();
         });
-    });
+    }
+
+    $('#inst-cf-dept-new').on('change', function () { loadInstCfFees('new'); });
+    $('#inst-cf-dept-old').on('change', function () { loadInstCfFees('old'); });
+    $('#inst-cf-dept-s226').on('change', function () { loadInstCfFees('s226'); });
 
     // ========== ADMIT CARD TAB ==========
     document.getElementById('v-pills-admit-card-tab').addEventListener('shown.bs.tab', function () {
-        $('#inst-admit-card-tbody').html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-info-circle me-2"></i>Select department and filters to load admit cards.</td></tr>');
+        // Fresh fetch on every tab open: if the user already picked filters, reload
+        // the admit-card list; otherwise show the filter prompt.
+        if (typeof loadInstAdmitCards === 'function') {
+            loadInstAdmitCards();
+        } else {
+            $('#inst-admit-card-tbody').html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-info-circle me-2"></i>Select department and filters to load admit cards.</td></tr>');
+        }
     });
 
     // Department \u2192 Course cascade
@@ -2874,9 +3014,13 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
     });
 
         // ========== ID CARD TAB ==========
-    // Show ID card tab event
+    // Show ID card tab event — fetch fresh approved students, then re-apply filters.
     document.getElementById('v-pills-id-card-tab').addEventListener('shown.bs.tab', function () {
-        filterIdCardTable();
+        if (typeof loadInstituteIdCardTable === 'function') {
+            loadInstituteIdCardTable();
+        } else {
+            filterIdCardTable();
+        }
     });
 
     // Department -> Course cascade
@@ -3101,6 +3245,18 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         // STUDENT 22-26 (institute panel) — admission form + applications
         // ═══════════════════════════════════════════════════════════════════
 
+        // Expand abbreviated years in a session: "2024-25" → "2024", "2025"
+        // (also handles the full "2024-2025" format). The century is taken from
+        // the first full 4-digit year in the session.
+        function instExpandSessionYear(p, baseYear) {
+            p = String(p || '').trim();
+            if (/^\d{2}$/.test(p)) {
+                var century = (/^\d{4}$/.test(String(baseYear || ''))) ? String(baseYear).slice(0, 2) : '20';
+                return century + p;
+            }
+            return p;
+        }
+
         // Year dropdown mirrors the session (2025-2026 → 2025, 2026) — like the new admission form.
         // Defined at top level (outside $(document).ready) so both the old-student handler
         // inside ready and the 22-26 handler below can call it.
@@ -3113,8 +3269,10 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             const parts = session.split('-');
             let opts = '<option value="" class="main-font fze text-capitalize">Choose Year</option>';
             if (parts.length === 2 && parts[0] && parts[1]) {
-                opts += '<option value="' + parts[0].trim() + '" class="main-font fze text-capitalize">' + parts[0].trim() + '</option>';
-                opts += '<option value="' + parts[1].trim() + '" class="main-font fze text-capitalize">' + parts[1].trim() + '</option>';
+                var year1 = instExpandSessionYear(parts[0], parts[0]);
+                var year2 = instExpandSessionYear(parts[1], year1);
+                opts += '<option value="' + year1 + '" class="main-font fze text-capitalize">' + year1 + '</option>';
+                opts += '<option value="' + year2 + '" class="main-font fze text-capitalize">' + year2 + '</option>';
             }
             $(yearSelector).html(opts);
         }
@@ -3211,6 +3369,28 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $(document).on('submit', '#student-226-admission', function(e) {
             e.preventDefault();
             let form = $(this);
+            let s226Mobile = $('#s226-mobile-number').val();
+            let s226Aadhaar = $('#s226-aadhaar-no').val();
+            if (!/^\d{10}$/.test(s226Mobile)) {
+                form.find('.result-student-226-admission').html(`
+                    <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                        <strong>Mobile number must be exactly 10 digits!</strong>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
+                showLiveToast('danger', 'Error', 'Mobile number must be exactly 10 digits!');
+                return;
+            }
+            if (!/^\d{12}$/.test(s226Aadhaar)) {
+                form.find('.result-student-226-admission').html(`
+                    <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                        <strong>Aadhaar number must be exactly 12 digits!</strong>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
+                showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
+                return;
+            }
             $.ajax({
                 url: "{{ route('institute-226-student-admission') }}",
                 method: 'POST',
@@ -3229,6 +3409,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         `);
+                        showLiveToast('success', 'Success', response.message);
                         // If the institute wallet can't cover this course, warn about it
                         // alongside the success message (submission is still saved).
                         if (response.wallet_warning) {
@@ -3238,10 +3419,13 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
                             `);
+                            showLiveToast('warning', 'Insufficient Wallet', response.wallet_warning);
                         }
-                        // Silently re-fetch the applications so the new one appears
-                        // in the pending list without a full list reload
-                        instS226SilentRefresh();
+                        // Re-fetch the applications so the new one appears
+                        // in the pending list without a page reload
+                        loadInstituteS226StudentApplications();
+                        // Admission fees come out of the wallet — refresh its balance too
+                        window.loadDashboardWalletBalance();
                     }
                 },
                 error: function(xhr) {
@@ -3269,6 +3453,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                     `);
+                    showLiveToast('danger', 'Error', String(message).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
                 }
             });
         });
@@ -3372,50 +3557,11 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             });
         }
 
-        // Silent AJAX refresh: quietly re-fetch the applications and update only the
-        // pending list + status counts, leaving the approved/rejected tables untouched
-        // (they reload when their tab is opened).
-        function instS226SilentRefresh() {
-            $.ajax({
-                url: "{{ route('institute-226-student-applications') }}",
-                method: 'GET',
-                dataType: 'json',
-                cache: false,
-                success: function(data) {
-                    var students = Array.isArray(data) ? data : [];
-                    var pending = students.filter(function(s) {
-                        return s.status === 'pending' || s.status === null || s.status === '';
-                    });
-                    var approved = students.filter(function(s) { return s.status === 'approved'; });
-                    var rejected = students.filter(function(s) {
-                        return s.status === 'rejected' || s.status === 'reject';
-                    });
-
-                    $('#inst-s226-pending-count').text(pending.length);
-                    $('#inst-s226-approved-count').text(approved.length);
-                    $('#inst-s226-rejected-count').text(rejected.length);
-                    renderInstituteS226Applications('pending', pending);
-                }
-            });
-        }
-
-        // Silent AJAX refresh for 22-26 applications: while the tab is open, keep
-        // polling quietly so approvals/rejections made by the admin appear here
-        // without any page reload. (No filters on this view, so a full refresh is
-        // always safe — unlike the old-student view above.)
-        var instS226RefreshTimer = null;
-
+        // Fetch fresh data every time the 22-26 applications tab is opened — no
+        // background polling (each poll opened a MySQL connection and hit the
+        // shared-hosting max_connections_per_hour quota).
         $('#v-pills-student-226-applications-tab').on('shown.bs.tab', function() {
             loadInstituteS226StudentApplications();
-            if (instS226RefreshTimer) clearInterval(instS226RefreshTimer);
-            instS226RefreshTimer = setInterval(loadInstituteS226StudentApplications, 60000);
-        });
-
-        $('#v-pills-student-226-applications-tab').on('hide.bs.tab', function() {
-            if (instS226RefreshTimer) {
-                clearInterval(instS226RefreshTimer);
-                instS226RefreshTimer = null;
-            }
         });
 
         // Also refresh approved/rejected lists the moment their sub-tab is opened,
@@ -3611,36 +3757,225 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             });
         }
 
-        // Refresh marks-entry & result tables when their tab opens, and keep
-        // polling quietly while the tab stays visible so admin marks approvals
-        // and newly entered marks appear without a page reload.
-        var instTablePollers = {};
+        // Fetch fresh data every time a marks-entry / result tab is opened — no
+        // background polling (each poll opened a MySQL connection and hit the
+        // shared-hosting max_connections_per_hour quota).
+        $('#v-pills-old-student-marks-entry-tab').on('shown.bs.tab', function() { loadInstituteOldMarksEntryTable(); });
+        $('#v-pills-student-226-marks-entry-tab').on('shown.bs.tab', function() { loadInstitute226MarksEntryTable(); });
+        $('#v-pills-old-result-tab').on('shown.bs.tab', function() { loadInstituteOldResultTable(); });
+        $('#v-pills-student-226-result-tab').on('shown.bs.tab', function() { loadInstitute226ResultTable(); });
 
-        function instPollStart(key, loadFn) {
-            instPollStartStop(key, loadFn, true);
+        // ─── New Student Marks Entry table (AJAX refresh) ──────────────────
+        function loadInstituteNewMarksEntryTable() {
+            // Fetch only when the tab is actually opened — no background polling.
+            if (document.hidden) return;
+            $.ajax({
+                url: "{{ route('institute-new-marks-entry-list') }}",
+                method: 'GET',
+                dataType: 'json',
+                cache: false,
+                success: function(data) {
+                    var students = (data && data.students) ? data.students : [];
+                    var $tbody = $('#inst-new-marks-entry-tbody');
+                    if (!students.length) {
+                        $tbody.html('<tr><td colspan="9" class="text-center text-muted fze py-4">No approved students found for marks entry.</td></tr>');
+                        return;
+                    }
+                    var html = '';
+                    students.forEach(function(s, i) {
+                        var name = [s.name].filter(Boolean).join(' ') || '-';
+                        html += '<tr>';
+                        html += '<th scope="row" class="text-capitalize fze main-font">' + (i + 1) + '</th>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (s.application_no || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (s.applicant_enrollment_no || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + name + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (s.applicant_mobile_no || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (s.applicant_course_department || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (s.applicant_course || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">';
+                        if (s.semester_statuses && s.semester_statuses.length) {
+                            s.semester_statuses.forEach(function(sem) {
+                                var st = sem.marksheet_status || '';
+                                var badge = st === 'saved' ? 'bg-info text-dark' : (st === 'submitted' ? 'bg-warning text-dark' : (st === 'approved' ? 'bg-success' : (st === 'rejected' ? 'bg-danger' : 'bg-secondary')));
+                                var icon = st === 'saved' ? 'bi-save' : (st === 'submitted' ? 'bi-hourglass-split' : (st === 'approved' ? 'bi-check-circle' : (st === 'rejected' ? 'bi-x-circle' : 'bi-clock')));
+                                html += '<span class="badge ' + badge + ' fze me-1 mb-1" title="' + st + '"><i class="bi ' + icon + ' me-1"></i>' + (sem.syllabus_year || '') + '</span>';
+                            });
+                        } else {
+                            html += '<span class="badge bg-secondary fze">No semesters yet</span>';
+                        }
+                        html += '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">';
+                        html += '<a href="{{ route("marksheet-edit-institute", "") }}/' + s.applicant_enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Edit Marksheet"><i class="fa-solid fa-file-invoice"></i></a>';
+                        html += '</td></tr>';
+                    });
+                    $tbody.html(html);
+                    // Re-init the DataTable that was created on page load.
+                    var $table = $('#v-pills-new-students-marks-entry-view .admin-application-table');
+                    if ($table.length && $.fn.DataTable.isDataTable($table[0])) { $table.DataTable().destroy(); }
+                    if ($table.find('tbody tr').length && $table.find('tbody tr:first td').length > 1) {
+                        $table.DataTable({ ordering: false });
+                    }
+                }
+            });
         }
-        function instPollStop(key) {
-            instPollStartStop(key, null, false);
-        }
-        function instPollStartStop(key, loadFn, start) {
-            if (instTablePollers[key]) {
-                clearInterval(instTablePollers[key]);
-                instTablePollers[key] = null;
-            }
-            if (start && loadFn) {
-                loadFn();
-                instTablePollers[key] = setInterval(loadFn, 60000);
-            }
-        }
+        $('#v-pills-new-students-marks-entry-tab').on('shown.bs.tab', function() { loadInstituteNewMarksEntryTable(); });
 
-        $('#v-pills-old-student-marks-entry-tab').on('shown.bs.tab', function() { instPollStart('oldMarks', loadInstituteOldMarksEntryTable); });
-        $('#v-pills-old-student-marks-entry-tab').on('hide.bs.tab', function() { instPollStop('oldMarks'); });
-        $('#v-pills-student-226-marks-entry-tab').on('shown.bs.tab', function() { instPollStart('s226Marks', loadInstitute226MarksEntryTable); });
-        $('#v-pills-student-226-marks-entry-tab').on('hide.bs.tab', function() { instPollStop('s226Marks'); });
-        $('#v-pills-old-result-tab').on('shown.bs.tab', function() { instPollStart('oldResult', loadInstituteOldResultTable); });
-        $('#v-pills-old-result-tab').on('hide.bs.tab', function() { instPollStop('oldResult'); });
-        $('#v-pills-student-226-result-tab').on('shown.bs.tab', function() { instPollStart('s226Result', loadInstitute226ResultTable); });
-        $('#v-pills-student-226-result-tab').on('hide.bs.tab', function() { instPollStop('s226Result'); });
+        // ─── New Student Results table (AJAX refresh) ──────────────────────
+        function loadInstituteNewResultTable() {
+            // Fetch only when the tab is actually opened — no background polling.
+            if (document.hidden) return;
+            $.ajax({
+                url: "{{ route('institute-new-result-list') }}",
+                method: 'GET',
+                dataType: 'json',
+                cache: false,
+                success: function(data) {
+                    var students = (data && data.students) ? data.students : [];
+                    var $tbody = $('#inst-new-result-tbody');
+                    if (!students.length) {
+                        $tbody.html('<tr><td colspan="5" class="text-center text-muted fze py-4">No approved students found.</td></tr>');
+                        return;
+                    }
+                    var html = '';
+                    students.forEach(function(s, i) {
+                        html += '<tr>';
+                        html += '<th scope="row" class="text-capitalize fze main-font">' + (i + 1) + '</th>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (s.applicant_enrollment_no || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (s.name || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (s.applicant_course || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">';
+                        if (s.semester_statuses && s.semester_statuses.length) {
+                            html += '<div class="d-flex justify-content-center gap-2 flex-wrap">';
+                            s.semester_statuses.forEach(function(sem) {
+                                if (sem.marksheet_status === 'approved') {
+                                    html += '<a href="{{ route("marksheet-show-institute-semester", ["", ""]) }}/' + s.applicant_enrollment_no + '/semester/' + encodeURIComponent(sem.syllabus_year || '') + '" target="_blank" class="btn btn-success shadow-none fze no-radius" title="STATEMENT OF MARKS — ' + (sem.syllabus_year || '') + '"><i class="bi bi-file-text me-1"></i> View Result — ' + (sem.syllabus_year || '') + '</a>';
+                                } else {
+                                    html += '<span class="btn btn-outline-secondary shadow-none fze no-radius disabled" title="Not available"><i class="bi bi-lock me-1"></i> ' + (sem.syllabus_year || '') + '</span>';
+                                }
+                            });
+                            html += '</div>';
+                        } else {
+                            html += '<span class="text-muted fze">No marksheets yet</span>';
+                        }
+                        html += '</td></tr>';
+                    });
+                    $tbody.html(html);
+                }
+            });
+        }
+        $('#v-pills-new-students-download-tab').on('shown.bs.tab', function() { loadInstituteNewResultTable(); });
+
+        // ─── New Student Rejected Marksheet review (AJAX refresh) ──────────
+        function loadInstituteNewMarksheetReview() {
+            // Fetch only when the tab is actually opened — no background polling.
+            if (document.hidden) return;
+            $.ajax({
+                url: "{{ route('institute-my-students') }}",
+                method: 'GET',
+                dataType: 'json',
+                cache: false,
+                success: function(data) {
+                    var students = Array.isArray(data) ? data : [];
+                    var rejected = students.filter(function(s) { return s.marksheet_status === 'rejected'; });
+                    var $tbody = $('#inst-new-marksheet-review-tbody');
+                    if (!rejected.length) {
+                        $tbody.html('<tr><td colspan="6" class="text-center fze text-muted py-4"><i class="bi bi-check-circle me-2"></i>No rejected marksheets found.</td></tr>');
+                        return;
+                    }
+                    var html = '';
+                    rejected.forEach(function(s, i) {
+                        var name = [s.applicant_first_name, s.applicant_last_name].filter(Boolean).join(' ') || '-';
+                        html += '<tr>';
+                        html += '<td class="text-center fze">' + (i + 1) + '</td>';
+                        html += '<td class="fze">' + (s.applicant_enrollment_no || '-') + '</td>';
+                        html += '<td class="fze">' + name + '</td>';
+                        html += '<td class="fze">' + (s.applicant_course || '-') + '</td>';
+                        html += '<td class="fze" title="' + (s.marksheet_rejected_reason || '') + '"><span class="text-truncate d-inline-block" style="max-width:200px;">' + (s.marksheet_rejected_reason || '-') + '</span></td>';
+                        html += '<td class="text-center"><a href="{{ route("date-entry-marksheet-edit-institute", "") }}/' + s.applicant_enrollment_no + '" class="btn btn-sm btn-warning fze" target="_blank" rel="noopener noreferrer" title="Edit & Resubmit"><i class="bi bi-pencil-square me-1"></i>Edit & Resubmit</a></td>';
+                        html += '</tr>';
+                    });
+                    $tbody.html(html);
+                }
+            });
+        }
+        $('#v-pills-marksheet-review-tab').on('shown.bs.tab', function() { loadInstituteNewMarksheetReview(); });
+
+        // ─── Old Student Rejected Marksheet review (AJAX refresh) ──────────
+        function loadInstituteOldMarksheetReview() {
+            // Fetch only when the tab is actually opened — no background polling.
+            if (document.hidden) return;
+            $.ajax({
+                url: "{{ route('institute-old-marksheet-review-list') }}",
+                method: 'GET',
+                dataType: 'json',
+                cache: false,
+                success: function(data) {
+                    var students = (data && data.students) ? data.students : [];
+                    var $tbody = $('#inst-old-marksheet-review-tbody');
+                    var rows = '';
+                    var count = 0;
+                    students.forEach(function(s) {
+                        (s.rejected_semesters || []).forEach(function(sem) {
+                            count++;
+                            rows += '<tr>';
+                            rows += '<td class="text-center fze">' + count + '</td>';
+                            rows += '<td class="fze">' + (s.enrollment_no || '-') + '</td>';
+                            rows += '<td class="fze">' + (s.old_name || '-') + '</td>';
+                            rows += '<td class="fze">' + (s.old_course || '-') + '</td>';
+                            rows += '<td class="fze">' + (sem.syllabus_year || '-') + '</td>';
+                            rows += '<td class="fze" title="' + (sem.rejected_reason || '') + '"><span class="text-truncate d-inline-block" style="max-width:200px;">' + (sem.rejected_reason || '-') + '</span></td>';
+                            rows += '<td class="text-center"><a href="{{ route("institute-old-marksheet-edit", "") }}/' + s.enrollment_no + '" target="_blank" class="btn btn-outline-info shadow-none fze btn-sm"><i class="bi bi-pencil me-1"></i> Edit & Resubmit</a></td>';
+                            rows += '</tr>';
+                        });
+                    });
+                    if (!count) {
+                        $tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-check-circle me-2"></i>No rejected old marksheets found.</td></tr>');
+                    } else {
+                        $tbody.html(rows);
+                    }
+                    // Re-init DataTable pagination after the AJAX re-render.
+                    paginateOldTables();
+                }
+            });
+        }
+        $('#v-pills-old-marksheet-review-tab').on('shown.bs.tab', function() { loadInstituteOldMarksheetReview(); });
+
+        // ─── ID Card table (AJAX refresh) ──────────────────────────────────
+        function loadInstituteIdCardTable() {
+            // Fetch only when the tab is actually opened — no background polling.
+            if (document.hidden) return;
+            $.ajax({
+                url: "{{ route('institute-my-students') }}",
+                method: 'GET',
+                dataType: 'json',
+                cache: false,
+                success: function(data) {
+                    var students = Array.isArray(data) ? data : [];
+                    var approved = students.filter(function(s) { return s.status === 'approved'; });
+                    var $tbody = $('#inst-id-card-tbody');
+                    if (!approved.length) {
+                        $tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-3">No approved students found.</td></tr>');
+                        return;
+                    }
+                    var html = '';
+                    approved.forEach(function(s, i) {
+                        var name = [s.applicant_first_name, s.applicant_last_name].filter(Boolean).join(' ') || '-';
+                        html += '<tr data-department="' + (s.applicant_course_department || '') + '" data-course="' + (s.applicant_course || '') + '" data-session="' + (s.applicant_course_session || '') + '">';
+                        html += '<td class="fze text-capitalize">' + (i + 1) + '</td>';
+                        html += '<td class="fze text-capitalize">' + (s.applicant_enrollment_no || '-') + '</td>';
+                        html += '<td class="fze text-capitalize">' + name + '</td>';
+                        html += '<td class="fze text-capitalize">' + (s.applicant_course_department || '-') + '</td>';
+                        html += '<td class="fze text-capitalize">' + (s.applicant_course || '-') + '</td>';
+                        html += '<td class="fze text-capitalize">' + (s.applicant_course_session || '-') + '</td>';
+                        html += '<td class="text-center"><a href="{{ url('institute/id-card') }}/' + s.applicant_enrollment_no + '" target="_blank" style="background-color:#7a0202; color:white;" class="btn btn-sm" title="View ID Card"><i class="bi bi-person-vcard"></i></a></td>';
+                        html += '</tr>';
+                    });
+                    $tbody.html(html);
+                    // Re-apply the client-side filters after the fresh rows load.
+                    filterIdCardTable();
+                }
+            });
+        }
 
         // ─── View 22-26 Student Details Modal ─────────────────────────────
         $(document).on('click', '.inst-s226-view-std-btn', function() {
@@ -3921,5 +4256,43 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i> Save Changes');
                 }
             });
+        });
+
+        // ─── Cross-tab marks-entry refresh ────────────────────────────────
+        // The marksheet edit pages open in a separate browser tab (target=_blank).
+        // When the institute saves/sends marks there, that page writes to
+        // localStorage, which fires a 'storage' event in THIS dashboard tab.
+        // We then re-fetch the marks-entry / result tables so the live status
+        // (saved / submitted / approved) shows up without a page reload or
+        // clicking any tab. No polling — it only fires when marks actually change.
+        var instMarksRefreshPending = false;
+
+        function instRefreshMarksEntryTables() {
+            if (document.hidden) return; // keep the flag; refresh when tab is visible again
+            instMarksRefreshPending = false;
+            loadInstituteOldMarksEntryTable();
+            loadInstitute226MarksEntryTable();
+            loadInstituteNewMarksEntryTable();
+            loadInstituteOldResultTable();
+            loadInstitute226ResultTable();
+            loadInstituteNewResultTable();
+            loadInstituteNewMarksheetReview();
+            loadInstituteOldMarksheetReview();
+        }
+
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'instMarksUpdated') {
+                instMarksRefreshPending = true;
+                instRefreshMarksEntryTables();
+            }
+        });
+
+        // Fallback: when the user closes the marks-entry tab and comes back to
+        // this dashboard tab, refresh if a save happened in the meantime.
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden && instMarksRefreshPending) instRefreshMarksEntryTables();
+        });
+        window.addEventListener('focus', function() {
+            if (instMarksRefreshPending) instRefreshMarksEntryTables();
         });
 </script>

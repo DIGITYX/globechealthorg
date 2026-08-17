@@ -26,10 +26,10 @@
                             </div>
                             <div class="col-md-12 mb-2">
                                 <label for="old-mobile-number" class="form-label text-capitalize main-font fze">contact no.</label>
-                                <input type="tel" class="form-control shadow-none fze" id="old-mobile-number" name="old-mobile-number">
+                                <input type="tel" class="form-control shadow-none fze" id="old-mobile-number" name="old-mobile-number" maxlength="10" pattern="[0-9]{10}" inputmode="numeric">
                             </div>
                             <div class="col-md-6 pe-1 mb-2">
-                                <input type="number" class="form-control shadow-none fze" id="old-aadhaar-no" placeholder="Please enter your aadhaar number" name="old-aadhaar-no">
+                                <input type="tel" class="form-control shadow-none fze" id="old-aadhaar-no" placeholder="Please enter your aadhaar number" name="old-aadhaar-no" maxlength="12" pattern="[0-9]{12}" inputmode="numeric">
                             </div>
                             <div class="col-md-6 mb-2 ps-1">
                                 <select id="old-caste" name="old-caste" class="form-select shadow-none main-font fze">
@@ -145,14 +145,16 @@
                             <div class="col-md-6 mb-2 ps-1">
                                 <div class="input-group">
                                     <span class="input-group-text main-font fze" id="profile">Profile</span>
-                                    <input type="file" class="form-control shadow-none main-font" id="old-profile-img" name="old-profile-img" aria-describedby="profile">
+                                    <input type="file" class="form-control shadow-none main-font" id="old-profile-img" name="old-profile-img" aria-describedby="profile" accept=".jpg,.jpeg,.png,.gif">
                                 </div>
+                                <small class="text-muted fze main-font">Allowed: JPG, PNG, GIF | Max: 300KB</small>
                             </div>
                             <div class="col-md-12 mb-2">
                                 <div class="input-group">
                                     <span class="input-group-text main-font fze" id="applicantAadhaar">Aadhaar</span>
                                     <input type="file" class="form-control shadow-none main-font" id="old-aadhaar-img" accept=".pdf" name="old-aadhaar-img" aria-describedby="applicantAadhaar">
                                 </div>
+                                <small class="text-muted fze main-font">Allowed: PDF</small>
                             </div>
                             <div class="col-md-12 mb-2 ps-1">
                                 <div class="row">
@@ -237,7 +239,8 @@
                                             </div>
                                             <div class="col-md-12">
                                                 <label for="old-class-tensupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                <input accept=".pdf, .jpg, .jpeg, .png" type="file" class="form-control shadow-none" id="old-class-tensupporteddocument" name="old-class-tensupporteddocument">
+                                                <input accept=".pdf" type="file" class="form-control shadow-none" id="old-class-tensupporteddocument" name="old-class-tensupporteddocument">
+                                                <small class="text-muted fze main-font">Allowed: PDF</small>
                                             </div>
                                         </div>
                                     </div>
@@ -273,7 +276,8 @@
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <label for="old-class-twsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                <input accept=".pdf, .jpg, .jpeg, .png" type="file" class="form-control shadow-none" id="old-class-twsupporteddocument" name="old-class-twsupporteddocument">
+                                                <input accept=".pdf" type="file" class="form-control shadow-none" id="old-class-twsupporteddocument" name="old-class-twsupporteddocument">
+                                                <small class="text-muted fze main-font">Allowed: PDF</small>
                                             </div>
                                         </div>
                                     </div>
@@ -307,7 +311,8 @@
                                             </div>
                                             <div class="col-md-12">
                                                 <label for="old-class-professionalsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none" id="old-class-professionalsupporteddocument" name="old-class-professionalsupporteddocument">
+                                                <input type="file" accept=".pdf" class="form-control shadow-none" id="old-class-professionalsupporteddocument" name="old-class-professionalsupporteddocument">
+                                                <small class="text-muted fze main-font">Allowed: PDF</small>
                                             </div>
                                         </div>
                                     </div>

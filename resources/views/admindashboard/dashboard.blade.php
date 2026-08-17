@@ -1014,14 +1014,14 @@
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <label for="applicant-mobile-no" class="form-label text-capitalize main-font fze mb-0">mobile no.</label>
-                                                                            <input type="number" class="form-control shadow-none main-font fze" id="applicant-mobile-no" name="applicant-mobile-no" placeholder="Enter Mobile No.">
+                                                                            <input type="tel" class="form-control shadow-none main-font fze" id="applicant-mobile-no" name="applicant-mobile-no" placeholder="Enter Mobile No." maxlength="10" pattern="[0-9]{10}" inputmode="numeric">
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <label for="applicant-email-id" class="form-label text-capitalize main-font fze mb-0">email id</label>
                                                                             <input type="email" class="form-control shadow-none main-font fze" id="applicant-email-id" name="applicant-email-id" placeholder="Enter Email Id">
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <input type="number" class="form-control shadow-none main-font fze" id="applicant-aadhaar-no" name="applicant-aadhaar-no" placeholder="Enter Aadhaar Number">
+                                                                            <input type="tel" class="form-control shadow-none main-font fze" id="applicant-aadhaar-no" name="applicant-aadhaar-no" placeholder="Enter Aadhaar Number" maxlength="12" pattern="[0-9]{12}" inputmode="numeric">
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <select id="applicant-caste" name="applicant-caste" class="form-select shadow-none main-font fze">

@@ -5554,11 +5554,13 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             let departmentDes = $(this).closest('tr').find('td').eq(1).text();
             let id = $(this).data('id');
             let isVisible = $(this).data('visible');
+            let hasSyllabus = $(this).data('has-syllabus');
 
             $(document).find('#edit-department-form #department-name').val(departmentName);
             $(document).find('#edit-department-form #department-description').val(departmentDes);
             $(document).find('#edit-department-form #id').val(id);
             $(document).find('#edit-department-form #department-is-visible').prop('checked', isVisible == 1);
+            $(document).find('#edit-department-form #department-has-syllabus').prop('checked', hasSyllabus == 1);
         });
 
         $(this).on('submit', '#edit-department-form', function(e) {
@@ -5670,7 +5672,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 syllabusEditQuill = new Quill('#syllabus-topic-editor', {
                     theme: 'snow',
                     placeholder: 'Enter topic details...',
-                    modules: { toolbar: [[{'header':[1,2,3,false]}],['bold','italic','underline'],[{'list':'ordered'},{'list':'bullet'}],['clean']] }
+                    readOnly: true,
+                    modules: { toolbar: false }
                 });
             }
         });
@@ -7570,8 +7573,38 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             });
         })();
 
+        // Admission form session options by department:
+        //  - Syllabus department  → all sessions available
+        //  - No-syllabus department → only the set current session (no old
+        //    sessions), validated against the session start/end dates and
+        //    today's world time.
+        var noSyllabusDeptList = @json($noSyllabusDepartments ?? []);
+        function filterAdmissionSessions(dept) {
+            var $sel = $('#applicant-session');
+            if (!$sel.length) return;
+            if (!dept || noSyllabusDeptList.indexOf(dept) === -1) {
+                // No department selected, or a syllabus department → all sessions
+                $sel.find('option').show();
+                return;
+            }
+            var today = new Date(); today.setHours(0,0,0,0);
+            $sel.find('option').each(function() {
+                var $opt = $(this);
+                var isCurrent = String($opt.data('is-current') || '') === '1';
+                var startRaw = $opt.data('start'), endRaw = $opt.data('end');
+                var inRange = true;
+                if (startRaw && endRaw) {
+                    var start = new Date(startRaw + 'T00:00:00');
+                    var end = new Date(endRaw + 'T00:00:00');
+                    inRange = today >= start && today <= end;
+                }
+                $opt.toggle(isCurrent && inRange);
+            });
+        }
+
         $(this).on('change', '#applicant-course-department', function() {
             let val = $(this).val();
+            if (typeof filterAdmissionSessions === 'function') filterAdmissionSessions(val);
             $.ajax({
                 url: "{{ route('course-fetch') }}",
                 method: 'POST',

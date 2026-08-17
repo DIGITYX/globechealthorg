@@ -1086,7 +1086,7 @@
 
 
 
-                                                                         <option value="{{ $session->session_name }}" class="main-font fze text-capitalize">{{ $session->session_name }}</option>
+                                                                         <option value="{{ $session->session_name }}" data-is-current="{{ $session->is_current ? 1 : 0 }}" data-start="{{ $session->start_date }}" data-end="{{ $session->end_date }}" class="main-font fze text-capitalize">{{ $session->session_name }}</option>
 
 
 
@@ -3856,11 +3856,19 @@
 
 
 
-                                                @forelse($instituteDepartments as $dept)
+                                                @forelse($allDepartments as $dept)
+
+
+
+                                                @if($dept->has_syllabus)
 
 
 
                                                 <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+
+
+
+                                                @endif
 
 
 
@@ -4218,11 +4226,19 @@
 
 
 
-                                                @forelse($instituteDepartments as $dept)
+                                                @forelse($allDepartments as $dept)
+
+
+
+                                                @if($dept->has_syllabus)
 
 
 
                                                 <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+
+
+
+                                                @endif
 
 
 
@@ -4538,7 +4554,15 @@
 
 
 
+                                                @if($dept->has_syllabus)
+
+
+
                                                 <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+
+
+
+                                                @endif
 
 
 
@@ -5084,11 +5108,19 @@
 
 
 
-                                                @forelse($instituteDepartments as $dept)
+                                                @forelse($allDepartments as $dept)
+
+
+
+                                                @if($dept->has_syllabus)
 
 
 
                                                 <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+
+
+
+                                                @endif
 
 
 

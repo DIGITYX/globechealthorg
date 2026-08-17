@@ -114,6 +114,10 @@ class InstituteController extends Controller
 
         $allSessions = \App\Models\AcademicSession::where('status', 'active')->orderBy('session_name')->get();
 
+        // Departments set as "No Syllabus" — admission forms for syllabus departments
+        // only offer the set current session (new session), not old sessions.
+        $noSyllabusDepartments = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
+
         // OLD academics module: departments & sessions (used by the old student admission form)
         $oldDepartments = ClgDepartmentOld::where('is_visible', 1)->where('deleted', 0)->orderBy('department')->get();
         $oldSessions = ClgSessionOld::where('status', 'active')->orderBy('session_name')->get();
@@ -235,7 +239,8 @@ class InstituteController extends Controller
 
         return view('institute.dashboard', compact(
             'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'oldstudents',
-            'newoldStudents', 'oldMarksEntryStudents', 'oldResultStudents', 'allSessions', 'oldInstituteDepartments',
+            'newoldStudents', 'oldMarksEntryStudents', 'oldResultStudents', 'allSessions', 'noSyllabusDepartments',
+            'oldInstituteDepartments',
             'oldDepartments', 'oldSessions',
             'oldDepartments226', 'oldSessions226', 'student226Students',
             'student226MarksEntryStudents', 'student226ResultStudents',
@@ -253,6 +258,9 @@ class InstituteController extends Controller
                      'applicant_course', 'applicant_course_session', 'applicant_course_month',
                      'applicant_course_department', 'applicant_mobile_no',
                      'status', 'rejected_reason', 'marksheet_status', 'marksheet_rejected_reason');
+
+        // Departments set as "No Syllabus" (has_syllabus = 0) have no exam flow
+        $noSyllabusDepts = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
 
         if ($request->filled('department')) {
             $query->where('applicant_course_department', $request->department);
@@ -284,7 +292,15 @@ class InstituteController extends Controller
                 $query->whereRaw('LOWER(status) = ?', [$status]);
             }
         }
-        return response()->json($query->orderByDesc('id')->get());
+        $students = $query->orderByDesc('id')->get();
+
+        // Flag departments set as "No Syllabus" so client-side tabs (id card,
+        // marksheet review) can exclude those students from their lists.
+        $students->each(function ($s) use ($noSyllabusDepts) {
+            $s->has_syllabus = !in_array($s->applicant_course_department, $noSyllabusDepts);
+        });
+
+        return response()->json($students);
     }
 
     public function FetchMyOldStudentApplications(Request $request)
@@ -906,10 +922,13 @@ class InstituteController extends Controller
     public function FetchInstituteNewMarksEntryList()
     {
         $institute = Auth::guard('center')->user();
+        // Departments set as "No Syllabus" (has_syllabus = 0) have no marks entry flow
+        $noSyllabusDepts = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
         $students = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
             ->with('semesterStatuses')
             ->get()
             ->filter(fn ($s) => $s->status === 'approved')
+            ->filter(fn ($s) => !in_array($s->applicant_course_department, $noSyllabusDepts))
             ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
             ->values()
             ->map(fn ($s) => [
@@ -936,10 +955,13 @@ class InstituteController extends Controller
     public function FetchInstituteNewResultList()
     {
         $institute = Auth::guard('center')->user();
+        // Departments set as "No Syllabus" (has_syllabus = 0) have no result flow
+        $noSyllabusDepts = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
         $students = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
             ->with('semesterStatuses')
             ->get()
             ->filter(fn ($s) => $s->status === 'approved')
+            ->filter(fn ($s) => !in_array($s->applicant_course_department, $noSyllabusDepts))
             ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
             ->values()
             ->map(fn ($s) => [
@@ -1124,6 +1146,7 @@ class InstituteController extends Controller
                       $sq->where('department', $request->department)->where('deleted', 0);
                   });
             })
+            ->orderByRaw($this->durationSortSql('duration'))
             ->orderBy('course')
             ->get(['id', 'course', 'short_name']);
 
@@ -1635,6 +1658,24 @@ class InstituteController extends Controller
         ]);
     }
 
+    /**
+     * SQL fragment mapping a duration string ("3 Months", "1 Year", "1 Year 6 Months")
+     * to an ascending month-count sort key so courses list 1 Month → 3 Months →
+     * 6 Months → 1 Year → 2 Years … Unrecognised values go to the end.
+     * MariaDB-compatible (CAST/SUBSTRING_INDEX, no REGEXP_SUBSTR).
+     */
+    private function durationSortSql(string $column): string
+    {
+        return "CASE " .
+            "WHEN {$column} LIKE '%year%' AND {$column} LIKE '%month%' " .
+            "  THEN CAST({$column} AS UNSIGNED) * 12 + CAST(SUBSTRING_INDEX(SUBSTRING_INDEX({$column}, ' ', -2), ' ', 1) AS UNSIGNED) " .
+            "WHEN {$column} LIKE '%year%' " .
+            "  THEN CAST({$column} AS UNSIGNED) * 12 " .
+            "WHEN {$column} LIKE '%month%' " .
+            "  THEN CAST({$column} AS UNSIGNED) " .
+            "ELSE 999999 END ASC";
+    }
+
     public function CourseFetchInstitute(Request $request)
     {
         $request->validate([
@@ -1642,7 +1683,12 @@ class InstituteController extends Controller
         ]);
 
         $dept = CreateDepartment::firstWhere('academic_department_name', $request->department);
-        $result = $dept ? $dept->courses : collect();
+        $result = $dept
+            ? $dept->courses()
+                ->orderByRaw($this->durationSortSql('choose_duration'))
+                ->orderBy('academic_course_name')
+                ->get()
+            : collect();
 
         if ($result->isNotEmpty()) {
             return response()->json([
@@ -2223,6 +2269,7 @@ class InstituteController extends Controller
                       $sq->where('department', $request->department)->where('deleted', 0);
                   });
             })
+            ->orderByRaw($this->durationSortSql('duration'))
             ->orderBy('course')
             ->get(['id', 'course', 'short_name']);
 
@@ -3944,9 +3991,17 @@ class InstituteController extends Controller
             return response()->json(['status' => 200, 'data' => []]);
         }
 
+        // No-syllabus departments have no admit card flow
+        $noSyllabusDepts = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
+
         $query = \App\Models\AdmitCard::with('student')
             ->where('institute_id', $institute->id)
-            ->where('status', 'approved');
+            ->where('status', 'approved')
+            ->where(function ($q) use ($noSyllabusDepts) {
+                $q->whereDoesntHave('student', function ($sq) use ($noSyllabusDepts) {
+                    $sq->whereIn('applicant_course_department', $noSyllabusDepts);
+                });
+            });
 
         if ($request->filled('session'))    $query->where('session', $request->session);
         if ($request->filled('batch'))      $query->where('batch', $request->batch);

@@ -175,6 +175,9 @@ class AdminController extends Controller
         $rejectedPassouts = PassoutStudent::where("status", "rejected")->get();
         $courseView = CreateCourse::all();
         $allSessions = AcademicSession::where('status', 'active')->orderBy('session_name')->get();
+        // Departments set as "No Syllabus" — admission forms for syllabus departments
+        // only offer the set current session (new session), not old sessions.
+        $noSyllabusDepartments = CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
 
         // Student 22-26 module: departments & sessions come from the academic 22-26 module
         $student226Departments = \App\Models\ClgDepartment226::where('deleted', 0)->orderBy('department')->get();
@@ -220,6 +223,7 @@ class AdminController extends Controller
                 "rejectedPassouts",
                 "courseView",
                 "allSessions",
+                "noSyllabusDepartments",
                 "nextInstituteCode",
                 "student226Departments",
                 "student226Sessions",
@@ -2336,11 +2340,15 @@ class AdminController extends Controller
 
         // Departments not ticked/visible to institutes have no institute assigned,
         // so the enrollment number must stay blank when the admin approves.
+        // Departments set as "No Syllabus" (has_syllabus = 0) also get a blank
+        // enrollment — they have no exam/marksheet flow, so no enrollment is needed.
         $departmentName = $status->online_applicant_cd ?? $status->applicant_course_department ?? null;
         $departmentVisible = true;
+        $departmentHasSyllabus = true;
         if ($departmentName) {
             $dept = \App\Models\CreateDepartment::where('academic_department_name', $departmentName)->first();
             $departmentVisible = $dept ? (bool) $dept->is_visible : true;
+            $departmentHasSyllabus = $dept ? (bool) $dept->has_syllabus : true;
         }
 
         $institute = $instituteName ? AddInstitute::where('institute_name', $instituteName)->first() : null;
@@ -2361,8 +2369,9 @@ class AdminController extends Controller
 
         try {
                 // Only auto-generate an enrollment number when the department is
-                // assigned (visible) to an institute; otherwise keep it blank.
-                if ($departmentVisible && !$status->applicant_enrollment_no && !$status->online_applicant_enrollment_no) {
+                // assigned (visible) to an institute AND has syllabus; otherwise
+                // keep it blank.
+                if ($departmentVisible && $departmentHasSyllabus && !$status->applicant_enrollment_no && !$status->online_applicant_enrollment_no) {
                     $status->online_applicant_enrollment_no = "G" . rand(100000000, 999999999);
                 }
             DB::transaction(function () use ($status, $institute, $courseFees, $walletService, $request) {
@@ -2615,6 +2624,7 @@ class AdminController extends Controller
             "academic_department_content" =>
                 $request["academic-department-content"],
             "is_visible" => $request->has('academic-department-visibility') ? 1 : 0,
+            "has_syllabus" => $request->has('academic-department-has-syllabus') ? 1 : 0,
         ];
 
         $result = CreateDepartment::create($matchData);
@@ -2650,6 +2660,7 @@ class AdminController extends Controller
                 "academic_department_content" =>
                     $validated["department-description"],
                 "is_visible" => $request->has('department-is-visible') ? 1 : 0,
+                "has_syllabus" => $request->has('department-has-syllabus') ? 1 : 0,
             ],
         );
         if ($department) {
@@ -2700,6 +2711,24 @@ class AdminController extends Controller
         ]);
     }
 
+    /**
+     * SQL fragment mapping a duration string ("3 Months", "1 Year", "1 Year 6 Months")
+     * to an ascending month-count sort key so courses list 1 Month → 3 Months →
+     * 6 Months → 1 Year → 2 Years … Unrecognised values go to the end.
+     * MariaDB-compatible (CAST/SUBSTRING_INDEX, no REGEXP_SUBSTR).
+     */
+    private function durationSortSql(string $column): string
+    {
+        return "CASE " .
+            "WHEN {$column} LIKE '%year%' AND {$column} LIKE '%month%' " .
+            "  THEN CAST({$column} AS UNSIGNED) * 12 + CAST(SUBSTRING_INDEX(SUBSTRING_INDEX({$column}, ' ', -2), ' ', 1) AS UNSIGNED) " .
+            "WHEN {$column} LIKE '%year%' " .
+            "  THEN CAST({$column} AS UNSIGNED) * 12 " .
+            "WHEN {$column} LIKE '%month%' " .
+            "  THEN CAST({$column} AS UNSIGNED) " .
+            "ELSE 999999 END ASC";
+    }
+
     public function CourseFetch(Request $request)
     {
         $request->validate([
@@ -2709,7 +2738,11 @@ class AdminController extends Controller
         $result = CreateCourse::where(
             "department",
             $request->department,
-        )->get();
+        )
+        // Course dropdowns list shortest duration first, like the View Course table.
+        ->orderByRaw($this->durationSortSql('choose_duration'))
+        ->orderBy('academic_course_name')
+        ->get();
 
         if ($result->isNotEmpty()) {
             return response()->json([
@@ -2867,6 +2900,14 @@ class AdminController extends Controller
         ]);
 
         $count = count($validated["syllabus-subject-name"]);
+
+        // Departments with has_syllabus = 0 cannot have syllabus added at all
+        $syllabusDept = CreateDepartment::where('academic_department_name', $validated["choose-syllabus-department"])->first();
+        if ($syllabusDept && !$syllabusDept->has_syllabus) {
+            return response()->json([
+                "errors" => ["choose-syllabus-department" => ["This department is set as 'No Syllabus' — syllabus cannot be added for it."]],
+            ], 422);
+        }
 
         // ── Course hours validation: total theory + practical hours must exactly equal the course duration hours ──
         $course = CreateCourse::where("academic_course_name", $request->input("choose-syllabus-course"))->first();
@@ -3027,33 +3068,13 @@ class AdminController extends Controller
     public function UpdateSyllabus(Request $request)
     {
         $validated = $request->validate([
-            'syllabus-id'         => 'required|integer|exists:syllabus,id',
-            'syllabus-department' => 'required|string',
-            'syllabus-course'     => 'required|string',
-            'syllabus-year'       => 'nullable|string',
-            'syllabus-semester'   => 'nullable|string',
-            'syllabus-subject'    => 'required|string',
-            'syllabus-tmmarks'    => 'required|string',
-            'syllabus-tmhours'    => 'required|string',
-            'syllabus-pmmarks'    => 'required|string',
-            'syllabus-pmhours'    => 'required|string',
-            'syllabus-topic'      => 'nullable|string',
-            'syllabus-subject-code' => 'nullable|string',
+            'syllabus-id'      => 'required|integer|exists:syllabus,id',
+            'syllabus-subject' => 'required|string|max:255',
         ]);
 
         $syllabus = Syllabus::findOrFail($validated['syllabus-id']);
         $syllabus->update([
-            'department'           => $validated['syllabus-department'],
-            'course'               => $validated['syllabus-course'],
-            'year'                 => $validated['syllabus-year'] ?? null,
-            'semester'             => $validated['syllabus-semester'] ?? null,
-            'subject_name'         => $validated['syllabus-subject'],
-            'theory_max_marks'     => $validated['syllabus-tmmarks'],
-            'theory_max_hours'     => $validated['syllabus-tmhours'],
-            'practical_max_marks'  => $validated['syllabus-pmmarks'],
-            'practical_max_hours'  => $validated['syllabus-pmhours'],
-            'topic'                => $validated['syllabus-topic'] ?? null,
-            'subject_code'          => $validated['syllabus-subject-code'] ?? null,
+            'subject_name' => $validated['syllabus-subject'],
         ]);
 
         return response()->json(['status' => 200, 'message' => 'Syllabus updated successfully.']);
@@ -3698,7 +3719,22 @@ class AdminController extends Controller
             $query->where('department', $request->get('department'));
         }
 
-        $courses = $query->orderBy('id', 'asc')->paginate($perPage);
+        // Sort by duration (ascending): 1 Month → 3 Months → 6 Months → 1 Year →
+        // 2 Years → 3 Years … — same logic as the new-student View Course table.
+        // Duration strings like "1 Month", "3 Years" or "1 Year 6 Months" are
+        // parsed into a month-count sort key; unrecognised values go to the end.
+        $query->orderByRaw(
+            "CASE " .
+            "WHEN duration LIKE '%year%' AND duration LIKE '%month%' " .
+            "  THEN CAST(duration AS UNSIGNED) * 12 + CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(duration, ' ', -2), ' ', 1) AS UNSIGNED) " .
+            "WHEN duration LIKE '%year%' " .
+            "  THEN CAST(duration AS UNSIGNED) * 12 " .
+            "WHEN duration LIKE '%month%' " .
+            "  THEN CAST(duration AS UNSIGNED) " .
+            "ELSE 999999 END ASC"
+        )->orderBy('course');
+
+        $courses = $query->paginate($perPage);
         return response()->json($courses);
     }
 
@@ -4704,6 +4740,23 @@ class AdminController extends Controller
                 "total" => $courses->count(),
             ]);
         }
+
+        // Sort by duration (ascending): 1 Month → 3 Months → 6 Months → 1 Year →
+        // 2 Years → 3 Years … (not alphabetical / created / updated). Duration
+        // strings like "1 Month", "3 Years" or "1 Year 6 Months" are parsed into
+        // a month-count sort key; unrecognised values are pushed to the end.
+        // (Uses CAST/SUBSTRING_INDEX — MariaDB-compatible; REGEXP_SUBSTR's
+        // signature differs between MySQL 8 and MariaDB.)
+        $query->orderByRaw(
+            "CASE " .
+            "WHEN choose_duration LIKE '%year%' AND choose_duration LIKE '%month%' " .
+            "  THEN CAST(choose_duration AS UNSIGNED) * 12 + CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(choose_duration, ' ', -2), ' ', 1) AS UNSIGNED) " .
+            "WHEN choose_duration LIKE '%year%' " .
+            "  THEN CAST(choose_duration AS UNSIGNED) * 12 " .
+            "WHEN choose_duration LIKE '%month%' " .
+            "  THEN CAST(choose_duration AS UNSIGNED) " .
+            "ELSE 999999 END ASC"
+        )->orderBy('academic_course_name');
 
         $data = $query->paginate($perPage, ['*'], 'page', $page);
 
@@ -6029,6 +6082,15 @@ class AdminController extends Controller
             ], 404);
         }
 
+        // Departments set as "No Syllabus" (has_syllabus = 0) have no exam/
+        // marksheet flow — no enrollment number and no auto ID card on approval.
+        $centerDept = $status->applicant_course_department;
+        $centerDeptHasSyllabus = true;
+        if ($centerDept) {
+            $centerDeptRow = \App\Models\CreateDepartment::where('academic_department_name', $centerDept)->first();
+            $centerDeptHasSyllabus = $centerDeptRow ? (bool) $centerDeptRow->has_syllabus : true;
+        }
+
         // Resolve institute and course fee for wallet debit
         $institute = \App\Models\AddInstitute::where('institute_name', $status->institute_name)->first();
 
@@ -6057,16 +6119,19 @@ class AdminController extends Controller
                         $walletMessage = "Student approved but wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Please ask institute to top-up.";
                     }
 
-                // Auto-generate ID card (non-blocking - won't fail approval)
-        try {
-            $idCardService = new \App\Services\IdCardService();
-            $idCardPath = $idCardService->generateForStudent($status);
-            if ($idCardPath) {
-                $status->id_card_path = $idCardPath;
-                $status->save();
+                // Auto-generate ID card (non-blocking - won't fail approval).
+                // Skipped for no-syllabus departments — they have no id card flow.
+        if ($centerDeptHasSyllabus) {
+            try {
+                $idCardService = new \App\Services\IdCardService();
+                $idCardPath = $idCardService->generateForStudent($status);
+                if ($idCardPath) {
+                    $status->id_card_path = $idCardPath;
+                    $status->save();
+                }
+            } catch (\Exception $e) {
+                \Log::warning('Auto ID card generation failed: ' . $e->getMessage());
             }
-        } catch (\Exception $e) {
-            \Log::warning('Auto ID card generation failed: ' . $e->getMessage());
         }
 
                 } else {
@@ -6078,7 +6143,7 @@ class AdminController extends Controller
 
         $status->status = "approved";
         $status->updated_at = now();
-        if (!$status->applicant_enrollment_no) {
+        if (!$status->applicant_enrollment_no && $centerDeptHasSyllabus) {
             $status->applicant_enrollment_no = "G" . rand(100000000, 999999999);
         }
         $status->save();
@@ -8102,8 +8167,12 @@ class AdminController extends Controller
 
     public function FetchPendingMarksheets(Request $request)
     {
+        // No-syllabus departments have no marksheet flow
+        $noSyllabusDepts = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
+
         $query = MarksheetSemester::where('marksheet_semesters.marksheet_status', 'submitted')
             ->join('institutestudentpersonaldetails', 'marksheet_semesters.enrollment_no', '=', 'institutestudentpersonaldetails.applicant_enrollment_no')
+            ->whereNotIn('institutestudentpersonaldetails.applicant_course_department', $noSyllabusDepts)
             ->select(
                 'marksheet_semesters.id as semester_id',
                 'marksheet_semesters.enrollment_no',
@@ -8142,8 +8211,12 @@ class AdminController extends Controller
      */
     public function FetchApprovedMarksheets(Request $request)
     {
+        // No-syllabus departments have no marksheet flow
+        $noSyllabusDepts = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
+
         $query = MarksheetSemester::where('marksheet_semesters.marksheet_status', 'approved')
             ->join('institutestudentpersonaldetails', 'marksheet_semesters.enrollment_no', '=', 'institutestudentpersonaldetails.applicant_enrollment_no')
+            ->whereNotIn('institutestudentpersonaldetails.applicant_course_department', $noSyllabusDepts)
             ->select(
                 'marksheet_semesters.id as semester_id',
                 'marksheet_semesters.enrollment_no',
@@ -10671,8 +10744,11 @@ class AdminController extends Controller
         }
 
         // Get approved institute students matching filters
+        // No-syllabus departments have no admit card flow
+        $noSyllabusDepts = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
         $query = \App\Models\InstituteStudentPersonalDetails::with(['institute'])
-            ->where('status', 'approved');
+            ->where('status', 'approved')
+            ->whereNotIn('applicant_course_department', $noSyllabusDepts);
 
         if ($session)    $query->where('applicant_course_session', $session);
         if ($batch)      $query->where('applicant_course_month', $batch);
@@ -11600,7 +11676,8 @@ class AdminController extends Controller
                           $sq->where('department', $department)->where('deleted', 0);
                       });
                 })
-                ->orderBy('id', 'asc')
+                ->orderByRaw($this->durationSortSql('duration'))
+                ->orderBy('course')
                 ->get();
         } else {
             // No department selected — return empty
@@ -11712,7 +11789,22 @@ class AdminController extends Controller
             $query->where('department', $request->get('department'));
         }
 
-        $courses = $query->orderBy('id', 'asc')->paginate($perPage);
+        // Sort by duration (ascending): 1 Month → 3 Months → 6 Months → 1 Year →
+        // 2 Years → 3 Years … — same logic as the new-student View Course table.
+        // Duration strings like "1 Month", "3 Years" or "1 Year 6 Months" are
+        // parsed into a month-count sort key; unrecognised values go to the end.
+        $query->orderByRaw(
+            "CASE " .
+            "WHEN duration LIKE '%year%' AND duration LIKE '%month%' " .
+            "  THEN CAST(duration AS UNSIGNED) * 12 + CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(duration, ' ', -2), ' ', 1) AS UNSIGNED) " .
+            "WHEN duration LIKE '%year%' " .
+            "  THEN CAST(duration AS UNSIGNED) * 12 " .
+            "WHEN duration LIKE '%month%' " .
+            "  THEN CAST(duration AS UNSIGNED) " .
+            "ELSE 999999 END ASC"
+        )->orderBy('course');
+
+        $courses = $query->paginate($perPage);
         return response()->json($courses);
     }
 
@@ -11821,7 +11913,8 @@ class AdminController extends Controller
                           $sq->where('department', $department)->where('deleted', 0);
                       });
                 })
-                ->orderBy('id', 'asc')
+                ->orderByRaw($this->durationSortSql('duration'))
+                ->orderBy('course')
                 ->get();
         } else {
             $courses = collect();

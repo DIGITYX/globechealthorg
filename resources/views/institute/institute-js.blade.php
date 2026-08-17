@@ -1490,8 +1490,40 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             });
         });
 
+        // Admission form session options by department:
+        //  - Syllabus department  → all sessions available
+        //  - No-syllabus department → only the set current session (no old
+        //    sessions), validated against the session start/end dates and
+        //    today's world time.
+        var noSyllabusDeptList = @json($noSyllabusDepartments ?? []);
+        function filterAdmissionSessions(dept) {
+            var $sel = $('#applicant-session');
+            if (!$sel.length) return;
+            if (!dept || noSyllabusDeptList.indexOf(dept) === -1) {
+                // No department selected, or a syllabus department → all sessions
+                $sel.find('option').show();
+                return;
+            }
+            var today = new Date(); today.setHours(0,0,0,0);
+            $sel.find('option').each(function() {
+                var $opt = $(this);
+                var isCurrent = String($opt.data('is-current') || '') === '1';
+                var startRaw = $opt.data('start'), endRaw = $opt.data('end');
+                var inRange = true;
+                if (startRaw && endRaw) {
+                    var start = new Date(startRaw + 'T00:00:00');
+                    var end = new Date(endRaw + 'T00:00:00');
+                    inRange = today >= start && today <= end;
+                }
+                $opt.toggle(isCurrent && inRange);
+            });
+        }
+
         $(this).on('change', '#applicant-course-department', function() {
             let val = $(this).val();
+            // Syllabus departments only offer the set current session (no old sessions),
+            // validated against the session start/end dates and today's world time.
+            if (typeof filterAdmissionSessions === 'function') filterAdmissionSessions(val);
             // Reset course panel and eligibility when department changes
             $('#inst-course-info-panel').hide();
             $('#inst-selected-course-eligibility').val('');
@@ -3876,7 +3908,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 cache: false,
                 success: function(data) {
                     var students = Array.isArray(data) ? data : [];
-                    var rejected = students.filter(function(s) { return s.marksheet_status === 'rejected'; });
+                    // No-syllabus departments have no marksheet flow — exclude them
+                    var rejected = students.filter(function(s) { return s.marksheet_status === 'rejected' && s.has_syllabus !== false; });
                     var $tbody = $('#inst-new-marksheet-review-tbody');
                     if (!rejected.length) {
                         $tbody.html('<tr><td colspan="6" class="text-center fze text-muted py-4"><i class="bi bi-check-circle me-2"></i>No rejected marksheets found.</td></tr>');
@@ -3951,7 +3984,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 cache: false,
                 success: function(data) {
                     var students = Array.isArray(data) ? data : [];
-                    var approved = students.filter(function(s) { return s.status === 'approved'; });
+                    // No-syllabus departments have no id card flow — exclude them
+                    var approved = students.filter(function(s) { return s.status === 'approved' && s.has_syllabus !== false; });
                     var $tbody = $('#inst-id-card-tbody');
                     if (!approved.length) {
                         $tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-3">No approved students found.</td></tr>');

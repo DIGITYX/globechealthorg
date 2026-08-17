@@ -11,7 +11,9 @@
                             which can contain stray/test department strings). Departments with no
                             syllabuses still appear and show "No syllabuses found". --}}
                         @forelse($departments as $dept)
+                        @if($dept->has_syllabus)
                         <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+                        @endif
                         @empty
                         <option value="">No departments found</option>
                         @endforelse

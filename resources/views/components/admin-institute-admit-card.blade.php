@@ -14,7 +14,9 @@
                 <select class="form-select shadow-none fze main-font" id="admit-card-dept-filter">
                     <option value="">-- All Departments --</option>
                     @forelse($allDepartments ?? [] as $dept)
+                    @if($dept->has_syllabus)
                     <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+                    @endif
                     @empty
                     @endforelse
                 </select>

@@ -7,7 +7,9 @@
                 <select class="form-select shadow-none text-capitalize main-font fze" id="choose-syllabus-department" name="choose-syllabus-department">
                     <option value="">Choose Department</option>
                     @forelse($departmentView as $department)
+                    @if($department->has_syllabus)
                     <option value="{{ $department->academic_department_name }}" class="text-capitalize main-font fze">{{ $department->academic_department_name }}</option>
+                    @endif
                     @empty
                     <option value="" class="text-capitalize main-font fze">no department found</option>
                     @endforelse

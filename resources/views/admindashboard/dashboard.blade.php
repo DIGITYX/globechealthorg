@@ -1136,7 +1136,7 @@
                                                                                     <option value="" class="main-font fze text-capitalize">Choose Session</option>
 
                                                                                     @forelse($allSessions as $session)
-                                                                                     <option value="{{ $session->session_name }}" class="main-font fze text-capitalize">{{ $session->session_name }}</option>
+                                                                                     <option value="{{ $session->session_name }}" data-is-current="{{ $session->is_current ? 1 : 0 }}" data-start="{{ $session->start_date }}" data-end="{{ $session->end_date }}" class="main-font fze text-capitalize">{{ $session->session_name }}</option>
                                                                                     @empty
                                                                                      <option value="" class="main-font fze text-capitalize">No active sessions found</option>
                                                                                     @endforelse
@@ -1497,7 +1497,9 @@
                                                                     <select class="form-select shadow-none fze main-font" name="batch-department" id="batch-department">
                                                                         <option value="">Choose Department</option>
                                                                         @forelse($allDepartments as $dept)
+                                                                        @if($dept->has_syllabus)
                                                                         <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+                                                                        @endif
                                                                         @empty
                                                                         <option value="">No Department Found</option>
                                                                         @endforelse
@@ -1627,7 +1629,9 @@
                                                             <select class="form-select shadow-none fze main-font" id="occupied-department" name="department">
                                                                 <option value="">Choose Department</option>
                                                                 @forelse($allDepartments as $dept)
+                                                                @if($dept->has_syllabus)
                                                                 <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+                                                                @endif
                                                                 @empty
                                                                 @endforelse
                                                             </select>
@@ -1672,7 +1676,9 @@
                                                         <select class="form-select shadow-none fze main-font" id="occupied-department-filter">
                                                             <option value="">All Departments</option>
                                                             @forelse($allDepartments as $dept)
+                                                            @if($dept->has_syllabus)
                                                             <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+                                                            @endif
                                                             @empty
                                                             @endforelse
                                                         </select>

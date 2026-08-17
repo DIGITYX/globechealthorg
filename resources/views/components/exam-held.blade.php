@@ -23,9 +23,11 @@
                     <select id="eh-department" class="form-select shadow-none fze main-font" required>
                         <option value="">Choose Department</option>
                         @forelse($departmentView as $dept)
+                            @if($dept->has_syllabus)
                             <option value="{{ $dept->academic_department_name }}" class="text-capitalize">
                                 {{ $dept->academic_department_name }}
                             </option>
+                            @endif
                         @empty
                         @endforelse
                     </select>

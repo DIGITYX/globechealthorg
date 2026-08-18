@@ -188,6 +188,8 @@ Route::middleware("auth:admin")->group(function () {
         Route::delete("delete-syllabus", "DeleteSyllabus")->name("delete-syllabus");
         Route::post("fetch-syllabus-by-department", "FetchSyllabusByDepartment")->name("fetch-syllabus-by-department");
         Route::get("syllabus/max-subject-code", "GetMaxSubjectCode")->name("syllabus-max-subject-code");
+        Route::post("syllabus/check-hours", "CheckSyllabusCourseHours")->name("syllabus-check-hours");
+        Route::post("syllabus/save-hours", "SaveSyllabusCourseHours")->name("syllabus-save-hours");
         Route::get("syllabus/pdf", "GenerateSyllabusPdf")->name("admin-syllabus-pdf");
         // Datesheet
         Route::post("datesheet/year-sems", "FetchDatesheetYearSems")->name("datesheet-year-sems");

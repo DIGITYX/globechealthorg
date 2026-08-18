@@ -31,6 +31,8 @@
                 </div>
             </div>
             <div class="show-result-view-admin-syllabus"></div>
+            {{-- Inline editor for manually setting each subject's theory/practical hours --}}
+            <div id="syllabus-hours-editor" class="d-none"></div>
             <table class="table table-bordered table-hover table-striped table-responsive table-sm mb-0">
                 <thead>
                     <tr>

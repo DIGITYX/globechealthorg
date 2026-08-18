@@ -5839,18 +5839,28 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
             // Set course short name for subject code generation
             syllabusCourseShortName = value.academic_course_short_name || '';
+            syllabusIsMonth = isMo;
+            syllabusYearNextSeq = {};
             resetSubjectCounter();
             // Fetch max existing subject code from DB synchronously so counter is ready before forms are built
             if (syllabusCourseShortName && value.academic_course_name) {
                 $.ajax({
                     url: '{{ route("syllabus-max-subject-code") }}',
-                    data: { course: value.academic_course_name, short_name: syllabusCourseShortName },
+                    data: { course: value.academic_course_name, short_name: syllabusCourseShortName, is_month: isMo ? 1 : 0 },
                     async: false,
                     success: function(r) {
-                        // generateSubjectCode(index) does String(index+1).padStart(2,'0')
-                        // updateSubjectCodeForForm increments counter then calls generate(counter)
-                        // So to get next code after max, set counter to (max - 1)
-                        syllabusSubjectCounter = r.max - 1;
+                        if (r.maxes) {
+                            // Year-duration course: continue each year's sequence after its max existing code,
+                            // e.g. max 102 for year 1 → next is 103; max 201 for year 2 → next is 202
+                            $.each(r.maxes, function(year, num) {
+                                syllabusYearNextSeq[year] = (num % 100) + 1;
+                            });
+                        } else {
+                            // Month-duration course: continue after the max existing 2-digit code.
+                            // updateSubjectCodeForForm increments counter then calls generate(counter)
+                            // So to get next code after max, set counter to (max - 1)
+                            syllabusSubjectCounter = r.max - 1;
+                        }
                     }
                 });
             }
@@ -5941,6 +5951,12 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 } else if (type !== 'Semester') {
                     $sm.closest('.col').hide();    // year-based: no semester
                 }
+
+                // Year-duration course: one form per year — pre-select 1st/2nd/... Year so
+                // the subject code (GDA-101, GDA-201...) is generated immediately.
+                if (!isMo && type === 'Year' && fi <= yrs) {
+                    $yr.val(`${fi}${syllabusOrdinal(fi)} Year`);
+                }
                 // Semester + month-based (e.g. 6 Months, Semester): show only semester
                 if (isMo && type !== 'Semester') {
                     $sm.closest('.col').hide();    // month-based + not semester: hide both
@@ -5956,11 +5972,20 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         // Auto-generate subject code from course short name + increment
         var syllabusSubjectCounter = 0;
         var syllabusCourseShortName = '';
+        var syllabusIsMonth = true;   // month-duration course → 2-digit codes (GDA-01); year course → year-prefixed (GDA-101)
+        var syllabusYearNextSeq = {}; // year → next sequence number (1-based), used for year-duration courses
 
-        function generateSubjectCode(index) {
+        function generateSubjectCode(index, year) {
             if (!syllabusCourseShortName) return '';
-            var num = String(index + 1).padStart(2, '0');
-            return syllabusCourseShortName.toUpperCase() + '-' + num;
+            var prefix = syllabusCourseShortName.toUpperCase() + '-';
+            if (syllabusIsMonth) {
+                var num = String(index + 1).padStart(2, '0');
+                return prefix + num;
+            }
+            // Year-duration course: <short>-<year><seq>, e.g. 1st Year → 101, 102... 2nd Year → 201, 202...
+            var y = parseInt(year || 0, 10);
+            if (!y) return '';
+            return prefix + String(y * 100 + index).padStart(3, '0');
         }
 
         function resetSubjectCounter() {
@@ -5968,10 +5993,29 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         }
 
         function updateSubjectCodeForForm($form) {
-            syllabusSubjectCounter++;
-            var code = generateSubjectCode(syllabusSubjectCounter);
-            $form.find('input[name="syllabus-subject-code[]"]').val(code);
+            if (syllabusIsMonth) {
+                syllabusSubjectCounter++;
+                $form.find('input[name="syllabus-subject-code[]"]').val(generateSubjectCode(syllabusSubjectCounter));
+                return;
+            }
+            // Year-duration course: the code depends on the year chosen in this form
+            var $year = $form.find('.choose-year');
+            var yearMatch = $year.length ? String($year.val() || '').match(/\d+/) : null;
+            var y = yearMatch ? parseInt(yearMatch[0], 10) : 0;
+            if (!y) {
+                // No year picked yet — leave the code blank until the user chooses one
+                $form.find('input[name="syllabus-subject-code[]"]').val('');
+                return;
+            }
+            if (!syllabusYearNextSeq[y]) syllabusYearNextSeq[y] = 1;
+            $form.find('input[name="syllabus-subject-code[]"]').val(generateSubjectCode(syllabusYearNextSeq[y], y));
+            syllabusYearNextSeq[y]++;
         }
+
+        // Year-duration courses: regenerate the code whenever the year dropdown changes
+        $(document).on('change', '#add-syllabus-admin .choose-year', function() {
+            updateSubjectCodeForForm($(this).closest('.subject-form'));
+        });
 
         $(document).on('input', '.syllabus-subject-name-input', function() {
             // Don't auto-regenerate code on input; code stays as course short name + increment
@@ -5979,18 +6023,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
         $(document).on('click', '.generate-subject-code-btn', function() {
             // Re-generate with current counter value
-            var $form = $(this).closest('.subject-form');
-            var curVal = $form.find('input[name="syllabus-subject-code[]"]').val();
-            if (curVal && syllabusCourseShortName) {
-                // Increment counter past current number to avoid duplicates
-                var match = curVal.match(/-(\d+)$/);
-                if (match) {
-                    var num = parseInt(match[1], 10);
-                    if (num > syllabusSubjectCounter) syllabusSubjectCounter = num;
-                }
-            }
-            var code = generateSubjectCode(++syllabusSubjectCounter);
-            $form.find('input[name="syllabus-subject-code[]"]').val(code);
+            updateSubjectCodeForForm($(this).closest('.subject-form'));
         });
 
         $(document).off('click.sadd').on('click.sadd', '.add-subject-btn', function() {
@@ -6012,8 +6045,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
             $clone.find('.syl-topic-hidden').val('');
             // Auto-generate subject code for cloned form
-            syllabusSubjectCounter++;
-            $clone.find('input[name="syllabus-subject-code[]"]').val(generateSubjectCode(syllabusSubjectCounter));
+            // (month courses get the next 2-digit code; year courses stay blank until a year is chosen)
+            updateSubjectCodeForForm($clone);
             $cur.after($clone);
             new Quill('#' + edId, {
                 theme: 'snow',
@@ -6916,6 +6949,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#view-syllabus-table').html('<tr><td colspan="6" class="text-capitalize main-font fze">please choose the department first</td></tr>');
                     $('#syllabus-pagination').empty();
                     $('#syllabus-download-all-btn').hide().prop('disabled', true);
+                    $('.show-result-view-admin-syllabus').empty();
                     syllabusCache = null;
                     return;
                 }
@@ -6990,6 +7024,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         $('#view-syllabus-table').html('<tr><td colspan="6" class="text-capitalize main-font fze text-center">No syllabuses found.</td></tr>');
                         $('#syllabus-pagination').empty();
                         $('#syllabus-download-all-btn').hide().prop('disabled', true);
+                        $('.show-result-view-admin-syllabus').empty();
                         return;
                     }
 
@@ -7000,6 +7035,13 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         $('#syllabus-download-all-btn').show().prop('disabled', false);
                     } else {
                         $('#syllabus-download-all-btn').hide().prop('disabled', true);
+                    }
+
+                    // Hours-vs-course-duration note (only meaningful when a course is selected)
+                    if (course && filteredData.length > 0) {
+                        checkSyllabusCourseHours(course);
+                    } else {
+                        $('.show-result-view-admin-syllabus').empty();
                     }
                 }
 
@@ -7031,6 +7073,142 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         }
 
         FetchSyllabuses();
+
+        // ─── Syllabus hours check vs course duration hours ────────────────────
+        // Shows a note above the table when the total of all subject hours
+        // (theory + practical) does not match the course duration hours, with an
+        // "Edit Hours" button that opens a manual editor for each subject's hours.
+        var syllabusCourseHours = null; // course duration hours of the selected course
+
+        function checkSyllabusCourseHours(course) {
+            const $result = $('.show-result-view-admin-syllabus');
+            if (!course) { $result.empty(); return; }
+            $.ajax({
+                url: "{{ route('syllabus-check-hours') }}",
+                method: 'POST',
+                data: { course: course, _token: '{{ csrf_token() }}' },
+                success: function(r) {
+                    if (!r || r.status !== 200) { $result.empty(); return; }
+                    syllabusCourseHours = r.course_hours;
+                    if (r.course_hours === null) {
+                        $result.html('<div class="alert alert-warning fze py-2 mb-2"><i class="bi bi-exclamation-triangle me-2"></i>Course duration hours are not set for this course.</div>');
+                        return;
+                    }
+                    if (r.match) {
+                        $result.html('<div class="alert alert-success fze py-2 mb-2"><i class="bi bi-check-circle me-2"></i>Total subject hours (' + r.total_hours + ' hrs) match the course duration (' + r.course_hours + ' hrs).</div>');
+                        return;
+                    }
+                    if (r.can_fix) {
+                        $result.html('<div class="alert alert-warning fze py-2 mb-2 d-flex align-items-center justify-content-between flex-wrap gap-2">' +
+                            '<span><i class="bi bi-exclamation-triangle me-2"></i>Total subject hours (' + r.total_hours + ' hrs) do not match the course duration (' + r.course_hours + ' hrs). Click "Edit Hours" to set each subject\u2019s hours manually.</span>' +
+                            '<button type="button" class="btn btn-sm shadow-none fze edit-syllabus-hours-btn" style="background-color:#7a0202;color:#fff;">Edit Hours</button>' +
+                        '</div>');
+                        return;
+                    }
+                    $result.empty();
+                },
+                error: function() { $result.empty(); }
+            });
+        }
+
+        // Open the manual hours editor: every subject of the course with editable
+        // theory/practical inputs. Save is only enabled when the numeric total
+        // exactly equals the course duration hours (never exceeding it).
+        function openSyllabusHoursEditor() {
+            const dept = $('.department-choose-for-syllabus-view').val();
+            const course = $('#syllabus-course-filter').val();
+            if (!dept || !course) return;
+            $.ajax({
+                url: "{{ route('fetch-syllabus-by-department') }}",
+                method: 'POST',
+                data: { department: dept, course: course, _token: '{{ csrf_token() }}' },
+                success: function(r) {
+                    if (r.status != 200 || !r.data || r.data.length === 0) return;
+                    const rows = r.data;
+                    let html = '<div class="card border-0 shadow-sm mb-3"><div class="card-body">';
+                    html += '<div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">';
+                    html += '<h6 class="fze main-font mb-0 text-capitalize">Edit subject hours — <span class="text-capitalize">' + escapeHtml(course) + '</span></h6>';
+                    html += '<span class="fze main-font" id="syllabus-hours-live-total"></span>';
+                    html += '</div>';
+                    html += '<div class="table-responsive"><table class="table table-bordered table-sm mb-2"><thead><tr>';
+                    html += '<th class="fze main-font text-center">sl. no.</th><th class="fze main-font">subject</th><th class="fze main-font text-center">theory hours</th><th class="fze main-font text-center">practical hours</th>';
+                    html += '</tr></thead><tbody>';
+                    $.each(rows, function(i, s) {
+                        html += '<tr data-id="' + s.id + '">';
+                        html += '<td class="fze main-font text-center">' + (i + 1) + '</td>';
+                        html += '<td class="fze main-font text-capitalize">' + escapeHtml(s.subject_name) + '</td>';
+                        html += '<td><input type="text" class="form-control form-control-sm fze syl-hours-input" data-field="theory" value="' + escapeHtml(s.theory_max_hours) + '"></td>';
+                        html += '<td><input type="text" class="form-control form-control-sm fze syl-hours-input" data-field="practical" value="' + escapeHtml(s.practical_max_hours) + '"></td>';
+                        html += '</tr>';
+                    });
+                    html += '</tbody></table></div>';
+                    html += '<div class="d-flex gap-2 justify-content-end">';
+                    html += '<button type="button" class="btn btn-secondary btn-sm fze syl-hours-cancel-btn">Cancel</button>';
+                    html += '<button type="button" class="btn btn-sm fze syl-hours-save-btn" style="background-color:#7a0202;color:#fff;" disabled>Save Hours</button>';
+                    html += '</div></div></div>';
+                    $('#syllabus-hours-editor').html(html).removeClass('d-none');
+                    updateSyllabusHoursLiveTotal();
+                }
+            });
+        }
+
+        function updateSyllabusHoursLiveTotal() {
+            let total = 0;
+            $('#syllabus-hours-editor .syl-hours-input').each(function() {
+                const v = String($(this).val() || '').trim();
+                if (v !== '' && !isNaN(v) && isFinite(v)) total += parseInt(v, 10);
+            });
+            const $tot = $('#syllabus-hours-live-total');
+            if (!$tot.length) return;
+            const target = syllabusCourseHours;
+            const ok = target !== null && target !== undefined && total === target;
+            $tot.html('Total: <strong class="' + (ok ? 'text-success' : 'text-danger') + '">' + total + '</strong> / ' + (target || '?') + ' hrs' + (ok ? ' <i class="bi bi-check-circle text-success"></i>' : ' <small class="text-danger">(must equal course duration to save)</small>'));
+            $('#syllabus-hours-editor .syl-hours-save-btn').prop('disabled', !ok);
+        }
+
+        $(document).on('click', '.edit-syllabus-hours-btn', openSyllabusHoursEditor);
+
+        $(document).on('input', '#syllabus-hours-editor .syl-hours-input', updateSyllabusHoursLiveTotal);
+
+        $(document).on('click', '.syl-hours-cancel-btn', function() {
+            $('#syllabus-hours-editor').addClass('d-none').empty();
+        });
+
+        $(document).on('click', '.syl-hours-save-btn', function() {
+            const btn = $(this);
+            const course = $('#syllabus-course-filter').val();
+            if (!course) return;
+            const hours = [];
+            $('#syllabus-hours-editor tbody tr').each(function() {
+                hours.push({
+                    id: $(this).data('id'),
+                    theory: $(this).find('.syl-hours-input[data-field="theory"]').val(),
+                    practical: $(this).find('.syl-hours-input[data-field="practical"]').val()
+                });
+            });
+            btn.prop('disabled', true).html('<i class="fa-solid fa-spinner fa-spin me-1"></i> Saving...');
+            $.ajax({
+                url: "{{ route('syllabus-save-hours') }}",
+                method: 'POST',
+                data: { course: course, hours: hours, _token: '{{ csrf_token() }}' },
+                success: function(r) {
+                    if (r.status == 200) {
+                        $('#syllabus-hours-editor').addClass('d-none').empty();
+                        // Re-fetch fresh data so the note reflects the saved totals
+                        syllabusCache = null;
+                        $('#syllabus-course-filter').trigger('change');
+                    } else {
+                        alert(r.message || 'Failed to save hours.');
+                        btn.prop('disabled', false).html('Save Hours');
+                    }
+                },
+                error: function(xhr) {
+                    const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Failed to save hours.';
+                    alert(msg);
+                    btn.prop('disabled', false).html('Save Hours');
+                }
+            });
+        });
 
         // ─── Download All Syllabus PDF (full course) ─────────────────────────
         $(document).on('click', '#syllabus-download-all-btn', function() {
@@ -7193,7 +7371,18 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             form.find('#department-name').val(department);
             form.find('#course-name').val(coursename);
             form.find('#short-name').val(shortname);
-            form.find('#choose-eligibility').val(eligibility);
+            // The stored eligibility may not exist in the master list (e.g. it was
+            // renamed/removed after the course was saved) — add it as an option so
+            // the actual stored value is visible and can be saved back unchanged.
+            var $eligSel = form.find('#choose-eligibility');
+            var eligMatched = false;
+            $eligSel.find('option').each(function() {
+                if ($(this).val() === eligibility) eligMatched = true;
+            });
+            if (!eligMatched && eligibility) {
+                $eligSel.append('<option value="' + escapeHtml(eligibility) + '">' + escapeHtml(eligibility) + '</option>');
+            }
+            $eligSel.val(eligibility);
             form.find('#choose-duration').val(duration);
             form.find('#course-hours').val(coursehours);
             form.find('#choose-sem-or-year').val(semoryear);

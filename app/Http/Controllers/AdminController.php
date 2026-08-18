@@ -3016,14 +3016,119 @@ class AdminController extends Controller
         $existing = \App\Models\Syllabus::where('course', $request->course)
             ->where('subject_code', 'like', $pattern)
             ->get();
-        $maxNum = 0;
+
+        // Month-duration courses use plain 2-digit codes (GDA-01, GDA-02...).
+        // Year-duration courses embed the year: GDA-101 (1st year), GDA-201 (2nd year), ...
+        $isMonth = (int) $request->input('is_month', 0) === 1;
+
+        if ($isMonth) {
+            $maxNum = 0;
+            foreach ($existing as $s) {
+                if (preg_match('/-(\d+)$/', $s->subject_code, $m)) {
+                    $num = (int)$m[1];
+                    if ($num > $maxNum) $maxNum = $num;
+                }
+            }
+            return response()->json(['max' => $maxNum]);
+        }
+
+        // Year-based: return the max full code per year prefix (101 → year 1, 201 → year 2...)
+        $maxes = [];
         foreach ($existing as $s) {
             if (preg_match('/-(\d+)$/', $s->subject_code, $m)) {
                 $num = (int)$m[1];
-                if ($num > $maxNum) $maxNum = $num;
+                if ($num >= 100) { // ignore legacy 2-digit codes
+                    $year = intdiv($num, 100);
+                    if (!isset($maxes[$year]) || $num > $maxes[$year]) {
+                        $maxes[$year] = $num;
+                    }
+                }
             }
         }
-        return response()->json(['max' => $maxNum]);
+        return response()->json(['maxes' => $maxes]);
+    }
+
+    // Check whether the sum of all subject hours of a course matches the course duration hours
+    public function CheckSyllabusCourseHours(Request $request)
+    {
+        $request->validate(['course' => 'required|string']);
+
+        $course = CreateCourse::where('academic_course_name', $request->course)->first();
+        $courseHours = ($course && $course->course_hours !== null && $course->course_hours !== '' && is_numeric($course->course_hours))
+            ? (int) $course->course_hours
+            : null;
+
+        $rows = Syllabus::where('course', $request->course)->get();
+        $total = 0;
+        $numericCount = 0;
+        foreach ($rows as $r) {
+            $t = trim((string) $r->theory_max_hours);
+            $p = trim((string) $r->practical_max_hours);
+            if ($t !== '' && is_numeric($t)) { $total += (int) $t; $numericCount++; }
+            if ($p !== '' && is_numeric($p)) { $total += (int) $p; $numericCount++; }
+        }
+
+        return response()->json([
+            'status'        => 200,
+            'course_hours'  => $courseHours,
+            'total_hours'   => $total,
+            'subject_count' => $rows->count(),
+            'numeric_count' => $numericCount,
+            'match'         => $courseHours !== null && $total === $courseHours,
+            'can_fix'       => $courseHours !== null && $total !== $courseHours && $rows->isNotEmpty(),
+        ]);
+    }
+
+    // Save the admin-entered theory/practical hours for every subject of a course.
+    // The admin decides each subject's hours; we only enforce that the total of all
+    // numeric hours exactly equals the course duration (so it can never exceed it).
+    // Non-numeric values ("As per norms"/"NA") are treated as exempt from the total.
+    public function SaveSyllabusCourseHours(Request $request)
+    {
+        $request->validate([
+            'course'         => 'required|string',
+            'hours'          => 'required|array|min:1',
+            'hours.*.id'     => 'required|integer|exists:syllabus,id',
+            'hours.*.theory' => 'nullable|string',
+            'hours.*.practical' => 'nullable|string',
+        ]);
+
+        $course = CreateCourse::where('academic_course_name', $request->course)->first();
+        $courseHours = ($course && $course->course_hours !== null && $course->course_hours !== '' && is_numeric($course->course_hours))
+            ? (int) $course->course_hours
+            : null;
+        if ($courseHours === null) {
+            return response()->json(['status' => 422, 'message' => "Course duration hours are not set for '{$request->course}'."], 422);
+        }
+
+        $total = 0;
+        foreach ($request->input('hours') as $h) {
+            $t = trim((string) ($h['theory'] ?? ''));
+            $p = trim((string) ($h['practical'] ?? ''));
+            if ($t !== '' && is_numeric($t)) { $total += (int) $t; }
+            if ($p !== '' && is_numeric($p)) { $total += (int) $p; }
+        }
+
+        if ($total !== $courseHours) {
+            return response()->json([
+                'status' => 422,
+                'message' => "Total subject hours ({$total}) must exactly equal the course duration ({$courseHours} hours).",
+            ], 422);
+        }
+
+        foreach ($request->input('hours') as $h) {
+            Syllabus::where('id', $h['id'])->update([
+                'theory_max_hours'   => trim((string) ($h['theory'] ?? '')) !== '' ? trim((string) $h['theory']) : null,
+                'practical_max_hours' => trim((string) ($h['practical'] ?? '')) !== '' ? trim((string) $h['practical']) : null,
+            ]);
+        }
+
+        return response()->json([
+            'status' => 200,
+            'message' => "Subject hours saved ({$total} / {$courseHours} hours).",
+            'total_hours' => $total,
+            'course_hours' => $courseHours,
+        ]);
     }
 
     public function GenerateSyllabusPdf(Request $request)

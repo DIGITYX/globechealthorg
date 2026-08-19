@@ -4053,15 +4053,29 @@ class AdminController extends Controller
         $details = \DB::table('clg_marksheet_detail')
             ->whereIn('marksheet_id', $ids)
             ->where('marksheet_detail_deleted', 0)
+            // Order the marks table by subject code (e.g. NA-01, -02, -03 …) to match
+            // the official marksheet layout; rows without a code fall to the end.
+            ->orderByRaw('CASE WHEN code IS NULL OR code = "" THEN 1 ELSE 0 END, code ASC')
             ->orderBy('marksheet_detail_id')
             ->get();
+
+        // Date of birth → dd-mm-yyyy (stored raw as yyyy-mm-dd in clg_marksheet; this
+        // comes from a raw DB query so there's no model accessor to format it).
+        $dob = '';
+        if (!empty($first->dob)) {
+            try {
+                $dob = \Carbon\Carbon::parse($first->dob)->format('d-m-Y');
+            } catch (\Throwable $e) {
+                $dob = $first->dob;
+            }
+        }
 
         // ── Student data (old-marksheet-front design expects this shape) ──
         $studentData = (object) [
             'student_name'  => $first->student_name ?? '',
             'father_name'   => $first->fathers_name ?? '',
             'mother_name'   => $first->mothers_name ?? '',
-            'dob'           => $first->dob ?? '',
+            'dob'           => $dob,
             'centre'        => $first->center_school_name ?? '',
             'course'        => $first->course_name ?? '',
             'profile_image' => $first->profile_image ?? '',
@@ -9307,6 +9321,13 @@ class AdminController extends Controller
                 ->toArray();
         }
 
+        // Order the marks table by subject code (AGDA-01, -02, -04, ...) to match the
+        // official marksheet layout. The code isn't a column on the marks row, so we
+        // sort by the looked-up code (falling back to subject name when absent).
+        $marks = $marks->sortBy(function ($m) use ($subjectCodes) {
+            return $subjectCodes[$m->subject_name] ?? $m->subject_name;
+        })->values();
+
         // Exam info line: "1st Year Examination, December-2016".
         // Use the raw stored values (accessors reformat to different layouts) and
         // normalise every source to the design's "F-Y" (e.g. December-2016) format.
@@ -10011,6 +10032,13 @@ class AdminController extends Controller
                 ->toArray();
         }
 
+        // Order the marks table by subject code (CNA-01, -02, -03, ...) to match
+        // the official marksheet layout. The code isn't a column on the marks row,
+        // so we sort by the looked-up code (falling back to the subject name).
+        $marks = $marks->sortBy(function ($m) use ($subjectCodes) {
+            return $subjectCodes[$m->subject_name] ?? $m->subject_name;
+        }, SORT_NATURAL | SORT_FLAG_CASE)->values();
+
         // Exam held date: normalise every stored layout ("YYYY-MM", "MM/YYYY",
         // a full date, ...) to the design's "F, Y" (e.g. January, 2026) and the
         // year shown under STATEMENT OF MARKS.
@@ -10120,8 +10148,16 @@ class AdminController extends Controller
             $totalObtained += (int) ($y['obtained'] ?? 0);
         }
 
-        // Percentage, result, division, qualitative value (same mappings as the rest of the app).
-        $percentage = $totalFull > 0 ? round(($totalObtained / $totalFull) * 100, 2) : 0;
+        // Percentage / Result / Division shown in the marks-table footer refer to
+        // the CURRENT semester's subjects (the table above), not the cross-year
+        // grand total. (The summary "Result Overall" grade below stays cross-year.)
+        $semFull = 0;
+        $semObtained = 0;
+        foreach ($marks as $m) {
+            $semFull += (int) ($m->theory_max_marks ?? 0) + (int) ($m->practical_max_marks ?? 0);
+            $semObtained += (int) ($m->theory_marks ?? 0) + (int) ($m->practical_marks ?? 0);
+        }
+        $percentage = $semFull > 0 ? round(($semObtained / $semFull) * 100, 2) : 0;
         $result = $percentage >= 33 ? 'Pass' : 'Fail';
         if ($percentage >= 60) {
             $division = '1st Division';

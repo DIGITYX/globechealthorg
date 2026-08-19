@@ -152,10 +152,10 @@
         .exam-info {
             text-align: center;
             color: #a93226;
-            font-size: 33px;
+            font-size: 25px;
             font-weight: bold;
             margin-bottom: 12px;
-            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         /* Top Table - TRANSPARENT */
@@ -730,11 +730,17 @@
                             </tr>
                         @endforelse
                         <tr class="grand-total-row">
-                            <td colspan="3" style="text-align: right; padding-right: 20px;">Grand Total</td>
+                            {{-- Empty Subject's Code cell (NOT merged) so the Code|Name
+                                 divider runs down to the bottom border like the image;
+                                 "Grand Total" sits right-aligned in the Name column, and
+                                 the totals stay under Max Marks / Theory / Practical / Total. --}}
+                            <td></td>
+                            <td style="text-align: right; padding-right: 20px;">Grand Total</td>
                             <td>{{ $sumMax }}</td>
                             <td>{{ $sumTheory }}</td>
                             <td>{{ $sumPractical }}</td>
                             <td>{{ $sumTotal }}</td>
+                            <td></td>
                             <td></td>
                         </tr>
                     </tbody>

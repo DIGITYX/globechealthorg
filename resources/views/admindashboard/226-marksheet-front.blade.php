@@ -138,19 +138,19 @@
         .info-value { color: #9a2d2d; font-weight: bold; }
         .info-row { margin-bottom: 5px; }
 
-        .marks-table-container { margin: 18px 0; overflow-x: auto; }
+        .marks-table-container { margin: var(--sec-gap, 18px) 0; overflow-x: auto; }
 
         .marks-table {
             width: 100%;
             border-collapse: collapse;
             background: transparent;
-            font-size: 13px;
+            font-size: var(--cell-fs, 13px);
         }
 
         .marks-table th, .marks-table td {
-            border: 1.5px solid #9a2d2d;
-            padding: 8px 6px;
-            text-align: center;
+            border: 2px solid #9a2d2d;
+            padding: var(--row-pad-y, 8px) 6px;
+            text-align: center !important;
             color: #9a2d2d;
             background: transparent;
         }
@@ -162,10 +162,16 @@
         .grand-total-row { font-weight: bold; }
         .result-row { font-weight: bold; font-size: 14px; }
 
+        /* Result row: no vertical dividers between Result / Percentage / Division
+           (matches the official layout) — only the outer left & right borders. */
+        .result-row td { border-left: none; border-right: none; }
+        .result-row td:first-child { border-left: 2px solid #9a2d2d; }
+        .result-row td:last-child { border-right: 2px solid #9a2d2d; }
+
         .summary-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 18px 0;
+            margin: var(--sec-gap, 18px) 0;
             background: transparent;
             font-size: 13px;
         }
@@ -179,15 +185,15 @@
         }
 
         .footer-section {
-            margin-top: 30px;
+            margin-top: var(--footer-gap, 30px);
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 35px;
             font-size: 14px;
         }
 
-        .result-declared { color: #9a2d2d; font-size: 16px; margin-bottom: 40px; }
-        .qualitative-value { color: #9a2d2d; font-size: 16px; text-align: right; margin-bottom: 40px; }
+        .result-declared { color: #9a2d2d; font-size: 16px; margin-bottom: var(--decl-mb, 40px); }
+        .qualitative-value { color: #9a2d2d; font-size: 16px; text-align: right; margin-bottom: var(--decl-mb, 40px); }
 
         .signature-section {
             display: flex;
@@ -201,7 +207,7 @@
 
         .controller-section {
             grid-column: 1 / -1;
-            margin-top: 20px;
+            margin-top: var(--ctrl-gap, 20px);
             display: grid;
             grid-template-columns: auto 1fr auto;
             align-items: center;
@@ -212,9 +218,12 @@
         .qr-code { width: 85px; height: 85px; justify-self: end; display: block; }
 
         /* Print → one A4 portrait page. The sheet keeps its authored 255mm layout and
-           is scaled DOWN to A4 width (210/255 = 0.8235) as one uniform layer, so the
-           hacky margins never reflow/break. 255mm*0.8235 = 210mm; 360.6mm*0.8235 =
-           297mm. body is clipped to A4 so nothing spills to a 2nd page. */
+           is scaled DOWN as one uniform layer, so the hacky margins never reflow/break.
+           The scale is computed at print time (see computePrintScale() below) so the
+           WHOLE sheet — however many subjects (10, 12, 13+) — always fits one A4 page
+           without the footer being clipped. Falls back to 0.8235 (the 5-6 subject
+           value: 255mm*0.8235 = 210mm) if the script hasn't run. body is clipped to A4
+           so nothing ever spills to a 2nd page. */
         @media print {
             @page { size: A4 portrait; margin: 0; }
             html, body {
@@ -224,7 +233,7 @@
             .a4-container {
                 width: 255mm;
                 min-height: 360.6mm;
-                transform: scale(0.8235);
+                transform: translateX(var(--print-tx, 0)) scale(var(--print-scale, 0.8235));
                 transform-origin: top left;
                 margin: 0;
                 box-shadow: none;
@@ -407,15 +416,15 @@
                             </tr>
                         @endforelse
                         <tr class="grand-total-row">
-                            <td colspan="3" style="text-align: right; padding-right: 12px;">GRAND TOTAL</td>
+                            <td colspan="3" style="text-align: right !important; padding-right: 12px; ">GRAND TOTAL</td>
                             <td>{{ $sumTheoryMax }}</td><td>{{ $sumTheoryObtained }}</td>
                             <td>{{ $sumPracticalMax }}</td><td>{{ $sumPracticalObtained }}</td>
                             <td></td><td></td>
                         </tr>
                         <tr class="result-row">
-                            <td colspan="3" style="text-align: left; padding-left: 12px;">Result : {{ $result }}</td>
-                            <td colspan="3" style="text-align: center;">Percentage : {{ $percentage }}</td>
-                            <td colspan="3" style="text-align: right; padding-right: 12px;">Division : {{ $division }}</td>
+                            <td colspan="3" style="text-align: left; padding-left: 12px;text-align: left !important;">Result : {{ $result }}</td>
+                            <td colspan="3" style="text-align: center;">Percentage : {{ number_format((float) $percentage, 2) }}</td>
+                            <td colspan="3" style="text-align: center;">Division : {{ $division }}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -515,8 +524,64 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
     <script>
+    // Make the sheet ALWAYS fill the full A4 width (no white strips on the sides)
+    // AND keep everything — including the footer — on one page, however many
+    // subjects the course has (5, 10, 12, 13+). We keep the width scale fixed at
+    // 0.8235 (255mm -> 210mm, full width) and, if the sheet is too tall to fit at
+    // that scale, we COMPACT it vertically (tighten the section gaps, then shrink
+    // the marks-table row padding / font) until it fits. Compacting keeps the
+    // aspect ratio (no stretching) so text and the photo never look distorted.
+    var PX_PER_MM = 96 / 25.4;
+    var FILL_SCALE = 210 / 255;              // 0.8235 -> full A4 width
+    var TARGET_H = 360.6 * PX_PER_MM;        // natural height that = 297mm at FILL_SCALE
+
+    function setVars(v) {
+        var s = document.documentElement.style;
+        for (var k in v) s.setProperty(k, v[k]);
+    }
+
+    function fitPrintSheet() {
+        var c = document.getElementById("printableArea");
+        if (!c) return;
+        // Always fill the width, no horizontal offset (kills the side white space).
+        setVars({ '--print-scale': FILL_SCALE.toFixed(4), '--print-tx': '0px' });
+        // Reset compaction to the roomy defaults, then measure the TRUE content
+        // height. min-height is neutralised while measuring, otherwise it clamps
+        // offsetHeight to the target and the loop can never see a fit.
+        setVars({ '--sec-gap': '18px', '--footer-gap': '30px', '--ctrl-gap': '20px',
+                  '--decl-mb': '40px', '--row-pad-y': '8px', '--cell-fs': '13px' });
+        var prevT = c.style.transform, prevMH = c.style.minHeight;
+        c.style.transform = 'none';
+        c.style.minHeight = '0';
+        if (c.offsetHeight > TARGET_H) {
+            // Step 1 — collapse the generous whitespace to compact minimums.
+            setVars({ '--sec-gap': '8px', '--footer-gap': '12px', '--ctrl-gap': '10px',
+                      '--decl-mb': '10px', '--row-pad-y': '4px' });
+            // Step 2 — if it's STILL too tall (very many subjects), shrink the
+            // marks-table font a little at a time until the whole sheet fits.
+            var fs = 13;
+            while (c.offsetHeight > TARGET_H && fs > 8) {
+                fs -= 0.5;
+                setVars({ '--cell-fs': fs + 'px' });
+            }
+        }
+        c.style.transform = prevT;
+        c.style.minHeight = prevMH;
+    }
+
+    // Run once fonts are ready (affects on-screen view + the JPG download too, so
+    // print and download always match), and again right before printing.
+    window.addEventListener('load', function () {
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(fitPrintSheet);
+        } else {
+            fitPrintSheet();
+        }
+    });
+    window.addEventListener('beforeprint', fitPrintSheet);
+
     function printCertificate() {
-        // @media print scales the sheet to one A4 page and hides the buttons.
+        fitPrintSheet();
         window.print();
     }
 

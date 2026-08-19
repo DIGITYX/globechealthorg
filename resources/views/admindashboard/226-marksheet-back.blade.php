@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Marksheet Back</title>
+    {{-- Project font (Montserrat) --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,7 +16,7 @@
         }
 
         body {
-            font-family: 'Times New Roman', Times, serif;
+            font-family: "Montserrat", Arial, sans-serif;
             background-color: #000000;
             padding: 20px;
             margin: 0;
@@ -61,9 +65,8 @@
             text-align: center;
             color: #8B0000;
             font-size: 18px;
-            font-weight: bold;
+            font-weight: 500;
             margin: 8px 0 4px 0;
-            letter-spacing: 3px;
         }
 
         /* Paragraphs */
@@ -235,12 +238,12 @@
             <!-- REMARKS Section -->
             <h2 class="section-title">REMARKS</h2>
             <p>
-                In order to pass the examination, a candidate must obtain 50% of total marks in Internal, External, and Practical 
+                In order to pass the examination, a candidate must obtain 50% of total marks in Internal, External,Theory and Practical 
                 position of each subject.
             </p>
 
             <!-- RE-EVALUATION Section -->
-            <h2 class="section-title">RE-EVALUATION OF ANSWER BOOK(S)</h2>
+            <h2 class="section-title" style="margin-top: 53px;">RE-EVALUATION OF ANSWER BOOK(S)</h2>
             <p>
                 Where ever the applicable, the application for re-evaluation (of theory paper(s) only) should be made within 14 days 
                 of issue of mark sheets to the Departments office in case of regular students, within 14 days of the availability of the 
@@ -250,8 +253,8 @@
             </p>
 
             <!-- RE-TOTALING Section -->
-            <h2 class="section-title">RE-TOTALING MARKS</h2>
-            <p>
+            <h2 class="section-title" style="margin-top: 53px;">RE-TOTALING MARKS</h2>
+            <p style="margin-bottom: 80px;">
                 The marks obtained by the student may be re-totaling on an application received from him/her within 14 days of 
                 issue of mark sheets to the Department office concerned in case of regular student, within 14 days of the availability 
                 of marks sheet on the counter of office of the controller of Examination on payment of Rs. 160/- per paper up to a 
@@ -259,7 +262,7 @@
             </p>
 
             <!-- GRADE SYSTEM Table -->
-            <table class="grade-table">
+            <table class="grade-table" style="margin-bottom: 50px;">
                 <thead>
                     <tr>
                         <th colspan="5" style="font-size: 16px; padding: 6px;">GRADE SYSTEM</th>

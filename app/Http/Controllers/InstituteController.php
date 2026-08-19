@@ -2090,7 +2090,14 @@ class InstituteController extends Controller
         $semSem          = OldMarksheetSemester::where('enrollment_no', $enrollmentno)
             ->where('syllabus_year', $syllabus_year)->first();
         $sign            = AddSign::first();
-        return view('institute.old-marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'courseName', 'sign', 'syllabus_year', 'semSem'));
+
+        // Build subject_name => subject_code lookup from clg_subject_old
+        $subjectCodes = ClgSubjectOld::whereNotNull('subject_code')
+            ->where('subject_code', '!=', '')
+            ->pluck('subject_code', 'subject')
+            ->toArray();
+
+        return view('institute.old-marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'courseName', 'sign', 'syllabus_year', 'semSem', 'subjectCodes'));
     }
 
     /**
@@ -2785,7 +2792,14 @@ class InstituteController extends Controller
         $semSem          = OldMarksheetSemester226::where('enrollment_no', $enrollmentno)
             ->where('syllabus_year', $syllabus_year)->first();
         $sign            = AddSign::first();
-        return view('institute.226-marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'courseName', 'sign', 'syllabus_year', 'semSem'));
+
+        // Build subject_name => subject_code lookup from clg_subject (226)
+        $subjectCodes = ClgSubject::whereNotNull('subject_code')
+            ->where('subject_code', '!=', '')
+            ->pluck('subject_code', 'subject')
+            ->toArray();
+
+        return view('institute.226-marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'courseName', 'sign', 'syllabus_year', 'semSem', 'subjectCodes'));
     }
 
     /**

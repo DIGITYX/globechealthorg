@@ -66,6 +66,7 @@ class InstituteController extends Controller
     public function index()
     {
         $currentInstitute = Auth::guard('center')->user();
+        $currentInstitute->load('legacyData');
         $instituteDocuments = $currentInstitute;
         $allDepartments = CreateDepartment::where('is_visible', true)->get();
         // Get departments where this institute has enrolled students (for datesheet filter)
@@ -163,11 +164,18 @@ class InstituteController extends Controller
             ->pluck('old_course_department')
             ->values();
         
-        // Calculate days remaining for renewal
+        // Calculate days remaining for renewal.
+        // For legacy (imported) institutes use the latest expiry from legacy data.
+        $legacyInfo = $currentInstitute->getLegacyAffiliationInfo();
+        $effectiveEndDate = $currentInstitute->institute_end_date;
+        if ($legacyInfo && !empty($legacyInfo['expiry_date'])) {
+            $effectiveEndDate = $legacyInfo['expiry_date'];
+        }
+
         $renewalDaysRemaining = null;
-        if ($currentInstitute->institute_end_date) {
+        if ($effectiveEndDate) {
             try {
-                $endDate = $currentInstitute->institute_end_date;
+                $endDate = $effectiveEndDate;
                 if (is_string($endDate)) {
                     $endDate = \Carbon\Carbon::parse($endDate);
                 } elseif ($endDate instanceof \DateTime) {
@@ -184,9 +192,9 @@ class InstituteController extends Controller
         
         // Determine if institute is expired
         $isExpired = false;
-        if ($currentInstitute->institute_end_date) {
+        if ($effectiveEndDate) {
             try {
-                $endDate = $currentInstitute->institute_end_date;
+                $endDate = $effectiveEndDate;
                 if (is_string($endDate)) {
                     $endDate = \Carbon\Carbon::parse($endDate);
                 } elseif ($endDate instanceof \DateTime) {
@@ -235,18 +243,19 @@ class InstituteController extends Controller
             }
         } catch (\Exception $e) {
             $clgStudentCount = 0;
-        }
+        }        // Legacy affiliation info: for old (imported) institutes, the latest
+        // affiliation_no / renewal_date becomes the displayed center code / expiry.
+        $legacyAffiliation = $currentInstitute->getLegacyAffiliationInfo();
 
         return view('institute.dashboard', compact(
             'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'oldstudents',
             'newoldStudents', 'oldMarksEntryStudents', 'oldResultStudents', 'allSessions', 'noSyllabusDepartments',
             'oldInstituteDepartments',
-            'oldDepartments', 'oldSessions',
-            'oldDepartments226', 'oldSessions226', 'student226Students',
+            'oldDepartments', 'oldSessions', 'oldDepartments226', 'oldSessions226', 'student226Students',
             'student226MarksEntryStudents', 'student226ResultStudents',
             'renewalDaysRemaining', 'isExpired',
             'pendingMarksheetWarnings', 'instituteAffiliations',
-            'clgStudentCount'
+            'clgStudentCount', 'legacyAffiliation'
         ));
     }
 

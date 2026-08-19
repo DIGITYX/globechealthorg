@@ -30,7 +30,7 @@ Use this guide to restore the real designs later.
 | 2 | Old-student marksheet (back) | `admin/old-marksheet/back` | `OldMarksheetBack` | `admindashboard.old-marksheet-back` | `resources/views/admindashboard/old-marksheet-back.blade.php` |
 | 3 | 22-26 marksheet (front) | `admin/student-226-marksheet/semester/view/{semesterId}` | `View226SemesterMarksheet` | `admindashboard.226-marksheet-front` | `resources/views/admindashboard/226-marksheet-front.blade.php` |
 | 4 | 22-26 marksheet (back) | `admin/student-226-marksheet/back` | `View226MarksheetBack` | `admindashboard.226-marksheet-back` | `resources/views/admindashboard/226-marksheet-back.blade.php` |
-| 5 | Old-site (clg) marksheet | `admin/clg-marksheet/{enrolmentno}` | `ViewClgMarksheet` | `admindashboard.clg-marksheet` | `resources/views/admindashboard/clg-marksheet.blade.php` |
+| 5 | Old-site (clg) marksheet | `admin/clg-marksheet/{enrolmentno}/{marksheet_id?}` | `ViewClgMarksheet` | `admindashboard.clg-marksheet` | `resources/views/admindashboard/clg-marksheet.blade.php` |
 | 6 | 22-26 certificate | `226-certificate/{enrollmentno}` | `View226Certificate` | `admindashboard.226-institute-certificate` | `resources/views/admindashboard/226-institute-certificate.blade.php` |
 | 7 | Old-student certificate | `old-certificate/{enrollmentno}` | `OldCertificate` | `admindashboard.old-certificate` | `resources/views/admindashboard/old-certificate.blade.php` |
 | 8 | RAHSC certificate | `rahsc-certificate/{id}` | `RahscCertificate` | `admindashboard.rahsc-certificate` | `resources/views/admindashboard/rahsc-certificate.blade.php` |

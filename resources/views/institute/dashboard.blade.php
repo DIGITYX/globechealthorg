@@ -39,7 +39,7 @@
 
 
                     <h6 class="fze main-font text-capitalize mb-0 fw-semibold text-center" style="font-size:1.5vh;">{{ $instituteDocuments->institute_name }}</h6>
-                    <small class="fze main-font text-muted text-center d-block" style="font-size:1.5vh; line-height:1.2;">Code: {{ $instituteDocuments->institute_code }}</small>
+                    <small class="fze main-font text-muted text-center d-block" style="font-size:1.5vh; line-height:1.2;">Code: {{ $legacyAffiliation && $legacyAffiliation['latest_center_code'] ? $legacyAffiliation['latest_center_code'] : $instituteDocuments->institute_code }}</small>
 
 
 
@@ -5531,7 +5531,7 @@
 
 
 
-                                                                <input type="text" class="form-control shadow-none fze main-font bg-light" value="{{ $instituteDocuments->institute_code }}" readonly>
+                                                                <input type="text" class="form-control shadow-none fze main-font bg-light" value="{{ $legacyAffiliation && $legacyAffiliation['latest_center_code'] ? $legacyAffiliation['latest_center_code'] : $instituteDocuments->institute_code }}" readonly>
 
 
 

@@ -69,6 +69,7 @@ class Import226Admissions extends Command
         // ── 2. Import students (with enrollment no) into the flow table as approved ──
         $imported = 0;
         $skipped = 0;
+        $seenEnrollments = [];
         foreach ($rows as $row) {
             // Clean first: the SQL dump stores NULL/empty as the literal 'NULL' / ''
             // strings, and both must be treated as "no enrollment" (they'd otherwise
@@ -82,6 +83,17 @@ class Import226Admissions extends Command
                 continue;
             }
 
+            // Handle duplicate enrollment numbers in the SQL dump by appending a
+            // suffix so both students are imported (e.g. G221000188 → G221000188-2).
+            $originalEnrollment = $enrollment;
+            if (isset($seenEnrollments[$enrollment])) {
+                $seenEnrollments[$enrollment]++;
+                $enrollment = $enrollment . '-' . $seenEnrollments[$enrollment];
+                $this->line("  ⚠  Duplicate enrollment {$originalEnrollment} → using {$enrollment}");
+            } else {
+                $seenEnrollments[$enrollment] = 1;
+            }
+
             $existing = OldStudentfromInstituteNew226::where('enrollment_no', $enrollment)
                 ->orWhere('legacy_clg_admission_id', $id)
                 ->first();
@@ -92,6 +104,8 @@ class Import226Admissions extends Command
             }
 
             $data = $this->mapRow($row);
+            // Override enrollment_no with the potentially de-duplicated value
+            $data['enrollment_no'] = $enrollment;
 
             if ($dry) {
                 $this->line("  ● Would import: {$enrollment} — {$data['old_name']} | course={$data['old_course']}");

@@ -51,8 +51,14 @@
                                 {{ $feeLabel }}
                             </span>
                         </td>
-                        <td class="fze main-font text-center">{{ $institute->institute_date ? date('d/m/Y', strtotime($institute->institute_date)) : '—' }}</td>
-                        <td class="fze main-font text-center">{{ $institute->institute_end_date ? date('d/m/Y', strtotime($institute->institute_end_date)) : '—' }}</td>
+                        @php
+                            $legacyInfo = $institute->getLegacyAffiliationInfo();
+                            $displayStart = $legacyInfo && $legacyInfo['affiliation_date'] ? $legacyInfo['affiliation_date'] : $institute->institute_date;
+                            $displayExpiry = $legacyInfo && $legacyInfo['expiry_date'] ? $legacyInfo['expiry_date'] : $institute->institute_end_date;
+                            $displayCode = $legacyInfo && $legacyInfo['latest_center_code'] ? $legacyInfo['latest_center_code'] : $institute->institute_code;
+                        @endphp
+                        <td class="fze main-font text-center">{{ $displayStart ? date('d/m/Y', strtotime($displayStart)) : '—' }}</td>
+                        <td class="fze main-font text-center">{{ $displayExpiry ? date('d/m/Y', strtotime($displayExpiry)) : '—' }}</td>
                         <td class="fze main-font text-center">
                             @if($institute->institute_years)
                                 <span class="badge rounded-pill bg-info text-white fze px-3 py-1">{{ $institute->institute_years }} Yr</span>
@@ -74,12 +80,12 @@
                                 <button class="btn btn-sm fze view-institute-btn"
                                     data-id="{{ $institute->id }}"
                                     data-name="{{ $institute->institute_name }}"
-                                    data-code="{{ $institute->institute_code }}"
+                                    data-code="{{ $displayCode }}"
                                     data-email="{{ $institute->institute_email }}"
                                     data-phone="{{ $institute->institute_phone ?? '—' }}"
                                     data-address="{{ $institute->institute_address ?? '—' }}"
-                                    data-start="{{ $institute->institute_date }}"
-                                    data-end="{{ $institute->institute_end_date ?? '—' }}"
+                                    data-start="{{ $displayStart }}"
+                                    data-end="{{ $displayExpiry ?? '—' }}"
                                     data-years="{{ $institute->institute_years ?? '—' }}"
                                     data-status="{{ $institute->institute_status ?? 'active' }}"
                                     data-fee="{{ $feeLabel }}"

@@ -53,7 +53,10 @@ class ClgOldStudentViewService
                    c.duration, c.center_name, c.center_code, c.exam_month,
                    COALESCE(c.date_of_issue, v.certificate_issue_date) AS date_of_issue,
                    c.grade, COALESCE(v.profile, c.profile_image) AS profile_image,
-                   c.created_at, c.updated_at, c.status, c.deleted,
+                   c.created_at, c.updated_at, c.status,
+                   -- Exclude only when BOTH certificate AND verification are soft-deleted.
+                   -- If only one side is deleted, still show the student.
+                   CASE WHEN c.deleted = 1 AND COALESCE(v.deleted, 1) = 1 THEN 1 ELSE 0 END AS deleted,
                    v.certificate_id, v.certificate_issue_date
             FROM clg_certificate c
             LEFT JOIN clg_online_verification v ON v.certificate_id = c.id

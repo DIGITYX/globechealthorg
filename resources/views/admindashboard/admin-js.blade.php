@@ -6350,17 +6350,23 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                             ? '<span class="badge bg-info text-white fze">' + inst.institute_years + ' Yr</span>'
                             : '<span class="fze main-font text-muted">—</span>';
 
+                        // For old (legacy) institutes, show the latest affiliation code
+                        // and expiry date instead of the original center code.
+                        let legacy = inst.legacy_affiliation || null;
+                        let displayCode = legacy ? (legacy.latest_center_code || inst.institute_code) : inst.institute_code;
+                        let displayExpiry = legacy ? (legacy.expiry_date || inst.institute_end_date) : inst.institute_end_date;
+
                         let rowCount = $('.institute-table tbody tr').length;
                         let newRow = `
                             <tr data-institute-id="${inst.id}">
                                 <th scope="row" class="text-center fze main-font">${rowCount}</th>
                                 <td class="text-center">${logoHtml}</td>
                                 <td class="fze main-font text-capitalize">${inst.institute_name}</td>
-                                <td class="fze main-font text-uppercase">${inst.institute_code}</td>
+                                <td class="fze main-font text-uppercase">${displayCode}</td>
                                 <td class="fze main-font">${inst.institute_email}</td>
                                 <td class="fze main-font">${inst.institute_phone || '—'}</td>
                                 <td class="fze main-font text-capitalize">${inst.institute_date}</td>
-                                <td class="fze main-font text-capitalize">${inst.institute_end_date || '—'}</td>
+                                <td class="fze main-font text-capitalize">${displayExpiry || '—'}</td>
                                 <td class="fze main-font text-center">${yearsBadge}</td>
                                 <td class="text-center">${statusBadge}</td>
                                 <td class="text-center">

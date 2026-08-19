@@ -120,7 +120,7 @@ class AdminController extends Controller
         $allDepartments = CreateDepartment::all();
         // Only departments ticked as visible to institutes appear in the add-syllabus dropdown
         $visibleDepartments = CreateDepartment::where('is_visible', true)->get();
-        $institutesdata = AddInstitute::with('affiliations')->get();
+        $institutesdata = AddInstitute::with('affiliations', 'legacyData')->get();
         $adminStudents = StudentPersonalDetails::all();
         $allSyllabuses = Syllabus::all();
         // Master affiliation option lists grouped by field (for the add/edit institute form checkboxes)
@@ -3994,19 +3994,30 @@ class AdminController extends Controller
 
         $certificates = $query->orderBy('id', 'desc')->paginate($perPage);
 
-        // Flag students who have marksheet rows in clg_marksheet (linked by
-        // enrolment number), so the old-students view can show a "Marksheet"
-        // button only for those students.
-        $marksheetEnrolments = \DB::table('clg_marksheet')
+        // Gather marksheet rows per student (linked by enrolment number), so
+        // the old-students view can show a separate "Marksheet" button for each
+        // year (e.g. 1st Year, 2nd Year).
+        $marksheetRows = \DB::table('clg_marksheet')
             ->where('marksheet_deleted', 0)
             ->whereNotNull('enrolmentno')
             ->where('enrolmentno', '!=', '')
-            ->pluck('enrolmentno')
-            ->map(fn ($e) => trim((string) $e))
-            ->unique();
+            ->select('enrolmentno', 'marksheet_id', 'course_years')
+            ->orderBy('marksheet_date')
+            ->get()
+            ->groupBy(fn ($r) => trim((string) $r->enrolmentno));
 
-        $certificates->getCollection()->transform(function ($s) use ($marksheetEnrolments) {
-            $s->has_marksheet = $marksheetEnrolments->contains(trim((string) $s->enrollment_no));
+        $certificates->getCollection()->transform(function ($s) use ($marksheetRows) {
+            $enrollment = trim((string) $s->enrollment_no);
+            $msList = $marksheetRows->get($enrollment, collect());
+            $s->has_marksheet = $msList->isNotEmpty();
+            $s->marksheets = $msList->map(function ($r) {
+                $label = strtolower($r->course_years);
+                // Title-case: capitalize first letter of each word
+                $label =ucwords($label);
+                // Fix ordinal suffixes: 1st, 2nd, 3rd, 4th etc.
+                $label = preg_replace('/(\d)(st|nd|rd|th)\b/i', '$1$2', $label);
+                return ['id' => $r->marksheet_id, 'label' => $label];
+            })->values()->all();
             return $s;
         });
 
@@ -4018,13 +4029,18 @@ class AdminController extends Controller
      * (clg_marksheet + clg_marksheet_detail), rendered with the old-student
      * marksheet front design.
      */
-    public function ViewClgMarksheet($enrolmentno)
+    public function ViewClgMarksheet($enrolmentno, $marksheet_id = null)
     {
-        $marksheets = \DB::table('clg_marksheet')
+        $query = \DB::table('clg_marksheet')
             ->where('enrolmentno', $enrolmentno)
-            ->where('marksheet_deleted', 0)
-            ->orderBy('marksheet_date')
-            ->get();
+            ->where('marksheet_deleted', 0);
+
+        // When a specific marksheet_id is provided, show only that year's marksheet.
+        if ($marksheet_id) {
+            $query->where('marksheet_id', $marksheet_id);
+        }
+
+        $marksheets = $query->orderBy('marksheet_date')->get();
 
         if ($marksheets->isEmpty()) {
             abort(404, 'Marksheet not found.');
@@ -4065,7 +4081,8 @@ class AdminController extends Controller
 
         // Exam info line = the course_years label of the first marksheet
         // (e.g. "1st Year Examination, December-2021").
-        $examInfo = $first->course_years ?? '';
+        $examInfo = strtolower($first->course_years ?? '');
+        $examInfo = ucwords($examInfo);
 
         // Date of issue = marksheet date (d-m-Y).
         $issueDate = $first->marksheet_date ?? '';
@@ -4621,8 +4638,9 @@ class AdminController extends Controller
 
     public function GetInstitute($id)
     {
-        $institute = AddInstitute::findOrFail($id);
+        $institute = AddInstitute::with('legacyData')->findOrFail($id);
         $institute->affiliation_selections = $institute->affiliations->groupBy('field_type')->map->pluck('value')->toArray();
+        $institute->legacy_affiliation = $institute->getLegacyAffiliationInfo();
         return response()->json([
             "status" => 200,
             "institute" => $institute

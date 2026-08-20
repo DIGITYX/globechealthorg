@@ -123,7 +123,11 @@ class ImportClgOldMarksheets extends Command
                             'result' => $this->cleanStr($r['result'] ?? ''),
                             'grade' => $this->cleanStr($r['grade'] ?? ''),
                             'grade_point' => $this->cleanStr($r['grade_point'] ?? ''),
+                            'subject_code' => $this->cleanStr($r['subject_code'] ?? ''),
+                            'date_of_issue' => $this->cleanDate($r['marksheet_date'] ?? ''),
+                            'main_dateofissue' => $this->cleanDate($r['marksheet_date'] ?? ''),
                             'exam_held_date' => $this->cleanDate($r['exam_date'] ?? ''),
+                            'main_examheld' => $this->cleanDate($r['exam_date'] ?? ''),
                             'serial_no' => $this->cleanStr($header['serial_no'] ?? ''),
                             'bar_code' => $this->cleanStr($header['barcode_serial_no'] ?? ''),
                         ]

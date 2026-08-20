@@ -165,11 +165,19 @@ class InstituteController extends Controller
             ->values();
         
         // Calculate days remaining for renewal.
-        // For legacy (imported) institutes use the latest expiry from legacy data.
+        // Use the LATER of the current end date and legacy expiry date.
         $legacyInfo = $currentInstitute->getLegacyAffiliationInfo();
         $effectiveEndDate = $currentInstitute->institute_end_date;
         if ($legacyInfo && !empty($legacyInfo['expiry_date'])) {
-            $effectiveEndDate = $legacyInfo['expiry_date'];
+            try {
+                $legacyExpiry = \Carbon\Carbon::parse($legacyInfo['expiry_date']);
+                $currentEnd = $effectiveEndDate ? \Carbon\Carbon::parse($effectiveEndDate) : null;
+                if (!$currentEnd || $legacyExpiry->gt($currentEnd)) {
+                    $effectiveEndDate = $legacyInfo['expiry_date'];
+                }
+            } catch (\Throwable $e) {
+                // keep the current end date
+            }
         }
 
         $renewalDaysRemaining = null;
@@ -2091,13 +2099,57 @@ class InstituteController extends Controller
             ->where('syllabus_year', $syllabus_year)->first();
         $sign            = AddSign::first();
 
-        // Build subject_name => subject_code lookup from clg_subject_old
-        $subjectCodes = ClgSubjectOld::whereNotNull('subject_code')
-            ->where('subject_code', '!=', '')
-            ->pluck('subject_code', 'subject')
-            ->toArray();
+        // Build subject_name => subject_code lookup — filtered by the student's course
+        // (same pattern as the admin controller) so only relevant codes are shown.
+        $subjectCodes = [];
+        if ($studentsprofile->old_course) {
+            $subjectCodes = ClgSubjectOld::where('courseName', $studentsprofile->old_course)
+                ->where('deleted', 0)
+                ->whereNotNull('subject_code')
+                ->where('subject_code', '!=', '')
+                ->pluck('subject_code', 'subject')
+                ->toArray();
+        }
 
-        return view('institute.old-marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'courseName', 'sign', 'syllabus_year', 'semSem', 'subjectCodes'));
+        // Sort subjects by subject code (AGDA-01, -02, -03, ...) to match the
+        // official marksheet layout (same as admin controller).
+        $students = $students->sortBy(function ($m) use ($subjectCodes) {
+            return $subjectCodes[$m->subject_name] ?? $m->subject_name;
+        }, SORT_NATURAL | SORT_FLAG_CASE)->values();
+
+        // Exam held date: prefer submit row's main_examheld / exam_held_date
+        // over semester table (which may be blank for imported rows).
+        $examHeld = $semSem->exam_held_date ?? null;
+        $firstMark = $students->first();
+        if ($firstMark) {
+            $rawExamHeld = $firstMark->getRawOriginal('main_examheld')
+                ?: $firstMark->getRawOriginal('exam_held_date') ?: null;
+            if ($rawExamHeld) {
+                $examHeld = $rawExamHeld;
+            }
+        }
+
+        // Date of issue: prefer submit row's main_dateofissue / date_of_issue
+        $dateOfIssue = $semSem->date_of_issue ?? null;
+        if ($firstMark) {
+            $rawIssue = $firstMark->getRawOriginal('main_dateofissue')
+                ?: $firstMark->getRawOriginal('date_of_issue') ?: null;
+            if ($rawIssue) {
+                $dateOfIssue = $rawIssue;
+            }
+        }
+
+        // Course duration from the old syllabus (e.g. "2 Years").
+        $courseDuration = '';
+        if ($studentsprofile->old_course) {
+            $courseDuration = ClgSubjectOld::where('courseName', $studentsprofile->old_course)
+                ->where('deleted', 0)
+                ->whereNotNull('duration')
+                ->where('duration', '!=', '')
+                ->value('duration') ?: '';
+        }
+
+        return view('institute.old-marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'courseName', 'sign', 'syllabus_year', 'semSem', 'subjectCodes', 'examHeld', 'dateOfIssue', 'courseDuration'));
     }
 
     /**
@@ -2793,13 +2845,57 @@ class InstituteController extends Controller
             ->where('syllabus_year', $syllabus_year)->first();
         $sign            = AddSign::first();
 
-        // Build subject_name => subject_code lookup from clg_subject (226)
-        $subjectCodes = ClgSubject::whereNotNull('subject_code')
-            ->where('subject_code', '!=', '')
-            ->pluck('subject_code', 'subject')
-            ->toArray();
+        // Build subject_name => subject_code lookup — filtered by the student's course
+        // (same pattern as the admin controller) so only relevant codes are shown.
+        $subjectCodes = [];
+        if ($studentsprofile->old_course) {
+            $subjectCodes = ClgSubject::where('courseName', $studentsprofile->old_course)
+                ->where('deleted', 0)
+                ->whereNotNull('subject_code')
+                ->where('subject_code', '!=', '')
+                ->pluck('subject_code', 'subject')
+                ->toArray();
+        }
 
-        return view('institute.226-marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'courseName', 'sign', 'syllabus_year', 'semSem', 'subjectCodes'));
+        // Sort subjects by subject code (CNA-01, -02, -03, ...) to match the
+        // official marksheet layout (same as admin controller).
+        $students = $students->sortBy(function ($m) use ($subjectCodes) {
+            return $subjectCodes[$m->subject_name] ?? $m->subject_name;
+        }, SORT_NATURAL | SORT_FLAG_CASE)->values();
+
+        // Exam held date: prefer submit row's main_examheld / exam_held_date
+        // over semester table (which may be blank for imported rows).
+        $examHeld = $semSem->exam_held_date ?? null;
+        $firstMark = $students->first();
+        if ($firstMark) {
+            $rawExamHeld = $firstMark->getRawOriginal('main_examheld')
+                ?: $firstMark->getRawOriginal('exam_held_date') ?: null;
+            if ($rawExamHeld) {
+                $examHeld = $rawExamHeld;
+            }
+        }
+
+        // Date of issue: prefer submit row's main_dateofissue / date_of_issue
+        $dateOfIssue = $semSem->date_of_issue ?? null;
+        if ($firstMark) {
+            $rawIssue = $firstMark->getRawOriginal('main_dateofissue')
+                ?: $firstMark->getRawOriginal('date_of_issue') ?: null;
+            if ($rawIssue) {
+                $dateOfIssue = $rawIssue;
+            }
+        }
+
+        // Course duration from the 22-26 syllabus (e.g. "2 Years").
+        $courseDuration = '';
+        if ($studentsprofile->old_course) {
+            $courseDuration = ClgSubject::where('courseName', $studentsprofile->old_course)
+                ->where('deleted', 0)
+                ->whereNotNull('duration')
+                ->where('duration', '!=', '')
+                ->value('duration') ?: '';
+        }
+
+        return view('institute.226-marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'courseName', 'sign', 'syllabus_year', 'semSem', 'subjectCodes', 'examHeld', 'dateOfIssue', 'courseDuration'));
     }
 
     /**
@@ -3389,7 +3485,6 @@ class InstituteController extends Controller
 
         $transactions = WalletTransaction::where('institute_id', $institute->id)
             ->orderBy('created_at', 'desc')
-            ->limit(10)
             ->get()
             ->map(function ($txn) {
                 return [

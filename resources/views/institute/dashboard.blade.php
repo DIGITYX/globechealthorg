@@ -3704,7 +3704,7 @@
 
 
 
-                                        <div class="table-responsive" id="wallet-transactions-table">
+                                        <div id="wallet-transactions-table">
 
 
 
@@ -3736,7 +3736,7 @@
 
 
 
-                                        <div class="table-responsive" id="wallet-requests-table">
+                                        <div id="wallet-requests-table">
 
 
 

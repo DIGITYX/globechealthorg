@@ -114,6 +114,17 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="institutes-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-building-add me-2"></i>
+                                                institute
+                                            </div>
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="students-multiple-courses-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
@@ -129,17 +140,6 @@
                                             <div class="align-items-center d-flex justify-content-start">
                                                 <i class="bi bi-mortarboard-fill me-2"></i>
                                                 passout students
-                                            </div>
-                                            <i class="fa-solid fa-angle-right"></i>
-                                        </div>
-                                    </a>
-                                </li>
-                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a id="institutes-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div class="align-items-center d-flex justify-content-start">
-                                                <i class="bi bi-building-add me-2"></i>
-                                                institute
                                             </div>
                                             <i class="fa-solid fa-angle-right"></i>
                                         </div>

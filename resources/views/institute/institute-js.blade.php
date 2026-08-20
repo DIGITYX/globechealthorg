@@ -1926,52 +1926,106 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             $('#wallet-debited').text('\u20B9' + w.total_debited);
 
                             if (data.transactions.length > 0) {
-                                let txnHtml = `<table class="table table-bordered table-striped table-hover">
-                                    <thead><tr>
-                                        <th class="fze main-font text-capitalize">date</th>
-                                        <th class="fze main-font text-capitalize text-center">type</th>
-                                        <th class="fze main-font text-capitalize text-center">amount</th>
-                                        <th class="fze main-font text-capitalize text-center">purpose</th>
-                                        <th class="fze main-font text-capitalize text-center">reference</th>
-                                        <th class="fze main-font text-capitalize text-center">balance after</th>
-                                    </tr></thead><tbody>`;
-                                data.transactions.forEach(function(txn) {
-                                    txnHtml += `<tr>
-                                        <td class="fze main-font">${txn.created_at}</td>
-                                        <td class="fze main-font text-center"><span class="badge ${txn.type === 'credit' ? 'bg-success' : 'bg-danger'}">${txn.type}</span></td>
-                                        <td class="fze main-font text-center fw-bold">${txn.amount}</td>
-                                        <td class="fze main-font text-center text-capitalize">${txn.purpose.replace(/_/g, ' ')}</td>
-                                        <td class="fze main-font text-center">${txn.reference_id || 'N/A'}</td>
-                                        <td class="fze main-font text-center">${txn.balance_after}</td>
-                                    </tr>`;
-                                });
-                                txnHtml += '</tbody></table>';
-                                $('#wallet-transactions-table').html(txnHtml);
+                                // Paginate transactions (5 per page)
+                                var txnPerPage = 5;
+                                var txnPage = 1;
+                                var txnTotal = data.transactions.length;
+                                var txnTotalPages = Math.ceil(txnTotal / txnPerPage);
+
+                                function renderTxnTable(page) {
+                                    var start = (page - 1) * txnPerPage;
+                                    var end = Math.min(start + txnPerPage, txnTotal);
+                                    var slice = data.transactions.slice(start, end);
+
+                                    let txnHtml = `<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+                                        <thead><tr>
+                                            <th class="fze main-font text-capitalize">date</th>
+                                            <th class="fze main-font text-capitalize text-center">type</th>
+                                            <th class="fze main-font text-capitalize text-center">amount</th>
+                                            <th class="fze main-font text-capitalize text-center">purpose</th>
+                                            <th class="fze main-font text-capitalize text-center">reference</th>
+                                            <th class="fze main-font text-capitalize text-center">balance after</th>
+                                        </tr></thead><tbody>`;
+                                    slice.forEach(function(txn) {
+                                        var typeLabel = txn.type.charAt(0).toUpperCase() + txn.type.slice(1);
+                                        txnHtml += `<tr>
+                                            <td class="fze main-font">${txn.created_at}</td>
+                                            <td class="fze main-font text-center"><span class="badge ${txn.type === 'credit' ? 'bg-success' : 'bg-danger'}">${typeLabel}</span></td>
+                                            <td class="fze main-font text-center fw-bold">${txn.amount}</td>
+                                            <td class="fze main-font text-center text-capitalize">${txn.purpose.replace(/_/g, ' ')}</td>
+                                            <td class="fze main-font text-center">${txn.reference_id || 'N/A'}</td>
+                                            <td class="fze main-font text-center">${txn.balance_after}</td>
+                                        </tr>`;
+                                    });
+                                    txnHtml += '</tbody></table></div>';
+
+                                    // Pagination footer
+                                    txnHtml += '<div class="d-flex justify-content-between align-items-center mt-2">';
+                                    txnHtml += '<small class="fze main-font text-muted">Showing ' + (start + 1) + '-' + end + ' of ' + txnTotal + '</small>';
+                                    txnHtml += '<div class="btn-group btn-group-sm">';
+                                    txnHtml += '<button class="btn btn-outline-secondary fze' + (page === 1 ? ' disabled' : '') + '" onclick="walletTxnPrev()"><i class="bi bi-chevron-left"></i></button>';
+                                    txnHtml += '<span class="btn btn-outline-secondary fze disabled">' + page + '/' + txnTotalPages + '</span>';
+                                    txnHtml += '<button class="btn btn-outline-secondary fze' + (page === txnTotalPages ? ' disabled' : '') + '" onclick="walletTxnNext()"><i class="bi bi-chevron-right"></i></button>';
+                                    txnHtml += '</div></div>';
+
+                                    $('#wallet-transactions-table').html(txnHtml);
+                                }
+
+                                window.walletTxnPrev = function() { if (txnPage > 1) { txnPage--; renderTxnTable(txnPage); } };
+                                window.walletTxnNext = function() { if (txnPage < txnTotalPages) { txnPage++; renderTxnTable(txnPage); } };
+
+                                renderTxnTable(txnPage);
                             }
 
                             if (data.credit_requests.length > 0) {
-                                let reqHtml = `<table class="table table-bordered table-striped table-hover">
-                                    <thead><tr>
-                                        <th class="fze main-font text-capitalize">date</th>
-                                        <th class="fze main-font text-capitalize text-center">amount</th>
-                                        <th class="fze main-font text-capitalize text-center">payment ref</th>
-                                        <th class="fze main-font text-capitalize text-center">mode</th>
-                                        <th class="fze main-font text-capitalize text-center">payment date</th>
-                                        <th class="fze main-font text-capitalize text-center">status</th>
-                                    </tr></thead><tbody>`;
-                                data.credit_requests.forEach(function(req) {
-                                    let statusBadge = req.status === 'approved' ? 'bg-success' : (req.status === 'rejected' ? 'bg-danger' : 'bg-warning');
-                                    reqHtml += `<tr>
-                                        <td class="fze main-font">${req.requested_at}</td>
-                                        <td class="fze main-font text-center fw-bold">${req.requested_amount}</td>
-                                        <td class="fze main-font text-center">${req.payment_reference || 'N/A'}</td>
-                                        <td class="fze main-font text-center">${req.payment_mode || 'N/A'}</td>
-                                        <td class="fze main-font text-center">${req.payment_date || 'N/A'}</td>
-                                        <td class="fze main-font text-center"><span class="badge ${statusBadge}">${req.status}</span></td>
-                                    </tr>`;
-                                });
-                                reqHtml += '</tbody></table>';
-                                $('#wallet-requests-table').html(reqHtml);
+                                var reqPerPage = 5;
+                                var reqPage = 1;
+                                var reqTotal = data.credit_requests.length;
+                                var reqTotalPages = Math.ceil(reqTotal / reqPerPage);
+
+                                function renderReqTable(page) {
+                                    var start = (page - 1) * reqPerPage;
+                                    var end = Math.min(start + reqPerPage, reqTotal);
+                                    var slice = data.credit_requests.slice(start, end);
+
+                                    let reqHtml = `<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+                                        <thead><tr>
+                                            <th class="fze main-font text-capitalize">date</th>
+                                            <th class="fze main-font text-capitalize text-center">amount</th>
+                                            <th class="fze main-font text-capitalize text-center">payment ref</th>
+                                            <th class="fze main-font text-capitalize text-center">mode</th>
+                                            <th class="fze main-font text-capitalize text-center">payment date</th>
+                                            <th class="fze main-font text-capitalize text-center">status</th>
+                                        </tr></thead><tbody>`;
+                                    slice.forEach(function(req) {
+                                        let statusBadge = req.status === 'approved' ? 'bg-success' : (req.status === 'rejected' ? 'bg-danger' : 'bg-warning');
+                                        let statusLabel = req.status.charAt(0).toUpperCase() + req.status.slice(1);
+                                        reqHtml += `<tr>
+                                            <td class="fze main-font">${req.requested_at}</td>
+                                            <td class="fze main-font text-center fw-bold">${req.requested_amount}</td>
+                                            <td class="fze main-font text-center">${req.payment_reference || 'N/A'}</td>
+                                            <td class="fze main-font text-center">${req.payment_mode || 'N/A'}</td>
+                                            <td class="fze main-font text-center">${req.payment_date || 'N/A'}</td>
+                                            <td class="fze main-font text-center"><span class="badge ${statusBadge}">${statusLabel}</span></td>
+                                        </tr>`;
+                                    });
+                                    reqHtml += '</tbody></table></div>';
+
+                                    reqHtml += '<div class="d-flex justify-content-between align-items-center mt-2">';
+                                    reqHtml += '<small class="fze main-font text-muted">Showing ' + (start + 1) + '-' + end + ' of ' + reqTotal + '</small>';
+                                    reqHtml += '<div class="btn-group btn-group-sm">';
+                                    reqHtml += '<button class="btn btn-outline-secondary fze' + (page === 1 ? ' disabled' : '') + '" onclick="walletReqPrev()"><i class="bi bi-chevron-left"></i></button>';
+                                    reqHtml += '<span class="btn btn-outline-secondary fze disabled">' + page + '/' + reqTotalPages + '</span>';
+                                    reqHtml += '<button class="btn btn-outline-secondary fze' + (page === reqTotalPages ? ' disabled' : '') + '" onclick="walletReqNext()"><i class="bi bi-chevron-right"></i></button>';
+                                    reqHtml += '</div></div>';
+
+                                    $('#wallet-requests-table').html(reqHtml);
+                                }
+
+                                window.walletReqPrev = function() { if (reqPage > 1) { reqPage--; renderReqTable(reqPage); } };
+                                window.walletReqNext = function() { if (reqPage < reqTotalPages) { reqPage++; renderReqTable(reqPage); } };
+
+                                renderReqTable(reqPage);
                             }
                         }
                         $('#wallet-loader').hide();

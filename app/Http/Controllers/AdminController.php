@@ -8517,16 +8517,56 @@ class AdminController extends Controller
             ? $legacyCertNo
             : ($serialNo ? 'CERT/' . date('Y') . '/' . $serialNo : '');
 
-        // Date of issue: first semester's date_of_issue -> date_of_publication -> approved_at.
-        $semStatuses = $student->semesterStatuses226;
-        $dates = $semStatuses->sortBy('approved_at')->first() ?: $semStatuses->first();
+        // ── Issue date: student's batch start month + admission year ──
+        // e.g. old_months='January', old_session=2025 → issue date = January 2025
+        $issueDate = null;
+        $batchMonth = $student->old_months ?? null;
+        $admissionYear = $student->year ?? $student->old_session ?? null;
+        if ($batchMonth && $admissionYear) {
+            try {
+                $issueDate = \Carbon\Carbon::parse(trim($batchMonth . ' ' . $admissionYear));
+            } catch (\Throwable $e) {
+                $issueDate = null;
+            }
+        }
+        // Fallback: earliest date_of_issue from approved semesters
+        if (!$issueDate) {
+            $semStatuses = $student->semesterStatuses226;
+            $dates = $semStatuses->sortBy('approved_at')->first() ?: $semStatuses->first();
+            if ($dates && $dates->date_of_issue) {
+                try { $issueDate = \Carbon\Carbon::parse($dates->date_of_issue); } catch (\Throwable $e) {}
+            }
+        }
+        if (!$issueDate && isset($dates)) {
+            if ($dates && $dates->approved_at) {
+                try { $issueDate = \Carbon\Carbon::parse($dates->approved_at); } catch (\Throwable $e) {}
+            }
+        }
 
-        // Exam month/year shown on the certificate body ("Apr,2026") — from the
-        // marksheet exam held date, dynamic per student.
+        // ── Valid upto = issue date + course duration ──
+        $validUpto = '';
+        if ($issueDate && $duration) {
+            try {
+                $dt = \Carbon\Carbon::parse($issueDate);
+                if (preg_match('/(\d+)\s*year/i', $duration, $m)) {
+                    $validUpto = $dt->copy()->addYears((int) $m[1])->format('F Y');
+                } elseif (preg_match('/(\d+)\s*month/i', $duration, $m)) {
+                    $validUpto = $dt->copy()->addMonths((int) $m[1])->format('F Y');
+                } else {
+                    $validUpto = $dt->copy()->addYear()->format('F Y');
+                }
+            } catch (\Throwable $e) {
+                $validUpto = '';
+            }
+        }
+
+        // Exam month/year shown on the certificate body — from the LAST marksheet
+        // (course end exam), not the first (mid-course exam).
         $examMonthYear = '';
-        $examDate = $firstMarksheet?->getRawOriginal('exam_held_date')
-            ?: $firstMarksheet?->exam_held_date
-            ?: ($dates->exam_held_date ?? '');
+        $lastMarksheet = $marksheets->sortBy('syllabus_year')->last();
+        $examDate = $lastMarksheet?->getRawOriginal('main_examheld')
+            ?: $lastMarksheet?->getRawOriginal('exam_held_date')
+            ?: ($lastMarksheet?->exam_held_date ?? '');
         if ($examDate) {
             try {
                 $examMonthYear = \Carbon\Carbon::parse($examDate)->format('M,Y');
@@ -8583,7 +8623,7 @@ class AdminController extends Controller
 
         return view(
             "admindashboard.226-institute-certificate",
-            compact("student", "sign", "serialNo", "barcodeValue", "certificateNo", "dates", "duration", "examMonthYear", "barcodeImg", "qrImg"),
+            compact("student", "sign", "serialNo", "barcodeValue", "certificateNo", "issueDate", "validUpto", "duration", "examMonthYear", "barcodeImg", "qrImg"),
         );
     }
 
@@ -11293,6 +11333,65 @@ class AdminController extends Controller
             ->latest('id')
             ->first() ?? AddSign::first();
 
+        // ── Issue date: student's batch start month + admission year ──
+        // e.g. old_months='February', old_session=2024 → issue date = February 2024
+        $issueDate = null;
+        $batchMonth = $student->old_months ?? null;
+        $admissionYear = $student->year ?? $student->old_session ?? null;
+        if ($batchMonth && $admissionYear) {
+            try {
+                $issueDate = \Carbon\Carbon::parse(trim($batchMonth . ' ' . $admissionYear));
+            } catch (\Throwable $e) {
+                $issueDate = null;
+            }
+        }
+        // Fallback: earliest date_of_issue from approved semesters
+        if (!$issueDate) {
+            $issueDate = \App\Models\OldMarksheetSemester226::where('enrollment_no', $student->enrollment_no)
+                ->where('marksheet_status', 'approved')
+                ->whereNotNull('date_of_issue')
+                ->orderBy('date_of_issue')
+                ->value('date_of_issue');
+        }
+        // Fallback: earliest main_dateofissue from submit rows
+        if (!$issueDate) {
+            $issueDate = \App\Models\OldMarksheetSubmit226::where('enrollment_no', $student->enrollment_no)
+                ->whereNotNull('date_of_issue')
+                ->orderBy('date_of_issue')
+                ->value('date_of_issue');
+        }
+        // Fallback: student created_at
+        if (!$issueDate) {
+            $issueDate = $student->created_at;
+        }
+
+        // ── Course duration from syllabus (e.g. "3 Months", "2 Years") ──
+        $courseDuration = '';
+        if ($student->old_course) {
+            $courseDuration = \App\Models\ClgSubject::where('courseName', $student->old_course)
+                ->where('deleted', 0)
+                ->whereNotNull('duration')
+                ->where('duration', '!=', '')
+                ->value('duration') ?: '';
+        }
+
+        // ── Valid upto = issue date + course duration ──
+        $validUpto = '';
+        if ($issueDate && $courseDuration) {
+            try {
+                $dt = \Carbon\Carbon::parse($issueDate);
+                if (preg_match('/(\d+)\s*year/i', $courseDuration, $m)) {
+                    $validUpto = $dt->copy()->addYears((int) $m[1])->format('F Y');
+                } elseif (preg_match('/(\d+)\s*month/i', $courseDuration, $m)) {
+                    $validUpto = $dt->copy()->addMonths((int) $m[1])->format('F Y');
+                } else {
+                    $validUpto = $dt->copy()->addYear()->format('F Y');
+                }
+            } catch (\Throwable $e) {
+                $validUpto = '';
+            }
+        }
+
         return view('idcard.student-226-id-card', [
             'student'             => $student,
             'institute'           => $institute,
@@ -11301,6 +11400,8 @@ class AdminController extends Controller
             'institute_code'      => $institute->institute_code ?? '',
             'director_signature'  => $sign->director_academics ?? null,
             'adminInfo'           => \App\Models\AdminInfo::first(),
+            'issueDate'           => $issueDate,
+            'validUpto'           => $validUpto,
         ]);
     }
 

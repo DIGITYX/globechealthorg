@@ -22,12 +22,24 @@
                             <p class="fze mb-1"><strong>Student Name:</strong> {{ $marks->first()->student_name ?? 'N/A' }}</p>
                             <p class="fze mb-1"><strong>Course:</strong> {{ $marks->first()->course_name ?? 'N/A' }}</p>
                         </div>
+                        @php
+                            $examHeld = $semSem->exam_held_date;
+                            $dateOfIssue = $semSem->date_of_issue;
+                            // Fallback: pull from the submit row's own date fields
+                            $firstSubmit = $marks->first();
+                            if (!$examHeld && $firstSubmit) {
+                                $examHeld = $firstSubmit->main_examheld ?? $firstSubmit->exam_held_date ?? null;
+                            }
+                            if (!$dateOfIssue && $firstSubmit) {
+                                $dateOfIssue = $firstSubmit->main_dateofissue ?? $firstSubmit->date_of_issue ?? null;
+                            }
+                        @endphp
                         <div class="col-md-6 text-md-end">
-                            @if($semSem->exam_held_date)
-                            <p class="fze mb-1"><strong>Exam Held:</strong> {{ $semSem->exam_held_date }}</p>
+                            @if($examHeld)
+                            <p class="fze mb-1"><strong>Exam Held:</strong> {{ $examHeld }}</p>
                             @endif
-                            @if($semSem->date_of_issue)
-                            <p class="fze mb-1"><strong>Date of Issue:</strong> {{ $semSem->date_of_issue }}</p>
+                            @if($dateOfIssue)
+                            <p class="fze mb-1"><strong>Date of Issue:</strong> {{ $dateOfIssue }}</p>
                             @endif
                         </div>
                     </div>
@@ -36,6 +48,7 @@
                             <thead style="background-color:#ffcbc8;">
                                 <tr>
                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
+                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Code</th>
                                     <th class="fze text-capitalize" style="color:#7a0202;">Subject</th>
                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Theory Max</th>
                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Practical Max</th>
@@ -51,6 +64,7 @@
                                 @forelse($marks as $mark)
                                 <tr>
                                     <td class="fze text-center">{{ $loop->iteration }}</td>
+                                    <td class="fze text-center">{{ $mark->subject_code ?? '-' }}</td>
                                     <td class="fze text-capitalize">{{ $mark->subject_name }}</td>
                                     <td class="fze text-center">{{ $mark->theory_max_marks ?? '-' }}</td>
                                     <td class="fze text-center">{{ $mark->practical_max_marks ?? '-' }}</td>
@@ -63,7 +77,7 @@
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="10" class="text-center fze text-muted py-3">No marks found for this semester.</td>
+                                    <td colspan="11" class="text-center fze text-muted py-3">No marks found for this semester.</td>
                                 </tr>
                                 @endforelse
                             </tbody>

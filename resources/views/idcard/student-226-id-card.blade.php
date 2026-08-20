@@ -364,9 +364,18 @@ $addrParts = array_filter([
 ], fn ($v) => $v !== null && trim((string) $v) !== '');
 $studentAddress = implode(', ', $addrParts) ?: '—';
 
-// ===== Issue / Valid dates =====
-$issueDate = !empty($student->created_at) ? \Carbon\Carbon::parse($student->created_at)->format('F Y') : '—';
-$validUpto = date('F Y', strtotime('+1 year'));
+// ===== Issue / Valid dates (resolved by the controller) =====
+$issueDateFormatted = null;
+if (!empty($issueDate)) {
+    try {
+        $issueDateFormatted = \Carbon\Carbon::parse($issueDate)->format('F Y');
+    } catch (\Throwable $e) {
+        $issueDateFormatted = '—';
+    }
+}
+if (!$issueDateFormatted) {
+    $issueDateFormatted = '—';
+}
 
 // ===== Director signature base64 (from Add Sign modal) =====
 // Try both the app storage path and the public/storage copy (the two can
@@ -456,12 +465,12 @@ $footerAddress = (($adminInfo ?? null) && $adminInfo->is_active && $adminInfo->a
 
         <div class="info-row">
             <span class="info-label">Issue Date</span><span class="value">:</span>
-            <span class="info-value">{{ $issueDate }}</span>
+            <span class="info-value">{{ $issueDateFormatted }}</span>
         </div>
 
         <div class="info-row">
             <span class="info-label">Valid Upto</span><span class="value">:</span>
-            <span class="info-value">{{ $validUpto }}</span>
+            <span class="info-value">{{ $validUpto ?: '—' }}</span>
         </div>
     </div>
 

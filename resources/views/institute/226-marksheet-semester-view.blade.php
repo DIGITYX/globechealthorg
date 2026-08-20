@@ -9,37 +9,25 @@
                     $totalTheoryMax = 0;
                     $totalPracticalMax = 0;
 
-                    // exam_held_date may be stored as "MM/YYYY" (06/2026) OR "YYYY-MM" (2026-07) — parse both
+                    // Dates & duration are resolved by the controller
+                    // (from submit rows / course table), so use them directly.
                     $examHeldDate = null;
-                    if ($semSem && $semSem->exam_held_date) {
-                        foreach (['m/Y', 'Y-m', 'm-Y', 'Y/m'] as $fmt) {
-                            try {
-                                $examHeldDate = \Carbon\Carbon::createFromFormat($fmt, $semSem->exam_held_date);
-                                break;
-                            } catch (\Throwable $e) {
-                                $examHeldDate = null;
-                            }
-                        }
-                        if (!$examHeldDate) {
-                            try {
-                                $examHeldDate = \Carbon\Carbon::parse($semSem->exam_held_date);
-                            } catch (\Throwable $e) {
-                                $examHeldDate = null;
-                            }
+                    if (!empty($examHeld)) {
+                        try {
+                            $examHeldDate = \Carbon\Carbon::parse($examHeld);
+                        } catch (\Throwable $e) {
+                            $examHeldDate = null;
                         }
                     }
 
                     $issueDate = null;
-                    if ($semSem && $semSem->date_of_issue) {
+                    if (!empty($dateOfIssue)) {
                         try {
-                            $issueDate = \Carbon\Carbon::parse($semSem->date_of_issue);
+                            $issueDate = \Carbon\Carbon::parse($dateOfIssue);
                         } catch (\Throwable $e) {
                             $issueDate = null;
                         }
                     }
-
-                    // Course duration (months) — may be on the profile as old_months
-                    $courseDuration = $studentsprofile->old_months ?? '';
                     @endphp
 
                     {{-- Logo Section --}}
@@ -87,7 +75,7 @@
                             <thead>
                                 <tr>
                                     <th rowspan="2" style="border: 2px solid #9a2d2d; padding: 10px 8px; text-align: center; font-weight: bold; background-color: #ffffff; color: #9a2d2d;">SL<br>NO.</th>
-                                    <th rowspan="2" style="border: 2px solid #9a2d2d; padding: 10px 13px; text-align: center; font-weight: bold; background-color: #ffffff; color: #9a2d2d;">Subject<br>Code</th>
+                                    <th rowspan="2" style="border: 2px solid #9a2d2d; padding: 10px 18px; text-align: center; font-weight: bold; background-color: #ffffff; color: #9a2d2d;">Subject<br>Code</th>
                                     <th rowspan="2" style="border: 2px solid #9a2d2d; padding: 10px 8px; text-align: center; font-weight: bold; background-color: #ffffff; color: #9a2d2d;">SUBJECT(S)/PAPER(S)</th>
                                     <th colspan="2" style="border: 2px solid #9a2d2d; padding: 10px 8px; text-align: center; font-weight: bold; background-color: #ffffff; color: #9a2d2d;">Theory<br>Assessment</th>
                                     <th colspan="2" style="border: 2px solid #9a2d2d; padding: 10px 8px; text-align: center; font-weight: bold; background-color: #ffffff; color: #9a2d2d;">Practical / Internal<br>Assessment</th>
@@ -112,7 +100,7 @@
                                 <tr>
                                     <td style="border: 2px solid #9a2d2d; padding: 10px 8px; text-align: center; font-weight: bold; color: #9a2d2d;">{{ $loop->iteration }}</td>
                                     <td style="border: 2px solid #9a2d2d; padding: 10px 8px; text-align: center; font-weight: bold; color: #9a2d2d;">{{ $subjectCodes[$value->subject_name] ?? '—' }}</td>
-                                    <td style="border: 2px solid #9a2d2d; padding: 10px 8px; text-align: left !important; padding-left: 12px !important; font-weight: bold; color: #9a2d2d;">{{ $value->subject_name }}</td>
+                                    <td style="border: 2px solid #9a2d2d; padding: 10px 8px; text-align: center; font-weight: bold; color: #9a2d2d;">{{ $value->subject_name }}</td>
                                     <td style="border: 2px solid #9a2d2d; padding: 10px 8px; text-align: center; font-weight: bold; color: #9a2d2d;">{{ $value->theory_max_marks }}</td>
                                     <td style="border: 2px solid #9a2d2d; padding: 10px 8px; text-align: center; font-weight: bold; color: #9a2d2d;">{{ $value->theory_marks }}</td>
                                     <td style="border: 2px solid #9a2d2d; padding: 10px 8px; text-align: center; font-weight: bold; color: #9a2d2d;">{{ $value->practical_max_marks }}</td>

@@ -197,44 +197,119 @@ class AuthenticationController extends Controller
         );
 
         $enrollment = $validated['student-enrollment'];
-        $email = $validated['student-email'];
-        $dob = $validated['student-dob'];
-        $mobile = $validated['student-mobile'];
+        $email = strtolower(trim($validated['student-email']));
+        $dob = $validated['student-dob']; // YYYY-MM-DD from date input
+        $mobile = preg_replace('/\D/', '', $validated['student-mobile']); // digits only
 
-        // Try to find student in all three tables
-        $student = \App\Models\StudentPersonalDetails::where('applicant_enrollment_no', $enrollment)
-            ->where('applicant_email_id', $email)
-            ->where('applicant_dob', $dob)
-            ->where('applicant_mobile_no', $mobile)
-            ->first();
+        // Helper: check if a date matches (handles multiple formats)
+        $dobMatch = function ($dbDob) use ($dob) {
+            if (!$dbDob) return false;
+            $dbClean = trim((string) $dbDob);
+            // Direct match (YYYY-MM-DD)
+            if ($dbClean === $dob) return true;
+            // Try parsing both to the same format
+            try {
+                return \Carbon\Carbon::parse($dbClean)->format('Y-m-d') === $dob;
+            } catch (\Throwable $e) {
+                return false;
+            }
+        };
+        // Helper: check email match (case-insensitive)
+        $emailMatch = function ($dbEmail) use ($email) {
+            return strtolower(trim((string) $dbEmail)) === $email;
+        };
+        // Helper: check mobile match (digits only)
+        $mobileMatch = function ($dbMobile) use ($mobile) {
+            return preg_replace('/\D/', '', (string) $dbMobile) === $mobile;
+        };
 
-        $studentType = 'admin';
-        if (!$student) {
-            $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollment)
-                ->where('applicant_email_id', $email)
-                ->where('applicant_dob', $dob)
-                ->where('applicant_mobile_no', $mobile)
-                ->first();
-            $studentType = 'institute';
+        $student = null;
+        $studentType = null;
+
+        // ── Try each table: find by enrollment, then validate email + dob + mobile ──
+
+        // 1. New students (admin-created)
+        $student = \App\Models\StudentPersonalDetails::where('applicant_enrollment_no', $enrollment)->first();
+        if ($student && ($emailMatch($student->applicant_email_id) && $dobMatch($student->applicant_dob) && $mobileMatch($student->applicant_mobile_no))) {
+            $studentType = 'admin';
+        } else {
+            $student = null;
         }
+
+        // 2. New students (institute-created)
         if (!$student) {
-            $student = \App\Models\OnlineApplication::where('online_applicant_enrollment_no', $enrollment)
-                ->where('online_applicant_email_id', $email)
-                ->where('online_applicant_dob', $dob)
-                ->where('online_applicant_mobile_no', $mobile)
-                ->first();
-            $studentType = 'online';
+            $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollment)->first();
+            if ($student && ($emailMatch($student->applicant_email_id) && $dobMatch($student->applicant_dob) && $mobileMatch($student->applicant_mobile_no))) {
+                $studentType = 'institute';
+            } else {
+                $student = null;
+            }
+        }
+
+        // 3. New students (online application)
+        if (!$student) {
+            $student = \App\Models\OnlineApplication::where('online_applicant_enrollment_no', $enrollment)->first();
+            if ($student && ($emailMatch($student->online_applicant_email_id) && $dobMatch($student->online_applicant_dob) && $mobileMatch($student->online_applicant_mobile_no))) {
+                $studentType = 'online';
+            } else {
+                $student = null;
+            }
+        }
+
+        // 4. Old students (institute-created)
+        if (!$student) {
+            $student = \App\Models\OldStudentfromInstituteNew::where('enrollment_no', $enrollment)->first();
+            if ($student && ($emailMatch($student->old_email) && $dobMatch($student->old_dob) && $mobileMatch($student->old_mobile_number))) {
+                $studentType = 'old_institute';
+            } else {
+                $student = null;
+            }
+        }
+
+        // 5. Old students (admin-created)
+        if (!$student) {
+            $student = \App\Models\OldStudentfromNew::where('enrollment_no', $enrollment)->first();
+            if ($student && ($emailMatch($student->old_email) && $dobMatch($student->old_dob) && $mobileMatch($student->old_mobile_number))) {
+                $studentType = 'old_admin';
+            } else {
+                $student = null;
+            }
+        }
+
+        // 6. Student 22-26 (institute-created)
+        if (!$student) {
+            $student = \App\Models\OldStudentfromInstituteNew226::where('enrollment_no', $enrollment)->first();
+            if ($student && ($emailMatch($student->old_email) && $dobMatch($student->old_dob) && $mobileMatch($student->old_mobile_number))) {
+                $studentType = '226_institute';
+            } else {
+                $student = null;
+            }
+        }
+
+        // 7. Student 22-26 (admin-created)
+        if (!$student) {
+            $student = \App\Models\OldStudentfromNew226::where('enrollment_no', $enrollment)->first();
+            if ($student && ($emailMatch($student->old_email) && $dobMatch($student->old_dob) && $mobileMatch($student->old_mobile_number))) {
+                $studentType = '226_admin';
+            } else {
+                $student = null;
+            }
         }
 
         if (!$student) {
-            return back()->with('failed', 'No student found with the provided details.')->withInput();
+            return back()->with('failed', 'No student found with the provided details. Please check your enrollment number, email, date of birth and mobile number.')->withInput();
         }
 
         // Store student in session
         session()->put('student_login', true);
         session()->put('student_enrollment', $enrollment);
         session()->put('student_type', $studentType);
-        session()->put('student_name', ($student->applicant_first_name ?? $student->online_applicant_name ?? '') . ' ' . ($student->applicant_last_name ?? ''));
+        // Normalize student name across all table types
+        $studentName = trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? ''));
+        if ($studentName === '' || $studentName === ' ') {
+            $studentName = $student->online_applicant_name ?? $student->old_name ?? '';
+        }
+        session()->put('student_name', $studentName);
 
         return redirect()->route('student-portal')->with('success', 'Student login successful!');
     }

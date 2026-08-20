@@ -13,6 +13,12 @@ class CreateDepartment extends Model
         'academic_department_name',
         'academic_department_content',
         'is_visible',
+        'has_syllabus',
+    ];
+
+    protected $casts = [
+        'is_visible' => 'boolean',
+        'has_syllabus' => 'boolean',
     ];
 
     public function courses()

@@ -98,14 +98,14 @@
                                 @endphp
                                 <tr>
                                     <td><input type="text" class="form-control shadow-none text-capitalize fze main-font text-center subject-name" value="{{ $subject->subject }}" readonly></td>
-                                    <td><input type="number" class="form-control shadow-none fze main-font text-center theory-max" value="{{ $subject->theory_maximum_marks }}" readonly></td>
-                                    <td><input type="number" class="form-control shadow-none fze main-font text-center practical-max" value="{{ $subject->practical_maximum_marks }}" readonly></td>
-                                    <td><input type="number" class="form-control shadow-none fze main-font text-center theory-marks" value="{{ $existingMark->theory_marks ?? '' }}"></td>
-                                    <td><input type="number" class="form-control shadow-none fze main-font text-center practical-marks" value="{{ $existingMark->practical_marks ?? '' }}"></td>
-                                    <td><input type="number" class="form-control shadow-none fze main-font text-center total-marks" value="{{ $existingMark->total_marks ?? '' }}" readonly></td>
+                                    <td><input type="text" class="form-control shadow-none fze main-font text-center theory-max" value="{{ $subject->theory_maximum_marks }}" readonly></td>
+                                    <td><input type="text" class="form-control shadow-none fze main-font text-center practical-max" value="{{ $subject->practical_maximum_marks }}" readonly></td>
+                                    <td><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" class="form-control shadow-none fze main-font text-center theory-marks" value="{{ $existingMark->theory_marks ?? '' }}"></td>
+                                    <td><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" class="form-control shadow-none fze main-font text-center practical-marks" value="{{ $existingMark->practical_marks ?? '' }}"></td>
+                                    <td><input type="text" class="form-control shadow-none fze main-font text-center total-marks" value="{{ $existingMark->total_marks ?? '' }}" readonly></td>
                                     <td><input type="text" class="form-control shadow-none fze main-font text-center result-field" value="{{ $existingMark->result ?? '' }}" readonly></td>
                                     <td><input type="text" class="form-control shadow-none fze main-font text-center grade-field" value="{{ $existingMark->grade ?? '' }}" readonly></td>
-                                    <td><input type="number" class="form-control shadow-none fze main-font text-center grade-point-field" value="{{ $existingMark->grade_point ?? '' }}" readonly></td>
+                                    <td><input type="text" class="form-control shadow-none fze main-font text-center grade-point-field" value="{{ $existingMark->grade_point ?? '' }}" readonly></td>
                                 </tr>
                                 @endforeach
                             </tbody>
@@ -160,32 +160,83 @@
     @section('extrajs')
     <script>
     $(document).ready(function() {
-        // Auto-calculate grade/result on marks input
-        $(document).on('input', '.theory-marks, .practical-marks', function() {
-            var row = $(this).closest('tr');
-            var theory = parseFloat(row.find('.theory-marks').val()) || 0;
-            var practical = parseFloat(row.find('.practical-marks').val()) || 0;
-            var theoryMax = parseFloat(row.find('.theory-max').val()) || 0;
-            var practicalMax = parseFloat(row.find('.practical-max').val()) || 0;
-            var total = theory + practical;
-            var maxTotal = theoryMax + practicalMax;
+        // Marksheet validation — text fields, NA handling, max-cap and old-student
+        // back-side grade/pass logic (min 35 per component; A+..C+/D/E grades).
+        function marksRowCalc(row) {
+            var tMaxRaw = row.find('.theory-max').val();
+            var pMaxRaw = row.find('.practical-max').val();
+            var tMax = parseFloat(tMaxRaw);
+            var pMax = parseFloat(pMaxRaw);
+            var tNA = tMaxRaw === '' || tMaxRaw == null || isNaN(tMax) || tMax <= 0 || /^(n\/?a|xx|na)$/i.test(String(tMaxRaw).trim());
+            var pNA = pMaxRaw === '' || pMaxRaw == null || isNaN(pMax) || pMax <= 0 || /^(n\/?a|xx|na)$/i.test(String(pMaxRaw).trim());
 
+            // NA component → field is read-only and shows XX
+            if (tNA) {
+                row.find('.theory-marks').val('XX').prop('readonly', true);
+            }
+            if (pNA) {
+                row.find('.practical-marks').val('XX').prop('readonly', true);
+            }
+
+            var tRaw = row.find('.theory-marks').val();
+            var pRaw = row.find('.practical-marks').val();
+            var theory = (tNA || tRaw === '' || tRaw == null || isNaN(parseFloat(tRaw))) ? 0 : parseFloat(tRaw);
+            var practical = (pNA || pRaw === '' || pRaw == null || isNaN(parseFloat(pRaw))) ? 0 : parseFloat(pRaw);
+
+            // Max-cap validation
+            var errMsg = '';
+            if (!tNA && theory > tMax) errMsg = 'Theory marks cannot exceed ' + tMax;
+            else if (!pNA && practical > pMax) errMsg = 'Practical marks cannot exceed ' + pMax;
+
+            if (errMsg) {
+                row.find('.result-field').val('Invalid');
+                row.find('.grade-field').val('');
+                row.find('.grade-point-field').val('');
+                row.find('.total-marks').val(theory + practical);
+                row.find('.theory-marks, .practical-marks').addClass('is-invalid');
+                var err = row.find('.marks-row-error');
+                if (!err.length) { err = $('<small class="text-danger d-block fze marks-row-error"></small>'); row.append(err); }
+                err.text(errMsg);
+                return;
+            }
+            row.find('.theory-marks, .practical-marks').removeClass('is-invalid');
+            row.find('.marks-row-error').remove();
+
+            var total = theory + practical;
+            var maxTotal = (tNA ? 0 : tMax) + (pNA ? 0 : pMax);
             row.find('.total-marks').val(total);
 
             if (maxTotal > 0) {
+                // Pass = min 35% of theory max AND min 35% of practical max (separately); NA side auto-passes
+                var passT = tNA || (theory >= tMax * 0.35);
+                var passP = pNA || (practical >= pMax * 0.35);
+                var passed = passT && passP;
                 var pct = (total / maxTotal) * 100;
                 var grade, gradePoint, result;
-                if (pct >= 90) { grade = 'A+'; gradePoint = 10; result = 'Pass'; }
-                else if (pct >= 80) { grade = 'A'; gradePoint = 9; result = 'Pass'; }
-                else if (pct >= 70) { grade = 'B+'; gradePoint = 8; result = 'Pass'; }
-                else if (pct >= 60) { grade = 'B'; gradePoint = 7; result = 'Pass'; }
-                else if (pct >= 50) { grade = 'C'; gradePoint = 6; result = 'Pass'; }
-                else { grade = 'F'; gradePoint = 0; result = 'Fail'; }
+                if (pct >= 90) { grade = 'A+'; gradePoint = 10; }
+                else if (pct >= 80) { grade = 'A'; gradePoint = 9; }
+                else if (pct >= 70) { grade = 'B+'; gradePoint = 8; }
+                else if (pct >= 60) { grade = 'B'; gradePoint = 7; }
+                else if (pct >= 50) { grade = 'C+'; gradePoint = 6; }
+                else if (pct >= 40) { grade = 'D'; gradePoint = 5; }
+                else if (pct >= 35) { grade = 'E'; gradePoint = 4; }
+                else { grade = 'F'; gradePoint = 0; }
+                if (!passed) { grade = 'F'; gradePoint = 0; result = 'Fail'; }
+                else { result = 'Pass'; }
                 row.find('.grade-field').val(grade);
                 row.find('.grade-point-field').val(gradePoint);
                 row.find('.result-field').val(result);
+            } else {
+                row.find('.grade-field').val('');
+                row.find('.grade-point-field').val('');
+                row.find('.result-field').val('');
             }
+        }
+        $(document).on('input', '.theory-marks, .practical-marks', function() {
+            marksRowCalc($(this).closest('tr'));
         });
+        // Re-evaluate every row on load (locks NA fields, restores grades)
+        $('.semester-card tbody tr').each(function() { marksRowCalc($(this)); });
 
         // Save semester via AJAX — auto-approves
         $(document).on('click', '.btn-save-semester', function() {

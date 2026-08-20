@@ -72,4 +72,63 @@ class AddInstitute extends Authenticatable
     {
         return $this->hasMany(InstituteAffiliation::class, 'institute_id');
     }
+
+    public function legacyData()
+    {
+        return $this->hasMany(InstituteLegacyData::class, 'institute_id');
+    }
+
+    /**
+     * Extract the latest affiliation info from legacy data.
+     * When an institute renews, their center code becomes the renew_affiliation_no
+     * and the expiry becomes the renewal_date.
+     *
+     * @return array|null  [old_center_code, latest_center_code, affiliation_no,
+     *                      renew_affiliation_no, affiliation_date, expiry_date]
+     */
+    public function getLegacyAffiliationInfo(): ?array
+    {
+        $legacyData = $this->legacyData;
+        if ($legacyData->isEmpty()) {
+            return null;
+        }
+
+        $affiliationNo = null;
+        $renewAffiliationNo = null;
+        $affiliationDate = null;
+        $renewalDate = null;
+        $centerCode = null;
+
+        foreach ($legacyData as $item) {
+            switch ($item->field_type) {
+                case 'affiliation_no':
+                    $affiliationNo = $item->value;
+                    break;
+                case 'renew_affiliation_no':
+                    $renewAffiliationNo = $item->value;
+                    break;
+                case 'affiliation_date':
+                    $affiliationDate = $item->value;
+                    break;
+                case 'renewal_date':
+                    $renewalDate = $item->value;
+                    break;
+                case 'center_code':
+                    $centerCode = $item->value;
+                    break;
+            }
+        }
+
+        // Latest center code = renew_affiliation_no if renewed, else affiliation_no
+        $latestCenterCode = $renewAffiliationNo ?? $affiliationNo;
+
+        return [
+            'old_center_code'       => $centerCode,
+            'latest_center_code'    => $latestCenterCode,
+            'affiliation_no'        => $affiliationNo,
+            'renew_affiliation_no'  => $renewAffiliationNo,
+            'affiliation_date'      => $affiliationDate,
+            'expiry_date'           => $renewalDate,
+        ];
+    }
 }

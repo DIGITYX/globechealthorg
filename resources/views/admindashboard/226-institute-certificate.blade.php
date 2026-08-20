@@ -170,7 +170,19 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; padding: 0px 140px;  margin-top: 0px; align-items: center;">
                     <div>
-                        <div class="fw-bold" style="color: #7A0202;">DATE : {{ $dates->date_of_issue ?? $dates->approved_at ? date('d-m-Y', strtotime($dates->approved_at)) : date('d-m-Y') }}</div>
+                        @php
+                            $certDateFormatted = '';
+                            if (!empty($issueDate)) {
+                                try { $certDateFormatted = \Carbon\Carbon::parse($issueDate)->format('d-m-Y'); }
+                                catch (\Throwable $e) { $certDateFormatted = date('d-m-Y'); }
+                            } else {
+                                $certDateFormatted = date('d-m-Y');
+                            }
+                        @endphp
+                        <div class="fw-bold" style="color: #7A0202;">DATE : {{ $certDateFormatted }}</div>
+                        @if(!empty($validUpto))
+                        <div class="fw-bold" style="color: #7A0202;">VALID UPTO : {{ $validUpto }}</div>
+                        @endif
                     </div>
                     <div>
                         <div class="col fw-bold" style="color: #7A0202;">Director (Academic)<br>Globe Allied Healthcare Skill Council</div>

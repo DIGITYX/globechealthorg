@@ -11,6 +11,12 @@
             <textarea class="form-control main-font fze shadow-none" id="academic-department-content" name="academic-department-content" style="height: 150px;"></textarea>
         </div>
         <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input shadow-none" id="academic-department-has-syllabus" name="academic-department-has-syllabus" value="1" checked>
+            <label class="form-check-label main-font fze text-capitalize" for="academic-department-has-syllabus">
+                <i class="bi bi-journal-bookmark me-1"></i> Will have Syllabus
+            </label>
+        </div>
+        <div class="mb-3 form-check">
             <input type="checkbox" class="form-check-input shadow-none" id="academic-department-visibility" name="academic-department-visibility" value="1" checked>
             <label class="form-check-label main-font fze text-capitalize" for="academic-department-visibility">
                 <i class="bi bi-eye me-1"></i> Show to Institutes

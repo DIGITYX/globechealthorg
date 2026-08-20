@@ -13,7 +13,7 @@ class OldMarksheetSubmit226 extends Model
     public $table = 'old_marksheet_submits_22_26';
     protected $fillable = [
         'student_name', 'father_name', 'enrollment_no', 'course_name', 'syllabus_year',
-        'subject_name', 'theory_max_marks', 'practical_max_marks', 'theory_marks',
+        'subject_name', 'subject_code', 'theory_max_marks', 'practical_max_marks', 'theory_marks',
         'practical_marks', 'total_marks', 'result', 'grade', 'grade_point',
         'exam_held_date', 'date_of_issue', 'main_dateofissue', 'main_examheld',
         'serial_no', 'bar_code',

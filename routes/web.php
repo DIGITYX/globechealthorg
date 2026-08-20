@@ -188,6 +188,8 @@ Route::middleware("auth:admin")->group(function () {
         Route::delete("delete-syllabus", "DeleteSyllabus")->name("delete-syllabus");
         Route::post("fetch-syllabus-by-department", "FetchSyllabusByDepartment")->name("fetch-syllabus-by-department");
         Route::get("syllabus/max-subject-code", "GetMaxSubjectCode")->name("syllabus-max-subject-code");
+        Route::post("syllabus/check-hours", "CheckSyllabusCourseHours")->name("syllabus-check-hours");
+        Route::post("syllabus/save-hours", "SaveSyllabusCourseHours")->name("syllabus-save-hours");
         Route::get("syllabus/pdf", "GenerateSyllabusPdf")->name("admin-syllabus-pdf");
         // Datesheet
         Route::post("datesheet/year-sems", "FetchDatesheetYearSems")->name("datesheet-year-sems");
@@ -347,7 +349,7 @@ Route::middleware("auth:admin")->group(function () {
         // Clg Admission - Old Students View
         Route::get("admin/clg-admissions", "FetchClgAdmissions")->name("admin-clg-admissions");
         Route::get("admin/clg-certificates", "FetchClgCertificates")->name("admin-clg-certificates");
-        Route::get("admin/clg-marksheet/{enrolmentno}", "ViewClgMarksheet")->name("admin-clg-marksheet");
+        Route::get("admin/clg-marksheet/{enrolmentno}/{marksheet_id?}", "ViewClgMarksheet")->name("admin-clg-marksheet");
         Route::post("admin/clg-student-update", "UpdateClgStudentDetails")->name("admin-clg-student-update");
         Route::get("admin/clg-admission-old", "FetchClgAdmissionOld")->name("admin-clg-admission-old");
         Route::get("admin/old-student-institute-apps", "FetchOldStudentInstituteApps")->name("admin-old-student-institute-apps");
@@ -369,6 +371,7 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/student-22-26/resolve-fee", "Resolve226FeeAdmin")->name("admin-student-226-resolve-fee");
         Route::get("admin/student-22-26/batch-months", "Fetch226BatchMonthsAdmin")->name("admin-student-226-batch-months");
         Route::get("admin/student-22-26-apps", "Fetch226StudentInstituteApps")->name("admin-student-226-apps");
+        Route::get("admin/students-multiple-courses", "FetchStudentsMultipleCourses")->name("admin-students-multiple-courses");
         Route::post("admin/student-22-26-admission/approve", "Approve226StudentAdmission")->name("admin-student-226-admission-approve");
         Route::post("admin/student-22-26-admission/reject", "Reject226StudentAdmission")->name("admin-student-226-admission-reject");
         Route::get("admin/student-22-26-details/{id}", "Get226StudentDetailsAdmin")->name("admin-student-226-details");
@@ -942,6 +945,18 @@ Route::middleware("auth:center")->group(function () {
                 "institute/226-result/list",
                 "FetchInstitute226ResultList",
             )->name("institute-226-result-list");
+            Route::get(
+                "institute/new-marks-entry/list",
+                "FetchInstituteNewMarksEntryList",
+            )->name("institute-new-marks-entry-list");
+            Route::get(
+                "institute/new-result/list",
+                "FetchInstituteNewResultList",
+            )->name("institute-new-result-list");
+            Route::get(
+                "institute/old-marksheet-review/list",
+                "FetchInstituteOldMarksheetReviewList",
+            )->name("institute-old-marksheet-review-list");
 
             Route::get("institute/passout", "InstitutePassoutIndex");
             Route::get("institute/passout/check/{enrollmentNo}", "InstituteEligibilityCheck");

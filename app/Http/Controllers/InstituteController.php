@@ -66,6 +66,7 @@ class InstituteController extends Controller
     public function index()
     {
         $currentInstitute = Auth::guard('center')->user();
+        $currentInstitute->load('legacyData');
         $instituteDocuments = $currentInstitute;
         $allDepartments = CreateDepartment::where('is_visible', true)->get();
         // Get departments where this institute has enrolled students (for datesheet filter)
@@ -114,6 +115,10 @@ class InstituteController extends Controller
 
         $allSessions = \App\Models\AcademicSession::where('status', 'active')->orderBy('session_name')->get();
 
+        // Departments set as "No Syllabus" — admission forms for syllabus departments
+        // only offer the set current session (new session), not old sessions.
+        $noSyllabusDepartments = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
+
         // OLD academics module: departments & sessions (used by the old student admission form)
         $oldDepartments = ClgDepartmentOld::where('is_visible', 1)->where('deleted', 0)->orderBy('department')->get();
         $oldSessions = ClgSessionOld::where('status', 'active')->orderBy('session_name')->get();
@@ -159,11 +164,26 @@ class InstituteController extends Controller
             ->pluck('old_course_department')
             ->values();
         
-        // Calculate days remaining for renewal
-        $renewalDaysRemaining = null;
-        if ($currentInstitute->institute_end_date) {
+        // Calculate days remaining for renewal.
+        // Use the LATER of the current end date and legacy expiry date.
+        $legacyInfo = $currentInstitute->getLegacyAffiliationInfo();
+        $effectiveEndDate = $currentInstitute->institute_end_date;
+        if ($legacyInfo && !empty($legacyInfo['expiry_date'])) {
             try {
-                $endDate = $currentInstitute->institute_end_date;
+                $legacyExpiry = \Carbon\Carbon::parse($legacyInfo['expiry_date']);
+                $currentEnd = $effectiveEndDate ? \Carbon\Carbon::parse($effectiveEndDate) : null;
+                if (!$currentEnd || $legacyExpiry->gt($currentEnd)) {
+                    $effectiveEndDate = $legacyInfo['expiry_date'];
+                }
+            } catch (\Throwable $e) {
+                // keep the current end date
+            }
+        }
+
+        $renewalDaysRemaining = null;
+        if ($effectiveEndDate) {
+            try {
+                $endDate = $effectiveEndDate;
                 if (is_string($endDate)) {
                     $endDate = \Carbon\Carbon::parse($endDate);
                 } elseif ($endDate instanceof \DateTime) {
@@ -180,9 +200,9 @@ class InstituteController extends Controller
         
         // Determine if institute is expired
         $isExpired = false;
-        if ($currentInstitute->institute_end_date) {
+        if ($effectiveEndDate) {
             try {
-                $endDate = $currentInstitute->institute_end_date;
+                $endDate = $effectiveEndDate;
                 if (is_string($endDate)) {
                     $endDate = \Carbon\Carbon::parse($endDate);
                 } elseif ($endDate instanceof \DateTime) {
@@ -231,17 +251,19 @@ class InstituteController extends Controller
             }
         } catch (\Exception $e) {
             $clgStudentCount = 0;
-        }
+        }        // Legacy affiliation info: for old (imported) institutes, the latest
+        // affiliation_no / renewal_date becomes the displayed center code / expiry.
+        $legacyAffiliation = $currentInstitute->getLegacyAffiliationInfo();
 
         return view('institute.dashboard', compact(
             'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'oldstudents',
-            'newoldStudents', 'oldMarksEntryStudents', 'oldResultStudents', 'allSessions', 'oldInstituteDepartments',
-            'oldDepartments', 'oldSessions',
-            'oldDepartments226', 'oldSessions226', 'student226Students',
+            'newoldStudents', 'oldMarksEntryStudents', 'oldResultStudents', 'allSessions', 'noSyllabusDepartments',
+            'oldInstituteDepartments',
+            'oldDepartments', 'oldSessions', 'oldDepartments226', 'oldSessions226', 'student226Students',
             'student226MarksEntryStudents', 'student226ResultStudents',
             'renewalDaysRemaining', 'isExpired',
             'pendingMarksheetWarnings', 'instituteAffiliations',
-            'clgStudentCount'
+            'clgStudentCount', 'legacyAffiliation'
         ));
     }
 
@@ -253,6 +275,9 @@ class InstituteController extends Controller
                      'applicant_course', 'applicant_course_session', 'applicant_course_month',
                      'applicant_course_department', 'applicant_mobile_no',
                      'status', 'rejected_reason', 'marksheet_status', 'marksheet_rejected_reason');
+
+        // Departments set as "No Syllabus" (has_syllabus = 0) have no exam flow
+        $noSyllabusDepts = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
 
         if ($request->filled('department')) {
             $query->where('applicant_course_department', $request->department);
@@ -284,7 +309,15 @@ class InstituteController extends Controller
                 $query->whereRaw('LOWER(status) = ?', [$status]);
             }
         }
-        return response()->json($query->orderByDesc('id')->get());
+        $students = $query->orderByDesc('id')->get();
+
+        // Flag departments set as "No Syllabus" so client-side tabs (id card,
+        // marksheet review) can exclude those students from their lists.
+        $students->each(function ($s) use ($noSyllabusDepts) {
+            $s->has_syllabus = !in_array($s->applicant_course_department, $noSyllabusDepts);
+        });
+
+        return response()->json($students);
     }
 
     public function FetchMyOldStudentApplications(Request $request)
@@ -642,6 +675,20 @@ class InstituteController extends Controller
             's226-state.required' => 'Please Enter Students State',
         ]);
 
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $request['s226-aadhaar-no'],
+            $request['s226-course'],
+            $request['s226-session'],
+            $request['s226-months']
+        );
+        if ($duplicate) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'A student with this Aadhaar number has already taken admission in this course, session and batch.',
+                'errors' => ['s226-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course, session and batch.']],
+            ], 422);
+        }
+
         $matchData = [
             'old_name' => $request['s226-name'],
             'old_fathername' => $request['s226-fathername'],
@@ -678,9 +725,9 @@ class InstituteController extends Controller
             'old_class_professionalmarksobtained' => $request['s226-class-professionalmarksobtained'],
             'bar_code' => rand(1000000000, 9999999999),
             'serial_no' => 'R50' . rand(100, 999),
-            'application_no' => rand(1000000000, 9999999999),
+            'application_no' => $this->uniqueApplicationNo(),
             'password' => $this->generateStrongPassword(8),
-            'enrollment_no' => $this->oldStudentEnrollmentNumber($request['s226-session'] ?? null),
+            'enrollment_no' => $this->student226EnrollmentNumber($request['s226-session'] ?? null),
             'old_class_twschoolinstitution' => $request['s226-class-twschoolinstitution'],
             'old_class_twboardorcouncil' => $request['s226-class-twboardorcouncil'],
             'old_class_twfullmarks' => $request['s226-class-twfullmarks'],
@@ -884,6 +931,96 @@ class InstituteController extends Controller
         return response()->json(['status' => 200, 'students' => $students]);
     }
 
+    /**
+     * Institute marks-entry list (new student): all approved new students with
+     * their semester marksheet statuses, so freshly entered marks and admin
+     * approvals appear without a page reload.
+     */
+    public function FetchInstituteNewMarksEntryList()
+    {
+        $institute = Auth::guard('center')->user();
+        // Departments set as "No Syllabus" (has_syllabus = 0) have no marks entry flow
+        $noSyllabusDepts = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
+        $students = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
+            ->with('semesterStatuses')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved')
+            ->filter(fn ($s) => !in_array($s->applicant_course_department, $noSyllabusDepts))
+            ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
+            ->values()
+            ->map(fn ($s) => [
+                'application_no'           => $s->application_no,
+                'applicant_enrollment_no'  => $s->applicant_enrollment_no,
+                'name'                     => trim(($s->applicant_first_name ?? '') . ' ' . ($s->applicant_last_name ?? '')),
+                'applicant_mobile_no'      => $s->applicant_mobile_no,
+                'applicant_course_department' => $s->applicant_course_department,
+                'applicant_course'         => $s->applicant_course,
+                'semester_statuses'        => $s->semesterStatuses->map(fn ($sem) => [
+                    'syllabus_year'   => $sem->syllabus_year,
+                    'marksheet_status' => $sem->marksheet_status,
+                ])->values(),
+            ]);
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
+     * Institute result list (new student): all approved new students with their
+     * semester marksheet statuses, so newly approved marksheets appear without a
+     * page reload.
+     */
+    public function FetchInstituteNewResultList()
+    {
+        $institute = Auth::guard('center')->user();
+        // Departments set as "No Syllabus" (has_syllabus = 0) have no result flow
+        $noSyllabusDepts = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
+        $students = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
+            ->with('semesterStatuses')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved')
+            ->filter(fn ($s) => !in_array($s->applicant_course_department, $noSyllabusDepts))
+            ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
+            ->values()
+            ->map(fn ($s) => [
+                'applicant_enrollment_no'  => $s->applicant_enrollment_no,
+                'name'                     => trim(($s->applicant_first_name ?? '') . ' ' . ($s->applicant_last_name ?? '')),
+                'applicant_course'         => $s->applicant_course,
+                'semester_statuses'        => $s->semesterStatuses->map(fn ($sem) => [
+                    'syllabus_year'   => $sem->syllabus_year,
+                    'marksheet_status' => $sem->marksheet_status,
+                ])->values(),
+            ]);
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
+     * Old marksheet review list: approved old students who have at least one
+     * semester marksheet rejected by the admin, with the rejection reasons — so
+     * the review table refreshes without a page reload.
+     */
+    public function FetchInstituteOldMarksheetReviewList()
+    {
+        $institute = Auth::guard('center')->user();
+        $students = OldStudentfromInstituteNew::where('old_centre', $institute->institute_name)
+            ->with('semesterStatuses')
+            ->get()
+            ->filter(fn ($s) => $s->status === 'approved' && $s->semesterStatuses->contains('marksheet_status', 'rejected'))
+            ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
+            ->values()
+            ->map(fn ($s) => [
+                'enrollment_no'      => $s->enrollment_no,
+                'old_name'           => $s->old_name,
+                'old_course'         => $s->old_course,
+                'rejected_semesters' => $s->semesterStatuses->filter(fn ($sem) => $sem->marksheet_status === 'rejected')->map(fn ($sem) => [
+                    'syllabus_year'   => $sem->syllabus_year,
+                    'rejected_reason' => $sem->rejected_reason,
+                ])->values(),
+            ]);
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
     public function Get226StudentDetails($id)
     {
         $institute = Auth::guard('center')->user();
@@ -1026,6 +1163,7 @@ class InstituteController extends Controller
                       $sq->where('department', $request->department)->where('deleted', 0);
                   });
             })
+            ->orderByRaw($this->durationSortSql('duration'))
             ->orderBy('course')
             ->get(['id', 'course', 'short_name']);
 
@@ -1451,8 +1589,22 @@ class InstituteController extends Controller
             ]
         );
 
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $getData['applicant-aadhaar-no'],
+            $getData['applicant-course'],
+            $getData['applicant-session'],
+            $getData['applicant-months']
+        );
+        if ($duplicate) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'A student with this Aadhaar number has already taken admission in this course, session and batch.',
+                'errors' => ['applicant-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course, session and batch.']],
+            ], 422);
+        }
+
         $matchData = [
-            'application_no' => rand(1000000000, 9999999999),
+            'application_no' => $this->uniqueApplicationNo(),
             'applicant_first_name' => $getData['applicant-first-name'],
             'applicant_last_name' => $getData['applicant-last-name'],
             'applicant_father_name' => $getData['applicant-father-name'],
@@ -1523,6 +1675,24 @@ class InstituteController extends Controller
         ]);
     }
 
+    /**
+     * SQL fragment mapping a duration string ("3 Months", "1 Year", "1 Year 6 Months")
+     * to an ascending month-count sort key so courses list 1 Month → 3 Months →
+     * 6 Months → 1 Year → 2 Years … Unrecognised values go to the end.
+     * MariaDB-compatible (CAST/SUBSTRING_INDEX, no REGEXP_SUBSTR).
+     */
+    private function durationSortSql(string $column): string
+    {
+        return "CASE " .
+            "WHEN {$column} LIKE '%year%' AND {$column} LIKE '%month%' " .
+            "  THEN CAST({$column} AS UNSIGNED) * 12 + CAST(SUBSTRING_INDEX(SUBSTRING_INDEX({$column}, ' ', -2), ' ', 1) AS UNSIGNED) " .
+            "WHEN {$column} LIKE '%year%' " .
+            "  THEN CAST({$column} AS UNSIGNED) * 12 " .
+            "WHEN {$column} LIKE '%month%' " .
+            "  THEN CAST({$column} AS UNSIGNED) " .
+            "ELSE 999999 END ASC";
+    }
+
     public function CourseFetchInstitute(Request $request)
     {
         $request->validate([
@@ -1530,7 +1700,12 @@ class InstituteController extends Controller
         ]);
 
         $dept = CreateDepartment::firstWhere('academic_department_name', $request->department);
-        $result = $dept ? $dept->courses : collect();
+        $result = $dept
+            ? $dept->courses()
+                ->orderByRaw($this->durationSortSql('choose_duration'))
+                ->orderBy('academic_course_name')
+                ->get()
+            : collect();
 
         if ($result->isNotEmpty()) {
             return response()->json([
@@ -1758,6 +1933,26 @@ class InstituteController extends Controller
         $results      = $request->input('result', []);
         $grades       = $request->input('grade', []);
         $gradePoints  = $request->input('grade_point', []);
+
+        // Max-marks validation: marks must not exceed the subject's max (NA components skipped)
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            $tMaxRaw = $theoryMax[$idx] ?? null;
+            $pMaxRaw = $practicalMax[$idx] ?? null;
+            $tMarksRaw = $theoryMarks[$idx] ?? null;
+            $pMarksRaw = $practicalMks[$idx] ?? null;
+            $tMax = (is_numeric($tMaxRaw) && $tMaxRaw > 0) ? (float) $tMaxRaw : null;
+            $pMax = (is_numeric($pMaxRaw) && $pMaxRaw > 0) ? (float) $pMaxRaw : null;
+            $tMarks = is_numeric($tMarksRaw) ? (float) $tMarksRaw : null;
+            $pMarks = is_numeric($pMarksRaw) ? (float) $pMarksRaw : null;
+            if ($tMax !== null && $tMarks !== null && $tMarks > $tMax) {
+                return response()->json(['status' => 422, 'message' => "Theory marks for '{$subject}' cannot exceed {$tMax}."], 422);
+            }
+            if ($pMax !== null && $pMarks !== null && $pMarks > $pMax) {
+                return response()->json(['status' => 422, 'message' => "Practical marks for '{$subject}' cannot exceed {$pMax}."], 422);
+            }
+        }
+
         $document = app(StudentDocumentService::class)->issue(
             $enrollmentNo, 'institute', 'marksheet', (string) $syllabusYear, 'MS'
         );
@@ -1903,7 +2098,58 @@ class InstituteController extends Controller
         $semSem          = OldMarksheetSemester::where('enrollment_no', $enrollmentno)
             ->where('syllabus_year', $syllabus_year)->first();
         $sign            = AddSign::first();
-        return view('institute.old-marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'courseName', 'sign', 'syllabus_year', 'semSem'));
+
+        // Build subject_name => subject_code lookup — filtered by the student's course
+        // (same pattern as the admin controller) so only relevant codes are shown.
+        $subjectCodes = [];
+        if ($studentsprofile->old_course) {
+            $subjectCodes = ClgSubjectOld::where('courseName', $studentsprofile->old_course)
+                ->where('deleted', 0)
+                ->whereNotNull('subject_code')
+                ->where('subject_code', '!=', '')
+                ->pluck('subject_code', 'subject')
+                ->toArray();
+        }
+
+        // Sort subjects by subject code (AGDA-01, -02, -03, ...) to match the
+        // official marksheet layout (same as admin controller).
+        $students = $students->sortBy(function ($m) use ($subjectCodes) {
+            return $subjectCodes[$m->subject_name] ?? $m->subject_name;
+        }, SORT_NATURAL | SORT_FLAG_CASE)->values();
+
+        // Exam held date: prefer submit row's main_examheld / exam_held_date
+        // over semester table (which may be blank for imported rows).
+        $examHeld = $semSem->exam_held_date ?? null;
+        $firstMark = $students->first();
+        if ($firstMark) {
+            $rawExamHeld = $firstMark->getRawOriginal('main_examheld')
+                ?: $firstMark->getRawOriginal('exam_held_date') ?: null;
+            if ($rawExamHeld) {
+                $examHeld = $rawExamHeld;
+            }
+        }
+
+        // Date of issue: prefer submit row's main_dateofissue / date_of_issue
+        $dateOfIssue = $semSem->date_of_issue ?? null;
+        if ($firstMark) {
+            $rawIssue = $firstMark->getRawOriginal('main_dateofissue')
+                ?: $firstMark->getRawOriginal('date_of_issue') ?: null;
+            if ($rawIssue) {
+                $dateOfIssue = $rawIssue;
+            }
+        }
+
+        // Course duration from the old syllabus (e.g. "2 Years").
+        $courseDuration = '';
+        if ($studentsprofile->old_course) {
+            $courseDuration = ClgSubjectOld::where('courseName', $studentsprofile->old_course)
+                ->where('deleted', 0)
+                ->whereNotNull('duration')
+                ->where('duration', '!=', '')
+                ->value('duration') ?: '';
+        }
+
+        return view('institute.old-marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'courseName', 'sign', 'syllabus_year', 'semSem', 'subjectCodes', 'examHeld', 'dateOfIssue', 'courseDuration'));
     }
 
     /**
@@ -2091,6 +2337,7 @@ class InstituteController extends Controller
                       $sq->where('department', $request->department)->where('deleted', 0);
                   });
             })
+            ->orderByRaw($this->durationSortSql('duration'))
             ->orderBy('course')
             ->get(['id', 'course', 'short_name']);
 
@@ -2231,6 +2478,20 @@ class InstituteController extends Controller
             'old-state.required' => 'Please Enter Students State',
         ]);
 
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $request['old-aadhaar-no'],
+            $request['old-course'],
+            $request['old-session'],
+            $request['old-months']
+        );
+        if ($duplicate) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'A student with this Aadhaar number has already taken admission in this course, session and batch.',
+                'errors' => ['old-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course, session and batch.']],
+            ], 422);
+        }
+
         $matchData = [
             'old_name' => $request['old-name'],
             'old_fathername' => $request['old-fathername'],
@@ -2267,7 +2528,7 @@ class InstituteController extends Controller
             'old_class_professionalmarksobtained' => $request['old-class-professionalmarksobtained'],
             'bar_code' => rand(1000000000, 9999999999),
             'serial_no' => 'R50' . rand(100, 999),
-            'application_no' => rand(1000000000, 9999999999),
+            'application_no' => $this->uniqueApplicationNo(),
             'password' => $this->generateStrongPassword(8),
             'enrollment_no' => $this->oldStudentEnrollmentNumber($request['old-session'] ?? null),
             'old_class_twschoolinstitution' => $request['old-class-twschoolinstitution'],
@@ -2453,6 +2714,25 @@ class InstituteController extends Controller
         $grades       = $request->input('grade', []);
         $gradePoints  = $request->input('grade_point', []);
 
+        // Max-marks validation: marks must not exceed the subject's max (NA components skipped)
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            $tMaxRaw = $theoryMax[$idx] ?? null;
+            $pMaxRaw = $practicalMax[$idx] ?? null;
+            $tMarksRaw = $theoryMarks[$idx] ?? null;
+            $pMarksRaw = $practicalMks[$idx] ?? null;
+            $tMax = (is_numeric($tMaxRaw) && $tMaxRaw > 0) ? (float) $tMaxRaw : null;
+            $pMax = (is_numeric($pMaxRaw) && $pMaxRaw > 0) ? (float) $pMaxRaw : null;
+            $tMarks = is_numeric($tMarksRaw) ? (float) $tMarksRaw : null;
+            $pMarks = is_numeric($pMarksRaw) ? (float) $pMarksRaw : null;
+            if ($tMax !== null && $tMarks !== null && $tMarks > $tMax) {
+                return response()->json(['status' => 422, 'message' => "Theory marks for '{$subject}' cannot exceed {$tMax}."], 422);
+            }
+            if ($pMax !== null && $pMarks !== null && $pMarks > $pMax) {
+                return response()->json(['status' => 422, 'message' => "Practical marks for '{$subject}' cannot exceed {$pMax}."], 422);
+            }
+        }
+
         // One serial + one barcode per semester marksheet, shared by every subject row
         // (same behaviour as the modern flow). Generated/kept stable per student.
         [$serialNo, $barCode] = app(OldMarksheetNumberService::class)->resolve($enrollmentNo, $syllabusYear);
@@ -2564,7 +2844,58 @@ class InstituteController extends Controller
         $semSem          = OldMarksheetSemester226::where('enrollment_no', $enrollmentno)
             ->where('syllabus_year', $syllabus_year)->first();
         $sign            = AddSign::first();
-        return view('institute.226-marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'courseName', 'sign', 'syllabus_year', 'semSem'));
+
+        // Build subject_name => subject_code lookup — filtered by the student's course
+        // (same pattern as the admin controller) so only relevant codes are shown.
+        $subjectCodes = [];
+        if ($studentsprofile->old_course) {
+            $subjectCodes = ClgSubject::where('courseName', $studentsprofile->old_course)
+                ->where('deleted', 0)
+                ->whereNotNull('subject_code')
+                ->where('subject_code', '!=', '')
+                ->pluck('subject_code', 'subject')
+                ->toArray();
+        }
+
+        // Sort subjects by subject code (CNA-01, -02, -03, ...) to match the
+        // official marksheet layout (same as admin controller).
+        $students = $students->sortBy(function ($m) use ($subjectCodes) {
+            return $subjectCodes[$m->subject_name] ?? $m->subject_name;
+        }, SORT_NATURAL | SORT_FLAG_CASE)->values();
+
+        // Exam held date: prefer submit row's main_examheld / exam_held_date
+        // over semester table (which may be blank for imported rows).
+        $examHeld = $semSem->exam_held_date ?? null;
+        $firstMark = $students->first();
+        if ($firstMark) {
+            $rawExamHeld = $firstMark->getRawOriginal('main_examheld')
+                ?: $firstMark->getRawOriginal('exam_held_date') ?: null;
+            if ($rawExamHeld) {
+                $examHeld = $rawExamHeld;
+            }
+        }
+
+        // Date of issue: prefer submit row's main_dateofissue / date_of_issue
+        $dateOfIssue = $semSem->date_of_issue ?? null;
+        if ($firstMark) {
+            $rawIssue = $firstMark->getRawOriginal('main_dateofissue')
+                ?: $firstMark->getRawOriginal('date_of_issue') ?: null;
+            if ($rawIssue) {
+                $dateOfIssue = $rawIssue;
+            }
+        }
+
+        // Course duration from the 22-26 syllabus (e.g. "2 Years").
+        $courseDuration = '';
+        if ($studentsprofile->old_course) {
+            $courseDuration = ClgSubject::where('courseName', $studentsprofile->old_course)
+                ->where('deleted', 0)
+                ->whereNotNull('duration')
+                ->where('duration', '!=', '')
+                ->value('duration') ?: '';
+        }
+
+        return view('institute.226-marksheet-semester-view', compact('students', 'student', 'studentsprofile', 'courseName', 'sign', 'syllabus_year', 'semSem', 'subjectCodes', 'examHeld', 'dateOfIssue', 'courseDuration'));
     }
 
     /**
@@ -2624,6 +2955,25 @@ class InstituteController extends Controller
         $results      = $request->input('result', []);
         $grades       = $request->input('grade', []);
         $gradePoints  = $request->input('grade_point', []);
+
+        // Max-marks validation: marks must not exceed the subject's max (NA components skipped)
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            $tMaxRaw = $theoryMax[$idx] ?? null;
+            $pMaxRaw = $practicalMax[$idx] ?? null;
+            $tMarksRaw = $theoryMarks[$idx] ?? null;
+            $pMarksRaw = $practicalMks[$idx] ?? null;
+            $tMax = (is_numeric($tMaxRaw) && $tMaxRaw > 0) ? (float) $tMaxRaw : null;
+            $pMax = (is_numeric($pMaxRaw) && $pMaxRaw > 0) ? (float) $pMaxRaw : null;
+            $tMarks = is_numeric($tMarksRaw) ? (float) $tMarksRaw : null;
+            $pMarks = is_numeric($pMarksRaw) ? (float) $pMarksRaw : null;
+            if ($tMax !== null && $tMarks !== null && $tMarks > $tMax) {
+                return response()->json(['status' => 422, 'message' => "Theory marks for '{$subject}' cannot exceed {$tMax}."], 422);
+            }
+            if ($pMax !== null && $pMarks !== null && $pMarks > $pMax) {
+                return response()->json(['status' => 422, 'message' => "Practical marks for '{$subject}' cannot exceed {$pMax}."], 422);
+            }
+        }
 
         // One serial + one barcode per semester marksheet, shared by every subject row
         [$serialNo, $barCode] = app(OldMarksheetNumberService226::class)->resolve($enrollmentNo, $syllabusYear);
@@ -3135,7 +3485,6 @@ class InstituteController extends Controller
 
         $transactions = WalletTransaction::where('institute_id', $institute->id)
             ->orderBy('created_at', 'desc')
-            ->limit(10)
             ->get()
             ->map(function ($txn) {
                 return [
@@ -3462,42 +3811,62 @@ class InstituteController extends Controller
         $request->validate(['department' => 'required|string']);
 
         $institute = Auth::guard('center')->user();
-        $feeType   = $institute->center_fee_type;
 
-        $fees = \App\Models\CenterFee::where('department', $request->department)
+        // New student fees — the institute's allotted center tier applies to the
+        // current session, concluded sessions use the course's old fee.
+        $newFees = \App\Models\CenterFee::where('department', $request->department)
             ->orderBy('course')
             ->get()
-            ->map(function ($row) use ($feeType) {
+            ->map(function ($row) use ($institute) {
                 return [
-                    'id'             => $row->id,
-                    'course'         => $row->course,
-                    'center_fee'     => match ($feeType) {
+                    'course'      => $row->course,
+                    'current_fee' => match ($institute->center_fee_type) {
                         'center1' => (float) $row->center_fee1,
                         'center2' => (float) $row->center_fee2,
                         'center3' => (float) $row->center_fee3,
                         default   => null,
                     },
-                    'old_fee'        => (float) $row->old_fee,
-                    'consultant_fee' => (float) $row->consultant_fee,
-                    'fee_type_label' => match ($feeType) {
-                        'center1' => 'Center Fee 1',
-                        'center2' => 'Center Fee 2',
-                        'center3' => 'Center Fee 3',
-                        default   => 'N/A',
-                    },
+                    'old_fee'     => (float) $row->old_fee,
+                ];
+            });
+
+        // Old student fees — the institute's allotted old tier (not session based).
+        $oldFees = \App\Models\OldCenterFee::where('department', $request->department)
+            ->orderBy('course')
+            ->get()
+            ->map(function ($row) use ($institute) {
+                $type = $institute->old_center_fee_type;
+                return [
+                    'course' => $row->course,
+                    'fee'    => in_array($type, \App\Models\OldCenterFee::FEE_TYPES, true)
+                        ? (float) $row->{$type}
+                        : null,
+                ];
+            });
+
+        // 22-26 student fees — current session uses the new fee, other sessions
+        // use the institute's allotted 22-26 tier.
+        $s226Fees = \App\Models\OldCenterFee226::where('department', $request->department)
+            ->orderBy('course')
+            ->get()
+            ->map(function ($row) use ($institute) {
+                $type = $institute->fee_226_type;
+                return [
+                    'course'      => $row->course,
+                    'current_fee' => $row->new_fee !== null ? (float) $row->new_fee : null,
+                    'old_fee'     => in_array($type, \App\Models\OldCenterFee226::FEE_TYPES, true)
+                        ? (float) $row->{$type}
+                        : null,
                 ];
             });
 
         return response()->json([
-            'status'    => 200,
-            'data'      => $fees,
-            'fee_type'  => $feeType,
-            'fee_label' => match ($feeType) {
-                'center1' => 'Center Fee 1',
-                'center2' => 'Center Fee 2',
-                'center3' => 'Center Fee 3',
-                default   => 'Not Assigned',
-            },
+            'status' => 200,
+            'data'   => [
+                'new'  => $newFees,
+                'old'  => $oldFees,
+                's226' => $s226Fees,
+            ],
         ]);
     }
 
@@ -3740,9 +4109,17 @@ class InstituteController extends Controller
             return response()->json(['status' => 200, 'data' => []]);
         }
 
+        // No-syllabus departments have no admit card flow
+        $noSyllabusDepts = \App\Models\CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
+
         $query = \App\Models\AdmitCard::with('student')
             ->where('institute_id', $institute->id)
-            ->where('status', 'approved');
+            ->where('status', 'approved')
+            ->where(function ($q) use ($noSyllabusDepts) {
+                $q->whereDoesntHave('student', function ($sq) use ($noSyllabusDepts) {
+                    $sq->whereIn('applicant_course_department', $noSyllabusDepts);
+                });
+            });
 
         if ($request->filled('session'))    $query->where('session', $request->session);
         if ($request->filled('batch'))      $query->where('batch', $request->batch);

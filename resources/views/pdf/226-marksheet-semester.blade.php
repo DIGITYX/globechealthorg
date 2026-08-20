@@ -32,24 +32,26 @@
     $totalTheoryMax = 0;
     $totalPracticalMax = 0;
 
-    // exam_held_date may be stored as "MM/YYYY" (06/2026) OR "YYYY-MM" (2026-07) — parse both
+    // Exam held date: prefer submit row's main_examheld / exam_held_date
+    $rawExamHeld = $semSem->exam_held_date ?? null;
+    $firstMark = $marks->first();
+    if ($firstMark) {
+        $rawExamHeld = $firstMark->getRawOriginal('main_examheld')
+            ?: $firstMark->getRawOriginal('exam_held_date') ?: $rawExamHeld;
+    }
     $examHeldDate = null;
-    if ($semSem && $semSem->exam_held_date) {
-        foreach (['m/Y', 'Y-m', 'm-Y', 'Y/m'] as $fmt) {
-            try {
-                $examHeldDate = \Carbon\Carbon::createFromFormat($fmt, $semSem->exam_held_date);
-                break;
-            } catch (\Throwable $e) {
-                $examHeldDate = null;
-            }
-        }
-        if (!$examHeldDate) {
-            try {
-                $examHeldDate = \Carbon\Carbon::parse($semSem->exam_held_date);
-            } catch (\Throwable $e) {
-                $examHeldDate = null;
-            }
-        }
+    if ($rawExamHeld) {
+        try { $examHeldDate = \Carbon\Carbon::parse($rawExamHeld); }
+        catch (\Throwable $e) { $examHeldDate = null; }
+    }
+
+    // Date of issue: prefer submit row's main_dateofissue / date_of_issue
+    $rawIssue = $firstMark ? ($firstMark->getRawOriginal('main_dateofissue') ?: $firstMark->getRawOriginal('date_of_issue')) : null;
+    $rawIssue = $rawIssue ?: ($semSem->date_of_issue ?? null);
+    $issueDate = null;
+    if ($rawIssue) {
+        try { $issueDate = \Carbon\Carbon::parse($rawIssue); }
+        catch (\Throwable $e) { $issueDate = null; }
     }
     @endphp
 
@@ -147,17 +149,6 @@
             <td style="width:25%;">{{ $overallPct }}%</td>
         </tr>
     </table>
-
-    @php
-    $issueDate = null;
-    if ($semSem && $semSem->date_of_issue) {
-        try {
-            $issueDate = \Carbon\Carbon::parse($semSem->date_of_issue);
-        } catch (\Throwable $e) {
-            $issueDate = null;
-        }
-    }
-    @endphp
 
     <div class="footer">
         result declared : {{ $issueDate ? $issueDate->format('d-m-Y') : 'Pending' }}

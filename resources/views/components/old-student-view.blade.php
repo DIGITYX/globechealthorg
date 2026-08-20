@@ -236,8 +236,10 @@
                         html += ' title="Edit Image / Serial No.">';
                         html += '<i class="bi bi-pencil-square"></i></button>';
                         html += '<a href="' + certBaseUrl + escAttr(s.id) + '" target="_blank" class="btn btn-sm btn-success fze ms-1" title="Generate Certificate"><i class="bi bi-file-earmark-medical"></i></a>';
-                        if (s.has_marksheet) {
-                            html += '<a href="{{ url("admin/clg-marksheet") }}/' + escAttr(s.enrollment_no) + '" target="_blank" class="btn btn-sm btn-primary fze ms-1" title="View Marksheet"><i class="bi bi-file-text"></i></a>';
+                        if (s.marksheets && s.marksheets.length > 0) {
+                            $.each(s.marksheets, function(mi, ms) {
+                                html += '<a href="{{ url("admin/clg-marksheet") }}/' + escAttr(s.enrollment_no) + '/' + escAttr(ms.id) + '" target="_blank" class="btn btn-sm btn-primary fze ms-1" data-bs-toggle="tooltip" data-bs-placement="top" title="' + escAttr(ms.label) + '"><i class="bi bi-file-text"></i></a>';
+                            });
                         }
                         html += '</td></tr>';
                     });

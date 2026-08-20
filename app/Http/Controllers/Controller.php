@@ -26,4 +26,102 @@ abstract class Controller extends \Illuminate\Routing\Controller
 
         return 'R' . $code . rand(1000000, 9999999);
     }
+
+    /**
+     * Build a 22-26 student enrollment number in the G-session format:
+     *   G + last two digits of the session start year + 7 random digits.
+     * e.g. session "2026-2027" → G26 + 7 digits (G261234567).
+     *
+     * Same structure as the old-student R format (session-derived), but the
+     * 22-26 section uses a G prefix. Falls back to the current year if the
+     * session has no recognizable 4-digit start year.
+     */
+    protected function student226EnrollmentNumber(?string $session): string
+    {
+        $startYear = null;
+        if ($session && preg_match('/(\d{4})/', (string) $session, $m)) {
+            $startYear = (int) $m[1];
+        }
+        if (!$startYear) {
+            $startYear = (int) date('Y');
+        }
+        $code = substr((string) $startYear, -2);
+
+        return 'G' . $code . rand(1000000, 9999999);
+    }
+
+    /**
+     * True when a student with this Aadhaar number already has an admission
+     * for the SAME course + session + batch (month) in ANY of the three
+     * student sections (new / old / 22-26), across BOTH the institute and
+     * admin panel tables.
+     *
+     * Rule: the same Aadhaar holder may take admission in a different
+     * course, a different session or a different batch — only an exact
+     * (aadhaar, course, session, batch) match is treated as a duplicate.
+     * Rejected applications are ignored so a rejected student can re-apply.
+     *
+     * @return \App\Models\...|null  the matching record, or null when free
+     */
+    protected function findDuplicateAadhaarAdmission(string $aadhaar, string $course, string $session, string $batch)
+    {
+        $tables = [
+            // new student — institute & admin panels
+            [\App\Models\InstituteStudentPersonalDetails::class, 'applicant_aadhaar_no', 'applicant_course', 'applicant_course_session', 'applicant_course_month'],
+            [\App\Models\StudentPersonalDetails::class, 'applicant_aadhaar_no', 'applicant_course', 'applicant_course_session', 'applicant_course_month'],
+            // old student — institute & admin panels
+            [\App\Models\OldStudentfromInstituteNew::class, 'old_aadhaar_no', 'old_course', 'old_session', 'old_months'],
+            [\App\Models\OldStudentfromNew::class, 'old_aadhaar_no', 'old_course', 'old_session', 'old_months'],
+            // 22-26 student — institute & admin panels
+            [\App\Models\OldStudentfromInstituteNew226::class, 'old_aadhaar_no', 'old_course', 'old_session', 'old_months'],
+            [\App\Models\OldStudentfromNew226::class, 'old_aadhaar_no', 'old_course', 'old_session', 'old_months'],
+        ];
+
+        foreach ($tables as [$model, $aadhaarCol, $courseCol, $sessionCol, $batchCol]) {
+            $existing = $model::where($aadhaarCol, $aadhaar)
+                ->where($courseCol, $course)
+                ->where($sessionCol, $session)
+                ->where($batchCol, $batch)
+                ->where('status', '!=', 'rejected')
+                ->first();
+            if ($existing) {
+                return $existing;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Generate a globally-unique 10-digit application number across ALL student
+     * tables — new / old / 22-26 in both the institute and admin panels — plus
+     * the website online-applications table. Loops until the number exists in
+     * none of them, so no two forms can ever share the same application number
+     * regardless of session, batch or course.
+     */
+    protected function uniqueApplicationNo(): int
+    {
+        $tables = [
+            [\App\Models\InstituteStudentPersonalDetails::class, 'application_no'],
+            [\App\Models\StudentPersonalDetails::class, 'application_no'],
+            [\App\Models\OldStudentfromInstituteNew::class, 'application_no'],
+            [\App\Models\OldStudentfromNew::class, 'application_no'],
+            [\App\Models\OldStudentfromInstituteNew226::class, 'application_no'],
+            [\App\Models\OldStudentfromNew226::class, 'application_no'],
+            [\App\Models\OnlineApplication::class, 'online_applicant_applicstion_no'],
+        ];
+
+        do {
+            $no = random_int(1000000000, 9999999999);
+            $exists = false;
+            foreach ($tables as [$model, $col]) {
+                if ($model::where($col, $no)->exists()) {
+                    $exists = true;
+                    break;
+                }
+            }
+        } while ($exists);
+
+        return $no;
+    }
 }

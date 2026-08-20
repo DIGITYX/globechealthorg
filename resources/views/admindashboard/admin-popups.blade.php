@@ -312,6 +312,12 @@
             <input type="text" class="form-control shadow-none fze main-font" id="department-description" name="department-description">
           </div>
           <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input shadow-none" id="department-has-syllabus" name="department-has-syllabus" value="1" checked>
+            <label class="form-check-label main-font fze text-capitalize" for="department-has-syllabus">
+              <i class="bi bi-journal-bookmark me-1"></i> Will have Syllabus
+            </label>
+          </div>
+          <div class="mb-3 form-check">
             <input type="checkbox" class="form-check-input shadow-none" id="department-is-visible" name="department-is-visible" value="1" checked>
             <label class="form-check-label main-font fze text-capitalize" for="department-is-visible">
               <i class="bi bi-eye me-1"></i> Show to Institutes
@@ -509,7 +515,7 @@
             </div>
             <div class="mb-3 col-md-12">
               <label class="form-label text-capitalize main-font fze">subject name</label>
-              <input type="text" class="form-control shadow-none fze main-font bg-light" id="syllabus-subject" name="syllabus-subject" readonly>
+              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-subject" name="syllabus-subject" required>
             </div>
             <div class="mb-3 col-md-12">
               <label class="form-label text-capitalize main-font fze">subject code</label>
@@ -517,19 +523,19 @@
             </div>
             <div class="mb-3 col-md-6 pe-1">
               <label class="form-label text-capitalize main-font fze">theory maximum marks</label>
-              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-tmmarks" name="syllabus-tmmarks" placeholder="e.g. 100 or Pass/Fail">
+              <input type="text" class="form-control shadow-none fze main-font bg-light" id="syllabus-tmmarks" name="syllabus-tmmarks" placeholder="e.g. 100 or Pass/Fail" readonly>
             </div>
             <div class="mb-3 col-md-6 ps-1">
               <label class="form-label text-capitalize main-font fze">theory maximum hours</label>
-              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-tmhours" name="syllabus-tmhours" placeholder="e.g. 100 or As per norms">
+              <input type="text" class="form-control shadow-none fze main-font bg-light" id="syllabus-tmhours" name="syllabus-tmhours" placeholder="e.g. 100 or As per norms" readonly>
             </div>
             <div class="mb-3 col-md-6 pe-1">
               <label class="form-label text-capitalize main-font fze">practical maximum marks</label>
-              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-pmmarks" name="syllabus-pmmarks" placeholder="e.g. 100 or Pass/Fail">
+              <input type="text" class="form-control shadow-none fze main-font bg-light" id="syllabus-pmmarks" name="syllabus-pmmarks" placeholder="e.g. 100 or Pass/Fail" readonly>
             </div>
             <div class="mb-3 col-md-6 ps-1">
               <label class="form-label text-capitalize main-font fze">practical maximum hours</label>
-              <input type="text" class="form-control shadow-none fze main-font" id="syllabus-pmhours" name="syllabus-pmhours" placeholder="e.g. 100 or As per norms">
+              <input type="text" class="form-control shadow-none fze main-font bg-light" id="syllabus-pmhours" name="syllabus-pmhours" placeholder="e.g. 100 or As per norms" readonly>
             </div>
             <div class="mb-3 col-md-12">
               <label class="form-label text-capitalize main-font fze">topic</label>

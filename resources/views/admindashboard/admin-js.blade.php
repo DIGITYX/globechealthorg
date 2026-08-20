@@ -12,6 +12,15 @@
 <script>
     // Global toast helper (declared at top-level scope so all blocks — inside and
     // outside $(document).ready — can use it)
+    // Mobile & Aadhaar inputs — digits only, capped at 10 / 12 digits
+    // (works across all admission forms: new, old, 22-26).
+    $(document).on('input', '#applicant-mobile-no, #old-mobile-number, #s226-mobile-number', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 10);
+    });
+    $(document).on('input', '#applicant-aadhaar-no, #old-aadhaar-no, #s226-aadhaar-no', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 12);
+    });
+
     function showLiveToast(type, heading, message) {
         const toastEl = document.getElementById('liveToast');
         if (!toastEl) {
@@ -870,9 +879,183 @@
             {
                 nav: '.nav-student-226-certificate',
                 view: '.nav-student-226-certificate-view'
+            },
+            {
+                nav: '#students-multiple-courses-nav',
+                view: '.students-multiple-courses-view'
             }];
         navItems.forEach(item => {
             Viewdashboarddata(item.nav, item.view);
+        });
+
+        // ── Students Multiple Courses ──
+        var SMC_PAGE_SIZE = 10;
+        var smcRows = [];      // current fetched students (grouped by aadhaar)
+        var smcPage = 1;       // current page (1-based)
+
+        // Render the current page's slice of students (SMC_PAGE_SIZE students per
+        // page). Each student occupies one block: name/aadhaar/sr-no/view cells
+        // span (rowspan) across their admissions, each admission on its own row.
+        function renderSMCStudents() {
+            var tbody = $('#students-multiple-courses-tbody');
+            tbody.empty();
+
+            var total = smcRows.length;
+            var totalPages = Math.max(1, Math.ceil(total / SMC_PAGE_SIZE));
+            if (smcPage > totalPages) smcPage = totalPages;
+            if (smcPage < 1) smcPage = 1;
+
+            var start = (smcPage - 1) * SMC_PAGE_SIZE;
+            var pageStudents = smcRows.slice(start, start + SMC_PAGE_SIZE);
+
+            $.each(pageStudents, function(i, student) {
+                var serial = start + i + 1; // continuous numbering across pages
+                $.each(student.admissions, function(j, adm) {
+                    var row = '<tr>';
+                    if (j === 0) {
+                        row += '<td rowspan="' + student.admissions.length + '" class="text-center main-font fze">' + serial + '</td>';
+                        row += '<td rowspan="' + student.admissions.length + '" class="text-capitalize main-font fze">' + (student.name || '-') + '</td>';
+                        row += '<td rowspan="' + student.admissions.length + '" class="main-font fze">' + (student.aadhaar || '-') + '</td>';
+                    }
+                    row += '<td class="text-center main-font fze">' + adm.sr_no + '</td>';
+                    row += '<td class="text-capitalize main-font fze">' + (adm.course || '-') + '</td>';
+                    row += '<td class="main-font fze">' + (adm.session || '-') + '</td>';
+                    row += '<td class="text-capitalize main-font fze">' + (adm.batch || '-') + '</td>';
+                    row += '<td class="text-capitalize main-font fze">' + (adm.institute || '-') + '</td>';
+                    row += '<td class="text-capitalize main-font fze">' + (adm.status || '-') + '</td>';
+                    if (j === 0) {
+                        row += '<td rowspan="' + student.admissions.length + '" class="text-center align-middle">' +
+                               '<button class="btn btn-sm btn-info fze smc-view-btn" data-index="' + (start + i) + '" title="View"><i class="bi bi-eye"></i> View</button>' +
+                               '</td>';
+                    }
+                    row += '</tr>';
+                    tbody.append(row);
+                });
+            });
+
+            renderSMCPagination(total, start, pageStudents.length, totalPages);
+        }
+
+        // Build the pagination bar: "Showing X–Y of Z" + « prev, windowed page
+        // numbers, next ». No-op if the container is missing.
+        function renderSMCPagination(total, start, shown, totalPages) {
+            var $bar = $('#students-multiple-courses-pagination');
+            if (!$bar.length) return;
+            if (total === 0) { $bar.empty(); return; }
+
+            var html = '<span class="fze main-font me-3">Showing ' + (start + 1) + '–' + (start + shown) + ' of ' + total + '</span>';
+            html += '<ul class="pagination pagination-sm mb-0">';
+            html += '<li class="page-item ' + (smcPage === 1 ? 'disabled' : '') + '">'
+                  + '<a href="javascript:void(0)" class="page-link smc-page-link" data-page="' + (smcPage - 1) + '">&laquo;</a></li>';
+
+            var from = Math.max(1, smcPage - 3);
+            var to = Math.min(totalPages, from + 6);
+            from = Math.max(1, to - 6);
+            for (var p = from; p <= to; p++) {
+                html += '<li class="page-item ' + (p === smcPage ? 'active' : '') + '">'
+                      + '<a href="javascript:void(0)" class="page-link smc-page-link" data-page="' + p + '">' + p + '</a></li>';
+            }
+
+            html += '<li class="page-item ' + (smcPage === totalPages ? 'disabled' : '') + '">'
+                  + '<a href="javascript:void(0)" class="page-link smc-page-link" data-page="' + (smcPage + 1) + '">&raquo;</a></li>';
+            html += '</ul>';
+            $bar.html(html);
+        }
+
+        // Page navigation (delegated — the bar is re-rendered on every page change)
+        $(document).on('click', '.smc-page-link', function() {
+            var p = parseInt($(this).data('page'), 10);
+            var totalPages = Math.max(1, Math.ceil(smcRows.length / SMC_PAGE_SIZE));
+            if (isNaN(p) || p < 1 || p > totalPages || p === smcPage) return;
+            smcPage = p;
+            renderSMCStudents();
+        });
+
+        // View button → populate and open the details modal (data already loaded).
+        // Each admission is rendered as its own full-detail card, just like the
+        // admission-approved view modal.
+        function smcField(d, key) {
+            return (d && d[key] !== undefined && d[key] !== null && d[key] !== '') ? d[key] : '—';
+        }
+        $(document).on('click', '.smc-view-btn', function() {
+            var idx = parseInt($(this).data('index'), 10);
+            var student = smcRows[idx];
+            if (!student) return;
+
+            $('#smc-view-std-name').text(student.name || '—');
+            $('#smc-view-std-aadhaar').text(student.aadhaar || '—');
+            $('#smc-view-std-count').text(student.admission_count + ' Admissions');
+            $('#students-multiple-courses-modal-subtitle').text(student.name + ' — ' + student.admission_count + ' Admissions');
+
+            var container = $('#smc-view-admissions-container').empty();
+            $.each(student.admissions, function(i, adm) {
+                var d = adm.details || {};
+                var status = adm.status || '—';
+                var badgeColor = String(status).toLowerCase() === 'approved' ? '#28a745' : (String(status).toLowerCase() === 'rejected' || String(status).toLowerCase() === 'reject' ? '#dc3545' : '#ffc107');
+                var typeLabel = adm.type === 'new' ? 'New Student' : (adm.type === '226' ? 'Student 22-26' : 'Old Student');
+
+                var html = '<div class="card border-0 shadow-sm mb-3" style="background-color: white; border-radius: 10px; border-left: 4px solid #7a0202 !important;">';
+                html += '<div class="card-body py-3">';
+                html += '<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">';
+                html += '<h6 class="fze main-font fw-bold mb-0 text-capitalize" style="color:#7a0202;"><i class="bi bi-book me-1"></i>Admission #' + adm.sr_no + ' — ' + typeLabel + '</h6>';
+                html += '<span class="badge fze px-3 py-1" style="background-color:' + badgeColor + '; color:#fff;">' + status + '</span>';
+                html += '</div>';
+
+                html += '<div class="row g-2">';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Application No</small><p class="fze main-font fw-semibold mb-0">' + smcField(d, 'application_no') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Enrollment No</small><p class="fze main-font fw-semibold mb-0">' + smcField(d, 'enrollment_no') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Institute</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'institute') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Course</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'course') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Department</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'department') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Session</small><p class="fze main-font fw-semibold mb-0">' + smcField(d, 'session') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Batch Month</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'batch') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Date of Birth</small><p class="fze main-font fw-semibold mb-0">' + smcField(d, 'dob') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Mobile</small><p class="fze main-font fw-semibold mb-0">' + smcField(d, 'mobile') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Email</small><p class="fze main-font fw-semibold mb-0 text-truncate">' + smcField(d, 'email') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Father\'s Name</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'father_name') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Mother\'s Name</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'mother_name') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Gender</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'gender') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Religion</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'religion') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Caste</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'caste') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Blood Group</small><p class="fze main-font fw-semibold mb-0">' + smcField(d, 'blood_group') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Nationality</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'nationality') + '</p></div>';
+                html += '<div class="col-md-4"><small class="text-muted fze main-font d-block text-capitalize">Physically Challenged</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'physically_challenged') + '</p></div>';
+                html += '<div class="col-12"><small class="text-muted fze main-font d-block text-capitalize">Address</small><p class="fze main-font fw-semibold mb-0 text-capitalize">' + smcField(d, 'address') + '</p></div>';
+                html += '</div>';
+                html += '</div>';
+                html += '</div>';
+
+                container.append(html);
+            });
+
+            $('#studentsMultipleCoursesViewModal').modal('show');
+        });
+
+        function loadStudentsMultipleCourses() {
+            var tbody = $('#students-multiple-courses-tbody');
+            tbody.html('<tr><td colspan="10" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $.ajax({
+                url: "{{ route('admin-students-multiple-courses') }}",
+                method: 'GET',
+                success: function(r) {
+                    if (r.status == 200 && r.data && r.data.length) {
+                        smcRows = r.data;
+                        smcPage = 1;
+                        renderSMCStudents();
+                    } else {
+                        smcRows = [];
+                        tbody.html('<tr><td colspan="10" class="text-center fze text-muted py-3">No students found with multiple courses.</td></tr>');
+                        $('#students-multiple-courses-pagination').empty();
+                    }
+                },
+                error: function(xhr) {
+                    tbody.html('<tr><td colspan="10" class="text-center fze text-danger py-3">Something went wrong while loading data.</td></tr>');
+                    $('#students-multiple-courses-pagination').empty();
+                }
+            });
+        }
+        $(document).off('click', '#students-multiple-courses-nav').on('click', '#students-multiple-courses-nav', function() {
+            loadStudentsMultipleCourses();
         });
 
         // ── Audit Log: load, filter, pagination ──
@@ -3504,6 +3687,27 @@
                         </div>
 
                     `);
+                showLiveToast('danger', 'Error', 'All fields are required!');
+                return;
+            }
+            if (!/^\d{10}$/.test(applicantMobileno)) {
+                $('#personal-details-form-show .personal-details-form-show-result').html(`
+                        <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
+                            <strong>Mobile number must be exactly 10 digits!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                showLiveToast('danger', 'Error', 'Mobile number must be exactly 10 digits!');
+                return;
+            }
+            if (!/^\d{12}$/.test(applicantAAdhaarno)) {
+                $('#personal-details-form-show .personal-details-form-show-result').html(`
+                        <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
+                            <strong>Aadhaar number must be exactly 12 digits!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
                 return;
             }
 
@@ -3526,6 +3730,7 @@
                             </div>
 
                         `);
+                        showLiveToast('success', 'Success', response.message);
                         $(document).find('#student-enrollment-no, #student-enrollment-no-two, #student-enrollment-no-three, #student-enrollment-no-four').val(response.enrollment_no || response.application_no);
                         $('.online-application-view-data .col-md-9 .academic-details-form').siblings().hide();
                         $('.online-application-view-data .col-md-9 .academic-details-form').show();
@@ -3582,6 +3787,7 @@
                         </div>
 
                         `);
+                    showLiveToast('danger', 'Error', String(errorMessages).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
 
                     setTimeout(() => {
                         $('#personal-details-form-show .btn-close').click();
@@ -4123,6 +4329,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 success: function(response) {
                     if (response.status == 200) {
                         $('.result-old-centre-admission-table').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                        showLiveToast('success', 'Approved', response.message);
                         window.loadOldInstPending();
                         window.loadOldInstApproved();
                         setTimeout(function() { $('.result-old-centre-admission-table .alert').alert('close'); }, 3000);
@@ -4132,6 +4339,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     let msg = 'Something went wrong. Please try again.';
                     if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
                     $('.result-old-centre-admission-table').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    showLiveToast('danger', 'Error', msg);
                     setTimeout(function() { $('.result-old-centre-admission-table .alert').alert('close'); }, 5000);
                 }
             });
@@ -4149,6 +4357,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 success: function(response) {
                     if (response.status === 200) {
                         $('.result-old-centre-admission-table').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                        showLiveToast('danger', 'Rejected', response.message);
                         window.loadOldInstPending();
                         window.loadOldInstRejected();
                         setTimeout(function() { $('.result-old-centre-admission-table .alert').alert('close'); }, 3000);
@@ -4242,6 +4451,18 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         $(document).on('submit', '#student-226-admission', function(e) {
             e.preventDefault();
             var form = $(this);
+            var s226Mobile = $('#s226-mobile-number').val();
+            var s226Aadhaar = $('#s226-aadhaar-no').val();
+            if (!/^\d{10}$/.test(s226Mobile)) {
+                form.find('.result-student-226-admission').html('<div class="alert alert-danger fze alert-dismissible fade show" role="alert"><strong>Mobile number must be exactly 10 digits!</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                showLiveToast('danger', 'Error', 'Mobile number must be exactly 10 digits!');
+                return;
+            }
+            if (!/^\d{12}$/.test(s226Aadhaar)) {
+                form.find('.result-student-226-admission').html('<div class="alert alert-danger fze alert-dismissible fade show" role="alert"><strong>Aadhaar number must be exactly 12 digits!</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
+                return;
+            }
             $.ajax({
                 url: "{{ route('student-226-admission') }}",
                 method: 'POST',
@@ -4254,6 +4475,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         $('#admin-226-fee-preview').hide();
                         const alertClass = response.wallet_warning ? 'alert-warning' : 'alert-success';
                         form.find('.result-student-226-admission').html('<div class="alert ' + alertClass + ' fze alert-dismissible fade show" role="alert">' + response.message + '<button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        showLiveToast(response.wallet_warning ? 'warning' : 'success', response.wallet_warning ? 'Insufficient Wallet' : 'Success', response.wallet_warning ? (response.message + ' ' + response.wallet_warning) : response.message);
                         // Refresh the marks-entry list so the new student appears there
                         // without a page reload (the table is server-rendered at load).
                         loadAdmin226MarksEntryTable();
@@ -4274,6 +4496,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         message = xhr.responseJSON.message;
                     }
                     form.find('.result-student-226-admission').html('<div class="alert alert-danger fze alert-dismissible fade show" role="alert">' + message + '<button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    showLiveToast('danger', 'Error', String(message).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
                 }
             });
         });
@@ -4388,6 +4611,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 success: function(response) {
                     if (response.status == 200) {
                         $('.result-s226-centre-admission-table').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                        showLiveToast('success', 'Approved', response.message);
                         window.loadS226InstPending();
                         window.loadS226InstApproved();
                         setTimeout(function() { $('.result-s226-centre-admission-table .alert').alert('close'); }, 3000);
@@ -4397,6 +4621,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     var msg = 'Something went wrong. Please try again.';
                     if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
                     $('.result-s226-centre-admission-table').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    showLiveToast('danger', 'Error', msg);
                     setTimeout(function() { $('.result-s226-centre-admission-table .alert').alert('close'); }, 5000);
                 }
             });
@@ -4414,6 +4639,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 success: function(response) {
                     if (response.status === 200) {
                         $('.result-s226-centre-admission-table').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                        showLiveToast('danger', 'Rejected', response.message);
                         window.loadS226InstPending();
                         window.loadS226InstRejected();
                         setTimeout(function() { $('.result-s226-centre-admission-table .alert').alert('close'); }, 3000);
@@ -5328,11 +5554,13 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             let departmentDes = $(this).closest('tr').find('td').eq(1).text();
             let id = $(this).data('id');
             let isVisible = $(this).data('visible');
+            let hasSyllabus = $(this).data('has-syllabus');
 
             $(document).find('#edit-department-form #department-name').val(departmentName);
             $(document).find('#edit-department-form #department-description').val(departmentDes);
             $(document).find('#edit-department-form #id').val(id);
             $(document).find('#edit-department-form #department-is-visible').prop('checked', isVisible == 1);
+            $(document).find('#edit-department-form #department-has-syllabus').prop('checked', hasSyllabus == 1);
         });
 
         $(this).on('submit', '#edit-department-form', function(e) {
@@ -5444,7 +5672,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 syllabusEditQuill = new Quill('#syllabus-topic-editor', {
                     theme: 'snow',
                     placeholder: 'Enter topic details...',
-                    modules: { toolbar: [[{'header':[1,2,3,false]}],['bold','italic','underline'],[{'list':'ordered'},{'list':'bullet'}],['clean']] }
+                    readOnly: true,
+                    modules: { toolbar: false }
                 });
             }
         });
@@ -5610,18 +5839,28 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
             // Set course short name for subject code generation
             syllabusCourseShortName = value.academic_course_short_name || '';
+            syllabusIsMonth = isMo;
+            syllabusYearNextSeq = {};
             resetSubjectCounter();
             // Fetch max existing subject code from DB synchronously so counter is ready before forms are built
             if (syllabusCourseShortName && value.academic_course_name) {
                 $.ajax({
                     url: '{{ route("syllabus-max-subject-code") }}',
-                    data: { course: value.academic_course_name, short_name: syllabusCourseShortName },
+                    data: { course: value.academic_course_name, short_name: syllabusCourseShortName, is_month: isMo ? 1 : 0 },
                     async: false,
                     success: function(r) {
-                        // generateSubjectCode(index) does String(index+1).padStart(2,'0')
-                        // updateSubjectCodeForForm increments counter then calls generate(counter)
-                        // So to get next code after max, set counter to (max - 1)
-                        syllabusSubjectCounter = r.max - 1;
+                        if (r.maxes) {
+                            // Year-duration course: continue each year's sequence after its max existing code,
+                            // e.g. max 102 for year 1 → next is 103; max 201 for year 2 → next is 202
+                            $.each(r.maxes, function(year, num) {
+                                syllabusYearNextSeq[year] = (num % 100) + 1;
+                            });
+                        } else {
+                            // Month-duration course: continue after the max existing 2-digit code.
+                            // updateSubjectCodeForForm increments counter then calls generate(counter)
+                            // So to get next code after max, set counter to (max - 1)
+                            syllabusSubjectCounter = r.max - 1;
+                        }
                     }
                 });
             }
@@ -5712,6 +5951,12 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 } else if (type !== 'Semester') {
                     $sm.closest('.col').hide();    // year-based: no semester
                 }
+
+                // Year-duration course: one form per year — pre-select 1st/2nd/... Year so
+                // the subject code (GDA-101, GDA-201...) is generated immediately.
+                if (!isMo && type === 'Year' && fi <= yrs) {
+                    $yr.val(`${fi}${syllabusOrdinal(fi)} Year`);
+                }
                 // Semester + month-based (e.g. 6 Months, Semester): show only semester
                 if (isMo && type !== 'Semester') {
                     $sm.closest('.col').hide();    // month-based + not semester: hide both
@@ -5727,11 +5972,20 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         // Auto-generate subject code from course short name + increment
         var syllabusSubjectCounter = 0;
         var syllabusCourseShortName = '';
+        var syllabusIsMonth = true;   // month-duration course → 2-digit codes (GDA-01); year course → year-prefixed (GDA-101)
+        var syllabusYearNextSeq = {}; // year → next sequence number (1-based), used for year-duration courses
 
-        function generateSubjectCode(index) {
+        function generateSubjectCode(index, year) {
             if (!syllabusCourseShortName) return '';
-            var num = String(index + 1).padStart(2, '0');
-            return syllabusCourseShortName.toUpperCase() + '-' + num;
+            var prefix = syllabusCourseShortName.toUpperCase() + '-';
+            if (syllabusIsMonth) {
+                var num = String(index + 1).padStart(2, '0');
+                return prefix + num;
+            }
+            // Year-duration course: <short>-<year><seq>, e.g. 1st Year → 101, 102... 2nd Year → 201, 202...
+            var y = parseInt(year || 0, 10);
+            if (!y) return '';
+            return prefix + String(y * 100 + index).padStart(3, '0');
         }
 
         function resetSubjectCounter() {
@@ -5739,10 +5993,29 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         }
 
         function updateSubjectCodeForForm($form) {
-            syllabusSubjectCounter++;
-            var code = generateSubjectCode(syllabusSubjectCounter);
-            $form.find('input[name="syllabus-subject-code[]"]').val(code);
+            if (syllabusIsMonth) {
+                syllabusSubjectCounter++;
+                $form.find('input[name="syllabus-subject-code[]"]').val(generateSubjectCode(syllabusSubjectCounter));
+                return;
+            }
+            // Year-duration course: the code depends on the year chosen in this form
+            var $year = $form.find('.choose-year');
+            var yearMatch = $year.length ? String($year.val() || '').match(/\d+/) : null;
+            var y = yearMatch ? parseInt(yearMatch[0], 10) : 0;
+            if (!y) {
+                // No year picked yet — leave the code blank until the user chooses one
+                $form.find('input[name="syllabus-subject-code[]"]').val('');
+                return;
+            }
+            if (!syllabusYearNextSeq[y]) syllabusYearNextSeq[y] = 1;
+            $form.find('input[name="syllabus-subject-code[]"]').val(generateSubjectCode(syllabusYearNextSeq[y], y));
+            syllabusYearNextSeq[y]++;
         }
+
+        // Year-duration courses: regenerate the code whenever the year dropdown changes
+        $(document).on('change', '#add-syllabus-admin .choose-year', function() {
+            updateSubjectCodeForForm($(this).closest('.subject-form'));
+        });
 
         $(document).on('input', '.syllabus-subject-name-input', function() {
             // Don't auto-regenerate code on input; code stays as course short name + increment
@@ -5750,18 +6023,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
         $(document).on('click', '.generate-subject-code-btn', function() {
             // Re-generate with current counter value
-            var $form = $(this).closest('.subject-form');
-            var curVal = $form.find('input[name="syllabus-subject-code[]"]').val();
-            if (curVal && syllabusCourseShortName) {
-                // Increment counter past current number to avoid duplicates
-                var match = curVal.match(/-(\d+)$/);
-                if (match) {
-                    var num = parseInt(match[1], 10);
-                    if (num > syllabusSubjectCounter) syllabusSubjectCounter = num;
-                }
-            }
-            var code = generateSubjectCode(++syllabusSubjectCounter);
-            $form.find('input[name="syllabus-subject-code[]"]').val(code);
+            updateSubjectCodeForForm($(this).closest('.subject-form'));
         });
 
         $(document).off('click.sadd').on('click.sadd', '.add-subject-btn', function() {
@@ -5783,8 +6045,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
             $clone.find('.syl-topic-hidden').val('');
             // Auto-generate subject code for cloned form
-            syllabusSubjectCounter++;
-            $clone.find('input[name="syllabus-subject-code[]"]').val(generateSubjectCode(syllabusSubjectCounter));
+            // (month courses get the next 2-digit code; year courses stay blank until a year is chosen)
+            updateSubjectCodeForForm($clone);
             $cur.after($clone);
             new Quill('#' + edId, {
                 theme: 'snow',
@@ -6088,17 +6350,23 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                             ? '<span class="badge bg-info text-white fze">' + inst.institute_years + ' Yr</span>'
                             : '<span class="fze main-font text-muted">—</span>';
 
+                        // For old (legacy) institutes, show the latest affiliation code
+                        // and expiry date instead of the original center code.
+                        let legacy = inst.legacy_affiliation || null;
+                        let displayCode = legacy ? (legacy.latest_center_code || inst.institute_code) : inst.institute_code;
+                        let displayExpiry = legacy ? (legacy.expiry_date || inst.institute_end_date) : inst.institute_end_date;
+
                         let rowCount = $('.institute-table tbody tr').length;
                         let newRow = `
                             <tr data-institute-id="${inst.id}">
                                 <th scope="row" class="text-center fze main-font">${rowCount}</th>
                                 <td class="text-center">${logoHtml}</td>
                                 <td class="fze main-font text-capitalize">${inst.institute_name}</td>
-                                <td class="fze main-font text-uppercase">${inst.institute_code}</td>
+                                <td class="fze main-font text-uppercase">${displayCode}</td>
                                 <td class="fze main-font">${inst.institute_email}</td>
                                 <td class="fze main-font">${inst.institute_phone || '—'}</td>
                                 <td class="fze main-font text-capitalize">${inst.institute_date}</td>
-                                <td class="fze main-font text-capitalize">${inst.institute_end_date || '—'}</td>
+                                <td class="fze main-font text-capitalize">${displayExpiry || '—'}</td>
                                 <td class="fze main-font text-center">${yearsBadge}</td>
                                 <td class="text-center">${statusBadge}</td>
                                 <td class="text-center">
@@ -6687,6 +6955,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#view-syllabus-table').html('<tr><td colspan="6" class="text-capitalize main-font fze">please choose the department first</td></tr>');
                     $('#syllabus-pagination').empty();
                     $('#syllabus-download-all-btn').hide().prop('disabled', true);
+                    $('.show-result-view-admin-syllabus').empty();
                     syllabusCache = null;
                     return;
                 }
@@ -6761,6 +7030,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         $('#view-syllabus-table').html('<tr><td colspan="6" class="text-capitalize main-font fze text-center">No syllabuses found.</td></tr>');
                         $('#syllabus-pagination').empty();
                         $('#syllabus-download-all-btn').hide().prop('disabled', true);
+                        $('.show-result-view-admin-syllabus').empty();
                         return;
                     }
 
@@ -6771,6 +7041,13 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                         $('#syllabus-download-all-btn').show().prop('disabled', false);
                     } else {
                         $('#syllabus-download-all-btn').hide().prop('disabled', true);
+                    }
+
+                    // Hours-vs-course-duration note (only meaningful when a course is selected)
+                    if (course && filteredData.length > 0) {
+                        checkSyllabusCourseHours(course);
+                    } else {
+                        $('.show-result-view-admin-syllabus').empty();
                     }
                 }
 
@@ -6802,6 +7079,142 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         }
 
         FetchSyllabuses();
+
+        // ─── Syllabus hours check vs course duration hours ────────────────────
+        // Shows a note above the table when the total of all subject hours
+        // (theory + practical) does not match the course duration hours, with an
+        // "Edit Hours" button that opens a manual editor for each subject's hours.
+        var syllabusCourseHours = null; // course duration hours of the selected course
+
+        function checkSyllabusCourseHours(course) {
+            const $result = $('.show-result-view-admin-syllabus');
+            if (!course) { $result.empty(); return; }
+            $.ajax({
+                url: "{{ route('syllabus-check-hours') }}",
+                method: 'POST',
+                data: { course: course, _token: '{{ csrf_token() }}' },
+                success: function(r) {
+                    if (!r || r.status !== 200) { $result.empty(); return; }
+                    syllabusCourseHours = r.course_hours;
+                    if (r.course_hours === null) {
+                        $result.html('<div class="alert alert-warning fze py-2 mb-2"><i class="bi bi-exclamation-triangle me-2"></i>Course duration hours are not set for this course.</div>');
+                        return;
+                    }
+                    if (r.match) {
+                        $result.html('<div class="alert alert-success fze py-2 mb-2"><i class="bi bi-check-circle me-2"></i>Total subject hours (' + r.total_hours + ' hrs) match the course duration (' + r.course_hours + ' hrs).</div>');
+                        return;
+                    }
+                    if (r.can_fix) {
+                        $result.html('<div class="alert alert-warning fze py-2 mb-2 d-flex align-items-center justify-content-between flex-wrap gap-2">' +
+                            '<span><i class="bi bi-exclamation-triangle me-2"></i>Total subject hours (' + r.total_hours + ' hrs) do not match the course duration (' + r.course_hours + ' hrs). Click "Edit Hours" to set each subject\u2019s hours manually.</span>' +
+                            '<button type="button" class="btn btn-sm shadow-none fze edit-syllabus-hours-btn" style="background-color:#7a0202;color:#fff;">Edit Hours</button>' +
+                        '</div>');
+                        return;
+                    }
+                    $result.empty();
+                },
+                error: function() { $result.empty(); }
+            });
+        }
+
+        // Open the manual hours editor: every subject of the course with editable
+        // theory/practical inputs. Save is only enabled when the numeric total
+        // exactly equals the course duration hours (never exceeding it).
+        function openSyllabusHoursEditor() {
+            const dept = $('.department-choose-for-syllabus-view').val();
+            const course = $('#syllabus-course-filter').val();
+            if (!dept || !course) return;
+            $.ajax({
+                url: "{{ route('fetch-syllabus-by-department') }}",
+                method: 'POST',
+                data: { department: dept, course: course, _token: '{{ csrf_token() }}' },
+                success: function(r) {
+                    if (r.status != 200 || !r.data || r.data.length === 0) return;
+                    const rows = r.data;
+                    let html = '<div class="card border-0 shadow-sm mb-3"><div class="card-body">';
+                    html += '<div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">';
+                    html += '<h6 class="fze main-font mb-0 text-capitalize">Edit subject hours — <span class="text-capitalize">' + escapeHtml(course) + '</span></h6>';
+                    html += '<span class="fze main-font" id="syllabus-hours-live-total"></span>';
+                    html += '</div>';
+                    html += '<div class="table-responsive"><table class="table table-bordered table-sm mb-2"><thead><tr>';
+                    html += '<th class="fze main-font text-center">sl. no.</th><th class="fze main-font">subject</th><th class="fze main-font text-center">theory hours</th><th class="fze main-font text-center">practical hours</th>';
+                    html += '</tr></thead><tbody>';
+                    $.each(rows, function(i, s) {
+                        html += '<tr data-id="' + s.id + '">';
+                        html += '<td class="fze main-font text-center">' + (i + 1) + '</td>';
+                        html += '<td class="fze main-font text-capitalize">' + escapeHtml(s.subject_name) + '</td>';
+                        html += '<td><input type="text" class="form-control form-control-sm fze syl-hours-input" data-field="theory" value="' + escapeHtml(s.theory_max_hours) + '"></td>';
+                        html += '<td><input type="text" class="form-control form-control-sm fze syl-hours-input" data-field="practical" value="' + escapeHtml(s.practical_max_hours) + '"></td>';
+                        html += '</tr>';
+                    });
+                    html += '</tbody></table></div>';
+                    html += '<div class="d-flex gap-2 justify-content-end">';
+                    html += '<button type="button" class="btn btn-secondary btn-sm fze syl-hours-cancel-btn">Cancel</button>';
+                    html += '<button type="button" class="btn btn-sm fze syl-hours-save-btn" style="background-color:#7a0202;color:#fff;" disabled>Save Hours</button>';
+                    html += '</div></div></div>';
+                    $('#syllabus-hours-editor').html(html).removeClass('d-none');
+                    updateSyllabusHoursLiveTotal();
+                }
+            });
+        }
+
+        function updateSyllabusHoursLiveTotal() {
+            let total = 0;
+            $('#syllabus-hours-editor .syl-hours-input').each(function() {
+                const v = String($(this).val() || '').trim();
+                if (v !== '' && !isNaN(v) && isFinite(v)) total += parseInt(v, 10);
+            });
+            const $tot = $('#syllabus-hours-live-total');
+            if (!$tot.length) return;
+            const target = syllabusCourseHours;
+            const ok = target !== null && target !== undefined && total === target;
+            $tot.html('Total: <strong class="' + (ok ? 'text-success' : 'text-danger') + '">' + total + '</strong> / ' + (target || '?') + ' hrs' + (ok ? ' <i class="bi bi-check-circle text-success"></i>' : ' <small class="text-danger">(must equal course duration to save)</small>'));
+            $('#syllabus-hours-editor .syl-hours-save-btn').prop('disabled', !ok);
+        }
+
+        $(document).on('click', '.edit-syllabus-hours-btn', openSyllabusHoursEditor);
+
+        $(document).on('input', '#syllabus-hours-editor .syl-hours-input', updateSyllabusHoursLiveTotal);
+
+        $(document).on('click', '.syl-hours-cancel-btn', function() {
+            $('#syllabus-hours-editor').addClass('d-none').empty();
+        });
+
+        $(document).on('click', '.syl-hours-save-btn', function() {
+            const btn = $(this);
+            const course = $('#syllabus-course-filter').val();
+            if (!course) return;
+            const hours = [];
+            $('#syllabus-hours-editor tbody tr').each(function() {
+                hours.push({
+                    id: $(this).data('id'),
+                    theory: $(this).find('.syl-hours-input[data-field="theory"]').val(),
+                    practical: $(this).find('.syl-hours-input[data-field="practical"]').val()
+                });
+            });
+            btn.prop('disabled', true).html('<i class="fa-solid fa-spinner fa-spin me-1"></i> Saving...');
+            $.ajax({
+                url: "{{ route('syllabus-save-hours') }}",
+                method: 'POST',
+                data: { course: course, hours: hours, _token: '{{ csrf_token() }}' },
+                success: function(r) {
+                    if (r.status == 200) {
+                        $('#syllabus-hours-editor').addClass('d-none').empty();
+                        // Re-fetch fresh data so the note reflects the saved totals
+                        syllabusCache = null;
+                        $('#syllabus-course-filter').trigger('change');
+                    } else {
+                        alert(r.message || 'Failed to save hours.');
+                        btn.prop('disabled', false).html('Save Hours');
+                    }
+                },
+                error: function(xhr) {
+                    const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Failed to save hours.';
+                    alert(msg);
+                    btn.prop('disabled', false).html('Save Hours');
+                }
+            });
+        });
 
         // ─── Download All Syllabus PDF (full course) ─────────────────────────
         $(document).on('click', '#syllabus-download-all-btn', function() {
@@ -6964,7 +7377,18 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             form.find('#department-name').val(department);
             form.find('#course-name').val(coursename);
             form.find('#short-name').val(shortname);
-            form.find('#choose-eligibility').val(eligibility);
+            // The stored eligibility may not exist in the master list (e.g. it was
+            // renamed/removed after the course was saved) — add it as an option so
+            // the actual stored value is visible and can be saved back unchanged.
+            var $eligSel = form.find('#choose-eligibility');
+            var eligMatched = false;
+            $eligSel.find('option').each(function() {
+                if ($(this).val() === eligibility) eligMatched = true;
+            });
+            if (!eligMatched && eligibility) {
+                $eligSel.append('<option value="' + escapeHtml(eligibility) + '">' + escapeHtml(eligibility) + '</option>');
+            }
+            $eligSel.val(eligibility);
             form.find('#choose-duration').val(duration);
             form.find('#course-hours').val(coursehours);
             form.find('#choose-sem-or-year').val(semoryear);
@@ -7344,8 +7768,38 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             });
         })();
 
+        // Admission form session options by department:
+        //  - Syllabus department  → all sessions available
+        //  - No-syllabus department → only the set current session (no old
+        //    sessions), validated against the session start/end dates and
+        //    today's world time.
+        var noSyllabusDeptList = @json($noSyllabusDepartments ?? []);
+        function filterAdmissionSessions(dept) {
+            var $sel = $('#applicant-session');
+            if (!$sel.length) return;
+            if (!dept || noSyllabusDeptList.indexOf(dept) === -1) {
+                // No department selected, or a syllabus department → all sessions
+                $sel.find('option').show();
+                return;
+            }
+            var today = new Date(); today.setHours(0,0,0,0);
+            $sel.find('option').each(function() {
+                var $opt = $(this);
+                var isCurrent = String($opt.data('is-current') || '') === '1';
+                var startRaw = $opt.data('start'), endRaw = $opt.data('end');
+                var inRange = true;
+                if (startRaw && endRaw) {
+                    var start = new Date(startRaw + 'T00:00:00');
+                    var end = new Date(endRaw + 'T00:00:00');
+                    inRange = today >= start && today <= end;
+                }
+                $opt.toggle(isCurrent && inRange);
+            });
+        }
+
         $(this).on('change', '#applicant-course-department', function() {
             let val = $(this).val();
+            if (typeof filterAdmissionSessions === 'function') filterAdmissionSessions(val);
             $.ajax({
                 url: "{{ route('course-fetch') }}",
                 method: 'POST',
@@ -7523,6 +7977,18 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 }
             });
         }
+        // Expand abbreviated years in a session: "2024-25" → "2024", "2025"
+        // (also handles the full "2024-2025" format). The century is taken from
+        // the first full 4-digit year in the session.
+        function instExpandSessionYear(p, baseYear) {
+            p = String(p || '').trim();
+            if (/^\d{2}$/.test(p)) {
+                var century = (/^\d{4}$/.test(String(baseYear || ''))) ? String(baseYear).slice(0, 2) : '20';
+                return century + p;
+            }
+            return p;
+        }
+
         // Year dropdown mirrors the session (2025-2026 → 2025, 2026) — like the new admission form
         function populateYearFromSessionSelect(sessionSelector, yearSelector) {
             const session = $(sessionSelector).val();
@@ -7533,8 +7999,10 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             const parts = session.split('-');
             let opts = '<option value="" class="main-font fze text-capitalize">Choose Year</option>';
             if (parts.length === 2 && parts[0] && parts[1]) {
-                opts += '<option value="' + parts[0].trim() + '" class="main-font fze text-capitalize">' + parts[0].trim() + '</option>';
-                opts += '<option value="' + parts[1].trim() + '" class="main-font fze text-capitalize">' + parts[1].trim() + '</option>';
+                var year1 = instExpandSessionYear(parts[0], parts[0]);
+                var year2 = instExpandSessionYear(parts[1], year1);
+                opts += '<option value="' + year1 + '" class="main-font fze text-capitalize">' + year1 + '</option>';
+                opts += '<option value="' + year2 + '" class="main-font fze text-capitalize">' + year2 + '</option>';
             }
             $(yearSelector).html(opts);
         }
@@ -7573,6 +8041,28 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         $(this).on('submit', '#old-student-admission', function(e) {
             e.preventDefault();
             let form = $(this);
+            let oldMobile = $('#old-mobile-number').val();
+            let oldAadhaar = $('#old-aadhaar-no').val();
+            if (!/^\d{10}$/.test(oldMobile)) {
+                form.find('.result-old-student-admission').html(`
+                    <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                        <strong>Mobile number must be exactly 10 digits!</strong>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
+                showLiveToast('danger', 'Error', 'Mobile number must be exactly 10 digits!');
+                return;
+            }
+            if (!/^\d{12}$/.test(oldAadhaar)) {
+                form.find('.result-old-student-admission').html(`
+                    <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                        <strong>Aadhaar number must be exactly 12 digits!</strong>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
+                showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
+                return;
+            }
             $.ajax({
                 url: "{{ route('old-student-admission') }}",
                 method: 'POST',
@@ -7590,6 +8080,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         `);
+                        showLiveToast(response.wallet_warning ? 'warning' : 'success', response.wallet_warning ? 'Insufficient Wallet' : 'Success', response.wallet_warning ? (response.message + ' ' + response.wallet_warning) : response.message);
                         // Refresh the marks-entry list so the new student appears there
                         // without a page reload (the table is server-rendered at load).
                         loadAdminOldMarksEntryTable();
@@ -7615,6 +8106,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                             <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                     `);
+                    showLiveToast('danger', 'Error', String(message).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
                 }
             });
         });
@@ -8066,8 +8558,11 @@ $(document).on('change', '#occupied-session', function() {
     var yrHtml = '<option value="">Choose Year</option>';
     if (session) {
         var parts = session.split('-');
+        // Expand abbreviated years: "2024-25" → "2024", "2025"
+        var base = '';
+        parts.forEach(function(p) { p = p.trim(); if (/^\d{4}$/.test(p)) { base = p; } });
         parts.forEach(function(p) {
-            p = p.trim();
+            p = instExpandSessionYear(p, base);
             if (/^\d{4}$/.test(p)) {
                 yrHtml += '<option value="' + p + '">' + p + '</option>';
             }
@@ -9355,8 +9850,9 @@ function dsFormatDisplay(dateStr) {
                 }
                 const parts = session.split('-');
                 if (parts.length === 2 && parts[0] && parts[1]) {
-                    const year1 = parts[0].trim();
-                    const year2 = parts[1].trim();
+                    // Expand abbreviated years: "2024-25" → "2024", "2025"
+                    const year1 = instExpandSessionYear(parts[0], parts[0]);
+                    const year2 = instExpandSessionYear(parts[1], year1);
                     let opts = '<option value="">Choose Year</option>';
                     opts += '<option value="' + year1 + '">' + year1 + '</option>';
                     opts += '<option value="' + year2 + '">' + year2 + '</option>';
@@ -13122,8 +13618,11 @@ function dsFormatDisplay(dateStr) {
             var yrHtml = '<option value="">Choose Year</option>';
             if (session) {
                 var parts = session.split('-');
+                // Expand abbreviated years: "2024-25" → "2024", "2025"
+                var base = '';
+                $.each(parts, function(i, p) { p = p.trim(); if (/^\d{4}$/.test(p)) { base = p; } });
                 $.each(parts, function(i, p) {
-                    p = p.trim();
+                    p = instExpandSessionYear(p, base);
                     if (/^\d{4}$/.test(p)) {
                         yrHtml += '<option value="' + p + '">' + p + '</option>';
                     }
@@ -15105,8 +15604,11 @@ function dsFormatDisplay(dateStr) {
             var yrHtml = '<option value="">Choose Year</option>';
             if (session) {
                 var parts = session.split('-');
+                // Expand abbreviated years: "2024-25" → "2024", "2025"
+                var base = '';
+                $.each(parts, function(i, p) { p = p.trim(); if (/^\d{4}$/.test(p)) { base = p; } });
                 $.each(parts, function(i, p) {
-                    p = p.trim();
+                    p = instExpandSessionYear(p, base);
                     if (/^\d{4}$/.test(p)) {
                         yrHtml += '<option value="' + p + '">' + p + '</option>';
                     }

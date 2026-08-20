@@ -114,22 +114,32 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a id="passout-students-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                    <a id="institutes-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
-                                                <i class="bi bi-mortarboard-fill me-2"></i>
-                                                passout students
+                                                <i class="bi bi-building-add me-2"></i>
+                                                institute
                                             </div>
                                             <i class="fa-solid fa-angle-right"></i>
                                         </div>
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
-                                    <a id="institutes-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                    <a id="students-multiple-courses-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
-                                                <i class="bi bi-building-add me-2"></i>
-                                                institute
+                                                <i class="bi bi-mortarboard me-2"></i>
+                                                students multiple courses
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="passout-students-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-mortarboard-fill me-2"></i>
+                                                passout students
                                             </div>
                                             <i class="fa-solid fa-angle-right"></i>
                                         </div>
@@ -1014,14 +1024,14 @@
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <label for="applicant-mobile-no" class="form-label text-capitalize main-font fze mb-0">mobile no.</label>
-                                                                            <input type="number" class="form-control shadow-none main-font fze" id="applicant-mobile-no" name="applicant-mobile-no" placeholder="Enter Mobile No.">
+                                                                            <input type="tel" class="form-control shadow-none main-font fze" id="applicant-mobile-no" name="applicant-mobile-no" placeholder="Enter Mobile No." maxlength="10" pattern="[0-9]{10}" inputmode="numeric">
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <label for="applicant-email-id" class="form-label text-capitalize main-font fze mb-0">email id</label>
                                                                             <input type="email" class="form-control shadow-none main-font fze" id="applicant-email-id" name="applicant-email-id" placeholder="Enter Email Id">
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
-                                                                            <input type="number" class="form-control shadow-none main-font fze" id="applicant-aadhaar-no" name="applicant-aadhaar-no" placeholder="Enter Aadhaar Number">
+                                                                            <input type="tel" class="form-control shadow-none main-font fze" id="applicant-aadhaar-no" name="applicant-aadhaar-no" placeholder="Enter Aadhaar Number" maxlength="12" pattern="[0-9]{12}" inputmode="numeric">
                                                                         </div>
                                                                         <div class="col-md-6 ps-1">
                                                                             <select id="applicant-caste" name="applicant-caste" class="form-select shadow-none main-font fze">
@@ -1126,7 +1136,7 @@
                                                                                     <option value="" class="main-font fze text-capitalize">Choose Session</option>
 
                                                                                     @forelse($allSessions as $session)
-                                                                                     <option value="{{ $session->session_name }}" class="main-font fze text-capitalize">{{ $session->session_name }}</option>
+                                                                                     <option value="{{ $session->session_name }}" data-is-current="{{ $session->is_current ? 1 : 0 }}" data-start="{{ $session->start_date }}" data-end="{{ $session->end_date }}" class="main-font fze text-capitalize">{{ $session->session_name }}</option>
                                                                                     @empty
                                                                                      <option value="" class="main-font fze text-capitalize">No active sessions found</option>
                                                                                     @endforelse
@@ -1487,7 +1497,9 @@
                                                                     <select class="form-select shadow-none fze main-font" name="batch-department" id="batch-department">
                                                                         <option value="">Choose Department</option>
                                                                         @forelse($allDepartments as $dept)
+                                                                        @if($dept->has_syllabus)
                                                                         <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+                                                                        @endif
                                                                         @empty
                                                                         <option value="">No Department Found</option>
                                                                         @endforelse
@@ -1617,7 +1629,9 @@
                                                             <select class="form-select shadow-none fze main-font" id="occupied-department" name="department">
                                                                 <option value="">Choose Department</option>
                                                                 @forelse($allDepartments as $dept)
+                                                                @if($dept->has_syllabus)
                                                                 <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+                                                                @endif
                                                                 @empty
                                                                 @endforelse
                                                             </select>
@@ -1662,7 +1676,9 @@
                                                         <select class="form-select shadow-none fze main-font" id="occupied-department-filter">
                                                             <option value="">All Departments</option>
                                                             @forelse($allDepartments as $dept)
+                                                            @if($dept->has_syllabus)
                                                             <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+                                                            @endif
                                                             @empty
                                                             @endforelse
                                                         </select>
@@ -2002,6 +2018,36 @@
 
                                     <x-admin-institute-marksentry :institute-students="$institutestudents" />
                                     <x-institute-all-download :institute-students="$institutestudents" />
+                                    {{-- Students Multiple Courses --}}
+                                    <div class="students-multiple-courses-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-mortarboard me-2"></i>Students Multiple Courses</h5>
+                                                </div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#ffcbc8;">
+                                                            <tr>
+                                                                <th class="fze" style="color:#7a0202;">#</th>
+                                                                <th class="fze" style="color:#7a0202;">Student Name</th>
+                                                                <th class="fze" style="color:#7a0202;">Aadhaar No</th>
+                                                                <th class="fze" style="color:#7a0202;">Sr.No</th>
+                                                                <th class="fze" style="color:#7a0202;">Course</th>
+                                                                <th class="fze" style="color:#7a0202;">Session</th>
+                                                                <th class="fze" style="color:#7a0202;">Batch</th>
+                                                                <th class="fze" style="color:#7a0202;">Institute</th>
+                                                                <th class="fze" style="color:#7a0202;">Status</th>
+                                                                <th class="fze text-center" style="color:#7a0202;">Action</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="students-multiple-courses-tbody"><tr><td colspan="10" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                                <div id="students-multiple-courses-pagination" class="d-flex justify-content-end align-items-center mt-2"></div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     {{-- Old Student Institute Admission: Pending --}}
                                     <div class="nav-old-student-admission-pending-view h-100">
                                         <div class="card border-0 bg-light shadow w-100">
@@ -2239,6 +2285,50 @@
 
                                     {{-- Student 22-26 View Details Modal — full detail view (shared with institute panel) --}}
                                     <x-institute-226-student-view-modal />
+
+                                    {{-- Students Multiple Courses View Details Modal --}}
+                                    <div class="modal fade" id="studentsMultipleCoursesViewModal" tabindex="-1" aria-labelledby="studentsMultipleCoursesViewModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+                                            <div class="modal-content border-0 shadow" style="border-radius: 12px; overflow: hidden;">
+                                                <div class="modal-header" style="background: linear-gradient(135deg, #7a0202 0%, #5a0101 100%); border-bottom: none; padding: 1.2rem 1.5rem;">
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="rounded-circle bg-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                                            <i class="bi bi-mortarboard" style="color: #7a0202; font-size: 1.2rem;"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h5 class="modal-title fze main-font fw-bold text-white mb-0" id="studentsMultipleCoursesViewModalLabel">Student Multiple Courses Details</h5>
+                                                            <small class="text-white-50 fze" id="students-multiple-courses-modal-subtitle">Student Admissions</small>
+                                                        </div>
+                                                    </div>
+                                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+
+                                                <div class="modal-body" style="background-color: #FFF9F9; padding: 1.5rem;">
+                                                    <div class="container-fluid px-0">
+                                                        <div class="row g-3 mb-3">
+                                                            <div class="col-12">
+                                                                <div class="card border-0 shadow-sm" style="background-color: white; border-radius: 10px; border-left: 4px solid #7a0202 !important;">
+                                                                    <div class="card-body py-3">
+                                                                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                                                                            <div class="d-flex align-items-center">
+                                                                                <i class="bi bi-person-circle me-2" style="color: #7a0202; font-size: 2.4rem;"></i>
+                                                                                <div>
+                                                                                    <h6 class="main-font fw-bold fze mb-0 text-capitalize" id="smc-view-std-name" style="color:#7a0202;">—</h6>
+                                                                                    <small class="text-muted fze main-font d-block">Aadhaar: <span id="smc-view-std-aadhaar">—</span></small>
+                                                                                </div>
+                                                                            </div>
+                                                                            <span class="badge fze px-3 py-1" id="smc-view-std-count" style="background-color: #7a0202; color: #fff;">0 Admissions</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div id="smc-view-admissions-container"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
 
                                     <x-old-student-admission-view :new-oldstudents="$instituteOldStudents" />
                                     <x-nav-institute-old-student-date-entry :new-oldstudents="$instituteOldStudents" />

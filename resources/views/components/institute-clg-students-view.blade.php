@@ -95,18 +95,15 @@
             return;
         }
         jQuery(document).ready(function($) {
-            var dataLoaded = false;
             var currentSearch = '';
             var apiUrl = '{{ route("institute-clg-certificates") }}';
             var baseUrl = '{{ asset("storage") }}/old_student/';
             var baseUrlNew = '{{ asset("storage") }}/old_student_new/';
 
-            // ── Load data when the "old students view" tab is opened ──
+            // ── Load data every time the "old students view" tab is opened ──
+            // (fresh API call per click — no background polling)
             $(document).on('shown.bs.tab', '#v-pills-old-students-clg-tab', function() {
-                if (!dataLoaded) {
-                    dataLoaded = true;
-                    setTimeout(function() { loadInstClgCertificatesPage(1, true); }, 100);
-                }
+                setTimeout(function() { loadInstClgCertificatesPage(1, true); }, 100);
             });
 
             // ── AJAX Pagination ──

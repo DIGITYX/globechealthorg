@@ -13,12 +13,12 @@ class ImportClgNewMarksheets extends Command
     protected $description = 'Import the 22-26 marksheet SQL files (clg_new_marksheet_data_*/detail_*, 1st-6th) into old_marksheet_semesters_22_26 + old_marksheet_submits_22_26 (as approved) and archive raw rows into legacy_marksheet_data_22_26. Idempotent.';
 
     private const YEARS = [
-        'first' => '1st Year',
-        'second' => '2nd Year',
-        'third' => '3rd Year',
-        'forth' => '4th Year',
-        'fifth' => '5th Year',
-        'sixth' => '6th Year',
+        'first' => '1st Semester',
+        'second' => '2nd Semester',
+        'third' => '3rd Semester',
+        'forth' => '4th Semester',
+        'fifth' => '5th Semester',
+        'sixth' => '6th Semester',
     ];
 
     private const BATCH = 500;
@@ -56,6 +56,9 @@ class ImportClgNewMarksheets extends Command
         // Cache of student header info (name / father / course) by enrollment
         $studentCache = [];
 
+        // Track duplicate enrollments across all years (same as Import226Admissions)
+        $seenEnrollments = [];
+
         foreach (self::YEARS as $suffix => $yearLabel) {
             $dataFile = base_path("clg_new_marksheet_data_{$suffix}.sql");
             $detailFile = base_path("clg_new_marksheet_detail_{$suffix}.sql");
@@ -85,7 +88,18 @@ class ImportClgNewMarksheets extends Command
             $enrollments = array_unique($enrollments);
 
             foreach ($enrollments as $enrollment) {
-                $header = $dataByEnr[$enrollment] ?? [];
+                // Handle duplicate enrollment numbers by appending -2 suffix
+                // (same logic as Import226Admissions)
+                $originalEnrollment = $enrollment;
+                if (isset($seenEnrollments[$enrollment])) {
+                    $seenEnrollments[$enrollment]++;
+                    $enrollment = $enrollment . '-' . $seenEnrollments[$enrollment];
+                    $this->line("  ⚠  Duplicate enrollment {$originalEnrollment} → using {$enrollment}");
+                } else {
+                    $seenEnrollments[$enrollment] = 1;
+                }
+
+                $header = $dataByEnr[$originalEnrollment] ?? [];
                 $student = $this->studentInfo($enrollment, $studentCache, $headerMap);
 
                 // ── Semester record (approved) ──
@@ -204,7 +218,16 @@ class ImportClgNewMarksheets extends Command
         if (isset($cache[$enrollment])) {
             return $cache[$enrollment];
         }
+
+        // Try exact enrollment first
         $student = OldStudentfromInstituteNew226::where('enrollment_no', $enrollment)->first();
+
+        // If not found and enrollment has -2 (or -N) suffix, try the original
+        if (!$student && preg_match('/-\d+$/', $enrollment)) {
+            $originalEnrollment = preg_replace('/-\d+$/', '', $enrollment);
+            $student = OldStudentfromInstituteNew226::where('enrollment_no', $originalEnrollment)->first();
+        }
+
         if ($student) {
             $cache[$enrollment] = [
                 'name' => $student->old_name ?: '',
@@ -213,8 +236,12 @@ class ImportClgNewMarksheets extends Command
             ];
             return $cache[$enrollment];
         }
-        // Fallback: header rows from clg_new_marksheet.sql
+
+        // Fallback: header rows from clg_new_marksheet.sql (try both -2 and original)
         $h = $headerMap[$enrollment] ?? null;
+        if (!$h && preg_match('/-\d+$/', $enrollment)) {
+            $h = $headerMap[preg_replace('/-\d+$/', '', $enrollment)] ?? null;
+        }
         $cache[$enrollment] = [
             'name' => $this->cleanStr($h['student_name'] ?? ''),
             'father' => $this->cleanStr($h['fathers_name'] ?? ''),

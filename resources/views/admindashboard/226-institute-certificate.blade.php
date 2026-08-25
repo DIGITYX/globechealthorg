@@ -180,6 +180,9 @@
                             }
                         @endphp
                         <div class="fw-bold" style="color: #7A0202;">DATE : {{ $certDateFormatted }}</div>
+                        @if(!empty($validUpto))
+                        <div class="fw-bold" style="color: #7A0202;">VALID UPTO : {{ $validUpto }}</div>
+                        @endif
                     </div>
                     <div>
                         <div class="col fw-bold" style="color: #7A0202;">Director (Academic)<br>Globe Allied Healthcare Skill Council</div>

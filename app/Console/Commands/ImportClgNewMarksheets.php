@@ -56,10 +56,10 @@ class ImportClgNewMarksheets extends Command
         // Cache of student header info (name / father / course) by enrollment
         $studentCache = [];
 
-        // Track duplicate enrollments across all years (same as Import226Admissions)
-        $seenEnrollments = [];
-
         foreach (self::YEARS as $suffix => $yearLabel) {
+            // Track duplicate enrollments WITHIN each year only
+            // (resets per year so the same student in multiple years isn't treated as duplicate)
+            $seenEnrollments = [];
             $dataFile = base_path("clg_new_marksheet_data_{$suffix}.sql");
             $detailFile = base_path("clg_new_marksheet_detail_{$suffix}.sql");
 

@@ -8389,10 +8389,6 @@ class AdminController extends Controller
                 $query->whereYear('marksheet_semesters.approved_at', $monthParts[0])
                       ->whereMonth('marksheet_semesters.approved_at', $monthParts[1]);
             }
-        } elseif (!$request->filled('month') || $request->month === '') {
-            // Default: show current month only
-            $query->whereYear('marksheet_semesters.approved_at', now()->year)
-                  ->whereMonth('marksheet_semesters.approved_at', now()->month);
         }
 
         $semesters = $query->orderBy('marksheet_semesters.approved_at', 'desc')->get();
@@ -9108,9 +9104,6 @@ class AdminController extends Controller
                 $query->whereYear('old_marksheet_semesters.approved_at', $monthParts[0])
                       ->whereMonth('old_marksheet_semesters.approved_at', $monthParts[1]);
             }
-        } elseif (!$request->filled('month') || $request->month === '') {
-            $query->whereYear('old_marksheet_semesters.approved_at', now()->year)
-                  ->whereMonth('old_marksheet_semesters.approved_at', now()->month);
         }
 
         $semesters = $query->orderBy('old_marksheet_semesters.approved_at', 'desc')->get();
@@ -9855,15 +9848,14 @@ class AdminController extends Controller
             });
         }
 
+        // Month filter removed — show all approved semesters by default.
+        // If a specific month is requested (e.g. from old UI), still honour it.
         if ($request->filled('month') && $request->month !== 'all') {
             $monthParts = explode('-', $request->month);
             if (count($monthParts) === 2) {
                 $query->whereYear('old_marksheet_semesters_22_26.approved_at', $monthParts[0])
                       ->whereMonth('old_marksheet_semesters_22_26.approved_at', $monthParts[1]);
             }
-        } elseif (!$request->filled('month') || $request->month === '') {
-            $query->whereYear('old_marksheet_semesters_22_26.approved_at', now()->year)
-                  ->whereMonth('old_marksheet_semesters_22_26.approved_at', now()->month);
         }
 
         $semesters = $query->orderBy('old_marksheet_semesters_22_26.approved_at', 'desc')->get();

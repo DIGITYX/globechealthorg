@@ -9449,7 +9449,7 @@ class AdminController extends Controller
         // pull that year's marksheet submit rows for this student and total the
         // full marks / obtained marks, so e.g. a 2nd-year marksheet also shows
         // Always show 3 year columns for old student marksheet: First Year, Second Year, Third Year.
-        // Years without data will show blank cells.
+        // Only populate data for years up to the year currently being viewed.
         $yearTerms = ['1st Year', '2nd Year', '3rd Year'];
         // Make sure the current semester's year is always present
         if (!in_array($syllabusYear, $yearTerms, true)) {
@@ -9458,12 +9458,24 @@ class AdminController extends Controller
                 return (int) preg_replace('/\D/', '', (string) $a) <=> (int) preg_replace('/\D/', '', (string) $b);
             });
         }
+        // Determine current year number to limit data display
+        $currentYearNum = (int) preg_replace('/\D/', '', (string) $syllabusYear);
 
         // Label ordinals for display (blade renders as "First<br>Year", "Second<br>Year"…)
         $labelOrdinals = [1 => 'First', 2 => 'Second', 3 => 'Third', 4 => 'Fourth', 5 => 'Fifth', 6 => 'Sixth'];
         $yearData = [];
         foreach ($yearTerms as $term) {
             $num = (int) preg_replace('/\D/', '', (string) $term);
+            // Skip years beyond the current year being viewed
+            if ($currentYearNum > 0 && $num > $currentYearNum) {
+                $yearData[] = [
+                    'label'    => $labelOrdinals[$num] ?? ucfirst(trim((string) $term)),
+                    'term'     => $term,
+                    'full'     => null,
+                    'obtained' => null,
+                ];
+                continue;
+            }
             $yearRows = OldMarksheetSubmit::where('enrollment_no', $semSem->enrollment_no)
                 ->where('syllabus_year', $term)
                 ->get();

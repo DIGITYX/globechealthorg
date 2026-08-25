@@ -8517,18 +8517,23 @@ class AdminController extends Controller
             ? $legacyCertNo
             : ($serialNo ? 'CERT/' . date('Y') . '/' . $serialNo : '');
 
-        // ── Issue date: student's batch start month + admission year ──
-        // e.g. old_months='January', old_session=2025 → issue date = January 2025
+        // ── Issue date ──
+        // Priority: (1) real date_of_issue recorded on the marksheet,
+        // (2) earliest date_of_issue/approved_at from semester statuses,
+        // (3) last resort: batch start month + admission year (month-level only).
         $issueDate = null;
-        $batchMonth = $student->old_months ?? null;
-        $admissionYear = $student->year ?? $student->old_session ?? null;
-        if ($batchMonth && $admissionYear) {
+        $marksheetDoi = $marksheets
+            ->map(fn ($m) => trim((string) $m->getRawOriginal('date_of_issue')))
+            ->first(fn ($v) => $v !== '');
+        if ($marksheetDoi) {
             try {
-                $issueDate = \Carbon\Carbon::parse(trim($batchMonth . ' ' . $admissionYear));
+                $issueDate = \Carbon\Carbon::createFromFormat('d-m-Y', $marksheetDoi);
             } catch (\Throwable $e) {
-                $issueDate = null;
+                try { $issueDate = \Carbon\Carbon::parse($marksheetDoi); } catch (\Throwable $e2) {}
             }
         }
+        $batchMonth = $student->old_months ?? null;
+        $admissionYear = $student->year ?: ($student->old_session ?? null);
         // Fallback: earliest date_of_issue from approved semesters
         if (!$issueDate) {
             $semStatuses = $student->semesterStatuses226;
@@ -8540,6 +8545,14 @@ class AdminController extends Controller
         if (!$issueDate && isset($dates)) {
             if ($dates && $dates->approved_at) {
                 try { $issueDate = \Carbon\Carbon::parse($dates->approved_at); } catch (\Throwable $e) {}
+            }
+        }
+        // Last resort: batch month + admission year (e.g. "January 2026")
+        if (!$issueDate && $batchMonth && $admissionYear) {
+            try {
+                $issueDate = \Carbon\Carbon::parse(trim($batchMonth . ' ' . $admissionYear));
+            } catch (\Throwable $e) {
+                $issueDate = null;
             }
         }
 
@@ -8600,7 +8613,7 @@ class AdminController extends Controller
             'applicant_last_name'     => $lastName,
             'applicant_father_name'   => $student->old_fathername ?? '',
             'applicant_course'        => $student->old_course ?? '',
-            'applicant_enrollment_no' => $student->enrollment_no ?? '',
+            'applicant_enrollment_no' => preg_replace('/-\d+$/', '', $student->enrollment_no ?? ''),
             'institute_name'          => $institute?->institute_name ?: ($student->old_centre ?? ''),
         ];
 
@@ -10180,6 +10193,32 @@ class AdminController extends Controller
             ];
         }
 
+        // Fixed six Sem/Year summary columns — always rendered in the footer
+        // table (First…Sixth); slots without data stay empty.
+        $ordinalLabels = [
+            1 => 'First Sem/Year',
+            2 => 'Second Sem/Year',
+            3 => 'Third Sem/Year',
+            4 => 'Fourth Sem/Year',
+            5 => 'Fifth Sem',
+            6 => 'Sixth Sem',
+        ];
+        $yearDataByNum = [];
+        foreach ($yearData as $yd) {
+            $num = (int) preg_replace('/\D/', '', (string) ($yd['term'] ?? ''));
+            if ($num >= 1 && $num <= 6) {
+                $yearDataByNum[$num] = $yd;
+            }
+        }
+        $yearColumns = [];
+        foreach ($ordinalLabels as $num => $label) {
+            $yearColumns[] = [
+                'label'    => $label,
+                'full'     => $yearDataByNum[$num]['full'] ?? null,
+                'obtained' => $yearDataByNum[$num]['obtained'] ?? null,
+            ];
+        }
+
         // Grand totals across every term that has data.
         $totalFull = 0;
         $totalObtained = 0;
@@ -10256,7 +10295,7 @@ class AdminController extends Controller
             'marks', 'semSem', 'sign', 'syllabusYear', 'instituteName', 'student',
             'serialNo', 'barcodeNo', 'barcodeImg', 'subjectCodes',
             'examHeld', 'year', 'issueDate', 'courseDuration',
-            'yearData', 'totalFull', 'totalObtained', 'percentage', 'result',
+            'yearData', 'yearColumns', 'totalFull', 'totalObtained', 'percentage', 'result',
             'division', 'qualitativeValue', 'overallGrade', 'overallGradePoint',
             'studentName', 'fatherName', 'courseName',
         ));

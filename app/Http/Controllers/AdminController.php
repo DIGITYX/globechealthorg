@@ -4123,11 +4123,23 @@ class AdminController extends Controller
             }
         }
 
-        // ── Year summary (one column per clg_marksheet row = per course year) ──
-        $ordinals = [1 => 'First', 2 => 'Second', 3 => 'Third', 4 => 'Fourth', 5 => 'Fifth', 6 => 'Sixth'];
-        $yearData = [];
-        foreach ($marksheets as $ms) {
-            $yearDetails = $details->where('marksheet_id', $ms->marksheet_id);
+        // ── Year summary: always show 3 year columns (First, Second, Third). ──
+        // Query ALL marksheets for this student (not just the selected one)
+        // so every year's marks are available for the summary.
+        $labelOrdinals = [1 => 'First', 2 => 'Second', 3 => 'Third', 4 => 'Fourth', 5 => 'Fifth', 6 => 'Sixth'];
+        $termOrdinals = [1 => '1st', 2 => '2nd', 3 => '3rd'];
+        $allMarksheets = \DB::table('clg_marksheet')
+            ->where('enrolmentno', $enrolmentno)
+            ->where('marksheet_deleted', 0)
+            ->get();
+        $allMarksheetIds = $allMarksheets->pluck('marksheet_id');
+        $allDetails = \DB::table('clg_marksheet_detail')
+            ->whereIn('marksheet_id', $allMarksheetIds)
+            ->where('marksheet_detail_deleted', 0)
+            ->get();
+        $yearDataByNum = [];
+        foreach ($allMarksheets as $ms) {
+            $yearDetails = $allDetails->where('marksheet_id', $ms->marksheet_id);
             $full = 0;
             $obtained = 0;
             foreach ($yearDetails as $m) {
@@ -4138,12 +4150,28 @@ class AdminController extends Controller
             if (preg_match('/(\d+)/', (string) $ms->course_years, $m)) {
                 $num = (int) $m[1];
             }
-            $yearData[] = [
-                'label'    => $num > 0 ? ($ordinals[$num] ?? 'Year ' . $num) : trim((string) $ms->course_years),
-                'term'     => $ms->course_years,
-                'full'     => $full > 0 ? $full : null,
-                'obtained' => $obtained > 0 ? $obtained : null,
-            ];
+            if ($num >= 1 && $num <= 6) {
+                $yearDataByNum[$num] = [
+                    'label'    => $labelOrdinals[$num] ?? 'Year ' . $num,
+                    'term'     => $ms->course_years,
+                    'full'     => $full > 0 ? $full : null,
+                    'obtained' => $obtained > 0 ? $obtained : null,
+                ];
+            }
+        }
+        // Always show 3 year columns even if no marksheet data exists
+        $yearData = [];
+        for ($i = 1; $i <= 3; $i++) {
+            if (isset($yearDataByNum[$i])) {
+                $yearData[] = $yearDataByNum[$i];
+            } else {
+                $yearData[] = [
+                    'label'    => $labelOrdinals[$i],
+                    'term'     => ($termOrdinals[$i] ?? $i . 'th') . ' Year',
+                    'full'     => null,
+                    'obtained' => null,
+                ];
+            }
         }
 
         $totalFull = 0;

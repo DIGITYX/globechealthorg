@@ -118,7 +118,7 @@
             ? asset('storage/old_student_new/' . $profileImg)
             : 'https://placehold.co/112x132/ffffff/999999?text=Photo';
     @endphp
-    <img src="{{ $photoUrl }}" alt="Student Photo" onerror="this.onerror=null;if(this.src.indexOf('old_student_new')===-1){this.src='{{ $photoFallbackUrl }}'}else{this.style.display='none';this.insertAdjacentHTML('afterend','<i class=\"bi bi-person-circle text-secondary\" style=\"font-size:3rem;\"></i>')}">
+    <img src="{{ $photoUrl }}" alt="Student Photo" onerror="this.onerror=null;if(this.src.indexOf('old_student_new')===-1){this.src='{{ $photoFallbackUrl }}'}else{this.style.display='none';this.insertAdjacentHTML('afterend','<i class=&quot;bi bi-person-circle text-secondary&quot; style=&quot;font-size:3rem;&quot;></i>')}">
   </div>
 
   <!-- curved heading -->

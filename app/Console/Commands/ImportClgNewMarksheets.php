@@ -57,9 +57,6 @@ class ImportClgNewMarksheets extends Command
         $studentCache = [];
 
         foreach (self::YEARS as $suffix => $yearLabel) {
-            // Track duplicate enrollments WITHIN each year only
-            // (resets per year so the same student in multiple years isn't treated as duplicate)
-            $seenEnrollments = [];
             $dataFile = base_path("clg_new_marksheet_data_{$suffix}.sql");
             $detailFile = base_path("clg_new_marksheet_detail_{$suffix}.sql");
 
@@ -88,18 +85,7 @@ class ImportClgNewMarksheets extends Command
             $enrollments = array_unique($enrollments);
 
             foreach ($enrollments as $enrollment) {
-                // Handle duplicate enrollment numbers by appending -2 suffix
-                // (same logic as Import226Admissions)
-                $originalEnrollment = $enrollment;
-                if (isset($seenEnrollments[$enrollment])) {
-                    $seenEnrollments[$enrollment]++;
-                    $enrollment = $enrollment . '-' . $seenEnrollments[$enrollment];
-                    $this->line("  ⚠  Duplicate enrollment {$originalEnrollment} → using {$enrollment}");
-                } else {
-                    $seenEnrollments[$enrollment] = 1;
-                }
-
-                $header = $dataByEnr[$originalEnrollment] ?? [];
+                $header = $dataByEnr[$enrollment] ?? [];
                 $student = $this->studentInfo($enrollment, $studentCache, $headerMap);
 
                 // ── Semester record (approved) ──
@@ -154,6 +140,69 @@ class ImportClgNewMarksheets extends Command
                         'updated_at' => now(),
                     ];
                     $submits++;
+                }
+
+                // ── Copy semester + submit rows for duplicate enrollments ──
+                // If another student in oldstudents_fromnew_institute_22_26 has
+                // the same base enrollment (e.g. G221000188-2), copy the data.
+                $dupes = $this->findDuplicateEnrollments($enrollment);
+                foreach ($dupes as $dupeEnrollment) {
+                    $dupeStudent = $this->studentInfo($dupeEnrollment, $studentCache, $headerMap);
+
+                    // Copy semester row
+                    $semBatches[] = [
+                        'enrollment_no' => $dupeEnrollment,
+                        'syllabus_year' => $yearLabel,
+                        'semester_label' => $this->cleanStr($header['term'] ?? '') !== ''
+                            ? $this->cleanStr($header['term'])
+                            : $yearLabel,
+                        'marksheet_status' => 'approved',
+                        'approved_at' => now(),
+                        'exam_held_date' => $this->cleanStr($header['marksheet_date'] ?? ''),
+                        'date_of_issue' => $this->cleanDate($header['marksheet_date'] ?? ''),
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ];
+                    $semesters++;
+
+                    // Copy submit rows
+                    foreach ($detailRows as $r) {
+                        $e = trim((string) ($r['enrollment_number'] ?? ''));
+                        if ($e !== $enrollment) {
+                            continue;
+                        }
+                        $subject = trim((string) ($r['subject'] ?? ''));
+                        if ($subject === '') {
+                            continue;
+                        }
+                        $subBatches[] = [
+                            'enrollment_no' => $dupeEnrollment,
+                            'student_name' => $dupeStudent['name'],
+                            'father_name' => $dupeStudent['father'],
+                            'course_name' => $dupeStudent['course'],
+                            'syllabus_year' => $yearLabel,
+                            'subject_name' => $subject,
+                            'theory_max_marks' => $this->nullInt($r['theory_maximum_marks'] ?? null),
+                            'practical_max_marks' => $this->nullInt($r['practical_maximum_marks'] ?? null),
+                            'theory_marks' => $this->nullInt($r['theory_marks'] ?? null),
+                            'practical_marks' => $this->nullInt($r['practical_marks'] ?? null),
+                            'total_marks' => $this->nullInt($r['total_marks'] ?? null),
+                            'result' => $this->cleanStr($r['result'] ?? ''),
+                            'grade' => $this->cleanStr($r['grade'] ?? ''),
+                            'grade_point' => $this->cleanStr($r['grade_point'] ?? ''),
+                            'subject_code' => $this->cleanStr($r['subject_code'] ?? ''),
+                            'date_of_issue' => $this->cleanDate($r['marksheet_date'] ?? ''),
+                            'main_dateofissue' => $this->cleanDate($r['marksheet_date'] ?? ''),
+                            'exam_held_date' => $this->cleanDate($r['exam_date'] ?? ''),
+                            'main_examheld' => $this->cleanDate($r['exam_date'] ?? ''),
+                            'serial_no' => $this->cleanStr($header['serial_no'] ?? ''),
+                            'bar_code' => $this->cleanStr($header['barcode_serial_no'] ?? ''),
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ];
+                        $submits++;
+                    }
+                    $this->line("  ⚠  Copied {$yearLabel} for duplicate: {$dupeEnrollment} — {$dupeStudent['name']}");
                 }
             }
 
@@ -248,6 +297,27 @@ class ImportClgNewMarksheets extends Command
             'course' => $this->cleanStr($h['course_name'] ?? ''),
         ];
         return $cache[$enrollment];
+    }
+
+    /**
+     * Find other students in oldstudents_fromnew_institute_22_26 that share
+     * the same base enrollment (e.g. G221000188 → G221000188-2).
+     * Returns the duplicate enrollment numbers (excluding the original).
+     */
+    private function findDuplicateEnrollments(string $enrollment): array
+    {
+        $baseEnrollment = preg_replace('/-\d+$/', '', $enrollment);
+
+        // If this enrollment already has a suffix, we're the duplicate — skip
+        if ($baseEnrollment !== $enrollment) {
+            return [];
+        }
+
+        $dupes = OldStudentfromInstituteNew226::where('enrollment_no', 'LIKE', $baseEnrollment . '-%')
+            ->pluck('enrollment_no')
+            ->toArray();
+
+        return array_values(array_filter($dupes, fn($e) => $e !== $enrollment));
     }
 
     /**

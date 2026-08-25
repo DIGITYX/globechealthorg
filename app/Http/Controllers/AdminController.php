@@ -4124,8 +4124,8 @@ class AdminController extends Controller
         }
 
         // ── Year summary: always show 3 year columns (First, Second, Third). ──
-        // Query ALL marksheets for this student (not just the selected one)
-        // so every year's marks are available for the summary.
+        // Query ALL marksheets for this student so every year's marks are available,
+        // but only show data up to the year currently being viewed.
         $labelOrdinals = [1 => 'First', 2 => 'Second', 3 => 'Third', 4 => 'Fourth', 5 => 'Fifth', 6 => 'Sixth'];
         $termOrdinals = [1 => '1st', 2 => '2nd', 3 => '3rd'];
         $allMarksheets = \DB::table('clg_marksheet')
@@ -4137,20 +4137,28 @@ class AdminController extends Controller
             ->whereIn('marksheet_id', $allMarksheetIds)
             ->where('marksheet_detail_deleted', 0)
             ->get();
+        // Determine current year number from the selected marksheet
+        $currentYearNum = 0;
+        if ($first && !empty($first->course_years)) {
+            if (preg_match('/(\d+)/', (string) $first->course_years, $cm)) {
+                $currentYearNum = (int) $cm[1];
+            }
+        }
         $yearDataByNum = [];
         foreach ($allMarksheets as $ms) {
-            $yearDetails = $allDetails->where('marksheet_id', $ms->marksheet_id);
-            $full = 0;
-            $obtained = 0;
-            foreach ($yearDetails as $m) {
-                $full += (int) ($m->maximum_marks ?? 0);
-                $obtained += (int) ($m->total_marks ?? 0);
-            }
             $num = 0;
             if (preg_match('/(\d+)/', (string) $ms->course_years, $m)) {
                 $num = (int) $m[1];
             }
-            if ($num >= 1 && $num <= 6) {
+            // Only include years up to the current year being viewed
+            if ($num > 0 && $num <= $currentYearNum && $num <= 6) {
+                $yearDetails = $allDetails->where('marksheet_id', $ms->marksheet_id);
+                $full = 0;
+                $obtained = 0;
+                foreach ($yearDetails as $m) {
+                    $full += (int) ($m->maximum_marks ?? 0);
+                    $obtained += (int) ($m->total_marks ?? 0);
+                }
                 $yearDataByNum[$num] = [
                     'label'    => $labelOrdinals[$num] ?? 'Year ' . $num,
                     'term'     => $ms->course_years,
@@ -4159,7 +4167,7 @@ class AdminController extends Controller
                 ];
             }
         }
-        // Always show 3 year columns even if no marksheet data exists
+        // Always show all 3 year columns; years beyond current show blank
         $yearData = [];
         for ($i = 1; $i <= 3; $i++) {
             if (isset($yearDataByNum[$i])) {

@@ -287,9 +287,20 @@
     $studentPhotoBase64 = null;
     // Fallback public URL (works when the web server serves /storage but PHP
     // cannot read the file directly, e.g. permission differences on production).
-    $studentPhotoUrl = (!empty($student) && !empty($student->old_profile_img))
-        ? asset('storage/' . ltrim((string) $student->old_profile_img, '/'))
-        : null;
+    // Same convention as the admission list (oldStuFileUrl): files with a
+    // "studentdetails/" prefix live directly under /storage; legacy bare filenames
+    // live under /storage/old_student (with /storage/old_student_new as a fallback).
+    $studentPhotoUrl = null;
+    $studentPhotoUrlAlt = null;
+    if (!empty($student) && !empty($student->old_profile_img)) {
+        $pf = ltrim((string) $student->old_profile_img, '/');
+        if (strpos($pf, 'studentdetails/') === 0) {
+            $studentPhotoUrl = asset('storage/' . $pf);
+        } else {
+            $studentPhotoUrl = asset('storage/old_student/' . $pf);
+            $studentPhotoUrlAlt = asset('storage/old_student_new/' . $pf);
+        }
+    }
     if (!empty($student) && !empty($student->old_profile_img)) {
         $photoFile = ltrim((string) $student->old_profile_img, '/');
         $photoCandidates = [
@@ -371,7 +382,8 @@
                     <img src="{{ $studentPhotoBase64 }}" alt="Student Photo" class="student-photo">
                 @elseif($studentPhotoUrl)
                     <img src="{{ $studentPhotoUrl }}" alt="Student Photo" class="student-photo"
-                         onerror="this.outerHTML='<div class=\"student-photo\" style=\"display:flex;align-items:center;justify-content:center;color:#9a2d2d;font-size:11px;\">NO PHOTO</div>'">
+                         data-alt="{{ $studentPhotoUrlAlt }}"
+                         onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt='';}else{this.outerHTML='<div class=&quot;student-photo&quot; style=&quot;display:flex;align-items:center;justify-content:center;color:#9a2d2d;font-size:11px;&quot;>NO PHOTO</div>';}">
                 @else
                     <div class="student-photo" style="display:flex;align-items:center;justify-content:center;color:#9a2d2d;font-size:11px;">NO PHOTO</div>
                 @endif

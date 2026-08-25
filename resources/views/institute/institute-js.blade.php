@@ -362,22 +362,6 @@
             });
         }
 
-        $(document).on('change', '#inst-old-approved-filter-dept', function() {
-            populateInstOldFilterCourse('#inst-old-approved-filter-dept', '#inst-old-approved-filter-course');
-            populateInstOldFilterSession('#inst-old-approved-filter-dept', '#inst-old-approved-filter-course', '#inst-old-approved-filter-session');
-            filterInstituteOldAppStudents('approved');
-        });
-        $(document).on('change', '#inst-old-approved-filter-course', function() {
-            populateInstOldFilterSession('#inst-old-approved-filter-dept', '#inst-old-approved-filter-course', '#inst-old-approved-filter-session');
-            filterInstituteOldAppStudents('approved');
-        });
-        $(document).on('change', '#inst-old-approved-filter-session', function() {
-            filterInstituteOldAppStudents('approved');
-        });
-        $(document).on('change', '#inst-old-approved-filter-legacy', function() {
-            filterInstituteOldAppStudents('approved');
-        });
-
         $(document).on('change', '#inst-old-rejected-filter-dept', function() {
             populateInstOldFilterCourse('#inst-old-rejected-filter-dept', '#inst-old-rejected-filter-course');
             populateInstOldFilterSession('#inst-old-rejected-filter-dept', '#inst-old-rejected-filter-course', '#inst-old-rejected-filter-session');

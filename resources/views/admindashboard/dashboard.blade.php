@@ -2658,13 +2658,6 @@
                                             </div>
                                             <div class="row mb-3">
                                                 <div class="col-md-3">
-                                                    <label class="form-label fze main-font text-capitalize">filter by month</label>
-                                                    <select class="form-select shadow-none fze main-font" id="old-stu-marksheet-approved-month-filter">
-                                                        <option value="">-- Current Month --</option>
-                                                        <option value="all">-- All Months --</option>
-                                                    </select>
-                                                </div>
-                                                <div class="col-md-3">
                                                     <label class="form-label fze main-font text-capitalize">filter by institute</label>
                                                     <select class="form-select shadow-none fze main-font" id="old-stu-marksheet-approved-institute-filter">
                                                         <option value="">-- All Institutes --</option>
@@ -2672,10 +2665,6 @@
                                                             <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
                                                         @endforeach
                                                     </select>
-                                                </div>
-                                                <div class="col-md-4">
-                                                    <label class="form-label fze main-font text-capitalize">search by enrollment/name</label>
-                                                    <input type="text" class="form-control shadow-none fze main-font" id="old-stu-marksheet-approved-search-input" placeholder="Enter enrollment no or name...">
                                                 </div>
                                             </div>
                                             <div class="table-responsive">
@@ -2757,13 +2746,6 @@
                                             </div>
                                             <div class="row mb-3">
                                                 <div class="col-md-3">
-                                                    <label class="form-label fze main-font text-capitalize">filter by month</label>
-                                                    <select class="form-select shadow-none fze main-font" id="stu226-marksheet-approved-month-filter">
-                                                        <option value="">-- Current Month --</option>
-                                                        <option value="all">-- All Months --</option>
-                                                    </select>
-                                                </div>
-                                                <div class="col-md-3">
                                                     <label class="form-label fze main-font text-capitalize">filter by institute</label>
                                                     <select class="form-select shadow-none fze main-font" id="stu226-marksheet-approved-institute-filter">
                                                         <option value="">-- All Institutes --</option>
@@ -2771,10 +2753,6 @@
                                                             <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
                                                         @endforeach
                                                     </select>
-                                                </div>
-                                                <div class="col-md-4">
-                                                    <label class="form-label fze main-font text-capitalize">search by enrollment/name</label>
-                                                    <input type="text" class="form-control shadow-none fze main-font" id="stu226-marksheet-approved-search-input" placeholder="Enter enrollment no or name...">
                                                 </div>
                                             </div>
                                             <div class="table-responsive">

@@ -15893,17 +15893,14 @@ function dsFormatDisplay(dateStr) {
     }
 
     // Load old marksheet approved table
-    function loadOldMarksheetApprovedTable() {
-        const institute = $('#old-stu-marksheet-approved-institute-filter').val();
-        const search = $('#old-stu-marksheet-approved-search-input').val();
-        const month = $('#old-stu-marksheet-approved-month-filter').val();
+    function loadOldMarksheetApprovedTable() {        const institute = $('#old-stu-marksheet-approved-institute-filter').val();
 
         showMarksheetTableLoading('#old-stu-marksheet-approved-tbody', '#old-stu-marksheet-approved-empty', 6);
 
         $.ajax({
             url: '{{ route("admin-old-marksheet-approved") }}',
             type: 'GET',
-            data: { institute: institute, search: search, month: month, _t: Date.now() },
+            data: { institute: institute, _t: Date.now() },
             success: function(response) {
                 if (response.status === 200 && response.students && response.students.length > 0) {
                     let html = '';
@@ -15946,21 +15943,6 @@ function dsFormatDisplay(dateStr) {
         });
     }
 
-    // Load old marksheet approved months
-    function loadOldMarksheetApprovedMonths() {
-        $.get('{{ route("admin-old-marksheet-approved-months") }}', function(resp) {
-            if (resp.status === 200 && resp.months) {
-                const $sel = $('#old-stu-marksheet-approved-month-filter');
-                const currentVal = $sel.val();
-                $sel.find('option[value!=""][value!="all"]').remove();
-                resp.months.forEach(function(m) {
-                    $sel.append('<option value="' + m.value + '">' + m.label + '</option>');
-                });
-                $sel.val(currentVal);
-            }
-        });
-    }
-
     // Nav click: old marks entry (refresh server-rendered list)
     $(document).on('click', '.nav-admin-old-marksentry', function() {
         loadAdminOldMarksEntryTable();
@@ -15987,7 +15969,6 @@ function dsFormatDisplay(dateStr) {
 
     // Nav click: old marksheet approved
     $(document).on('click', '.nav-old-student-marksheet-approved', function() {
-        loadOldMarksheetApprovedMonths();
         loadOldMarksheetApprovedTable();
     });
 
@@ -15997,7 +15978,7 @@ function dsFormatDisplay(dateStr) {
     });
 
     // Filter handlers for old marksheet approved
-    $(document).on('change keyup', '#old-stu-marksheet-approved-institute-filter, #old-stu-marksheet-approved-search-input, #old-stu-marksheet-approved-month-filter', function() {
+    $(document).on('change keyup', '#old-stu-marksheet-approved-institute-filter', function() {
         loadOldMarksheetApprovedTable();
     });
 
@@ -16136,17 +16117,14 @@ function dsFormatDisplay(dateStr) {
     }
 
     // Load 22-26 marksheet approved table
-    function load226MarksheetApprovedTable() {
-        const institute = $('#stu226-marksheet-approved-institute-filter').val();
-        const search = $('#stu226-marksheet-approved-search-input').val();
-        const month = $('#stu226-marksheet-approved-month-filter').val();
+    function load226MarksheetApprovedTable() {        const institute = $('#stu226-marksheet-approved-institute-filter').val();
 
         showMarksheetTableLoading('#stu226-marksheet-approved-tbody', '#stu226-marksheet-approved-empty', 6);
 
         $.ajax({
             url: '{{ route("admin-226-marksheet-approved") }}',
             type: 'GET',
-            data: { institute: institute, search: search, month: month, _t: Date.now() },
+            data: { institute: institute, _t: Date.now() },
             success: function(response) {
                 if (response.status === 200 && response.students && response.students.length > 0) {
                     let html = '';
@@ -16189,21 +16167,6 @@ function dsFormatDisplay(dateStr) {
         });
     }
 
-    // Load 22-26 marksheet approved months
-    function load226MarksheetApprovedMonths() {
-        $.get('{{ route("admin-226-marksheet-approved-months") }}', function(resp) {
-            if (resp.status === 200 && resp.months) {
-                const $sel = $('#stu226-marksheet-approved-month-filter');
-                const currentVal = $sel.val();
-                $sel.find('option[value!=""][value!="all"]').remove();
-                resp.months.forEach(function(m) {
-                    $sel.append('<option value="' + m.value + '">' + m.label + '</option>');
-                });
-                $sel.val(currentVal);
-            }
-        });
-    }
-
     // Nav click: 22-26 marksheet pending
     // Nav click: 22-26 marks entry (refresh server-rendered list)
     $(document).on('click', '.nav-admin-226-marksentry', function() {
@@ -16216,7 +16179,6 @@ function dsFormatDisplay(dateStr) {
 
     // Nav click: 22-26 marksheet approved
     $(document).on('click', '.nav-student-226-marksheet-approved', function() {
-        load226MarksheetApprovedMonths();
         load226MarksheetApprovedTable();
     });
 
@@ -16226,7 +16188,7 @@ function dsFormatDisplay(dateStr) {
     });
 
     // Filter handlers for 22-26 marksheet approved
-    $(document).on('change keyup', '#stu226-marksheet-approved-institute-filter, #stu226-marksheet-approved-search-input, #stu226-marksheet-approved-month-filter', function() {
+    $(document).on('change keyup', '#stu226-marksheet-approved-institute-filter', function() {
         load226MarksheetApprovedTable();
     });
 

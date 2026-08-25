@@ -34,19 +34,52 @@ class StudentSupportController extends Controller
         $enrollment = session('student_enrollment');
         $studentType = session('student_type');
 
-        // Find student
+        // Find student by type
         $student = null;
-        if ($studentType === 'admin') {
-            $student = StudentPersonalDetails::where('applicant_enrollment_no', $enrollment)->first();
-        } elseif ($studentType === 'institute') {
-            $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollment)->first();
-        } else {
-            $student = OnlineApplication::where('online_applicant_enrollment_no', $enrollment)->first();
+        switch ($studentType) {
+            case 'admin':
+                $student = StudentPersonalDetails::where('applicant_enrollment_no', $enrollment)->first();
+                break;
+            case 'institute':
+                $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollment)->first();
+                break;
+            case 'online':
+                $student = OnlineApplication::where('online_applicant_enrollment_no', $enrollment)->first();
+                break;
+            case 'old_institute':
+                $student = \App\Models\OldStudentfromInstituteNew::where('enrollment_no', $enrollment)->first();
+                break;
+            case 'old_admin':
+                $student = \App\Models\OldStudentfromNew::where('enrollment_no', $enrollment)->first();
+                break;
+            case '226_institute':
+                $student = \App\Models\OldStudentfromInstituteNew226::where('enrollment_no', $enrollment)->first();
+                break;
+            case '226_admin':
+                $student = \App\Models\OldStudentfromNew226::where('enrollment_no', $enrollment)->first();
+                break;
         }
 
         if (!$student) {
             session()->forget(['student_login', 'student_enrollment', 'student_type', 'student_name']);
             return redirect()->route('Studentlogin')->with('failed', 'Student record not found.');
+        }
+
+        // Normalize old/22-26 student data to match new student field names
+        // so the blade template works for all student types.
+        if (in_array($studentType, ['old_institute', 'old_admin', '226_institute', '226_admin'])) {
+            $nameParts = preg_split('/\s+/', trim((string) ($student->old_name ?? '')), 2);
+            $student->applicant_first_name = $nameParts[0] ?? '';
+            $student->applicant_last_name = $nameParts[1] ?? '';
+            $student->applicant_course = $student->old_course ?? '';
+            $student->applicant_institute = $student->old_centre ?? '';
+            $student->institute_name = $student->old_centre ?? '';
+            $student->applicant_profile = $student->old_profile_img ?? '';
+            $student->applicant_dob = $student->old_dob ?? '';
+            $student->applicant_mobile_no = $student->old_mobile_number ?? '';
+            $student->applicant_email_id = $student->old_email ?? '';
+            $student->applicant_enrollment_no = $student->enrollment_no ?? '';
+            $student->status = $student->status ?? 'approved';
         }
 
         // Check passout status
@@ -94,6 +127,26 @@ class StudentSupportController extends Controller
                 ->where('online_applicant_dob', $dob)
                 ->first();
         }
+        if (!$student) {
+            $student = \App\Models\OldStudentfromInstituteNew::where('enrollment_no', $enrollment)
+                ->where('old_dob', $dob)
+                ->first();
+        }
+        if (!$student) {
+            $student = \App\Models\OldStudentfromNew::where('enrollment_no', $enrollment)
+                ->where('old_dob', $dob)
+                ->first();
+        }
+        if (!$student) {
+            $student = \App\Models\OldStudentfromInstituteNew226::where('enrollment_no', $enrollment)
+                ->where('old_dob', $dob)
+                ->first();
+        }
+        if (!$student) {
+            $student = \App\Models\OldStudentfromNew226::where('enrollment_no', $enrollment)
+                ->where('old_dob', $dob)
+                ->first();
+        }
 
         if (!$student) {
             return back()->with('failed', 'No student found with the provided details.');
@@ -102,9 +155,9 @@ class StudentSupportController extends Controller
         $passout = \App\Models\PassoutStudent::where('enrollment_no', $enrollment)->first();
 
         return back()->with('verified', true)
-            ->with('student_name', ($student->applicant_first_name ?? $student->online_applicant_name ?? '') . ' ' . ($student->applicant_last_name ?? ''))
-            ->with('student_course', $student->applicant_course ?? $student->online_applicant_chcourse ?? '')
-            ->with('student_institute', $student->institute_name ?? 'Online')
+            ->with('student_name', trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? '')) ?: ($student->old_name ?? ''))
+            ->with('student_course', $student->applicant_course ?? $student->old_course ?? '')
+            ->with('student_institute', $student->institute_name ?? $student->old_centre ?? 'Online')
             ->with('student_status', $student->status ?? 'pending')
             ->with('passout_status', $passout ? $passout->status : 'not_applied')
             ->with('enrollment_no', $enrollment);

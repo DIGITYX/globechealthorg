@@ -4123,11 +4123,23 @@ class AdminController extends Controller
             }
         }
 
-        // ── Year summary (one column per clg_marksheet row = per course year) ──
-        $ordinals = [1 => 'First', 2 => 'Second', 3 => 'Third', 4 => 'Fourth', 5 => 'Fifth', 6 => 'Sixth'];
-        $yearData = [];
-        foreach ($marksheets as $ms) {
-            $yearDetails = $details->where('marksheet_id', $ms->marksheet_id);
+        // ── Year summary: always show 3 year columns (First, Second, Third). ──
+        // Query ALL marksheets for this student (not just the selected one)
+        // so every year's marks are available for the summary.
+        $labelOrdinals = [1 => 'First', 2 => 'Second', 3 => 'Third', 4 => 'Fourth', 5 => 'Fifth', 6 => 'Sixth'];
+        $termOrdinals = [1 => '1st', 2 => '2nd', 3 => '3rd'];
+        $allMarksheets = \DB::table('clg_marksheet')
+            ->where('enrolmentno', $enrolmentno)
+            ->where('marksheet_deleted', 0)
+            ->get();
+        $allMarksheetIds = $allMarksheets->pluck('marksheet_id');
+        $allDetails = \DB::table('clg_marksheet_detail')
+            ->whereIn('marksheet_id', $allMarksheetIds)
+            ->where('marksheet_detail_deleted', 0)
+            ->get();
+        $yearDataByNum = [];
+        foreach ($allMarksheets as $ms) {
+            $yearDetails = $allDetails->where('marksheet_id', $ms->marksheet_id);
             $full = 0;
             $obtained = 0;
             foreach ($yearDetails as $m) {
@@ -4138,12 +4150,28 @@ class AdminController extends Controller
             if (preg_match('/(\d+)/', (string) $ms->course_years, $m)) {
                 $num = (int) $m[1];
             }
-            $yearData[] = [
-                'label'    => $num > 0 ? ($ordinals[$num] ?? 'Year ' . $num) : trim((string) $ms->course_years),
-                'term'     => $ms->course_years,
-                'full'     => $full > 0 ? $full : null,
-                'obtained' => $obtained > 0 ? $obtained : null,
-            ];
+            if ($num >= 1 && $num <= 6) {
+                $yearDataByNum[$num] = [
+                    'label'    => $labelOrdinals[$num] ?? 'Year ' . $num,
+                    'term'     => $ms->course_years,
+                    'full'     => $full > 0 ? $full : null,
+                    'obtained' => $obtained > 0 ? $obtained : null,
+                ];
+            }
+        }
+        // Always show 3 year columns even if no marksheet data exists
+        $yearData = [];
+        for ($i = 1; $i <= 3; $i++) {
+            if (isset($yearDataByNum[$i])) {
+                $yearData[] = $yearDataByNum[$i];
+            } else {
+                $yearData[] = [
+                    'label'    => $labelOrdinals[$i],
+                    'term'     => ($termOrdinals[$i] ?? $i . 'th') . ' Year',
+                    'full'     => null,
+                    'obtained' => null,
+                ];
+            }
         }
 
         $totalFull = 0;
@@ -9412,51 +9440,22 @@ class AdminController extends Controller
         // (clg_subject_old.term: "1st Year", "2nd Year", ...). For each year we
         // pull that year's marksheet submit rows for this student and total the
         // full marks / obtained marks, so e.g. a 2nd-year marksheet also shows
-        // the 1st-year totals, and a 1-year course shows only one column.
-        $yearTerms = [];
-        if ($student && $student->old_course) {
-            $yearTerms = ClgSubjectOld::where('courseName', $student->old_course)
-                ->where('deleted', 0)
-                ->whereNotNull('term')
-                ->where('term', '!=', '')
-                ->distinct()
-                ->orderBy('term')
-                ->pluck('term')
-                ->values()
-                ->toArray();
-        }
-        if (empty($yearTerms)) {
-            $yearTerms = OldMarksheetSubmit::where('enrollment_no', $semSem->enrollment_no)
-                ->distinct()
-                ->orderBy('syllabus_year')
-                ->pluck('syllabus_year')
-                ->values()
-                ->toArray();
-        }
-        // Make sure the current semester's year is always present, then sort
-        // numerically so "10th Year" can never sort before "2nd Year".
+        // Always show 3 year columns for old student marksheet: First Year, Second Year, Third Year.
+        // Years without data will show blank cells.
+        $yearTerms = ['1st Year', '2nd Year', '3rd Year'];
+        // Make sure the current semester's year is always present
         if (!in_array($syllabusYear, $yearTerms, true)) {
             $yearTerms[] = $syllabusYear;
+            usort($yearTerms, function ($a, $b) {
+                return (int) preg_replace('/\D/', '', (string) $a) <=> (int) preg_replace('/\D/', '', (string) $b);
+            });
         }
-        usort($yearTerms, function ($a, $b) {
-            return (int) preg_replace('/\D/', '', (string) $a) <=> (int) preg_replace('/\D/', '', (string) $b);
-        });
 
-        // Stable year label + ordinal for sorting (1st Year -> First, ...).
-        $ordinals = [1 => 'First', 2 => 'Second', 3 => 'Third', 4 => 'Fourth', 5 => 'Fifth', 6 => 'Sixth'];
-        // Only show years UP TO the year currently being viewed: a 1st-year
-        // marksheet shows only Year 1, a 2nd-year marksheet shows Year 1 + Year 2.
-        $currentYearNum = (int) preg_replace('/\D/', '', (string) $syllabusYear);
-        if ($currentYearNum < 1) {
-            // Unparseable year -> fall back to showing every year.
-            $currentYearNum = PHP_INT_MAX;
-        }
+        // Label ordinals for display (blade renders as "First<br>Year", "Second<br>Year"…)
+        $labelOrdinals = [1 => 'First', 2 => 'Second', 3 => 'Third', 4 => 'Fourth', 5 => 'Fifth', 6 => 'Sixth'];
         $yearData = [];
         foreach ($yearTerms as $term) {
             $num = (int) preg_replace('/\D/', '', (string) $term);
-            if ($num > $currentYearNum) {
-                continue;
-            }
             $yearRows = OldMarksheetSubmit::where('enrollment_no', $semSem->enrollment_no)
                 ->where('syllabus_year', $term)
                 ->get();
@@ -9469,7 +9468,7 @@ class AdminController extends Controller
             $yearData[] = [
                 // label is the ordinal word only ("First", "Second", ...) — the
                 // blade renders it as "First<br>Year".
-                'label'    => ($ordinals[$num] ?? ucfirst(trim((string) $term))),
+                'label'    => ($labelOrdinals[$num] ?? ucfirst(trim((string) $term))),
                 'term'     => $term,
                 'full'     => $full > 0 ? $full : null,
                 'obtained' => $obtained > 0 ? $obtained : null,

@@ -329,19 +329,33 @@
 @php
 // ===== Student photo base64 (try every storage location legacy students use) =====
 $studentPhotoBase64 = null;
+// Fallback public URL (works when the web server serves /storage but PHP cannot
+// read the file directly, e.g. permission differences on production). Same
+// convention as the admission list (oldStuFileUrl): files with a "studentdetails/"
+// prefix live directly under /storage; legacy bare filenames live under
+// /storage/old_student (with /storage/old_student_new as a fallback).
+$studentPhotoUrl = null;
+$studentPhotoUrlAlt = null;
 if (!empty($student->old_profile_img)) {
-    $photoFile = $student->old_profile_img;
+    $photoFile = ltrim((string) $student->old_profile_img, '/');
+    if (strpos($photoFile, 'studentdetails/') === 0) {
+        $studentPhotoUrl = asset('storage/' . $photoFile);
+    } else {
+        $studentPhotoUrl = asset('storage/old_student/' . $photoFile);
+        $studentPhotoUrlAlt = asset('storage/old_student_new/' . $photoFile);
+    }
     $photoCandidates = [
         storage_path('app/public/' . $photoFile),
+        storage_path('app/public/studentdetails/' . $photoFile),
         storage_path('app/public/old_student/' . $photoFile),
         storage_path('app/public/old_student_new/' . $photoFile),
         public_path('storage/' . $photoFile),
     ];
     foreach ($photoCandidates as $photoPath) {
-        if (is_file($photoPath)) {
+        if (@is_file($photoPath) && @is_readable($photoPath)) {
             $ext = strtolower(pathinfo($photoPath, PATHINFO_EXTENSION));
             $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
-            $studentPhotoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($photoPath));
+            $studentPhotoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(@file_get_contents($photoPath));
             break;
         }
     }
@@ -423,6 +437,10 @@ $footerAddress = (($adminInfo ?? null) && $adminInfo->is_active && $adminInfo->a
         <div class="photo-circle">
             @if($studentPhotoBase64)
                 <img src="{{ $studentPhotoBase64 }}" alt="Student Photo">
+            @elseif($studentPhotoUrl)
+                <img src="{{ $studentPhotoUrl }}" alt="Student Photo"
+                     data-alt="{{ $studentPhotoUrlAlt }}"
+                     onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt='';}else{this.outerHTML='<div class=&quot;no-photo&quot;>NO PHOTO</div>';}">
             @else
                 <div class="no-photo">NO PHOTO</div>
             @endif

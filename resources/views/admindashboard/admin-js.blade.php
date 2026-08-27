@@ -6334,6 +6334,12 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     form.trigger('reset');
                     btn.prop('disabled', false).html('Submit');
 
+                    // Refresh the auto-generated institute code so the next
+                    // submission gets a new code instead of the stale one.
+                    if (response.next_institute_code) {
+                        $('#institute-code').val(response.next_institute_code);
+                    }
+
                     // Append new row to table without page reload
                     if (response.institute) {
                         let inst = response.institute;
@@ -6456,13 +6462,21 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $.get("{{ route('get-institute', '') }}/" + id, function(response) {
                 if (response.status === 200) {
                     let inst = response.institute;
+                    // For old (legacy) institutes, use the latest legacy affiliation
+                    // data instead of the original centre code / dates — same logic
+                    // as the View Institutes table.
+                    let legacy = inst.legacy_affiliation || null;
+                    let displayCode  = legacy ? (legacy.latest_center_code || inst.institute_code) : inst.institute_code;
+                    let displayStart = legacy ? (legacy.affiliation_date || inst.institute_date) : inst.institute_date;
+                    let displayExpiry = legacy ? (legacy.expiry_date || inst.institute_end_date) : inst.institute_end_date;
+
                     $('#edit-institute-id').val(inst.id);
                     $('#edit-institute-name').val(inst.institute_name);
-                    $('#edit-institute-code').val(inst.institute_code);
+                    $('#edit-institute-code').val(displayCode);
                     $('#edit-institute-email').val(inst.institute_email);
                     $('#edit-institute-phone').val(inst.institute_phone || '');
                     $('#edit-institute-address').val(inst.institute_address || '');
-                    var editDate = (inst.institute_date || '');
+                    var editDate = (displayStart || '');
                     if (editDate) {
                         var d = new Date(editDate);
                         if (!isNaN(d.getTime())) {
@@ -6536,9 +6550,10 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     calculateEndDate('edit-institute-date', 'edit-institute-years', 'edit-institute-end-date');
                     // Legacy/imported institutes may have no "years" set — show their
                     // existing end date so it stays visible and is preserved on update.
+                    // Use the legacy expiry when available (already resolved above).
                     // Parse the Y-m-d portion directly (timezone-safe, no day-off-by-one).
-                    if (!inst.institute_years && inst.institute_end_date) {
-                        var edStr = String(inst.institute_end_date).substring(0, 10).split('-');
+                    if (!inst.institute_years && displayExpiry) {
+                        var edStr = String(displayExpiry).substring(0, 10).split('-');
                         if (edStr.length === 3) {
                             $('#edit-institute-end-date').val(edStr[2] + '/' + edStr[1] + '/' + edStr[0]);
                         }

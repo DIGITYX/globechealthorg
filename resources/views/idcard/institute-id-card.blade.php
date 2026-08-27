@@ -200,6 +200,17 @@
   }
   .contact-td-icon{width:30px;padding-top:1px;}
   .contact-td-text{line-height:1.4;}
+  /* Keep the (dynamic) address inside a fixed footprint so the card design never
+     shifts, whatever the admin types: wrap words, break overly long tokens, and
+     cap at 3 lines. */
+  .contact-td-text .addr-text{
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+  }
 
   /* MIDDLE SECTION */
   .middle-section{
@@ -637,19 +648,26 @@ if (!empty($institute_logo)) {
 
     <!-- Contact Area -->
     <div class="contact-area">
-      <div class="top-ribbon-bar"><span class="top-ribbon-label">Skill CENTRE ID CARD</span></div>
+      <div class="top-ribbon-bar"><span class="top-ribbon-label">SKILL CENTRE ID CARD</span></div>
       <div class="contact-table">
         <table>
 @php
 $useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null;
-$instAddr = $useInfo && $useInfo->address ? str_replace(', ', ',<br>', $useInfo->address) : '248, Global Education House, 2nd Floor,<br>Sector-12, Dwarka, New Delhi - 110075, India';
+// Address always comes from Admin Info when one is saved (independent of the
+// is_active toggle), falling back to the default only when none is set. Raw
+// address only — it WRAPS naturally inside the fixed-width contact cell.
+// (Previously a <br> was forced after every comma, so a normal multi-comma
+// address exploded into many lines and broke the card layout.)
+$instAddr = (isset($adminInfo) && $adminInfo && !empty($adminInfo->address))
+    ? $adminInfo->address
+    : '248, Global Education House, 2nd Floor, Sector-12, Dwarka, New Delhi - 110075, India';
 $instWeb = $useInfo && $useInfo->website ? $useInfo->website : 'www.gahsc.org';
 $instEmail = $useInfo && $useInfo->email ? $useInfo->email : 'info@gahsc.org';
 $instPhone = $useInfo && $useInfo->phone ? $useInfo->phone : '+91 844 844 0444';
 @endphp
           <tr>
             <td class="contact-td-icon"><div class="icon-badge"><i class="fa-solid fa-location-dot"></i></div></td>
-            <td class="contact-td-text">{!! $instAddr !!}</td>
+            <td class="contact-td-text"><span class="addr-text">{{ $instAddr }}</span></td>
           </tr>
           <tr>
             <td class="contact-td-icon"><div class="icon-badge"><i class="fa-solid fa-globe"></i></div></td>
@@ -692,7 +710,7 @@ $instPhone = $useInfo && $useInfo->phone ? $useInfo->phone : '+91 844 844 0444';
     <!-- Details Column -->
     <div class="details-col">
       <div class="ribbon-banner-wrap">
-        <div class="ribbon-banner">Affiliated Centre</div>
+        <!-- <div class="ribbon-banner">Affiliated Centre</div> -->
       </div>
       <div class="centre-name">{{ $centre_name }}</div>
       <table class="details-table">

@@ -248,16 +248,24 @@
             white-space: nowrap;
         }
 
-        /* Sized so each half of the address (split by the explicit <br>) stays on a
-           single line — Montserrat is wider than the original Arial, so the first
-           half was wrapping "Road," onto a 3rd line. */
+        /* The (dynamic) head-office address wraps within the remaining footer width
+           and is clamped to 2 lines, so the card design stays fixed no matter how
+           long the admin's address is. */
         .footer-address {
             font-size: 10px;
             font-weight: 600;
             letter-spacing: -0.2px;
             color: rgba(55, 12, 12, 0.84);
             line-height: 1.25;
-            white-space: nowrap;
+            flex: 1;
+            min-width: 0;
+            white-space: normal;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
 
         /* ===== PRINT: locks to a portrait ID-1 card (54 x 85.6 mm) ===== */
@@ -411,9 +419,14 @@ if (!empty($director_signature)) {
 }
 
 // ===== Head office address (footer — matches the design) =====
-$footerAddress = (($adminInfo ?? null) && $adminInfo->is_active && $adminInfo->address)
-    ? str_replace(', ', ',<br>', $adminInfo->address)
-    : 'Ground Floor Right Side Blk, 4 Debinibas Road,<br>Dumdum, Motijheel, Kolkata-700074';
+// Address always comes from Admin Info when one is saved (independent of the
+// is_active toggle), falling back to the default only when none is set. Raw
+// address only — it WRAPS naturally inside the fixed footer (clamped to 2 lines
+// in CSS). Forcing a <br> after every comma exploded a normal multi-comma
+// address into many lines and broke the card layout.
+$footerAddress = (($adminInfo ?? null) && !empty($adminInfo->address))
+    ? $adminInfo->address
+    : 'Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074';
 @endphp
 
 <div class="print-page">
@@ -512,7 +525,7 @@ $footerAddress = (($adminInfo ?? null) && $adminInfo->is_active && $adminInfo->a
     <!-- FOOTER: Head Office Address at bottom -->
     <div class="footer">
         <span class="footer-label">Head Office Address :</span>
-        <span class="footer-address">{!! $footerAddress !!}</span>
+        <span class="footer-address">{{ $footerAddress }}</span>
     </div>
 
 </div>

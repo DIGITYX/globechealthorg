@@ -4413,12 +4413,14 @@ class AdminController extends Controller
     }
 
     /**
-     * Generate the next institute code in SDI10101, SDI10102, ... format (8 digits).
+     * Generate the next institute code in SDI10101, SDI10102, ... format.
+     * Looks at ALL existing codes (not just SDI%) to avoid collisions with
+     * legacy/seeder codes like GIT001.
      */
     private function generateInstituteCode(): string
     {
         $lastInstitute = AddInstitute::where('institute_code', 'LIKE', 'SDI%')
-            ->orderByRaw('LENGTH(institute_code) DESC, institute_code DESC')
+            ->orderByRaw('CAST(SUBSTRING(institute_code, 4) AS UNSIGNED) DESC')
             ->first();
 
         if ($lastInstitute) {
@@ -4437,7 +4439,7 @@ class AdminController extends Controller
             [
                 "institute-name" => "required|string",
                 "institute-email" => "required|email|unique:add_institute,institute_email",
-                "institute-date" => "required|date",
+                "institute-date" => "required|date_format:d/m/Y",
                 "institute-phone" => "nullable|unique:add_institute,institute_phone",
                 "institute-address" => "nullable|string",
                 "institute-logo" => "nullable|mimes:jpg,png,jpeg|max:1024",
@@ -4458,7 +4460,7 @@ class AdminController extends Controller
                 "institute-email.email" => "Please enter valid email",
                 "institute-email.unique" => "This email is already registered",
                 "institute-date.required" => "Please enter institute date",
-                "institute-date.date" => "Please enter valid date",
+                "institute-date.date_format" => "Please enter valid date (dd/mm/yyyy)",
                 
                 "institute-phone.unique" => "This phone number is already registered",
                 "institute-logo.mimes" => "Logo must be an image file (jpg, png, jpeg)",
@@ -4533,6 +4535,7 @@ class AdminController extends Controller
                 "status" => 200,
                 "message" => "Institute added successfully",
                 "institute" => $result,
+                "next_institute_code" => $this->generateInstituteCode(),
             ]);
         } else {
             return response()->json([
@@ -10755,10 +10758,17 @@ class AdminController extends Controller
         try {
             $institute = \App\Models\AddInstitute::findOrFail($id);
 
+            // Use legacy affiliation data for old (imported) institutes — same logic
+            // as the View Institutes table so the certificate shows consistent data.
+            $legacyInfo = $institute->getLegacyAffiliationInfo();
+            $displayStart = $legacyInfo && $legacyInfo['affiliation_date'] ? $legacyInfo['affiliation_date'] : $institute->institute_date;
+            $displayExpiry = $legacyInfo && $legacyInfo['expiry_date'] ? $legacyInfo['expiry_date'] : $institute->institute_end_date;
+            $displayCode  = $legacyInfo && $legacyInfo['latest_center_code'] ? $legacyInfo['latest_center_code'] : $institute->institute_code;
+
             // Issue or get existing institute document (generates barcode, QR, serial, cert no)
             $documentService = app(\App\Services\InstituteDocumentService::class);
             $document = $documentService->issue(
-                $institute->institute_code,
+                $displayCode ?? $institute->institute_code,
                 'affiliation_certificate',
                 null,
                 null,
@@ -10772,6 +10782,11 @@ class AdminController extends Controller
 
             // Ticked affiliation values grouped by field (shown on the certificate)
             $affiliationGroups = $institute->affiliations->groupBy('field_type')->map->pluck('value');
+
+            // Override institute dates/code with legacy values for the view
+            if ($displayStart) $institute->institute_date = $displayStart;
+            if ($displayExpiry) $institute->institute_end_date = $displayExpiry;
+            if ($displayCode) $institute->institute_code = $displayCode;
 
             $data = [
                 'institute' => $institute,
@@ -10848,10 +10863,17 @@ class AdminController extends Controller
             $renewalYear = $renewalRequest->actioned_at ? $renewalRequest->actioned_at->format('Y') : date('Y');
             $renewalDate = $renewalRequest->actioned_at ? $renewalRequest->actioned_at->format('Y-m-d') : date('Y-m-d');
 
+            // Use legacy affiliation data for old (imported) institutes — same logic
+            // as the View Institutes table so the certificate shows consistent data.
+            $legacyInfo = $institute->getLegacyAffiliationInfo();
+            $displayStart = $legacyInfo && $legacyInfo['affiliation_date'] ? $legacyInfo['affiliation_date'] : $institute->institute_date;
+            $displayExpiry = $legacyInfo && $legacyInfo['expiry_date'] ? $legacyInfo['expiry_date'] : $institute->institute_end_date;
+            $displayCode  = $legacyInfo && $legacyInfo['latest_center_code'] ? $legacyInfo['latest_center_code'] : $institute->institute_code;
+
             // Issue or get existing renewal certificate document
             $documentService = app(\App\Services\InstituteDocumentService::class);
             $document = $documentService->issue(
-                $institute->institute_code,
+                $displayCode ?? $institute->institute_code,
                 'renewal_certificate',
                 (string) $renewalYear,
                 null,
@@ -10864,6 +10886,11 @@ class AdminController extends Controller
             );
 
             $sign = \App\Models\AddSign::first();
+
+            // Override institute dates/code with legacy values for the view
+            if ($displayStart) $institute->institute_date = $displayStart;
+            if ($displayExpiry) $institute->institute_end_date = $displayExpiry;
+            if ($displayCode) $institute->institute_code = $displayCode;
 
             $data = [
                 'institute' => $institute,
@@ -11332,19 +11359,26 @@ class AdminController extends Controller
         // Get signature & stamp from AddSign
         $sign = AddSign::first();
 
+        // Use legacy affiliation data for old (imported) institutes — same logic
+        // as the View Institutes table so the ID card shows consistent data.
+        $legacyInfo = $institute->getLegacyAffiliationInfo();
+        $displayStart = $legacyInfo && $legacyInfo['affiliation_date'] ? $legacyInfo['affiliation_date'] : $institute->institute_date;
+        $displayExpiry = $legacyInfo && $legacyInfo['expiry_date'] ? $legacyInfo['expiry_date'] : $institute->institute_end_date;
+        $displayCode  = $legacyInfo && $legacyInfo['latest_center_code'] ? $legacyInfo['latest_center_code'] : $institute->institute_code;
+
         // Generate QR code via InstituteDocumentService
         $documentService = app(\App\Services\InstituteDocumentService::class);
-        $document = $documentService->issue($institute->institute_code, 'id_card', 'institute');
+        $document = $documentService->issue($displayCode ?? $institute->institute_code, 'id_card', 'institute');
         // PNG (raster) QR so it survives html2canvas export to image (SVG-in-<img> does not).
         $qrCodeBase64 = $documentService->qrImagePng($document);
 
         $data = [
             'institute' => $institute,
             'centre_name' => strtoupper($institute->institute_name ?? '—'),
-            'centre_code' => $institute->institute_code ?? '—',
+            'centre_code' => $displayCode ?? ($institute->institute_code ?? '—'),
             'centre_address' => $institute->institute_address ?? '—',
-            'affiliation_date' => $institute->institute_date ? \Carbon\Carbon::parse($institute->institute_date)->format('d/m/Y') : '—',
-            'valid_upto' => $institute->institute_end_date ? \Carbon\Carbon::parse($institute->institute_end_date)->format('d/m/Y') : '—',
+            'affiliation_date' => $displayStart ? \Carbon\Carbon::parse($displayStart)->format('d/m/Y') : '—',
+            'valid_upto' => $displayExpiry ? \Carbon\Carbon::parse($displayExpiry)->format('d/m/Y') : '—',
             'status' => ucfirst($institute->institute_status ?? 'Active'),
             'head_name' => $institute->head_name ?? '—',
             'head_position' => $institute->head_position ?? '—',

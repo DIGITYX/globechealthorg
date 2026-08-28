@@ -4463,6 +4463,37 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
                 return;
             }
+            // Name fields: allow only letters, spaces, dots, hyphens and apostrophes
+            var s226NameRegex = /^[A-Za-z.'\s-]+$/;
+            var s226NameFields = [
+                { id: '#s226-name', label: 'Student Name' },
+                { id: '#s226-fathername', label: "Father's Name" },
+                { id: '#s226-mothername', label: "Mother's Name" }
+            ];
+            for (var i = 0; i < s226NameFields.length; i++) {
+                var val = $(s226NameFields[i].id).val().trim();
+                if (val && !s226NameRegex.test(val)) {
+                    form.find('.result-student-226-admission').html('<div class="alert alert-danger fze alert-dismissible fade show" role="alert"><strong>' + s226NameFields[i].label + ' should contain only letters, spaces, dots, hyphens and apostrophes!</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    showLiveToast('danger', 'Error', s226NameFields[i].label + ' should contain only letters, spaces, dots, hyphens and apostrophes!');
+                    return;
+                }
+            }
+            // DOB: minimum age 16 years
+            var s226DobVal = $('#s226-dob').val();
+            if (s226DobVal) {
+                var s226Dob = new Date(s226DobVal);
+                var s226Today = new Date();
+                var s226Age = s226Today.getFullYear() - s226Dob.getFullYear();
+                var s226M = s226Today.getMonth() - s226Dob.getMonth();
+                if (s226M < 0 || (s226M === 0 && s226Today.getDate() < s226Dob.getDate())) {
+                    s226Age--;
+                }
+                if (s226Age < 16) {
+                    form.find('.result-student-226-admission').html('<div class="alert alert-danger fze alert-dismissible fade show" role="alert"><strong>Student must be at least 16 years old. Current age: ' + s226Age + ' years!</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    showLiveToast('danger', 'Error', 'Student must be at least 16 years old. Current age: ' + s226Age + ' years!');
+                    return;
+                }
+            }
             $.ajax({
                 url: "{{ route('student-226-admission') }}",
                 method: 'POST',
@@ -4687,8 +4718,6 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#inst-s226-view-std-religion').text(s.old_religion || '—');
                     $('#inst-s226-view-std-blood').text(s.old_blood_grp || '—');
                     $('#inst-s226-view-std-centre').text(s.old_centre || '—');
-                    $('#inst-s226-view-std-serial').text(s.serial_no || '—');
-                    $('#inst-s226-view-std-barcode').text(s.bar_code || '—');
                     $('#inst-s226-view-std-phy').text(s.old_physicallychallenged || '—');
 
                     if (s.legacy_clg_admission_id) {
@@ -8077,6 +8106,47 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 `);
                 showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
                 return;
+            }
+            // Name fields: allow only letters, spaces, dots, hyphens and apostrophes
+            let nameRegex = /^[A-Za-z.'\s-]+$/;
+            let nameFields = [
+                { id: '#old-name', label: 'Student Name' },
+                { id: '#old-fathername', label: "Father's Name" },
+                { id: '#old-mothername', label: "Mother's Name" }
+            ];
+            for (let field of nameFields) {
+                let val = $(field.id).val().trim();
+                if (val && !nameRegex.test(val)) {
+                    form.find('.result-old-student-admission').html(`
+                        <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                            <strong>${field.label} should contain only letters, spaces, dots, hyphens and apostrophes!</strong>
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                    showLiveToast('danger', 'Error', field.label + ' should contain only letters, spaces, dots, hyphens and apostrophes!');
+                    return;
+                }
+            }
+            // DOB: minimum age 16 years
+            let dobVal = $('#old-dob').val();
+            if (dobVal) {
+                let dob = new Date(dobVal);
+                let today = new Date();
+                let age = today.getFullYear() - dob.getFullYear();
+                let m = today.getMonth() - dob.getMonth();
+                if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+                    age--;
+                }
+                if (age < 16) {
+                    form.find('.result-old-student-admission').html(`
+                        <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                            <strong>Student must be at least 16 years old. Current age: ${age} years!</strong>
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                    showLiveToast('danger', 'Error', 'Student must be at least 16 years old. Current age: ' + age + ' years!');
+                    return;
+                }
             }
             $.ajax({
                 url: "{{ route('old-student-admission') }}",
@@ -12269,12 +12339,14 @@ function dsFormatDisplay(dateStr) {
                             '</tr>' +
                         '</thead><tbody>';
                     res.requests.forEach(function(req, i) {
+                        var durationText = req.duration_years ? parseInt(req.duration_years) + ' yr' : '—';
+                        var sourceBadge = req.source === 'legacy' ? ' <span class="badge bg-secondary fze" title="Legacy renewal data">Legacy</span>' : '';
                         html += '<tr>' +
                             '<td class="fze text-center">' + (i + 1) + '</td>' +
-                            '<td class="fze text-capitalize"><strong>' + req.institute_name + '</strong></td>' +
+                            '<td class="fze text-capitalize"><strong>' + req.institute_name + '</strong>' + sourceBadge + '</td>' +
                             '<td class="fze text-center">' + req.institute_code + '</td>' +
                             '<td class="fze text-center"><span class="badge" style="background-color:#7a0202;">' + req.renewal_year + '</span></td>' +
-                            '<td class="fze text-center">' + req.duration_years + ' yr</td>' +
+                            '<td class="fze text-center">' + durationText + '</td>' +
                             '<td class="fze text-center">' + req.actioned_at + '</td>' +
                             '<td class="fze text-center">' + req.new_expiry_date + '</td>' +
                             '<td class="fze text-center">' +

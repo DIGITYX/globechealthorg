@@ -63,7 +63,7 @@
                                 @forelse($marks as $mark)
                                 <tr>
                                     <td class="fze text-center">{{ $loop->iteration }}</td>
-                                    <td class="fze text-center">{{ $mark->subject_code ?? '-' }}</td>
+                                    <td class="fze text-center">{{ $subjectCodes[$mark->subject_name] ?? '-' }}</td>
                                     <td class="fze text-capitalize">{{ $mark->subject_name }}</td>
                                     <td class="fze text-center">{{ $mark->theory_max_marks ?? '-' }}</td>
                                     <td class="fze text-center">{{ $mark->practical_max_marks ?? '-' }}</td>

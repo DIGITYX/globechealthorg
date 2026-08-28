@@ -28,7 +28,7 @@ class ImportClgInstitutes extends Command
         $this->newLine();
 
         $created = 0;
-        $skipped = 0;
+        $updated = 0;
         foreach ($rows as $r) {
             $name = trim($r['institute_name'] ?? '');
             $email = trim($r['email_id'] ?? '');
@@ -41,7 +41,9 @@ class ImportClgInstitutes extends Command
                 continue;
             }
 
-            // Skip if already present by name, email or code (conditions grouped)
+            $endDate = $this->cleanDate($r['renewal_date'] ?? null) ?: $this->cleanDate($r['next_renewal_date'] ?? null);
+
+            // Check if institute already exists by name, email or code
             $existing = AddInstitute::where(function ($q) use ($name, $email, $code) {
                 $q->where('institute_name', $name)
                     ->orWhere('institute_email', $email);
@@ -49,33 +51,46 @@ class ImportClgInstitutes extends Command
                     $q->orWhere('institute_code', $code);
                 }
             })->first();
+
             if ($existing) {
-                $this->line("  ⏭  Already exists (id={$existing->id}): {$name} — skipped");
-                $skipped++;
-                continue;
+                // ── UPDATE existing institute ──
+                $existing->update([
+                    'institute_name' => $name,
+                    'institute_email' => $email,
+                    'institute_date' => $this->cleanDate($r['affiliation_date'] ?? null),
+                    'institute_end_date' => $endDate,
+                    'institute_code' => $code !== '' ? $code : $existing->institute_code,
+                    'institute_logo' => trim($r['profile'] ?? '') ?: $existing->institute_logo,
+                    'institute_phone' => $phone !== '' ? $phone : $existing->institute_phone,
+                    'institute_address' => trim($r['institute_address'] ?? '') ?: $existing->institute_address,
+                    'institute_status' => 'active',
+                ]);
+
+                // Delete old legacy data and re-insert fresh
+                InstituteLegacyData::where('institute_id', $existing->id)->delete();
+                $institute = $existing;
+                $this->line("  ↻ Updated (id={$existing->id}): {$name}");
+            } else {
+                // ── CREATE new institute ──
+                $institute = AddInstitute::create([
+                    'institute_name' => $name,
+                    'institute_email' => $email,
+                    'institute_date' => $this->cleanDate($r['affiliation_date'] ?? null),
+                    'institute_end_date' => $endDate,
+                    'password' => $pwd !== '' ? Hash::make($pwd) : Hash::make('Institute@123'),
+                    'password_show' => $pwd !== '' ? $pwd : 'Institute@123',
+                    'institute_code' => $code !== '' ? $code : $this->generateCode(),
+                    'institute_logo' => trim($r['profile'] ?? '') ?: null,
+                    'institute_phone' => $phone !== '' ? $phone : null,
+                    'institute_address' => trim($r['institute_address'] ?? '') ?: null,
+                    'institute_years' => null,
+                    'institute_status' => 'active',
+                    'center_fee_type' => null,
+                ]);
+                $this->line("  ✓ Created: {$name} | code={$institute->institute_code}");
             }
 
-            $status = 'active'; // all active per your decision
-            $endDate = $this->cleanDate($r['renewal_date'] ?? null) ?: $this->cleanDate($r['next_renewal_date'] ?? null);
-
-            $institute = AddInstitute::create([
-                'institute_name' => $name,
-                'institute_email' => $email,
-                'institute_date' => $this->cleanDate($r['affiliation_date'] ?? null),
-                'institute_end_date' => $endDate,
-                'password' => $pwd !== '' ? Hash::make($pwd) : Hash::make('Institute@123'),
-                'password_show' => $pwd !== '' ? $pwd : 'Institute@123',
-                'institute_code' => $code !== '' ? $code : $this->generateCode(),
-                'institute_logo' => trim($r['profile'] ?? '') ?: null,
-                'institute_phone' => $phone !== '' ? $phone : null,
-                'institute_address' => trim($r['institute_address'] ?? '') ?: null,
-                'institute_years' => null,
-                'institute_status' => $status,
-                'center_fee_type' => null,
-            ]);
-
-            // Store the legacy fields as key-value rows in the archive table.
-            // These rows are never edited or deleted by any other flow.
+            // Store the legacy fields as key-value rows (always fresh)
             $extras = [
                 'serial_no' => $r['serial_no'] ?? null,
                 'affiliation_no' => $r['affiliation_no'] ?? null,
@@ -102,12 +117,15 @@ class ImportClgInstitutes extends Command
                 ]);
             }
 
-            $created++;
-            $this->info("  ✓ Created: {$name} | code={$institute->institute_code} | email={$email} | status={$status}");
+            if ($existing) {
+                $updated++;
+            } else {
+                $created++;
+            }
         }
 
         $this->newLine();
-        $this->info("Created: {$created}, skipped (already exists): {$skipped}");
+        $this->info("Created: {$created}, Updated: {$updated}");
         $this->info('Done!');
 
         return Command::SUCCESS;

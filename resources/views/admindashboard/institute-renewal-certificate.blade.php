@@ -270,7 +270,7 @@ function printCertificate() {
     <div class="col">
       <p><span class="lbl">Centre Code</span> : <span class="val">{{ $institute->institute_code ?? '—' }}</span></p>
       <p><span class="lbl">Renewal Year</span> : <span class="val">{{ $renewalYear }}</span></p>
-      <p><span class="lbl">Duration of Renewal</span> : <span class="val">{{ $renewalRequest->duration_years ?? '—' }} Year(s)</span></p>
+      <p><span class="lbl">Duration of Renewal</span> : <span class="val">{{ $renewalRequest->duration_years !== null ? (int) $renewalRequest->duration_years : '—' }} Year(s)</span></p>
       <p><span class="lbl">Date of Issue</span> : <span class="val">{{ $dateOfIssue }}</span></p>
       <p><span class="lbl">Previous Affiliation</span> : <span class="val">Valid till {{ $renewalRequest->current_expiry_date ? \Carbon\Carbon::parse($renewalRequest->current_expiry_date)->format('d-m-Y') : '—' }}</span></p>
     </div>

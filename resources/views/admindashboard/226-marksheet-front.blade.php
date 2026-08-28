@@ -140,15 +140,23 @@
 
         .marks-table-container { margin: var(--sec-gap, 18px) 0; overflow-x: auto; }
 
+        /* Single-line border technique (border-collapse: separate + each cell
+           draws only its right & bottom border) so html2canvas renders ONE clean
+           line per edge. With border-collapse: collapse, html2canvas draws each
+           cell's shared border separately, doubling them → bold borders in the JPG. */
         .marks-table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-top: 2px solid #9a2d2d;
+            border-left: 2px solid #9a2d2d;
             background: transparent;
             font-size: var(--cell-fs, 13px);
         }
 
         .marks-table th, .marks-table td {
-            border: 2px solid #9a2d2d;
+            border-right: 2px solid #9a2d2d;
+            border-bottom: 2px solid #9a2d2d;
             padding: var(--row-pad-y, 8px) 6px;
             text-align: center !important;
             color: #9a2d2d;
@@ -163,21 +171,25 @@
         .result-row { font-weight: bold; font-size: 14px; }
 
         /* Result row: no vertical dividers between Result / Percentage / Division
-           (matches the official layout) — only the outer left & right borders. */
-        .result-row td { border-left: none; border-right: none; }
-        .result-row td:first-child { border-left: 2px solid #9a2d2d; }
+           (matches the official layout) — only the outer right border (the outer
+           left comes from the table's border-left). */
+        .result-row td { border-right: none; }
         .result-row td:last-child { border-right: 2px solid #9a2d2d; }
 
         .summary-table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-top: 2px solid #9a2d2d;
+            border-left: 2px solid #9a2d2d;
             margin: var(--sec-gap, 18px) 0;
             background: transparent;
             font-size: 13px;
         }
 
         .summary-table th, .summary-table td {
-            border: 2px solid #9a2d2d;
+            border-right: 2px solid #9a2d2d;
+            border-bottom: 2px solid #9a2d2d;
             padding: 8px 6px;
             text-align: center;
             color: #9a2d2d;

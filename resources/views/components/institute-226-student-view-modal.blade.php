@@ -124,14 +124,6 @@
                                 </div>
                                 <div class="row g-2 mt-2">
                                     <div class="col-md-3">
-                                        <small class="text-muted fze main-font d-block text-capitalize">Serial No</small>
-                                        <p class="fze main-font fw-semibold mb-0" id="inst-s226-view-std-serial">—</p>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <small class="text-muted fze main-font d-block text-capitalize">Bar Code</small>
-                                        <p class="fze main-font fw-semibold mb-0" id="inst-s226-view-std-barcode">—</p>
-                                    </div>
-                                    <div class="col-md-3">
                                         <small class="text-muted fze main-font d-block text-capitalize">Physically Challenged</small>
                                         <p class="fze main-font fw-semibold mb-0 text-capitalize" id="inst-s226-view-std-phy">—</p>
                                     </div>

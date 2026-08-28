@@ -50,7 +50,7 @@
   .head-center { top:110px; left:300px; width:850px; text-align:center;padding-left:90px }
   .head-center h1 { font-size:33px; font-weight:800; letter-spacing:.3px; }
   .head-center h2 { font-size:16px; font-weight:600; margin-top:6px; }
-  .head-center .reg { font-size:14.5px; font-weight:600; margin-top:14px; line-height:1.5; color:#111; }
+  .head-center .reg { font-size:12.5px; font-weight:600; margin-top:14px; line-height:1.5; color:#111; }
   .head-center .contactline { font-size:14px; font-weight:600; margin-top:6px; }
   .head-center .contactline i { margin:0 6px 0 14px; color:#7a0e0e; }
   .head-center .contactline i:first-child { margin-left:0; }
@@ -270,7 +270,7 @@ function printCertificate() {
     <div class="col">
       <p><span class="lbl">Centre Code</span> : <span class="val">{{ $institute->institute_code ?? '—' }}</span></p>
       <p><span class="lbl">Renewal Year</span> : <span class="val">{{ $renewalYear }}</span></p>
-      <p><span class="lbl">Duration of Renewal</span> : <span class="val">{{ $renewalRequest->duration_years ?? '—' }} Year(s)</span></p>
+      <p><span class="lbl">Duration of Renewal</span> : <span class="val">{{ $renewalRequest->duration_years !== null ? (int) $renewalRequest->duration_years : '—' }} Year(s)</span></p>
       <p><span class="lbl">Date of Issue</span> : <span class="val">{{ $dateOfIssue }}</span></p>
       <p><span class="lbl">Previous Affiliation</span> : <span class="val">Valid till {{ $renewalRequest->current_expiry_date ? \Carbon\Carbon::parse($renewalRequest->current_expiry_date)->format('d-m-Y') : '—' }}</span></p>
     </div>

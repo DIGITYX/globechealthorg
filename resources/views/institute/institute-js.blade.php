@@ -1241,6 +1241,36 @@
                 showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
                 return;
             }
+            // Name fields: allow only letters, spaces, dots, hyphens and apostrophes
+            let nameRegex = /^[A-Za-z.'\s-]+$/;
+            let nameFields = [
+                { id: '#personal-details-form-show #applicant-first-name', label: 'Student Name' },
+                { id: '#personal-details-form-show #applicant-father-name', label: "Father's Name" },
+                { id: '#personal-details-form-show #applicant-mother-name', label: "Mother's Name" }
+            ];
+            for (let field of nameFields) {
+                let val = $(field.id).val().trim();
+                if (val && !nameRegex.test(val)) {
+                    $('#personal-details-form-show .personal-details-form-show-result').html(`<div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert"><strong>${field.label} should contain only letters, spaces, dots, hyphens and apostrophes!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`);
+                    showLiveToast('danger', 'Error', field.label + ' should contain only letters, spaces, dots, hyphens and apostrophes!');
+                    return;
+                }
+            }
+            // DOB: minimum age 16 years
+            if (applicantDob) {
+                let dob = new Date(applicantDob);
+                let today = new Date();
+                let age = today.getFullYear() - dob.getFullYear();
+                let m = today.getMonth() - dob.getMonth();
+                if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+                    age--;
+                }
+                if (age < 16) {
+                    $('#personal-details-form-show .personal-details-form-show-result').html(`<div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert"><strong>Student must be at least 16 years old. Current age: ${age} years!</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`);
+                    showLiveToast('danger', 'Error', 'Student must be at least 16 years old. Current age: ' + age + ' years!');
+                    return;
+                }
+            }
             $.post({
                     url: "{{ route('add-institute-student-personal-details') }}",
                     data: formData,
@@ -1675,6 +1705,47 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
                 return;
             }
+            // Name fields: allow only letters, spaces, dots, hyphens and apostrophes
+            let nameRegex = /^[A-Za-z.'\s-]+$/;
+            let nameFields = [
+                { id: '#old-name', label: 'Student Name' },
+                { id: '#old-fathername', label: "Father's Name" },
+                { id: '#old-mothername', label: "Mother's Name" }
+            ];
+            for (let field of nameFields) {
+                let val = $(field.id).val().trim();
+                if (val && !nameRegex.test(val)) {
+                    form.find('.result-old-student-admission').html(`
+                        <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                            <strong>${field.label} should contain only letters, spaces, dots, hyphens and apostrophes!</strong>
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                    showLiveToast('danger', 'Error', field.label + ' should contain only letters, spaces, dots, hyphens and apostrophes!');
+                    return;
+                }
+            }
+            // DOB: minimum age 16 years
+            let dobVal = $('#old-dob').val();
+            if (dobVal) {
+                let dob = new Date(dobVal);
+                let today = new Date();
+                let age = today.getFullYear() - dob.getFullYear();
+                let m = today.getMonth() - dob.getMonth();
+                if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+                    age--;
+                }
+                if (age < 16) {
+                    form.find('.result-old-student-admission').html(`
+                        <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                            <strong>Student must be at least 16 years old. Current age: ${age} years!</strong>
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                    showLiveToast('danger', 'Error', 'Student must be at least 16 years old. Current age: ' + age + ' years!');
+                    return;
+                }
+            }
             $.ajax({
                 url: "{{ route('institute-old-student-admission') }}",
                 method: 'POST',
@@ -1930,13 +2001,26 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                                             <th class="fze main-font text-capitalize text-center">reference</th>
                                             <th class="fze main-font text-capitalize text-center">balance after</th>
                                         </tr></thead><tbody>`;
+                                    var purposeLabels = {
+                                        'old_student_admission_institute': 'Old Student Admission',
+                                        'old_student_admission_admin': 'Old Student Admission',
+                                        'student_226_admission_institute': '22-26 Student Admission',
+                                        'student_226_admission_admin': '22-26 Student Admission',
+                                        'student_admission_institute': 'Student Admission',
+                                        'student_admission_admin': 'Student Admission',
+                                        'admin_topup': 'Admin Top-up',
+                                        'credit_request_approved': 'Credit Request Approved',
+                                        'online_admission_approved': 'Online Admission Approved',
+                                        'institute_renewal': 'Institute Renewal'
+                                    };
                                     slice.forEach(function(txn) {
                                         var typeLabel = txn.type.charAt(0).toUpperCase() + txn.type.slice(1);
+                                        var purposeLabel = purposeLabels[txn.purpose] || txn.purpose.replace(/_/g, ' ');
                                         txnHtml += `<tr>
                                             <td class="fze main-font">${txn.created_at}</td>
                                             <td class="fze main-font text-center"><span class="badge ${txn.type === 'credit' ? 'bg-success' : 'bg-danger'}">${typeLabel}</span></td>
                                             <td class="fze main-font text-center fw-bold">${txn.amount}</td>
-                                            <td class="fze main-font text-center text-capitalize">${txn.purpose.replace(/_/g, ' ')}</td>
+                                            <td class="fze main-font text-center text-capitalize">${purposeLabel}</td>
                                             <td class="fze main-font text-center">${txn.reference_id || 'N/A'}</td>
                                             <td class="fze main-font text-center">${txn.balance_after}</td>
                                         </tr>`;
@@ -2393,14 +2477,14 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 method: 'GET',
                 data: { department: dept },
                 success: function(response) {
-                    if (response.status == 200) {
+                    if (response.status == 200 && response.course && response.course.length > 0) {
                         var $courseSel = $('#inst-syllabus-course');
                         $courseSel.empty().html('<option value="">All Courses</option>');
                         $.each(response.course, function(idx, val) {
                             $courseSel.append('<option value="' + val.academic_course_name + '" class="text-capitalize">' + val.academic_course_name + '</option>');
                         });
                     } else {
-                        $('#inst-syllabus-course').html('<option value="">No courses found</option>');
+                        $('#inst-syllabus-course').html('<option value="">No Courses Found</option>');
                     }
                     loadInstituteSyllabus();
                 },
@@ -2565,11 +2649,13 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 data: { department: dept },
                 success: function(response) {
                     var $sel = $('#inst-ds-course');
-                    $sel.empty().html('<option value="">All Courses</option>');
-                    if (response.status == 200 && response.course) {
+                    if (response.status == 200 && response.course && response.course.length > 0) {
+                        $sel.empty().html('<option value="">All Courses</option>');
                         $.each(response.course, function(idx, val) {
                             $sel.append('<option value="' + val.academic_course_name + '">' + val.academic_course_name + '</option>');
                         });
+                    } else {
+                        $sel.html('<option value="">No Courses Found</option>');
                     }
                     loadInstituteDatesheet();
                 },
@@ -2655,6 +2741,11 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
 
         if (!dept) {
             $('#inst-ds-tbody').html('<tr><td colspan="11" class="text-center fze text-muted py-4"><i class="bi bi-inbox me-2"></i>Select a department to view datesheet</td></tr>');
+            return;
+        }
+
+        if (!course) {
+            $('#inst-ds-tbody').html('<tr><td colspan="11" class="text-center fze text-muted py-4"><i class="bi bi-inbox me-2"></i>Select a course to view datesheet</td></tr>');
             return;
         }
 
@@ -2885,7 +2976,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             loadInstAdmitCards();
             return;
         }
-        $.post('{{ route("course-fetch-institute") }}', { _token: '{{ csrf_token() }}', department: dept }, function(res) {
+        $.get('{{ route("institute-datesheet-courses") }}', { department: dept }, function(res) {
             let html = '<option value="">-- All Courses --</option>';
             if (res.status == 200 && res.course && res.course.length > 0) {
                 res.course.forEach(function(c) {
@@ -3105,7 +3196,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             filterIdCardTable();
             return;
         }
-        $.post('{{ route("course-fetch-institute") }}', { _token: '{{ csrf_token() }}', department: dept }, function(res) {
+        $.get('{{ route("institute-datesheet-courses") }}', { department: dept }, function(res) {
             let html = '<option value="">-- All Courses --</option>';
             if (res.status == 200 && res.course && res.course.length > 0) {
                 res.course.forEach(function(c) {
@@ -3460,6 +3551,37 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 `);
                 showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
                 return;
+            }
+            // Name fields: allow only letters, spaces, dots, hyphens and apostrophes
+            var s226NameRegex = /^[A-Za-z.'\s-]+$/;
+            var s226NameFields = [
+                { id: '#s226-name', label: 'Student Name' },
+                { id: '#s226-fathername', label: "Father's Name" },
+                { id: '#s226-mothername', label: "Mother's Name" }
+            ];
+            for (var i = 0; i < s226NameFields.length; i++) {
+                var val = $(s226NameFields[i].id).val().trim();
+                if (val && !s226NameRegex.test(val)) {
+                    form.find('.result-student-226-admission').html(`<div class="alert alert-danger fze alert-dismissible fade show" role="alert"><strong>${s226NameFields[i].label} should contain only letters, spaces, dots, hyphens and apostrophes!</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>`);
+                    showLiveToast('danger', 'Error', s226NameFields[i].label + ' should contain only letters, spaces, dots, hyphens and apostrophes!');
+                    return;
+                }
+            }
+            // DOB: minimum age 16 years
+            var s226DobVal = $('#s226-dob').val();
+            if (s226DobVal) {
+                var s226Dob = new Date(s226DobVal);
+                var s226Today = new Date();
+                var s226Age = s226Today.getFullYear() - s226Dob.getFullYear();
+                var s226M = s226Today.getMonth() - s226Dob.getMonth();
+                if (s226M < 0 || (s226M === 0 && s226Today.getDate() < s226Dob.getDate())) {
+                    s226Age--;
+                }
+                if (s226Age < 16) {
+                    form.find('.result-student-226-admission').html(`<div class="alert alert-danger fze alert-dismissible fade show" role="alert"><strong>Student must be at least 16 years old. Current age: ${s226Age} years!</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>`);
+                    showLiveToast('danger', 'Error', 'Student must be at least 16 years old. Current age: ' + s226Age + ' years!');
+                    return;
+                }
             }
             $.ajax({
                 url: "{{ route('institute-226-student-admission') }}",
@@ -4089,8 +4211,6 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $('#inst-s226-view-std-religion').text(s.old_religion || '—');
                     $('#inst-s226-view-std-blood').text(s.old_blood_grp || '—');
                     $('#inst-s226-view-std-centre').text(s.old_centre || '—');
-                    $('#inst-s226-view-std-serial').text(s.serial_no || '—');
-                    $('#inst-s226-view-std-barcode').text(s.bar_code || '—');
                     $('#inst-s226-view-std-phy').text(s.old_physicallychallenged || '—');
 
                     if (s.legacy_clg_admission_id) {

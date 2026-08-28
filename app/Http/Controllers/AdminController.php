@@ -1940,6 +1940,7 @@ class AdminController extends Controller
                         $student->applicant_enrollment_no,
                         'admin',
                         Auth::guard('admin')->id(),
+                        $matchData['applicant_course_session'] ?? null,
                     );
                 }
 
@@ -2390,6 +2391,7 @@ class AdminController extends Controller
                         (string) $referenceId,
                         'admin',
                         Auth::guard('admin')->id(),
+                        $status->online_applicant_csession ?? $status->applicant_course_session ?? null,
                     );
                 }
             });
@@ -4413,12 +4415,14 @@ class AdminController extends Controller
     }
 
     /**
-     * Generate the next institute code in SDI10101, SDI10102, ... format (8 digits).
+     * Generate the next institute code in SDI10101, SDI10102, ... format.
+     * Looks at ALL existing codes (not just SDI%) to avoid collisions with
+     * legacy/seeder codes like GIT001.
      */
     private function generateInstituteCode(): string
     {
         $lastInstitute = AddInstitute::where('institute_code', 'LIKE', 'SDI%')
-            ->orderByRaw('LENGTH(institute_code) DESC, institute_code DESC')
+            ->orderByRaw('CAST(SUBSTRING(institute_code, 4) AS UNSIGNED) DESC')
             ->first();
 
         if ($lastInstitute) {
@@ -4437,7 +4441,7 @@ class AdminController extends Controller
             [
                 "institute-name" => "required|string",
                 "institute-email" => "required|email|unique:add_institute,institute_email",
-                "institute-date" => "required|date",
+                "institute-date" => "required|date_format:d/m/Y",
                 "institute-phone" => "nullable|unique:add_institute,institute_phone",
                 "institute-address" => "nullable|string",
                 "institute-logo" => "nullable|mimes:jpg,png,jpeg|max:1024",
@@ -4458,7 +4462,7 @@ class AdminController extends Controller
                 "institute-email.email" => "Please enter valid email",
                 "institute-email.unique" => "This email is already registered",
                 "institute-date.required" => "Please enter institute date",
-                "institute-date.date" => "Please enter valid date",
+                "institute-date.date_format" => "Please enter valid date (dd/mm/yyyy)",
                 
                 "institute-phone.unique" => "This phone number is already registered",
                 "institute-logo.mimes" => "Logo must be an image file (jpg, png, jpeg)",
@@ -4533,6 +4537,7 @@ class AdminController extends Controller
                 "status" => 200,
                 "message" => "Institute added successfully",
                 "institute" => $result,
+                "next_institute_code" => $this->generateInstituteCode(),
             ]);
         } else {
             return response()->json([
@@ -5556,9 +5561,9 @@ class AdminController extends Controller
     {
         $request->validate(
             [
-                "old-name" => "required",
-                "old-fathername" => "required",
-                "old-mothername" => "required",
+                "old-name" => "required|regex:/^[A-Za-z\\s.\'-]+$/u",
+                "old-fathername" => "required|regex:/^[A-Za-z\\s.\'-]+$/u",
+                "old-mothername" => "required|regex:/^[A-Za-z\\s.\'-]+$/u",
                 "old-email" => "required|email",
                 "old-mobile-number" => "required|digits:10",
                 "old-aadhaar-no" => "required|digits:12",
@@ -5602,10 +5607,13 @@ class AdminController extends Controller
             ],
             [
                 "old-name.required" => "Please Enter Students Name",
+                "old-name.regex" => "Student name should contain only letters and spaces",
                 "old-fathername.required" =>
                     "Please Enter Students Father Name",
+                "old-fathername.regex" => "Father name should contain only letters and spaces",
                 "old-mothername.required" =>
                     "Please Enter Students Mother Name",
+                "old-mothername.regex" => "Mother name should contain only letters and spaces",
                 "old-email.required" => "Please Enter Students Email",
                 "old-email.email" => "Please Enter Valid Email",
                 "old-mobile-number.required" =>
@@ -5631,6 +5639,7 @@ class AdminController extends Controller
                     "Please Select Students Nationality",
                 "old-centre.required" => "Please Select Students Centre",
                 "old-dob.required" => "Please Enter Students Date of Birth",
+                "old-dob.date" => "Please Enter Valid Date of Birth",
                 "old-profile-img.required" =>
                     "Please Upload Students Profile Image",
                 "old-profile-img.mimes" => "Please Upload Only Image File",
@@ -5647,6 +5656,20 @@ class AdminController extends Controller
                 "old-state.required" => "Please Enter Students State",
             ],
         );
+
+        // Minimum age validation: student must be at least 16 years old
+        $dob = $request["old-dob"];
+        if ($dob) {
+            $dobDate = \Carbon\Carbon::parse($dob);
+            $age = $dobDate->diffInYears(now());
+            if ($age < 16) {
+                return response()->json([
+                    "status" => 422,
+                    "message" => "Student must be at least 16 years old. Current age: " . $age . " years.",
+                    "errors" => ["old-dob" => ["Student must be at least 16 years old."]],
+                ], 422);
+            }
+        }
 
         $duplicate = $this->findDuplicateAadhaarAdmission(
             $request["old-aadhaar-no"],
@@ -5703,11 +5726,11 @@ class AdminController extends Controller
                 $request["old-class-professionalfullmarks"],
             "old_class_professionalmarksobtained" =>
                 $request["old-class-professionalmarksobtained"],
-            "bar_code" => rand(1000000000, 9999999999),
-            "serial_no" => "R50" . rand(100, 999),
+            "bar_code" => $this->uniqueBarCode(),
+            "serial_no" => $this->uniqueSerialNo(),
             "application_no" => $this->uniqueApplicationNo(),
             "password" => $this->generateStrongPassword(8),
-            "enrollment_no" => $this->oldStudentEnrollmentNumber($request["old-session"] ?? null),
+            "enrollment_no" => null,  // Enrollment generated only when approved
             "old_class_twschoolinstitution" =>
                 $request["old-class-twschoolinstitution"],
             "old_class_twboardorcouncil" =>
@@ -5766,6 +5789,7 @@ class AdminController extends Controller
             $walletWarning = "Application saved as PENDING. Institute wallet has insufficient balance: ₹{$currentBalance} available, ₹{$courseFees} required. Please ask the institute to top-up, then approve from the pending tab.";
         } else {
             $matchData['status'] = 'approved';
+            $matchData['enrollment_no'] = $this->oldStudentEnrollmentNumber($request['old-session'] ?? null);
         }
 
         try {
@@ -5952,6 +5976,18 @@ class AdminController extends Controller
             // (same behaviour as the modern flow). Generated/kept stable per student.
             [$serialNo, $barCode] = app(OldMarksheetNumberService::class)->resolve($enrollmentNo, $semester);
 
+            // Subject name => subject_code lookup from the old syllabus table
+            // so every saved mark row carries its subject code.
+            $subjectCodeMap = [];
+            if ($courseName) {
+                $subjectCodeMap = ClgSubjectOld::where('courseName', $courseName)
+                    ->where('deleted', 0)
+                    ->whereNotNull('subject_code')
+                    ->where('subject_code', '!=', '')
+                    ->pluck('subject_code', 'subject')
+                    ->toArray();
+            }
+
             foreach ($subjects as $index => $subject) {
                 if (empty($subject)) {
                     continue;
@@ -5978,6 +6014,7 @@ class AdminController extends Controller
                         "student_name" => $studentName,
                         "father_name" => $fatherName,
                         "course_name" => $courseName,
+                        "subject_code" => $subjectCodeMap[$subject] ?? null,
 
                         "main_dateofissue" => $generalDate,
                         "main_examheld" => $generalExamHeld,
@@ -6286,6 +6323,7 @@ class AdminController extends Controller
                             $status->applicant_enrollment_no ?: $status->application_no,
                             'admin',
                             Auth::guard('admin')->id(),
+                            $status->applicant_course_session ?? null,
                         );
                     } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
                         $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
@@ -8944,6 +8982,18 @@ class AdminController extends Controller
         // (same behaviour as the modern flow). Generated/kept stable per student.
         [$serialNo, $barCode] = app(OldMarksheetNumberService::class)->resolve($enrollmentNo, $syllabusYear);
 
+        // Subject name => subject_code lookup from the old syllabus table
+        // so every saved mark row carries its subject code.
+        $subjectCodeMap = [];
+        if ($courseName) {
+            $subjectCodeMap = ClgSubjectOld::where('courseName', $courseName)
+                ->where('deleted', 0)
+                ->whereNotNull('subject_code')
+                ->where('subject_code', '!=', '')
+                ->pluck('subject_code', 'subject')
+                ->toArray();
+        }
+
         foreach ($subjects as $idx => $subject) {
             if (empty($subject)) continue;
             if (empty($theoryMarks[$idx]) && empty($practicalMks[$idx]) && empty($totalMarks[$idx])) continue;
@@ -8958,6 +9008,7 @@ class AdminController extends Controller
                     'student_name'        => $studentName,
                     'father_name'         => $fatherName,
                     'course_name'         => $courseName,
+                    'subject_code'        => $subjectCodeMap[$subject] ?? null,
                     'theory_max_marks'    => $theoryMax[$idx] ?? null,
                     'practical_max_marks' => $practicalMax[$idx] ?? null,
                     'theory_marks'        => $theoryMarks[$idx] ?? null,
@@ -9373,6 +9424,33 @@ class AdminController extends Controller
             : null;
         $centreCode = $institute?->institute_code ?: '';
 
+        // Subject codes from the old syllabus (clg_subject_old.subject_code).
+        $subjectCodes = [];
+        if ($student && $student->old_course) {
+            $subjectCodes = ClgSubjectOld::where('courseName', $student->old_course)
+                ->where('deleted', 0)
+                ->pluck('subject_code', 'subject')
+                ->toArray();
+        }
+
+        // Order the marks table by subject code (AGDA-01, -02, -04, ...) to match the
+        // official marksheet layout. The code isn't a column on the marks row, so we
+        // sort by the looked-up code (falling back to subject name when absent).
+        $marks = $marks->sortBy(function ($m) use ($subjectCodes) {
+            return $subjectCodes[$m->subject_name] ?? $m->subject_name;
+        })->values();
+
+        // ── Pending: show plain info view (no barcode, no sr.no) ──
+        // When the marksheet has not been approved yet, display a simple
+        // result-info view similar to the institute panel instead of the
+        // full approved marksheet design.
+        if ($semSem->marksheet_status !== 'approved') {
+            return view('admindashboard.old-marksheet-semester-view', compact(
+                'marks', 'semSem', 'sign', 'syllabusYear', 'subjectCodes',
+            ));
+        }
+
+        // ── Approved: full marksheet design with barcode + sr.no ──
         // Marksheet serial no + barcode from the marksheet submit rows.
         $firstMark = $marks->first();
         $serialNo = $firstMark?->serial_no ?: ($student->serial_no ?? '');
@@ -9393,22 +9471,6 @@ class AdminController extends Controller
                 $barcodeImg = null;
             }
         }
-
-        // Subject codes from the old syllabus (clg_subject_old.subject_code).
-        $subjectCodes = [];
-        if ($student && $student->old_course) {
-            $subjectCodes = ClgSubjectOld::where('courseName', $student->old_course)
-                ->where('deleted', 0)
-                ->pluck('subject_code', 'subject')
-                ->toArray();
-        }
-
-        // Order the marks table by subject code (AGDA-01, -02, -04, ...) to match the
-        // official marksheet layout. The code isn't a column on the marks row, so we
-        // sort by the looked-up code (falling back to subject name when absent).
-        $marks = $marks->sortBy(function ($m) use ($subjectCodes) {
-            return $subjectCodes[$m->subject_name] ?? $m->subject_name;
-        })->values();
 
         // Exam info line: "1st Year Examination, December-2016".
         // Use the raw stored values (accessors reformat to different layouts) and
@@ -9666,6 +9728,17 @@ class AdminController extends Controller
         // One serial + one barcode per semester marksheet, shared by every subject row
         [$serialNo, $barCode] = app(OldMarksheetNumberService226::class)->resolve($enrollmentNo, $syllabusYear);
 
+        // Subject name => subject_code lookup from the 22-26 syllabus table.
+        $subjectCodeMap = [];
+        if ($courseName) {
+            $subjectCodeMap = ClgSubject::where('courseName', $courseName)
+                ->where('deleted', 0)
+                ->whereNotNull('subject_code')
+                ->where('subject_code', '!=', '')
+                ->pluck('subject_code', 'subject')
+                ->toArray();
+        }
+
         // Max-marks validation: marks must not exceed the subject's max (NA components skipped)
         foreach ($subjects as $idx => $subject) {
             if (empty($subject)) continue;
@@ -9699,6 +9772,7 @@ class AdminController extends Controller
                     'student_name'        => $studentName,
                     'father_name'         => $fatherName,
                     'course_name'         => $courseName,
+                    'subject_code'        => $subjectCodeMap[$subject] ?? null,
                     'theory_max_marks'    => $theoryMax[$idx] ?? null,
                     'practical_max_marks' => $practicalMax[$idx] ?? null,
                     'theory_marks'        => $theoryMarks[$idx] ?? null,
@@ -10066,6 +10140,33 @@ class AdminController extends Controller
         $student = OldStudentfromInstituteNew226::where('enrollment_no', $semSem->enrollment_no)->first()
             ?: OldStudentfromNew226::where('enrollment_no', $semSem->enrollment_no)->first();
 
+        // Subject codes from the 22-26 syllabus (clg_subject.subject_code).
+        $subjectCodes = [];
+        if ($student && $student->old_course) {
+            $subjectCodes = ClgSubject::where('courseName', $student->old_course)
+                ->where('deleted', 0)
+                ->pluck('subject_code', 'subject')
+                ->toArray();
+        }
+
+        // Order the marks table by subject code (CNA-01, -02, -03, ...) to match
+        // the official marksheet layout. The code isn't a column on the marks row,
+        // so we sort by the looked-up code (falling back to the subject name).
+        $marks = $marks->sortBy(function ($m) use ($subjectCodes) {
+            return $subjectCodes[$m->subject_name] ?? $m->subject_name;
+        }, SORT_NATURAL | SORT_FLAG_CASE)->values();
+
+        // ── Pending: show plain info view (no barcode, no sr.no) ──
+        // When the marksheet has not been approved yet, display a simple
+        // result-info view similar to the institute panel instead of the
+        // full approved marksheet design.
+        if ($semSem->marksheet_status !== 'approved') {
+            return view('admindashboard.226-marksheet-semester-view', compact(
+                'marks', 'semSem', 'sign', 'syllabusYear', 'subjectCodes',
+            ));
+        }
+
+        // ── Approved: full marksheet design with barcode + sr.no ──
         // Marksheet serial no + barcode from the marksheet submit rows.
         $firstMark = $marks->first();
         $serialNo = $firstMark?->serial_no ?: ($student->serial_no ?? '');
@@ -10086,22 +10187,6 @@ class AdminController extends Controller
                 $barcodeImg = null;
             }
         }
-
-        // Subject codes from the 22-26 syllabus (clg_subject.subject_code).
-        $subjectCodes = [];
-        if ($student && $student->old_course) {
-            $subjectCodes = ClgSubject::where('courseName', $student->old_course)
-                ->where('deleted', 0)
-                ->pluck('subject_code', 'subject')
-                ->toArray();
-        }
-
-        // Order the marks table by subject code (CNA-01, -02, -03, ...) to match
-        // the official marksheet layout. The code isn't a column on the marks row,
-        // so we sort by the looked-up code (falling back to the subject name).
-        $marks = $marks->sortBy(function ($m) use ($subjectCodes) {
-            return $subjectCodes[$m->subject_name] ?? $m->subject_name;
-        }, SORT_NATURAL | SORT_FLAG_CASE)->values();
 
         // Exam held date: normalise every stored layout ("YYYY-MM", "MM/YYYY",
         // a full date, ...) to the design's "F, Y" (e.g. January, 2026) and the
@@ -10755,10 +10840,17 @@ class AdminController extends Controller
         try {
             $institute = \App\Models\AddInstitute::findOrFail($id);
 
+            // Use legacy affiliation data for old (imported) institutes — same logic
+            // as the View Institutes table so the certificate shows consistent data.
+            $legacyInfo = $institute->getLegacyAffiliationInfo();
+            $displayStart = $legacyInfo && $legacyInfo['affiliation_date'] ? $legacyInfo['affiliation_date'] : $institute->institute_date;
+            $displayExpiry = $legacyInfo && $legacyInfo['expiry_date'] ? $legacyInfo['expiry_date'] : $institute->institute_end_date;
+            $displayCode  = $legacyInfo && $legacyInfo['latest_center_code'] ? $legacyInfo['latest_center_code'] : $institute->institute_code;
+
             // Issue or get existing institute document (generates barcode, QR, serial, cert no)
             $documentService = app(\App\Services\InstituteDocumentService::class);
             $document = $documentService->issue(
-                $institute->institute_code,
+                $displayCode ?? $institute->institute_code,
                 'affiliation_certificate',
                 null,
                 null,
@@ -10772,6 +10864,11 @@ class AdminController extends Controller
 
             // Ticked affiliation values grouped by field (shown on the certificate)
             $affiliationGroups = $institute->affiliations->groupBy('field_type')->map->pluck('value');
+
+            // Override institute dates/code with legacy values for the view
+            if ($displayStart) $institute->institute_date = $displayStart;
+            if ($displayExpiry) $institute->institute_end_date = $displayExpiry;
+            if ($displayCode) $institute->institute_code = $displayCode;
 
             $data = [
                 'institute' => $institute,
@@ -10795,6 +10892,7 @@ class AdminController extends Controller
     {
         $year = $request->get('year');
 
+        // ── 1) Modern renewal requests (institute_renewal_requests) ──
         $query = \App\Models\InstituteRenewalRequest::with('institute')
             ->where('status', 'approved')
             ->orderBy('actioned_at', 'desc');
@@ -10804,26 +10902,148 @@ class AdminController extends Controller
         }
 
         $requests = $query->get()->map(function ($req) {
+            // For legacy institutes, use affiliation_no / renew_affiliation_no as centre code
+            $displayCode = $req->institute->institute_code ?? '—';
+            if ($req->institute && $req->institute->relationLoaded('legacyData')) {
+                // already loaded
+            } else if ($req->institute) {
+                $req->institute->load('legacyData');
+            }
+            if ($req->institute && $req->institute->legacyData) {
+                $rn = $req->institute->legacyData->firstWhere('field_type', 'renew_affiliation_no');
+                $an = $req->institute->legacyData->firstWhere('field_type', 'affiliation_no');
+                if ($rn && $rn->value) $displayCode = $rn->value;
+                elseif ($an && $an->value) $displayCode = $an->value;
+            }
+
             return [
                 'id' => $req->id,
                 'institute_id' => $req->institute_id,
                 'institute_name' => $req->institute->institute_name ?? 'N/A',
-                'institute_code' => $req->institute->institute_code ?? '—',
+                'institute_code' => $displayCode,
                 'duration_years' => $req->duration_years,
                 'amount' => (float) $req->amount,
                 'renewal_year' => $req->actioned_at ? $req->actioned_at->format('Y') : '—',
                 'actioned_at' => $req->actioned_at ? $req->actioned_at->format('d-m-Y') : '—',
                 'new_expiry_date' => $req->new_expiry_date ? \Carbon\Carbon::parse($req->new_expiry_date)->format('d-m-Y') : '—',
+                'source' => 'modern',
             ];
         });
 
-        // Available years for filter
-        $availableYears = \App\Models\InstituteRenewalRequest::where('status', 'approved')
+        // ── 2) Legacy renewal data (institute_legacy_data with renewal_date) ──
+        // These are institutes imported from clg_centerlist that have
+        // renewal_date / next_renewal_date stored as legacy key-value rows.
+        $legacyRenewalInstitutes = \App\Models\InstituteLegacyData::where('field_type', 'renewal_date')
+            ->whereNotNull('value')
+            ->where('value', '!=', '')
+            ->get();
+
+        foreach ($legacyRenewalInstitutes as $legacyItem) {
+            $institute = \App\Models\AddInstitute::with('legacyData')->find($legacyItem->institute_id);
+            if (!$institute) continue;
+
+            $renewalDate = $legacyItem->value;
+            $renewalYear = \Carbon\Carbon::parse($renewalDate)->format('Y');
+
+            // Get all relevant legacy fields
+            $affDateItem = $institute->legacyData->firstWhere('field_type', 'affiliation_date');
+            $affRenewalItem = $institute->legacyData->firstWhere('field_type', 'affiliation_renewal_date');
+            $affRenewalNo = $institute->legacyData->firstWhere('field_type', 'renew_affiliation_no');
+            $affNo = $institute->legacyData->firstWhere('field_type', 'affiliation_no');
+
+            $renewalCarbon = \Carbon\Carbon::parse($renewalDate);
+            $affDateCarbon = $affDateItem && $affDateItem->value ? \Carbon\Carbon::parse($affDateItem->value) : null;
+
+            // Use affiliation_no / renew_affiliation_no as the display centre code
+            $displayCode = $affRenewalNo && $affRenewalNo->value
+                ? $affRenewalNo->value
+                : ($affNo && $affNo->value ? $affNo->value : ($institute->institute_code ?? '—'));
+
+            $now = \Carbon\Carbon::now();
+
+            // ── Entry 1: Past renewal (affiliation_renewal_date exists) ──
+            if ($affRenewalItem && $affRenewalItem->value) {
+                $approvedCarbon = \Carbon\Carbon::parse($affRenewalItem->value);
+                $approvedYear = $approvedCarbon->format('Y');
+                $prevDuration = (int) ($affDateCarbon ? $affDateCarbon->diffInYears($approvedCarbon) : 1);
+                if ($prevDuration < 1) $prevDuration = 1;
+
+                if (!$year || (string) $approvedYear === (string) $year) {
+                    $hasModern = \App\Models\InstituteRenewalRequest::where('institute_id', $institute->id)
+                        ->where('status', 'approved')
+                        ->whereYear('actioned_at', $approvedYear)->exists();
+                    if (!$hasModern) {
+                        $requests->push([
+                            'id' => 'legacy_' . $institute->id . '_prev',
+                            'institute_id' => $institute->id,
+                            'institute_name' => $institute->institute_name ?? 'N/A',
+                            'institute_code' => $displayCode,
+                            'duration_years' => $prevDuration,
+                            'amount' => 0,
+                            'renewal_year' => $approvedYear,
+                            'actioned_at' => $approvedCarbon->format('d-m-Y'),
+                            'new_expiry_date' => $renewalCarbon->format('d-m-Y'),
+                            'source' => 'legacy',
+                        ]);
+                    }
+                }
+            }
+
+            // ── Entry 2: renewal_date only if it's in the past (not future) ──
+            if ($renewalCarbon->lte($now)) {
+                if (!$year || (string) $renewalYear === (string) $year) {
+                    $hasModernCur = \App\Models\InstituteRenewalRequest::where('institute_id', $institute->id)
+                        ->where('status', 'approved')
+                        ->whereYear('actioned_at', $renewalYear)->exists();
+                    if (!$hasModernCur) {
+                        $durationYears = 1;
+                        if ($affDateCarbon && $affRenewalItem && $affRenewalItem->value) {
+                            $calcDuration = (int) $affDateCarbon->diffInYears(\Carbon\Carbon::parse($affRenewalItem->value));
+                            if ($calcDuration >= 1) $durationYears = $calcDuration;
+                        }
+                        $expiryDate = $renewalCarbon->copy()->addYears($durationYears);
+                        $requests->push([
+                            'id' => 'legacy_' . $institute->id,
+                            'institute_id' => $institute->id,
+                            'institute_name' => $institute->institute_name ?? 'N/A',
+                            'institute_code' => $displayCode,
+                            'duration_years' => $durationYears,
+                            'amount' => 0,
+                            'renewal_year' => $renewalYear,
+                            'actioned_at' => $renewalCarbon->format('d-m-Y'),
+                            'new_expiry_date' => $expiryDate->format('d-m-Y'),
+                            'source' => 'legacy',
+                        ]);
+                    }
+                }
+            }
+        } // end foreach legacyRenewalInstitutes
+
+        // Sort by renewal year desc, then actioned_at desc
+        $requests = $requests->sortByDesc('renewal_year')->sortByDesc('actioned_at')->values();
+
+        // Available years for filter — combine modern + legacy renewal years
+        $modernYears = \App\Models\InstituteRenewalRequest::where('status', 'approved')
             ->whereNotNull('actioned_at')
             ->selectRaw('YEAR(actioned_at) as year')
             ->distinct()
-            ->orderBy('year', 'desc')
             ->pluck('year');
+
+        $legacyRenewalYears = \App\Models\InstituteLegacyData::where('field_type', 'renewal_date')
+            ->whereNotNull('value')
+            ->where('value', '!=', '')
+            ->get()
+            ->map(fn ($item) => \Carbon\Carbon::parse($item->value)->format('Y'))
+            ->filter();
+        $legacyAffRenewalYears = \App\Models\InstituteLegacyData::where('field_type', 'affiliation_renewal_date')
+            ->whereNotNull('value')
+            ->where('value', '!=', '')
+            ->get()
+            ->map(fn ($item) => \Carbon\Carbon::parse($item->value)->format('Y'))
+            ->filter();
+        $legacyYears = $legacyRenewalYears->concat($legacyAffRenewalYears)->unique()->values();
+
+        $availableYears = $modernYears->concat($legacyYears)->unique()->sort()->reverse()->values();
 
         return response()->json([
             'status' => 200,
@@ -10835,6 +11055,87 @@ class AdminController extends Controller
     public function InstituteRenewalCertificate($id)
     {
         try {
+            // Handle legacy renewal IDs (prefix "legacy_")
+            if (is_string($id) && str_starts_with($id, 'legacy_')) {
+                $isPrev = str_ends_with($id, '_prev');
+                $rawId = $isPrev ? substr($id, 7, -5) : substr($id, 7);
+                $instituteId = (int) $rawId;
+                $institute = \App\Models\AddInstitute::with('legacyData')->findOrFail($instituteId);
+
+                // Extract renewal data from legacy fields
+                $renewalDateItem = $institute->legacyData->firstWhere('field_type', 'renewal_date');
+                $affDateItem = $institute->legacyData->firstWhere('field_type', 'affiliation_date');
+                $affRenewalItem = $institute->legacyData->firstWhere('field_type', 'affiliation_renewal_date');
+
+                $affDateCarbon = $affDateItem && $affDateItem->value ? \Carbon\Carbon::parse($affDateItem->value) : null;
+
+                // Determine renewal date and expiry based on previous vs current entry
+                if ($isPrev && $affRenewalItem && $affRenewalItem->value) {
+                    // Previous renewal: approved on = affiliation_renewal_date, expiry = renewal_date
+                    $renewalCarbon = \Carbon\Carbon::parse($affRenewalItem->value);
+                    $newExpiry = $renewalDateItem ? \Carbon\Carbon::parse($renewalDateItem->value) : $renewalCarbon->copy()->addYear();
+                    $durationYears = $affDateCarbon ? $affDateCarbon->diffInYears($renewalCarbon) : 1;
+                } else {
+                    // Current renewal: approved on = renewal_date, expiry = renewal_date + duration
+                    $renewalCarbon = \Carbon\Carbon::parse($renewalDateItem ? $renewalDateItem->value : date('Y-m-d'));
+                    $durationYears = 1;
+                    if ($affDateCarbon && $affRenewalItem && $affRenewalItem->value) {
+                        $calcDuration = $affDateCarbon->diffInYears(\Carbon\Carbon::parse($affRenewalItem->value));
+                        if ($calcDuration >= 1) $durationYears = $calcDuration;
+                    }
+                    $newExpiry = $renewalCarbon->copy()->addYears($durationYears);
+                }
+
+                $renewalYear = $renewalCarbon->format('Y');
+
+                // Use legacy affiliation data for dates/code
+                $legacyInfo = $institute->getLegacyAffiliationInfo();
+                $displayStart = $legacyInfo && $legacyInfo['affiliation_date'] ? $legacyInfo['affiliation_date'] : $institute->institute_date;
+                $displayCode = $legacyInfo && $legacyInfo['latest_center_code'] ? $legacyInfo['latest_center_code'] : $institute->institute_code;
+
+                // Build a mock renewalRequest-like object for the certificate view
+                $renewalRequest = new \stdClass();
+                $renewalRequest->id = $id;
+                $renewalRequest->institute_id = $institute->id;
+                $renewalRequest->duration_years = $durationYears;
+                $renewalRequest->current_expiry_date = $renewalCarbon;
+                $renewalRequest->new_expiry_date = $newExpiry;
+
+                // Issue or get existing renewal certificate document
+                $documentService = app(\App\Services\InstituteDocumentService::class);
+                $document = $documentService->issue(
+                    $displayCode ?? $institute->institute_code,
+                    'renewal_certificate',
+                    (string) $renewalYear,
+                    null,
+                    [
+                        'institute_name' => $institute->institute_name,
+                        'institute_id' => $institute->id,
+                        'renewal_request_id' => null,
+                        'renewal_year' => $renewalYear,
+                    ]
+                );
+
+                $sign = \App\Models\AddSign::first();
+
+                // Override institute dates/code with legacy values
+                if ($displayStart) $institute->institute_date = $displayStart;
+                if ($displayCode) $institute->institute_code = $displayCode;
+                $institute->institute_end_date = $newExpiry;
+
+                $data = [
+                    'institute' => $institute,
+                    'document' => $document,
+                    'sign' => $sign,
+                    'renewalRequest' => $renewalRequest,
+                    'renewalYear' => $renewalYear,
+                    'renewalDate' => $renewalCarbon->format('Y-m-d'),
+                ];
+
+                return view('admindashboard.institute-renewal-certificate', $data);
+            }
+
+            // ── Modern renewal request path ──
             $renewalRequest = \App\Models\InstituteRenewalRequest::with('institute')->findOrFail($id);
 
             if ($renewalRequest->status !== 'approved') {
@@ -10848,10 +11149,17 @@ class AdminController extends Controller
             $renewalYear = $renewalRequest->actioned_at ? $renewalRequest->actioned_at->format('Y') : date('Y');
             $renewalDate = $renewalRequest->actioned_at ? $renewalRequest->actioned_at->format('Y-m-d') : date('Y-m-d');
 
+            // Use legacy affiliation data for old (imported) institutes — same logic
+            // as the View Institutes table so the certificate shows consistent data.
+            $legacyInfo = $institute->getLegacyAffiliationInfo();
+            $displayStart = $legacyInfo && $legacyInfo['affiliation_date'] ? $legacyInfo['affiliation_date'] : $institute->institute_date;
+            $displayExpiry = $legacyInfo && $legacyInfo['expiry_date'] ? $legacyInfo['expiry_date'] : $institute->institute_end_date;
+            $displayCode  = $legacyInfo && $legacyInfo['latest_center_code'] ? $legacyInfo['latest_center_code'] : $institute->institute_code;
+
             // Issue or get existing renewal certificate document
             $documentService = app(\App\Services\InstituteDocumentService::class);
             $document = $documentService->issue(
-                $institute->institute_code,
+                $displayCode ?? $institute->institute_code,
                 'renewal_certificate',
                 (string) $renewalYear,
                 null,
@@ -10864,6 +11172,11 @@ class AdminController extends Controller
             );
 
             $sign = \App\Models\AddSign::first();
+
+            // Override institute dates/code with legacy values for the view
+            if ($displayStart) $institute->institute_date = $displayStart;
+            if ($displayExpiry) $institute->institute_end_date = $displayExpiry;
+            if ($displayCode) $institute->institute_code = $displayCode;
 
             $data = [
                 'institute' => $institute,
@@ -11332,19 +11645,26 @@ class AdminController extends Controller
         // Get signature & stamp from AddSign
         $sign = AddSign::first();
 
+        // Use legacy affiliation data for old (imported) institutes — same logic
+        // as the View Institutes table so the ID card shows consistent data.
+        $legacyInfo = $institute->getLegacyAffiliationInfo();
+        $displayStart = $legacyInfo && $legacyInfo['affiliation_date'] ? $legacyInfo['affiliation_date'] : $institute->institute_date;
+        $displayExpiry = $legacyInfo && $legacyInfo['expiry_date'] ? $legacyInfo['expiry_date'] : $institute->institute_end_date;
+        $displayCode  = $legacyInfo && $legacyInfo['latest_center_code'] ? $legacyInfo['latest_center_code'] : $institute->institute_code;
+
         // Generate QR code via InstituteDocumentService
         $documentService = app(\App\Services\InstituteDocumentService::class);
-        $document = $documentService->issue($institute->institute_code, 'id_card', 'institute');
+        $document = $documentService->issue($displayCode ?? $institute->institute_code, 'id_card', 'institute');
         // PNG (raster) QR so it survives html2canvas export to image (SVG-in-<img> does not).
         $qrCodeBase64 = $documentService->qrImagePng($document);
 
         $data = [
             'institute' => $institute,
             'centre_name' => strtoupper($institute->institute_name ?? '—'),
-            'centre_code' => $institute->institute_code ?? '—',
+            'centre_code' => $displayCode ?? ($institute->institute_code ?? '—'),
             'centre_address' => $institute->institute_address ?? '—',
-            'affiliation_date' => $institute->institute_date ? \Carbon\Carbon::parse($institute->institute_date)->format('d/m/Y') : '—',
-            'valid_upto' => $institute->institute_end_date ? \Carbon\Carbon::parse($institute->institute_end_date)->format('d/m/Y') : '—',
+            'affiliation_date' => $displayStart ? \Carbon\Carbon::parse($displayStart)->format('d/m/Y') : '—',
+            'valid_upto' => $displayExpiry ? \Carbon\Carbon::parse($displayExpiry)->format('d/m/Y') : '—',
             'status' => ucfirst($institute->institute_status ?? 'Active'),
             'head_name' => $institute->head_name ?? '—',
             'head_position' => $institute->head_position ?? '—',
@@ -12782,9 +13102,9 @@ class AdminController extends Controller
     public function Student226Admission(Request $request)
     {
         $request->validate([
-            's226-name' => 'required',
-            's226-fathername' => 'required',
-            's226-mothername' => 'required',
+            's226-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
+            's226-fathername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
+            's226-mothername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
             's226-email' => 'required|email',
             's226-mobile-number' => 'required|digits:10',
             's226-aadhaar-no' => 'required|digits:12',
@@ -12825,6 +13145,20 @@ class AdminController extends Controller
             's226-class-twmarksobtained' => 'nullable',
             's226-class-twsupporteddocument' => 'nullable|mimes:pdf',
         ]);
+
+        // Minimum age validation: student must be at least 16 years old
+        $dob = $request['s226-dob'];
+        if ($dob) {
+            $dobDate = \Carbon\Carbon::parse($dob);
+            $age = $dobDate->diffInYears(now());
+            if ($age < 16) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Student must be at least 16 years old. Current age: ' . $age . ' years.',
+                    'errors' => ['s226-dob' => ['Student must be at least 16 years old.']],
+                ], 422);
+            }
+        }
 
         $duplicate = $this->findDuplicateAadhaarAdmission(
             $request['s226-aadhaar-no'],
@@ -12876,10 +13210,10 @@ class AdminController extends Controller
             'old_class_professionalmarksobtained' => $request['s226-class-professionalmarksobtained'],
             'applicant_transaction_id' => $request['s226-transaction-id'] ?? null,
             'bar_code' => rand(1000000000, 9999999999),
-            'serial_no' => 'R50' . rand(100, 999),
+            'serial_no' => $this->uniqueSerialNo(),
             'application_no' => $this->uniqueApplicationNo(),
             'password' => $this->generateStrongPassword(8),
-            'enrollment_no' => $this->student226EnrollmentNumber($request['s226-session'] ?? null),
+            'enrollment_no' => null,  // Enrollment generated only when approved
             'old_class_twschoolinstitution' => $request['s226-class-twschoolinstitution'],
             'old_class_twboardorcouncil' => $request['s226-class-twboardorcouncil'],
             'old_class_twfullmarks' => $request['s226-class-twfullmarks'],
@@ -12921,6 +13255,7 @@ class AdminController extends Controller
             $walletWarning = "Application saved as PENDING. Institute wallet has insufficient balance: ₹{$currentBalance} available, ₹{$courseFees} required. Please ask the institute to top-up, then approve from the pending tab.";
         } else {
             $matchData['status'] = 'approved';
+            $matchData['enrollment_no'] = $this->student226EnrollmentNumber($request['s226-session'] ?? null);
         }
 
         try {

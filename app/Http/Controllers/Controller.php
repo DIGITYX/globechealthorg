@@ -99,6 +99,59 @@ abstract class Controller extends \Illuminate\Routing\Controller
      * none of them, so no two forms can ever share the same application number
      * regardless of session, batch or course.
      */
+    /**
+     * Generate a globally-unique 5-digit serial number across ALL student tables
+     * (old / 22-26) in both institute and admin panels.
+     */
+    protected function uniqueSerialNo(): string
+    {
+        $tables = [
+            [\App\Models\OldStudentfromInstituteNew::class, 'serial_no'],
+            [\App\Models\OldStudentfromNew::class, 'serial_no'],
+            [\App\Models\OldStudentfromInstituteNew226::class, 'serial_no'],
+            [\App\Models\OldStudentfromNew226::class, 'serial_no'],
+        ];
+
+        do {
+            $no = (string) random_int(10000, 99999);
+            $exists = false;
+            foreach ($tables as [$model, $col]) {
+                if ($model::where($col, $no)->exists()) {
+                    $exists = true;
+                    break;
+                }
+            }
+        } while ($exists);
+
+        return $no;
+    }
+
+    /**
+     * Generate a globally-unique 10-digit barcode across ALL old / 22-26 student tables.
+     */
+    protected function uniqueBarCode(): string
+    {
+        $tables = [
+            [\App\Models\OldStudentfromInstituteNew::class, 'bar_code'],
+            [\App\Models\OldStudentfromNew::class, 'bar_code'],
+            [\App\Models\OldStudentfromInstituteNew226::class, 'bar_code'],
+            [\App\Models\OldStudentfromNew226::class, 'bar_code'],
+        ];
+
+        do {
+            $no = (string) random_int(1000000000, 9999999999);
+            $exists = false;
+            foreach ($tables as [$model, $col]) {
+                if ($model::where($col, $no)->exists()) {
+                    $exists = true;
+                    break;
+                }
+            }
+        } while ($exists);
+
+        return $no;
+    }
+
     protected function uniqueApplicationNo(): int
     {
         $tables = [

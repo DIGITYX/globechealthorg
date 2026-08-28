@@ -248,16 +248,24 @@
             white-space: nowrap;
         }
 
-        /* Sized so each half of the address (split by the explicit <br>) stays on a
-           single line — Montserrat is wider than the original Arial, so the first
-           half was wrapping "Road," onto a 3rd line. */
+        /* The (dynamic) head-office address wraps within the remaining footer width
+           and is clamped to 2 lines, so the card design stays fixed no matter how
+           long the admin's address is. */
         .footer-address {
             font-size: 10px;
             font-weight: 600;
             letter-spacing: -0.2px;
             color: rgba(55, 12, 12, 0.84);
             line-height: 1.25;
-            white-space: nowrap;
+            flex: 1;
+            min-width: 0;
+            white-space: normal;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
 
         /* ===== PRINT: locks to a portrait ID-1 card (54 x 85.6 mm) ===== */
@@ -329,19 +337,33 @@
 @php
 // ===== Student photo base64 (try every storage location legacy students use) =====
 $studentPhotoBase64 = null;
+// Fallback public URL (works when the web server serves /storage but PHP cannot
+// read the file directly, e.g. permission differences on production). Same
+// convention as the admission list (oldStuFileUrl): files with a "studentdetails/"
+// prefix live directly under /storage; legacy bare filenames live under
+// /storage/old_student (with /storage/old_student_new as a fallback).
+$studentPhotoUrl = null;
+$studentPhotoUrlAlt = null;
 if (!empty($student->old_profile_img)) {
-    $photoFile = $student->old_profile_img;
+    $photoFile = ltrim((string) $student->old_profile_img, '/');
+    if (strpos($photoFile, 'studentdetails/') === 0) {
+        $studentPhotoUrl = asset('storage/' . $photoFile);
+    } else {
+        $studentPhotoUrl = asset('storage/old_student/' . $photoFile);
+        $studentPhotoUrlAlt = asset('storage/old_student_new/' . $photoFile);
+    }
     $photoCandidates = [
         storage_path('app/public/' . $photoFile),
+        storage_path('app/public/studentdetails/' . $photoFile),
         storage_path('app/public/old_student/' . $photoFile),
         storage_path('app/public/old_student_new/' . $photoFile),
         public_path('storage/' . $photoFile),
     ];
     foreach ($photoCandidates as $photoPath) {
-        if (is_file($photoPath)) {
+        if (@is_file($photoPath) && @is_readable($photoPath)) {
             $ext = strtolower(pathinfo($photoPath, PATHINFO_EXTENSION));
             $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
-            $studentPhotoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($photoPath));
+            $studentPhotoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(@file_get_contents($photoPath));
             break;
         }
     }
@@ -397,9 +419,14 @@ if (!empty($director_signature)) {
 }
 
 // ===== Head office address (footer — matches the design) =====
-$footerAddress = (($adminInfo ?? null) && $adminInfo->is_active && $adminInfo->address)
-    ? str_replace(', ', ',<br>', $adminInfo->address)
-    : 'Ground Floor Right Side Blk, 4 Debinibas Road,<br>Dumdum, Motijheel, Kolkata-700074';
+// Address always comes from Admin Info when one is saved (independent of the
+// is_active toggle), falling back to the default only when none is set. Raw
+// address only — it WRAPS naturally inside the fixed footer (clamped to 2 lines
+// in CSS). Forcing a <br> after every comma exploded a normal multi-comma
+// address into many lines and broke the card layout.
+$footerAddress = (($adminInfo ?? null) && !empty($adminInfo->address))
+    ? $adminInfo->address
+    : 'Ground Floor Right Side Blk, 4 Debinibas Road, Dumdum, Motijheel, Kolkata-700074';
 @endphp
 
 <div class="print-page">
@@ -423,6 +450,10 @@ $footerAddress = (($adminInfo ?? null) && $adminInfo->is_active && $adminInfo->a
         <div class="photo-circle">
             @if($studentPhotoBase64)
                 <img src="{{ $studentPhotoBase64 }}" alt="Student Photo">
+            @elseif($studentPhotoUrl)
+                <img src="{{ $studentPhotoUrl }}" alt="Student Photo"
+                     data-alt="{{ $studentPhotoUrlAlt }}"
+                     onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt='';}else{this.outerHTML='<div class=&quot;no-photo&quot;>NO PHOTO</div>';}">
             @else
                 <div class="no-photo">NO PHOTO</div>
             @endif
@@ -494,7 +525,7 @@ $footerAddress = (($adminInfo ?? null) && $adminInfo->is_active && $adminInfo->a
     <!-- FOOTER: Head Office Address at bottom -->
     <div class="footer">
         <span class="footer-label">Head Office Address :</span>
-        <span class="footer-address">{!! $footerAddress !!}</span>
+        <span class="footer-address">{{ $footerAddress }}</span>
     </div>
 
 </div>

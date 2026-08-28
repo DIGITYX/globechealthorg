@@ -17,7 +17,7 @@
                     <h3 class="text-center fw-bold main-font fze-2 mb-4">22-26 Student Marksheet</h3>
                     <div class="row mb-4">
                         <div class="col-md-6">
-                            <p class="fze mb-1"><strong>Enrollment No:</strong> {{ $semSem->enrollment_no }}</p>
+                            <p class="fze mb-1"><strong>Enrollment No:</strong> {{ preg_replace('/-\d+$/', '', $semSem->enrollment_no ?? '') }}</p>
                             <p class="fze mb-1"><strong>Semester/Year:</strong> {{ $syllabusYear }}</p>
                             <p class="fze mb-1"><strong>Student Name:</strong> {{ $marks->first()->student_name ?? 'N/A' }}</p>
                             <p class="fze mb-1"><strong>Course:</strong> {{ $marks->first()->course_name ?? 'N/A' }}</p>
@@ -63,7 +63,7 @@
                                 @forelse($marks as $mark)
                                 <tr>
                                     <td class="fze text-center">{{ $loop->iteration }}</td>
-                                    <td class="fze text-center">{{ $mark->subject_code ?? '-' }}</td>
+                                    <td class="fze text-center">{{ $subjectCodes[$mark->subject_name] ?? '-' }}</td>
                                     <td class="fze text-capitalize">{{ $mark->subject_name }}</td>
                                     <td class="fze text-center">{{ $mark->theory_max_marks ?? '-' }}</td>
                                     <td class="fze text-center">{{ $mark->practical_max_marks ?? '-' }}</td>

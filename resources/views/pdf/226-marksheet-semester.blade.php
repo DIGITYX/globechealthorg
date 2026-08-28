@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <title>22-26 Marksheet - {{ $semSem->enrollment_no }}</title>
+    <title>22-26 Marksheet - {{ preg_replace('/-\d+$/', '', $semSem->enrollment_no ?? '') }}</title>
     <style>
         @page { margin: 15px; }
         body { font-family: 'DejaVu Sans', sans-serif; font-size: 11px; color: #000; }
@@ -72,7 +72,7 @@
             <td style="width:60%;">
                 <strong>NAME :</strong> {{ $marks->first()->student_name ?? 'N/A' }}<br>
                 <strong>FATHER'S/HUSBAND'S NAME :</strong> {{ $marks->first()->father_name ?? 'N/A' }}<br>
-                <strong>ENROLLMENT NO. :</strong> {{ $semSem->enrollment_no }}<br>
+                <strong>ENROLLMENT NO. :</strong> {{ preg_replace('/-\d+$/', '', $semSem->enrollment_no ?? '') }}<br>
                 <strong>COURSE NAME :</strong> {{ $marks->first()->course_name ?? 'N/A' }}<br>
                 <strong>INSTITUTE/COLLEGE NAME :</strong> {{ $instituteName ?: 'N/A' }}
             </td>

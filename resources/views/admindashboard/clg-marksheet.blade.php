@@ -459,45 +459,7 @@
             height: auto;
         }
 
-        /* Remove padding from the merged cell so the grid touches the edges */
-        .result-overall-box {
-            padding: 0 !important;
-            vertical-align: middle !important;
-        }
-
-        /* Create the 2x2 Grid (original index design) */
-        .result-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr; /* 2 equal columns */
-            grid-template-rows: 1fr 1fr;    /* 2 equal rows */
-            width: 100%;
-            height: 100%;
-            min-height: 60px; /* Ensures the box has enough height */
-        }
-
-        /* Style each box inside the grid */
-        .grid-cell {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 5px;
-            box-sizing: border-box;
-            font-size: 14px;
-        }
-
-        /* Add the vertical divider line (between col 1 and col 2) */
-        .grid-cell.left-col {
-                    border-right: 2px solid #333;
-                    margin: -7px 0px 0px 0px;
-                    height: 50px;
-        }
-
-        /* Add the horizontal divider line (between row 1 and row 2) */
-        .grid-cell.top-row {
-            border-bottom: 2px solid #333;
-            margin: 0px 0px 7px 0px;
-            height: 36px;
-        }
+        /* No additional styles needed — Grade/Grade Point are regular table cells now (matching 22-26 format) */
 
         /* Certificate-style print → exactly ONE A4 portrait page.
            The sheet is a fixed 1000 x 1414px (A4's 1:1.414 ratio), scaled to A4
@@ -743,17 +705,17 @@
             <div class="year-summary-container">
                 @php
                     $yearCount = count($yearData);
-                    $yearColW  = $yearCount > 0 ? (int) floor(60 / $yearCount) : 0;
+                    $yearColW  = $yearCount > 0 ? (int) floor(45 / $yearCount) : 0;
                 @endphp
                 <table class="year-table">
                     <thead>
                         <tr>
-                            <th style="width: 13%;">Year</th>
+                            <th style="width: 15%;">Year</th>
                             @foreach($yearData as $yd)
                                 <th style="width: {{ $yearColW }}%;">{{ $yd['label'] }}<br>Year</th>
                             @endforeach
-                            <th style="width: 11%;">Grand Total</th>
-                            <th style="width: 17%;">Result<br>Overall:</th>
+                            <th style="width: 18%;">Grand Total</th>
+                            <th colspan="2" style="width: 21%;">Result<br>Overall:</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -763,18 +725,8 @@
                                 <td class="highlight-cell">{{ $yd['full'] !== null ? $yd['full'] : '' }}</td>
                             @endforeach
                             <td class="highlight-cell">{{ $totalFull }}</td>
-
-                            <!-- Merged cell with 2x2 Grid inside (original index design) -->
-                            <td rowspan="2" class="grade-overall grade-cell result-overall-box">
-                                <div class="result-grid">
-                                    <!-- Row 1 -->
-                                    <div class="grid-cell left-col top-row">Grade</div>
-                                    <div class="grid-cell top-row value">{{ $overallGrade }}</div>
-                                    <!-- Row 2 -->
-                                    <div class="grid-cell left-col">Grade Point</div>
-                                    <div class="grid-cell value">{{ $overallGradePoint }}</div>
-                                </div>
-                            </td>
+                            <td><strong>Grade</strong></td>
+                            <td class="highlight-cell">{{ $overallGrade }}</td>
                         </tr>
                         <tr class="grand-total-roww">
                             <td>Total Marks<br>Obtained</td>
@@ -782,7 +734,8 @@
                                 <td class="highlight-cell">{{ $yd['obtained'] !== null ? $yd['obtained'] : '' }}</td>
                             @endforeach
                             <td class="highlight-cell">{{ $totalObtained }}</td>
-                            <!-- 6th td removed: merged via rowspan above -->
+                            <td><strong>Grade Point</strong></td>
+                            <td class="highlight-cell">{{ $overallGradePoint }}</td>
                         </tr>
                     </tbody>
                 </table>

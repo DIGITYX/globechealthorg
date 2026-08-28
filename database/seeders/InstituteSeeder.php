@@ -17,7 +17,7 @@ class InstituteSeeder extends Seeder
             'institute_end_date' => '2026-12-31',
             'password'           => Hash::make('institute@123'),
             'password_show'      => 'institute@123',
-            'institute_code'     => 'GIT001',
+            'institute_code'     => 'SDI10101',
         ]);
     }
 }

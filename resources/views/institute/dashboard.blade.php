@@ -3031,34 +3031,6 @@
                                     </div>
                                 </div>
                                 <div class="tab-pane fade" id="inst-old-app-approved">
-                                    <div class="row g-2 mb-3">
-                                        <div class="col-md-4">
-                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-old-approved-filter-dept">
-                                                <option value="">All Departments</option>
-                                                @forelse($oldInstituteDepartments as $dept)
-                                                <option value="{{ $dept }}">{{ $dept }}</option>
-                                                @empty
-                                                @endforelse
-                                            </select>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-old-approved-filter-course">
-                                                <option value="">All Courses</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <select class="form-select shadow-none fze main-font" id="inst-old-approved-filter-session">
-                                                <option value="">All Sessions</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <select class="form-select shadow-none fze main-font" id="inst-old-approved-filter-legacy">
-                                                <option value="">All Students</option>
-                                                <option value="1">Old Data</option>
-                                                <option value="0">New (Admissions)</option>
-                                            </select>
-                                        </div>
-                                    </div>
                                     <div class="table-responsive">
                                         <table class="table table-bordered table-hover mb-0 old-application-student-table">
                                             <thead style="background-color:#d1e7dd;">

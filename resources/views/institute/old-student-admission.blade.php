@@ -9,15 +9,15 @@
                         <h3 class="text-uppercase fze main-font fw-semibold mb-3 text-decoration-underline">personal details<i class="bi bi-chevron-double-right me-2"></i></h3>
                         <div class="col-md-6 pe-1 mb-2">
                             <label for="old-name" class="form-label text-capitalize main-font fze">name</label>
-                            <input type="text" class="form-control shadow-none fze" id="old-name" name="old-name">
+                            <input type="text" class="form-control shadow-none fze" id="old-name" name="old-name" pattern="^[A-Za-z.'\s-]+$" title="Name should contain only letters, spaces, dots, hyphens and apostrophes" oninput="this.value=this.value.replace(/[^A-Za-z.'\s-]/g,'')">
                         </div>
                         <div class="col-md-6 ps-1 mb-2">
                             <label for="old-fathername" class="form-label text-capitalize main-font fze">father's name</label>
-                            <input type="text" class="form-control shadow-none fze" id="old-fathername" name="old-fathername">
+                            <input type="text" class="form-control shadow-none fze" id="old-fathername" name="old-fathername" pattern="^[A-Za-z.'\s-]+$" title="Father name should contain only letters, spaces, dots, hyphens and apostrophes" oninput="this.value=this.value.replace(/[^A-Za-z.'\s-]/g,'')">
                         </div>
                         <div class="col-md-6 pe-1 mb-2">
                             <label for="old-mothername" class="form-label text-capitalize main-font fze">mother's name</label>
-                            <input type="text" class="form-control shadow-none fze" id="old-mothername" name="old-mothername">
+                            <input type="text" class="form-control shadow-none fze" id="old-mothername" name="old-mothername" pattern="^[A-Za-z.'\s-]+$" title="Mother name should contain only letters, spaces, dots, hyphens and apostrophes" oninput="this.value=this.value.replace(/[^A-Za-z.'\s-]/g,'')">
                         </div>
                         <div class="col-md-6 ps-1 mb-2">
                             <label for="old-email" class="form-label text-capitalize main-font fze">email id</label>

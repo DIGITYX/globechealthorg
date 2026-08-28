@@ -127,11 +127,11 @@
         .info-section {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 16px;
             margin-bottom: 7px;
             font-size: 14px;
             line-height: 1.2;
-            margin-right: -173px;
+            margin-right: -237px;
         }
 
         .info-label { color: #9a2d2d; font-weight: bold; }
@@ -140,15 +140,23 @@
 
         .marks-table-container { margin: var(--sec-gap, 18px) 0; overflow-x: auto; }
 
+        /* Single-line border technique (border-collapse: separate + each cell
+           draws only its right & bottom border) so html2canvas renders ONE clean
+           line per edge. With border-collapse: collapse, html2canvas draws each
+           cell's shared border separately, doubling them → bold borders in the JPG. */
         .marks-table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-top: 2px solid #9a2d2d;
+            border-left: 2px solid #9a2d2d;
             background: transparent;
             font-size: var(--cell-fs, 13px);
         }
 
         .marks-table th, .marks-table td {
-            border: 2px solid #9a2d2d;
+            border-right: 2px solid #9a2d2d;
+            border-bottom: 2px solid #9a2d2d;
             padding: var(--row-pad-y, 8px) 6px;
             text-align: center !important;
             color: #9a2d2d;
@@ -163,26 +171,38 @@
         .result-row { font-weight: bold; font-size: 14px; }
 
         /* Result row: no vertical dividers between Result / Percentage / Division
-           (matches the official layout) — only the outer left & right borders. */
-        .result-row td { border-left: none; border-right: none; }
-        .result-row td:first-child { border-left: 2px solid #9a2d2d; }
+           (matches the official layout) — only the outer right border (the outer
+           left comes from the table's border-left). */
+        .result-row td { border-right: none; }
         .result-row td:last-child { border-right: 2px solid #9a2d2d; }
 
         .summary-table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-top: 2px solid #9a2d2d;
+            border-left: 2px solid #9a2d2d;
             margin: var(--sec-gap, 18px) 0;
             background: transparent;
             font-size: 13px;
         }
 
         .summary-table th, .summary-table td {
-            border: 1.5px solid #9a2d2d;
+            border-right: 2px solid #9a2d2d;
+            border-bottom: 2px solid #9a2d2d;
             padding: 8px 6px;
             text-align: center;
             color: #9a2d2d;
             background: transparent;
         }
+
+        /* Fifth & Sixth Sem columns: wider boxes, header on ONE line.
+           First–Fourth Sem/Year keep their normal two-line wrapping. */
+        .summary-table .wide-col { min-width: 90px; }
+        .summary-table th.wide-col { white-space: nowrap; }
+
+        /* Slightly bigger value boxes for Grade / Grade Point under "Result Overall". */
+        .summary-table tbody tr td:last-child { min-width: 57px; }
 
         .footer-section {
             margin-top: var(--footer-gap, 30px);
@@ -203,11 +223,10 @@
         .footer-right .signature-section { align-items: flex-end; }
 
         .signature-image { width: 130px; height: 55px; display: block; }
-        .signature-title { color: #9a2d2d; font-size: 14px; margin-top: 4px; border-top: 1.5px solid #9a2d2d; padding-top: 4px; width: 150px; text-align: center; }
+        .signature-title { color: #9a2d2d; font-size: 14px; margin-top: 4px; padding-top: 4px; width: 150px; text-align: center; }
 
         .controller-section {
             grid-column: 1 / -1;
-            margin-top: var(--ctrl-gap, 20px);
             display: grid;
             grid-template-columns: auto 1fr auto;
             align-items: center;
@@ -215,7 +234,7 @@
         }
         .controller-title { color: #9a2d2d; font-size: 16px; text-align: left; white-space: nowrap; }
         .barcode { width: 260px; height: auto; justify-self: center; display: block; }
-        .qr-code { width: 85px; height: 85px; justify-self: end; display: block; }
+        .qr-code { width: 95px; height: 95px; justify-self: end; display: block; }
 
         /* Print → one A4 portrait page. The sheet keeps its authored 255mm layout and
            is scaled DOWN as one uniform layer, so the hacky margins never reflow/break.
@@ -278,19 +297,36 @@
     @php
     // ===== Student photo base64 (try every storage location legacy students use) =====
     $studentPhotoBase64 = null;
+    // Fallback public URL (works when the web server serves /storage but PHP
+    // cannot read the file directly, e.g. permission differences on production).
+    // Same convention as the admission list (oldStuFileUrl): files with a
+    // "studentdetails/" prefix live directly under /storage; legacy bare filenames
+    // live under /storage/old_student (with /storage/old_student_new as a fallback).
+    $studentPhotoUrl = null;
+    $studentPhotoUrlAlt = null;
     if (!empty($student) && !empty($student->old_profile_img)) {
-        $photoFile = $student->old_profile_img;
+        $pf = ltrim((string) $student->old_profile_img, '/');
+        if (strpos($pf, 'studentdetails/') === 0) {
+            $studentPhotoUrl = asset('storage/' . $pf);
+        } else {
+            $studentPhotoUrl = asset('storage/old_student/' . $pf);
+            $studentPhotoUrlAlt = asset('storage/old_student_new/' . $pf);
+        }
+    }
+    if (!empty($student) && !empty($student->old_profile_img)) {
+        $photoFile = ltrim((string) $student->old_profile_img, '/');
         $photoCandidates = [
             storage_path('app/public/' . $photoFile),
+            storage_path('app/public/studentdetails/' . $photoFile),
             storage_path('app/public/old_student/' . $photoFile),
             storage_path('app/public/old_student_new/' . $photoFile),
             public_path('storage/' . $photoFile),
         ];
         foreach ($photoCandidates as $photoPath) {
-            if (is_file($photoPath)) {
+            if (@is_file($photoPath) && @is_readable($photoPath)) {
                 $ext = strtolower(pathinfo($photoPath, PATHINFO_EXTENSION));
                 $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
-                $studentPhotoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($photoPath));
+                $studentPhotoBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(@file_get_contents($photoPath));
                 break;
             }
         }
@@ -323,8 +359,11 @@
     $checkedByBase64   = $signBase64('checked_by');
     $controllerBase64  = $signBase64('examination_controller');
 
+    // ===== Display enrollment: strip -2 suffix used for DB uniqueness =====
+    $displayEnrollment = preg_replace('/-\d+$/', '', $semSem->enrollment_no ?? '');
+
     // ===== QR code (dynamic) =====
-    $qrText = 'NAME: ' . ($student->old_name ?? '') . ', ENROLLMENT NO: ' . ($semSem->enrollment_no ?? '') . ', COURSE: ' . ($student->old_course ?? '') . ', SR.NO: ' . ($serialNo ?? '') . ', DOB: ' . ($student->old_dob ?? '') . ', DATE OF ISSUE: ' . ($issueDate ?? '');
+    $qrText = 'NAME: ' . ($student->old_name ?? '') . ', ENROLLMENT NO: ' . $displayEnrollment . ', COURSE: ' . ($student->old_course ?? '') . ', SR.NO: ' . ($serialNo ?? '') . ', DOB: ' . ($student->old_dob ?? '') . ', DATE OF ISSUE: ' . ($issueDate ?? '');
     @endphp
 
     <div class="a4-container" id="printableArea">
@@ -353,6 +392,10 @@
                 </div>
                 @if($studentPhotoBase64)
                     <img src="{{ $studentPhotoBase64 }}" alt="Student Photo" class="student-photo">
+                @elseif($studentPhotoUrl)
+                    <img src="{{ $studentPhotoUrl }}" alt="Student Photo" class="student-photo"
+                         data-alt="{{ $studentPhotoUrlAlt }}"
+                         onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt='';}else{this.outerHTML='<div class=&quot;student-photo&quot; style=&quot;display:flex;align-items:center;justify-content:center;color:#9a2d2d;font-size:11px;&quot;>NO PHOTO</div>';}">
                 @else
                     <div class="student-photo" style="display:flex;align-items:center;justify-content:center;color:#9a2d2d;font-size:11px;">NO PHOTO</div>
                 @endif
@@ -362,7 +405,7 @@
                 <div class="info-column">
                     <div class="info-row"><span class="info-label">NAME : </span><span class="info-value">{{ $studentName }}</span></div>
                     <div class="info-row"><span class="info-label">FATHER'S/HUSBAND'S NAME : </span><span class="info-value">{{ $fatherName }}</span></div>
-                    <div class="info-row"><span class="info-label">ENROLLMENT NO. : </span><span class="info-value">{{ $semSem->enrollment_no }}</span></div>
+                    <div class="info-row"><span class="info-label">ENROLLMENT NO. : </span><span class="info-value">{{ $displayEnrollment }}</span></div>
                     <div class="info-row"><span class="info-label">COURSE NAME : </span><span class="info-value">{{ $courseName }}</span></div>
                     <div class="info-row"><span class="info-label">INSTITUTE/COLLEGE NAME : </span><span class="info-value">{{ $instituteName }}</span></div>
                 </div>
@@ -434,18 +477,18 @@
                 <thead>
                     <tr>
                         <th>Sem/Year</th>
-                        @foreach($yearData as $yd)
-                            <th>{{ $yd['label'] }}</th>
+                        @foreach($yearColumns as $yd)
+                            <th @class(['wide-col' => $loop->index >= 4])>{{ $yd['label'] }}</th>
                         @endforeach
                         <th>Grand Total</th>
-                        <th colspan="2">Result Overall:</th>
+                        <th colspan="2">Result<br>Overall:</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td><strong>Full Marks</strong></td>
-                        @foreach($yearData as $yd)
-                            <td>{{ $yd['full'] !== null ? $yd['full'] : '' }}</td>
+                        @foreach($yearColumns as $yd)
+                            <td @class(['wide-col' => $loop->index >= 4])>{{ $yd['full'] !== null ? $yd['full'] : '' }}</td>
                         @endforeach
                         <td>{{ $totalFull }}</td>
                         <td><strong>Grade</strong></td>
@@ -453,8 +496,8 @@
                     </tr>
                     <tr>
                         <td><strong>Total Marks Obtained</strong></td>
-                        @foreach($yearData as $yd)
-                            <td>{{ $yd['obtained'] !== null ? $yd['obtained'] : '' }}</td>
+                        @foreach($yearColumns as $yd)
+                            <td @class(['wide-col' => $loop->index >= 4])>{{ $yd['obtained'] !== null ? $yd['obtained'] : '' }}</td>
                         @endforeach
                         <td>{{ $totalObtained }}</td>
                         <td><strong>Grade Point</strong></td>
@@ -587,7 +630,7 @@
 
     function downloadImage() {
         var container = document.getElementById("printableArea");
-        var studentName = "{{ $semSem->enrollment_no }}";
+        var studentName = "{{ $displayEnrollment }}";
         html2canvas(container, {
             allowTaint: true,
             useCORS: true,

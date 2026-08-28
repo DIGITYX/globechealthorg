@@ -597,9 +597,9 @@ class InstituteController extends Controller
     public function Institute226StudentAdmission(Request $request)
     {
         $request->validate([
-            's226-name' => 'required',
-            's226-fathername' => 'required',
-            's226-mothername' => 'required',
+            's226-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
+            's226-fathername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
+            's226-mothername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
             's226-email' => 'required|email',
             's226-mobile-number' => 'required|digits:10',
             's226-aadhaar-no' => 'required|digits:12',
@@ -641,8 +641,11 @@ class InstituteController extends Controller
             's226-class-twsupporteddocument' => 'nullable|mimes:pdf',
         ], [
             's226-name.required' => 'Please Enter Students Name',
+            's226-name.regex' => 'Student name should contain only letters and spaces',
             's226-fathername.required' => 'Please Enter Students Father Name',
+            's226-fathername.regex' => 'Father name should contain only letters and spaces',
             's226-mothername.required' => 'Please Enter Students Mother Name',
+            's226-mothername.regex' => 'Mother name should contain only letters and spaces',
             's226-email.required' => 'Please Enter Students Email',
             's226-email.email' => 'Please Enter Valid Email',
             's226-mobile-number.required' => 'Please Enter Students Mobile Number',
@@ -661,6 +664,7 @@ class InstituteController extends Controller
             's226-nationality.required' => 'Please Select Students Nationality',
             's226-centre.required' => 'Please Select Students Centre',
             's226-dob.required' => 'Please Enter Students Date of Birth',
+            's226-dob.date' => 'Please Enter Valid Date of Birth',
             's226-profile-img.required' => 'Please Upload Students Profile Image',
             's226-profile-img.mimes' => 'Please Upload Only Image File',
             's226-profile-img.max' => 'Profile image must be less than 300KB',
@@ -674,6 +678,20 @@ class InstituteController extends Controller
             's226-zip.digits' => 'Pin code must be 6 digits long.',
             's226-state.required' => 'Please Enter Students State',
         ]);
+
+        // Minimum age validation: student must be at least 16 years old
+        $dob = $request['s226-dob'];
+        if ($dob) {
+            $dobDate = \Carbon\Carbon::parse($dob);
+            $age = $dobDate->diffInYears(now());
+            if ($age < 16) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Student must be at least 16 years old. Current age: ' . $age . ' years.',
+                    'errors' => ['s226-dob' => ['Student must be at least 16 years old.']],
+                ], 422);
+            }
+        }
 
         $duplicate = $this->findDuplicateAadhaarAdmission(
             $request['s226-aadhaar-no'],
@@ -723,11 +741,11 @@ class InstituteController extends Controller
             'old_class_professionalboard' => $request['s226-class-professionalboard'],
             'old_class_professionalfullmarks' => $request['s226-class-professionalfullmarks'],
             'old_class_professionalmarksobtained' => $request['s226-class-professionalmarksobtained'],
-            'bar_code' => rand(1000000000, 9999999999),
-            'serial_no' => 'R50' . rand(100, 999),
+            'bar_code' => $this->uniqueBarCode(),
+            'serial_no' => $this->uniqueSerialNo(),
             'application_no' => $this->uniqueApplicationNo(),
             'password' => $this->generateStrongPassword(8),
-            'enrollment_no' => $this->student226EnrollmentNumber($request['s226-session'] ?? null),
+            'enrollment_no' => null,  // Enrollment generated only after admin approval
             'old_class_twschoolinstitution' => $request['s226-class-twschoolinstitution'],
             'old_class_twboardorcouncil' => $request['s226-class-twboardorcouncil'],
             'old_class_twfullmarks' => $request['s226-class-twfullmarks'],
@@ -1731,14 +1749,8 @@ class InstituteController extends Controller
         $institute = Auth::guard('center')->user();
         $department = $request->department;
         
-        // Get courses where this institute has at least 1 student in this department
-        $enrolledCourses = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
-            ->where('applicant_course_department', $department)
-            ->select('applicant_course')
-            ->distinct()
-            ->pluck('applicant_course')
-            ->values()
-            ->toArray();
+        // Get courses where this institute has at least 1 student (new + old + 226) in this department
+        $enrolledCourses = $this->getInstituteEnrolledCourses($institute->institute_name, $department);
         
         // Get the full course objects for these courses
         $courses = CreateCourse::whereIn('academic_course_name', $enrolledCourses)->get();
@@ -1747,6 +1759,20 @@ class InstituteController extends Controller
             'status' => 200,
             'course' => $courses,
         ]);
+    }
+
+    /**
+     * Get distinct course names where the institute has at least 1 new student
+     * in the given department.
+     */
+    private function getInstituteEnrolledCourses(string $instituteName, string $department): array
+    {
+        return InstituteStudentPersonalDetails::where('institute_name', $instituteName)
+            ->where('applicant_course_department', $department)
+            ->pluck('applicant_course')
+            ->filter()
+            ->values()
+            ->toArray();
     }
 
     public function EditMarksheetInstitute(string $enrollmentno)
@@ -2400,9 +2426,9 @@ class InstituteController extends Controller
     public function InstituteOldStudentAdmission(Request $request)
     {
         $request->validate([
-            'old-name' => 'required',
-            'old-fathername' => 'required',
-            'old-mothername' => 'required',
+            'old-name' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
+            'old-fathername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
+            'old-mothername' => 'required|regex:/^[A-Za-z\s.\'-]+$/u',
             'old-email' => 'required|email',
             'old-mobile-number' => 'required|digits:10',
             'old-aadhaar-no' => 'required|digits:12',
@@ -2444,8 +2470,11 @@ class InstituteController extends Controller
             'old-class-twsupporteddocument' => 'nullable|mimes:pdf',
         ], [
             'old-name.required' => 'Please Enter Students Name',
+            'old-name.regex' => 'Student name should contain only letters and spaces',
             'old-fathername.required' => 'Please Enter Students Father Name',
+            'old-fathername.regex' => 'Father name should contain only letters and spaces',
             'old-mothername.required' => 'Please Enter Students Mother Name',
+            'old-mothername.regex' => 'Mother name should contain only letters and spaces',
             'old-email.required' => 'Please Enter Students Email',
             'old-email.email' => 'Please Enter Valid Email',
             'old-mobile-number.required' => 'Please Enter Students Mobile Number',
@@ -2464,6 +2493,7 @@ class InstituteController extends Controller
             'old-nationality.required' => 'Please Select Students Nationality',
             'old-centre.required' => 'Please Select Students Centre',
             'old-dob.required' => 'Please Enter Students Date of Birth',
+            'old-dob.date' => 'Please Enter Valid Date of Birth',
             'old-profile-img.required' => 'Please Upload Students Profile Image',
             'old-profile-img.mimes' => 'Please Upload Only Image File',
             'old-profile-img.max' => 'Profile image must be less than 300KB',
@@ -2477,6 +2507,20 @@ class InstituteController extends Controller
             'old-zip.digits' => 'Pin code must be 6 digits long.',
             'old-state.required' => 'Please Enter Students State',
         ]);
+
+        // Minimum age validation: student must be at least 16 years old
+        $dob = $request['old-dob'];
+        if ($dob) {
+            $dobDate = \Carbon\Carbon::parse($dob);
+            $age = $dobDate->diffInYears(now());
+            if ($age < 16) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Student must be at least 16 years old. Current age: ' . $age . ' years.',
+                    'errors' => ['old-dob' => ['Student must be at least 16 years old.']],
+                ], 422);
+            }
+        }
 
         $duplicate = $this->findDuplicateAadhaarAdmission(
             $request['old-aadhaar-no'],
@@ -2526,11 +2570,11 @@ class InstituteController extends Controller
             'old_class_professionalboard' => $request['old-class-professionalboard'],
             'old_class_professionalfullmarks' => $request['old-class-professionalfullmarks'],
             'old_class_professionalmarksobtained' => $request['old-class-professionalmarksobtained'],
-            'bar_code' => rand(1000000000, 9999999999),
-            'serial_no' => 'R50' . rand(100, 999),
+            'bar_code' => $this->uniqueBarCode(),
+            'serial_no' => $this->uniqueSerialNo(),
             'application_no' => $this->uniqueApplicationNo(),
             'password' => $this->generateStrongPassword(8),
-            'enrollment_no' => $this->oldStudentEnrollmentNumber($request['old-session'] ?? null),
+            'enrollment_no' => null,  // Enrollment generated only after admin approval
             'old_class_twschoolinstitution' => $request['old-class-twschoolinstitution'],
             'old_class_twboardorcouncil' => $request['old-class-twboardorcouncil'],
             'old_class_twfullmarks' => $request['old-class-twfullmarks'],
@@ -2633,6 +2677,18 @@ class InstituteController extends Controller
             // (same behaviour as the modern flow). Generated/kept stable per student.
             [$serialNo, $barCode] = app(OldMarksheetNumberService::class)->resolve($enrollmentNo, $semester);
 
+            // Subject name => subject_code lookup from the old syllabus table
+            // so every saved mark row carries its subject code.
+            $subjectCodeMap = [];
+            if ($courseName) {
+                $subjectCodeMap = ClgSubjectOld::where('courseName', $courseName)
+                    ->where('deleted', 0)
+                    ->whereNotNull('subject_code')
+                    ->where('subject_code', '!=', '')
+                    ->pluck('subject_code', 'subject')
+                    ->toArray();
+            }
+
             foreach ($subjects as $index => $subject) {
                 if (empty($subject)) continue;
 
@@ -2657,6 +2713,7 @@ class InstituteController extends Controller
                         'student_name'        => $studentName,
                         'father_name'         => $fatherName,
                         'course_name'         => $courseName,
+                        'subject_code'        => $subjectCodeMap[$subject] ?? null,
 
                         'main_dateofissue'    => $generalDate,
                         'main_examheld'       => $generalExamHeld,
@@ -2737,6 +2794,17 @@ class InstituteController extends Controller
         // (same behaviour as the modern flow). Generated/kept stable per student.
         [$serialNo, $barCode] = app(OldMarksheetNumberService::class)->resolve($enrollmentNo, $syllabusYear);
 
+        // Subject name => subject_code lookup from the old syllabus table.
+        $subjectCodeMap = [];
+        if ($courseName) {
+            $subjectCodeMap = ClgSubjectOld::where('courseName', $courseName)
+                ->where('deleted', 0)
+                ->whereNotNull('subject_code')
+                ->where('subject_code', '!=', '')
+                ->pluck('subject_code', 'subject')
+                ->toArray();
+        }
+
         foreach ($subjects as $idx => $subject) {
             if (empty($subject)) continue;
             if (empty($theoryMarks[$idx]) && empty($practicalMks[$idx]) && empty($totalMarks[$idx])) continue;
@@ -2751,6 +2819,7 @@ class InstituteController extends Controller
                     'student_name'        => $studentName,
                     'father_name'         => $fatherName,
                     'course_name'         => $courseName,
+                    'subject_code'        => $subjectCodeMap[$subject] ?? null,
                     'theory_max_marks'    => $theoryMax[$idx] ?? null,
                     'practical_max_marks' => $practicalMax[$idx] ?? null,
                     'theory_marks'        => $theoryMarks[$idx] ?? null,
@@ -2978,6 +3047,17 @@ class InstituteController extends Controller
         // One serial + one barcode per semester marksheet, shared by every subject row
         [$serialNo, $barCode] = app(OldMarksheetNumberService226::class)->resolve($enrollmentNo, $syllabusYear);
 
+        // Subject name => subject_code lookup from the 22-26 syllabus table.
+        $subjectCodeMap = [];
+        if ($courseName) {
+            $subjectCodeMap = ClgSubject::where('courseName', $courseName)
+                ->where('deleted', 0)
+                ->whereNotNull('subject_code')
+                ->where('subject_code', '!=', '')
+                ->pluck('subject_code', 'subject')
+                ->toArray();
+        }
+
         foreach ($subjects as $idx => $subject) {
             if (empty($subject)) continue;
             if (empty($theoryMarks[$idx]) && empty($practicalMks[$idx]) && empty($totalMarks[$idx])) continue;
@@ -2992,6 +3072,7 @@ class InstituteController extends Controller
                     'student_name'        => $studentName,
                     'father_name'         => $fatherName,
                     'course_name'         => $courseName,
+                    'subject_code'        => $subjectCodeMap[$subject] ?? null,
                     'theory_max_marks'    => $theoryMax[$idx] ?? null,
                     'practical_max_marks' => $practicalMax[$idx] ?? null,
                     'theory_marks'        => $theoryMarks[$idx] ?? null,
@@ -3224,16 +3305,9 @@ class InstituteController extends Controller
         if ($request->filled('course')) {
             $query->where('course', $request->course);
         } elseif ($request->filled('department')) {
-            // When no specific course is selected, restrict to courses this institute has enrolled students in
-            $enrolledCourses = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
-                ->where('applicant_course_department', $request->department)
-                ->select('applicant_course')
-                ->distinct()
-                ->pluck('applicant_course')
-                ->toArray();
-            if (!empty($enrolledCourses)) {
-                $query->whereIn('course', $enrolledCourses);
-            }
+            // When no specific course is selected, restrict to courses this institute has enrolled students in (new only)
+            $enrolledCourses = $this->getInstituteEnrolledCourses($institute->institute_name, $request->department);
+            $query->whereIn('course', $enrolledCourses);
         }
 
         $data = $query->orderBy('department')->orderBy('course')->orderBy('year')->orderBy('semester')->orderBy('id')->get();
@@ -3258,16 +3332,9 @@ class InstituteController extends Controller
         if ($course) {
             $query->where('course', $course);
         } elseif ($department) {
-            // When no specific course is selected, restrict to courses this institute has enrolled students in
-            $enrolledCourses = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
-                ->where('applicant_course_department', $department)
-                ->select('applicant_course')
-                ->distinct()
-                ->pluck('applicant_course')
-                ->toArray();
-            if (!empty($enrolledCourses)) {
-                $query->whereIn('course', $enrolledCourses);
-            }
+            // When no specific course is selected, restrict to courses this institute has enrolled students in (new only)
+            $enrolledCourses = $this->getInstituteEnrolledCourses($institute->institute_name, $department);
+            $query->whereIn('course', $enrolledCourses);
         }
 
         $syllabuses = $query->orderBy('year')->orderBy('semester')->orderBy('id')->get();

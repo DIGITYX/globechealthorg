@@ -379,9 +379,9 @@
         }
 
         .signature-img {
-            width: 100px;
-            height: 60px;
-            margin: 18px -186px;
+            width: 115px;
+            height: 71px;
+            margin: 18px -199px;
             margin-bottom:-3px;
         }
 
@@ -392,15 +392,15 @@
         }
 
         .controller-text {
-            font-size: 14px;
-            color: #1a5276;
+            font-size: 17px;
+            color: #453e83;
             margin-top: 2px;
             text-align: center;
         }
 
         .council-name {
-            font-size: 14.5px;
-            color: #1a5276;
+            font-size: 16.5px;
+            color: #453e83  ;
         }
 
         /* Bottom Info */
@@ -420,10 +420,10 @@
 
         .contact-info {
             text-align: right;
-            font-size: 12px;
-            color: #a93226;
+            font-size: 16px;
+            color: #971c18;
             font-weight: bold;
-            padding: 36px;
+            padding: 26px;
         }
 
         .barcode-container {
@@ -764,16 +764,9 @@
                     @endif
                 </div>
 
-                <!-- Center: Signature/Controller of Examination from add_sign modal -->
+                <!-- Center: Signature/Controller of Examination -->
                 <div class="signature-section-center">
-                    @if($sign && $sign->examination_controller)
-                        <img class="signature-img" src="{{ asset('storage/' . $sign->examination_controller) }}" alt="Signature">
-                    @else
-                        <svg class="signature-img" viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M10 35 Q20 10 35 25 T60 20 Q70 15 80 30" stroke="#2c3e50" stroke-width="1.5" fill="none" opacity="0.7"/>
-                            <path d="M30 30 Q40 15 55 28" stroke="#2c3e50" stroke-width="1" fill="none" opacity="0.5"/>
-                        </svg>
-                    @endif
+                    <img class="signature-img" src="{{ asset('assets/images/old-sign.png') }}" alt="Signature">
                 </div>
 
                 <!-- Right: Controller of Examination Text -->

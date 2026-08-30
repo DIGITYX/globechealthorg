@@ -222,7 +222,7 @@
         }
         .footer-right .signature-section { align-items: flex-end; }
 
-        .signature-image { width: 130px; height: 55px; display: block; }
+        .signature-image { width: 103px; height: 43px; display: block;margin-left:31px; }
         .signature-title { color: #9a2d2d; font-size: 14px; margin-top: 4px; padding-top: 4px; width: 150px; text-align: center; }
 
         .controller-section {
@@ -510,13 +510,7 @@
                 <div class="footer-left">
                     <div class="result-declared">RESULT DECLARED : {{ $issueDate }}</div>
                     <div class="signature-section">
-                        @if($preparedByBase64)
-                            <img src="{{ $preparedByBase64 }}" alt="Signature" class="signature-image">
-                        @else
-                            <svg class="signature-image" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M20,60 Q40,20 60,50 T100,40 T140,55 T180,45" stroke="#9a2d2d" fill="none" stroke-width="2"/>
-                            </svg>
-                        @endif
+                        <img src="{{ asset('assets/images/sign-img.png') }}" alt="Signature" class="signature-image">
                         <div class="signature-title">PREPARED BY</div>
                     </div>
                 </div>
@@ -524,26 +518,14 @@
                 <div class="footer-right">
                     <div class="qualitative-value">QUALITATIVE VALUE : {{ $qualitativeValue }}</div>
                     <div class="signature-section">
-                        @if($checkedByBase64)
-                            <img src="{{ $checkedByBase64 }}" alt="Signature" class="signature-image">
-                        @else
-                            <svg class="signature-image" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M20,50 Q50,15 80,45 T130,35 T170,50" stroke="#9a2d2d" fill="none" stroke-width="2"/>
-                            </svg>
-                        @endif
+                        <img src="{{ asset('assets/images/checkedby.png') }}" alt="Signature" class="signature-image">
                         <div class="signature-title">CHECKED BY</div>
                     </div>
                 </div>
 
                 <div class="controller-section">
                     <div class="signature-section">
-                        @if($controllerBase64)
-                            <img src="{{ $controllerBase64 }}" alt="Controller Signature" class="signature-image">
-                        @else
-                            <svg class="signature-image" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M20,55 Q45,15 70,45 T115,35 T155,50" stroke="#9a2d2d" fill="none" stroke-width="2"/>
-                            </svg>
-                        @endif
+                        <img src="{{ asset('assets/images/old-sign.png') }}" alt="Controller Signature" class="signature-image">
                         <div class="signature-title" style="width: 190px; white-space: nowrap;">CONTROLLER OF EXAMINATION</div>
                     </div>
                     @if($barcodeImg)

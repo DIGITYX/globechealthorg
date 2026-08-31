@@ -85,7 +85,7 @@
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
                                                 <i class="bi bi-backpack3 me-2"></i>
-                                                new students
+                                                online student
                                             </div>
                                             <i class="fa-solid fa-angle-right"></i>
                                         </div>
@@ -1816,7 +1816,119 @@
 
                                     
 
-                                    <x-online-application :online-application="$onlineApplications" />
+                                    {{-- Online Admission: Pending (no-institute students) --}}
+                                    <div class="nav-online-admission-pending-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-hourglass-split me-2"></i>Online Admission Pending</h5>
+                                                    <div class="d-flex gap-2 flex-wrap">
+                                                        <select id="online-pending-filter" class="form-select shadow-none fze main-font" style="width:180px;">
+                                                            <option value="">-- All Institutes --</option>
+                                                            @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                            @endforeach
+                                                            <option value="__no_institute__">-- No Institute --</option>
+                                                        </select>
+                                                        <input id="online-pending-search" type="text" class="form-control shadow-none fze main-font" style="width:200px;" placeholder="Search name / app no">
+                                                    </div>
+                                                </div>
+                                                <div class="result-online-pending mb-2"></div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#ffcbc8;">
+                                                            <tr>
+                                                                <th class="fze" style="color:#7a0202;">#</th>
+                                                                <th class="fze" style="color:#7a0202;">App No</th>
+                                                                <th class="fze" style="color:#7a0202;">Name</th>
+                                                                <th class="fze" style="color:#7a0202;">Institute</th>
+                                                                <th class="fze" style="color:#7a0202;">Course</th>
+                                                                <th class="fze" style="color:#7a0202;">Session</th>
+                                                                <th class="fze text-center" style="color:#7a0202;">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="online-pending-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Online Admission: Approved --}}
+                                    <div class="nav-online-admission-approved-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-check-circle me-2"></i>Online Admission Approved</h5>
+                                                    <div class="d-flex gap-2 flex-wrap">
+                                                        <select id="online-approved-filter" class="form-select shadow-none fze main-font" style="width:180px;">
+                                                            <option value="">-- All Institutes --</option>
+                                                            @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                            @endforeach
+                                                            <option value="__no_institute__">-- No Institute --</option>
+                                                        </select>
+                                                        <input id="online-approved-search" type="text" class="form-control shadow-none fze main-font" style="width:200px;" placeholder="Search name / enrollment">
+                                                    </div>
+                                                </div>
+                                                <div class="result-online-approved mb-2"></div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#d1e7dd;">
+                                                            <tr>
+                                                                <th class="fze">#</th>
+                                                                <th class="fze">App No</th>
+                                                                <th class="fze">Enrollment</th>
+                                                                <th class="fze">Name</th>
+                                                                <th class="fze">Institute</th>
+                                                                <th class="fze">Course</th>
+                                                                <th class="fze">Session</th>
+                                                                <th class="fze text-center">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="online-approved-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Online Admission: Rejected --}}
+                                    <div class="nav-online-admission-rejected-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-x-circle me-2"></i>Online Admission Rejected</h5>
+                                                    <div class="d-flex gap-2 flex-wrap">
+                                                        <select id="online-rejected-filter" class="form-select shadow-none fze main-font" style="width:180px;">
+                                                            <option value="">-- All Institutes --</option>
+                                                            @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                            @endforeach
+                                                            <option value="__no_institute__">-- No Institute --</option>
+                                                        </select>
+                                                        <input id="online-rejected-search" type="text" class="form-control shadow-none fze main-font" style="width:200px;" placeholder="Search name / app no">
+                                                    </div>
+                                                </div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#f8d7da;">
+                                                            <tr>
+                                                                <th class="fze">#</th>
+                                                                <th class="fze">App No</th>
+                                                                <th class="fze">Name</th>
+                                                                <th class="fze">Institute</th>
+                                                                <th class="fze">Course</th>
+                                                                <th class="fze">Session</th>
+                                                                <th class="fze">Reason</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="online-rejected-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <x-courses-add :department-view="$allDepartments" :course-view="$courseView" />
                                     <x-department-add :department-view="$allDepartments" />
                                     <x-add-eligibility />
@@ -1824,6 +1936,150 @@
                                     <x-add-syllabus :department-view="$visibleDepartments" />
                                     <x-datesheet :department-view="$allDepartments" />
                                     <x-exam-held :department-view="$allDepartments" />
+
+                                    {{-- University Courses View --}}
+                                    <div class="academics-university-courses-view-data" style="display:none;">
+                                        <div class="container-fluid py-3">
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-book me-2"></i>university courses</h5>
+                                                    <small class="text-muted fze">View and manage university courses imported from SQL</small>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font font-500">filter by code</label>
+                                                    <select class="form-select shadow-none fze main-font" id="uni-course-code-filter">
+                                                        <option value="">-- All --</option>
+                                                        <option value="UG">UG</option>
+                                                        <option value="PG">PG</option>
+                                                        <option value="AD">AD</option>
+                                                        <option value="DIPLOMA">DIPLOMA</option>
+                                                        <option value="CERTIFICATE">CERTIFICATE</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font font-500">filter by department</label>
+                                                    <select class="form-select shadow-none fze main-font" id="uni-course-dept-filter">
+                                                        <option value="">-- All (Unassigned) --</option>
+                                                        @forelse($allDepartments as $dept)
+                                                        <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+                                                        @empty
+                                                        @endforelse
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4 d-flex align-items-end">
+                                                    <button class="btn web-btn-2 fze main-font" onclick="loadUniversityCourses()"><i class="bi bi-search me-1"></i> Search</button>
+                                                </div>
+                                            </div>
+                                            <div class="card border-0 shadow-sm">
+                                                <div class="card-body">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped fze">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th>Sr. No</th>
+                                                                    <th>Code</th>
+                                                                    <th>Course Name</th>
+                                                                    <th>Duration</th>
+                                                                    <th>Eligibility</th>
+                                                                    <th>Certification Body</th>
+                                                                    <th>Student Fees</th>
+                                                                    <th>New Center Fees</th>
+                                                                    <th>Old Center Fees</th>
+                                                                    <th>Admission Fees</th>
+                                                                    <th>Department</th>
+                                                                    <th>Actions</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="uni-courses-body">
+                                                                <tr><td colspan="12" class="text-center text-muted fze">Click Search to load courses.</td></tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between align-items-center mt-3" id="uni-courses-pagination"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- University Course Edit Modal --}}
+                                    <div class="modal fade" id="uniCourseEditModal" tabindex="-1">
+                                        <div class="modal-dialog modal-lg">
+                                            <div class="modal-content">
+                                                <div class="modal-header" style="background-color:#ffcbc8;">
+                                                    <h5 class="modal-title main-font fw-bold fze"><i class="bi bi-pencil-square me-2"></i>Edit University Course</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <form id="uni-course-edit-form">
+                                                        @csrf
+                                                        <input type="hidden" id="uce-id" name="id">
+                                                        <div class="row">
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Code</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="uce-code" name="code" readonly>
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Course Name</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="uce-course" name="course" readonly>
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Duration</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="uce-duration" name="duration" readonly>
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Certification Body</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="uce-cert-body" name="certification_body" readonly>
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Student Fees</label>
+                                                                <input type="number" class="form-control shadow-none fze main-font" id="uce-student-fees" name="student_fees">
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Center New Student Fees</label>
+                                                                <input type="number" class="form-control shadow-none fze main-font" id="uce-new-fees" name="center_new_student_fees">
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Center Old Student Fees</label>
+                                                                <input type="number" class="form-control shadow-none fze main-font" id="uce-old-fees" name="center_old_student_fees">
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Admission Fees</label>
+                                                                <input type="number" class="form-control shadow-none fze main-font" id="uce-admission-fees" name="admission_fees">
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Department</label>
+                                                                <select class="form-select shadow-none fze main-font" id="uce-department" name="department">
+                                                                    <option value="">-- No Department --</option>
+                                                                    @forelse($allDepartments as $dept)
+                                                                    <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+                                                                    @empty
+                                                                    @endforelse
+                                                                </select>
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Eligibility</label>
+                                                                <select class="form-select shadow-none fze main-font" id="uce-eligibility" name="eligibility">
+                                                                    <option value="">-- No Eligibility --</option>
+                                                                    @forelse($allEligibilities as $elig)
+                                                                    <option value="{{ $elig->name }}">{{ $elig->name }}</option>
+                                                                    @empty
+                                                                    @endforelse
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <div id="uni-course-edit-result"></div>
+                                                    </form>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
+                                                    <button type="button" class="btn btn-success fze" onclick="saveUniversityCourse()"><i class="bi bi-save me-1"></i> Save Changes</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <x-institute-add :institute-view="$institutesdata" :affiliation-entities-by-field="$affiliationEntitiesByField" />
                                     <x-institute-view-table :institute-view="$institutesdata" />
                                     <x-institute-edit-modal :affiliation-entities-by-field="$affiliationEntitiesByField" />

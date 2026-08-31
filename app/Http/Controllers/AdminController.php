@@ -178,6 +178,7 @@ class AdminController extends Controller
         // Departments set as "No Syllabus" — admission forms for syllabus departments
         // only offer the set current session (new session), not old sessions.
         $noSyllabusDepartments = CreateDepartment::where('has_syllabus', false)->pluck('academic_department_name')->all();
+        $allEligibilities = \App\Models\Eligibility::orderBy('name')->get();
 
         // Student 22-26 module: departments & sessions come from the academic 22-26 module
         $student226Departments = \App\Models\ClgDepartment226::where('deleted', 0)->orderBy('department')->get();
@@ -229,6 +230,7 @@ class AdminController extends Controller
                 "student226Sessions",
                 "oldDepartments",
                 "oldSessions",
+                "allEligibilities",
             ),
         );
     }
@@ -2369,20 +2371,6 @@ class AdminController extends Controller
         }
 
         $institute = $instituteName ? AddInstitute::where('institute_name', $instituteName)->first() : null;
-        $courseFees = $courseName ? CreateCourse::where('academic_course_name', $courseName)->value('academic_total_fees') : 0;
-        $courseFees = $courseFees ? (float) $courseFees : 0;
-
-        $walletService = new \App\Services\WalletService();
-
-        if ($institute && $courseFees > 0) {
-            if (!$walletService->hasSufficientBalance($institute->id, $courseFees)) {
-                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
-                return response()->json([
-                    "status" => "insufficient_wallet",
-                    "message" => "Institute wallet has insufficient balance. Current: ₹{$currentBalance}, Required: ₹{$courseFees}. Please top-up first.",
-                ], 422);
-            }
-        }
 
         try {
                 // Only auto-generate an enrollment number when the department is
@@ -2391,32 +2379,65 @@ class AdminController extends Controller
                 if ($departmentVisible && $departmentHasSyllabus && !$status->applicant_enrollment_no && !$status->online_applicant_enrollment_no) {
                     $status->online_applicant_enrollment_no = "G" . rand(100000000, 999999999);
                 }
-            DB::transaction(function () use ($status, $institute, $courseFees, $walletService, $request) {
+            DB::transaction(function () use ($status, $institute, $request, $instituteName) {
                 $status->status = "approved";
                 $status->updated_at = now();
                 $status->save();
 
-                if ($institute && $courseFees > 0) {
-                    $referenceId = $status->online_applicant_enrollment_no
-                        ?? $status->applicant_enrollment_no
-                        ?? $request["id"];
-                    $walletService->debit(
-                        $institute->id,
-                        $courseFees,
-                        'online_admission_approved',
-                        (string) $referenceId,
-                        'admin',
-                        Auth::guard('admin')->id(),
-                        $status->online_applicant_csession ?? $status->applicant_course_session ?? null,
-                    );
+                // Case 1: Student has institute + visible dept + syllabus →
+                // Also create InstituteStudentPersonalDetails so they appear
+                // in the institute panel and can receive marks entry from institute.
+                if ($institute && $departmentVisible && $departmentHasSyllabus && $status->online_applicant_enrollment_no) {
+                    $existingInst = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $status->online_applicant_enrollment_no)->first();
+                    if (!$existingInst) {
+                        $instNameParts = explode(' ', $status->online_applicant_name, 2);
+                        $firstName = $instNameParts[0] ?? '';
+                        $lastName = $instNameParts[1] ?? '';
+                        InstituteStudentPersonalDetails::create([
+                            'application_no' => $status->online_applicant_applicstion_no,
+                            'applicant_enrollment_no' => $status->online_applicant_enrollment_no,
+                            'applicant_first_name' => $firstName,
+                            'applicant_last_name' => $lastName,
+                            'applicant_father_name' => $status->online_applicant_father_name ?? '',
+                            'applicant_mother_name' => $status->online_applicant_mother_name ?? '',
+                            'applicant_mobile_no' => $status->online_applicant_mobile_no ?? '',
+                            'applicant_email_id' => $status->online_applicant_email_id ?? '',
+                            'applicant_aadhaar_no' => $status->online_applicant_aadhaar ?? '',
+                            'applicant_caste' => $status->online_applicant_caste ?? '',
+                            'applicant_gender' => $status->online_applicant_gender ?? '',
+                            'applicant_religion' => $status->online_applicant_religion ?? '',
+                            'applicant_physicallychallenged' => $status->online_applicant_physical_status ?? '',
+                            'applicant_blood_grp' => $status->online_applicant_bg ?? '',
+                            'applicant_course_department' => $status->online_applicant_cd ?? '',
+                            'applicant_course' => $status->online_applicant_chcourse ?? '',
+                            'applicant_course_month' => $status->online_applicant_chmonths ?? '',
+                            'applicant_course_session' => $status->online_applicant_csession ?? '',
+                            'applicant_course_year' => $status->online_applicant_cyear ?? '',
+                            'applicant_nationality' => $status->online_applicant_nationality ?? '',
+                            'applicant_district' => $status->online_applicant_district ?? '',
+                            'applicant_village' => $status->online_applicant_village ?? '',
+                            'applicant_post' => $status->online_applicant_post ?? '',
+                            'applicant_state' => $status->online_applicant_state ?? '',
+                            'applicant_city' => $status->online_applicant_city ?? '',
+                            'applicant_zip' => $status->online_applicant_zip ?? '',
+                            'applicant_dob' => $status->online_applicant_dob ?? '',
+                            'institute_name' => $instituteName,
+                            'applicant_profile' => $status->online_applicant_profile ?? null,
+                            'applicant_aadhaar' => $status->online_applicant_aadhaar_document ?? null,
+                            'applicant_signature' => $status->online_applicant_signature ?? null,
+                            'status' => 'approved',
+                            'serial_no' => rand(10000, 99999),
+                            'certificate_no' => rand(10000, 99999),
+                            'barcode_no' => rand(100000000000, 999999999999),
+                        ]);
+                    }
                 }
             });
-        } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
-            $currentBalance = $institute ? $walletService->getOrCreateWallet($institute->id)->balance : 0;
+        } catch (\Exception $e) {
             return response()->json([
-                "status" => "insufficient_wallet",
-                "message" => "Institute wallet has insufficient balance. Current: ₹{$currentBalance}, Required: ₹{$courseFees}. Approval was not saved.",
-            ], 422);
+                "status" => 500,
+                "message" => "Something went wrong: " . $e->getMessage(),
+            ], 500);
         }
 
         return response()->json([
@@ -2505,6 +2526,126 @@ class AdminController extends Controller
         return response()->json([
             "status" => 200,
             "message" => "Student online admission deleted successfully!",
+        ]);
+    }
+
+    public function FetchOnlineStudentAdmissions(Request $request)
+    {
+        $query = OnlineApplication::select(
+            'online_applicant_applicstion_no as application_no',
+            'online_applicant_enrollment_no as enrollment_no',
+            'online_applicant_name as name',
+            'online_applicant_father_name as father_name',
+            'online_applicant_mother_name as mother_name',
+            'online_applicant_mobile_no as mobile_no',
+            'online_applicant_email_id as email_id',
+            'online_applicant_aadhaar as aadhaar',
+            'online_applicant_caste as caste',
+            'online_applicant_gender as gender',
+            'online_applicant_religion as religion',
+            'online_applicant_physical_status as physical_status',
+            'online_applicant_bg as bg',
+            'online_applicant_cd as department',
+            'online_applicant_chcourse as course',
+            'online_applicant_csession as session',
+            'online_applicant_chmonths as batch',
+            'online_applicant_cyear as year',
+            'online_applicant_dob as dob',
+            'online_applicant_nationality as nationality',
+            'online_applicant_district as district',
+            'online_applicant_city as city',
+            'online_applicant_state as state',
+            'online_applicant_zip as zip',
+            'online_applicant_village as village',
+            'online_applicant_post as post',
+            'online_applicant_profile as profile',
+            'online_applicant_aadhaar_document as aadhaar_doc',
+            'online_applicant_signature as signature',
+            'applicant_institute as institute_name',
+            'status', 'rejected_reason',
+            'payment_status', 'payment_mode', 'payment_transaction_id', 'payment_document',
+        );
+
+        if ($request->filled('institute')) {
+            $inst = $request->institute;
+            if ($inst === '__no_institute__') {
+                $query->where(function ($q) {
+                    $q->whereNull('applicant_institute')->orWhere('applicant_institute', '');
+                });
+            } else {
+                $query->where('applicant_institute', $inst);
+            }
+        }
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('online_applicant_applicstion_no', 'like', "%{$s}%")
+                  ->orWhere('online_applicant_name', 'like', "%{$s}%")
+                  ->orWhere('online_applicant_enrollment_no', 'like', "%{$s}%");
+            });
+        }
+        if ($request->filled('status')) {
+            $status = strtolower($request->status);
+            if ($status === 'pending') {
+                $query->where(function ($q) {
+                    $q->whereNull('status')->orWhere('status', '')
+                      ->orWhereRaw('LOWER(status) = ?', ['pending']);
+                });
+                // Only show in pending if academic details have been submitted
+                $query->whereIn('online_applicant_applicstion_no', function ($sub) {
+                    $sub->select('application_no')->from('admission_academicdetails');
+                });
+            } elseif ($status === 'rejected') {
+                $query->whereRaw('LOWER(status) = ?', ['reject']);
+            } else {
+                $query->whereRaw('LOWER(status) = ?', [$status]);
+            }
+        }
+
+        $results = $query->orderByDesc('id')->get();
+        return response()->json($results);
+    }
+
+    public function SaveOnlineEnrollment(Request $request)
+    {
+        $request->validate([
+            'application_no' => 'required|string',
+            'enrollment_no' => 'required|string|min:3|max:30',
+        ], [
+            'application_no.required' => 'Application number is required.',
+            'enrollment_no.required' => 'Enrollment number is required.',
+            'enrollment_no.min' => 'Enrollment number is too short.',
+            'enrollment_no.max' => 'Enrollment number is too long.',
+        ]);
+
+        $application = OnlineApplication::where('online_applicant_applicstion_no', $request->application_no)->first();
+        if (!$application) {
+            return response()->json(['status' => 404, 'message' => 'Application not found.'], 404);
+        }
+
+        // Check enrollment uniqueness across all student tables
+        $enrollmentNo = trim($request->enrollment_no);
+        $existsInOther = StudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)
+            ->orWhere('online_applicant_enrollment_no', $enrollmentNo)
+            ->exists();
+        $existsInInstitute = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)->exists();
+        $existsInOnline = OnlineApplication::where('online_applicant_enrollment_no', $enrollmentNo)
+            ->where('online_applicant_applicstion_no', '!=', $request->application_no)
+            ->exists();
+
+        if ($existsInOther || $existsInInstitute || $existsInOnline) {
+            return response()->json([
+                'status' => 422,
+                'message' => 'This enrollment number is already assigned to another student.',
+            ], 422);
+        }
+
+        $application->online_applicant_enrollment_no = $enrollmentNo;
+        $application->save();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Enrollment number saved successfully!',
         ]);
     }
 
@@ -2753,16 +2894,38 @@ class AdminController extends Controller
             "department" => "required",
         ]);
 
-        $result = CreateCourse::where(
+        // Regular courses from create_courses
+        $regularCourses = CreateCourse::where(
             "department",
             $request->department,
         )
-        // Course dropdowns list shortest duration first, like the View Course table.
         ->orderByRaw($this->durationSortSql('choose_duration'))
         ->orderBy('academic_course_name')
-        ->get();
+        ->get()
+        ->toArray();
 
-        if ($result->isNotEmpty()) {
+        // University courses assigned to this department
+        $uniCourses = \App\Models\ClgUniversityCourse::where('department', $request->department)
+            ->where('deleted', 0)
+            ->orderBy('course')
+            ->get()
+            ->map(function ($uc) {
+                return [
+                    'academic_course_name' => trim($uc->course),
+                    'choose_eligibility'   => $uc->eligibility,
+                    'choose_duration'      => $uc->duration,
+                    'academic_total_fees'  => $uc->student_fees,
+                    'academic_admission_fees' => $uc->admission_fees,
+                    'academic_registration_fees' => 0,
+                    'academic_semoryearly_fees' => $uc->center_new_student_fees,
+                    'is_university_course' => true,
+                ];
+            })
+            ->toArray();
+
+        $result = array_merge($regularCourses, $uniCourses);
+
+        if (count($result) > 0) {
             return response()->json([
                 "status" => 200,
                 "course" => $result,
@@ -8293,6 +8456,14 @@ class AdminController extends Controller
                       ->orWhere('status', '')
                       ->orWhereRaw('LOWER(status) = ?', [$status]);
                 });
+                // Only show in pending if academic details have been submitted
+                $query->where(function ($q) {
+                    $q->whereIn('applicant_enrollment_no', function ($sub) {
+                        $sub->select('student_enrollment_no_one')->from('studentacademicdetails');
+                    })->orWhereIn('application_no', function ($sub) {
+                        $sub->select('student_enrollment_no_one')->from('studentacademicdetails');
+                    });
+                });
             } elseif ($status === 'rejected') {
                 $query->where(function ($q) use ($status) {
                     $q->whereRaw('LOWER(status) = ?', [$status])
@@ -8316,7 +8487,19 @@ class AdminController extends Controller
                   ->whereMonth('updated_at', now()->month);
         }
 
-        return response()->json($query->orderByDesc('id')->get());
+        $results = $query->orderByDesc('id')->get();
+
+        // Flag students who came from online admission
+        $onlineEnrollments = OnlineApplication::whereNotNull('online_applicant_enrollment_no')
+            ->pluck('online_applicant_enrollment_no')
+            ->map(fn ($e) => trim($e))
+            ->filter()
+            ->values();
+        $results->each(function ($student) use ($onlineEnrollments) {
+            $student->is_online = $onlineEnrollments->contains($student->applicant_enrollment_no);
+        });
+
+        return response()->json($results);
     }
 
     /**
@@ -13816,6 +13999,64 @@ class AdminController extends Controller
             'status' => 200,
             'message' => 'Syllabus subject added successfully!',
             'subject' => $subject,
+        ]);
+    }
+
+    // ─── UNIVERSITY COURSES ──────────────────────────────────────────
+
+    public function FetchUniversityCourses(Request $request)
+    {
+        $query = \App\Models\ClgUniversityCourse::where('deleted', 0);
+
+        if ($request->filled('code')) {
+            $query->where('code', $request->code);
+        }
+        if ($request->filled('department')) {
+            $query->where('department', $request->department);
+        }
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('course', 'like', "%{$s}%")
+                  ->orWhere('code', 'like', "%{$s}%")
+                  ->orWhere('certification_body', 'like', "%{$s}%");
+            });
+        }
+
+        $perPage = $request->input('per_page', 15);
+        $results = $query->orderBy('code')->orderBy('course')->paginate($perPage);
+        return response()->json($results);
+    }
+
+    public function SaveUniversityCourse(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'department' => 'nullable|string',
+            'eligibility' => 'nullable|string',
+            'student_fees' => 'nullable|integer',
+            'center_new_student_fees' => 'nullable|integer',
+            'center_old_student_fees' => 'nullable|integer',
+            'admission_fees' => 'nullable|integer',
+        ]);
+
+        $course = \App\Models\ClgUniversityCourse::find($request->id);
+        if (!$course) {
+            return response()->json(['status' => 404, 'message' => 'Course not found.'], 404);
+        }
+
+        $course->update([
+            'department' => $request->department ?: null,
+            'eligibility' => $request->eligibility ?: $course->eligibility,
+            'student_fees' => $request->student_fees,
+            'center_new_student_fees' => $request->center_new_student_fees,
+            'center_old_student_fees' => $request->center_old_student_fees,
+            'admission_fees' => $request->admission_fees,
+        ]);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'University course updated successfully!',
         ]);
     }
 

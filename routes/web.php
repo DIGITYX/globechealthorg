@@ -163,6 +163,8 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("delete-online-admission", "DeleteonlineAdmission")->name(
             "delete-online-admission",
         );
+        Route::get("fetch-online-student-admissions", "FetchOnlineStudentAdmissions")->name("fetch-online-student-admissions");
+        Route::post("save-online-enrollment", "SaveOnlineEnrollment")->name("save-online-enrollment");
         Route::post("add-course", "AddCourse")->name("add-course-admin");
         Route::post("add-department", "AddDepartment")->name(
             "add-course-department",
@@ -399,6 +401,9 @@ Route::middleware("auth:admin")->group(function () {
         // Bank Details
         Route::post("save-bank-details", "SaveBankDetails")->name("save-bank-details");
         Route::get("fetch-bank-details", "FetchBankDetails")->name("fetch-bank-details");
+        // University Courses
+        Route::get("fetch-university-courses", "FetchUniversityCourses")->name("fetch-university-courses");
+        Route::post("save-university-course", "SaveUniversityCourse")->name("save-university-course");
         Route::post("update-landing-statistics", "UpdateLandingStatistics")->name("update-landing-statistics");
         // Testimonials
         Route::post(

@@ -37,6 +37,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-occupied"><i class="bi bi-people me-2"></i>occupied</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-datesheet"><i class="bi bi-calendar2-week me-2"></i>datesheet</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-exam-held"><i class="bi bi-calendar-check me-2"></i>exam held</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-university-courses"><i class="bi bi-book me-2"></i>university courses</li>
         </ul>
     </div>
 
@@ -70,10 +71,9 @@
 
     <div id="students-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-add-sign">add sign</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application-from-website">online student view</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application-marks-entry">online marks/date entry</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application-all-download">online all download</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-pending"><i class="bi bi-hourglass-split me-2"></i>admission pending</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-approved"><i class="bi bi-check-circle me-2"></i>admission approved</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-rejected"><i class="bi bi-x-circle me-2"></i>admission rejected</li>
         </ul>
     </div>
 

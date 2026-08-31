@@ -1718,14 +1718,36 @@ class InstituteController extends Controller
         ]);
 
         $dept = CreateDepartment::firstWhere('academic_department_name', $request->department);
-        $result = $dept
+        $regularCourses = $dept
             ? $dept->courses()
                 ->orderByRaw($this->durationSortSql('choose_duration'))
                 ->orderBy('academic_course_name')
                 ->get()
-            : collect();
+                ->toArray()
+            : [];
 
-        if ($result->isNotEmpty()) {
+        // University courses assigned to this department
+        $uniCourses = \App\Models\ClgUniversityCourse::where('department', $request->department)
+            ->where('deleted', 0)
+            ->orderBy('course')
+            ->get()
+            ->map(function ($uc) {
+                return [
+                    'academic_course_name' => trim($uc->course),
+                    'choose_eligibility'   => $uc->eligibility,
+                    'choose_duration'      => $uc->duration,
+                    'academic_total_fees'  => $uc->student_fees,
+                    'academic_admission_fees' => $uc->admission_fees,
+                    'academic_registration_fees' => 0,
+                    'academic_semoryearly_fees' => $uc->center_new_student_fees,
+                    'is_university_course' => true,
+                ];
+            })
+            ->toArray();
+
+        $result = array_merge($regularCourses, $uniCourses);
+
+        if (count($result) > 0) {
             return response()->json([
                 'status' => 200,
                 'course' => $result,

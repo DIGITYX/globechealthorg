@@ -533,8 +533,8 @@
                 view: '.online-application-view-data'
             },
             {
-                nav: '.nav-online-application-from-website',
-                view: '.online-application-from-website-view'
+                nav: '.nav-online-admission-pending',
+                view: '.nav-online-admission-pending-view'
             },
             {
                 nav: '.nav-academics-add-course',
@@ -591,6 +591,10 @@
             {
                 nav: '.nav-academics-exam-held',
                 view: '.academics-examheld-view-data'
+            },
+            {
+                nav: '.nav-academics-university-courses',
+                view: '.academics-university-courses-view-data'
             },
             {
                 nav: '.nav-academics-old-add-department',
@@ -689,12 +693,12 @@
                 view: '.nav-add-sign-view'
             },
             {
-                nav: '.nav-online-application-marks-entry',
-                view: '.nav-online-application-marks-entry-view'
+                nav: '.nav-online-admission-approved',
+                view: '.nav-online-admission-approved-view'
             },
             {
-                nav: '.nav-online-application-all-download',
-                view: '.nav-online-application-all-download-view'
+                nav: '.nav-online-admission-rejected',
+                view: '.nav-online-admission-rejected-view'
             },
             {
                 nav: '.nav-old-students',
@@ -4048,7 +4052,7 @@
                     html += '<tr>';
                     html += '<td class="fze">' + (i+1) + '</td>';
                     html += '<td class="fze">' + s.application_no + '</td>';
-                    html += '<td class="fze text-capitalize">' + s.applicant_first_name + ' ' + s.applicant_last_name + '</td>';
+                    html += '<td class="fze text-capitalize">' + s.applicant_first_name + ' ' + s.applicant_last_name + (s.is_online ? ' <span class="badge bg-info" style="font-size:0.6em;">online</span>' : '') + '</td>';
                     html += '<td class="fze text-capitalize">' + s.institute_name + '</td>';
                     html += '<td class="fze text-capitalize">' + s.applicant_course + '</td>';
                     html += '<td class="fze">' + (s.applicant_course_session || '-') + '</td>';
@@ -4090,7 +4094,7 @@
                     html += '<td class="fze">' + (i+1) + '</td>';
                     html += '<td class="fze">' + s.application_no + '</td>';
                     html += '<td class="fze">' + s.applicant_enrollment_no + '</td>';
-                    html += '<td class="fze text-capitalize">' + s.applicant_first_name + ' ' + s.applicant_last_name + '</td>';
+                    html += '<td class="fze text-capitalize">' + s.applicant_first_name + ' ' + s.applicant_last_name + (s.is_online ? ' <span class="badge bg-info" style="font-size:0.6em;">online</span>' : '') + '</td>';
                     html += '<td class="fze text-capitalize">' + s.institute_name + '</td>';
                     html += '<td class="fze text-capitalize">' + s.applicant_course + '</td>';
                     html += '<td class="fze">' + (s.applicant_course_session || '-') + '</td>';
@@ -4116,7 +4120,7 @@ html += '<button class="btn btn-sm btn-info fze view-inst-approved-btn" data-app
                     html += '<tr>';
                     html += '<td class="fze">' + (i+1) + '</td>';
                     html += '<td class="fze">' + s.application_no + '</td>';
-                    html += '<td class="fze text-capitalize">' + s.applicant_first_name + ' ' + s.applicant_last_name + '</td>';
+                    html += '<td class="fze text-capitalize">' + s.applicant_first_name + ' ' + s.applicant_last_name + (s.is_online ? ' <span class="badge bg-info" style="font-size:0.6em;">online</span>' : '') + '</td>';
                     html += '<td class="fze text-capitalize">' + s.institute_name + '</td>';
                     html += '<td class="fze text-capitalize">' + s.applicant_course + '</td>';
                     html += '<td class="fze">' + s.applicant_course_session + '</td>';
@@ -7565,8 +7569,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             window.open('/admin/institute/affiliation-certificate/' + id, '_blank');
         });
         initDataTableOnShow('.nav-old-students', '.old-application-student-table');
-        initDataTableOnShow('.nav-online-application-marks-entry', '.online-marks-entry-table');
-        initDataTableOnShow('.nav-online-application-all-download', '.online-all-download-table');
+
         initDataTableOnShow('.nav-institute-marksentry', '.admin-institute-marksentry-table');
 
         function showPassoutResult(message, type = 'success') {
@@ -11866,6 +11869,233 @@ function dsFormatDisplay(dateStr) {
         window.loadOldInstRejected();
     });
 
+    // ═══════════════════════════════════════════════════════════════
+    // ONLINE STUDENT ADMISSION (Pending / Approved / Rejected)
+    // ═══════════════════════════════════════════════════════════════
+    window.loadOnlinePending = function() {
+        var institute = $('#online-pending-filter').val();
+        var search = $('#online-pending-search').val();
+        $.get('{{ route("fetch-online-student-admissions") }}', {
+            institute: institute, search: search, status: 'pending', _t: Date.now()
+        }, function(data) {
+            if (!data.length) {
+                $('#online-pending-tbody').html('<tr><td colspan="7" class="text-center fze text-muted py-3">No pending applications.</td></tr>');
+                return;
+            }
+            var html = '';
+            data.forEach(function(s, i) {
+                html += '<tr>';
+                html += '<td class="fze">' + (i+1) + '</td>';
+                html += '<td class="fze">' + s.application_no + '</td>';
+                html += '<td class="fze text-capitalize">' + s.name + '</td>';
+                html += '<td class="fze text-capitalize">' + (s.institute_name || '<span class="badge bg-secondary">No Institute</span>') + '</td>';
+                html += '<td class="fze text-capitalize">' + (s.course || '') + '</td>';
+                html += '<td class="fze">' + (s.session || '-') + '</td>';
+                html += '<td class="text-center">';
+                html += '<button class="btn btn-sm btn-success fze me-1 online-approved-btn" data-id="' + s.application_no + '"><i class="fa-solid fa-check"></i> Approve</button>';
+                html += '<button class="btn btn-sm btn-warning fze me-1 online-reject-btn" data-id="' + s.application_no + '" data-bs-toggle="modal" data-bs-target="#reject-online-studentmodal"><i class="fa-solid fa-xmark"></i> Reject</button>';
+                html += '<button class="btn btn-sm btn-danger fze online-delete-btn" data-id="' + s.application_no + '"><i class="fa-solid fa-trash"></i></button>';
+                html += '</td></tr>';
+            });
+            $('#online-pending-tbody').html(html);
+        }).fail(function() {
+            $('#online-pending-tbody').html('<tr><td colspan="7" class="text-center text-danger fze">Failed to load.</td></tr>');
+        });
+    };
+
+    window.loadOnlineApproved = function() {
+        var institute = $('#online-approved-filter').val();
+        var search = $('#online-approved-search').val();
+        $.get('{{ route("fetch-online-student-admissions") }}', {
+            institute: institute, search: search, status: 'approved', _t: Date.now()
+        }, function(data) {
+            if (!data.length) {
+                $('#online-approved-tbody').html('<tr><td colspan="8" class="text-center fze text-muted py-3">No approved applications.</td></tr>');
+                return;
+            }
+            var html = '';
+            data.forEach(function(s, i) {
+                var photoSrc = s.profile ? '/storage/' + s.profile : '';
+                html += '<tr>';
+                html += '<td class="fze">' + (i+1) + '</td>';
+                html += '<td class="fze">' + s.application_no + '</td>';
+                html += '<td class="fze">';
+                if (s.enrollment_no) {
+                    html += s.enrollment_no;
+                } else {
+                    html += '<div class="input-group input-group-sm"><input type="text" class="form-control shadow-none fze online-enrollment-input" data-id="' + s.application_no + '" placeholder="Enter enrollment"><button class="btn btn-sm btn-success border-0 online-save-enrollment" data-id="' + s.application_no + '"><i class="bi bi-check"></i></button></div>';
+                }
+                html += '</td>';
+                html += '<td class="fze text-capitalize">' + s.name + '</td>';
+                html += '<td class="fze text-capitalize">' + (s.institute_name || '<span class="badge bg-secondary">No Institute</span>') + '</td>';
+                html += '<td class="fze text-capitalize">' + (s.course || '') + '</td>';
+                html += '<td class="fze">' + (s.session || '-') + '</td>';
+                html += '<td class="text-center">';
+                if (s.enrollment_no) {
+                    html += '<a href="/admin/id-card/' + s.enrollment_no + '" target="_blank" class="btn btn-sm btn-outline-primary fze me-1" title="ID Card"><i class="bi bi-person-vcard"></i></a>';
+                }
+                html += '<a href="javascript:void(0)" data-id="' + s.application_no + '" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Delete" class="btn btn-sm btn-outline-danger fze online-delete-btn"><i class="fa-solid fa-trash"></i></a>';
+                html += '</td></tr>';
+            });
+            $('#online-approved-tbody').html(html);
+        }).fail(function() {
+            $('#online-approved-tbody').html('<tr><td colspan="8" class="text-center text-danger fze">Failed to load.</td></tr>');
+        });
+    };
+
+    window.loadOnlineRejected = function() {
+        var institute = $('#online-rejected-filter').val();
+        var search = $('#online-rejected-search').val();
+        $.get('{{ route("fetch-online-student-admissions") }}', {
+            institute: institute, search: search, status: 'rejected', _t: Date.now()
+        }, function(data) {
+            if (!data.length) {
+                $('#online-rejected-tbody').html('<tr><td colspan="7" class="text-center fze text-muted py-3">No rejected applications.</td></tr>');
+                return;
+            }
+            var html = '';
+            data.forEach(function(s, i) {
+                html += '<tr>';
+                html += '<td class="fze">' + (i+1) + '</td>';
+                html += '<td class="fze">' + s.application_no + '</td>';
+                html += '<td class="fze text-capitalize">' + s.name + '</td>';
+                html += '<td class="fze text-capitalize">' + (s.institute_name || '<span class="badge bg-secondary">No Institute</span>') + '</td>';
+                html += '<td class="fze text-capitalize">' + (s.course || '') + '</td>';
+                html += '<td class="fze">' + (s.session || '-') + '</td>';
+                html += '<td class="fze">' + (s.rejected_reason || '-') + '</td>';
+                html += '</tr>';
+            });
+            $('#online-rejected-tbody').html(html);
+        }).fail(function() {
+            $('#online-rejected-tbody').html('<tr><td colspan="7" class="text-center text-danger fze">Failed to load.</td></tr>');
+        });
+    };
+
+    // Nav click handlers for online student sections
+    $(document).on('click', '.nav-online-admission-pending', function() {
+        window.loadOnlinePending();
+    });
+    $(document).on('click', '.nav-online-admission-approved', function() {
+        window.loadOnlineApproved();
+    });
+    $(document).on('click', '.nav-online-admission-rejected', function() {
+        window.loadOnlineRejected();
+    });
+
+    // Filter/search handlers
+    $('#online-pending-filter, #online-pending-search').on('input change', window.loadOnlinePending);
+    $('#online-approved-filter, #online-approved-search').on('input change', window.loadOnlineApproved);
+    $('#online-rejected-filter, #online-rejected-search').on('input change', window.loadOnlineRejected);
+
+    // Approve online student
+    $(document).on('click', '.online-approved-btn', function() {
+        var btn = $(this);
+        var id = btn.data('id');
+        $.post({
+            url: '{{ route("approved-online-admission") }}',
+            data: { id: id, _token: '{{ csrf_token() }}' },
+            success: function(response) {
+                if (response.status == 200) {
+                    $('.result-online-pending').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    showLiveToast('success', 'Approved', response.message);
+                    window.loadOnlinePending();
+                    window.loadOnlineApproved();
+                    setTimeout(function() { $('.result-online-pending .alert').alert('close'); }, 3000);
+                } else {
+                    var msg = response.message || 'Something went wrong.';
+                    if (response.status === 'insufficient_wallet') msg = response.message;
+                    showLiveToast('danger', 'Error', msg);
+                    $('.result-online-pending').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                }
+            },
+            error: function(xhr) {
+                var msg = 'Something went wrong. Please try again.';
+                try { msg = xhr.responseJSON.message || msg; } catch(e) {}
+                showLiveToast('danger', 'Error', msg);
+                $('.result-online-pending').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+            }
+        });
+    });
+
+    // Reject online student
+    $(document).on('click', '.online-reject-btn', function() {
+        var id = $(this).data('id');
+        $(document).find('#student-online-id').val(id);
+    });
+
+    $('#reject-online-studentmodal .save-online-reject-reason').off('click').on('click', function() {
+        var val = $('#reject-online-studentmodal #reject-online-studentreason').val();
+        var id = $('#reject-online-studentmodal #student-online-id').val();
+        $.ajax({
+            url: '{{ route("reject-online-admission") }}',
+            method: 'POST',
+            data: { id: id, val: val, _token: '{{ csrf_token() }}' },
+            success: function(response) {
+                if (response.status === 200) {
+                    $('.result-online-pending').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    $('#reject-online-studentmodal').modal('hide');
+                    showLiveToast('success', 'Rejected', response.message);
+                    window.loadOnlinePending();
+                    window.loadOnlineRejected();
+                }
+            },
+            error: function(xhr) {
+                try {
+                    var response = JSON.parse(xhr.responseText);
+                    showLiveToast('danger', 'Error', response.message || response.error);
+                } catch(e) {
+                    showLiveToast('danger', 'Error', 'Unexpected error occurred');
+                }
+            }
+        });
+    });
+
+    // Delete online student
+    $(document).on('click', '.online-delete-btn', function() {
+        var id = $(this).data('id');
+        if (!confirm('Are you sure you want to delete this application?')) return;
+        $.post({
+            url: '{{ route("delete-online-admission") }}',
+            data: { id: id, _token: '{{ csrf_token() }}' },
+            success: function(response) {
+                if (response.status == 200) {
+                    showLiveToast('success', 'Deleted', response.message);
+                    window.loadOnlinePending();
+                    window.loadOnlineApproved();
+                    window.loadOnlineRejected();
+                }
+            }
+        });
+    });
+
+    // Save enrollment number for no-institute approved students
+    $(document).on('click', '.online-save-enrollment', function() {
+        var appNo = $(this).data('id');
+        var input = $(document).find('.online-enrollment-input[data-id="' + appNo + '"]');
+        var enrollmentNo = input.val();
+        if (!enrollmentNo || enrollmentNo.trim().length < 3) {
+            showLiveToast('danger', 'Error', 'Please enter a valid enrollment number.');
+            return;
+        }
+        $.post({
+            url: '{{ route("save-online-enrollment") }}',
+            data: { application_no: appNo, enrollment_no: enrollmentNo, _token: '{{ csrf_token() }}' },
+            success: function(response) {
+                if (response.status == 200) {
+                    showLiveToast('success', 'Saved', response.message);
+                    window.loadOnlineApproved();
+                } else {
+                    showLiveToast('danger', 'Error', response.message);
+                }
+            },
+            error: function(xhr) {
+                var msg = 'Something went wrong.';
+                try { msg = xhr.responseJSON.message || msg; } catch(e) {}
+                showLiveToast('danger', 'Error', msg);
+            }
+        });
+    });
+
         // ─── CAREER PATH CRUD ──────────────────────────────────────────
         $('#career-path-content-view-data-form').on('submit', function(e) {
             e.preventDefault();
@@ -12264,6 +12494,118 @@ function dsFormatDisplay(dateStr) {
                 }
             });
         });
+
+        // ─── University Courses ───
+        let uniCurrentPage = 1;
+
+        $(document).on('click', '.nav-academics-university-courses', function() {
+            uniCurrentPage = 1;
+            loadUniversityCourses();
+        });
+
+        function loadUniversityCourses(page) {
+            page = page || 1;
+            uniCurrentPage = page;
+            let code = $('#uni-course-code-filter').val();
+            let dept = $('#uni-course-dept-filter').val();
+            let data = { page: page, per_page: 15 };
+            if (code) data.code = code;
+            if (dept) data.department = dept;
+
+            $.get('{{ route("fetch-university-courses") }}', data, function(response) {
+                let html = '';
+                if (!response.data || response.data.length === 0) {
+                    html = '<tr><td colspan="12" class="text-center text-muted fze">No courses found.</td></tr>';
+                    $('#uni-courses-body').html(html);
+                    $('#uni-courses-pagination').html('');
+                    return;
+                }
+                let srNo = response.from;
+                response.data.forEach(function(c) {
+                    html += '<tr>';
+                    html += '<td class="fze">' + srNo + '</td>';
+                    srNo++;
+                    html += '<td class="fze">' + (c.code || '') + '</td>';
+                    html += '<td class="fze text-capitalize">' + (c.course || '') + '</td>';
+                    html += '<td class="fze">' + (c.duration || '') + '</td>';
+                    html += '<td class="fze">' + (c.eligibility || '') + '</td>';
+                    html += '<td class="fze">' + (c.certification_body || '') + '</td>';
+                    html += '<td class="fze">' + (c.student_fees ? '₹' + Number(c.student_fees).toLocaleString('en-IN') : '-') + '</td>';
+                    html += '<td class="fze">' + (c.center_new_student_fees ? '₹' + Number(c.center_new_student_fees).toLocaleString('en-IN') : '-') + '</td>';
+                    html += '<td class="fze">' + (c.center_old_student_fees ? '₹' + Number(c.center_old_student_fees).toLocaleString('en-IN') : '-') + '</td>';
+                    html += '<td class="fze">' + (c.admission_fees ? '₹' + Number(c.admission_fees).toLocaleString('en-IN') : '-') + '</td>';
+                    html += '<td class="fze">' + (c.department || '<span class="text-muted">Unassigned</span>') + '</td>';
+                    html += '<td><button class="btn btn-sm btn-outline-primary fze edit-uni-course" data-id="' + c.id + '" data-code="' + (c.code || '') + '" data-course="' + (c.course || '').replace(/"/g, '&quot;') + '" data-duration="' + (c.duration || '').replace(/"/g, '&quot;') + '" data-cert-body="' + (c.certification_body || '').replace(/"/g, '&quot;') + '" data-student-fees="' + (c.student_fees || '') + '" data-new-fees="' + (c.center_new_student_fees || '') + '" data-old-fees="' + (c.center_old_student_fees || '') + '" data-admission-fees="' + (c.admission_fees || '') + '" data-department="' + (c.department || '') + '" data-eligibility="' + (c.eligibility || '').replace(/"/g, '&quot;') + '"><i class="bi bi-pencil-square me-1"></i>Edit</button></td>';
+                    html += '</tr>';
+                });
+                $('#uni-courses-body').html(html);
+
+                // Pagination
+                let pagHtml = '';
+                let lastPage = response.last_page;
+                if (lastPage > 1) {
+                    pagHtml += '<nav><ul class="pagination pagination-sm mb-0 fze">';
+                    pagHtml += '<li class="page-item' + (response.current_page <= 1 ? ' disabled' : '') + '"><a class="page-link uni-course-page" href="#" data-page="' + (response.current_page - 1) + '">&laquo;</a></li>';
+                    for (let p = 1; p <= lastPage; p++) {
+                        pagHtml += '<li class="page-item' + (p === response.current_page ? ' active' : '') + '"><a class="page-link uni-course-page" href="#" data-page="' + p + '">' + p + '</a></li>';
+                    }
+                    pagHtml += '<li class="page-item' + (response.current_page >= lastPage ? ' disabled' : '') + '"><a class="page-link uni-course-page" href="#" data-page="' + (response.current_page + 1) + '">&raquo;</a></li>';
+                    pagHtml += '</ul></nav>';
+                    pagHtml += '<small class="text-muted fze">Showing ' + response.from + ' to ' + response.to + ' of ' + response.total + ' courses</small>';
+                }
+                $('#uni-courses-pagination').html(pagHtml);
+            });
+        }
+
+        $(document).on('click', '.uni-course-page', function(e) {
+            e.preventDefault();
+            if (!$(this).parent().hasClass('disabled')) {
+                loadUniversityCourses($(this).data('page'));
+            }
+        });
+
+        $(document).on('click', '.edit-uni-course', function() {
+            let btn = $(this);
+            $('#uce-id').val(btn.data('id'));
+            $('#uce-code').val(btn.data('code'));
+            $('#uce-course').val(btn.data('course'));
+            $('#uce-duration').val(btn.data('duration'));
+            $('#uce-cert-body').val(btn.data('cert-body'));
+            $('#uce-student-fees').val(btn.data('student-fees'));
+            $('#uce-new-fees').val(btn.data('new-fees'));
+            $('#uce-old-fees').val(btn.data('old-fees'));
+            $('#uce-admission-fees').val(btn.data('admission-fees'));
+            $('#uce-department').val(btn.data('department'));
+            $('#uce-eligibility').val(btn.data('eligibility'));
+            $('#uniCourseEditModal').modal('show');
+        });
+
+        function saveUniversityCourse() {
+            let formData = new FormData($('#uni-course-edit-form')[0]);
+            let btn = $('#uni-course-edit-form').closest('.modal').find('.btn-success');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span> Saving...');
+            $.ajax({
+                url: '{{ route("save-university-course") }}',
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.status === 200) {
+                        $('#uni-course-edit-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        loadUniversityCourses();
+                        setTimeout(function() { $('#uniCourseEditModal').modal('hide'); }, 1500);
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $('#uni-course-edit-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><strong>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                },
+                complete: function() {
+                    btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i> Save Changes');
+                }
+            });
+        }
 
         $(document).on('submit', '.aha-edge-delete', function(e) {
             e.preventDefault();

@@ -1,4 +1,4 @@
-<x-online-admission pgheading="Online Admission - Status Check">
+<x-online-admission pgheading="Online Admission - Status Check" :paymentSubmitted="$paymentSubmitted">
     @if(session('error'))
     <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
         <strong>{{ session('error') }}</strong>

@@ -2336,6 +2336,22 @@ class AdminController extends Controller
             ], 404);
         }
 
+        // Cross-section duplicate check at approval time: same Aadhaar + course +
+        // session + batch must not already exist in any student table.
+        $aadhaar = $status->online_applicant_aadhaar ?? $status->applicant_aadhaar_no ?? '';
+        $course = $status->online_applicant_chcourse ?? $status->applicant_course ?? '';
+        $session = $status->online_applicant_csession ?? $status->applicant_course_session ?? '';
+        $batch = $status->online_applicant_chmonths ?? $status->applicant_course_month ?? '';
+        if ($aadhaar && $course && $session && $batch) {
+            $duplicate = $this->findDuplicateAadhaarAdmission($aadhaar, $course, $session, $batch);
+            if ($duplicate) {
+                return response()->json([
+                    "status" => 422,
+                    "message" => "Cannot approve: a student with this Aadhaar number already has an admission in this course, session and batch.",
+                ], 422);
+            }
+        }
+
         $instituteName = $status->applicant_institute ?? $status->institute_name ?? null;
         $courseName = $status->online_applicant_chcourse ?? $status->applicant_course ?? null;
 
@@ -3702,6 +3718,22 @@ class AdminController extends Controller
                 'status' => 200,
                 'message' => 'Student admission is already approved.',
             ]);
+        }
+
+        // Cross-section duplicate check at approval time.
+        if ($student->old_aadhaar_no && $student->old_course && $student->old_session && $student->old_months) {
+            $duplicate = $this->findDuplicateAadhaarAdmission(
+                $student->old_aadhaar_no,
+                $student->old_course,
+                $student->old_session,
+                $student->old_months
+            );
+            if ($duplicate) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Cannot approve: a student with this Aadhaar number already has an admission in this course, session and batch.',
+                ], 422);
+            }
         }
 
         // Resolve institute and course fee for wallet debit (mirrors ApprovecenterAdmission).
@@ -6290,6 +6322,22 @@ class AdminController extends Controller
                 "status" => 404,
                 "message" => "Student application not found.",
             ], 404);
+        }
+
+        // Cross-section duplicate check at approval time.
+        if ($status->applicant_aadhaar_no && $status->applicant_course && $status->applicant_course_session && $status->applicant_course_month) {
+            $duplicate = $this->findDuplicateAadhaarAdmission(
+                $status->applicant_aadhaar_no,
+                $status->applicant_course,
+                $status->applicant_course_session,
+                $status->applicant_course_month
+            );
+            if ($duplicate) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Cannot approve: a student with this Aadhaar number already has an admission in this course, session and batch.',
+                ], 422);
+            }
         }
 
         // Departments set as "No Syllabus" (has_syllabus = 0) have no exam/
@@ -13500,6 +13548,22 @@ class AdminController extends Controller
             ]);
         }
 
+        // Cross-section duplicate check at approval time.
+        if ($student->old_aadhaar_no && $student->old_course && $student->old_session && $student->old_months) {
+            $duplicate = $this->findDuplicateAadhaarAdmission(
+                $student->old_aadhaar_no,
+                $student->old_course,
+                $student->old_session,
+                $student->old_months
+            );
+            if ($duplicate) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Cannot approve: a student with this Aadhaar number already has an admission in this course, session and batch.',
+                ], 422);
+            }
+        }
+
         $institute = \App\Models\AddInstitute::where('institute_name', $student->old_centre)->first();
         $courseFees = $institute
             ? \App\Models\OldCenterFee226::resolveForAdmission(
@@ -13753,5 +13817,57 @@ class AdminController extends Controller
             'message' => 'Syllabus subject added successfully!',
             'subject' => $subject,
         ]);
+    }
+
+    // ─── BANK DETAILS CRUD ──────────────────────────────────────────
+
+    public function SaveBankDetails(Request $request)
+    {
+        $request->validate([
+            'qr_image' => 'nullable|mimes:png,jpg,jpeg|max:2048',
+            'account_number' => 'nullable|string',
+            'ifsc_code' => 'nullable|string',
+            'holder_name' => 'nullable|string',
+            'bank_name' => 'nullable|string',
+            'branch_name' => 'nullable|string',
+        ], [
+            'qr_image.mimes' => 'The QR code image must be a PNG, JPG, or JPEG file!',
+            'qr_image.max' => 'The QR code image file size must not exceed 2 MB!',
+        ]);
+
+        $bankDetail = \App\Models\BankDetail::first();
+
+        $data = [
+            'account_number' => $request->account_number,
+            'ifsc_code' => $request->ifsc_code,
+            'holder_name' => $request->holder_name,
+            'bank_name' => $request->bank_name,
+            'branch_name' => $request->branch_name,
+        ];
+
+        if ($request->hasFile('qr_image')) {
+            // Delete old QR image if exists
+            if ($bankDetail && $bankDetail->qr_image) {
+                Storage::disk('public')->delete($bankDetail->qr_image);
+            }
+            $data['qr_image'] = $request->file('qr_image')->store('bank-qr', 'public');
+        }
+
+        if ($bankDetail) {
+            $bankDetail->update($data);
+        } else {
+            \App\Models\BankDetail::create($data);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Bank details saved successfully!',
+        ]);
+    }
+
+    public function FetchBankDetails()
+    {
+        $bankDetail = \App\Models\BankDetail::first();
+        return response()->json($bankDetail ?: []);
     }
 }

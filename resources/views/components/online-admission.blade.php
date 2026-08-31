@@ -1,4 +1,4 @@
-@props(['pgheading' => ''])
+@props(['pgheading' => '', 'paymentSubmitted' => false])
 <x-DefaultLayout :subheading="$pgheading ?: null">
     <main id="online-admission-portal">
         <section class="portal-form h-100 p-5">
@@ -21,14 +21,21 @@
                                             <div class="circle">2</div>
                                             <span class="main-font text-capitalize">Aceademic Details</span>
                                         </a>
-                                        <div class="step rounded-2">
+                                        <a href="{{ route('online-payment-page') }}" class="step rounded-2">
                                             <div class="circle">3</div>
                                             <span class="main-font text-capitalize">Payment Details</span>
-                                        </div>
+                                        </a>
+                                        @if($paymentSubmitted)
                                         <a href="{{ route('online-application-status-check') }}" class="step rounded-2">
                                             <div class="circle">4</div>
                                             <span class="main-font text-capitalize">status check</span>
                                         </a>
+                                        @else
+                                        <div class="step rounded-2" style="opacity:0.5; cursor:not-allowed;" title="Submit payment details first to unlock status check">
+                                            <div class="circle" style="background-color:#999;">4</div>
+                                            <span class="main-font text-capitalize" style="color:#999;">status check</span>
+                                        </div>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -76,10 +83,14 @@
             position: relative;
             padding: 20px 0px 20px 10px;
             margin: 0;
-            cursor: pointer;
             background-color: #fbd13a2b;
             margin-bottom: 2.5vh;
             width: 100%;
+            text-decoration: none;
+        }
+
+        #online-admission-portal a.step {
+            cursor: pointer;
         }
 
         #online-admission-portal .circle {

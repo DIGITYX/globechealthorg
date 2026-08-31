@@ -83,6 +83,15 @@ class Import226Admissions extends Command
                 continue;
             }
 
+            // Skip deleted students (deleted = 1 in clg_admission)
+            $deleted = (int) ($this->clean($row['deleted'] ?? null) ?? '0');
+            if ($deleted === 1) {
+                $deletedName = $this->clean($row['name'] ?? null) ?? '';
+                $this->line("  ✗ Skipped (deleted): {$enrollment} — {$deletedName}");
+                $skipped++;
+                continue;
+            }
+
             // Handle duplicate enrollment numbers in the SQL dump by appending a
             // suffix so both students are imported (e.g. G221000188 → G221000188-2).
             $originalEnrollment = $enrollment;

@@ -20,6 +20,7 @@ class OnlineApplication extends Model
         'online_applicant_dob', 'online_applicant_post', 'online_applicant_state',
         'online_applicant_profile', 'online_applicant_aadhaar_document', 'online_applicant_signature',
         'online_applicant_applicstion_no', 'status', 'rejected_reason', 'applicant_institute', 'admission_pdf',
+        'payment_status', 'payment_mode', 'payment_transaction_id', 'payment_document',
     ];
 
     public function academicDetails()

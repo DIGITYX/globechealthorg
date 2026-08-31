@@ -222,7 +222,7 @@
         }
         .footer-right .signature-section { align-items: flex-end; }
 
-        .signature-image { width: 103px; height: 43px; display: block;margin-left:31px; }
+        .signature-image { width: 145px; height: 80px; display: block;margin-left:31px; }
         .signature-title { color: #9a2d2d; font-size: 14px; margin-top: 4px; padding-top: 4px; width: 150px; text-align: center; }
 
         .controller-section {
@@ -510,7 +510,7 @@
                 <div class="footer-left">
                     <div class="result-declared">RESULT DECLARED : {{ $issueDate }}</div>
                     <div class="signature-section">
-                        <img src="{{ asset('assets/images/sign-img.png') }}" alt="Signature" class="signature-image">
+                        <img src="{{ asset('assets/images/prepared.png') }}" alt="Signature" class="signature-image">
                         <div class="signature-title">PREPARED BY</div>
                     </div>
                 </div>

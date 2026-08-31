@@ -396,6 +396,9 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("save-admin-info", "SaveAdminInfo")->name("save-admin-info");
         Route::get("fetch-admin-info", "FetchAdminInfo")->name("fetch-admin-info");
         Route::post("toggle-admin-info", "ToggleAdminInfo")->name("toggle-admin-info");
+        // Bank Details
+        Route::post("save-bank-details", "SaveBankDetails")->name("save-bank-details");
+        Route::get("fetch-bank-details", "FetchBankDetails")->name("fetch-bank-details");
         Route::post("update-landing-statistics", "UpdateLandingStatistics")->name("update-landing-statistics");
         // Testimonials
         Route::post(
@@ -746,6 +749,9 @@ Route::controller(StudentSupportController::class)->group(function () {
         "download-admission-pdf/{applicationNo}",
         "downloadAdmissionPDF",
     )->name("download-admission-pdf");
+    // Online Payment
+    Route::get('online-payment', 'OnlinePaymentPage')->name('online-payment-page');
+    Route::post('online-payment/submit', 'SubmitOnlinePayment')->name('submit-online-payment');
 });
 
 Route::middleware("auth:center")->group(function () {

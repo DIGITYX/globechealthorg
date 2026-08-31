@@ -1,4 +1,4 @@
-<x-online-admission pgheading="Online Admission - Personal Details">
+<x-online-admission pgheading="Online Admission - Personal Details" :paymentSubmitted="$paymentSubmitted">
     @if(session('error'))
     <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
         <strong>{{ session('error') }}</strong>
@@ -246,6 +246,15 @@
                             <label class="form-label fze main-font text-capitalize small">total fees</label>
                             <input type="text" class="form-control shadow-none fze main-font small"
                                 id="oci-total-fees" readonly style="color: green; font-weight: bold;">
+                        </div>
+                        <div class="col-12 mb-2">
+                            <div class="alert alert-success mb-0 py-2" style="background-color:#e8f5e9; border:1px solid #a5d6a7;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fze main-font fw-bold" style="color:#2e7d32;"><i class="bi bi-cash-stack me-2"></i>First Time Deposit (Admission + Registration)</span>
+                                    <span class="fze main-font fw-bold" style="color:#2e7d32; font-size:1.1rem;" id="oci-first-deposit">₹0.00</span>
+                                </div>
+                                <small class="fze main-font text-muted">Remaining semester fees to be paid after admin approval.</small>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -594,6 +603,12 @@
                             minimumFractionDigits: 2,
                             maximumFractionDigits: 2
                         }) : 'N/A');
+                        // Calculate first time deposit = admission + registration
+                        var firstDeposit = (parseFloat(admissionFees) || 0) + (parseFloat(registrationFees) || 0);
+                        $('#oci-first-deposit').text('\u20B9' + firstDeposit.toLocaleString('en-IN', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        }));
                         $('#course-fees-display').hide();
                     } else {
                         $('#online-course-info-panel').hide();

@@ -525,12 +525,12 @@
                 view: '.landing-statistics-view-data'
             },
             {
-                nav: '.nav-online-application',
-                view: '.online-application-view-data'
+                nav: '.nav-bank-details-content',
+                view: '.bank-details-view-data'
             },
             {
-                nav: '.nav-id-card',
-                view: '.id-card-view-data'
+                nav: '.nav-online-application',
+                view: '.online-application-view-data'
             },
             {
                 nav: '.nav-online-application-from-website',
@@ -665,14 +665,6 @@
                 view: '.academics-22-26-center-fee-view-view'
             },
             {
-                nav: '.nav-admin-marksentry',
-                view: '.nav-admin-marksentry-view'
-            },
-            {
-                nav: '.nav-admin-all-download',
-                view: '.nav-admin-all-download-view'
-            },
-            {
                 nav: '.nav-wallet-overview',
                 view: '.wallet-overview-view-data'
             },
@@ -739,22 +731,6 @@
             {
                 nav: '.nav-institute-marksentry',
                 view: '.nav-institute-marksentry-view'
-            },
-            {
-                nav: '.nav-institute-all-download',
-                view: '.nav-institute-all-download-view'
-            },
-            {
-                nav: '.nav-institute-old-student',
-                view: '.nav-institute-old-student-view'
-            },
-            {
-                nav: '.nav-institute-old-student-date-entry',
-                view: '.nav-institute-old-student-date-entry-view'
-            },
-            {
-                nav: '.nav-institute-old-student-all-download',
-                view: '.nav-institute-old-student-all-download-view'
             },
             {
                 nav: '.nav-passout-apply',
@@ -3512,7 +3488,6 @@
 
         studentapplicationBody('.online-application-view-data .list-group .personal-details-li', '.online-application-view-data .personal-details-form');
         studentapplicationBody('.online-application-view-data .list-group .academic-details-li', '.online-application-view-data .academic-details-form');
-        studentapplicationBody('.online-application-view-data .list-group .payment-details-li', '.online-application-view-data .payment-details-form');
 
         $(document).find('.class-tenthdetails-form, .class-twelvethdetails-form, .professional-course-form').hide();
         // Old-student / 22-26 admission academic sections use toggle buttons
@@ -3559,22 +3534,7 @@
             }
         }
 
-        $('.online-application-view-data .payment-details-form .applicant-payment-mode').hide();
-        $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
-        $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').hide();
-        $(document).on('click', '.applicant-payment-done', function() {
-            $('.online-application-view-data .payment-details-form .applicant-payment-mode').slideToggle();
-            $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
-            $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').hide();
-        });
-        $(document).on('click', '.applicant-payment-mode-online-form', function() {
-            $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').hide();
-            $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').slideToggle();
-        });
-        $(document).on('click', '.applicant-payment-mode-offline-form', function() {
-            $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
-            $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').slideToggle();
-        });
+
         $(document).on('submit', '#academic-pg-details-form-view', function(e) {
             e.preventDefault();
             let PgCollegeorInstitution = $('#academic-pg-details-form-view #applicant-class-professionalinstitution').val();
@@ -3846,10 +3806,6 @@
                             </div>
 
                             `);
-                        $('.online-application-view-data .col-md-9 .payment-details-form').siblings().hide();
-                        $('.online-application-view-data .col-md-9 .payment-details-form').show();
-                        $('.online-application-view-data .list-group .payment-details-li').siblings().removeClass('student-application-list').addClass('bg-transparent');
-                        $('.online-application-view-data .list-group .payment-details-li').removeClass('bg-transparent').addClass('student-application-list');
                     }
 
                     setTimeout(() => {
@@ -4204,7 +4160,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             });
         }
         $(document).ready(paginateOldTables);
-        $(document).on('click', '.nav-old-students, .nav-admin-old-marksentry, .nav-institute-old-student, .nav-institute-old-student-all-download, .nav-institute-old-student-date-entry, .nav-old-student-marksheet-pending, .nav-old-student-marksheet-approved, .nav-admin-226-marksentry, .nav-student-226-marksheet-pending, .nav-student-226-marksheet-approved', paginateOldTables);
+        $(document).on('click', '.nav-old-students, .nav-admin-old-marksentry, .nav-old-student-marksheet-pending, .nav-old-student-marksheet-approved, .nav-admin-226-marksentry, .nav-student-226-marksheet-pending, .nav-student-226-marksheet-approved', paginateOldTables);
 
         window.loadOldInstPending = function() {
             const institute = $('#old-inst-pending-filter').val();
@@ -7491,10 +7447,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             });
         });
 
-        initDataTableOnShow('.nav-admin-marksentry', '.admin-application-table');
         initDataTableOnShow('.nav-admin-old-marksentry', '.old-admin-application-table');
         initDataTableOnShow('.nav-admin-226-marksentry', '.old-admin-application-table');
-        initDataTableOnShow('.nav-admin-all-download', '.admin-download-table');
         initDataTableOnShow('.nav-institute-add', '.institute-table');
         initDataTableOnShow('.nav-institute-view', '.institute-view-table');
 
@@ -7614,8 +7568,6 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         initDataTableOnShow('.nav-online-application-marks-entry', '.online-marks-entry-table');
         initDataTableOnShow('.nav-online-application-all-download', '.online-all-download-table');
         initDataTableOnShow('.nav-institute-marksentry', '.admin-institute-marksentry-table');
-        initDataTableOnShow('.nav-institute-all-download', '.institute-all-download-table');
-        initDataTableOnShow('.nav-id-card', '.view-id-card-table');
 
         function showPassoutResult(message, type = 'success') {
             $(document).find('.passout-result-view').html(`
@@ -12237,6 +12189,78 @@ function dsFormatDisplay(dateStr) {
                 error: function() {
                     $('#admin-info-toggle').prop('checked', !isChecked);
                     alert('Failed to toggle admin info status.');
+                }
+            });
+        });
+
+        // ─── BANK DETAILS CRUD ──────────────────────────────────────────
+
+        // Load bank details data into form and preview
+        function loadBankDetails() {
+            $.get('{{ route("fetch-bank-details") }}', (response) => {
+                if (response && response.id) {
+                    $('#bank-account-number').val(response.account_number || '');
+                    $('#bank-ifsc-code').val(response.ifsc_code || '');
+                    $('#bank-holder-name').val(response.holder_name || '');
+                    $('#bank-name').val(response.bank_name || '');
+                    $('#bank-branch-name').val(response.branch_name || '');
+                    // Show QR preview
+                    if (response.qr_image) {
+                        $('#bank-qr-preview').html('<img src="' + '{{ asset("storage") }}/' + response.qr_image + '" alt="QR Code" style="max-height:150px;border:1px solid #ddd;padding:5px;border-radius:8px;">');
+                    } else {
+                        $('#bank-qr-preview').html('<p class="text-muted fze mb-0"><i class="bi bi-image me-2"></i>No QR code uploaded yet.</p>');
+                    }
+                    // Show preview card
+                    let previewHtml = '<div class="row">';
+                    previewHtml += '<div class="col-md-4"><strong class="fze">Account Number:</strong><p class="fze text-muted mb-2">' + (response.account_number || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-4"><strong class="fze">IFSC Code:</strong><p class="fze text-muted mb-2">' + (response.ifsc_code || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-4"><strong class="fze">Holder Name:</strong><p class="fze text-muted mb-2">' + (response.holder_name || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-4"><strong class="fze">Bank Name:</strong><p class="fze text-muted mb-2">' + (response.bank_name || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-4"><strong class="fze">Branch Name:</strong><p class="fze text-muted mb-2">' + (response.branch_name || '—') + '</p></div>';
+                    if (response.qr_image) {
+                        previewHtml += '<div class="col-md-4"><strong class="fze">QR Code:</strong><br><img src="' + '{{ asset("storage") }}/' + response.qr_image + '" alt="QR Code" style="max-height:100px;border:1px solid #ddd;padding:5px;border-radius:8px;"></div>';
+                    }
+                    previewHtml += '</div>';
+                    $('#bank-details-preview-body').html(previewHtml);
+                } else {
+                    $('#bank-qr-preview').html('');
+                    $('#bank-details-preview-body').html('<p class="text-muted fze text-center mb-0"><i class="bi bi-info-circle me-2"></i>No bank details saved yet. Fill the form and save.</p>');
+                }
+            }).fail(function() {
+                $('#bank-details-preview-body').html('<p class="text-danger fze text-center mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load bank details.</p>');
+            });
+        }
+
+        // Load when nav is clicked
+        $(document).on('click', '.nav-bank-details-content', function() {
+            loadBankDetails();
+        });
+
+        // Save bank details form
+        $('#bank-details-form').on('submit', function(e) {
+            e.preventDefault();
+            let formData = new FormData(this);
+            let $form = $(this);
+            let btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ route("save-bank-details") }}',
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $form.find('.bank-details-form-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        loadBankDetails();
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $form.find('.bank-details-form-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-frown me-3"></i>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                },
+                complete: function() {
+                    btn.prop('disabled', false).html('<i class="bi bi-save me-2"></i>Save Bank Details');
                 }
             });
         });

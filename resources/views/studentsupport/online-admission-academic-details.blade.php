@@ -1,4 +1,4 @@
-<x-online-admission pgheading="Online Admission - Academic Details">
+<x-online-admission pgheading="Online Admission - Academic Details" :paymentSubmitted="$paymentSubmitted">
     @if(session('success'))
     <div class="alert alert-success fze alert-dismissible fade show" role="alert">
         <strong>{{ session('success') }} & Application number is: {{ session('new-applicationno') }}, Keep it for future reference.</strong>

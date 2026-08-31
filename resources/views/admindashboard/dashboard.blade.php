@@ -969,6 +969,64 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                    {{-- Bank Details Section --}}
+                                    <div class="bank-details-view-data">
+                                        <div class="container-fluid">
+                                            <div class="d-flex justify-content-center align-items-center w-100">
+                                                <form id="bank-details-form" class="w-100 p-3 border shadow-sm rounded-2" enctype="multipart/form-data">
+                                                    @csrf
+                                                    <div class="bank-details-form-result mb-3"></div>
+
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="bank-qr-image" class="form-label fze main-font font-500">QR Code Image</label>
+                                                                <input class="form-control shadow-none fze main-font" type="file" id="bank-qr-image" name="qr_image" accept=".png,.jpg,.jpeg">
+                                                                <small class="text-muted fze">PNG, JPG, JPEG — Max 2 MB</small>
+                                                                <div id="bank-qr-preview" class="mt-2"></div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="bank-account-number" class="form-label fze main-font font-500">A/c Number</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="bank-account-number" name="account_number" placeholder="Enter Account Number">
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label for="bank-ifsc-code" class="form-label fze main-font font-500">IFSC Code</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="bank-ifsc-code" name="ifsc_code" placeholder="Enter IFSC Code">
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label for="bank-holder-name" class="form-label fze main-font font-500">Holder Name</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="bank-holder-name" name="holder_name" placeholder="Enter Holder Name">
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label for="bank-name" class="form-label fze main-font font-500">Bank Name</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="bank-name" name="bank_name" placeholder="Enter Bank Name">
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label for="bank-branch-name" class="form-label fze main-font font-500">Branch Name</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="bank-branch-name" name="branch_name" placeholder="Enter Branch Name">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <button type="submit" class="btn web-btn-2 px-3 py-2 fze"><i class="bi bi-save me-2"></i>Save Bank Details</button>
+                                                </form>
+                                            </div>
+
+                                            {{-- Current Saved Bank Details --}}
+                                            <div class="card border-0 shadow-sm mt-4">
+                                                <div class="card-header" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-eye me-2"></i>current saved bank details</h5>
+                                                </div>
+                                                <div class="card-body" id="bank-details-preview-body">
+                                                    <p class="text-muted fze text-center mb-0"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <div class="online-application-view-data h-100">
                                         <div class="container-fluid h-100">
                                             <div class="card shadow-sm border-0 h-100">
@@ -992,12 +1050,7 @@
                                                                         <i class="bi bi-plus main-font fze font-500"></i>
                                                                     </div>
                                                                 </li>
-                                                                <li class="list-group-item text-capitalize border-0 payment-details-li rounded-2 mb-2 bg-transparent">
-                                                                    <div class="d-flex justify-content-between align-items-center">
-                                                                        <p class="main-font font-500 fze">payment details</p>
-                                                                        <i class="bi bi-plus main-font fze font-500"></i>
-                                                                    </div>
-                                                                </li>
+
                                                             </ul>
                                                         </div>
                                                         <div class="col-md-9 ps-2">
@@ -1417,66 +1470,6 @@
                                                                     </form>
                                                                 </div>
                                                             </div>
-                                                            <div class="payment-details-form">
-                                                                <div class="row">
-                                                                    <div class="col-md-12">
-                                                                        <div class="card bg-transparent w-100">
-                                                                            <div class="card-body d-flex justify-content-between align-items-center">
-                                                                                <p class="text-capitalize fze main-font">payment status</p>
-                                                                                <div class="d-flex justify-content-end align-items-center">
-                                                                                    <button type="button" class="btn btn-success applicant-payment-done text-capitalize fze px-2 me-2 border-0 shadow-none">done</button>
-                                                                                    <a href="javascript:void(0)" class="btn btn-warning text-capitalize fze px-2">pending</a>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="card applicant-payment-mode border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
-                                                                            <div class="card-body">
-                                                                                <div class="row align-items-center">
-                                                                                    <div class="col-md-6 pe-1">
-                                                                                        <p class="text-capitalize fze main-font">payment mode</p>
-                                                                                    </div>
-                                                                                    <div class="col-md-6 ps-1">
-                                                                                        <div class="float-end">
-                                                                                            <button type="button" class="btn btn-info text-capitalize shadow-none border-0 fze me-2 applicant-payment-mode-online-form">online</button>
-                                                                                            <button type="button" class="btn btn-primary shadow-none text-capitalize border-0 fze applicant-payment-mode-offline-form">offline</button>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="card applicant-payment-mode-online border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
-                                                                            <div class="card-body">
-                                                                                <form id="applicant-payment-online" enctype="multipart/form-data">
-                                                                                    @csrf
-                                                                                    <input type="hidden" name="student_enrollment_no_three" id="student-enrollment-no-three">
-                                                                                    <div class="applicant-transaction-online-show-result"></div>
-                                                                                    <div class="mb-3">
-                                                                                        <label for="applicant-transaction-id" class="form-label text-capitalize fze main-font">transaction id</label>
-                                                                                        <input type="text" class="form-control shadow-none" id="applicant-transaction-id" name="applicant-transaction-id">
-                                                                                    </div>
-                                                                                    <div>
-                                                                                        <label for="applicant-transaction-supported-document" class="form-label text-capitalize fze main-font">supported document</label>
-                                                                                        <input type="file" class="form-control" id="applicant-transaction-supported-document" name="applicant-transaction-supported-document">
-                                                                                    </div>
-                                                                                    <button type="submit" class="text-capitalize fze w-100 mt-2 btn btn-outline-success shadow-none">save</button>
-                                                                                </form>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="card applicant-payment-mode-offline border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
-                                                                            <div class="card-body">
-                                                                                <form id="applicant-payment-offline" enctype="multipart/form-data">
-                                                                                    @csrf
-                                                                                    <input type="hidden" name="student_enrollment_no_four" id="student-enrollment-no-four">
-                                                                                    <div class="applicant-payment-offline-show-result"></div>
-                                                                                    <label for="applicant-transaction-supported-document-offline" class="form-label text-capitalize fze main-font">supported document</label>
-                                                                                    <input type="file" class="form-control" id="applicant-transaction-supported-document-offline" name="applicant-transaction-supported-document-offline">
-                                                                                    <button type="submit" class="text-capitalize fze w-100 mt-2 btn btn-outline-success shadow-none">save</button>
-                                                                                </form>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -1823,7 +1816,6 @@
 
                                     
 
-                                    <x-view-id-card :admin-students="$adminStudents" />
                                     <x-online-application :online-application="$onlineApplications" />
                                     <x-courses-add :department-view="$allDepartments" :course-view="$courseView" />
                                     <x-department-add :department-view="$allDepartments" />
@@ -1837,9 +1829,7 @@
                                     <x-institute-edit-modal :affiliation-entities-by-field="$affiliationEntitiesByField" />
                                     <x-view-course :department-view="$allDepartments" />
                                     <x-view-syllabus :view-syllabuses="$allSyllabuses" :departments="$allDepartments" />
-                                    <x-marksentry-certificategenerate :admin-students="$adminStudents" />
                                     <x-old-marksentry-certificategenerate :newold-students="$adminOldMarksEntryStudents" />
-                                    <x-admin-all-download :admin-students="$adminStudents" />
                                     <x-wallet-overview />
                                     <x-admin-renewal-management />
                                     <div class="admin-renewal-certificates-view-data">
@@ -2017,7 +2007,6 @@
                                     </div>
 
                                     <x-admin-institute-marksentry :institute-students="$institutestudents" />
-                                    <x-institute-all-download :institute-students="$institutestudents" />
                                     {{-- Students Multiple Courses --}}
                                     <div class="students-multiple-courses-view h-100">
                                         <div class="card border-0 bg-light shadow w-100">
@@ -2329,10 +2318,6 @@
                                             </div>
                                         </div>
                                     </div>
-
-                                    <x-old-student-admission-view :new-oldstudents="$instituteOldStudents" />
-                                    <x-nav-institute-old-student-date-entry :new-oldstudents="$instituteOldStudents" />
-                                    <x-nav-institute-old-student-all-download :new-oldstudents="$instituteOldStudents" />
 
                                     {{-- Center Fee: Add --}}
                                     <div class="nav-institute-center-fee-add-view">

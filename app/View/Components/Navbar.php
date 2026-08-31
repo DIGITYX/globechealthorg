@@ -19,7 +19,7 @@ class Navbar extends Component
      */
     public function __construct()
     {
-        $this->academicDepartments = CreateDepartment::where('is_visible', true)->get();
+        $this->academicDepartments = CreateDepartment::all();
     }
 
     /**

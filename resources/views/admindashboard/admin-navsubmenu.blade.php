@@ -74,6 +74,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-pending"><i class="bi bi-hourglass-split me-2"></i>admission pending</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-approved"><i class="bi bi-check-circle me-2"></i>admission approved</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-rejected"><i class="bi bi-x-circle me-2"></i>admission rejected</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-add-sign"><i class="bi bi-pen me-2"></i>add sign</li>
         </ul>
     </div>
 

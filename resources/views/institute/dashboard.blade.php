@@ -2856,37 +2856,30 @@
                             </ul>
                         </div>
                         @endif
-                        <div class="card border-0 bg-light shadow w-100 overflow-auto">
-                            <div class="card-body" style="width: 100vw;">
-                                    <table class="table table-bordered table-hover table-striped table-responsive p-2 admin-application-table">
+                        <div class="card border-0 bg-light shadow w-100">
+                            <div class="card-body">
+                                    <table class="table table-bordered table-hover table-striped table-responsive p-2 old-application-student-table">
                                         <thead>
                                             <tr>
-                                                <th scope="col" class="text-capitalize fze main-font">sl. no.</th>
-                                                <th scope="col" class="text-capitalize fze main-font text-center">application no</th>
-                                                <th scope="col" class="text-capitalize fze main-font text-center">enrollment no</th>
-                                                <th scope="col" class="text-capitalize fze main-font text-center">name</th>
-                                                <th scope="col" class="text-capitalize fze main-font text-center">mobile no</th>
-                                                <th scope="col" class="text-capitalize fze main-font text-center">department</th>
-                                                <th scope="col" class="text-capitalize fze main-font text-center">course</th>
-                                                <th scope="col" class="text-capitalize fze main-font text-center">semester statuses</th>
-                                                <th scope="col" class="text-capitalize fze main-font text-center">action</th>
+                                                <th scope="col" class="fze text-capitalize main-font text-center">sl. no.</th>
+                                                <th scope="col" class="fze text-capitalize main-font text-center">enrollment no</th>
+                                                <th scope="col" class="fze text-capitalize main-font text-center">name</th>
+                                                <th scope="col" class="fze text-capitalize main-font text-center">course</th>
+                                                <th scope="col" class="fze text-capitalize main-font text-center">semester statuses</th>
+                                                <th scope="col" class="fze text-capitalize main-font text-center">action</th>
                                             </tr>
                                         </thead>
                                         <tbody id="inst-new-marks-entry-tbody">
-                                            @forelse($instituteStudents as $student)
-                                            @if($student->status == 'approved')
+                                            @forelse($instituteMarksEntryStudents as $student)
                                             @php
                                                 $semStatuses = $student->semesterStatuses;
                                             @endphp
                                             <tr>
-                                                <th scope="row" class="text-capitalize fze main-font">{{ $loop->iteration }}</th>
-                                                <td class="text-capitalize fze main-font text-center">{{ $student->application_no }}</td>
-                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_enrollment_no }}</td>
-                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
-                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_mobile_no }}</td>
-                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_department }}</td>
-                                                <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course }}</td>
-                                                <td class="text-capitalize fze main-font text-center">
+                                                <th scope="row" class="fze text-capitalize main-font text-center">{{ $loop->iteration }}</th>
+                                                <td class="fze text-capitalize main-font text-center">{{ $student->applicant_enrollment_no }}</td>
+                                                <td class="fze text-capitalize main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
+                                                <td class="fze text-capitalize main-font text-center">{{ $student->applicant_course }}</td>
+                                                <td class="fze text-capitalize main-font text-center">
                                                     @if($semStatuses->isNotEmpty())
                                                         @foreach($semStatuses as $sem)
                                                             @php
@@ -2913,14 +2906,13 @@
                                                         <span class="badge bg-secondary fze">No semesters yet</span>
                                                     @endif
                                                 </td>
-                                                <td class="text-capitalize fze main-font text-center">
+                                                <td class="fze text-capitalize main-font text-center">
                                                     <a href="{{ route('marksheet-edit-institute', $student->applicant_enrollment_no) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Edit Marksheet"><i class="fa-solid fa-file-invoice"></i></a>
                                                 </td>
                                             </tr>
-                                            @endif
                                             @empty
                                             <tr>
-                                                <td colspan="9" class="text-center text-muted fze py-4">No approved students found for marks entry.</td>
+                                                <td colspan="6" class="text-center text-muted fze py-4">No approved students found for marks entry.</td>
                                             </tr>
                                             @endforelse
                                         </tbody>
@@ -4848,6 +4840,10 @@
 
 
 
+                                            <th class="fze text-capitalize" style="color:#7a0202;">Semester</th>
+
+
+
                                             <th class="fze text-capitalize" style="color:#7a0202;">Rejection Reason</th>
 
 
@@ -4876,15 +4872,21 @@
 
 
 
-                                        @endphp
+                                        @endphp                                        @forelse($instituteStudents as $student)
 
 
 
-                                        @forelse($instituteStudents as $student)
+                                            @php
+                                                $rejectedSems = $student->semesterStatuses->where('marksheet_status', 'rejected');
+                                            @endphp
 
 
 
-                                            @if($student->marksheet_status === 'rejected')
+                                            @if($rejectedSems->isNotEmpty())
+
+
+
+                                                @foreach($rejectedSems as $sem)
 
 
 
@@ -4920,7 +4922,11 @@
 
 
 
-                                                    <td class="fze" title="{{ $student->marksheet_rejected_reason }}">
+                                                    <td class="fze"><span class="badge bg-info text-dark">{{ $sem->syllabus_year }}</span></td>
+
+
+
+                                                    <td class="fze" title="{{ $sem->rejected_reason }}">
 
 
 
@@ -4928,7 +4934,8 @@
 
 
 
-                                                            {{ $student->marksheet_rejected_reason }}
+
+                                                            {{ $sem->rejected_reason }}
 
 
 
@@ -4944,7 +4951,7 @@
 
 
 
-                                                        <a href="{{ route('date-entry-marksheet-edit-institute', $student->applicant_enrollment_no) }}" class="btn btn-sm btn-warning fze" target="_blank" rel="noopener noreferrer" title="Edit & Resubmit">
+                                                        <a href="{{ route('marksheet-edit-institute', $student->applicant_enrollment_no) }}" class="btn btn-sm btn-warning fze" target="_blank" rel="noopener noreferrer" title="Edit & Resubmit">
 
 
 
@@ -4961,9 +4968,7 @@
 
 
                                                 </tr>
-
-
-
+                                                @endforeach
                                             @endif
 
 

@@ -64,7 +64,7 @@ abstract class Controller extends \Illuminate\Routing\Controller
      *
      * @return \App\Models\...|null  the matching record, or null when free
      */
-    protected function findDuplicateAadhaarAdmission(string $aadhaar, string $course, string $session = '', string $batch = '')
+    protected function findDuplicateAadhaarAdmission(string $aadhaar, string $course, string $session = '', string $batch = '', ?int $excludeId = null, ?string $excludeTable = null)
     {
         $tables = [
             // online admission (pending / approved — rejected are skipped)
@@ -81,10 +81,14 @@ abstract class Controller extends \Illuminate\Routing\Controller
         ];
 
         foreach ($tables as [$model, $aadhaarCol, $courseCol]) {
-            $existing = $model::where($aadhaarCol, $aadhaar)
+            $query = $model::where($aadhaarCol, $aadhaar)
                 ->where($courseCol, $course)
-                ->where('status', '!=', 'rejected')
-                ->first();
+                ->where('status', '!=', 'rejected');
+            // Exclude the current record when approving (avoid self-match)
+            if ($excludeId && $excludeTable && (new $model)->getTable() === $excludeTable) {
+                $query->where('id', '!=', $excludeId);
+            }
+            $existing = $query->first();
             if ($existing) {
                 return $existing;
             }

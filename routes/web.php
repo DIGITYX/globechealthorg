@@ -966,6 +966,10 @@ Route::middleware("auth:center")->group(function () {
                 "FetchInstituteNewResultList",
             )->name("institute-new-result-list");
             Route::get(
+                "institute/new-marksheet-review/list",
+                "FetchInstituteNewMarksheetReviewList",
+            )->name("institute-new-marksheet-review-list");
+            Route::get(
                 "institute/old-marksheet-review/list",
                 "FetchInstituteOldMarksheetReviewList",
             )->name("institute-old-marksheet-review-list");

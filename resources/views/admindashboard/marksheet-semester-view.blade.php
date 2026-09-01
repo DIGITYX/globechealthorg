@@ -1,205 +1,126 @@
 <x-DefaultLayout>
-    <section id="admin-marksheet-view">
-        <div class="container w-50 h-100">
-            <div class="card">
-                <div class="card-body py-1">
-                    @php
-                    $subjectcode = $student->course->academic_course_short_name ?? '';
-                    $totalTheoryMarks = 0;
-                    $totalPracticalMarks = 0;
-                    $totalTheoryMax = 0;
-                    $totalPracticalMax = 0;
-                    $firstMark = $marks->first();
-                    @endphp
-                    <div class="d-flex justify-content-between align-items-center">
-                        <img class="website-logo" src="{{ asset('assets/images/logo.png') }}" alt="web-logo">
-                        <div>
-                            <h5 class="card-title text-uppercase text-center main-font mb-0" style="font-size: 18px; font-weight: 800 !important;">GLOBE ALLIED</h5>
-                            <p style="background-color: #F59B29; font-size: 18px; font-weight: 800 !important;" class="card-text text-uppercase rounded-pill py-1 px-2 main-font">HEALTHCARE SKILL COUNCIL</p>
+    <section id="admin-institute-marksheet-view">
+        <div class="container py-3">
+            <div class="d-flex justify-content-center gap-2 mb-3">
+                <button class="btn btn-outline-secondary fze shadow-none" onclick="window.print();">
+                    <i class="bi bi-printer me-1"></i> Print
+                </button>
+                <a href="{{ url()->previous() }}" class="btn btn-outline-dark fze shadow-none">
+                    <i class="bi bi-arrow-left me-1"></i> Back
+                </a>
+            </div>
+            <div class="card border-0 shadow">
+                <div class="card-body">
+                    <h3 class="text-center fw-bold main-font fze-2 mb-4">Student Marksheet</h3>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <p class="fze mb-1"><strong>Enrollment No:</strong> {{ $semSem->enrollment_no }}</p>
+                            <p class="fze mb-1"><strong>Semester/Year:</strong> {{ $syllabusYear }}</p>
+                            <p class="fze mb-1"><strong>Student Name:</strong> {{ $marks->first()->student_name ?? 'N/A' }}</p>
+                            <p class="fze mb-1"><strong>Course:</strong> {{ $marks->first()->course_name ?? 'N/A' }}</p>
                         </div>
-                        <p class="main-font" style="font-size: 15px;">Sr No. : {{ $document->serial_no }}</p>
-                    </div>
-                    <div class="d-flex mt-2 justify-content-between">
-                        <div></div>
-                        <div class="ps-5 ms-5">
-                            <p class="text-center mb-2 text-danger" style="font-size: 13px;font-weight:600; font-family: serif;">An Autonomous Council Registered by Government of India</p>
-                            <h5 class="text-center my-3 main-font" style="font-size: 30px; font-family: serif; word-spacing: 5px;">STATEMENT OF MARKS</h5>
-                            @if($semSem && $semSem->exam_held_date)
-                            <p class="text-center mt-2 main-font" style="font-weight: 700;">
-                                {{ \Carbon\Carbon::createFromFormat('m/Y', $semSem->exam_held_date)->format('Y') - 1 }} - {{ \Carbon\Carbon::createFromFormat('m/Y', $semSem->exam_held_date)->format('Y') }}
-                            </p>
+                        @php
+                            $examHeld = $semSem->exam_held_date;
+                            $dateOfIssue = $semSem->date_of_issue;
+                            $firstSubmit = $marks->first();
+                            if (!$examHeld && $firstSubmit) {
+                                $examHeld = $firstSubmit->main_examheld ?? $firstSubmit->exam_held_date ?? null;
+                            }
+                            if (!$dateOfIssue && $firstSubmit) {
+                                $dateOfIssue = $firstSubmit->main_dateofissue ?? $firstSubmit->date_of_issue ?? null;
+                            }
+                        @endphp
+                        <div class="col-md-6 text-md-end">
+                            @if($examHeld)
+                            <p class="fze mb-1"><strong>Exam Held:</strong> {{ $examHeld }}</p>
+                            @endif
+                            @if($dateOfIssue)
+                            <p class="fze mb-1"><strong>Date of Issue:</strong> {{ $dateOfIssue }}</p>
                             @endif
                         </div>
-                        <div>
-                            <img class="student-photo" src="{{ asset('storage/' . $student->applicant_profile) }}" alt="student-photo">
-                        </div>
                     </div>
-                    <div class="d-flex justify-content-between mt-2" style="font-size: 14px; font-family: serif; font-weight: 600">
-                        <div>
-                            <p class="main-font text-capitalized">NAME : {{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</p>
-                            <p class="main-font text-capitalized">FATHER'S/HUSBAND'S NAME : {{ $student->applicant_father_name }}</p>
-                            <p class="main-font text-capitalized">ENROLLMENT NO. : {{ $student->applicant_enrollment_no }}</p>
-                            <p class="main-font text-capitalized">COURSE NAME : {{ $student->applicant_course }}</p>
-                            <p class="main-font text-capitalized">INSTITUTE/COLLEGE NAME : {{ $student->institute_name }}</p>
-                        </div>
-                        <div>
-                            <p class="main-font text-capitalized">YEAR/SEMESTER : {{ $syllabusYear }}</p>
-                            <p class="main-font text-capitalized">EXAM HELD : {{ $semSem && $semSem->exam_held_date ? \Carbon\Carbon::createFromFormat('m/Y', $semSem->exam_held_date)->format('F, Y') : 'Pending' }}</p>
-                            <p class="main-font text-capitalized">COURSE DURATION : {{ $student->course->choose_duration ?? '' }}</p>
-                        </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover mb-0">
+                            <thead style="background-color:#ffcbc8;">
+                                <tr>
+                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
+                                    <th class="fze text-capitalize" style="color:#7a0202;">Subject</th>
+                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Theory Max</th>
+                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Practical Max</th>
+                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Theory Marks</th>
+                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Practical Marks</th>
+                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Total</th>
+                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Result</th>
+                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Grade</th>
+                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Grade Point</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @php
+                                    $totalTheoryMarks = 0;
+                                    $totalPracticalMarks = 0;
+                                    $totalTheoryMax = 0;
+                                    $totalPracticalMax = 0;
+                                @endphp
+                                @forelse($marks as $mark)
+                                @php
+                                    $totalTheoryMarks += $mark->theory_marks;
+                                    $totalPracticalMarks += $mark->practical_marks;
+                                    $totalTheoryMax += $mark->theory_max_marks;
+                                    $totalPracticalMax += $mark->practical_max_marks;
+                                @endphp
+                                <tr>
+                                    <td class="fze text-center">{{ $loop->iteration }}</td>
+                                    <td class="fze text-capitalize">{{ $mark->subject_name }}</td>
+                                    <td class="fze text-center">{{ $mark->theory_max_marks ?? '-' }}</td>
+                                    <td class="fze text-center">{{ $mark->practical_max_marks ?? '-' }}</td>
+                                    <td class="fze text-center">{{ $mark->theory_marks ?? '-' }}</td>
+                                    <td class="fze text-center">{{ $mark->practical_marks ?? '-' }}</td>
+                                    <td class="fze text-center">{{ $mark->total_marks ?? '-' }}</td>
+                                    <td class="fze text-center">{{ $mark->result ?? '-' }}</td>
+                                    <td class="fze text-center">{{ $mark->grade ?? '-' }}</td>
+                                    <td class="fze text-center">{{ $mark->grade_point ?? '-' }}</td>
+                                </tr>
+                                @empty
+                                <tr>
+                                    <td colspan="10" class="text-center fze text-muted py-3">No marks found for this semester.</td>
+                                </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
                     </div>
-                    <table class="mt-2" style="border: 2px solid #7a0202;">
-                        <tr>
-                            <th rowspan="2" class="main-font p-1 border-right">SL NO.</th>
-                            <th rowspan="2" class="main-font p-1 border-right">Subject Code</th>
-                            <th rowspan="2" class="main-font p-1 px-4 border-right">SUBJECT(S)/PAPER(S)</th>
-                            <th colspan="2" class="main-font p-1 border-right">Theory Assessment</th>
-                            <th colspan="2" class="main-font p-1 border-right">Practical / Internal Assessment</th>
-                            <th rowspan="2" class="main-font p-1 border-right">Grade</th>
-                            <th rowspan="2" class="main-font p-1" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Grade Point</th>
-                        </tr>
-                        <tr>
-                            <td class="main-font border-right">F.M</td>
-                            <td class="main-font border-right">M.Q</td>
-                            <td class="main-font border-right">F.M</td>
-                            <td class="main-font border-right">M.Q</td>
-                        </tr>
-                        @foreach($marks as $value)
-                        @php
-                        $totalTheoryMarks += $value->theory_marks;
-                        $totalPracticalMarks += $value->practical_marks;
-                        $totalTheoryMax += $value->theory_max_marks;
-                        $totalPracticalMax += $value->practical_max_marks;
-                        @endphp
-                        <tr>
-                            <td class="main-font border-right">{{ $loop->iteration }}</td>
-                            <td class="main-font border-right text-uppercase">{{ $subjectcode }}</td>
-                            <td class="main-font border-right text-capitalize">{{ $value->subject_name }}</td>
-                            <td class="main-font border-right">{{ $value->theory_max_marks }}</td>
-                            <td class="main-font border-right">{{ $value->theory_marks }}</td>
-                            <td class="main-font border-right">{{ $value->practical_max_marks }}</td>
-                            <td class="main-font border-right">{{ $value->practical_marks }}</td>
-                            <td class="main-font border-right text-uppercase">{{ $value->grade }}</td>
-                            <td class="main-font border-right">{{ $value->grade_point }}</td>
-                        </tr>
-                        @endforeach
-                    </table>
                     @php
-                    $grandTotalObtained = $totalTheoryMarks + $totalPracticalMarks;
-                    $grandTotalMax = $totalTheoryMax + $totalPracticalMax;
-                    $overallPct = $grandTotalMax > 0 ? round(($grandTotalObtained / $grandTotalMax) * 100) : 0;
-                    $overallGrade = 'F';
-                    if ($overallPct >= 90) $overallGrade = 'A+';
-                    elseif ($overallPct >= 80) $overallGrade = 'A';
-                    elseif ($overallPct >= 70) $overallGrade = 'B+';
-                    elseif ($overallPct >= 60) $overallGrade = 'B';
-                    elseif ($overallPct >= 50) $overallGrade = 'C';
+                        $grandTotalObtained = $totalTheoryMarks + $totalPracticalMarks;
+                        $grandTotalMax = $totalTheoryMax + $totalPracticalMax;
+                        $overallPct = $grandTotalMax > 0 ? round(($grandTotalObtained / $grandTotalMax) * 100) : 0;
+                        $overallGrade = 'F';
+                        $qualitativeValue = 'Fail';
+                        if ($overallPct >= 90) { $overallGrade = 'A+'; $qualitativeValue = 'Outstanding'; }
+                        elseif ($overallPct >= 80) { $overallGrade = 'A'; $qualitativeValue = 'Excellent'; }
+                        elseif ($overallPct >= 70) { $overallGrade = 'B+'; $qualitativeValue = 'Very Good'; }
+                        elseif ($overallPct >= 60) { $overallGrade = 'B'; $qualitativeValue = 'Good'; }
+                        elseif ($overallPct >= 50) { $overallGrade = 'C'; $qualitativeValue = 'Average'; }
                     @endphp
-                    <table class="mt-2" style="border: 2px solid #7a0202;">
-                        <tr>
-                            <th class="main-font p-2 border-right">Sem/Year</th>
-                            <th class="main-font p-2 border-right">{{ $syllabusYear }}</th>
-                            <th class="main-font p-2 border-right">Grand Total</th>
-                            <th colspan="2" class="main-font p-2" style="font-size: 12px; text-align: center; border-bottom:2px solid #7a0202;">Result Overall</th>
-                        </tr>
-                        <tr>
-                            <td class="main-font border-right">FULL MARKS</td>
-                            <td class="main-font border-right">{{ $grandTotalMax }}</td>
-                            <td class="main-font border-right">{{ $grandTotalObtained }}</td>
-                            <td class="main-font border-right" style="width: 50%;">{{ $overallGrade }}</td>
-                            <td class="main-font border-right" style="width: 50%;">{{ $overallPct }}%</td>
-                        </tr>
-                    </table>
-                    <div class="d-flex justify-content-between align-items-center mt-4">
-                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
-                            result declared : {{ $semSem && $semSem->date_of_issue ? \Carbon\Carbon::parse($semSem->date_of_issue)->format('d-m-Y') : 'Pending' }}
-                        </p>
-                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">qualitiative value : </p>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center mt-4">
-                        <center>
-                            <img src="{{ asset('storage/' . ($sign->prepared_by ?? '')) }}" alt="prepared-by" style="height: 50px; max-width: 100%;">
-                            <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">prepaired by</p>
-                        </center>
-                        <img src="{{ asset('storage/' . ($sign->checked_by ?? '')) }}" alt="prepared-by" style="height: 50px; max-width: 100%;">
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center mt-4">
-                        <center>
-                            <img src="{{ asset('storage/' . ($sign->examination_controller ?? '')) }}" alt="prepared-by" style="height: 50px; max-width: 100%;">
-                            <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">controller of examination</p>
-                        </center>
-                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
-                            <img src="data:image/png;base64,{{ $documentBarcode }}" style="height: 50px; width: 250px; mix-blend-mode: multiply;" alt="Document barcode">
-                        </p>
-                        <div>
-                            <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">checked by</p>
-                            <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
-                                <img src="data:image/png;base64,{{ $documentQr }}" alt="Verification QR" style="height: 100px; width: 100px; mix-blend-mode: multiply;">
-                            </p>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <p class="fze mb-1"><strong>Grand Total:</strong> {{ $grandTotalObtained }} / {{ $grandTotalMax }}</p>
+                            <p class="fze mb-1"><strong>Overall %:</strong> {{ $overallPct }}%</p>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <p class="fze mb-1"><strong>Grade:</strong> {{ $overallGrade }}</p>
+                            <p class="fze mb-1"><strong>Qualitative Value:</strong> {{ $qualitativeValue }}</p>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="d-flex justify-content-center align-items-center mt-3">
-                <button class="btn text-capitalize btn-outline-primary me-2" onclick="downloadImage();">
-                    <i class="bi bi-download me-1"></i> download marksheet
-                </button>
-                <button class="btn text-capitalize btn-outline-secondary me-2" onclick="window.print();">
-                    <i class="bi bi-printer me-1"></i> print
-                </button>
-                <a href="{{ url()->previous() }}" class="btn text-capitalize btn-outline-dark">
-                    <i class="bi bi-arrow-left me-1"></i> back to list
-                </a>
             </div>
         </div>
     </section>
     @section('extracss')
     <style>
-        #admin-marksheet-view { height: 1225px; }
-        #admin-marksheet-view .website-logo { height: 100px; }
-        #admin-marksheet-view .container .card { height: 297mm; width: 210mm; border: 0; border-radius: 0; }
-        #admin-marksheet-view .container .card .card-body {
-            background-image: url("{{ asset('assets/images/marksheet1.jpg') }}");
-            background-repeat: no-repeat;
-            background-size: contain;
-        }
-        #admin-marksheet-view .student-photo { height: 115px; width: 115px; border: 2px solid #7a0202; }
-        .border-right {
-            border-right: 2px solid #7a0202;
-            text-align: center;
-            font-size: 12px;
-            border-bottom: 2px solid #7a0202;
-            font-weight: 600;
-            padding: 1px 0px;
+        @media print {
+            .btn { display: none !important; }
+            .card { border: none !important; box-shadow: none !important; }
         }
     </style>
-    @endsection
-    @section('extrajscdns')
-    <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
-    @endsection
-    @section('extrajs')
-    <script>
-        function downloadImage() {
-            var container = document.querySelector(".card");
-            var certificateName = "{{ $student->applicant_first_name . ' ' . $student->applicant_last_name . ' - ' . $syllabusYear }}";
-            var a4Height = 1122;
-            var a4Width = 793;
-            html2canvas(container, {
-                useCORS: true,
-                width: a4Width,
-                height: a4Height,
-                x: 0,
-                y: 0,
-                scale: 3
-            }).then(function(canvas) {
-                var link = document.createElement("a");
-                link.download = certificateName + ".jpg";
-                link.href = canvas.toDataURL('image/jpeg', 1.0);
-                link.click();
-            }).catch(function(error) {
-                console.error("Error capturing the image: ", error);
-            });
-        }
-    </script>
     @endsection
 </x-DefaultLayout>

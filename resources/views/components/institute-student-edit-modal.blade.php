@@ -9,8 +9,8 @@
                         <i class="bi bi-pencil-square" style="color: #7a0202; font-size: 1.2rem;"></i>
                     </div>
                     <div>
-                        <h5 class="modal-title fze main-font fw-bold text-white mb-0" id="instStudentEditModalLabel">Edit Student Application</h5>
-                        <small class="text-white-50 fze" id="inst-edit-modal-subtitle">Pending Application</small>
+                        <h5 class="modal-title fze main-font fw-bold mb-0" id="instStudentEditModalLabel" style="color: #fff !important;">Edit Student Application</h5>
+                        <small class="fze text-white" id="inst-edit-modal-subtitle">Pending Application</small>
                     </div>
                 </div>
                 <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>

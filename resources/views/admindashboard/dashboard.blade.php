@@ -2778,6 +2778,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Submitted At</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Exam Held</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>
                                                     </thead>

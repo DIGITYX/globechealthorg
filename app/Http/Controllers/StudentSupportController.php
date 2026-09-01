@@ -310,7 +310,7 @@ public function onlineApplication(Request $request)
         );
         if ($duplicate) {
             return back()->withErrors([
-                "applicant-Aadhaar" => "A student with this Aadhaar number has already taken admission in this course, session and batch.",
+                "applicant-Aadhaar" => "A student with this Aadhaar number has already taken admission in this course.",
             ])->withInput();
         }
 

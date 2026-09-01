@@ -65,20 +65,26 @@
                         </tr>
                         @foreach($students as $value)
                         @php
-                        $totalTheoryMarks += $value->theory_marks;
-                        $totalPracticalMarks += $value->practical_marks;
-                        $totalTheoryMax += $value->theory_max_marks;
-                        $totalPracticalMax += $value->practical_max_marks;
+                        $tMaxVal = $value->theory_max_marks;
+                        $pMaxVal = $value->practical_max_marks;
+                        $tMarksVal = $value->theory_marks;
+                        $pMarksVal = $value->practical_marks;
+                        $tIsNA = is_null($tMaxVal) || $tMaxVal == 0 || preg_match('/^(n\.?\/?a\.?|xx|na\.?|n\/a)$/i', trim((string)$tMaxVal));
+                        $pIsNA = is_null($pMaxVal) || $pMaxVal == 0 || preg_match('/^(n\.?\/?a\.?|xx|na\.?|n\/a)$/i', trim((string)$pMaxVal));
+                        if (!$tIsNA) $totalTheoryMax += (float)$tMaxVal;
+                        if (!$pIsNA) $totalPracticalMax += (float)$pMaxVal;
+                        if (!$tIsNA) $totalTheoryMarks += (float)$tMarksVal;
+                        if (!$pIsNA) $totalPracticalMarks += (float)$pMarksVal;
                         $coursename = $value->course_name;
                         @endphp
                         <tr>
                             <td class="main-font border-right">{{ $loop->iteration }}</td>
                             <td class="main-font border-right text-uppercase">{{ $subjectcode }}</td>
                             <td class="main-font border-right text-capitalize">{{ $value->subject_name }}</td>
-                            <td class="main-font border-right">{{ $value->theory_max_marks }}</td>
-                            <td class="main-font border-right">{{ $value->theory_marks }}</td>
-                            <td class="main-font border-right">{{ $value->practical_max_marks }}</td>
-                            <td class="main-font border-right">{{ $value->practical_marks }}</td>
+                            <td class="main-font border-right">{{ $tIsNA ? 'N.A.' : $tMaxVal }}</td>
+                            <td class="main-font border-right">{{ $tIsNA ? 'N.A.' : $tMarksVal }}</td>
+                            <td class="main-font border-right">{{ $pIsNA ? 'N.A.' : $pMaxVal }}</td>
+                            <td class="main-font border-right">{{ $pIsNA ? 'N.A.' : $pMarksVal }}</td>
                             <td class="main-font border-right text-uppercase">{{ $value->grade }}</td>
                             <td class="main-font border-right">{{ $value->grade_point }}</td>
                         </tr>
@@ -89,11 +95,12 @@
                     $grandTotalMax = $totalTheoryMax + $totalPracticalMax;
                     $overallPct = $grandTotalMax > 0 ? round(($grandTotalObtained / $grandTotalMax) * 100) : 0;
                     $overallGrade = 'F';
-                    if ($overallPct >= 90) $overallGrade = 'A+';
-                    elseif ($overallPct >= 80) $overallGrade = 'A';
-                    elseif ($overallPct >= 70) $overallGrade = 'B+';
-                    elseif ($overallPct >= 60) $overallGrade = 'B';
-                    elseif ($overallPct >= 50) $overallGrade = 'C';
+                    $qualitativeValue = 'Fail';
+                    if ($overallPct >= 90) { $overallGrade = 'A+'; $qualitativeValue = 'Outstanding'; }
+                    elseif ($overallPct >= 80) { $overallGrade = 'A'; $qualitativeValue = 'Excellent'; }
+                    elseif ($overallPct >= 70) { $overallGrade = 'B+'; $qualitativeValue = 'Very Good'; }
+                    elseif ($overallPct >= 60) { $overallGrade = 'B'; $qualitativeValue = 'Good'; }
+                    elseif ($overallPct >= 50) { $overallGrade = 'C'; $qualitativeValue = 'Average'; }
                     @endphp
                     <table class="mt-2" style="border: 2px solid #7a0202;">
                         <tr>
@@ -114,7 +121,7 @@
                         <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">
                             result declared : {{ $semSem && $semSem->date_of_issue ? \Carbon\Carbon::parse($semSem->date_of_issue)->format('d-m-Y') : 'Pending' }}
                         </p>
-                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">qualitiative value : </p>
+                        <p class="text-uppercase main-font font-500" style="font-size: 14.5px;">qualitiative value : {{ $qualitativeValue }}</p>
                     </div>
                 </div>
             </div>

@@ -273,7 +273,7 @@
                 <div class="course-title">{{ $courseName }}</div>
                 @php
                     $groupedBySemester = $courseSyllabuses->groupBy(function($item) {
-                        return $item->semester ?: $item->year ?: 'General';
+                        return $item->semester ?: $item->year ?: 'Final';
                     });
                 @endphp
                 @foreach($groupedBySemester as $semester => $subjects)
@@ -338,7 +338,7 @@
             <div class="meta-bar">
                 <strong>Subject:</strong> {{ $single->subject_name }} &nbsp;|&nbsp;
                 <strong>Subject Code:</strong> {{ $single->subject_code ?: '—' }} &nbsp;|&nbsp;
-                <strong>Semester:</strong> {{ $single->semester ?: $single->year ?: 'General' }} &nbsp;|&nbsp;
+                <strong>Semester:</strong> {{ $single->semester ?: $single->year ?: 'Final' }} &nbsp;|&nbsp;
                 <strong>Theory:</strong> {{ $single->theory_max_marks }} marks / {{ $single->theory_max_hours }} hrs &nbsp;|&nbsp;
                 <strong>Practical:</strong> {{ $single->practical_max_marks }} marks / {{ $single->practical_max_hours }} hrs
             </div>

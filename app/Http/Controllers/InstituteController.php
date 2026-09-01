@@ -76,7 +76,12 @@ class InstituteController extends Controller
             ->pluck('applicant_course_department')
             ->toArray();
         $instituteDepartments = CreateDepartment::whereIn('academic_department_name', $enrolledDepts)->get();
-        $instituteStudents = $currentInstitute->instituteStudents;
+        $instituteStudents = $currentInstitute->instituteStudents()->with('semesterStatuses')->get();
+
+        // Marks entry list: only approved students with pending marksheets
+        $instituteMarksEntryStudents = $instituteStudents
+            ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets())
+            ->values();
         // Affiliation details selected for this institute (grouped by field)
         $instituteAffiliations = $currentInstitute->affiliations->groupBy('field_type')->map->pluck('value');
         try {
@@ -256,7 +261,7 @@ class InstituteController extends Controller
         $legacyAffiliation = $currentInstitute->getLegacyAffiliationInfo();
 
         return view('institute.dashboard', compact(
-            'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'oldstudents',
+            'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'instituteMarksEntryStudents', 'oldstudents',
             'newoldStudents', 'oldMarksEntryStudents', 'oldResultStudents', 'allSessions', 'noSyllabusDepartments',
             'oldInstituteDepartments',
             'oldDepartments', 'oldSessions', 'oldDepartments226', 'oldSessions226', 'student226Students',
@@ -702,8 +707,8 @@ class InstituteController extends Controller
         if ($duplicate) {
             return response()->json([
                 'status' => 422,
-                'message' => 'A student with this Aadhaar number has already taken admission in this course, session and batch.',
-                'errors' => ['s226-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course, session and batch.']],
+                'message' => 'A student with this Aadhaar number has already taken admission in this course.',
+                'errors' => ['s226-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course.']],
             ], 422);
         }
 
@@ -962,7 +967,7 @@ class InstituteController extends Controller
         $students = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
             ->with('semesterStatuses')
             ->get()
-            ->filter(fn ($s) => $s->status === 'approved')
+            ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets())
             ->filter(fn ($s) => !in_array($s->applicant_course_department, $noSyllabusDepts))
             ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
             ->values()
@@ -1006,6 +1011,34 @@ class InstituteController extends Controller
                 'semester_statuses'        => $s->semesterStatuses->map(fn ($sem) => [
                     'syllabus_year'   => $sem->syllabus_year,
                     'marksheet_status' => $sem->marksheet_status,
+                ])->values(),
+            ]);
+
+        return response()->json(['status' => 200, 'students' => $students]);
+    }
+
+    /**
+     * New student marksheet review list: approved students who have at least one
+     * semester marksheet rejected by the admin, with the rejection reasons.
+     */
+    public function FetchInstituteNewMarksheetReviewList()
+    {
+        $institute = Auth::guard('center')->user();
+        $students = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
+            ->where('status', 'approved')
+            ->with(['semesterStatuses' => fn($q) => $q->where('marksheet_status', 'rejected')])
+            ->get()
+            ->filter(fn ($s) => $s->semesterStatuses->isNotEmpty())
+            ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
+            ->values()
+            ->map(fn ($s) => [
+                'enrollment_no'      => $s->applicant_enrollment_no,
+                'first_name'         => $s->applicant_first_name,
+                'last_name'          => $s->applicant_last_name,
+                'course'             => $s->applicant_course,
+                'rejected_semesters' => $s->semesterStatuses->map(fn ($sem) => [
+                    'syllabus_year'   => $sem->syllabus_year,
+                    'rejected_reason' => $sem->rejected_reason,
                 ])->values(),
             ]);
 
@@ -1616,8 +1649,8 @@ class InstituteController extends Controller
         if ($duplicate) {
             return response()->json([
                 'status' => 422,
-                'message' => 'A student with this Aadhaar number has already taken admission in this course, session and batch.',
-                'errors' => ['applicant-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course, session and batch.']],
+                'message' => 'A student with this Aadhaar number has already taken admission in this course.',
+                'errors' => ['applicant-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course.']],
             ], 422);
         }
 
@@ -1663,26 +1696,28 @@ class InstituteController extends Controller
             $matchData['applicant_signature'] = $request->file('applicant-signature')->store('studentdetails', 'public');
         }
 
+        // Submission is always allowed even with zero wallet balance — the wallet
+        // is checked (and blocked) at admin approval time, same as old/22-26 students.
+        // Still warn the institute up front if its wallet can't cover this course.
+        $walletWarning = null;
         $currentInstitute = Auth::guard('center')->user();
-        // Resolve fee using CenterFee table: current session → center fee tier, past session → old fee
         $courseFees = \App\Models\CenterFee::resolveForAdmission(
             $currentInstitute,
             $getData['applicant-course'],
             $getData['applicant-session'] ?? null
         );
 
-        $walletService = new WalletService();
-
         if ($courseFees > 0) {
+            $walletService = new WalletService();
             if (!$walletService->hasSufficientBalance($currentInstitute->id, $courseFees)) {
                 $currentBalance = $walletService->getOrCreateWallet($currentInstitute->id)->balance;
-                return response()->json([
-                    'status' => 'insufficient_wallet',
-                    'message' => "Wallet balance ₹{$currentBalance} insufficient for this course (₹{$courseFees} required). Please request a top-up.",
-                ], 422);
+                $walletWarning = "Your institute wallet balance is insufficient for this course (Balance: ₹{$currentBalance}, Required: ₹{$courseFees}). The application has been submitted, but approval will be blocked until you top up your wallet.";
             }
         }
 
+        // Enrollment generated only after admin approval — keep null on submit.
+        $matchData['applicant_enrollment_no'] = null;
+        $matchData['status'] = 'pending';
         $student = InstituteStudentPersonalDetails::create($matchData);
 
         return response()->json([
@@ -1690,6 +1725,7 @@ class InstituteController extends Controller
             'message' => 'Student personal details added successfully!',
             'enrollment_no' => $student->applicant_enrollment_no,
             'application_no' => $student->application_no,
+            'wallet_warning' => $walletWarning,
         ]);
     }
 
@@ -1803,7 +1839,9 @@ class InstituteController extends Controller
         $previousResult = $data->marksheets;
         // Guard against a missing course relationship (e.g. course renamed/deleted)
         $courses = $data->course
-            ? $data->course->syllabuses()->orderBy('year')->orderBy('semester')->get()->groupBy('semester')
+            ? $data->course->syllabuses()->orderBy('year')->orderBy('semester')->get()->groupBy(function ($s) {
+                return $s->semester ?: ($s->year ?: 'Final');
+            })
             : collect();
         $semesterStatuses = $data->semesterStatuses->keyBy('syllabus_year');
         $timelineInfo = $this->getCourseTimeline($data);
@@ -1981,6 +2019,16 @@ class InstituteController extends Controller
         $results      = $request->input('result', []);
         $grades       = $request->input('grade', []);
         $gradePoints  = $request->input('grade_point', []);
+
+        // Sanitize NA / N.A. / XX / N/A values to null for integer columns
+        $sanitizeNa = fn($v) => (is_string($v) && preg_match('/^(n\.?\/?a\.?|xx|na\.?|n\/a)$/i', trim($v))) ? null : $v;
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            $theoryMax[$idx]    = $sanitizeNa($theoryMax[$idx] ?? null);
+            $practicalMax[$idx] = $sanitizeNa($practicalMax[$idx] ?? null);
+            $theoryMarks[$idx]  = $sanitizeNa($theoryMarks[$idx] ?? null);
+            $practicalMks[$idx] = $sanitizeNa($practicalMks[$idx] ?? null);
+        }
 
         // Max-marks validation: marks must not exceed the subject's max (NA components skipped)
         foreach ($subjects as $idx => $subject) {
@@ -2553,8 +2601,8 @@ class InstituteController extends Controller
         if ($duplicate) {
             return response()->json([
                 'status' => 422,
-                'message' => 'A student with this Aadhaar number has already taken admission in this course, session and batch.',
-                'errors' => ['old-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course, session and batch.']],
+                'message' => 'A student with this Aadhaar number has already taken admission in this course.',
+                'errors' => ['old-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course.']],
             ], 422);
         }
 
@@ -2792,6 +2840,16 @@ class InstituteController extends Controller
         $results      = $request->input('result', []);
         $grades       = $request->input('grade', []);
         $gradePoints  = $request->input('grade_point', []);
+
+        // Sanitize NA / N.A. / XX / N/A values to null for integer columns
+        $sanitizeNa = fn($v) => (is_string($v) && preg_match('/^(n\.?\/?a\.?|xx|na\.?|n\/a)$/i', trim($v))) ? null : $v;
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            $theoryMax[$idx]    = $sanitizeNa($theoryMax[$idx] ?? null);
+            $practicalMax[$idx] = $sanitizeNa($practicalMax[$idx] ?? null);
+            $theoryMarks[$idx]  = $sanitizeNa($theoryMarks[$idx] ?? null);
+            $practicalMks[$idx] = $sanitizeNa($practicalMks[$idx] ?? null);
+        }
 
         // Max-marks validation: marks must not exceed the subject's max (NA components skipped)
         foreach ($subjects as $idx => $subject) {
@@ -3046,6 +3104,16 @@ class InstituteController extends Controller
         $results      = $request->input('result', []);
         $grades       = $request->input('grade', []);
         $gradePoints  = $request->input('grade_point', []);
+
+        // Sanitize NA / N.A. / XX / N/A values to null for integer columns
+        $sanitizeNa = fn($v) => (is_string($v) && preg_match('/^(n\.?\/?a\.?|xx|na\.?|n\/a)$/i', trim($v))) ? null : $v;
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            $theoryMax[$idx]    = $sanitizeNa($theoryMax[$idx] ?? null);
+            $practicalMax[$idx] = $sanitizeNa($practicalMax[$idx] ?? null);
+            $theoryMarks[$idx]  = $sanitizeNa($theoryMarks[$idx] ?? null);
+            $practicalMks[$idx] = $sanitizeNa($practicalMks[$idx] ?? null);
+        }
 
         // Max-marks validation: marks must not exceed the subject's max (NA components skipped)
         foreach ($subjects as $idx => $subject) {

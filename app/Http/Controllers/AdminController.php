@@ -162,7 +162,11 @@ class AdminController extends Controller
             ->values();
         $clgAdmissions = ClgAdmission::paginate(15);
         $signdata = AddSign::all();
-        $institutestudents = InstituteStudentPersonalDetails::all();
+        $institutestudents = InstituteStudentPersonalDetails::with('semesterStatuses')
+            ->where('status', 'approved')
+            ->get()
+            ->filter(fn ($s) => $s->hasPendingMarksheets())
+            ->values();
         $instituteOldStudents = OldStudentfromInstituteNew::all();
         $submittedEnrollments = MarksheetSubmit::pluck(
             "enrollment_no",
@@ -1855,8 +1859,8 @@ class AdminController extends Controller
         if ($duplicate) {
             return response()->json([
                 "status" => 422,
-                "message" => "A student with this Aadhaar number has already taken admission in this course, session and batch.",
-                "errors" => ["applicant-aadhaar-no" => ["A student with this Aadhaar number has already taken admission in this course, session and batch."]],
+                "message" => "A student with this Aadhaar number has already taken admission in this course.",
+                "errors" => ["applicant-aadhaar-no" => ["A student with this Aadhaar number has already taken admission in this course."]],
             ], 422);
         }
 
@@ -1967,21 +1971,30 @@ class AdminController extends Controller
 
     public function AddStudentAcademicBasicDetails(Request $request)
     {
-        // Determine if 12th class is required based on course eligibility
+        // Determine if 12th class is required based on course eligibility level
+        // Level 1 = 10th only, Level 2+ = requires 12th
         $requireTwelfth = true; // default: require 12th
         $enrollmentNo = $request->input('student_enrollment_no_one');
         if ($enrollmentNo) {
             $student = InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollmentNo)
                 ->orWhere('application_no', $enrollmentNo)
                 ->first();
-            if ($student && $student->course && $student->course->choose_eligibility === '10th Pass Or Equivalent') {
-                $requireTwelfth = false;
+            if ($student) {
+                // Direct query: get eligibility from course name
+                $courseEligibility = \App\Models\CreateCourse::where('academic_course_name', $student->applicant_course)->value('choose_eligibility');
+                if ($courseEligibility) {
+                    $eligibilityLevel = (int) (\App\Models\Eligibility::where('name', $courseEligibility)->value('qualification_level') ?? 0);
+                    if ($eligibilityLevel <= 1) {
+                        $requireTwelfth = false;
+                    }
+                }
             }
         }
 
-        $twelfthRule = $requireTwelfth ? "required|min:2" : "nullable|min:2";
-        $twelfthMarksRule = $requireTwelfth ? "required|numeric" : "nullable|numeric";
-        $twelfthDocRule = $requireTwelfth ? "required|mimes:png,jpg,jpeg,pdf|max:300" : "nullable|mimes:png,jpg,jpeg,pdf|max:300";
+        // 12th fields are always nullable — frontend validation handles required logic
+        $twelfthRule = "nullable|min:2";
+        $twelfthMarksRule = "nullable|numeric";
+        $twelfthDocRule = "nullable|mimes:png,jpg,jpeg,pdf|max:300";
 
         $getData = $request->validate(
             [
@@ -2345,7 +2358,7 @@ class AdminController extends Controller
         $session = $status->online_applicant_csession ?? $status->applicant_course_session ?? '';
         $batch = $status->online_applicant_chmonths ?? $status->applicant_course_month ?? '';
         if ($aadhaar && $course && $session && $batch) {
-            $duplicate = $this->findDuplicateAadhaarAdmission($aadhaar, $course, $session, $batch);
+            $duplicate = $this->findDuplicateAadhaarAdmission($aadhaar, $course, $session, $batch, $status->id, $status->getTable());
             if ($duplicate) {
                 return response()->json([
                     "status" => 422,
@@ -3889,7 +3902,9 @@ class AdminController extends Controller
                 $student->old_aadhaar_no,
                 $student->old_course,
                 $student->old_session,
-                $student->old_months
+                $student->old_months,
+                $student->id,
+                $student->getTable()
             );
             if ($duplicate) {
                 return response()->json([
@@ -5328,7 +5343,9 @@ class AdminController extends Controller
             ->orderBy("year")
             ->orderBy("semester")
             ->get()
-            ->groupBy("semester");
+            ->groupBy(function ($s) {
+                return $s->semester ?: ($s->year ?: 'Final');
+            });
         return view(
             "admindashboard.marksheet-edit-page",
             compact("data", "courses", "previousResult"),
@@ -5875,8 +5892,8 @@ class AdminController extends Controller
         if ($duplicate) {
             return response()->json([
                 "status" => 422,
-                "message" => "A student with this Aadhaar number has already taken admission in this course, session and batch.",
-                "errors" => ["old-aadhaar-no" => ["A student with this Aadhaar number has already taken admission in this course, session and batch."]],
+                "message" => "A student with this Aadhaar number has already taken admission in this course.",
+                "errors" => ["old-aadhaar-no" => ["A student with this Aadhaar number has already taken admission in this course."]],
             ], 422);
         }
 
@@ -6111,7 +6128,9 @@ class AdminController extends Controller
             ->orderBy("year")
             ->orderBy("semester")
             ->get()
-            ->groupBy("semester");
+            ->groupBy(function ($s) {
+                return $s->semester ?: ($s->year ?: 'Final');
+            });
         return view(
             "admindashboard.old-marksheet-edit-page",
             compact("data", "courses", "previousResult"),
@@ -6493,7 +6512,9 @@ class AdminController extends Controller
                 $status->applicant_aadhaar_no,
                 $status->applicant_course,
                 $status->applicant_course_session,
-                $status->applicant_course_month
+                $status->applicant_course_month,
+                $status->id,
+                $status->getTable()
             );
             if ($duplicate) {
                 return response()->json([
@@ -6515,7 +6536,7 @@ class AdminController extends Controller
         // Resolve institute and course fee for wallet debit
         $institute = \App\Models\AddInstitute::where('institute_name', $status->institute_name)->first();
 
-        $walletMessage = null;
+        // Wallet must have funds BEFORE we mutate anything (mirrors old-student approve)
         if ($institute) {
             $courseFees = \App\Models\CenterFee::resolveForAdmission(
                 $institute,
@@ -6525,24 +6546,43 @@ class AdminController extends Controller
 
             if ($courseFees > 0) {
                 $walletService = new \App\Services\WalletService();
-                if ($walletService->hasSufficientBalance($institute->id, $courseFees)) {
-                    try {
-                        $walletService->debit(
-                            $institute->id,
-                            $courseFees,
-                            'student_admission_institute',
-                            $status->applicant_enrollment_no ?: $status->application_no,
-                            'admin',
-                            Auth::guard('admin')->id(),
-                            $status->applicant_course_session ?? null,
-                        );
-                    } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
-                        $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
-                        $walletMessage = "Student approved but wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Please ask institute to top-up.";
-                    }
+                if (!$walletService->hasSufficientBalance($institute->id, $courseFees)) {
+                    $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                    return response()->json([
+                        'status' => 'insufficient_wallet',
+                        'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Please top-up first.",
+                    ], 422);
+                }
 
-                // Auto-generate ID card (non-blocking - won't fail approval).
-                // Skipped for no-syllabus departments — they have no id card flow.
+                try {
+                    $walletService->debit(
+                        $institute->id,
+                        $courseFees,
+                        'student_admission_institute',
+                        $status->applicant_enrollment_no ?: $status->application_no,
+                        'admin',
+                        Auth::guard('admin')->id(),
+                        $status->applicant_course_session ?? null,
+                    );
+                } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+                    $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                    return response()->json([
+                        'status' => 'insufficient_wallet',
+                        'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Approval was not saved.",
+                    ], 422);
+                }
+            }
+        }
+
+        $status->status = "approved";
+        $status->updated_at = now();
+        if (!$status->applicant_enrollment_no && $centerDeptHasSyllabus) {
+            $status->applicant_enrollment_no = "G" . rand(100000000, 999999999);
+        }
+        $status->save();
+
+        // Auto-generate ID card (non-blocking - won't fail approval).
+        // Skipped for no-syllabus departments — they have no id card flow.
         if ($centerDeptHasSyllabus) {
             try {
                 $idCardService = new \App\Services\IdCardService();
@@ -6556,24 +6596,9 @@ class AdminController extends Controller
             }
         }
 
-                } else {
-                    $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
-                    $walletMessage = "Student approved but wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$courseFees}. Please ask institute to top-up.";
-                }
-            }
-        }
-
-        $status->status = "approved";
-        $status->updated_at = now();
-        if (!$status->applicant_enrollment_no && $centerDeptHasSyllabus) {
-            $status->applicant_enrollment_no = "G" . rand(100000000, 999999999);
-        }
-        $status->save();
-
         return response()->json([
-            "status" => 200,
-            "message" => "Student admission approved successfully!",
-            "wallet_message" => $walletMessage,
+            'status' => 200,
+            'message' => 'Student admission approved successfully!',
         ]);
     }
     public function RejectInstituteAdmission(Request $request)
@@ -6685,7 +6710,9 @@ class AdminController extends Controller
             ->orderBy("year")
             ->orderBy("semester")
             ->get()
-            ->groupBy("semester");
+            ->groupBy(function ($s) {
+                return $s->semester ?: ($s->year ?: 'Final');
+            });
         return view(
             "admindashboard.marksheet-edit-page",
             compact("data", "courses", "previousResult"),
@@ -6716,12 +6743,25 @@ class AdminController extends Controller
             ->orderBy("year")
             ->orderBy("semester")
             ->get()
-            ->groupBy("semester");
+            ->groupBy(function ($s) {
+                return $s->semester ?: ($s->year ?: 'Final');
+            });
         $semesterStatuses = $data->semesterStatuses->keyBy('syllabus_year');
         $timelineInfo = $this->getCourseTimeline($data);
+
+        // Exam-held records for this student's course/session/batch
+        $examHeldOptions = ExamHeld::where('department', $data->applicant_course_department)
+            ->where('course', $data->applicant_course)
+            ->where('session', $data->applicant_course_session)
+            ->when($data->applicant_course_month, function ($q, $months) {
+                return $q->where('batch', $months);
+            })
+            ->orderBy('id', 'desc')
+            ->get();
+
         return view(
             "admindashboard.admin-institute-marksheet-edit",
-            compact("data", "courses", "previousResult", "semesterStatuses", "timelineInfo"),
+            compact("data", "courses", "previousResult", "semesterStatuses", "timelineInfo", "examHeldOptions"),
         );
     }
 
@@ -8527,6 +8567,16 @@ class AdminController extends Controller
         $grades       = $request->input('grade', []);
         $gradePoints  = $request->input('grade_point', []);
 
+        // Sanitize NA / N.A. / XX / N/A values to null for integer columns
+        $sanitizeNa = fn($v) => (is_string($v) && preg_match('/^(n\.?\/?a\.?|xx|na\.?|n\/a)$/i', trim($v))) ? null : $v;
+        foreach ($subjects as $idx => $subject) {
+            if (empty($subject)) continue;
+            $theoryMax[$idx]    = $sanitizeNa($theoryMax[$idx] ?? null);
+            $practicalMax[$idx] = $sanitizeNa($practicalMax[$idx] ?? null);
+            $theoryMarks[$idx]  = $sanitizeNa($theoryMarks[$idx] ?? null);
+            $practicalMks[$idx] = $sanitizeNa($practicalMks[$idx] ?? null);
+        }
+
         // Max-marks validation: marks must not exceed the subject's max (NA components skipped)
         foreach ($subjects as $idx => $subject) {
             if (empty($subject)) continue;
@@ -8545,6 +8595,24 @@ class AdminController extends Controller
                 return response()->json(['status' => 422, 'message' => "Practical marks for '{$subject}' cannot exceed {$pMax}."], 422);
             }
         }
+
+        // Exam-held: required for approval (same pattern as old/22-26 admin save)
+        $examHeldId = (int) $request->input('exam_held_id', 0);
+        $examHeld = $examHeldId ? ExamHeld::find($examHeldId) : null;
+        if (!$examHeld) {
+            $existingSem = MarksheetSemester::where('enrollment_no', $enrollmentNo)
+                ->where('syllabus_year', $syllabusYear)
+                ->first();
+            if ($existingSem && $existingSem->exam_held_id) {
+                $examHeld = ExamHeld::find($existingSem->exam_held_id);
+            } else {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Please select an Exam Held before saving & auto-approving this semester.',
+                ], 422);
+            }
+        }
+        $examHeldDate = $examHeld ? $this->parseExamHeldDate($examHeld->exam_held) : null;
 
         $document = app(StudentDocumentService::class)->issue(
             $enrollmentNo, 'institute', 'marksheet', (string) $syllabusYear, 'MS'
@@ -8582,6 +8650,10 @@ class AdminController extends Controller
                     'grade_point'         => $gradePoints[$idx] ?? null,
                     'serial_no'           => $serialNo,
                     'bar_code'            => $barCode,
+                    'exam_held_date'      => $examHeldDate,
+                    'date_of_issue'       => $examHeld?->date_of_issue,
+                    'main_dateofissue'    => $examHeld?->date_of_issue,
+                    'main_examheld'       => $examHeldDate,
                 ]
             );
         }
@@ -8593,10 +8665,14 @@ class AdminController extends Controller
                 'syllabus_year' => $syllabusYear,
             ],
             [
-                'semester_label'   => $syllabusYear,
-                'marksheet_status' => 'approved',
-                'approved_at'      => now(),
-                'rejected_reason'  => null,
+                'semester_label'       => $syllabusYear,
+                'marksheet_status'     => 'approved',
+                'approved_at'          => now(),
+                'rejected_reason'      => null,
+                'exam_held_id'         => $examHeld?->id,
+                'exam_held_date'       => $examHeld?->exam_held,
+                'date_of_publication'  => $examHeld?->date_of_publication,
+                'date_of_issue'        => $examHeld?->date_of_issue,
             ]
         );
 
@@ -8627,7 +8703,8 @@ class AdminController extends Controller
                 'institutestudentpersonaldetails.applicant_course',
                 'institutestudentpersonaldetails.applicant_course_session',
                 'institutestudentpersonaldetails.applicant_course_month',
-                'institutestudentpersonaldetails.applicant_course_department'
+                'institutestudentpersonaldetails.applicant_course_department',
+                'marksheet_semesters.exam_held_date'
             );
 
         if ($request->filled('institute')) {
@@ -8966,8 +9043,7 @@ class AdminController extends Controller
 
     /**
      * Fetch exam held options for a semester (for admin approval modal)
-     */
-    public function FetchExamHeldForSemester($semesterId)
+     */    public function FetchExamHeldForSemester($semesterId)
     {
         $semSem = MarksheetSemester::with('student')->findOrFail($semesterId);
         $student = $semSem->student;
@@ -8979,16 +9055,25 @@ class AdminController extends Controller
             ->where('course', $student->applicant_course)
             ->where('session', $student->applicant_course_session);
 
+        // Batch filter — only apply when the student has a course month set
         if ($student->applicant_course_month) {
-            $query->where('batch', $student->applicant_course_month);
+            $query->where(function ($q) use ($student) {
+                $q->where('batch', $student->applicant_course_month)
+                  ->orWhereNull('batch');
+            });
         }
 
-        // Try to match syllabus_year with year/semester in exam_helds
+        // Year/semester filter — skip for fallback labels ("Final" / "General")
+        // because exam_held records store actual year/semester values,
+        // not the fallback label used when syllabus has no year/semester.
         $syllabusYear = $semSem->syllabus_year;
-        $query->where(function ($q) use ($syllabusYear) {
-            $q->where('year', $syllabusYear)
-              ->orWhere('semester', $syllabusYear);
-        });
+        $isFallbackLabel = in_array($syllabusYear, ['Final', 'General', null, '']);
+        if (!$isFallbackLabel) {
+            $query->where(function ($q) use ($syllabusYear) {
+                $q->where('year', $syllabusYear)
+                  ->orWhere('semester', $syllabusYear);
+            });
+        }
 
         $records = $query->orderBy('exam_held', 'desc')->get();
 
@@ -9089,15 +9174,21 @@ class AdminController extends Controller
 
         $sign = AddSign::first();
         $syllabusYear = $semSem->syllabus_year;
-        $documentService = app(StudentDocumentService::class);
-        $document = $documentService->issue(
-            $semSem->enrollment_no, 'institute', 'marksheet', (string) $syllabusYear, 'MS'
-        );
-        $documentBarcode = $documentService->barcodeImage($document);
-        // PNG (raster) QR so it survives html2canvas export to image (SVG-in-<img> does not).
-        $documentQr = $documentService->qrImagePng($document);
 
-        return view('admindashboard.marksheet-semester-view', compact('marks', 'student', 'semSem', 'sign', 'syllabusYear', 'document', 'documentBarcode', 'documentQr'));
+        // Pending → simple card+table design (like old/22-26)
+        // Approved → full marksheet design with logo, signatures, barcode, QR
+        if ($semSem->marksheet_status === 'approved') {
+            $documentService = app(StudentDocumentService::class);
+            $document = $documentService->issue(
+                $semSem->enrollment_no, 'institute', 'marksheet', (string) $syllabusYear, 'MS'
+            );
+            $documentBarcode = $documentService->barcodeImage($document);
+            $documentQr = $documentService->qrImagePng($document);
+
+            return view('admindashboard.marksheet-semester-view-approved', compact('marks', 'student', 'semSem', 'sign', 'syllabusYear', 'document', 'documentBarcode', 'documentQr'));
+        }
+
+        return view('admindashboard.marksheet-semester-view', compact('marks', 'student', 'semSem', 'sign', 'syllabusYear'));
     }
 
     // ========== OLD MARKSHEET (SEMESTER-BASED) ==========
@@ -13400,8 +13491,8 @@ class AdminController extends Controller
         if ($duplicate) {
             return response()->json([
                 'status' => 422,
-                'message' => 'A student with this Aadhaar number has already taken admission in this course, session and batch.',
-                'errors' => ['s226-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course, session and batch.']],
+                'message' => 'A student with this Aadhaar number has already taken admission in this course.',
+                'errors' => ['s226-aadhaar-no' => ['A student with this Aadhaar number has already taken admission in this course.']],
             ], 422);
         }
 
@@ -13737,7 +13828,9 @@ class AdminController extends Controller
                 $student->old_aadhaar_no,
                 $student->old_course,
                 $student->old_session,
-                $student->old_months
+                $student->old_months,
+                $student->id,
+                $student->getTable()
             );
             if ($duplicate) {
                 return response()->json([

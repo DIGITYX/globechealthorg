@@ -114,6 +114,8 @@
             </div>
         </div>
 
+        <div id="payment-result"></div>
+
         <form id="online-payment-form" action="{{ route('submit-online-payment') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <input type="hidden" name="application_no" value="{{ $application->online_applicant_applicstion_no }}">
@@ -138,10 +140,10 @@
 
                         <div class="mb-3">
                             <label for="qr-screenshot" class="form-label fze main-font font-500">Upload Payment Screenshot <span class="text-danger">*</span></label>
-                            <input type="file" class="form-control shadow-none fze main-font" id="qr-screenshot" name="payment_document" accept=".png,.jpg,.jpeg,.pdf" required>
+                            <input type="file" class="form-control shadow-none fze main-font" id="qr-screenshot" name="payment_document" accept=".png,.jpg,.jpeg,.pdf">
                             <small class="text-muted fze">PNG, JPG, JPEG, PDF — Max 2 MB</small>
                         </div>
-                        <button type="submit" class="btn web-btn-2 px-4 py-2 fze"><i class="bi bi-upload me-2"></i>Submit Payment</button>
+                        <button type="submit" class="btn web-btn-2 px-4 py-2 fze" id="qr-submit-btn"><i class="bi bi-upload me-2"></i>Submit Payment</button>
                     </div>
                 </div>
             </div>
@@ -186,16 +188,16 @@
 
                         <div class="mb-3">
                             <label for="bank-transaction-id" class="form-label fze main-font font-500">Transaction ID / UTR Number <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control shadow-none fze main-font" id="bank-transaction-id" name="payment_transaction_id" placeholder="Enter Transaction ID / UTR Number" required>
+                            <input type="text" class="form-control shadow-none fze main-font" id="bank-transaction-id" name="payment_transaction_id" placeholder="Enter Transaction ID / UTR Number">
                         </div>
 
                         <div class="mb-3">
                             <label for="bank-receipt" class="form-label fze main-font font-500">Upload Payment Receipt <span class="text-danger">*</span></label>
-                            <input type="file" class="form-control shadow-none fze main-font" id="bank-receipt" name="payment_document" accept=".png,.jpg,.jpeg,.pdf" required>
+                            <input type="file" class="form-control shadow-none fze main-font" id="bank-receipt" name="payment_document_bank" accept=".png,.jpg,.jpeg,.pdf">
                             <small class="text-muted fze">PNG, JPG, JPEG, PDF — Max 2 MB</small>
                         </div>
 
-                        <button type="submit" class="btn web-btn-2 px-4 py-2 fze"><i class="bi bi-upload me-2"></i>Submit Payment</button>
+                        <button type="submit" class="btn web-btn-2 px-4 py-2 fze" id="bank-submit-btn"><i class="bi bi-upload me-2"></i>Submit Payment</button>
                     </div>
                 </div>
             </div>
@@ -205,8 +207,9 @@
 
     @section('page-js')
     <script>
+        var appNo = '{{ $application ? $application->online_applicant_applicstion_no : '' }}';
+
         function selectPaymentOption(option) {
-            // Reset cards
             $('.payment-option-card').css('border', '2px solid transparent');
             $('#qr-payment-section, #bank-payment-section').hide();
             $('#payment-mode-hidden').val('');
@@ -224,20 +227,110 @@
 
         $(document).ready(function() {
             $('#online-payment-form').on('submit', function(e) {
+                e.preventDefault();
+
                 var mode = $('#payment-mode-hidden').val();
                 if (!mode) {
-                    e.preventDefault();
-                    alert('Please select a payment option first.');
+                    $('#payment-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>Please select a payment option first.</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
                     return;
                 }
-                if (mode === 'bank') {
-                    var txId = $('#bank-transaction-id').val().trim();
-                    if (!txId) {
-                        e.preventDefault();
-                        alert('Please enter Transaction ID / UTR Number.');
+
+                if (mode === 'qr') {
+                    var file = $('#qr-screenshot')[0].files[0];
+                    if (!file) {
+                        $('#payment-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>Please upload payment screenshot.</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        return;
+                    }
+                    if (file.size > 2 * 1024 * 1024) {
+                        $('#payment-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>File size must not exceed 2 MB.</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
                         return;
                     }
                 }
+
+                if (mode === 'bank_transfer') {
+                    var txId = $('#bank-transaction-id').val().trim();
+                    var receipt = $('#bank-receipt')[0].files[0];
+                    if (!txId) {
+                        $('#payment-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>Please enter Transaction ID / UTR Number.</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        return;
+                    }
+                    if (!receipt) {
+                        $('#payment-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>Please upload payment receipt.</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        return;
+                    }
+                    if (receipt.size > 2 * 1024 * 1024) {
+                        $('#payment-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>File size must not exceed 2 MB.</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        return;
+                    }
+                }
+
+                var formData = new FormData();
+                formData.append('_token', '{{ csrf_token() }}');
+                formData.append('application_no', '{{ $application->online_applicant_applicstion_no }}');
+                formData.append('payment_mode', mode);
+                if (mode === 'qr') {
+                    formData.append('payment_document', $('#qr-screenshot')[0].files[0]);
+                } else {
+                    formData.append('payment_transaction_id', $('#bank-transaction-id').val().trim());
+                    formData.append('payment_document', $('#bank-receipt')[0].files[0]);
+                }
+                var btn = mode === 'qr' ? $('#qr-submit-btn') : $('#bank-submit-btn');
+                btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2"></span>Submitting...');
+
+                $.ajax({
+                    url: '{{ route("submit-online-payment") }}',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                    success: function(response) {
+                        // Hide payment options and form, show success card
+                        $('#qr-option-card, #bank-option-card').hide();
+                        $('#qr-payment-section, #bank-payment-section').hide();
+                        $('#online-payment-form').hide();
+
+                        var modeLabel = mode === 'qr' ? 'QR Code' : 'Bank Transfer';
+                        var txHtml = '';
+                        if (mode === 'bank_transfer' && $('#bank-transaction-id').val()) {
+                            txHtml = '<p class="fze main-font mb-1"><strong>Transaction ID:</strong> ' + $('#bank-transaction-id').val() + '</p>';
+                        }
+
+                        $('#payment-result').html(
+                            '<div class="text-center py-4">' +
+                            '<div class="card border-0 shadow-sm mx-auto" style="max-width:500px;">' +
+                            '<div class="card-body p-4">' +
+                            '<i class="bi bi-check-circle-fill text-success" style="font-size:4rem;"></i>' +
+                            '<h4 class="main-font fw-bold mt-3">Payment Details Submitted!</h4>' +
+                            '<p class="fze main-font text-muted">Your payment details have been submitted successfully. Please wait for admin approval.</p>' +
+                            '<div class="card border-0 shadow-sm mt-3" style="background-color:#f8f9fa;">' +
+                            '<div class="card-body text-start">' +
+                            '<p class="fze main-font mb-1"><strong>Application No:</strong> ' + appNo + '</p>' +
+                            '<p class="fze main-font mb-1"><strong>Payment Mode:</strong> ' + modeLabel + '</p>' +
+                            txHtml +
+                            '<p class="fze main-font mb-0"><strong>Status:</strong> <span class="badge bg-warning text-dark">Pending Approval</span></p>' +
+                            '</div></div>' +
+                            '<a href="{{ route("online-application-status-check") }}" class="btn web-btn-2 mt-3 px-4 fze">Check Status</a>' +
+                            '</div></div></div>'
+                        );
+                    },
+                    error: function(xhr) {
+                        var msg = 'Something went wrong. Please try again.';
+                        if (xhr.responseJSON) {
+                            if (xhr.responseJSON.errors) {
+                                var errs = [];
+                                Object.keys(xhr.responseJSON.errors).forEach(function(k) {
+                                    errs.push(xhr.responseJSON.errors[k].join(' '));
+                                });
+                                msg = errs.join(' ');
+                            } else if (xhr.responseJSON.message) {
+                                msg = xhr.responseJSON.message;
+                            }
+                        }
+                        $('#payment-result').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong><i class="bi bi-exclamation-triangle me-2"></i>' + msg + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        btn.prop('disabled', false).html('<i class="bi bi-upload me-2"></i>Submit Payment');
+                    }
+                });
             });
         });
     </script>

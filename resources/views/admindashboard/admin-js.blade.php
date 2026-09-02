@@ -3487,6 +3487,12 @@
             $('#personal-details-form-show .personal-details-form-show-result').html('');
             $('#academic-basic-details-form-view')[0].reset();
             $('#academic-basic-details-form-view .academic-basic-details-form-view-result').html('');
+            $('#academic-basic-details-form-view').show();
+            $('#academic-admission-result').remove();
+            $('.online-application-view-data .col-md-9 .personal-details-form').show();
+            $('.online-application-view-data .col-md-9 .academic-details-form').hide();
+            $('.online-application-view-data .list-group .personal-details-li').siblings().removeClass('student-application-list').addClass('bg-transparent');
+            $('.online-application-view-data .list-group .personal-details-li').removeClass('bg-transparent').addClass('student-application-list');
         });
 
         // Reset forms and show personal details when clicking admission form nav
@@ -3496,6 +3502,8 @@
                 $('#personal-details-form-show .personal-details-form-show-result').html('');
                 $('#academic-basic-details-form-view')[0].reset();
                 $('#academic-basic-details-form-view .academic-basic-details-form-view-result').html('');
+                $('#academic-basic-details-form-view').show();
+                $('#academic-admission-result').remove();
                 $('.online-application-view-data .col-md-9 .personal-details-form').siblings().hide();
                 $('.online-application-view-data .col-md-9 .personal-details-form').show();
                 $('.online-application-view-data .list-group .personal-details-li').siblings().removeClass('student-application-list').addClass('bg-transparent');
@@ -3696,6 +3704,45 @@
                 showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
                 return;
             }
+            // Name fields: allow only letters, spaces, dots, hyphens and apostrophes
+            var nameRegex = /^[A-Za-z.'\s-]+$/;
+            var nameFields = [
+                { id: '#personal-details-form-show #applicant-first-name', label: 'Student Name' },
+                { id: '#personal-details-form-show #applicant-father-name', label: "Father's Name" },
+                { id: '#personal-details-form-show #applicant-mother-name', label: "Mother's Name" }
+            ];
+            for (var i = 0; i < nameFields.length; i++) {
+                var val = $(nameFields[i].id).val().trim();
+                if (val && !nameRegex.test(val)) {
+                    $('#personal-details-form-show .personal-details-form-show-result').html(
+                        '<div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">' +
+                        '<strong>' + nameFields[i].label + ' should contain only letters, spaces, dots, hyphens and apostrophes!</strong>' +
+                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>'
+                    );
+                    showLiveToast('danger', 'Error', nameFields[i].label + ' should contain only letters, spaces, dots, hyphens and apostrophes!');
+                    return;
+                }
+            }
+            // Age validation: must be 16 or older
+            if (applicantDob) {
+                var dob = new Date(applicantDob);
+                var today = new Date();
+                var age = today.getFullYear() - dob.getFullYear();
+                var monthDiff = today.getMonth() - dob.getMonth();
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+                    age--;
+                }
+                if (age < 16) {
+                    $('#personal-details-form-show .personal-details-form-show-result').html(`
+                            <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
+                                <strong>Student must be at least 16 years old!</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        `);
+                    showLiveToast('danger', 'Error', 'Student must be at least 16 years old!');
+                    return;
+                }
+            }
 
             $.ajax({
                 type: 'POST',
@@ -3720,7 +3767,7 @@
                         $(document).find('#student-enrollment-no, #student-enrollment-no-two, #student-enrollment-no-three, #student-enrollment-no-four').val(response.enrollment_no || response.application_no);
                         // Switch to academic details tab after personal details saved
                         setTimeout(function() {
-                            $('.online-application-view-data .col-md-9 .personal-details-form').siblings().hide();
+                            $('.online-application-view-data .col-md-9 .personal-details-form').hide();
                             $('.online-application-view-data .col-md-9 .academic-details-form').show();
                             $('.online-application-view-data .list-group .academic-details-li').siblings().removeClass('student-application-list').addClass('bg-transparent');
                             $('.online-application-view-data .list-group .academic-details-li').removeClass('bg-transparent').addClass('student-application-list');
@@ -3804,7 +3851,8 @@
                 return;
             }            // Determine if 12th is required based on course eligibility level
             var courseLevel = (typeof eligibilityLevels !== 'undefined' && eligibilityLevels[adminCourseEligibility]) ? eligibilityLevels[adminCourseEligibility] : 0;
-            var requireTwelfth = courseLevel > 1;
+            var studentLevel = (typeof eligibilityLevels !== 'undefined' && eligibilityLevels[adminLastQualification]) ? eligibilityLevels[adminLastQualification] : 0;
+            var requireTwelfth = (studentLevel === 2 || studentLevel === 3 || studentLevel === 5);
 
             // Validate 10th fields (always required)
             if (applicantClassTenschoolorinstitution == "" || applicantClassTenBoardCouncil == "" || applicantClassTenFullMarks == "" || applicantClassTenMarksObtained == "" || !applicantClasstenSupportedDocument) {
@@ -3839,20 +3887,36 @@
                 contentType: false,
                 success: function(response) {
                     if (response.status == 'success') {
-                        var appNo = response.enrollment_no || response.application_no || '';
-                        var successMsg = response.message;
-                        if (appNo) {
-                            successMsg += '<br><strong>Application No: ' + appNo + '</strong>';
+                        var successMsg = response.message || '';
+                        if (response.approved && response.enrollment_no) {
+                            successMsg += '<br><strong>Enrollment No: ' + response.enrollment_no + '</strong>';
+                        } else if (response.application_no) {
+                            successMsg += '<br><strong>Application No: ' + response.application_no + '</strong>';
                         }
+                        if (response.wallet_warning) {
+                            successMsg += '<br><small class="text-warning"><i class="bi bi-exclamation-triangle me-1"></i>' + response.wallet_warning + '</small>';
+                        }
+                        var alertClass = response.approved ? 'alert-success' : 'alert-info';
                         $('#academic-basic-details-form-view').find('.academic-basic-details-form-view-result').html(`
 
-                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
+                            <div class="alert ${alertClass} alert-dismissible fade show text-center fze" role="alert">
                                 <strong><i class="bi bi-emoji-smile me-3"></i>${successMsg}</strong>
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
 
                             `);
-                        showLiveToast('success', 'Success', response.message + (appNo ? ' — Application No: ' + appNo : ''));
+                        var toastMsg = response.approved ? 'Student approved! Enrollment: ' + response.enrollment_no : 'Student saved as pending.';
+                        showLiveToast(response.approved ? 'success' : 'info', 'Result', toastMsg);
+                        // Show result prominently and hide the academic form
+                        setTimeout(function() {
+                            $('#academic-basic-details-form-view').hide();
+                            $('#academic-admission-result').remove();
+                            var resultHtml = '<div id="academic-admission-result" class="text-center py-4">';
+                            resultHtml += '<div class="alert ' + alertClass + ' alert-dismissible fade show fze mx-auto" style="max-width:600px;">';
+                            resultHtml += '<strong><i class="bi bi-emoji-smile me-3"></i>' + successMsg + '</strong>';
+                            resultHtml += '</div></div>';
+                            $('.academic-details-form').append(resultHtml);
+                        }, 500);
                     }
 
                     setTimeout(() => {
@@ -11967,6 +12031,7 @@ function dsFormatDisplay(dateStr) {
                 html += '<td class="fze text-capitalize">' + (s.course || '') + '</td>';
                 html += '<td class="fze">' + (s.session || '-') + '</td>';
                 html += '<td class="text-center">';
+                html += '<button class="btn btn-sm btn-info fze me-1 online-view-btn" data-id="' + s.application_no + '" data-name="' + (s.name || '') + '" data-father="' + (s.father_name || '') + '" data-mother="' + (s.mother_name || '') + '" data-mobile="' + (s.mobile_no || '') + '" data-email="' + (s.email_id || '') + '" data-aadhaar="' + (s.aadhaar || '') + '" data-dob="' + (s.dob || '') + '" data-gender="' + (s.gender || '') + '" data-caste="' + (s.caste || '') + '" data-religion="' + (s.religion || '') + '" data-blood="' + (s.bg || '') + '" data-physical="' + (s.physical_status || '') + '" data-department="' + (s.department || '') + '" data-course="' + (s.course || '') + '" data-session="' + (s.session || '') + '" data-batch="' + (s.batch || '') + '" data-year="' + (s.year || '') + '" data-institute="' + (s.institute_name || '') + '" data-address="' + (s.district || '') + ', ' + (s.city || '') + ', ' + (s.state || '') + ' - ' + (s.zip || '') + '" data-profile="' + (s.profile || '') + '" data-aadhaar-doc="' + (s.aadhaar_doc || '') + '" data-signature="' + (s.signature || '') + '" data-payment-status="' + (s.payment_status || '') + '" data-payment-mode="' + (s.payment_mode || '') + '" data-payment-txid="' + (s.payment_transaction_id || '') + '" data-payment-doc="' + (s.payment_document || '') + '" title="View Details"><i class="bi bi-eye"></i></button>';
                 html += '<button class="btn btn-sm btn-success fze me-1 online-approved-btn" data-id="' + s.application_no + '"><i class="fa-solid fa-check"></i> Approve</button>';
                 html += '<button class="btn btn-sm btn-warning fze me-1 online-reject-btn" data-id="' + s.application_no + '" data-bs-toggle="modal" data-bs-target="#reject-online-studentmodal"><i class="fa-solid fa-xmark"></i> Reject</button>';
                 html += '<button class="btn btn-sm btn-danger fze online-delete-btn" data-id="' + s.application_no + '"><i class="fa-solid fa-trash"></i></button>';
@@ -12006,6 +12071,7 @@ function dsFormatDisplay(dateStr) {
                 html += '<td class="fze text-capitalize">' + (s.course || '') + '</td>';
                 html += '<td class="fze">' + (s.session || '-') + '</td>';
                 html += '<td class="text-center">';
+                html += '<button class="btn btn-sm btn-info fze me-1 online-view-btn" data-id="' + s.application_no + '" data-name="' + (s.name || '') + '" data-father="' + (s.father_name || '') + '" data-mother="' + (s.mother_name || '') + '" data-mobile="' + (s.mobile_no || '') + '" data-email="' + (s.email_id || '') + '" data-aadhaar="' + (s.aadhaar || '') + '" data-dob="' + (s.dob || '') + '" data-gender="' + (s.gender || '') + '" data-caste="' + (s.caste || '') + '" data-religion="' + (s.religion || '') + '" data-blood="' + (s.bg || '') + '" data-physical="' + (s.physical_status || '') + '" data-department="' + (s.department || '') + '" data-course="' + (s.course || '') + '" data-session="' + (s.session || '') + '" data-batch="' + (s.batch || '') + '" data-year="' + (s.year || '') + '" data-institute="' + (s.institute_name || '') + '" data-address="' + (s.district || '') + ', ' + (s.city || '') + ', ' + (s.state || '') + ' - ' + (s.zip || '') + '" data-profile="' + (s.profile || '') + '" data-aadhaar-doc="' + (s.aadhaar_doc || '') + '" data-signature="' + (s.signature || '') + '" data-payment-status="' + (s.payment_status || '') + '" data-payment-mode="' + (s.payment_mode || '') + '" data-payment-txid="' + (s.payment_transaction_id || '') + '" data-payment-doc="' + (s.payment_document || '') + '" title="View Details"><i class="bi bi-eye"></i></button>';
                 if (s.enrollment_no) {
                     html += '<a href="/admin/id-card/' + s.enrollment_no + '" target="_blank" class="btn btn-sm btn-outline-primary fze me-1" title="ID Card"><i class="bi bi-person-vcard"></i></a>';
                 }
@@ -12061,6 +12127,57 @@ function dsFormatDisplay(dateStr) {
     $('#online-pending-filter, #online-pending-search').on('input change', window.loadOnlinePending);
     $('#online-approved-filter, #online-approved-search').on('input change', window.loadOnlineApproved);
     $('#online-rejected-filter, #online-rejected-search').on('input change', window.loadOnlineRejected);
+
+    // View online student details
+    $(document).on('click', '.online-view-btn', function() {
+        var d = $(this).data();
+        $('#online-view-name').text(d.name || '—');
+        $('#online-view-father').text(d.father || '—');
+        $('#online-view-mother').text(d.mother || '—');
+        $('#online-view-dob').text(d.dob || '—');
+        $('#online-view-gender').text(d.gender || '—');
+        $('#online-view-caste').text(d.caste || '—');
+        $('#online-view-religion').text(d.religion || '—');
+        $('#online-view-blood').text(d.blood || '—');
+        $('#online-view-mobile').text(d.mobile || '—');
+        $('#online-view-email').text(d.email || '—');
+        $('#online-view-aadhaar').text(d.aadhaar || '—');
+        $('#online-view-address').text(d.address || '—');
+        $('#online-view-department').text(d.department || '—');
+        $('#online-view-course').text(d.course || '—');
+        $('#online-view-session').text(d.session || '—');
+        $('#online-view-batch').text(d.batch || '—');
+        $('#online-view-year').text(d.year || '—');
+        $('#online-view-institute').text(d.institute || '—');
+        // Payment info
+        var payStatus = d.paymentStatus || 'not submitted';
+        var payColor = payStatus === 'submitted' ? '#28a745' : '#dc3545';
+        $('#online-view-payment-status').text(payStatus).css('color', payColor).css('font-weight', 'bold');
+        $('#online-view-payment-mode').text(d.paymentMode || '—');
+        $('#online-view-payment-txid').text(d.paymentTxid || '—');
+        if (d.paymentDoc) {
+            $('#online-view-payment-doc-link').attr('href', '/storage/' + d.paymentDoc).show();
+        } else {
+            $('#online-view-payment-doc-link').hide();
+        }
+        // Profile image
+        if (d.profile) {
+            $('#online-view-profile-img').attr('src', '/storage/' + d.profile).show();
+        } else {
+            $('#online-view-profile-img').hide();
+        }
+        if (d.aadhaarDoc) {
+            $('#online-view-aadhaar-link').attr('href', '/storage/' + d.aadhaarDoc).show();
+        } else {
+            $('#online-view-aadhaar-link').hide();
+        }
+        if (d.signature) {
+            $('#online-view-signature-link').attr('href', '/storage/' + d.signature).show();
+        } else {
+            $('#online-view-signature-link').hide();
+        }
+        $('#onlineViewModal').modal('show');
+    });
 
     // Approve online student
     $(document).on('click', '.online-approved-btn', function() {

@@ -467,6 +467,64 @@
     </form>
     @section('page-js')
         <script>
+            // ── Input restrictions ──
+            $(document).on('input', '#applicant-mobile-number', function() { this.value = this.value.replace(/\D/g, '').slice(0, 10); });
+            $(document).on('input', '#aadhaar-no', function() { this.value = this.value.replace(/\D/g, '').slice(0, 12); });
+
+            // ── Name validation: only letters, spaces, dots, hyphens, apostrophes ──
+            var nameRegex = /^[A-Za-z.'\s-]+$/;
+
+            $('#online-application-form').on('submit', function(e) {
+                var name = $('#applicant-name').val().trim();
+                var fatherName = $('#applicant-father-name').val().trim();
+                var motherName = $('#applicant-mother-name').val().trim();
+                var mobile = $('#applicant-mobile-number').val().trim();
+                var aadhaar = $('#aadhaar-no').val().trim();
+
+                // Name fields
+                var nameFields = [
+                    { val: name, label: 'Applicant Name' },
+                    { val: fatherName, label: "Father's Name" },
+                    { val: motherName, label: "Mother's Name" }
+                ];
+                for (var i = 0; i < nameFields.length; i++) {
+                    if (!nameFields[i].val) {
+                        e.preventDefault();
+                        alert(nameFields[i].label + ' is required.');
+                        return;
+                    }
+                    if (!nameRegex.test(nameFields[i].val)) {
+                        e.preventDefault();
+                        alert(nameFields[i].label + ' should contain only letters, spaces, dots, hyphens and apostrophes.');
+                        return;
+                    }
+                }
+
+                // Mobile validation
+                if (!mobile) {
+                    e.preventDefault();
+                    alert('Mobile number is required.');
+                    return;
+                }
+                if (!/^\d{10}$/.test(mobile)) {
+                    e.preventDefault();
+                    alert('Mobile number must be exactly 10 digits.');
+                    return;
+                }
+
+                // Aadhaar validation
+                if (!aadhaar) {
+                    e.preventDefault();
+                    alert('Aadhaar number is required.');
+                    return;
+                }
+                if (!/^\d{12}$/.test(aadhaar)) {
+                    e.preventDefault();
+                    alert('Aadhaar number must be exactly 12 digits.');
+                    return;
+                }
+            });
+
             function populateBatchMonths(courseSelector, sessionSelector, monthSelector) {
                 function populateYearFromSession() {
                     const sessionVal = $(sessionSelector).val();
@@ -476,8 +534,16 @@
                     }
                     const parts = sessionVal.split('-');
                     if (parts.length === 2 && parts[0] && parts[1]) {
-                        const year1 = parts[0].trim();
-                        const year2 = parts[1].trim();
+                        function expandSessionYear(p, base) {
+                            p = String(p || '').trim();
+                            if (/^\d{2}$/.test(p)) {
+                                var century = (/^\d{4}$/.test(String(base || ''))) ? String(base).slice(0, 2) : '20';
+                                return century + p;
+                            }
+                            return p;
+                        }
+                        const year1 = expandSessionYear(parts[0], parts[0]);
+                        const year2 = expandSessionYear(parts[1], year1);
                         let opts = '<option value="">Choose Year</option>';
                         opts += '<option value="' + year1 + '">' + year1 + '</option>';
                         opts += '<option value="' + year2 + '">' + year2 + '</option>';
@@ -621,7 +687,7 @@
             // ── Department Visibility → Show/Hide Institute ──
             var departmentVisibility = {
                 @foreach($allDepartments as $dept)
-                    "{{ $dept->academic_department_name }}": {{ $dept->is_visible ? 'true' : 'false' }},
+                    "{!! $dept->academic_department_name !!}": {{ $dept->is_visible ? 'true' : 'false' }},
                 @endforeach
             };
 

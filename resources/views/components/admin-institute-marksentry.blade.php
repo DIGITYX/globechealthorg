@@ -22,7 +22,7 @@
                     <tr>
                         <th scope="row" class="text-capitalize fze main-font">{{ $loop->iteration }}</th>
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_enrollment_no }}</td>
-                        <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
+                        <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}@if($student->is_online ?? false) <span class="badge bg-info" style="font-size:0.6em;">online</span>@endif</td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course }}</td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->institute_name }}</td>
                         <td class="text-capitalize fze main-font text-center">

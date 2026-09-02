@@ -316,10 +316,18 @@ class InstituteController extends Controller
         }
         $students = $query->orderByDesc('id')->get();
 
+        // Flag students who came from online admission
+        $onlineEnrollments = \App\Models\OnlineApplication::whereNotNull('online_applicant_enrollment_no')
+            ->pluck('online_applicant_enrollment_no')
+            ->map(fn ($e) => trim($e))
+            ->filter()
+            ->values();
+
         // Flag departments set as "No Syllabus" so client-side tabs (id card,
         // marksheet review) can exclude those students from their lists.
-        $students->each(function ($s) use ($noSyllabusDepts) {
+        $students->each(function ($s) use ($noSyllabusDepts, $onlineEnrollments) {
             $s->has_syllabus = !in_array($s->applicant_course_department, $noSyllabusDepts);
+            $s->is_online = $onlineEnrollments->contains($s->applicant_enrollment_no);
         });
 
         return response()->json($students);
@@ -970,19 +978,30 @@ class InstituteController extends Controller
             ->filter(fn ($s) => $s->status === 'approved' && $s->hasPendingMarksheets())
             ->filter(fn ($s) => !in_array($s->applicant_course_department, $noSyllabusDepts))
             ->sortByDesc(fn ($s) => $s->created_at ? strtotime($s->created_at) : 0)
-            ->values()
-            ->map(fn ($s) => [
+            ->values();
+
+        // Flag online students
+        $onlineEnrollments = \App\Models\OnlineApplication::whereNotNull('online_applicant_enrollment_no')
+            ->pluck('online_applicant_enrollment_no')
+            ->map(fn ($e) => trim($e))
+            ->filter()
+            ->values();
+
+        $students = $students->map(function ($s) use ($onlineEnrollments) {
+            return [
                 'application_no'           => $s->application_no,
                 'applicant_enrollment_no'  => $s->applicant_enrollment_no,
                 'name'                     => trim(($s->applicant_first_name ?? '') . ' ' . ($s->applicant_last_name ?? '')),
                 'applicant_mobile_no'      => $s->applicant_mobile_no,
                 'applicant_course_department' => $s->applicant_course_department,
                 'applicant_course'         => $s->applicant_course,
+                'is_online'                => $onlineEnrollments->contains($s->applicant_enrollment_no),
                 'semester_statuses'        => $s->semesterStatuses->map(fn ($sem) => [
                     'syllabus_year'   => $sem->syllabus_year,
                     'marksheet_status' => $sem->marksheet_status,
                 ])->values(),
-            ]);
+            ];
+        });
 
         return response()->json(['status' => 200, 'students' => $students]);
     }

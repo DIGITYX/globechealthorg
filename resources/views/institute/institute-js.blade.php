@@ -82,7 +82,7 @@
                 if (status !== 'pending') {
                     rows += '<td class="fze">' + (student.applicant_enrollment_no || '-') + '</td>';
                 }
-                rows += '<td class="fze text-capitalize">' + name + '</td>';
+                rows += '<td class="fze text-capitalize">' + name + (student.is_online ? ' <span class="badge bg-info" style="font-size:0.6em;">online</span>' : '') + '</td>';
                 rows += '<td class="fze text-capitalize">' + course + '</td>';
                 rows += '<td class="fze">' + session + '</td>';
                 rows += '<td class="fze">' + (student.applicant_course_month || '-') + '</td>';
@@ -1324,7 +1324,7 @@
                             }
                             // Switch to academic details tab after personal details saved
                             setTimeout(function() {
-                                $('.online-application-view-data .col-md-9 .personal-details-form').siblings().hide();
+                                $('.online-application-view-data .col-md-9 .personal-details-form').hide();
                                 $('.online-application-view-data .col-md-9 .academic-details-form').show();
                                 $('.online-application-view-data .list-group .academic-details-li').siblings().removeClass('student-application-list').addClass('bg-transparent');
                                 $('.online-application-view-data .list-group .academic-details-li').removeClass('bg-transparent').addClass('student-application-list');
@@ -1374,7 +1374,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             // Determine if 12th is required based on course eligibility level
             var courseEligibility = $('#inst-selected-course-eligibility').val();
             var courseLevel = (typeof eligibilityLevels !== 'undefined' && eligibilityLevels[courseEligibility]) ? eligibilityLevels[courseEligibility] : 0;
-            var requireTwelfth = courseLevel > 1;
+            var lastQualification = $('#inst-last-qualification').val();
+            var studentLevel = (typeof eligibilityLevels !== 'undefined' && eligibilityLevels[lastQualification]) ? eligibilityLevels[lastQualification] : 0;
+            var requireTwelfth = (studentLevel === 2 || studentLevel === 3 || studentLevel === 5);
 
             // Validate 10th fields (always required)
             if (applicantClassTenschoolorinstitution == "" || applicantClassTenBoardCouncil == "" || applicantClassTenFullMarks == "" || applicantClassTenMarksObtained == "" || !applicantClasstenSupportedDocument) {

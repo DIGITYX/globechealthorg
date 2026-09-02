@@ -3269,7 +3269,7 @@
         // ── Department Visibility → Show/Hide Institute (Admin Form) ──
         var adminDepartmentVisibility = {
             @foreach($allDepartments as $dept)
-                "{{ $dept->academic_department_name }}": {{ $dept->is_visible ? 'true' : 'false' }},
+                "{!! $dept->academic_department_name !!}": {{ $dept->is_visible ? 'true' : 'false' }},
             @endforeach
         };
 

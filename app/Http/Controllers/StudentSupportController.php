@@ -383,6 +383,10 @@ public function onlineApplication(Request $request)
         $paymentSubmitted = false;
         $applicationNo = session('applicationo');
 
+        if (!$applicationNo) {
+            return redirect()->route('online-application')->with('error', 'Please complete personal details first.');
+        }
+
         if ($applicationNo) {
             $onlineApplication = OnlineApplication::where('online_applicant_applicstion_no', $applicationNo)->first();
             if ($onlineApplication) {
@@ -601,6 +605,10 @@ public function onlineApplication(Request $request)
         $courseDetails = null;
         $paymentDone = false;
 
+        if (!$applicationNo) {
+            return redirect()->route('online-application')->with('error', 'Please complete personal details first.');
+        }
+
         if ($applicationNo) {
             $application = OnlineApplication::where('online_applicant_applicstion_no', $applicationNo)->first();
             if ($application) {
@@ -653,9 +661,14 @@ public function onlineApplication(Request $request)
 
         $application->update($data);
 
+        // Clear session after payment so next visitor starts fresh
         session()->forget('applicationo');
 
-        return back()->with('success', 'Payment details submitted successfully! Please wait for admin approval.');
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Payment details submitted successfully! Please wait for admin approval.',
+            'application_no' => $application->online_applicant_applicstion_no,
+        ]);
     }
 
     public function generateAdmissionPDF($application)

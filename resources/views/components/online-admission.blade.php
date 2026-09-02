@@ -25,17 +25,10 @@
                                             <div class="circle">3</div>
                                             <span class="main-font text-capitalize">Payment Details</span>
                                         </a>
-                                        @if($paymentSubmitted)
                                         <a href="{{ route('online-application-status-check') }}" class="step rounded-2">
                                             <div class="circle">4</div>
                                             <span class="main-font text-capitalize">status check</span>
                                         </a>
-                                        @else
-                                        <div class="step rounded-2" style="opacity:0.5; cursor:not-allowed;" title="Submit payment details first to unlock status check">
-                                            <div class="circle" style="background-color:#999;">4</div>
-                                            <span class="main-font text-capitalize" style="color:#999;">status check</span>
-                                        </div>
-                                        @endif
                                     </div>
                                 </div>
                             </div>

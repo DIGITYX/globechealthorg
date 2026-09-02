@@ -163,6 +163,8 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("delete-online-admission", "DeleteonlineAdmission")->name(
             "delete-online-admission",
         );
+        Route::get("fetch-online-student-admissions", "FetchOnlineStudentAdmissions")->name("fetch-online-student-admissions");
+        Route::post("save-online-enrollment", "SaveOnlineEnrollment")->name("save-online-enrollment");
         Route::post("add-course", "AddCourse")->name("add-course-admin");
         Route::post("add-department", "AddDepartment")->name(
             "add-course-department",
@@ -396,6 +398,12 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("save-admin-info", "SaveAdminInfo")->name("save-admin-info");
         Route::get("fetch-admin-info", "FetchAdminInfo")->name("fetch-admin-info");
         Route::post("toggle-admin-info", "ToggleAdminInfo")->name("toggle-admin-info");
+        // Bank Details
+        Route::post("save-bank-details", "SaveBankDetails")->name("save-bank-details");
+        Route::get("fetch-bank-details", "FetchBankDetails")->name("fetch-bank-details");
+        // University Courses
+        Route::get("fetch-university-courses", "FetchUniversityCourses")->name("fetch-university-courses");
+        Route::post("save-university-course", "SaveUniversityCourse")->name("save-university-course");
         Route::post("update-landing-statistics", "UpdateLandingStatistics")->name("update-landing-statistics");
         // Testimonials
         Route::post(
@@ -717,7 +725,8 @@ Route::controller(AdminController::class)->group(function () {
 Route::controller(StudentSupportController::class)->group(function () {
     Route::get("studentmarksheet", "StudentMarkSheet");
     Route::get("studentcertificate", "StudentCertificate");
-    Route::get("student-portal", "StudentPortal")->name("student-portal");
+    Route::get("student-portal", [\App\Http\Controllers\StudentPortalController::class, 'index'])->name("student-portal");
+    Route::post("student-portal/profile/update", [\App\Http\Controllers\StudentPortalController::class, 'updateProfile'])->name('student-portal.profile.update');
     Route::post("student-logout", "StudentLogout")->name("student-logout");
     Route::get("verify-enrollment", "VerifyEnrollment")->name("verify-enrollment");
     Route::post("verify-enrollment-check", "VerifyEnrollmentCheck")->name("verify-enrollment-check");
@@ -745,6 +754,9 @@ Route::controller(StudentSupportController::class)->group(function () {
         "download-admission-pdf/{applicationNo}",
         "downloadAdmissionPDF",
     )->name("download-admission-pdf");
+    // Online Payment
+    Route::get('online-payment', 'OnlinePaymentPage')->name('online-payment-page');
+    Route::post('online-payment/submit', 'SubmitOnlinePayment')->name('submit-online-payment');
 });
 
 Route::middleware("auth:center")->group(function () {
@@ -953,6 +965,10 @@ Route::middleware("auth:center")->group(function () {
                 "institute/new-result/list",
                 "FetchInstituteNewResultList",
             )->name("institute-new-result-list");
+            Route::get(
+                "institute/new-marksheet-review/list",
+                "FetchInstituteNewMarksheetReviewList",
+            )->name("institute-new-marksheet-review-list");
             Route::get(
                 "institute/old-marksheet-review/list",
                 "FetchInstituteOldMarksheetReviewList",

@@ -190,6 +190,7 @@
             justify-content: center;
             align-items: flex-end;
             gap: 10px;
+            margin-left: 73px;
         }
 
         .stamp-box {
@@ -216,7 +217,7 @@
         }
 
         .sign-img img {
-            width: 100%;
+            width: 82%;
             height: 100%;
             object-fit: contain;
         }
@@ -242,7 +243,7 @@
         }
 
         .footer-label {
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 600;
             color: rgba(55, 12, 12, 0.88);
             white-space: nowrap;
@@ -252,7 +253,7 @@
            and is clamped to 2 lines, so the card design stays fixed no matter how
            long the admin's address is. */
         .footer-address {
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 600;
             letter-spacing: -0.2px;
             color: rgba(55, 12, 12, 0.84);
@@ -512,11 +513,7 @@ $footerAddress = (($adminInfo ?? null) && !empty($adminInfo->address))
         </div>
         <div class="sign-box">
             <div class="sign-img">
-                @if($directorSigBase64)
-                    <img src="{{ $directorSigBase64 }}" alt="Director Signature">
-                @else
-                    <span style="font-size:11px;color:#999;">No signature</span>
-                @endif
+                <img src="{{ asset('assets/images/sign-img.png') }}" alt="Director Signature">
             </div>
             <div class="sign-text">Director Sign...</div>
         </div>

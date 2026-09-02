@@ -1,4 +1,10 @@
-<x-online-admission pgheading="Online Admission - Status Check">
+<x-online-admission pgheading="Online Admission - Status Check" :paymentSubmitted="$paymentSubmitted">
+    @if(session('success'))
+    <div class="alert alert-success fze alert-dismissible fade show" role="alert">
+        <strong>{{ session('success') }}</strong>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    @endif
     @if(session('error'))
     <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
         <strong>{{ session('error') }}</strong>

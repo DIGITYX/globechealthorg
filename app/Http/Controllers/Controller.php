@@ -56,34 +56,39 @@ abstract class Controller extends \Illuminate\Routing\Controller
      * student sections (new / old / 22-26), across BOTH the institute and
      * admin panel tables.
      *
-     * Rule: the same Aadhaar holder may take admission in a different
-     * course, a different session or a different batch — only an exact
-     * (aadhaar, course, session, batch) match is treated as a duplicate.
-     * Rejected applications are ignored so a rejected student can re-apply.
+     * Rule: the same Aadhaar holder may NOT take admission in the same
+     * course more than once — regardless of session or batch. Only an
+     * (aadhaar, course) match is treated as a duplicate. Session and
+     * batch are ignored. Rejected applications are ignored so a rejected
+     * student can re-apply.
      *
      * @return \App\Models\...|null  the matching record, or null when free
      */
-    protected function findDuplicateAadhaarAdmission(string $aadhaar, string $course, string $session, string $batch)
+    protected function findDuplicateAadhaarAdmission(string $aadhaar, string $course, string $session = '', string $batch = '', ?int $excludeId = null, ?string $excludeTable = null)
     {
         $tables = [
+            // online admission (pending / approved — rejected are skipped)
+            [\App\Models\OnlineApplication::class, 'online_applicant_aadhaar', 'online_applicant_chcourse'],
             // new student — institute & admin panels
-            [\App\Models\InstituteStudentPersonalDetails::class, 'applicant_aadhaar_no', 'applicant_course', 'applicant_course_session', 'applicant_course_month'],
-            [\App\Models\StudentPersonalDetails::class, 'applicant_aadhaar_no', 'applicant_course', 'applicant_course_session', 'applicant_course_month'],
+            [\App\Models\InstituteStudentPersonalDetails::class, 'applicant_aadhaar_no', 'applicant_course'],
+            [\App\Models\StudentPersonalDetails::class, 'applicant_aadhaar_no', 'applicant_course'],
             // old student — institute & admin panels
-            [\App\Models\OldStudentfromInstituteNew::class, 'old_aadhaar_no', 'old_course', 'old_session', 'old_months'],
-            [\App\Models\OldStudentfromNew::class, 'old_aadhaar_no', 'old_course', 'old_session', 'old_months'],
+            [\App\Models\OldStudentfromInstituteNew::class, 'old_aadhaar_no', 'old_course'],
+            [\App\Models\OldStudentfromNew::class, 'old_aadhaar_no', 'old_course'],
             // 22-26 student — institute & admin panels
-            [\App\Models\OldStudentfromInstituteNew226::class, 'old_aadhaar_no', 'old_course', 'old_session', 'old_months'],
-            [\App\Models\OldStudentfromNew226::class, 'old_aadhaar_no', 'old_course', 'old_session', 'old_months'],
+            [\App\Models\OldStudentfromInstituteNew226::class, 'old_aadhaar_no', 'old_course'],
+            [\App\Models\OldStudentfromNew226::class, 'old_aadhaar_no', 'old_course'],
         ];
 
-        foreach ($tables as [$model, $aadhaarCol, $courseCol, $sessionCol, $batchCol]) {
-            $existing = $model::where($aadhaarCol, $aadhaar)
+        foreach ($tables as [$model, $aadhaarCol, $courseCol]) {
+            $query = $model::where($aadhaarCol, $aadhaar)
                 ->where($courseCol, $course)
-                ->where($sessionCol, $session)
-                ->where($batchCol, $batch)
-                ->where('status', '!=', 'rejected')
-                ->first();
+                ->where('status', '!=', 'rejected');
+            // Exclude the current record when approving (avoid self-match)
+            if ($excludeId && $excludeTable && (new $model)->getTable() === $excludeTable) {
+                $query->where('id', '!=', $excludeId);
+            }
+            $existing = $query->first();
             if ($existing) {
                 return $existing;
             }

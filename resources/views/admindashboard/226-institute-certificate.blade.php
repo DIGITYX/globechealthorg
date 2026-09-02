@@ -163,9 +163,7 @@
                         @endif
                     </div>
                     <div>
-                        @if($sign && $sign->examination_controller)
-                            <img src="{{ url('storage') . '/' . $sign->examination_controller }}" alt="signature" style="height: 60px; text-align: center; margin-right: 100px;">
-                        @endif
+                        <img src="{{ asset('assets/images/sign-img.png') }}" alt="signature" style="height: 37px; text-align: center; margin-right: 76px;margin-top: 16px;">
                     </div>
                 </div>
                 <div style="display: flex; justify-content: space-between; padding: 0px 140px;  margin-top: 0px; align-items: center;">

@@ -85,7 +85,7 @@
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
                                                 <i class="bi bi-backpack3 me-2"></i>
-                                                new students
+                                                online student
                                             </div>
                                             <i class="fa-solid fa-angle-right"></i>
                                         </div>
@@ -969,6 +969,64 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                    {{-- Bank Details Section --}}
+                                    <div class="bank-details-view-data">
+                                        <div class="container-fluid">
+                                            <div class="d-flex justify-content-center align-items-center w-100">
+                                                <form id="bank-details-form" class="w-100 p-3 border shadow-sm rounded-2" enctype="multipart/form-data">
+                                                    @csrf
+                                                    <div class="bank-details-form-result mb-3"></div>
+
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="bank-qr-image" class="form-label fze main-font font-500">QR Code Image</label>
+                                                                <input class="form-control shadow-none fze main-font" type="file" id="bank-qr-image" name="qr_image" accept=".png,.jpg,.jpeg">
+                                                                <small class="text-muted fze">PNG, JPG, JPEG — Max 2 MB</small>
+                                                                <div id="bank-qr-preview" class="mt-2"></div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="bank-account-number" class="form-label fze main-font font-500">A/c Number</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="bank-account-number" name="account_number" placeholder="Enter Account Number">
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label for="bank-ifsc-code" class="form-label fze main-font font-500">IFSC Code</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="bank-ifsc-code" name="ifsc_code" placeholder="Enter IFSC Code">
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label for="bank-holder-name" class="form-label fze main-font font-500">Holder Name</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="bank-holder-name" name="holder_name" placeholder="Enter Holder Name">
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label for="bank-name" class="form-label fze main-font font-500">Bank Name</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="bank-name" name="bank_name" placeholder="Enter Bank Name">
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label for="bank-branch-name" class="form-label fze main-font font-500">Branch Name</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="bank-branch-name" name="branch_name" placeholder="Enter Branch Name">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <button type="submit" class="btn web-btn-2 px-3 py-2 fze"><i class="bi bi-save me-2"></i>Save Bank Details</button>
+                                                </form>
+                                            </div>
+
+                                            {{-- Current Saved Bank Details --}}
+                                            <div class="card border-0 shadow-sm mt-4">
+                                                <div class="card-header" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-eye me-2"></i>current saved bank details</h5>
+                                                </div>
+                                                <div class="card-body" id="bank-details-preview-body">
+                                                    <p class="text-muted fze text-center mb-0"><i class="bi bi-hourglass-split me-2"></i>Loading...</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <div class="online-application-view-data h-100">
                                         <div class="container-fluid h-100">
                                             <div class="card shadow-sm border-0 h-100">
@@ -992,12 +1050,7 @@
                                                                         <i class="bi bi-plus main-font fze font-500"></i>
                                                                     </div>
                                                                 </li>
-                                                                <li class="list-group-item text-capitalize border-0 payment-details-li rounded-2 mb-2 bg-transparent">
-                                                                    <div class="d-flex justify-content-between align-items-center">
-                                                                        <p class="main-font font-500 fze">payment details</p>
-                                                                        <i class="bi bi-plus main-font fze font-500"></i>
-                                                                    </div>
-                                                                </li>
+
                                                             </ul>
                                                         </div>
                                                         <div class="col-md-9 ps-2">
@@ -1417,66 +1470,6 @@
                                                                     </form>
                                                                 </div>
                                                             </div>
-                                                            <div class="payment-details-form">
-                                                                <div class="row">
-                                                                    <div class="col-md-12">
-                                                                        <div class="card bg-transparent w-100">
-                                                                            <div class="card-body d-flex justify-content-between align-items-center">
-                                                                                <p class="text-capitalize fze main-font">payment status</p>
-                                                                                <div class="d-flex justify-content-end align-items-center">
-                                                                                    <button type="button" class="btn btn-success applicant-payment-done text-capitalize fze px-2 me-2 border-0 shadow-none">done</button>
-                                                                                    <a href="javascript:void(0)" class="btn btn-warning text-capitalize fze px-2">pending</a>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="card applicant-payment-mode border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
-                                                                            <div class="card-body">
-                                                                                <div class="row align-items-center">
-                                                                                    <div class="col-md-6 pe-1">
-                                                                                        <p class="text-capitalize fze main-font">payment mode</p>
-                                                                                    </div>
-                                                                                    <div class="col-md-6 ps-1">
-                                                                                        <div class="float-end">
-                                                                                            <button type="button" class="btn btn-info text-capitalize shadow-none border-0 fze me-2 applicant-payment-mode-online-form">online</button>
-                                                                                            <button type="button" class="btn btn-primary shadow-none text-capitalize border-0 fze applicant-payment-mode-offline-form">offline</button>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="card applicant-payment-mode-online border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
-                                                                            <div class="card-body">
-                                                                                <form id="applicant-payment-online" enctype="multipart/form-data">
-                                                                                    @csrf
-                                                                                    <input type="hidden" name="student_enrollment_no_three" id="student-enrollment-no-three">
-                                                                                    <div class="applicant-transaction-online-show-result"></div>
-                                                                                    <div class="mb-3">
-                                                                                        <label for="applicant-transaction-id" class="form-label text-capitalize fze main-font">transaction id</label>
-                                                                                        <input type="text" class="form-control shadow-none" id="applicant-transaction-id" name="applicant-transaction-id">
-                                                                                    </div>
-                                                                                    <div>
-                                                                                        <label for="applicant-transaction-supported-document" class="form-label text-capitalize fze main-font">supported document</label>
-                                                                                        <input type="file" class="form-control" id="applicant-transaction-supported-document" name="applicant-transaction-supported-document">
-                                                                                    </div>
-                                                                                    <button type="submit" class="text-capitalize fze w-100 mt-2 btn btn-outline-success shadow-none">save</button>
-                                                                                </form>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="card applicant-payment-mode-offline border-top-0" style="border-top-left-radius: 0px; border-top-right-radius: 0px;">
-                                                                            <div class="card-body">
-                                                                                <form id="applicant-payment-offline" enctype="multipart/form-data">
-                                                                                    @csrf
-                                                                                    <input type="hidden" name="student_enrollment_no_four" id="student-enrollment-no-four">
-                                                                                    <div class="applicant-payment-offline-show-result"></div>
-                                                                                    <label for="applicant-transaction-supported-document-offline" class="form-label text-capitalize fze main-font">supported document</label>
-                                                                                    <input type="file" class="form-control" id="applicant-transaction-supported-document-offline" name="applicant-transaction-supported-document-offline">
-                                                                                    <button type="submit" class="text-capitalize fze w-100 mt-2 btn btn-outline-success shadow-none">save</button>
-                                                                                </form>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -1823,8 +1816,119 @@
 
                                     
 
-                                    <x-view-id-card :admin-students="$adminStudents" />
-                                    <x-online-application :online-application="$onlineApplications" />
+                                    {{-- Online Admission: Pending (no-institute students) --}}
+                                    <div class="nav-online-admission-pending-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-hourglass-split me-2"></i>Online Admission Pending</h5>
+                                                    <div class="d-flex gap-2 flex-wrap">
+                                                        <select id="online-pending-filter" class="form-select shadow-none fze main-font" style="width:180px;">
+                                                            <option value="">-- All Institutes --</option>
+                                                            @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                            @endforeach
+                                                            <option value="__no_institute__">-- No Institute --</option>
+                                                        </select>
+                                                        <input id="online-pending-search" type="text" class="form-control shadow-none fze main-font" style="width:200px;" placeholder="Search name / app no">
+                                                    </div>
+                                                </div>
+                                                <div class="result-online-pending mb-2"></div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#ffcbc8;">
+                                                            <tr>
+                                                                <th class="fze" style="color:#7a0202;">#</th>
+                                                                <th class="fze" style="color:#7a0202;">App No</th>
+                                                                <th class="fze" style="color:#7a0202;">Name</th>
+                                                                <th class="fze" style="color:#7a0202;">Institute</th>
+                                                                <th class="fze" style="color:#7a0202;">Course</th>
+                                                                <th class="fze" style="color:#7a0202;">Session</th>
+                                                                <th class="fze text-center" style="color:#7a0202;">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="online-pending-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Online Admission: Approved --}}
+                                    <div class="nav-online-admission-approved-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-check-circle me-2"></i>Online Admission Approved</h5>
+                                                    <div class="d-flex gap-2 flex-wrap">
+                                                        <select id="online-approved-filter" class="form-select shadow-none fze main-font" style="width:180px;">
+                                                            <option value="">-- All Institutes --</option>
+                                                            @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                            @endforeach
+                                                            <option value="__no_institute__">-- No Institute --</option>
+                                                        </select>
+                                                        <input id="online-approved-search" type="text" class="form-control shadow-none fze main-font" style="width:200px;" placeholder="Search name / enrollment">
+                                                    </div>
+                                                </div>
+                                                <div class="result-online-approved mb-2"></div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#d1e7dd;">
+                                                            <tr>
+                                                                <th class="fze">#</th>
+                                                                <th class="fze">App No</th>
+                                                                <th class="fze">Enrollment</th>
+                                                                <th class="fze">Name</th>
+                                                                <th class="fze">Institute</th>
+                                                                <th class="fze">Course</th>
+                                                                <th class="fze">Session</th>
+                                                                <th class="fze text-center">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="online-approved-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Online Admission: Rejected --}}
+                                    <div class="nav-online-admission-rejected-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-x-circle me-2"></i>Online Admission Rejected</h5>
+                                                    <div class="d-flex gap-2 flex-wrap">
+                                                        <select id="online-rejected-filter" class="form-select shadow-none fze main-font" style="width:180px;">
+                                                            <option value="">-- All Institutes --</option>
+                                                            @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                            @endforeach
+                                                            <option value="__no_institute__">-- No Institute --</option>
+                                                        </select>
+                                                        <input id="online-rejected-search" type="text" class="form-control shadow-none fze main-font" style="width:200px;" placeholder="Search name / app no">
+                                                    </div>
+                                                </div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#f8d7da;">
+                                                            <tr>
+                                                                <th class="fze">#</th>
+                                                                <th class="fze">App No</th>
+                                                                <th class="fze">Name</th>
+                                                                <th class="fze">Institute</th>
+                                                                <th class="fze">Course</th>
+                                                                <th class="fze">Session</th>
+                                                                <th class="fze">Reason</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="online-rejected-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <x-courses-add :department-view="$allDepartments" :course-view="$courseView" />
                                     <x-department-add :department-view="$allDepartments" />
                                     <x-add-eligibility />
@@ -1832,14 +1936,156 @@
                                     <x-add-syllabus :department-view="$visibleDepartments" />
                                     <x-datesheet :department-view="$allDepartments" />
                                     <x-exam-held :department-view="$allDepartments" />
+
+                                    {{-- University Courses View --}}
+                                    <div class="academics-university-courses-view-data" style="display:none;">
+                                        <div class="container-fluid py-3">
+                                            <div class="card border-0 shadow-sm mb-3" style="background-color:#ffcbc8;">
+                                                <div class="card-body">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-book me-2"></i>university courses</h5>
+                                                    <small class="text-muted fze">View and manage university courses imported from SQL</small>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font font-500">filter by code</label>
+                                                    <select class="form-select shadow-none fze main-font" id="uni-course-code-filter">
+                                                        <option value="">-- All --</option>
+                                                        <option value="UG">UG</option>
+                                                        <option value="PG">PG</option>
+                                                        <option value="AD">AD</option>
+                                                        <option value="DIPLOMA">DIPLOMA</option>
+                                                        <option value="CERTIFICATE">CERTIFICATE</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font font-500">filter by department</label>
+                                                    <select class="form-select shadow-none fze main-font" id="uni-course-dept-filter">
+                                                        <option value="">-- All (Unassigned) --</option>
+                                                        @forelse($allDepartments as $dept)
+                                                        <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+                                                        @empty
+                                                        @endforelse
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4 d-flex align-items-end">
+                                                    <button class="btn web-btn-2 fze main-font" onclick="loadUniversityCourses()"><i class="bi bi-search me-1"></i> Search</button>
+                                                </div>
+                                            </div>
+                                            <div class="card border-0 shadow-sm">
+                                                <div class="card-body">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped fze">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th>Sr. No</th>
+                                                                    <th>Code</th>
+                                                                    <th>Course Name</th>
+                                                                    <th>Duration</th>
+                                                                    <th>Eligibility</th>
+                                                                    <th>Certification Body</th>
+                                                                    <th>Student Fees</th>
+                                                                    <th>New Center Fees</th>
+                                                                    <th>Old Center Fees</th>
+                                                                    <th>Admission Fees</th>
+                                                                    <th>Department</th>
+                                                                    <th>Actions</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="uni-courses-body">
+                                                                <tr><td colspan="12" class="text-center text-muted fze">Click Search to load courses.</td></tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between align-items-center mt-3" id="uni-courses-pagination"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- University Course Edit Modal --}}
+                                    <div class="modal fade" id="uniCourseEditModal" tabindex="-1">
+                                        <div class="modal-dialog modal-lg">
+                                            <div class="modal-content">
+                                                <div class="modal-header" style="background-color:#ffcbc8;">
+                                                    <h5 class="modal-title main-font fw-bold fze"><i class="bi bi-pencil-square me-2"></i>Edit University Course</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <form id="uni-course-edit-form">
+                                                        @csrf
+                                                        <input type="hidden" id="uce-id" name="id">
+                                                        <div class="row">
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Code</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="uce-code" name="code" readonly>
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Course Name</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="uce-course" name="course" readonly>
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Duration</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="uce-duration" name="duration" readonly>
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Certification Body</label>
+                                                                <input type="text" class="form-control shadow-none fze main-font" id="uce-cert-body" name="certification_body" readonly>
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Student Fees</label>
+                                                                <input type="number" class="form-control shadow-none fze main-font" id="uce-student-fees" name="student_fees">
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Center New Student Fees</label>
+                                                                <input type="number" class="form-control shadow-none fze main-font" id="uce-new-fees" name="center_new_student_fees">
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Center Old Student Fees</label>
+                                                                <input type="number" class="form-control shadow-none fze main-font" id="uce-old-fees" name="center_old_student_fees">
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Admission Fees</label>
+                                                                <input type="number" class="form-control shadow-none fze main-font" id="uce-admission-fees" name="admission_fees">
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Department</label>
+                                                                <select class="form-select shadow-none fze main-font" id="uce-department" name="department">
+                                                                    <option value="">-- No Department --</option>
+                                                                    @forelse($allDepartments as $dept)
+                                                                    <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
+                                                                    @empty
+                                                                    @endforelse
+                                                                </select>
+                                                            </div>
+                                                            <div class="col-md-6 mb-3">
+                                                                <label class="form-label fze main-font">Eligibility</label>
+                                                                <select class="form-select shadow-none fze main-font" id="uce-eligibility" name="eligibility">
+                                                                    <option value="">-- No Eligibility --</option>
+                                                                    @forelse($allEligibilities as $elig)
+                                                                    <option value="{{ $elig->name }}">{{ $elig->name }}</option>
+                                                                    @empty
+                                                                    @endforelse
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <div id="uni-course-edit-result"></div>
+                                                    </form>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
+                                                    <button type="button" class="btn btn-success fze" onclick="saveUniversityCourse()"><i class="bi bi-save me-1"></i> Save Changes</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <x-institute-add :institute-view="$institutesdata" :affiliation-entities-by-field="$affiliationEntitiesByField" />
                                     <x-institute-view-table :institute-view="$institutesdata" />
                                     <x-institute-edit-modal :affiliation-entities-by-field="$affiliationEntitiesByField" />
                                     <x-view-course :department-view="$allDepartments" />
                                     <x-view-syllabus :view-syllabuses="$allSyllabuses" :departments="$allDepartments" />
-                                    <x-marksentry-certificategenerate :admin-students="$adminStudents" />
                                     <x-old-marksentry-certificategenerate :newold-students="$adminOldMarksEntryStudents" />
-                                    <x-admin-all-download :admin-students="$adminStudents" />
                                     <x-wallet-overview />
                                     <x-admin-renewal-management />
                                     <div class="admin-renewal-certificates-view-data">
@@ -2017,7 +2263,6 @@
                                     </div>
 
                                     <x-admin-institute-marksentry :institute-students="$institutestudents" />
-                                    <x-institute-all-download :institute-students="$institutestudents" />
                                     {{-- Students Multiple Courses --}}
                                     <div class="students-multiple-courses-view h-100">
                                         <div class="card border-0 bg-light shadow w-100">
@@ -2330,10 +2575,6 @@
                                         </div>
                                     </div>
 
-                                    <x-old-student-admission-view :new-oldstudents="$instituteOldStudents" />
-                                    <x-nav-institute-old-student-date-entry :new-oldstudents="$instituteOldStudents" />
-                                    <x-nav-institute-old-student-all-download :new-oldstudents="$instituteOldStudents" />
-
                                     {{-- Center Fee: Add --}}
                                     <div class="nav-institute-center-fee-add-view">
                                         <div class="container-fluid">
@@ -2537,6 +2778,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Submitted At</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Exam Held</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>
                                                     </thead>
@@ -3027,7 +3269,7 @@
         // ── Department Visibility → Show/Hide Institute (Admin Form) ──
         var adminDepartmentVisibility = {
             @foreach($allDepartments as $dept)
-                "{{ $dept->academic_department_name }}": {{ $dept->is_visible ? 'true' : 'false' }},
+                "{!! $dept->academic_department_name !!}": {{ $dept->is_visible ? 'true' : 'false' }},
             @endforeach
         };
 

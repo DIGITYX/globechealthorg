@@ -15,6 +15,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-career-path-content"><i class="bi bi-signpost-2 me-2"></i>career path</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-aha-edge-content"><i class="bi bi-stars me-2"></i>aha edge</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-landing-statistics"><i class="bi bi-bar-chart me-2"></i>landing statistics</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-bank-details-content"><i class="bi bi-bank me-2"></i>bank details</li>
         </ul>
     </div>
 
@@ -36,6 +37,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-occupied"><i class="bi bi-people me-2"></i>occupied</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-datesheet"><i class="bi bi-calendar2-week me-2"></i>datesheet</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-exam-held"><i class="bi bi-calendar-check me-2"></i>exam held</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-university-courses"><i class="bi bi-book me-2"></i>university courses</li>
         </ul>
     </div>
 
@@ -69,14 +71,10 @@
 
     <div id="students-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-add-sign">add sign</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application">admin student apply</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-id-card">admin student view</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-marksentry">admin marks entry</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-admin-all-download">admin all download</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application-from-website">online student view</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application-marks-entry">online marks/date entry</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application-all-download">online all download</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-pending"><i class="bi bi-hourglass-split me-2"></i>admission pending</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-approved"><i class="bi bi-check-circle me-2"></i>admission approved</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-admission-rejected"><i class="bi bi-x-circle me-2"></i>admission rejected</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-add-sign"><i class="bi bi-pen me-2"></i>add sign</li>
         </ul>
     </div>
 
@@ -113,14 +111,11 @@
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-add"><i class="bi bi-building-add me-2"></i>add institute</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-view"><i class="bi bi-building me-2"></i>view institute</li>
+                        <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-application"><i class="bi bi-person-plus me-2"></i>admin student apply</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-admission-pending"><i class="bi bi-hourglass-split me-2"></i>admission pending</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-admission-approved"><i class="bi bi-check-circle me-2"></i>admission approved</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-admission-rejected"><i class="bi bi-x-circle me-2"></i>admission rejected</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-marksentry"><i class="bi bi-file-invoice me-2"></i>marksheet entry</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-all-download">new student all download</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-old-student">old student admission</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-old-student-date-entry">old student date entry</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-old-student-all-download">old student all download</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-center-fee-add"><i class="bi bi-currency-rupee me-2"></i>add center fee</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-center-fee-view"><i class="bi bi-table me-2"></i>view center fee</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-institute-affiliation"><i class="bi bi-patch-check me-2"></i>affiliation details</li>

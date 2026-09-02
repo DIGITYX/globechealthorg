@@ -147,6 +147,50 @@
                                 <td class="text-capitalize main-font fze">{{ $data->online_applicant_state }}</td>
                             </tr>
                             <tr>
+                                <td class="text-capitalize main-font fze">payment mode</td>
+                                <td class="text-capitalize main-font fze">
+                                    @if($data->payment_mode)
+                                        @if($data->payment_mode === 'qr')
+                                            <span class="badge bg-info">QR Code / UPI</span>
+                                        @else
+                                            <span class="badge bg-primary">NEFT / RTGS / Bank Transfer</span>
+                                        @endif
+                                    @else
+                                        <span class="badge bg-secondary">Not Submitted</span>
+                                    @endif
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">transaction id</td>
+                                <td class="text-capitalize main-font fze">{{ $data->payment_transaction_id ?? 'N/A' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">payment screenshot</td>
+                                <td class="text-capitalize main-font fze">
+                                    @if($data->payment_document)
+                                        <a href="{{ asset('storage/' . $data->payment_document) }}" target="_blank" class="btn btn-primary rounded-0 px-3 py-1 text-capitalize shadow-none border-0 fze">
+                                            <i class="bi bi-file-earmark-image me-1"></i>View Receipt
+                                        </a>
+                                    @else
+                                        <span class="text-muted fze">No document uploaded</span>
+                                    @endif
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-capitalize main-font fze">payment status</td>
+                                <td class="text-capitalize main-font fze">
+                                    @if($data->payment_status === 'submitted')
+                                        <span class="badge bg-warning text-dark">Pending Approval</span>
+                                    @elseif($data->payment_status === 'approved')
+                                        <span class="badge bg-success">Approved</span>
+                                    @elseif($data->payment_status === 'rejected')
+                                        <span class="badge bg-danger">Rejected</span>
+                                    @else
+                                        <span class="badge bg-secondary">Not Submitted</span>
+                                    @endif
+                                </td>
+                            </tr>
+                            <tr>
                                 <td class="text-capitalize main-font fze">last qualification</td>
                                 <td class="text-capitalize main-font fze">
                                     {{ $data->academicDetails?->last_qualification ?? 'N/A' }}

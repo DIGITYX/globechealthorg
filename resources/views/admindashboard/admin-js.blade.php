@@ -525,16 +525,16 @@
                 view: '.landing-statistics-view-data'
             },
             {
+                nav: '.nav-bank-details-content',
+                view: '.bank-details-view-data'
+            },
+            {
                 nav: '.nav-online-application',
                 view: '.online-application-view-data'
             },
             {
-                nav: '.nav-id-card',
-                view: '.id-card-view-data'
-            },
-            {
-                nav: '.nav-online-application-from-website',
-                view: '.online-application-from-website-view'
+                nav: '.nav-online-admission-pending',
+                view: '.nav-online-admission-pending-view'
             },
             {
                 nav: '.nav-academics-add-course',
@@ -591,6 +591,10 @@
             {
                 nav: '.nav-academics-exam-held',
                 view: '.academics-examheld-view-data'
+            },
+            {
+                nav: '.nav-academics-university-courses',
+                view: '.academics-university-courses-view-data'
             },
             {
                 nav: '.nav-academics-old-add-department',
@@ -665,14 +669,6 @@
                 view: '.academics-22-26-center-fee-view-view'
             },
             {
-                nav: '.nav-admin-marksentry',
-                view: '.nav-admin-marksentry-view'
-            },
-            {
-                nav: '.nav-admin-all-download',
-                view: '.nav-admin-all-download-view'
-            },
-            {
                 nav: '.nav-wallet-overview',
                 view: '.wallet-overview-view-data'
             },
@@ -697,12 +693,12 @@
                 view: '.nav-add-sign-view'
             },
             {
-                nav: '.nav-online-application-marks-entry',
-                view: '.nav-online-application-marks-entry-view'
+                nav: '.nav-online-admission-approved',
+                view: '.nav-online-admission-approved-view'
             },
             {
-                nav: '.nav-online-application-all-download',
-                view: '.nav-online-application-all-download-view'
+                nav: '.nav-online-admission-rejected',
+                view: '.nav-online-admission-rejected-view'
             },
             {
                 nav: '.nav-old-students',
@@ -739,22 +735,6 @@
             {
                 nav: '.nav-institute-marksentry',
                 view: '.nav-institute-marksentry-view'
-            },
-            {
-                nav: '.nav-institute-all-download',
-                view: '.nav-institute-all-download-view'
-            },
-            {
-                nav: '.nav-institute-old-student',
-                view: '.nav-institute-old-student-view'
-            },
-            {
-                nav: '.nav-institute-old-student-date-entry',
-                view: '.nav-institute-old-student-date-entry-view'
-            },
-            {
-                nav: '.nav-institute-old-student-all-download',
-                view: '.nav-institute-old-student-all-download-view'
             },
             {
                 nav: '.nav-passout-apply',
@@ -3501,6 +3481,36 @@
             $(this).removeClass('bg-transparent').addClass('student-application-list');
         });
 
+        // Reset both forms and show personal details when clicking personal details tab
+        $(document).on('click', '.online-application-view-data .list-group .personal-details-li', function() {
+            $('#personal-details-form-show')[0].reset();
+            $('#personal-details-form-show .personal-details-form-show-result').html('');
+            $('#academic-basic-details-form-view')[0].reset();
+            $('#academic-basic-details-form-view .academic-basic-details-form-view-result').html('');
+            $('#academic-basic-details-form-view').show();
+            $('#academic-admission-result').remove();
+            $('.online-application-view-data .col-md-9 .personal-details-form').show();
+            $('.online-application-view-data .col-md-9 .academic-details-form').hide();
+            $('.online-application-view-data .list-group .personal-details-li').siblings().removeClass('student-application-list').addClass('bg-transparent');
+            $('.online-application-view-data .list-group .personal-details-li').removeClass('bg-transparent').addClass('student-application-list');
+        });
+
+        // Reset forms and show personal details when clicking admission form nav
+        $(document).on('click', '.nav-online-application', function() {
+            setTimeout(function() {
+                $('#personal-details-form-show')[0].reset();
+                $('#personal-details-form-show .personal-details-form-show-result').html('');
+                $('#academic-basic-details-form-view')[0].reset();
+                $('#academic-basic-details-form-view .academic-basic-details-form-view-result').html('');
+                $('#academic-basic-details-form-view').show();
+                $('#academic-admission-result').remove();
+                $('.online-application-view-data .col-md-9 .personal-details-form').siblings().hide();
+                $('.online-application-view-data .col-md-9 .personal-details-form').show();
+                $('.online-application-view-data .list-group .personal-details-li').siblings().removeClass('student-application-list').addClass('bg-transparent');
+                $('.online-application-view-data .list-group .personal-details-li').removeClass('bg-transparent').addClass('student-application-list');
+            }, 100);
+        });
+
         $('.online-application-view-data .col-md-9 .personal-details-form').siblings().hide();
 
         function studentapplicationBody(StudentListLi, StudentListViewForm) {
@@ -3512,7 +3522,6 @@
 
         studentapplicationBody('.online-application-view-data .list-group .personal-details-li', '.online-application-view-data .personal-details-form');
         studentapplicationBody('.online-application-view-data .list-group .academic-details-li', '.online-application-view-data .academic-details-form');
-        studentapplicationBody('.online-application-view-data .list-group .payment-details-li', '.online-application-view-data .payment-details-form');
 
         $(document).find('.class-tenthdetails-form, .class-twelvethdetails-form, .professional-course-form').hide();
         // Old-student / 22-26 admission academic sections use toggle buttons
@@ -3559,22 +3568,7 @@
             }
         }
 
-        $('.online-application-view-data .payment-details-form .applicant-payment-mode').hide();
-        $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
-        $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').hide();
-        $(document).on('click', '.applicant-payment-done', function() {
-            $('.online-application-view-data .payment-details-form .applicant-payment-mode').slideToggle();
-            $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
-            $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').hide();
-        });
-        $(document).on('click', '.applicant-payment-mode-online-form', function() {
-            $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').hide();
-            $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').slideToggle();
-        });
-        $(document).on('click', '.applicant-payment-mode-offline-form', function() {
-            $('.online-application-view-data .payment-details-form .applicant-payment-mode-online').hide();
-            $('.online-application-view-data .payment-details-form .applicant-payment-mode-offline').slideToggle();
-        });
+
         $(document).on('submit', '#academic-pg-details-form-view', function(e) {
             e.preventDefault();
             let PgCollegeorInstitution = $('#academic-pg-details-form-view #applicant-class-professionalinstitution').val();
@@ -3710,6 +3704,45 @@
                 showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
                 return;
             }
+            // Name fields: allow only letters, spaces, dots, hyphens and apostrophes
+            var nameRegex = /^[A-Za-z.'\s-]+$/;
+            var nameFields = [
+                { id: '#personal-details-form-show #applicant-first-name', label: 'Student Name' },
+                { id: '#personal-details-form-show #applicant-father-name', label: "Father's Name" },
+                { id: '#personal-details-form-show #applicant-mother-name', label: "Mother's Name" }
+            ];
+            for (var i = 0; i < nameFields.length; i++) {
+                var val = $(nameFields[i].id).val().trim();
+                if (val && !nameRegex.test(val)) {
+                    $('#personal-details-form-show .personal-details-form-show-result').html(
+                        '<div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">' +
+                        '<strong>' + nameFields[i].label + ' should contain only letters, spaces, dots, hyphens and apostrophes!</strong>' +
+                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>'
+                    );
+                    showLiveToast('danger', 'Error', nameFields[i].label + ' should contain only letters, spaces, dots, hyphens and apostrophes!');
+                    return;
+                }
+            }
+            // Age validation: must be 16 or older
+            if (applicantDob) {
+                var dob = new Date(applicantDob);
+                var today = new Date();
+                var age = today.getFullYear() - dob.getFullYear();
+                var monthDiff = today.getMonth() - dob.getMonth();
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+                    age--;
+                }
+                if (age < 16) {
+                    $('#personal-details-form-show .personal-details-form-show-result').html(`
+                            <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
+                                <strong>Student must be at least 16 years old!</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        `);
+                    showLiveToast('danger', 'Error', 'Student must be at least 16 years old!');
+                    return;
+                }
+            }
 
             $.ajax({
                 type: 'POST',
@@ -3732,10 +3765,13 @@
                         `);
                         showLiveToast('success', 'Success', response.message);
                         $(document).find('#student-enrollment-no, #student-enrollment-no-two, #student-enrollment-no-three, #student-enrollment-no-four').val(response.enrollment_no || response.application_no);
-                        $('.online-application-view-data .col-md-9 .academic-details-form').siblings().hide();
-                        $('.online-application-view-data .col-md-9 .academic-details-form').show();
-                        $('.online-application-view-data .list-group .academic-details-li').siblings().removeClass('student-application-list').addClass('bg-transparent');
-                        $('.online-application-view-data .list-group .academic-details-li').removeClass('bg-transparent').addClass('student-application-list');
+                        // Switch to academic details tab after personal details saved
+                        setTimeout(function() {
+                            $('.online-application-view-data .col-md-9 .personal-details-form').hide();
+                            $('.online-application-view-data .col-md-9 .academic-details-form').show();
+                            $('.online-application-view-data .list-group .academic-details-li').siblings().removeClass('student-application-list').addClass('bg-transparent');
+                            $('.online-application-view-data .list-group .academic-details-li').removeClass('bg-transparent').addClass('student-application-list');
+                        }, 500);
                     }
 
                     setTimeout(() => {
@@ -3813,22 +3849,35 @@
 
             if (!validateAdminAcademicEligibility(adminLastQualification, adminCourseEligibility)) {
                 return;
-            }
+            }            // Determine if 12th is required based on course eligibility level
+            var courseLevel = (typeof eligibilityLevels !== 'undefined' && eligibilityLevels[adminCourseEligibility]) ? eligibilityLevels[adminCourseEligibility] : 0;
+            var studentLevel = (typeof eligibilityLevels !== 'undefined' && eligibilityLevels[adminLastQualification]) ? eligibilityLevels[adminLastQualification] : 0;
+            var requireTwelfth = (studentLevel === 2 || studentLevel === 3 || studentLevel === 5);
 
-            if (applicantClassTenschoolorinstitution == "" || applicantClassTenBoardCouncil == "" || applicantClassTenFullMarks == "" || applicantClassTenMarksObtained == "" || !applicantClasstenSupportedDocument || applicantClassTwSchoolorInstitution == "" || applicantClasstwBoardorCouncil == "" || applicantTwFullmarks == "" || applicantTwMarksObtained == "" || !applicantTwSupporteddocument) {
+            // Validate 10th fields (always required)
+            if (applicantClassTenschoolorinstitution == "" || applicantClassTenBoardCouncil == "" || applicantClassTenFullMarks == "" || applicantClassTenMarksObtained == "" || !applicantClasstenSupportedDocument) {
                 $('#academic-basic-details-form-view .academic-basic-details-form-view-result').html(`
 
                         <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
-                            <strong>All fields are required!</strong>
+                            <strong>All 10th class fields are required!</strong>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
 
                     `);
                 return;
+            }
 
-                setTimeout(() => {
-                    $('#academic-basic-details-form-view .btn-close').click();
-                }, 2000);
+            // Validate 12th fields only if required by eligibility level
+            if (requireTwelfth && (applicantClassTwSchoolorInstitution == "" || applicantClasstwBoardorCouncil == "" || applicantTwFullmarks == "" || applicantTwMarksObtained == "" || !applicantTwSupporteddocument)) {
+                $('#academic-basic-details-form-view .academic-basic-details-form-view-result').html(`
+
+                        <div class="alert alert-danger alert-dismissible fze text-center fade show" role="alert">
+                            <strong>All 12th class fields are required!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+
+                    `);
+                return;
             }
 
             $.post({
@@ -3838,18 +3887,36 @@
                 contentType: false,
                 success: function(response) {
                     if (response.status == 'success') {
+                        var successMsg = response.message || '';
+                        if (response.approved && response.enrollment_no) {
+                            successMsg += '<br><strong>Enrollment No: ' + response.enrollment_no + '</strong>';
+                        } else if (response.application_no) {
+                            successMsg += '<br><strong>Application No: ' + response.application_no + '</strong>';
+                        }
+                        if (response.wallet_warning) {
+                            successMsg += '<br><small class="text-warning"><i class="bi bi-exclamation-triangle me-1"></i>' + response.wallet_warning + '</small>';
+                        }
+                        var alertClass = response.approved ? 'alert-success' : 'alert-info';
                         $('#academic-basic-details-form-view').find('.academic-basic-details-form-view-result').html(`
 
-                            <div class="alert alert-success alert-dismissible fade show text-center fze" role="alert">
-                                <strong><i class="bi bi-emoji-smile me-3"></i>${response.message}</strong>
+                            <div class="alert ${alertClass} alert-dismissible fade show text-center fze" role="alert">
+                                <strong><i class="bi bi-emoji-smile me-3"></i>${successMsg}</strong>
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
 
                             `);
-                        $('.online-application-view-data .col-md-9 .payment-details-form').siblings().hide();
-                        $('.online-application-view-data .col-md-9 .payment-details-form').show();
-                        $('.online-application-view-data .list-group .payment-details-li').siblings().removeClass('student-application-list').addClass('bg-transparent');
-                        $('.online-application-view-data .list-group .payment-details-li').removeClass('bg-transparent').addClass('student-application-list');
+                        var toastMsg = response.approved ? 'Student approved! Enrollment: ' + response.enrollment_no : 'Student saved as pending.';
+                        showLiveToast(response.approved ? 'success' : 'info', 'Result', toastMsg);
+                        // Show result prominently and hide the academic form
+                        setTimeout(function() {
+                            $('#academic-basic-details-form-view').hide();
+                            $('#academic-admission-result').remove();
+                            var resultHtml = '<div id="academic-admission-result" class="text-center py-4">';
+                            resultHtml += '<div class="alert ' + alertClass + ' alert-dismissible fade show fze mx-auto" style="max-width:600px;">';
+                            resultHtml += '<strong><i class="bi bi-emoji-smile me-3"></i>' + successMsg + '</strong>';
+                            resultHtml += '</div></div>';
+                            $('.academic-details-form').append(resultHtml);
+                        }, 500);
                     }
 
                     setTimeout(() => {
@@ -4012,12 +4079,10 @@
                 success: function(response) {
                     if (response.status == 200) {
                         $(document).find('.result-online-application-from-website-view').html(`
-
                             <div class="alert alert-success fze alert-dismissible fade show" role="alert">
                                 <strong>${response.message}</strong>
                                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
-
                         `);
                         const toastEl = document.getElementById('liveToast');
                         if (toastEl) {
@@ -4028,7 +4093,6 @@
                         }
                     }
                 }
-
             });
         });
         $(this).on('click', '.reject-btn', function() {
@@ -4092,7 +4156,7 @@
                     html += '<tr>';
                     html += '<td class="fze">' + (i+1) + '</td>';
                     html += '<td class="fze">' + s.application_no + '</td>';
-                    html += '<td class="fze text-capitalize">' + s.applicant_first_name + ' ' + s.applicant_last_name + '</td>';
+                    html += '<td class="fze text-capitalize">' + s.applicant_first_name + ' ' + s.applicant_last_name + (s.is_online ? ' <span class="badge bg-info" style="font-size:0.6em;">online</span>' : '') + '</td>';
                     html += '<td class="fze text-capitalize">' + s.institute_name + '</td>';
                     html += '<td class="fze text-capitalize">' + s.applicant_course + '</td>';
                     html += '<td class="fze">' + (s.applicant_course_session || '-') + '</td>';
@@ -4134,7 +4198,7 @@
                     html += '<td class="fze">' + (i+1) + '</td>';
                     html += '<td class="fze">' + s.application_no + '</td>';
                     html += '<td class="fze">' + s.applicant_enrollment_no + '</td>';
-                    html += '<td class="fze text-capitalize">' + s.applicant_first_name + ' ' + s.applicant_last_name + '</td>';
+                    html += '<td class="fze text-capitalize">' + s.applicant_first_name + ' ' + s.applicant_last_name + (s.is_online ? ' <span class="badge bg-info" style="font-size:0.6em;">online</span>' : '') + '</td>';
                     html += '<td class="fze text-capitalize">' + s.institute_name + '</td>';
                     html += '<td class="fze text-capitalize">' + s.applicant_course + '</td>';
                     html += '<td class="fze">' + (s.applicant_course_session || '-') + '</td>';
@@ -4160,7 +4224,7 @@ html += '<button class="btn btn-sm btn-info fze view-inst-approved-btn" data-app
                     html += '<tr>';
                     html += '<td class="fze">' + (i+1) + '</td>';
                     html += '<td class="fze">' + s.application_no + '</td>';
-                    html += '<td class="fze text-capitalize">' + s.applicant_first_name + ' ' + s.applicant_last_name + '</td>';
+                    html += '<td class="fze text-capitalize">' + s.applicant_first_name + ' ' + s.applicant_last_name + (s.is_online ? ' <span class="badge bg-info" style="font-size:0.6em;">online</span>' : '') + '</td>';
                     html += '<td class="fze text-capitalize">' + s.institute_name + '</td>';
                     html += '<td class="fze text-capitalize">' + s.applicant_course + '</td>';
                     html += '<td class="fze">' + s.applicant_course_session + '</td>';
@@ -4204,7 +4268,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             });
         }
         $(document).ready(paginateOldTables);
-        $(document).on('click', '.nav-old-students, .nav-admin-old-marksentry, .nav-institute-old-student, .nav-institute-old-student-all-download, .nav-institute-old-student-date-entry, .nav-old-student-marksheet-pending, .nav-old-student-marksheet-approved, .nav-admin-226-marksentry, .nav-student-226-marksheet-pending, .nav-student-226-marksheet-approved', paginateOldTables);
+        $(document).on('click', '.nav-old-students, .nav-admin-old-marksentry, .nav-old-student-marksheet-pending, .nav-old-student-marksheet-approved, .nav-admin-226-marksentry, .nav-student-226-marksheet-pending, .nav-student-226-marksheet-approved', paginateOldTables);
 
         window.loadOldInstPending = function() {
             const institute = $('#old-inst-pending-filter').val();
@@ -7491,10 +7555,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             });
         });
 
-        initDataTableOnShow('.nav-admin-marksentry', '.admin-application-table');
         initDataTableOnShow('.nav-admin-old-marksentry', '.old-admin-application-table');
         initDataTableOnShow('.nav-admin-226-marksentry', '.old-admin-application-table');
-        initDataTableOnShow('.nav-admin-all-download', '.admin-download-table');
         initDataTableOnShow('.nav-institute-add', '.institute-table');
         initDataTableOnShow('.nav-institute-view', '.institute-view-table');
 
@@ -7611,11 +7673,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             window.open('/admin/institute/affiliation-certificate/' + id, '_blank');
         });
         initDataTableOnShow('.nav-old-students', '.old-application-student-table');
-        initDataTableOnShow('.nav-online-application-marks-entry', '.online-marks-entry-table');
-        initDataTableOnShow('.nav-online-application-all-download', '.online-all-download-table');
+
         initDataTableOnShow('.nav-institute-marksentry', '.admin-institute-marksentry-table');
-        initDataTableOnShow('.nav-institute-all-download', '.institute-all-download-table');
-        initDataTableOnShow('.nav-id-card', '.view-id-card-table');
 
         function showPassoutResult(message, type = 'success') {
             $(document).find('.passout-result-view').html(`
@@ -8213,25 +8272,38 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
         $(this).on('click', '.institute-approved-btn', function() {
             let id = $(this).data('id');
+            let btn = $(this);
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
             $.post({
                 url: "{{ route('approved-center-admission') }}",
                 data: { id: id, _token: '{{ csrf_token() }}' },
                 success: function(response) {
+                    btn.prop('disabled', false).html('<i class="bi bi-check-circle"></i> Approve');
                     if (response.status == 200) {
                         let html = `<div class="alert alert-success fze alert-dismissible fade show" role="alert">
                                 <strong>${response.message}</strong>
                                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>`;
-                        if (response.wallet_message) {
-                            html += `<div class="alert alert-warning fze alert-dismissible fade show mt-2" role="alert">
-                                    <strong><i class="bi bi-exclamation-triangle me-2"></i>${response.wallet_message}</strong>
-                                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
-                                </div>`;
-                        }
                         $(document).find('.result-centre-admission-table').html(html);
                         loadAdminInstPending();
                         loadAdminInstApproved();
                     }
+                },
+                error: function(xhr) {
+                    btn.prop('disabled', false).html('<i class="bi bi-check-circle"></i> Approve');
+                    let msg = 'Something went wrong.';
+                    if (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.status === 'insufficient_wallet') {
+                        msg = xhr.responseJSON.message;
+                    } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                        msg = xhr.responseJSON.message;
+                    }
+                    $(document).find('.result-centre-admission-table').html(
+                        '<div class="alert alert-danger fze alert-dismissible fade show" role="alert">'
+                        + '<strong><i class="bi bi-exclamation-triangle me-2"></i>' + msg + '</strong>'
+                        + '<button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>'
+                        + '</div>'
+                    );
+                    showLiveToast('danger', 'Approval Blocked', msg);
                 }
             });
         });
@@ -9913,6 +9985,9 @@ function dsFormatDisplay(dateStr) {
             if (selectedLevel < requiredLevel) {
                 errorContainer.text('Your selected qualification does not meet the minimum eligibility for the chosen course. Please choose a higher qualification or change the course.');
                 errorContainer.show();
+                // Hide all academic fields when eligibility doesn't match
+                const scope = '.online-application-view-data';
+                $(scope + ' .class-tenthdetails-form, ' + scope + ' .class-twelvethdetails-form, ' + scope + ' .professional-course-form, ' + scope + ' .master-course-form').hide().find('input').prop('required', false);
                 return false;
             }
 
@@ -10139,6 +10214,24 @@ function dsFormatDisplay(dateStr) {
         populateBatchMonths('#applicant-course', '#applicant-session', '#applicant-months');
         checkSeatBeforeAdmission('#applicant-course', '#applicant-session', '#applicant-months');
         populateBatchMonths('#occupied-course', '#occupied-session', '#occupied-month');
+
+        // Year dropdown: populate from session (same as institute panel)
+        $(document).on('change', '#applicant-session', function() {
+            var sessionVal = $(this).val();
+            if (sessionVal) {
+                var parts = sessionVal.split('-');
+                if (parts.length === 2 && parts[0] && parts[1]) {
+                    var year1 = instExpandSessionYear(parts[0], parts[0]);
+                    var year2 = instExpandSessionYear(parts[1], year1);
+                    var opts = '<option value="">Choose Year</option>';
+                    opts += '<option value="' + year1 + '">' + year1 + '</option>';
+                    opts += '<option value="' + year2 + '">' + year2 + '</option>';
+                    $('#applicant-year').html(opts);
+                }
+            } else {
+                $('#applicant-year').html('<option value="">Choose Year</option>');
+            }
+        });
 
         $('#academics-batch-form').on('submit', function(e) {
             e.preventDefault();
@@ -11472,7 +11565,7 @@ function dsFormatDisplay(dateStr) {
         const institute = $('#marksheet-pending-institute-filter').val();
         const search = $('#marksheet-pending-search-input').val();
 
-        showMarksheetTableLoading('#marksheet-pending-tbody', '#marksheet-pending-empty', 8);
+        showMarksheetTableLoading('#marksheet-pending-tbody', '#marksheet-pending-empty', 9);
 
         $.ajax({
             url: '{{ route("admin-marksheet-pending") }}',
@@ -11492,6 +11585,7 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="fze">' + sem.institute_name + '</td>';
                         html += '<td class="fze">' + sem.applicant_course + '</td>';
                         html += '<td class="fze">' + subAt + '</td>';
+                        html += '<td class="fze">' + (sem.exam_held_date || '-') + '</td>';
                         html += '<td class="text-center">';
                         html += '<a href="{{ url("admin/institute-marksheet/semester/view") }}/' + sem.semester_id + '" target="_blank" class="btn btn-sm btn-info fze me-1" title="View Semester Marksheet"><i class="bi bi-eye"></i></a>';
                         html += '<button class="btn btn-sm btn-success fze me-1 approve-sem-btn" data-semester-id="' + sem.semester_id + '" title="Approve Semester"><i class="bi bi-check-circle"></i></button>';
@@ -11508,7 +11602,7 @@ function dsFormatDisplay(dateStr) {
                 }
             },
             error: function() {
-                $('#marksheet-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load pending marksheets.</td></tr>');
+                $('#marksheet-pending-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load pending marksheets.</td></tr>');
                 $('#marksheet-pending-empty').hide();
             }
         });
@@ -11914,6 +12008,286 @@ function dsFormatDisplay(dateStr) {
         window.loadOldInstRejected();
     });
 
+    // ═══════════════════════════════════════════════════════════════
+    // ONLINE STUDENT ADMISSION (Pending / Approved / Rejected)
+    // ═══════════════════════════════════════════════════════════════
+    window.loadOnlinePending = function() {
+        var institute = $('#online-pending-filter').val();
+        var search = $('#online-pending-search').val();
+        $.get('{{ route("fetch-online-student-admissions") }}', {
+            institute: institute, search: search, status: 'pending', _t: Date.now()
+        }, function(data) {
+            if (!data.length) {
+                $('#online-pending-tbody').html('<tr><td colspan="7" class="text-center fze text-muted py-3">No pending applications.</td></tr>');
+                return;
+            }
+            var html = '';
+            data.forEach(function(s, i) {
+                html += '<tr>';
+                html += '<td class="fze">' + (i+1) + '</td>';
+                html += '<td class="fze">' + s.application_no + '</td>';
+                html += '<td class="fze text-capitalize">' + s.name + '</td>';
+                html += '<td class="fze text-capitalize">' + (s.institute_name || '<span class="badge bg-secondary">No Institute</span>') + '</td>';
+                html += '<td class="fze text-capitalize">' + (s.course || '') + '</td>';
+                html += '<td class="fze">' + (s.session || '-') + '</td>';
+                html += '<td class="text-center">';
+                html += '<button class="btn btn-sm btn-info fze me-1 online-view-btn" data-id="' + s.application_no + '" data-name="' + (s.name || '') + '" data-father="' + (s.father_name || '') + '" data-mother="' + (s.mother_name || '') + '" data-mobile="' + (s.mobile_no || '') + '" data-email="' + (s.email_id || '') + '" data-aadhaar="' + (s.aadhaar || '') + '" data-dob="' + (s.dob || '') + '" data-gender="' + (s.gender || '') + '" data-caste="' + (s.caste || '') + '" data-religion="' + (s.religion || '') + '" data-blood="' + (s.bg || '') + '" data-physical="' + (s.physical_status || '') + '" data-department="' + (s.department || '') + '" data-course="' + (s.course || '') + '" data-session="' + (s.session || '') + '" data-batch="' + (s.batch || '') + '" data-year="' + (s.year || '') + '" data-institute="' + (s.institute_name || '') + '" data-address="' + (s.district || '') + ', ' + (s.city || '') + ', ' + (s.state || '') + ' - ' + (s.zip || '') + '" data-profile="' + (s.profile || '') + '" data-aadhaar-doc="' + (s.aadhaar_doc || '') + '" data-signature="' + (s.signature || '') + '" data-payment-status="' + (s.payment_status || '') + '" data-payment-mode="' + (s.payment_mode || '') + '" data-payment-txid="' + (s.payment_transaction_id || '') + '" data-payment-doc="' + (s.payment_document || '') + '" title="View Details"><i class="bi bi-eye"></i></button>';
+                html += '<button class="btn btn-sm btn-success fze me-1 online-approved-btn" data-id="' + s.application_no + '"><i class="fa-solid fa-check"></i> Approve</button>';
+                html += '<button class="btn btn-sm btn-warning fze me-1 online-reject-btn" data-id="' + s.application_no + '" data-bs-toggle="modal" data-bs-target="#reject-online-studentmodal"><i class="fa-solid fa-xmark"></i> Reject</button>';
+                html += '<button class="btn btn-sm btn-danger fze online-delete-btn" data-id="' + s.application_no + '"><i class="fa-solid fa-trash"></i></button>';
+                html += '</td></tr>';
+            });
+            $('#online-pending-tbody').html(html);
+        }).fail(function() {
+            $('#online-pending-tbody').html('<tr><td colspan="7" class="text-center text-danger fze">Failed to load.</td></tr>');
+        });
+    };
+
+    window.loadOnlineApproved = function() {
+        var institute = $('#online-approved-filter').val();
+        var search = $('#online-approved-search').val();
+        $.get('{{ route("fetch-online-student-admissions") }}', {
+            institute: institute, search: search, status: 'approved', _t: Date.now()
+        }, function(data) {
+            if (!data.length) {
+                $('#online-approved-tbody').html('<tr><td colspan="8" class="text-center fze text-muted py-3">No approved applications.</td></tr>');
+                return;
+            }
+            var html = '';
+            data.forEach(function(s, i) {
+                var photoSrc = s.profile ? '/storage/' + s.profile : '';
+                html += '<tr>';
+                html += '<td class="fze">' + (i+1) + '</td>';
+                html += '<td class="fze">' + s.application_no + '</td>';
+                html += '<td class="fze">';
+                if (s.enrollment_no) {
+                    html += s.enrollment_no;
+                } else {
+                    html += '<div class="input-group input-group-sm"><input type="text" class="form-control shadow-none fze online-enrollment-input" data-id="' + s.application_no + '" placeholder="Enter enrollment"><button class="btn btn-sm btn-success border-0 online-save-enrollment" data-id="' + s.application_no + '"><i class="bi bi-check"></i></button></div>';
+                }
+                html += '</td>';
+                html += '<td class="fze text-capitalize">' + s.name + '</td>';
+                html += '<td class="fze text-capitalize">' + (s.institute_name || '<span class="badge bg-secondary">No Institute</span>') + '</td>';
+                html += '<td class="fze text-capitalize">' + (s.course || '') + '</td>';
+                html += '<td class="fze">' + (s.session || '-') + '</td>';
+                html += '<td class="text-center">';
+                html += '<button class="btn btn-sm btn-info fze me-1 online-view-btn" data-id="' + s.application_no + '" data-name="' + (s.name || '') + '" data-father="' + (s.father_name || '') + '" data-mother="' + (s.mother_name || '') + '" data-mobile="' + (s.mobile_no || '') + '" data-email="' + (s.email_id || '') + '" data-aadhaar="' + (s.aadhaar || '') + '" data-dob="' + (s.dob || '') + '" data-gender="' + (s.gender || '') + '" data-caste="' + (s.caste || '') + '" data-religion="' + (s.religion || '') + '" data-blood="' + (s.bg || '') + '" data-physical="' + (s.physical_status || '') + '" data-department="' + (s.department || '') + '" data-course="' + (s.course || '') + '" data-session="' + (s.session || '') + '" data-batch="' + (s.batch || '') + '" data-year="' + (s.year || '') + '" data-institute="' + (s.institute_name || '') + '" data-address="' + (s.district || '') + ', ' + (s.city || '') + ', ' + (s.state || '') + ' - ' + (s.zip || '') + '" data-profile="' + (s.profile || '') + '" data-aadhaar-doc="' + (s.aadhaar_doc || '') + '" data-signature="' + (s.signature || '') + '" data-payment-status="' + (s.payment_status || '') + '" data-payment-mode="' + (s.payment_mode || '') + '" data-payment-txid="' + (s.payment_transaction_id || '') + '" data-payment-doc="' + (s.payment_document || '') + '" title="View Details"><i class="bi bi-eye"></i></button>';
+                if (s.enrollment_no) {
+                    html += '<a href="/admin/id-card/' + s.enrollment_no + '" target="_blank" class="btn btn-sm btn-outline-primary fze me-1" title="ID Card"><i class="bi bi-person-vcard"></i></a>';
+                }
+                html += '<a href="javascript:void(0)" data-id="' + s.application_no + '" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Delete" class="btn btn-sm btn-outline-danger fze online-delete-btn"><i class="fa-solid fa-trash"></i></a>';
+                html += '</td></tr>';
+            });
+            $('#online-approved-tbody').html(html);
+        }).fail(function() {
+            $('#online-approved-tbody').html('<tr><td colspan="8" class="text-center text-danger fze">Failed to load.</td></tr>');
+        });
+    };
+
+    window.loadOnlineRejected = function() {
+        var institute = $('#online-rejected-filter').val();
+        var search = $('#online-rejected-search').val();
+        $.get('{{ route("fetch-online-student-admissions") }}', {
+            institute: institute, search: search, status: 'rejected', _t: Date.now()
+        }, function(data) {
+            if (!data.length) {
+                $('#online-rejected-tbody').html('<tr><td colspan="7" class="text-center fze text-muted py-3">No rejected applications.</td></tr>');
+                return;
+            }
+            var html = '';
+            data.forEach(function(s, i) {
+                html += '<tr>';
+                html += '<td class="fze">' + (i+1) + '</td>';
+                html += '<td class="fze">' + s.application_no + '</td>';
+                html += '<td class="fze text-capitalize">' + s.name + '</td>';
+                html += '<td class="fze text-capitalize">' + (s.institute_name || '<span class="badge bg-secondary">No Institute</span>') + '</td>';
+                html += '<td class="fze text-capitalize">' + (s.course || '') + '</td>';
+                html += '<td class="fze">' + (s.session || '-') + '</td>';
+                html += '<td class="fze">' + (s.rejected_reason || '-') + '</td>';
+                html += '</tr>';
+            });
+            $('#online-rejected-tbody').html(html);
+        }).fail(function() {
+            $('#online-rejected-tbody').html('<tr><td colspan="7" class="text-center text-danger fze">Failed to load.</td></tr>');
+        });
+    };
+
+    // Nav click handlers for online student sections
+    $(document).on('click', '.nav-online-admission-pending', function() {
+        window.loadOnlinePending();
+    });
+    $(document).on('click', '.nav-online-admission-approved', function() {
+        window.loadOnlineApproved();
+    });
+    $(document).on('click', '.nav-online-admission-rejected', function() {
+        window.loadOnlineRejected();
+    });
+
+    // Filter/search handlers
+    $('#online-pending-filter, #online-pending-search').on('input change', window.loadOnlinePending);
+    $('#online-approved-filter, #online-approved-search').on('input change', window.loadOnlineApproved);
+    $('#online-rejected-filter, #online-rejected-search').on('input change', window.loadOnlineRejected);
+
+    // View online student details
+    $(document).on('click', '.online-view-btn', function() {
+        var d = $(this).data();
+        $('#online-view-name').text(d.name || '—');
+        $('#online-view-father').text(d.father || '—');
+        $('#online-view-mother').text(d.mother || '—');
+        $('#online-view-dob').text(d.dob || '—');
+        $('#online-view-gender').text(d.gender || '—');
+        $('#online-view-caste').text(d.caste || '—');
+        $('#online-view-religion').text(d.religion || '—');
+        $('#online-view-blood').text(d.blood || '—');
+        $('#online-view-mobile').text(d.mobile || '—');
+        $('#online-view-email').text(d.email || '—');
+        $('#online-view-aadhaar').text(d.aadhaar || '—');
+        $('#online-view-address').text(d.address || '—');
+        $('#online-view-department').text(d.department || '—');
+        $('#online-view-course').text(d.course || '—');
+        $('#online-view-session').text(d.session || '—');
+        $('#online-view-batch').text(d.batch || '—');
+        $('#online-view-year').text(d.year || '—');
+        $('#online-view-institute').text(d.institute || '—');
+        // Payment info
+        var payStatus = d.paymentStatus || 'not submitted';
+        var payColor = payStatus === 'submitted' ? '#28a745' : '#dc3545';
+        $('#online-view-payment-status').text(payStatus).css('color', payColor).css('font-weight', 'bold');
+        $('#online-view-payment-mode').text(d.paymentMode || '—');
+        $('#online-view-payment-txid').text(d.paymentTxid || '—');
+        if (d.paymentDoc) {
+            $('#online-view-payment-doc-link').attr('href', '/storage/' + d.paymentDoc).show();
+        } else {
+            $('#online-view-payment-doc-link').hide();
+        }
+        // Profile image
+        if (d.profile) {
+            $('#online-view-profile-img').attr('src', '/storage/' + d.profile).show();
+        } else {
+            $('#online-view-profile-img').hide();
+        }
+        if (d.aadhaarDoc) {
+            $('#online-view-aadhaar-link').attr('href', '/storage/' + d.aadhaarDoc).show();
+        } else {
+            $('#online-view-aadhaar-link').hide();
+        }
+        if (d.signature) {
+            $('#online-view-signature-link').attr('href', '/storage/' + d.signature).show();
+        } else {
+            $('#online-view-signature-link').hide();
+        }
+        $('#onlineViewModal').modal('show');
+    });
+
+    // Approve online student
+    $(document).on('click', '.online-approved-btn', function() {
+        var btn = $(this);
+        var id = btn.data('id');
+        $.post({
+            url: '{{ route("approved-online-admission") }}',
+            data: { id: id, _token: '{{ csrf_token() }}' },
+            success: function(response) {
+                if (response.status == 200) {
+                    $('.result-online-pending').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    showLiveToast('success', 'Approved', response.message);
+                    window.loadOnlinePending();
+                    window.loadOnlineApproved();
+                    setTimeout(function() { $('.result-online-pending .alert').alert('close'); }, 3000);
+                } else {
+                    var msg = response.message || 'Something went wrong.';
+                    if (response.status === 'insufficient_wallet') msg = response.message;
+                    showLiveToast('danger', 'Error', msg);
+                    $('.result-online-pending').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                }
+            },
+            error: function(xhr) {
+                var msg = 'Something went wrong. Please try again.';
+                try { msg = xhr.responseJSON.message || msg; } catch(e) {}
+                showLiveToast('danger', 'Error', msg);
+                $('.result-online-pending').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+            }
+        });
+    });
+
+    // Reject online student
+    $(document).on('click', '.online-reject-btn', function() {
+        var id = $(this).data('id');
+        $(document).find('#student-online-id').val(id);
+    });
+
+    $('#reject-online-studentmodal .save-online-reject-reason').off('click').on('click', function() {
+        var val = $('#reject-online-studentmodal #reject-online-studentreason').val();
+        var id = $('#reject-online-studentmodal #student-online-id').val();
+        $.ajax({
+            url: '{{ route("reject-online-admission") }}',
+            method: 'POST',
+            data: { id: id, val: val, _token: '{{ csrf_token() }}' },
+            success: function(response) {
+                if (response.status === 200) {
+                    $('.result-online-pending').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    $('#reject-online-studentmodal').modal('hide');
+                    showLiveToast('success', 'Rejected', response.message);
+                    window.loadOnlinePending();
+                    window.loadOnlineRejected();
+                }
+            },
+            error: function(xhr) {
+                try {
+                    var response = JSON.parse(xhr.responseText);
+                    showLiveToast('danger', 'Error', response.message || response.error);
+                } catch(e) {
+                    showLiveToast('danger', 'Error', 'Unexpected error occurred');
+                }
+            }
+        });
+    });
+
+    // Delete online student
+    $(document).on('click', '.online-delete-btn', function() {
+        var id = $(this).data('id');
+        if (!confirm('Are you sure you want to delete this application?')) return;
+        $.post({
+            url: '{{ route("delete-online-admission") }}',
+            data: { id: id, _token: '{{ csrf_token() }}' },
+            success: function(response) {
+                if (response.status == 200) {
+                    showLiveToast('success', 'Deleted', response.message);
+                    window.loadOnlinePending();
+                    window.loadOnlineApproved();
+                    window.loadOnlineRejected();
+                }
+            }
+        });
+    });
+
+    // Save enrollment number for no-institute approved students
+    $(document).on('click', '.online-save-enrollment', function() {
+        var appNo = $(this).data('id');
+        var input = $(document).find('.online-enrollment-input[data-id="' + appNo + '"]');
+        var enrollmentNo = input.val();
+        if (!enrollmentNo || enrollmentNo.trim().length < 3) {
+            showLiveToast('danger', 'Error', 'Please enter a valid enrollment number.');
+            return;
+        }
+        $.post({
+            url: '{{ route("save-online-enrollment") }}',
+            data: { application_no: appNo, enrollment_no: enrollmentNo, _token: '{{ csrf_token() }}' },
+            success: function(response) {
+                if (response.status == 200) {
+                    showLiveToast('success', 'Saved', response.message);
+                    window.loadOnlineApproved();
+                } else {
+                    showLiveToast('danger', 'Error', response.message);
+                }
+            },
+            error: function(xhr) {
+                var msg = 'Something went wrong.';
+                try { msg = xhr.responseJSON.message || msg; } catch(e) {}
+                showLiveToast('danger', 'Error', msg);
+            }
+        });
+    });
+
         // ─── CAREER PATH CRUD ──────────────────────────────────────────
         $('#career-path-content-view-data-form').on('submit', function(e) {
             e.preventDefault();
@@ -12240,6 +12614,190 @@ function dsFormatDisplay(dateStr) {
                 }
             });
         });
+
+        // ─── BANK DETAILS CRUD ──────────────────────────────────────────
+
+        // Load bank details data into form and preview
+        function loadBankDetails() {
+            $.get('{{ route("fetch-bank-details") }}', (response) => {
+                if (response && response.id) {
+                    $('#bank-account-number').val(response.account_number || '');
+                    $('#bank-ifsc-code').val(response.ifsc_code || '');
+                    $('#bank-holder-name').val(response.holder_name || '');
+                    $('#bank-name').val(response.bank_name || '');
+                    $('#bank-branch-name').val(response.branch_name || '');
+                    // Show QR preview
+                    if (response.qr_image) {
+                        $('#bank-qr-preview').html('<img src="' + '{{ asset("storage") }}/' + response.qr_image + '" alt="QR Code" style="max-height:150px;border:1px solid #ddd;padding:5px;border-radius:8px;">');
+                    } else {
+                        $('#bank-qr-preview').html('<p class="text-muted fze mb-0"><i class="bi bi-image me-2"></i>No QR code uploaded yet.</p>');
+                    }
+                    // Show preview card
+                    let previewHtml = '<div class="row">';
+                    previewHtml += '<div class="col-md-4"><strong class="fze">Account Number:</strong><p class="fze text-muted mb-2">' + (response.account_number || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-4"><strong class="fze">IFSC Code:</strong><p class="fze text-muted mb-2">' + (response.ifsc_code || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-4"><strong class="fze">Holder Name:</strong><p class="fze text-muted mb-2">' + (response.holder_name || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-4"><strong class="fze">Bank Name:</strong><p class="fze text-muted mb-2">' + (response.bank_name || '—') + '</p></div>';
+                    previewHtml += '<div class="col-md-4"><strong class="fze">Branch Name:</strong><p class="fze text-muted mb-2">' + (response.branch_name || '—') + '</p></div>';
+                    if (response.qr_image) {
+                        previewHtml += '<div class="col-md-4"><strong class="fze">QR Code:</strong><br><img src="' + '{{ asset("storage") }}/' + response.qr_image + '" alt="QR Code" style="max-height:100px;border:1px solid #ddd;padding:5px;border-radius:8px;"></div>';
+                    }
+                    previewHtml += '</div>';
+                    $('#bank-details-preview-body').html(previewHtml);
+                } else {
+                    $('#bank-qr-preview').html('');
+                    $('#bank-details-preview-body').html('<p class="text-muted fze text-center mb-0"><i class="bi bi-info-circle me-2"></i>No bank details saved yet. Fill the form and save.</p>');
+                }
+            }).fail(function() {
+                $('#bank-details-preview-body').html('<p class="text-danger fze text-center mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load bank details.</p>');
+            });
+        }
+
+        // Load when nav is clicked
+        $(document).on('click', '.nav-bank-details-content', function() {
+            loadBankDetails();
+        });
+
+        // Save bank details form
+        $('#bank-details-form').on('submit', function(e) {
+            e.preventDefault();
+            let formData = new FormData(this);
+            let $form = $(this);
+            let btn = $form.find('button[type="submit"]');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '{{ route("save-bank-details") }}',
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.status == 'success') {
+                        $form.find('.bank-details-form-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-smile me-3"></i>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                        loadBankDetails();
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $form.find('.bank-details-form-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><strong><i class="bi bi-emoji-frown me-3"></i>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                },
+                complete: function() {
+                    btn.prop('disabled', false).html('<i class="bi bi-save me-2"></i>Save Bank Details');
+                }
+            });
+        });
+
+        // ─── University Courses ───
+        let uniCurrentPage = 1;
+
+        $(document).on('click', '.nav-academics-university-courses', function() {
+            uniCurrentPage = 1;
+            loadUniversityCourses();
+        });
+
+        function loadUniversityCourses(page) {
+            page = page || 1;
+            uniCurrentPage = page;
+            let code = $('#uni-course-code-filter').val();
+            let dept = $('#uni-course-dept-filter').val();
+            let data = { page: page, per_page: 15 };
+            if (code) data.code = code;
+            if (dept) data.department = dept;
+
+            $.get('{{ route("fetch-university-courses") }}', data, function(response) {
+                let html = '';
+                if (!response.data || response.data.length === 0) {
+                    html = '<tr><td colspan="12" class="text-center text-muted fze">No courses found.</td></tr>';
+                    $('#uni-courses-body').html(html);
+                    $('#uni-courses-pagination').html('');
+                    return;
+                }
+                let srNo = response.from;
+                response.data.forEach(function(c) {
+                    html += '<tr>';
+                    html += '<td class="fze">' + srNo + '</td>';
+                    srNo++;
+                    html += '<td class="fze">' + (c.code || '') + '</td>';
+                    html += '<td class="fze text-capitalize">' + (c.course || '') + '</td>';
+                    html += '<td class="fze">' + (c.duration || '') + '</td>';
+                    html += '<td class="fze">' + (c.eligibility || '') + '</td>';
+                    html += '<td class="fze">' + (c.certification_body || '') + '</td>';
+                    html += '<td class="fze">' + (c.student_fees ? '₹' + Number(c.student_fees).toLocaleString('en-IN') : '-') + '</td>';
+                    html += '<td class="fze">' + (c.center_new_student_fees ? '₹' + Number(c.center_new_student_fees).toLocaleString('en-IN') : '-') + '</td>';
+                    html += '<td class="fze">' + (c.center_old_student_fees ? '₹' + Number(c.center_old_student_fees).toLocaleString('en-IN') : '-') + '</td>';
+                    html += '<td class="fze">' + (c.admission_fees ? '₹' + Number(c.admission_fees).toLocaleString('en-IN') : '-') + '</td>';
+                    html += '<td class="fze">' + (c.department || '<span class="text-muted">Unassigned</span>') + '</td>';
+                    html += '<td><button class="btn btn-sm btn-outline-primary fze edit-uni-course" data-id="' + c.id + '" data-code="' + (c.code || '') + '" data-course="' + (c.course || '').replace(/"/g, '&quot;') + '" data-duration="' + (c.duration || '').replace(/"/g, '&quot;') + '" data-cert-body="' + (c.certification_body || '').replace(/"/g, '&quot;') + '" data-student-fees="' + (c.student_fees || '') + '" data-new-fees="' + (c.center_new_student_fees || '') + '" data-old-fees="' + (c.center_old_student_fees || '') + '" data-admission-fees="' + (c.admission_fees || '') + '" data-department="' + (c.department || '') + '" data-eligibility="' + (c.eligibility || '').replace(/"/g, '&quot;') + '"><i class="bi bi-pencil-square me-1"></i>Edit</button></td>';
+                    html += '</tr>';
+                });
+                $('#uni-courses-body').html(html);
+
+                // Pagination
+                let pagHtml = '';
+                let lastPage = response.last_page;
+                if (lastPage > 1) {
+                    pagHtml += '<nav><ul class="pagination pagination-sm mb-0 fze">';
+                    pagHtml += '<li class="page-item' + (response.current_page <= 1 ? ' disabled' : '') + '"><a class="page-link uni-course-page" href="#" data-page="' + (response.current_page - 1) + '">&laquo;</a></li>';
+                    for (let p = 1; p <= lastPage; p++) {
+                        pagHtml += '<li class="page-item' + (p === response.current_page ? ' active' : '') + '"><a class="page-link uni-course-page" href="#" data-page="' + p + '">' + p + '</a></li>';
+                    }
+                    pagHtml += '<li class="page-item' + (response.current_page >= lastPage ? ' disabled' : '') + '"><a class="page-link uni-course-page" href="#" data-page="' + (response.current_page + 1) + '">&raquo;</a></li>';
+                    pagHtml += '</ul></nav>';
+                    pagHtml += '<small class="text-muted fze">Showing ' + response.from + ' to ' + response.to + ' of ' + response.total + ' courses</small>';
+                }
+                $('#uni-courses-pagination').html(pagHtml);
+            });
+        }
+
+        $(document).on('click', '.uni-course-page', function(e) {
+            e.preventDefault();
+            if (!$(this).parent().hasClass('disabled')) {
+                loadUniversityCourses($(this).data('page'));
+            }
+        });
+
+        $(document).on('click', '.edit-uni-course', function() {
+            let btn = $(this);
+            $('#uce-id').val(btn.data('id'));
+            $('#uce-code').val(btn.data('code'));
+            $('#uce-course').val(btn.data('course'));
+            $('#uce-duration').val(btn.data('duration'));
+            $('#uce-cert-body').val(btn.data('cert-body'));
+            $('#uce-student-fees').val(btn.data('student-fees'));
+            $('#uce-new-fees').val(btn.data('new-fees'));
+            $('#uce-old-fees').val(btn.data('old-fees'));
+            $('#uce-admission-fees').val(btn.data('admission-fees'));
+            $('#uce-department').val(btn.data('department'));
+            $('#uce-eligibility').val(btn.data('eligibility'));
+            $('#uniCourseEditModal').modal('show');
+        });
+
+        function saveUniversityCourse() {
+            let formData = new FormData($('#uni-course-edit-form')[0]);
+            let btn = $('#uni-course-edit-form').closest('.modal').find('.btn-success');
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span> Saving...');
+            $.ajax({
+                url: '{{ route("save-university-course") }}',
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.status === 200) {
+                        $('#uni-course-edit-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze" role="alert"><strong>' + response.message + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        loadUniversityCourses();
+                        setTimeout(function() { $('#uniCourseEditModal').modal('hide'); }, 1500);
+                    }
+                },
+                error: function(xhr) {
+                    let errors = (xhr.responseJSON && xhr.responseJSON.errors) ? Object.values(xhr.responseJSON.errors).flat().join('<br>') : (xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : 'An error occurred.');
+                    $('#uni-course-edit-result').html('<div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert"><strong>' + errors + '</strong><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                },
+                complete: function() {
+                    btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i> Save Changes');
+                }
+            });
+        }
 
         $(document).on('submit', '.aha-edge-delete', function(e) {
             e.preventDefault();

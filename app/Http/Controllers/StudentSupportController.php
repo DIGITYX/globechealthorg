@@ -34,19 +34,52 @@ class StudentSupportController extends Controller
         $enrollment = session('student_enrollment');
         $studentType = session('student_type');
 
-        // Find student
+        // Find student by type
         $student = null;
-        if ($studentType === 'admin') {
-            $student = StudentPersonalDetails::where('applicant_enrollment_no', $enrollment)->first();
-        } elseif ($studentType === 'institute') {
-            $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollment)->first();
-        } else {
-            $student = OnlineApplication::where('online_applicant_enrollment_no', $enrollment)->first();
+        switch ($studentType) {
+            case 'admin':
+                $student = StudentPersonalDetails::where('applicant_enrollment_no', $enrollment)->first();
+                break;
+            case 'institute':
+                $student = \App\Models\InstituteStudentPersonalDetails::where('applicant_enrollment_no', $enrollment)->first();
+                break;
+            case 'online':
+                $student = OnlineApplication::where('online_applicant_enrollment_no', $enrollment)->first();
+                break;
+            case 'old_institute':
+                $student = \App\Models\OldStudentfromInstituteNew::where('enrollment_no', $enrollment)->first();
+                break;
+            case 'old_admin':
+                $student = \App\Models\OldStudentfromNew::where('enrollment_no', $enrollment)->first();
+                break;
+            case '226_institute':
+                $student = \App\Models\OldStudentfromInstituteNew226::where('enrollment_no', $enrollment)->first();
+                break;
+            case '226_admin':
+                $student = \App\Models\OldStudentfromNew226::where('enrollment_no', $enrollment)->first();
+                break;
         }
 
         if (!$student) {
             session()->forget(['student_login', 'student_enrollment', 'student_type', 'student_name']);
             return redirect()->route('Studentlogin')->with('failed', 'Student record not found.');
+        }
+
+        // Normalize old/22-26 student data to match new student field names
+        // so the blade template works for all student types.
+        if (in_array($studentType, ['old_institute', 'old_admin', '226_institute', '226_admin'])) {
+            $nameParts = preg_split('/\s+/', trim((string) ($student->old_name ?? '')), 2);
+            $student->applicant_first_name = $nameParts[0] ?? '';
+            $student->applicant_last_name = $nameParts[1] ?? '';
+            $student->applicant_course = $student->old_course ?? '';
+            $student->applicant_institute = $student->old_centre ?? '';
+            $student->institute_name = $student->old_centre ?? '';
+            $student->applicant_profile = $student->old_profile_img ?? '';
+            $student->applicant_dob = $student->old_dob ?? '';
+            $student->applicant_mobile_no = $student->old_mobile_number ?? '';
+            $student->applicant_email_id = $student->old_email ?? '';
+            $student->applicant_enrollment_no = $student->enrollment_no ?? '';
+            $student->status = $student->status ?? 'approved';
         }
 
         // Check passout status
@@ -94,6 +127,26 @@ class StudentSupportController extends Controller
                 ->where('online_applicant_dob', $dob)
                 ->first();
         }
+        if (!$student) {
+            $student = \App\Models\OldStudentfromInstituteNew::where('enrollment_no', $enrollment)
+                ->where('old_dob', $dob)
+                ->first();
+        }
+        if (!$student) {
+            $student = \App\Models\OldStudentfromNew::where('enrollment_no', $enrollment)
+                ->where('old_dob', $dob)
+                ->first();
+        }
+        if (!$student) {
+            $student = \App\Models\OldStudentfromInstituteNew226::where('enrollment_no', $enrollment)
+                ->where('old_dob', $dob)
+                ->first();
+        }
+        if (!$student) {
+            $student = \App\Models\OldStudentfromNew226::where('enrollment_no', $enrollment)
+                ->where('old_dob', $dob)
+                ->first();
+        }
 
         if (!$student) {
             return back()->with('failed', 'No student found with the provided details.');
@@ -102,9 +155,9 @@ class StudentSupportController extends Controller
         $passout = \App\Models\PassoutStudent::where('enrollment_no', $enrollment)->first();
 
         return back()->with('verified', true)
-            ->with('student_name', ($student->applicant_first_name ?? $student->online_applicant_name ?? '') . ' ' . ($student->applicant_last_name ?? ''))
-            ->with('student_course', $student->applicant_course ?? $student->online_applicant_chcourse ?? '')
-            ->with('student_institute', $student->institute_name ?? 'Online')
+            ->with('student_name', trim(($student->applicant_first_name ?? '') . ' ' . ($student->applicant_last_name ?? '')) ?: ($student->old_name ?? ''))
+            ->with('student_course', $student->applicant_course ?? $student->old_course ?? '')
+            ->with('student_institute', $student->institute_name ?? $student->old_centre ?? 'Online')
             ->with('student_status', $student->status ?? 'pending')
             ->with('passout_status', $passout ? $passout->status : 'not_applied')
             ->with('enrollment_no', $enrollment);
@@ -115,9 +168,17 @@ class StudentSupportController extends Controller
         $allDepartments = CreateDepartment::all();
         $allInstitute = AddInstitute::select("institute_name")->get();
         $allSessions = \App\Models\AcademicSession::where('status', 'active')->orderBy('session_name')->get();
+        $paymentSubmitted = false;
+        $applicationNo = session('applicationo');
+        if ($applicationNo) {
+            $app = OnlineApplication::where('online_applicant_applicstion_no', $applicationNo)->first();
+            if ($app) {
+                $paymentSubmitted = !empty($app->payment_mode);
+            }
+        }
         return view(
             "studentsupport.student-portal",
-            compact("allDepartments", "allInstitute", "allSessions"),
+            compact("allDepartments", "allInstitute", "allSessions", "paymentSubmitted"),
         );
     }
 
@@ -238,6 +299,21 @@ public function onlineApplication(Request $request)
             ],
         );
 
+        // Cross-section duplicate check: same Aadhaar + course + session + batch
+        // must not already exist in ANY of the 3 student sections (new / old / 22-26)
+        // or in another pending online application.
+        $duplicate = $this->findDuplicateAadhaarAdmission(
+            $getData["applicant-Aadhaar"],
+            $getData["applicant-CHcourse"],
+            $getData["applicant-CSession"],
+            $getData["applicant-CHMonths"]
+        );
+        if ($duplicate) {
+            return back()->withErrors([
+                "applicant-Aadhaar" => "A student with this Aadhaar number has already taken admission in this course.",
+            ])->withInput();
+        }
+
         $matchData = [
             "online_applicant_applicstion_no" => $this->uniqueApplicationNo(),
             "online_applicant_name" => $getData["applicant-name"],
@@ -304,12 +380,18 @@ public function onlineApplication(Request $request)
     {
         $selectedCourseName = null;
         $selectedCourseEligibility = null;
+        $paymentSubmitted = false;
         $applicationNo = session('applicationo');
+
+        if (!$applicationNo) {
+            return redirect()->route('online-application')->with('error', 'Please complete personal details first.');
+        }
 
         if ($applicationNo) {
             $onlineApplication = OnlineApplication::where('online_applicant_applicstion_no', $applicationNo)->first();
             if ($onlineApplication) {
                 $selectedCourseName = $onlineApplication->online_applicant_chcourse;
+                $paymentSubmitted = !empty($onlineApplication->payment_mode);
                 $course = CreateCourse::where('academic_course_name', $selectedCourseName)->first();
                 if ($course) {
                     $selectedCourseEligibility = $course->choose_eligibility;
@@ -319,7 +401,7 @@ public function onlineApplication(Request $request)
 
         return view(
             "studentsupport.online-admission-academic-details",
-            compact("selectedCourseName", "selectedCourseEligibility"),
+            compact("selectedCourseName", "selectedCourseEligibility", "paymentSubmitted"),
         );
     }
 
@@ -328,7 +410,15 @@ public function onlineApplication(Request $request)
         $allInstitute = AddInstitute::select("institute_name")
             ->orderBy("institute_name")
             ->get();
-        return view("studentsupport.status-check", compact("allInstitute"));
+        $paymentSubmitted = false;
+        $applicationNo = session('applicationo');
+        if ($applicationNo) {
+            $app = OnlineApplication::where('online_applicant_applicstion_no', $applicationNo)->first();
+            if ($app) {
+                $paymentSubmitted = !empty($app->payment_mode);
+            }
+        }
+        return view("studentsupport.status-check", compact("allInstitute", "paymentSubmitted"));
     }
 
     public function onlineApplicationAcademicdetails(Request $request)
@@ -496,14 +586,89 @@ public function onlineApplication(Request $request)
         }
 
         $result = AdmissionAcademicDetails::create($matchData);
-        session()->forget("applicationo");
 
-        return back()
+        return redirect()
+            ->route('online-payment-page')
             ->with(
-                "success",
-                "Academic details saved successfully. Now you can check your application status.",
-            )
-            ->with("new-applicationno", $result->application_no);
+                'success',
+                'Academic details saved successfully! Now please complete the payment.',
+            );
+    }
+
+    // ─── ONLINE PAYMENT ──────────────────────────────────────────
+
+    public function OnlinePaymentPage()
+    {
+        $applicationNo = session('applicationo');
+        $application = null;
+        $bankDetails = \App\Models\BankDetail::first();
+        $courseDetails = null;
+        $paymentDone = false;
+
+        if (!$applicationNo) {
+            return redirect()->route('online-application')->with('error', 'Please complete personal details first.');
+        }
+
+        if ($applicationNo) {
+            $application = OnlineApplication::where('online_applicant_applicstion_no', $applicationNo)->first();
+            if ($application) {
+                $courseDetails = \App\Models\CreateCourse::where('academic_course_name', $application->online_applicant_chcourse)->first();
+                // Check if payment already submitted
+                if ($application->payment_status === 'submitted' || !empty($application->payment_mode)) {
+                    $paymentDone = true;
+                }
+            }
+        }
+
+        return view('studentsupport.online-admission-payment', compact('application', 'bankDetails', 'courseDetails', 'paymentDone'));
+    }
+
+    public function SubmitOnlinePayment(Request $request)
+    {
+        $request->validate([
+            'application_no' => 'required',
+            'payment_mode' => 'required|in:qr,bank_transfer',
+            'payment_transaction_id' => 'required_if:payment_mode,bank_transfer|nullable|string',
+            'payment_document' => 'required|mimes:png,jpg,jpeg,pdf|max:2048',
+        ], [
+            'payment_mode.required' => 'Please select a payment option.',
+            'payment_mode.in' => 'Invalid payment mode.',
+            'payment_transaction_id.required_if' => 'Please enter Transaction ID / UTR Number.',
+            'payment_document.required' => 'Please upload payment screenshot/receipt.',
+            'payment_document.mimes' => 'File must be PNG, JPG, JPEG, or PDF.',
+            'payment_document.max' => 'File size must not exceed 2 MB.',
+        ]);
+
+        $application = OnlineApplication::where('online_applicant_applicstion_no', $request->application_no)->first();
+
+        if (!$application) {
+            return back()->with('error', 'Application not found.');
+        }
+
+        $data = [
+            'payment_status' => 'submitted',
+            'payment_mode' => $request->payment_mode,
+            'payment_transaction_id' => $request->payment_transaction_id,
+        ];
+
+        if ($request->hasFile('payment_document')) {
+            // Delete old payment document if exists
+            if ($application->payment_document) {
+                Storage::disk('public')->delete($application->payment_document);
+            }
+            $data['payment_document'] = $request->file('payment_document')->store('studentdetails', 'public');
+        }
+
+        $application->update($data);
+
+        // Clear session after payment so next visitor starts fresh
+        session()->forget('applicationo');
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Payment details submitted successfully! Please wait for admin approval.',
+            'application_no' => $application->online_applicant_applicstion_no,
+        ]);
     }
 
     public function generateAdmissionPDF($application)

@@ -235,6 +235,59 @@
 </div>
     </div>
 </div>
+<div class="modal fade" id="onlineViewModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color:#ffcbc8;">
+        <h5 class="modal-title main-font fw-bold fze">Student Application Details</h5>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row mb-3">
+          <div class="col-md-3 text-center">
+            <img id="online-view-profile-img" src="" alt="Profile" class="border rounded" style="width:100px;height:100px;object-fit:cover;display:none;">
+          </div>
+          <div class="col-md-9">
+            <h5 class="main-font fw-bold fze" id="online-view-name">—</h5>
+            <p class="fze main-font mb-1"><strong>Payment Status:</strong> <span id="online-view-payment-status">—</span></p>
+            <p class="fze main-font mb-1"><strong>Payment Mode:</strong> <span id="online-view-payment-mode">—</span></p>
+            <p class="fze main-font mb-1"><strong>Transaction ID:</strong> <span id="online-view-payment-txid">—</span></p>
+            <p class="fze main-font mb-1"><a id="online-view-payment-doc-link" href="" target="_blank" class="btn btn-sm btn-outline-primary" style="display:none;"><i class="bi bi-file-earmark-image me-1"></i>View Payment Document</a></p>
+          </div>
+        </div>
+        <hr>
+        <div class="row">
+          <div class="col-md-6"><p class="fze main-font mb-1"><strong>Father's Name:</strong> <span id="online-view-father">—</span></p></div>
+          <div class="col-md-6"><p class="fze main-font mb-1"><strong>Mother's Name:</strong> <span id="online-view-mother">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>DOB:</strong> <span id="online-view-dob">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>Gender:</strong> <span id="online-view-gender">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>Caste:</strong> <span id="online-view-caste">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>Religion:</strong> <span id="online-view-religion">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>Blood Group:</strong> <span id="online-view-blood">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>Mobile:</strong> <span id="online-view-mobile">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>Email:</strong> <span id="online-view-email">—</span></p></div>
+          <div class="col-md-6"><p class="fze main-font mb-1"><strong>Aadhaar:</strong> <span id="online-view-aadhaar">—</span></p></div>
+          <div class="col-md-6"><p class="fze main-font mb-1"><strong>Address:</strong> <span id="online-view-address">—</span></p></div>
+        </div>
+        <hr>
+        <div class="row">
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>Department:</strong> <span id="online-view-department">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>Course:</strong> <span id="online-view-course">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>Session:</strong> <span id="online-view-session">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>Batch:</strong> <span id="online-view-batch">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>Year:</strong> <span id="online-view-year">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-1"><strong>Institute:</strong> <span id="online-view-institute">—</span></p></div>
+        </div>
+        <hr>
+        <div class="d-flex gap-2">
+          <a id="online-view-aadhaar-link" href="" target="_blank" class="btn btn-sm btn-outline-primary fze" style="display:none;"><i class="bi bi-file-earmark me-1"></i>Aadhaar Doc</a>
+          <a id="online-view-signature-link" href="" target="_blank" class="btn btn-sm btn-outline-primary fze" style="display:none;"><i class="bi bi-pencil me-1"></i>Signature</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal fade" id="reject-online-studentmodal" tabindex="-1" aria-labelledby="rejectmodalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">

@@ -50,4 +50,41 @@ class InstituteStudentPersonalDetails extends Model
     {
         return $this->hasOne(StudentOfflinePayment::class, 'student_enrollment_no_four', 'applicant_enrollment_no');
     }
+
+    /**
+     * True while at least one expected semester marksheet still needs work.
+     * False when every expected term already has an approved marksheet.
+     */
+    public function hasPendingMarksheets(): bool
+    {
+        $expectedTerms = $this->expectedSemesterTerms();
+        $statuses = $this->semesterStatuses;
+
+        if ($expectedTerms->isNotEmpty()) {
+            $approvedYears = $statuses->where('marksheet_status', 'approved')->pluck('syllabus_year');
+            return $expectedTerms->diff($approvedYears)->isNotEmpty();
+        }
+
+        if ($statuses->isEmpty()) {
+            return true;
+        }
+        return $statuses->contains(fn ($s) => $s->marksheet_status !== 'approved');
+    }
+
+    /**
+     * Expected semester/year labels from the course syllabus.
+     */
+    public function expectedSemesterTerms()
+    {
+        $course = $this->course;
+        if (!$course) {
+            return collect();
+        }
+        return $course->syllabuses()
+            ->orderBy('year')
+            ->orderBy('semester')
+            ->get()
+            ->groupBy(fn ($s) => $s->semester ?: ($s->year ?: 'Final'))
+            ->keys();
+    }
 }

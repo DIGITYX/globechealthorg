@@ -63,10 +63,9 @@
   .stamp-box { top:975px; left:350px; width:132px; height:132px; }
   .stamp-box img { width:100%; height:100%; }
 
-  .sig-box { top:1068px; left:520px; width:286px; text-align:center; }
+  .sig-box { top:1000px; left:520px; width:286px; text-align:center; }
   .sig-box .sig-img { font-family:'Brush Script MT',cursive; font-size:22px; color:#111; }
-  .sig-box .sig-line { border-top:1.5px solid #333; margin:2px 10px 4px; }
-  .sig-box .sig-title { font-size:12px; font-weight:700; color:#7a1010; line-height:1.3; }
+  .sig-box .sig-title { font-size:12px; font-weight:700; color:#453e83; line-height:1.7; }
 
   /* Print → exactly ONE A4 portrait page. The certificate is a fixed 876 x 1238px
      canvas (already A4's 1:1.414 ratio). The old rule set @page to that raw pixel
@@ -253,11 +252,7 @@
   <img class="abs stamp-box" src="{{ asset('assets/images/old_stamp.png') }}" alt="Stamp">
 
   <div class="abs sig-box">
-    @if($sign && $sign->examination_controller)
-      <img class="sig-img" src="{{ url('storage'). '/' . $sign->examination_controller }}" alt="Signature" style="height:55px;" onerror="this.style.display='none';">
-    @else
-      <div class="sig-img">Authorised</div>
-    @endif
+    <img class="sig-img" src="{{ asset('assets/images/old-sign.png') }}" alt="Signature" style="height:85px;">
     <div class="sig-line"></div>
     <div class="sig-title">Controller of Examination<br>Rural Allied Healthcare Skill Council of India</div>
   </div>

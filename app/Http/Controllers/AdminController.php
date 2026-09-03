@@ -2487,6 +2487,18 @@ class AdminController extends Controller
             ], 500);
         }
 
+        // Freeze the current sign/stamp for the student's ID card at approval time
+        // (only when an enrollment number exists — card flow requires one).
+        $enrollmentNo = $status->online_applicant_enrollment_no ?? $status->applicant_enrollment_no ?? '';
+        if ($enrollmentNo) {
+            try {
+                $docService = app(\App\Services\StudentDocumentService::class);
+                $docService->freezeSigns($docService->issueIdCard($enrollmentNo, 'institute'));
+            } catch (\Throwable $e) {
+                \Log::warning('ID card sign freeze failed: ' . $e->getMessage());
+            }
+        }
+
         return response()->json([
             "status" => 200,
             "message" => "Student online admission approved successfully!",
@@ -6640,6 +6652,16 @@ class AdminController extends Controller
             }
         }
 
+        // Freeze the current sign/stamp for the student's ID card at approval time.
+        if (!empty($status->applicant_enrollment_no)) {
+            try {
+                $docService = app(\App\Services\StudentDocumentService::class);
+                $docService->freezeSigns($docService->issueIdCard($status->applicant_enrollment_no, 'institute'));
+            } catch (\Throwable $e) {
+                \Log::warning('ID card sign freeze failed: ' . $e->getMessage());
+            }
+        }
+
         return response()->json([
             'status' => 200,
             'message' => 'Student admission approved successfully!',
@@ -9165,6 +9187,18 @@ class AdminController extends Controller
                     'main_examheld' => $examHeldDate,
                 ]);
 
+            // Freeze the current sign images onto this semester's marksheet so later
+            // Add Sign changes never alter this approved marksheet.
+            try {
+                $docService = app(\App\Services\StudentDocumentService::class);
+                $document = $docService->issue(
+                    $semSem->enrollment_no, 'institute', 'marksheet', (string) $semSem->syllabus_year, 'MS'
+                );
+                $docService->freezeSigns($document);
+            } catch (\Throwable $e) {
+                \Log::warning('Marksheet sign freeze failed: ' . $e->getMessage());
+            }
+
             return response()->json(['status' => 200, 'message' => 'Semester marksheet approved successfully!']);
         } catch (ValidationException $e) {
             return response()->json(['status' => 422, 'message' => 'Validation error', 'errors' => $e->errors()], 422);
@@ -9228,6 +9262,13 @@ class AdminController extends Controller
             );
             $documentBarcode = $documentService->barcodeImage($document);
             $documentQr = $documentService->qrImagePng($document);
+
+            // Snapshot the sign images (approval-time freeze) and render the frozen
+            // images on the marksheet; pre-feature documents fall back to Add Sign.
+            $documentService->freezeSigns($document);
+            foreach ($documentService->signPaths($document) as $field => $path) {
+                $sign->{$field} = $path;
+            }
 
             return view('admindashboard.marksheet-semester-view-approved', compact('marks', 'student', 'semSem', 'sign', 'syllabusYear', 'document', 'documentBarcode', 'documentQr'));
         }
@@ -11193,6 +11234,13 @@ class AdminController extends Controller
 
             $sign = \App\Models\AddSign::first();
 
+            // Freeze the current sign onto the certificate (only reachable once ALL
+            // semesters are approved) and render the frozen image on the certificate.
+            $docService->freezeSigns($document);
+            foreach ($docService->signPaths($document) as $field => $path) {
+                $sign->{$field} = $path;
+            }
+
             return view('admindashboard.institute-student-certificate', compact('student', 'document', 'sign', 'dates', 'certificateNo'));
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             abort(404, 'Student not found.');
@@ -11995,6 +12043,12 @@ class AdminController extends Controller
 
         $documentService = app(StudentDocumentService::class);
         $idCardDocument = $documentService->issueIdCard($student->applicant_enrollment_no, 'institute');
+        // Freeze the current sign/stamp onto the card (already snapshotted at
+        // admission approval for new approvals; this covers older students here).
+        $documentService->freezeSigns($idCardDocument);
+        $cardSigns = $documentService->signPaths($idCardDocument);
+        $data['director_signature'] = $cardSigns['director_academics'] ?? ($sign->director_academics ?? null);
+        $data['official_stamp'] = $cardSigns['stamp_pic'] ?? ($sign->stamp_pic ?? null);
         // PNG (raster) QR so it survives html2canvas export to image (SVG-in-<img> does not).
         $data['id_card_qr'] = $documentService->qrImagePng($idCardDocument);
 
@@ -12128,13 +12182,21 @@ class AdminController extends Controller
             }
         }
 
+        // Freeze the current director sign onto the card (approval-time snapshot
+        // preferred; fallback = current Add Sign for pre-feature students).
+        $docService = app(\App\Services\StudentDocumentService::class);
+        $idCardDocument = $docService->issueIdCard($student->enrollment_no, '226');
+        $docService->freezeSigns($idCardDocument);
+        $directorSignature = $docService->signPaths($idCardDocument)['director_academics']
+            ?? ($sign->director_academics ?? null);
+
         return view('idcard.student-226-id-card', [
             'student'             => $student,
             'institute'           => $institute,
             'institute_name'      => $institute->institute_name ?? ($student->old_centre ?: 'Institute'),
             'institute_address'   => $institute->institute_address ?? '',
             'institute_code'      => $institute->institute_code ?? '',
-            'director_signature'  => $sign->director_academics ?? null,
+            'director_signature'  => $directorSignature,
             'adminInfo'           => \App\Models\AdminInfo::first(),
             'issueDate'           => $issueDate,
             'validUpto'           => $validUpto,
@@ -13937,6 +13999,16 @@ class AdminController extends Controller
             ], 500);
         }
 
+        // Freeze the current sign for the 22-26 student's ID card at approval time.
+        if (!empty($student->enrollment_no)) {
+            try {
+                $docService = app(\App\Services\StudentDocumentService::class);
+                $docService->freezeSigns($docService->issueIdCard($student->enrollment_no, '226'));
+            } catch (\Throwable $e) {
+                \Log::warning('ID card sign freeze failed: ' . $e->getMessage());
+            }
+        }
+
         return response()->json([
             'status' => 200,
             'message' => 'Student admission approved successfully!',
@@ -14247,5 +14319,409 @@ class AdminController extends Controller
     {
         $bankDetail = \App\Models\BankDetail::first();
         return response()->json($bankDetail ?: []);
+    }
+
+    // ═══════════════════════════════════════════════════════════════
+    // DOCUMENT FEES (transcript / marksheet duplicate / certificate duplicate)
+    // ═══════════════════════════════════════════════════════════════
+
+    /**
+     * List document fee rows for old-academic courses (optional department filter).
+     */
+    public function FetchOldDocumentFees(Request $request)
+    {
+        try {
+            $query = \App\Models\DocumentFee::query();
+            if ($request->filled('department')) {
+                $query->where('department', $request->department);
+            }
+            $fees = $query->orderBy('department')->orderBy('course')->get();
+
+            return response()->json(['status' => 200, 'data' => $fees]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Save (create/update) a document fee row for a course. Row-by-row save.
+     */
+    public function SaveOldDocumentFee(Request $request)
+    {
+        $validated = $request->validate([
+            'department'             => 'required|string',
+            'course'                 => 'required|string',
+            'transcript_new_fee'     => 'required|numeric|min:0',
+            'transcript_duplicate_fee' => 'required|numeric|min:0',
+            'marksheet_duplicate_fee'  => 'required|numeric|min:0',
+            'certificate_duplicate_fee' => 'required|numeric|min:0',
+        ], [
+            'department.required'   => 'Department is required.',
+            'course.required'       => 'Course is required.',
+            'transcript_new_fee.required' => 'Transcript new fee is required.',
+            'transcript_duplicate_fee.required' => 'Transcript duplicate fee is required.',
+            'marksheet_duplicate_fee.required' => 'Marksheet duplicate fee is required.',
+            'certificate_duplicate_fee.required' => 'Certificate duplicate fee is required.',
+        ]);
+
+        try {
+            $fee = \App\Models\DocumentFee::updateOrCreate(
+                ['department' => $validated['department'], 'course' => $validated['course']],
+                [
+                    'transcript_new_fee'      => $validated['transcript_new_fee'],
+                    'transcript_duplicate_fee' => $validated['transcript_duplicate_fee'],
+                    'marksheet_duplicate_fee'  => $validated['marksheet_duplicate_fee'],
+                    'certificate_duplicate_fee' => $validated['certificate_duplicate_fee'],
+                ]
+            );
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Document fee saved successfully.',
+                'data' => $fee,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Delete a document fee row.
+     */
+    public function DeleteOldDocumentFee($id)
+    {
+        try {
+            $fee = \App\Models\DocumentFee::findOrFail($id);
+            $fee->delete();
+            return response()->json(['status' => 200, 'message' => 'Document fee deleted successfully.']);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    // ═══════════════════════════════════════════════════════════════
+    // OLD STUDENT TRANSCRIPT (request / pending / approved)
+    // ═══════════════════════════════════════════════════════════════
+
+    /**
+     * Admin list of old-student transcripts per status tab.
+     * tab = request | pending | approved
+     */
+    public function FetchAdminTranscripts(Request $request)
+    {
+        try {
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\OldTranscript::query();
+            if ($tab === 'request') {
+                $query->where('status', \App\Models\OldTranscript::STATUS_REQUEST);
+            } elseif ($tab === 'pending') {
+                $query->whereIn('status', [
+                    \App\Models\OldTranscript::STATUS_PENDING,
+                    \App\Models\OldTranscript::STATUS_SUBMITTED,
+                ]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\OldTranscript::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            if ($request->filled('institute')) {
+                $query->where('institute_name', $request->institute);
+            }
+
+            $transcripts = $query->orderByDesc('id')->get();
+            $service = new \App\Services\OldTranscriptService();
+            $rows = [];
+
+            foreach ($transcripts as $t) {
+                $row = [
+                    'id' => $t->id,
+                    'institute_id' => $t->institute_id,
+                    'institute_name' => $t->institute_name,
+                    'enrollment_no' => $t->enrollment_no,
+                    'student_name' => $t->student_name,
+                    'course' => $t->course,
+                    'status' => $t->status,
+                    'transcript_no' => $t->transcript_no,
+                    'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
+                    'amount' => $t->amount !== null ? (float) $t->amount : null,
+                    'rejection_reason' => $t->rejection_reason,
+                    'requested_at' => $t->requested_at ? $t->requested_at->format('d-m-Y h:i A') : null,
+                    'request_approved_at' => $t->request_approved_at ? $t->request_approved_at->format('d-m-Y h:i A') : null,
+                    'hours_submitted_at' => $t->hours_submitted_at ? $t->hours_submitted_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $t->approved_at ? $t->approved_at->format('d-m-Y h:i A') : null,
+                    'hours_total' => $t->subjects()->count(),
+                    'hours_filled' => $t->subjects()->whereNotNull('theory_hours')->whereNotNull('practical_hours')->count(),
+                ];
+
+                // Live eligibility + fee preview for the request tab.
+                if ($tab === 'request' || $tab === 'pending') {
+                    $student = $service->studentFor($t->enrollment_no);
+                    $checks = $student ? $service->eligibilityChecks($student) : null;
+                    $fee = \App\Models\DocumentFee::resolveTranscriptFee($t->course);
+                    $row['eligible'] = $checks
+                        ? collect($checks)->every(fn ($c) => $c['ok'])
+                        : false;
+                    $row['checks'] = $checks ? array_values($checks) : null;
+                    $row['fee'] = $fee;
+                    $row['fee_configured'] = $fee > 0;
+                    $row['has_approved_transcript'] = \App\Models\OldTranscript::hasApprovedTranscript($t->enrollment_no);
+                }
+
+                $rows[] = $row;
+            }
+
+            return response()->json(['status' => 200, 'data' => $rows]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Approve a transcript REQUEST: run the three eligibility checks, verify the
+     * wallet has the document fee, debit the wallet, then move request → pending
+     * and snapshot the approved-year marksheet subjects for hour entry.
+     */
+    public function ApproveTranscriptRequest(Request $request)
+    {
+        $request->validate(['id' => 'required|integer']);
+
+        try {
+            $transcript = \App\Models\OldTranscript::findOrFail($request->id);
+
+            if ($transcript->status !== \App\Models\OldTranscript::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'This transcript request is not awaiting approval.'], 422);
+            }
+
+            if (\App\Models\OldTranscript::hasApprovedTranscript($transcript->enrollment_no)) {
+                return response()->json(['status' => 422, 'message' => 'A transcript is already approved for this student (duplicates are not allowed).'], 422);
+            }
+
+            $service = new \App\Services\OldTranscriptService();
+            $student = $service->studentFor($transcript->enrollment_no);
+            if (!$student) {
+                return response()->json(['status' => 422, 'message' => 'Student record not found for this enrollment.'], 422);
+            }
+
+            // 1. Eligibility checks.
+            $checks = $service->eligibilityChecks($student);
+            $failing = array_values(array_filter($checks, fn ($c) => !$c['ok']));
+            if (count($failing) > 0) {
+                $labels = array_map(fn ($c) => $c['message'], $failing);
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Cannot approve: ' . implode(' ', $labels),
+                    'checks' => $checks,
+                ], 422);
+            }
+
+            // 2. Document fee configured.
+            $fee = \App\Models\DocumentFee::resolveTranscriptFee($transcript->course);
+            if ($fee <= 0) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Document fee is not configured for course "' . $transcript->course . '". Please set the transcript fee first.',
+                ], 422);
+            }
+
+            // 3. Wallet balance + debit.
+            $institute = \App\Models\AddInstitute::find($transcript->institute_id);
+            if (!$institute) {
+                return response()->json(['status' => 422, 'message' => 'Institute not found for this request.'], 422);
+            }
+
+            $walletService = new \App\Services\WalletService();
+            if (!$walletService->hasSufficientBalance($institute->id, $fee)) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Please top-up first.",
+                ], 422);
+            }
+
+            try {
+                $txn = $walletService->debit(
+                    $institute->id,
+                    $fee,
+                    'old_student_transcript',
+                    $transcript->enrollment_no,
+                    'admin',
+                    Auth::guard('admin')->id(),
+                    'Transcript fee for ' . $transcript->student_name . ' (' . $transcript->enrollment_no . ')'
+                );
+            } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Approval was not saved.",
+                ], 422);
+            }
+
+            // 4. Snapshot every approved-year subject (marks locked at approval).
+            $transcript->subjects()->delete();
+            $codes = $service->subjectCodesFor($student);
+            foreach ($service->approvedSemesterYears($student) as $year) {
+                foreach ($service->marksForYear($student->enrollment_no, $year, $codes) as $m) {
+                    $transcript->subjects()->create([
+                        'syllabus_year' => $year,
+                        'subject_code' => $codes[$m->subject_name] ?? $m->subject_code,
+                        'subject_name' => $m->subject_name,
+                        'theory_max_marks' => $m->theory_max_marks,
+                        'practical_max_marks' => $m->practical_max_marks,
+                        'theory_marks' => $m->theory_marks,
+                        'practical_marks' => $m->practical_marks,
+                        'grade' => $m->grade,
+                        'theory_hours' => null,
+                        'practical_hours' => null,
+                    ]);
+                }
+            }
+
+            $transcript->status = \App\Models\OldTranscript::STATUS_PENDING;
+            $transcript->amount = $fee;
+            $transcript->wallet_txn_id = $txn->id;
+            $transcript->rejection_reason = null;
+            $transcript->request_approved_at = now();
+            $transcript->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Transcript request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. The institute can now enter subject hours.',
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript request not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Reject a transcript request (before approval). Institute can then retry.
+     */
+    public function RejectTranscriptRequest(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'reason' => 'required|string|max:500',
+        ]);
+
+        try {
+            $transcript = \App\Models\OldTranscript::findOrFail($request->id);
+
+            if (!in_array($transcript->status, [
+                \App\Models\OldTranscript::STATUS_REQUEST,
+                \App\Models\OldTranscript::STATUS_SUBMITTED,
+            ], true)) {
+                return response()->json(['status' => 422, 'message' => 'This transcript cannot be rejected.'], 422);
+            }
+
+            $wasSubmitted = $transcript->status === \App\Models\OldTranscript::STATUS_SUBMITTED;
+
+            if ($wasSubmitted) {
+                // Hours were entered — send it back so the institute can fix them.
+                $transcript->status = \App\Models\OldTranscript::STATUS_PENDING;
+                $transcript->rejection_reason = $request->reason;
+                $transcript->save();
+                $message = 'Transcript sent back to the institute with the rejection reason.';
+            } else {
+                $transcript->status = \App\Models\OldTranscript::STATUS_REJECTED;
+                $transcript->rejection_reason = $request->reason;
+                $transcript->save();
+                $message = 'Transcript request rejected.';
+            }
+
+            return response()->json(['status' => 200, 'message' => $message]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Final approval from the admin PENDING tab. Only enabled once the institute
+     * has filled the subject hours and re-sent (status = submitted). Takes the
+     * date of issue (dd/mm/yyyy), generates the transcript number and freezes it.
+     */
+    public function ApproveTranscriptFinal(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'issue_date' => 'required|string',
+        ]);
+
+        try {
+            $issueDate = \Carbon\Carbon::createFromFormat('d/m/Y', $request->issue_date);
+        } catch (\Throwable $e) {
+            return response()->json(['status' => 422, 'message' => 'Please enter a valid date of issue (dd/mm/yyyy).'], 422);
+        }
+
+        try {
+            $transcript = \App\Models\OldTranscript::with('subjects')->findOrFail($request->id);
+
+            if ($transcript->status !== \App\Models\OldTranscript::STATUS_SUBMITTED) {
+                return response()->json(['status' => 422, 'message' => 'This transcript is not waiting for final approval (institute must fill hours and send it first).'], 422);
+            }
+
+            // Re-run eligibility defensively before final approval.
+            $service = new \App\Services\OldTranscriptService();
+            $student = $service->studentFor($transcript->enrollment_no);
+            if ($student) {
+                $checks = $service->eligibilityChecks($student);
+                $failing = array_values(array_filter($checks, fn ($c) => !$c['ok']));
+                if (count($failing) > 0) {
+                    $labels = array_map(fn ($c) => $c['message'], $failing);
+                    return response()->json(['status' => 422, 'message' => 'Eligibility no longer holds: ' . implode(' ', $labels)], 422);
+                }
+            }
+
+            // Ensure every subject row carries hours before approving.
+            $missing = $transcript->subjects->contains(fn ($s) => $s->theory_hours === null || $s->practical_hours === null);
+            if ($missing) {
+                return response()->json(['status' => 422, 'message' => 'Some subjects are missing theory/practical hours. Ask the institute to fill them.'], 422);
+            }
+
+            // Unique transcript number: RAHSC/TR/{approval year}/5 random digits.
+            do {
+                $transcriptNo = 'RAHSC/TR/' . date('Y') . '/' . str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+            } while (\App\Models\OldTranscript::where('transcript_no', $transcriptNo)->exists());
+
+            $transcript->transcript_no = $transcriptNo;
+            $transcript->issue_date = $issueDate->format('Y-m-d');
+            $transcript->status = \App\Models\OldTranscript::STATUS_APPROVED;
+            $transcript->approved_at = now();
+            $transcript->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Transcript approved successfully. Transcript No: ' . $transcriptNo,
+                'transcript_no' => $transcriptNo,
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Admin view of the approved old-student transcript design.
+     */
+    public function ViewOldStudentTranscript($transcriptId)
+    {
+        $transcript = \App\Models\OldTranscript::with('subjects')
+            ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
+            ->findOrFail($transcriptId);
+
+        return $this->renderOldTranscriptView($transcript);
+    }
+
+    /**
+     * Shared rendering of the transcript design page (used by admin + institute).
+     */
+    public function renderOldTranscriptView($transcript)
+    {
+        $data = (new \App\Services\OldTranscriptService())->buildTranscriptViewData($transcript);
+
+        return view('admindashboard.old-student-transcript', $data);
     }
 }

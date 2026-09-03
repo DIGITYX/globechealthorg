@@ -733,6 +733,9 @@
                                     <div class="academics-old-center-fee-view-view" style="display:none;">
                                         @include('components.academics-old-center-fee-view')
                                     </div>
+                                    <div class="academics-old-document-fee-view" style="display:none;">
+                                        @include('components.academics-old-document-fee')
+                                    </div>
                                     <div class="academics-22-26-department-add-view" style="display:none;">
                                         @include('components.academics-22-26-department-add')
                                     </div>
@@ -3102,6 +3105,160 @@
                                             </div>
                                             <div id="old-certificate-empty" class="text-center text-muted fze py-4" style="display:none;">
                                                 <i class="bi bi-info-circle me-2"></i>No old students ready for certificate yet. All course marksheets must be approved by admin first.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Old Student Transcript (request / pending / approved) --}}
+                                    <div class="nav-old-student-transcript-view" style="display:none;">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-file-earmark-text me-2"></i>Old Student Transcript</h5>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">filter by institute</label>
+                                                    <select class="form-select shadow-none fze main-font" id="old-transcript-institute-filter">
+                                                        <option value="">-- All Institutes --</option>
+                                                        @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <ul class="nav nav-tabs mb-2" id="oldTranscriptTabs" role="tablist">
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link active fze main-font text-capitalize" id="old-transcript-request-tab" data-bs-toggle="tab" data-bs-target="#old-transcript-request-pane" type="button" role="tab">request</button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link fze main-font text-capitalize" id="old-transcript-pending-tab" data-bs-toggle="tab" data-bs-target="#old-transcript-pending-pane" type="button" role="tab">pending</button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link fze main-font text-capitalize" id="old-transcript-approved-tab" data-bs-toggle="tab" data-bs-target="#old-transcript-approved-pane" type="button" role="tab">approved</button>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content" id="oldTranscriptTabContent">
+                                                <div class="tab-pane fade show active" id="old-transcript-request-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Eligibility</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="old-transcript-request-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="old-transcript-request-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No transcript requests yet.
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="old-transcript-pending-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Hours Filled</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sent On</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="old-transcript-pending-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="old-transcript-pending-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No transcripts awaiting review.
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="old-transcript-approved-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment No</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student Name</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Transcript No</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Fee Paid (₹)</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="old-transcript-approved-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="old-transcript-approved-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No approved transcripts yet.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Old Transcript Reject Modal --}}
+                                    <div class="modal fade" id="oldTRejectModal" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content border-0 shadow">
+                                                <div class="modal-header" style="background-color:#7a0202;">
+                                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-x-circle me-2"></i>Reject / Send Back Transcript</h5>
+                                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="result-oldt-reject mb-2"></div>
+                                                    <input type="hidden" id="oldt-reject-id">
+                                                    <div class="mb-2">
+                                                        <label class="form-label fze main-font text-capitalize">Reason <span class="text-danger">*</span></label>
+                                                        <textarea class="form-control shadow-none fze main-font" id="oldt-reject-reason" rows="3" placeholder="Enter the reason..."></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
+                                                    <button type="button" class="btn text-white fze px-4" id="oldt-reject-confirm-btn" style="background-color:#7a0202;">Confirm</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Old Transcript Final Approve Modal --}}
+                                    <div class="modal fade" id="oldTFinalModal" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content border-0 shadow">
+                                                <div class="modal-header" style="background-color:#7a0202;">
+                                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-check-circle me-2"></i>Approve Transcript</h5>
+                                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="result-oldt-final mb-2"></div>
+                                                    <input type="hidden" id="oldt-final-id">
+                                                    <div class="mb-2">
+                                                        <label class="form-label fze main-font text-capitalize">Date of Issue (dd/mm/yyyy) <span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control shadow-none fze main-font datepicker" id="oldt-final-date" placeholder="dd/mm/yyyy" maxlength="10" value="{{ date('d/m/Y') }}">
+                                                        <small class="text-muted fze">Transcript No will be generated as RAHSC/TR/{year}/{5 random digits}.</small>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
+                                                    <button type="button" class="btn text-white fze px-4" id="oldt-final-confirm-btn" style="background-color:#7a0202;"><i class="bi bi-check-lg me-1"></i>Approve</button>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>

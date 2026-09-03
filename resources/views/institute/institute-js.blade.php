@@ -4548,4 +4548,249 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         window.addEventListener('focus', function() {
             if (instMarksRefreshPending) instRefreshMarksEntryTables();
         });
+
+        // ═══════════════════════════════════════════════════════════
+        // OLD STUDENT TRANSCRIPT (institute) — request / pending / approved
+        // ═══════════════════════════════════════════════════════════
+        var instOldTActiveTab = 'request';
+
+        function instOldTMsg(selector, type, text) {
+            $(selector).html('<div class="alert alert-' + type + ' alert-dismissible fade show fze py-2 mb-0"><strong>' + text + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+        }
+
+        function instOldTRenderTab(tab) {
+            instOldTActiveTab = tab;
+            var tbodyMap = { request: '#inst-old-t-request-tbody', pending: '#inst-old-t-pending-tbody', approved: '#inst-old-t-approved-tbody' };
+            var emptyMap = { request: '#inst-old-t-request-empty', pending: '#inst-old-t-pending-empty', approved: '#inst-old-t-approved-empty' };
+            var $tbody = $(tbodyMap[tab]);
+            $tbody.html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(emptyMap[tab]).hide();
+            $.get('{{ route("institute-old-transcripts") }}', { tab: tab, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                if (!rows.length) {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (t, i) {
+                    if (tab === 'request') {
+                        var statusHtml, actionHtml = '—';
+                        if (t.status === 'rejected') {
+                            statusHtml = '<span class="badge bg-danger fze" title="' + (t.rejection_reason || '') + '">Rejected</span> ' +
+                                '<small class="text-danger fze d-block">' + (t.rejection_reason || '') + '</small>';
+                            actionHtml = '<button class="btn btn-sm btn-outline-primary fze inst-old-t-retry" data-enrollment="' + t.enrollment_no + '"><i class="bi bi-arrow-repeat me-1"></i>Request Again</button>';
+                        } else {
+                            statusHtml = '<span class="badge bg-warning text-dark fze">Waiting for admin approval</span>';
+                        }
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="fze">' + t.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.requested_at || '-') + '</td>' +
+                            '<td class="fze">' + statusHtml + '</td>' +
+                            '<td class="text-center">' + actionHtml + '</td></tr>';
+                    } else if (tab === 'pending') {
+                        var pStatus, pAction;
+                        if (t.status === 'submitted') {
+                            pStatus = '<span class="badge bg-primary fze">Sent for approval</span>';
+                            pAction = '<span class="text-muted fze">Waiting for admin</span>';
+                        } else {
+                            pStatus = '<span class="badge bg-info text-dark fze">Enter subject hours</span>';
+                            pAction = '<button class="btn btn-sm btn-success fze inst-old-t-hours" data-id="' + t.id + '"><i class="bi bi-clock-history me-1"></i>Enter Hours</button>';
+                        }
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="fze">' + t.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
+                            '<td class="fze">' + pStatus + '</td>' +
+                            '<td class="fze text-center">' + (t.amount !== null && t.amount !== undefined ? Number(t.amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.hours_submitted_at || '-') + '</td>' +
+                            '<td class="text-center">' + pAction + '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="fze">' + t.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
+                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
+                            '<td class="text-center"><a href="{{ url("institute/old-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $tbody.html(html);
+                $(emptyMap[tab]).hide();
+            }).fail(function () {
+                $tbody.html('');
+                $(emptyMap[tab]).show();
+            });
+        }
+
+        // Transcript sidebar tab opened → load request list
+        $('#v-pills-old-transcript-tab').on('shown.bs.tab', function () {
+            instOldTRenderTab('request');
+        });
+        $('button[data-bs-target="#inst-old-t-request-pane"]').on('shown.bs.tab', function () { instOldTRenderTab('request'); });
+        $('button[data-bs-target="#inst-old-t-pending-pane"]').on('shown.bs.tab', function () { instOldTRenderTab('pending'); });
+        $('button[data-bs-target="#inst-old-t-approved-pane"]').on('shown.bs.tab', function () { instOldTRenderTab('approved'); });
+
+        // Ask permission — creates the transcript request
+        $('#inst-old-t-request-btn').on('click', function () {
+            var btn = $(this);
+            var enrollment = $('#inst-old-t-enrollment').val().trim();
+            if (!enrollment) {
+                instOldTMsg('.result-inst-old-t-request', 'danger', 'Please enter an enrollment number.');
+                return;
+            }
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-old-transcript-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Ask Permission');
+                $('#inst-old-t-enrollment').val('');
+                instOldTMsg('.result-inst-old-t-request', 'success', res.message || 'Request sent.');
+                instOldTRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Ask Permission');
+                instOldTMsg('.result-inst-old-t-request', 'danger', msg);
+            });
+        });
+
+        // Retry a rejected request
+        $(document).on('click', '.inst-old-t-retry', function () {
+            var enrollment = $(this).data('enrollment');
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-old-transcript-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                instOldTMsg('.result-inst-old-t-request', 'success', res.message || 'Request sent.');
+                instOldTRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                instOldTMsg('.result-inst-old-t-request', 'danger', msg);
+            });
+        });
+
+        // Open the hours-entry modal for a pending transcript
+        function instOldTLoadHoursModal(id) {
+            $('#inst-old-t-hours-id').val(id);
+            $('.result-inst-old-t-hours').html('');
+            $('#inst-old-t-hours-body').html('<p class="text-center text-muted fze py-3"><i class="bi bi-hourglass-split me-2"></i>Loading subjects...</p>');
+            $('#inst-old-t-save-hours-btn').prop('disabled', true);
+            $('#inst-old-t-send-btn').prop('disabled', true);
+            new bootstrap.Modal(document.getElementById('instOldTHoursModal')).show();
+
+            $.get('{{ url("institute/old-transcript/subjects") }}/' + id, { _t: Date.now() }, function (res) {
+                var data = res.data;
+                $('#inst-old-t-hours-info').html('<strong>' + data.student_name + '</strong> — ' + data.enrollment_no + ' &nbsp;|&nbsp; ' + data.course +
+                    (data.rejection_reason ? ' &nbsp;<span class="text-danger">Note: ' + data.rejection_reason + '</span>' : ''));
+                var body = '';
+                data.years.forEach(function (yr) {
+                    body += '<h6 class="main-font fw-bold fze mt-3" style="background-color:#f9f0c9; padding:5px;">' + yr.year + '</h6>';
+                    body += '<div class="table-responsive"><table class="table table-bordered table-sm mb-2">' +
+                        '<thead><tr>' +
+                        '<th class="fze">Subject Code</th>' +
+                        '<th class="fze">Subject</th>' +
+                        '<th class="fze text-center">Max Marks (T/P)</th>' +
+                        '<th class="fze text-center">Obtained (T/P)</th>' +
+                        '<th class="fze text-center">Grade</th>' +
+                        '<th class="fze text-center">Theory Hours</th>' +
+                        '<th class="fze text-center">Practical Hours</th>' +
+                        '</tr></thead><tbody>';
+                    yr.rows.forEach(function (r) {
+                        var maxT = r.theory_max_marks != null ? r.theory_max_marks : 0;
+                        var maxP = r.practical_max_marks != null ? r.practical_max_marks : 0;
+                        var obtT = r.theory_marks != null ? r.theory_marks : 0;
+                        var obtP = r.practical_marks != null ? r.practical_marks : 0;
+                        var thVal = r.theory_hours != null ? r.theory_hours : '';
+                        var phVal = r.practical_hours != null ? r.practical_hours : '';
+                        body += '<tr>' +
+                            '<td class="fze">' + (r.subject_code || '-') + '</td>' +
+                            '<td class="fze">' + r.subject_name + '</td>' +
+                            '<td class="fze text-center">' + maxT + ' / ' + maxP + '</td>' +
+                            '<td class="fze text-center">' + obtT + ' / ' + obtP + '</td>' +
+                            '<td class="fze text-center">' + (r.grade || '-') + '</td>' +
+                            '<td class="text-center"><input type="number" min="0" class="form-control form-control-sm fze text-center inst-old-t-th" data-sid="' + r.subject_id + '" value="' + thVal + '" ' + (data.editable ? '' : 'disabled') + '></td>' +
+                            '<td class="text-center"><input type="number" min="0" class="form-control form-control-sm fze text-center inst-old-t-ph" data-sid="' + r.subject_id + '" value="' + phVal + '" ' + (data.editable ? '' : 'disabled') + '></td>' +
+                            '</tr>';
+                    });
+                    body += '</tbody></table></div>';
+                });
+                if (!data.years.length) body = '<p class="text-muted fze">No approved-year subjects found for this student.</p>';
+                $('#inst-old-t-hours-body').html(body);
+                if (!data.editable) {
+                    $('#inst-old-t-save-hours-btn').prop('disabled', true);
+                    $('#inst-old-t-send-btn').prop('disabled', true);
+                    $('#inst-old-t-hours-info').append(' &nbsp;<span class="badge bg-primary fze">Sent for approval — read only</span>');
+                } else {
+                    $('#inst-old-t-save-hours-btn').prop('disabled', false);
+                    $('#inst-old-t-send-btn').prop('disabled', false);
+                }
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to load subjects.';
+                $('#inst-old-t-hours-body').html('<div class="alert alert-danger fze py-2">' + msg + '</div>');
+            });
+        }
+
+        $(document).on('click', '.inst-old-t-hours', function () {
+            instOldTLoadHoursModal($(this).data('id'));
+        });
+
+        function instOldTCollectHours() {
+            var id = $('#inst-old-t-hours-id').val();
+            var subjects = [];
+            $('#inst-old-t-hours-body .inst-old-t-th').each(function () {
+                var sid = $(this).data('sid');
+                var ph = $(this).closest('tr').find('.inst-old-t-ph').val();
+                subjects.push({ subject_id: sid, theory_hours: $(this).val(), practical_hours: ph });
+            });
+            return { transcript_id: id, subjects: subjects };
+        }
+
+        function instOldTSaveHours(cb, cbErr) {
+            var payload = instOldTCollectHours();
+            if (!payload.subjects.length) {
+                instOldTMsg('.result-inst-old-t-hours', 'danger', 'No subjects to save.');
+                return;
+            }
+            var invalid = payload.subjects.some(function (s) { return s.theory_hours === '' || s.practical_hours === ''; });
+            if (invalid) {
+                instOldTMsg('.result-inst-old-t-hours', 'danger', 'Please fill theory and practical hours for every subject.');
+                return;
+            }
+            $.post('{{ route("institute-old-transcript-hours") }}', $.extend({ _token: '{{ csrf_token() }}' }, payload), function (res) {
+                instOldTMsg('.result-inst-old-t-hours', 'success', res.message || 'Hours saved.');
+                if (cb) cb();
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Save failed.';
+                instOldTMsg('.result-inst-old-t-hours', 'danger', msg);
+                if (cbErr) cbErr();
+            });
+        }
+
+        $('#inst-old-t-save-hours-btn').on('click', function () {
+            instOldTSaveHours(null, null);
+        });
+
+        $('#inst-old-t-send-btn').on('click', function () {
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            instOldTSaveHours(function () {
+                var id = $('#inst-old-t-hours-id').val();
+                $.post('{{ route("institute-old-transcript-submit") }}', { _token: '{{ csrf_token() }}', transcript_id: id }, function (res) {
+                    instOldTMsg('.result-inst-old-t-hours', 'success', res.message || 'Sent for approval.');
+                    btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Save &amp; Send for Approval');
+                    bootstrap.Modal.getInstance(document.getElementById('instOldTHoursModal')).hide();
+                    instOldTRenderTab('pending');
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Submit failed.';
+                    btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Save &amp; Send for Approval');
+                    instOldTMsg('.result-inst-old-t-hours', 'danger', msg);
+                });
+            }, function () {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Save &amp; Send for Approval');
+            });
+        });
 </script>

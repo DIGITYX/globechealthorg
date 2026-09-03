@@ -861,6 +861,14 @@
                 view: '.nav-student-226-certificate-view'
             },
             {
+                nav: '.nav-academics-old-document-fee',
+                view: '.academics-old-document-fee-view'
+            },
+            {
+                nav: '.nav-old-student-transcript',
+                view: '.nav-old-student-transcript-view'
+            },
+            {
                 nav: '#students-multiple-courses-nav',
                 view: '.students-multiple-courses-view'
             }];
@@ -13603,45 +13611,6 @@ function dsFormatDisplay(dateStr) {
         // (Set Current removed from the old academic session — old student money cut is
         // now based on the institute's allotted old fee tier, not on the session.)
 
-        // ── Academics Old: Occupied ──
-        function loadAcademicsOldOccupied() {
-            var tbody = $('#academics-old-occ-tbody');
-            var empty = $('#academics-old-occ-empty');
-            tbody.html('<tr><td colspan="8" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
-            empty.hide();
-            $.ajax({
-                url: '{{ route("academics-old-fetch-occupied") }}',
-                type: 'GET',
-                success: function(res) {
-                    tbody.empty();
-                    if (res.data && res.data.length > 0) {
-                        $.each(res.data, function(i, item) {
-                            var available = (item.total_seats || 0) - (item.filled_seats || 0);
-                            tbody.append(
-                                '<tr>' +
-                                '<td class="fze main-font text-center">' + item.id + '</td>' +
-                                '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
-                                '<td class="fze main-font">' + (item.course || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.session || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.month || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center fw-bold">' + (item.total_seats || 0) + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.filled_seats || 0) + '</td>' +
-                                '<td class="fze main-font text-center">' + (available < 0 ? 0 : available) + '</td>' +
-                                '</tr>'
-                            );
-                        });
-                    } else {
-                        tbody.html('');
-                        empty.show();
-                    }
-                },
-                error: function() {
-                    tbody.html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
-                }
-            });
-        }
-
-
         // ── Academics Old: Batch Schedule ──
         // Load courses by department for batch schedule
         // ── Old Batch: Department → Course (with duration for batch type auto-calculation) ──
@@ -16886,5 +16855,274 @@ function dsFormatDisplay(dateStr) {
         $('#confirm-reject-sem-btn').data('context', '226');
         new bootstrap.Modal(document.getElementById('rejectSemesterModal')).show();
     });
+
+        // ═══════════════════════════════════════════════════════════
+        // DOCUMENT FEE (old academic) — row-by-row save per course
+        // ═══════════════════════════════════════════════════════════
+        $(document).on('click', '.nav-academics-old-document-fee', function () {
+            if ($('#docfee-dept').find('option').length <= 1) {
+                $.get('{{ route("academics-old-fetch-departments") }}', function (res) {
+                    var html = '<option value="">-- Select Department --</option>';
+                    if (res && res.length) {
+                        res.forEach(function (item) {
+                            if (item.department) html += '<option value="' + item.department + '">' + item.department + '</option>';
+                        });
+                    }
+                    $('#docfee-dept').html(html);
+                });
+            }
+        });
+
+        $('#docfee-dept').on('change', function () {
+            var dept = $(this).val();
+            if (!dept) {
+                $('#docfee-table-wrapper').hide();
+                $('#docfee-empty').show();
+                return;
+            }
+            $('#docfee-tbody').html('<tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr>');
+            $.get('{{ route("admin-old-document-fees") }}', { department: dept, _t: Date.now() }, function (feeRes) {
+                var existing = {};
+                (feeRes.data || []).forEach(function (f) { existing[f.course] = f; });
+                $.post('{{ route("academics-old-fetch-courses-by-dept") }}', { _token: '{{ csrf_token() }}', department: dept }, function (res) {
+                    var courses = (res && res.courses) ? res.courses : [];
+                    if (!courses.length) {
+                        $('#docfee-tbody').html('');
+                        $('#docfee-table-wrapper').hide();
+                        $('#docfee-empty').show();
+                        return;
+                    }
+                    var rows = '';
+                    courses.forEach(function (c, idx) {
+                        var f = existing[c.course] || {};
+                        var v1 = (f.transcript_new_fee !== undefined && f.transcript_new_fee !== null) ? f.transcript_new_fee : 0;
+                        var v2 = (f.transcript_duplicate_fee !== undefined && f.transcript_duplicate_fee !== null) ? f.transcript_duplicate_fee : 0;
+                        var v3 = (f.marksheet_duplicate_fee !== undefined && f.marksheet_duplicate_fee !== null) ? f.marksheet_duplicate_fee : 0;
+                        var v4 = (f.certificate_duplicate_fee !== undefined && f.certificate_duplicate_fee !== null) ? f.certificate_duplicate_fee : 0;
+                        rows += '<tr data-course="' + c.course + '" data-dept="' + dept + '">' +
+                            '<td class="fze text-center align-middle">' + (idx + 1) + '</td>' +
+                            '<td class="fze main-font text-capitalize align-middle">' + c.course + '</td>' +
+                            '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee-tn" min="0" step="0.01" value="' + v1 + '"></td>' +
+                            '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee-td" min="0" step="0.01" value="' + v2 + '"></td>' +
+                            '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee-md" min="0" step="0.01" value="' + v3 + '"></td>' +
+                            '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee-cd" min="0" step="0.01" value="' + v4 + '"></td>' +
+                            '<td class="text-center align-middle"><button class="btn btn-sm text-white fze docfee-save" style="background-color:#7a0202;"><i class="bi bi-save me-1"></i>Save</button></td></tr>';
+                    });
+                    $('#docfee-tbody').html(rows);
+                    $('#docfee-table-wrapper').show();
+                    $('#docfee-empty').hide();
+                }).fail(function () {
+                    $('#docfee-tbody').html('');
+                    $('#docfee-table-wrapper').hide();
+                    $('#docfee-empty').show();
+                });
+            });
+        });
+
+        $(document).on('click', '.docfee-save', function () {
+            var row = $(this).closest('tr');
+            var btn = $(this);
+            var payload = {
+                _token: '{{ csrf_token() }}',
+                department: row.data('dept'),
+                course: row.data('course'),
+                transcript_new_fee: row.find('.docfee-tn').val(),
+                transcript_duplicate_fee: row.find('.docfee-td').val(),
+                marksheet_duplicate_fee: row.find('.docfee-md').val(),
+                certificate_duplicate_fee: row.find('.docfee-cd').val()
+            };
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Saving...');
+            $.post('{{ route("admin-old-document-fee-save") }}', payload, function (res) {
+                showLiveToast('success', 'Document Fee', res.message || 'Saved successfully.');
+                btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Save');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Save failed.';
+                showLiveToast('danger', 'Document Fee', msg);
+                btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Save');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════
+        // OLD STUDENT TRANSCRIPT — request / pending / approved
+        // ═══════════════════════════════════════════════════════════
+        var oldTActiveTab = 'request';
+
+        function loadAdminOldTranscripts(tab) {
+            oldTActiveTab = tab;
+            var institute = $('#old-transcript-institute-filter').val() || '';
+            var tbodyMap = { request: '#old-transcript-request-tbody', pending: '#old-transcript-pending-tbody', approved: '#old-transcript-approved-tbody' };
+            var emptyMap = { request: '#old-transcript-request-empty', pending: '#old-transcript-pending-empty', approved: '#old-transcript-approved-empty' };
+            var $tbody = $(tbodyMap[tab]);
+            $tbody.html('<tr><td colspan="12" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(emptyMap[tab]).hide();
+
+            $.get('{{ route("admin-old-transcripts") }}', { tab: tab, institute: institute, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                if (!rows.length) {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (t, i) {
+                    if (tab === 'request') {
+                        var eligHtml = '<span class="badge bg-secondary fze">Student not found</span>';
+                        var canApprove = false;
+                        if (t.checks) {
+                            eligHtml = '';
+                            canApprove = true;
+                            t.checks.forEach(function (c) {
+                                var color = c.ok ? 'bg-success' : 'bg-danger';
+                                var mark = c.ok ? '✓' : '✗';
+                                eligHtml += '<span class="badge ' + color + ' fze me-1" title="' + c.message + '">' + c.label + ' ' + mark + '</span>';
+                                if (!c.ok) canApprove = false;
+                            });
+                        }
+                        if (!t.fee_configured) canApprove = false;
+                        if (t.has_approved_transcript) canApprove = false;
+                        var feeTxt = t.fee_configured ? Number(t.fee).toFixed(2) : '<span class="text-danger fze">Not set</span>';
+                        var approveTitle = (!t.eligible || !t.fee_configured || t.has_approved_transcript) ? 'Cannot approve — check eligibility/fee above.' : 'Approve request, check eligibility and debit wallet';
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="fze">' + t.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.requested_at || '-') + '</td>' +
+                            '<td class="fze">' + eligHtml + '</td>' +
+                            '<td class="fze text-center">' + feeTxt + '</td>' +
+                            '<td class="text-center">' +
+                            '<button class="btn btn-sm btn-success fze me-1 oldt-approve-req" data-id="' + t.id + '" ' + (canApprove ? '' : 'disabled') + ' title="' + approveTitle + '"><i class="bi bi-check-circle me-1"></i>Approve</button>' +
+                            '<button class="btn btn-sm btn-warning fze oldt-reject" data-id="' + t.id + '"><i class="bi bi-x-circle me-1"></i>Reject</button>' +
+                            '</td></tr>';
+                    } else if (tab === 'pending') {
+                        var isSubmitted = t.status === 'submitted';
+                        var statusHtml = isSubmitted
+                            ? '<span class="badge bg-primary fze">Sent for approval</span>'
+                            : '<span class="badge bg-warning text-dark fze">Waiting for institute hours</span>';
+                        var approveBtn = isSubmitted
+                            ? '<button class="btn btn-sm btn-success fze me-1 oldt-final-approve" data-id="' + t.id + '" title="Final approval — enters date of issue and generates transcript number"><i class="bi bi-check-circle me-1"></i>Approve</button>'
+                            : '<button class="btn btn-sm btn-success fze me-1" disabled title="Institute must fill subject hours first"><i class="bi bi-check-circle me-1"></i>Approve</button>';
+                        var sendBack = isSubmitted ? '<button class="btn btn-sm btn-warning fze oldt-reject" data-id="' + t.id + '"><i class="bi bi-arrow-counterclockwise me-1"></i>Send Back</button>' : '';
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="fze">' + t.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + statusHtml + '</td>' +
+                            '<td class="fze text-center">' + (t.hours_filled !== undefined ? t.hours_filled + '/' + t.hours_total : '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.hours_submitted_at || '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.amount !== null && t.amount !== undefined ? Number(t.amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="text-center">' + approveBtn + sendBack + '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="fze">' + t.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
+                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.amount !== null && t.amount !== undefined ? Number(t.amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="text-center"><a href="{{ url("admin/old-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $tbody.html(html);
+                $(emptyMap[tab]).hide();
+            }).fail(function () {
+                $tbody.html('');
+                $(emptyMap[tab]).show();
+            });
+        }
+
+        $(document).on('click', '.nav-old-student-transcript', function () {
+            loadAdminOldTranscripts('request');
+        });
+
+        $('button[data-bs-target="#old-transcript-request-pane"]').on('shown.bs.tab', function () { loadAdminOldTranscripts('request'); });
+        $('button[data-bs-target="#old-transcript-pending-pane"]').on('shown.bs.tab', function () { loadAdminOldTranscripts('pending'); });
+        $('button[data-bs-target="#old-transcript-approved-pane"]').on('shown.bs.tab', function () { loadAdminOldTranscripts('approved'); });
+        $('#old-transcript-institute-filter').on('change', function () {
+            loadAdminOldTranscripts(oldTActiveTab);
+        });
+
+        // Approve request → eligibility + wallet debit
+        $(document).on('click', '.oldt-approve-req', function () {
+            var id = $(this).data('id');
+            var btn = $(this);
+            if (!confirm('Approve this transcript request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The document fee will be debited from the institute wallet.')) return;
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
+            $.post('{{ route("admin-old-transcript-approve-request") }}', { _token: '{{ csrf_token() }}', id: id }, function (res) {
+                showLiveToast('success', 'Old Student Transcript', res.message || 'Approved.');
+                loadAdminOldTranscripts('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                showLiveToast('danger', 'Old Student Transcript', msg);
+                btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+            });
+        });
+
+        // Reject / send-back modal
+        $(document).on('click', '.oldt-reject', function () {
+            $('#oldt-reject-id').val($(this).data('id'));
+            $('#oldt-reject-reason').val('');
+            $('.result-oldt-reject').html('');
+            new bootstrap.Modal(document.getElementById('oldTRejectModal')).show();
+        });
+
+        $('#oldt-reject-confirm-btn').on('click', function () {
+            var btn = $(this);
+            var id = $('#oldt-reject-id').val();
+            var reason = $('#oldt-reject-reason').val().trim();
+            if (!reason) {
+                $('.result-oldt-reject').html('<div class="alert alert-danger fze py-2 mb-2">Please enter a reason.</div>');
+                return;
+            }
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("admin-old-transcript-reject") }}', { _token: '{{ csrf_token() }}', id: id, reason: reason }, function (res) {
+                btn.prop('disabled', false).html('Confirm');
+                bootstrap.Modal.getInstance(document.getElementById('oldTRejectModal')).hide();
+                showLiveToast('success', 'Old Student Transcript', res.message || 'Done.');
+                loadAdminOldTranscripts(oldTActiveTab);
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed.';
+                $('.result-oldt-reject').html('<div class="alert alert-danger fze py-2 mb-2">' + msg + '</div>');
+                btn.prop('disabled', false).html('Confirm');
+            });
+        });
+
+        // Final approval modal (date of issue input)
+        $(document).on('click', '.oldt-final-approve', function () {
+            $('#oldt-final-id').val($(this).data('id'));
+            $('.result-oldt-final').html('');
+            var today = new Date();
+            var dd = ('0' + today.getDate()).slice(-2);
+            var mm = ('0' + (today.getMonth() + 1)).slice(-2);
+            $('#oldt-final-date').val(dd + '/' + mm + '/' + today.getFullYear());
+            new bootstrap.Modal(document.getElementById('oldTFinalModal')).show();
+        });
+
+        $('#oldt-final-confirm-btn').on('click', function () {
+            var btn = $(this);
+            var id = $('#oldt-final-id').val();
+            var dateStr = $('#oldt-final-date').val().trim();
+            if (!/^\d{2}\/\d{2}\/\d{4}$/.test(dateStr)) {
+                $('.result-oldt-final').html('<div class="alert alert-danger fze py-2 mb-2">Please enter the date of issue in dd/mm/yyyy format.</div>');
+                return;
+            }
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
+            $.post('{{ route("admin-old-transcript-final-approve") }}', { _token: '{{ csrf_token() }}', id: id, issue_date: dateStr }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve');
+                bootstrap.Modal.getInstance(document.getElementById('oldTFinalModal')).hide();
+                showLiveToast('success', 'Old Student Transcript', res.message || 'Approved.');
+                loadAdminOldTranscripts('pending');
+                loadAdminOldTranscripts('approved');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                $('.result-oldt-final').html('<div class="alert alert-danger fze py-2 mb-2">' + msg + '</div>');
+                btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve');
+            });
+        });
 
 </script>

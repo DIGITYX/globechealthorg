@@ -2,17 +2,93 @@
 
 namespace App\Services;
 
+use App\Models\AddSign;
 use App\Models\StudentDocument;
 use chillerlan\QRCode\QRCode;
 use chillerlan\QRCode\QROptions;
 use chillerlan\QRCode\Output\QRGdImagePNG;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Picqer\Barcode\BarcodeGeneratorPNG;
 
 class StudentDocumentService
 {
+    /** Sign image fields stored on the Add Sign row (id=1). */
+    private const SIGN_FIELDS = [
+        'prepared_by', 'checked_by', 'examination_controller',
+        'verified_by', 'director_academics', 'stamp_pic',
+    ];
+
+    /**
+     * Freeze the current Add Sign images onto this document (marksheet /
+     * id card / certificate). The images are COPIED into a dedicated snapshot
+     * folder so later changes to Add Sign never alter already-issued documents.
+     * Idempotent: a document that already has a snapshot is never overwritten.
+     */
+    public function freezeSigns(StudentDocument $document): void
+    {
+        $meta = is_array($document->metadata) ? $document->metadata : [];
+        if (!empty($meta['signs']) && is_array($meta['signs'])) return;
+
+        $sign = AddSign::first();
+        if (!$sign) return;
+
+        $snapshot = $this->snapshotPaths($document, $sign);
+        if (!$snapshot) return;
+
+        $meta['signs'] = $snapshot;
+        $document->metadata = $meta;
+        $document->save();
+    }
+
+    /**
+     * Resolve the sign image path for every Add Sign field — the document's
+     * frozen snapshot when one exists, otherwise the current Add Sign value.
+     */
+    public function signPaths(?StudentDocument $document = null): array
+    {
+        $sign = AddSign::first();
+        $paths = [];
+        foreach (self::SIGN_FIELDS as $field) {
+            $paths[$field] = trim((string) ($sign->{$field} ?? ''));
+        }
+        if ($document) {
+            $meta = is_array($document->metadata) ? $document->metadata : [];
+            if (!empty($meta['signs']) && is_array($meta['signs'])) {
+                foreach (self::SIGN_FIELDS as $field) {
+                    if (!empty($meta['signs'][$field])) {
+                        $paths[$field] = $meta['signs'][$field];
+                    }
+                }
+            }
+        }
+        return $paths;
+    }
+
+    /**
+     * Copy the current sign files into the snapshot folder (unique per doc id)
+     * and return field => snapshot path. Falls back to the live path only if
+     * the source file is missing.
+     */
+    private function snapshotPaths(StudentDocument $document, AddSign $sign): array
+    {
+        $storage = Storage::disk('public');
+        $snapshot = [];
+        foreach (self::SIGN_FIELDS as $field) {
+            $rel = trim((string) ($sign->{$field} ?? ''));
+            if ($rel === '') continue;
+            $ext = strtolower(pathinfo($rel, PATHINFO_EXTENSION)) ?: 'png';
+            $dest = 'signsnapshots/' . $document->id . '_' . $field . '.' . $ext;
+            if ($storage->exists($rel) && !$storage->exists($dest)) {
+                $storage->copy($rel, $dest);
+            }
+            $snapshot[$field] = $storage->exists($dest) ? $dest : $rel;
+        }
+        return $snapshot;
+    }
+
     public function issue(string $enrollmentNo, string $studentType, string $documentType, ?string $scope = null, ?string $serialPrefix = null, array $metadata = []): StudentDocument
     {
         $identity = [

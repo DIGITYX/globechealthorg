@@ -362,6 +362,16 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/old-student-details/{id}", "GetOldStudentDetailsAdmin")->name("admin-old-student-details");
         Route::get("rahsc-certificate/{id}", "RahscCertificate")->name("rahsc-certificate");
 
+        // Document fees + Old Student Transcript (admin side)
+        Route::get("admin/document-fees", "FetchOldDocumentFees")->name("admin-old-document-fees");
+        Route::post("admin/document-fees/save", "SaveOldDocumentFee")->name("admin-old-document-fee-save");
+        Route::post("admin/document-fees/delete/{id}", "DeleteOldDocumentFee")->name("admin-old-document-fee-delete");
+        Route::get("admin/old-transcripts", "FetchAdminTranscripts")->name("admin-old-transcripts");
+        Route::post("admin/old-transcript/approve-request", "ApproveTranscriptRequest")->name("admin-old-transcript-approve-request");
+        Route::post("admin/old-transcript/reject", "RejectTranscriptRequest")->name("admin-old-transcript-reject");
+        Route::post("admin/old-transcript/final-approve", "ApproveTranscriptFinal")->name("admin-old-transcript-final-approve");
+        Route::get("admin/old-transcript/view/{transcriptId}", "ViewOldStudentTranscript")->name("admin-old-transcript-view");
+
         // Old Department / Course / Subject views
         Route::get("admin/old-departments", "FetchOldDepartments")->name("admin-old-departments");
         Route::get("admin/old-courses", "FetchOldCourses")->name("admin-old-courses");
@@ -980,6 +990,14 @@ Route::middleware("auth:center")->group(function () {
             Route::get("institute/passout/consolidated-marksheet/{enrollmentno}", "InstitutePassoutConsolidatedMarksheet");
             Route::get("institute/passout/migration-card/{enrollmentno}", "InstitutePassoutMigrationCard");
             Route::get("institute/passout/transcript-card/{enrollmentno}", "InstitutePassoutTranscriptCard");
+
+            // Old Student Transcript (institute side)
+            Route::post("institute/old-transcript/request", "InstituteRequestTranscript")->name("institute-old-transcript-request");
+            Route::get("institute/old-transcripts", "InstituteTranscriptLists")->name("institute-old-transcripts");
+            Route::get("institute/old-transcript/subjects/{transcriptId}", "FetchInstituteTranscriptSubjects")->name("institute-old-transcript-subjects");
+            Route::post("institute/old-transcript/hours", "SaveInstituteTranscriptHours")->name("institute-old-transcript-hours");
+            Route::post("institute/old-transcript/submit", "SubmitTranscriptForApproval")->name("institute-old-transcript-submit");
+            Route::get("institute/old-transcript/view/{transcriptId}", "InstituteViewTranscript")->name("institute-old-transcript-view");
 
             Route::get("institute/student/lookup/{identifier}", "LookupStudent");
 

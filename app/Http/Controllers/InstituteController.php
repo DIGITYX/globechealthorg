@@ -4498,4 +4498,315 @@ class InstituteController extends Controller
         return view('idcard.student-id-card', $data);
     }
 
+    // ═══════════════════════════════════════════════════════════════
+    // OLD STUDENT TRANSCRIPT (request / pending / approved)
+    // ═══════════════════════════════════════════════════════════════
+
+    /**
+     * Institute asks admin permission for a transcript of one of its own
+     * old students. One active request + one approved transcript per student.
+     */
+    public function InstituteRequestTranscript(Request $request)
+    {
+        $request->validate(['enrollment_no' => 'required|string']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+
+            $student = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentNo)
+                ->where('old_centre', $institute->institute_name)
+                ->first();
+
+            // Certificate-registry old students (the larger legacy population):
+            // the student belongs to this institute when the certificate's centre
+            // code/name matches the logged-in institute.
+            if (!$student) {
+                $legacy = \Illuminate\Support\Facades\DB::table('clg_certificate')
+                    ->where('enrollment_no', $enrollmentNo)
+                    ->where('deleted', 0)
+                    ->orderBy('id')
+                    ->first();
+
+                if ($legacy) {
+                    $instituteCode = trim((string) ($institute->institute_code ?? ''));
+                    $centerCode = trim((string) ($legacy->center_code ?? ''));
+                    $centerName = (string) ($legacy->center_name ?? '');
+                    $owned = ($instituteCode !== '' && $centerCode !== '' && strcasecmp($instituteCode, $centerCode) === 0)
+                        || (!empty($institute->institute_name) && $centerName !== '' && stripos($centerName, $institute->institute_name) !== false);
+                    if ($owned) {
+                        $student = $legacy;
+                    }
+                }
+            }
+
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No old student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            if (\App\Models\OldTranscript::hasApprovedTranscript($enrollmentNo)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A transcript is already approved for this student. Duplicate transcripts are not allowed.',
+                ], 422);
+            }
+
+            if (\App\Models\OldTranscript::hasActiveRequest($enrollmentNo)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A transcript request for this student is already in progress.',
+                ], 422);
+            }
+
+            $transcript = \App\Models\OldTranscript::create([
+                'institute_id' => $institute->id,
+                'institute_name' => $institute->institute_name,
+                'enrollment_no' => $enrollmentNo,
+                'student_name' => $student->old_name ?? $student->student_name ?? '',
+                'course' => $student->old_course ?? $student->course ?? '',
+                'department' => $student->old_course_department ?? null,
+                'status' => \App\Models\OldTranscript::STATUS_REQUEST,
+                'requested_at' => now(),
+            ]);
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Transcript request sent to admin for approval.',
+                'id' => $transcript->id,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute transcript lists per tab (request / pending / approved).
+     * The request tab also shows rejected ones (with reason) so the institute
+     * can retry.
+     */
+    public function InstituteTranscriptLists(Request $request)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\OldTranscript::where('institute_id', $institute->id);
+            if ($tab === 'request') {
+                $query->whereIn('status', [
+                    \App\Models\OldTranscript::STATUS_REQUEST,
+                    \App\Models\OldTranscript::STATUS_REJECTED,
+                ]);
+            } elseif ($tab === 'pending') {
+                $query->whereIn('status', [
+                    \App\Models\OldTranscript::STATUS_PENDING,
+                    \App\Models\OldTranscript::STATUS_SUBMITTED,
+                ]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\OldTranscript::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            $rows = $query->orderByDesc('id')->get()->map(function ($t) {
+                return [
+                    'id' => $t->id,
+                    'institute_id' => $t->institute_id,
+                    'institute_name' => $t->institute_name,
+                    'enrollment_no' => $t->enrollment_no,
+                    'student_name' => $t->student_name,
+                    'course' => $t->course,
+                    'status' => $t->status,
+                    'transcript_no' => $t->transcript_no,
+                    'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
+                    'amount' => $t->amount !== null ? (float) $t->amount : null,
+                    'rejection_reason' => $t->rejection_reason,
+                    'requested_at' => $t->requested_at ? $t->requested_at->format('d-m-Y h:i A') : null,
+                    'request_approved_at' => $t->request_approved_at ? $t->request_approved_at->format('d-m-Y h:i A') : null,
+                    'hours_submitted_at' => $t->hours_submitted_at ? $t->hours_submitted_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $t->approved_at ? $t->approved_at->format('d-m-Y h:i A') : null,
+                    'subjects_count' => $t->subjects()->count(),
+                    'hours_missing' => $t->subjects()
+                        ->whereNull('theory_hours')
+                        ->orWhereNull('practical_hours')
+                        ->count(),
+                ];
+            })->values();
+
+            return response()->json(['status' => 200, 'data' => $rows]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Subjects (grouped by approved year) of a pending/submitted transcript for
+     * the institute to fill in theory/practical attendance hours.
+     */
+    public function FetchInstituteTranscriptSubjects($transcriptId)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $transcript = \App\Models\OldTranscript::with('subjects')
+                ->where('id', $transcriptId)
+                ->where('institute_id', $institute->id)
+                ->whereIn('status', [
+                    \App\Models\OldTranscript::STATUS_PENDING,
+                    \App\Models\OldTranscript::STATUS_SUBMITTED,
+                ])
+                ->firstOrFail();
+
+            $years = [];
+            foreach ($transcript->subjects->groupBy('syllabus_year') as $year => $rows) {
+                $years[] = [
+                    'year' => $year,
+                    'rows' => $rows->values()->map(function ($s) {
+                        return [
+                            'subject_id' => $s->id,
+                            'subject_code' => $s->subject_code,
+                            'subject_name' => $s->subject_name,
+                            'theory_max_marks' => $s->theory_max_marks,
+                            'practical_max_marks' => $s->practical_max_marks,
+                            'theory_marks' => $s->theory_marks,
+                            'practical_marks' => $s->practical_marks,
+                            'grade' => $s->grade,
+                            'theory_hours' => $s->theory_hours,
+                            'practical_hours' => $s->practical_hours,
+                        ];
+                    }),
+                ];
+            }
+
+            return response()->json([
+                'status' => 200,
+                'data' => [
+                    'transcript_id' => $transcript->id,
+                    'enrollment_no' => $transcript->enrollment_no,
+                    'student_name' => $transcript->student_name,
+                    'course' => $transcript->course,
+                    'status' => $transcript->status,
+                    'editable' => $transcript->status === \App\Models\OldTranscript::STATUS_PENDING,
+                    'rejection_reason' => $transcript->rejection_reason,
+                    'years' => $years,
+                ],
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Save the institute-entered attendance hours for every subject of a
+     * pending transcript (still editable until the institute re-sends).
+     */
+    public function SaveInstituteTranscriptHours(Request $request)
+    {
+        $request->validate([
+            'transcript_id' => 'required|integer',
+            'subjects' => 'required|array|min:1',
+            'subjects.*.subject_id' => 'required|integer',
+            'subjects.*.theory_hours' => 'required|integer|min:0|max:5000',
+            'subjects.*.practical_hours' => 'required|integer|min:0|max:5000',
+        ]);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $transcript = \App\Models\OldTranscript::where('id', $request->transcript_id)
+                ->where('institute_id', $institute->id)
+                ->firstOrFail();
+
+            if ($transcript->status !== \App\Models\OldTranscript::STATUS_PENDING) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Hours can only be edited while the transcript is pending with the institute.',
+                ], 422);
+            }
+
+            foreach ($request->subjects as $entry) {
+                $subject = $transcript->subjects()
+                    ->where('id', $entry['subject_id'])
+                    ->first();
+                if (!$subject) {
+                    continue;
+                }
+                $subject->update([
+                    'theory_hours' => (int) $entry['theory_hours'],
+                    'practical_hours' => (int) $entry['practical_hours'],
+                ]);
+            }
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Subject hours saved. Click “Send for Approval” when you are done.',
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute re-sends the transcript (with hours) to the admin for final
+     * approval: pending → submitted.
+     */
+    public function SubmitTranscriptForApproval(Request $request)
+    {
+        $request->validate(['transcript_id' => 'required|integer']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $transcript = \App\Models\OldTranscript::with('subjects')
+                ->where('id', $request->transcript_id)
+                ->where('institute_id', $institute->id)
+                ->firstOrFail();
+
+            if ($transcript->status !== \App\Models\OldTranscript::STATUS_PENDING) {
+                return response()->json(['status' => 422, 'message' => 'This transcript is not pending with the institute.'], 422);
+            }
+
+            $missing = $transcript->subjects->contains(fn ($s) => $s->theory_hours === null || $s->practical_hours === null);
+            if ($missing) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Please fill theory and practical hours for every subject before sending for approval.',
+                ], 422);
+            }
+
+            $transcript->status = \App\Models\OldTranscript::STATUS_SUBMITTED;
+            $transcript->rejection_reason = null;
+            $transcript->hours_submitted_at = now();
+            $transcript->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Transcript sent to admin for final approval.',
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute view of an approved transcript (same official design as admin).
+     */
+    public function InstituteViewTranscript($transcriptId)
+    {
+        $institute = Auth::guard('center')->user();
+        $transcript = \App\Models\OldTranscript::with('subjects')
+            ->where('id', $transcriptId)
+            ->where('institute_id', $institute->id)
+            ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
+            ->firstOrFail();
+
+        $data = (new \App\Services\OldTranscriptService())->buildTranscriptViewData($transcript);
+
+        return view('admindashboard.old-student-transcript', $data);
+    }
 }

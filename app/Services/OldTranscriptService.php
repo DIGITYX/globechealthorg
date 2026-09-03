@@ -358,7 +358,7 @@ class OldTranscriptService
     /**
      * Build the data array shared by the admin + institute transcript design page.
      */
-    public function buildTranscriptViewData(\App\Models\OldTranscript $transcript): array
+    public function buildTranscriptViewData(\App\Models\OldTranscript $transcript, ?\App\Models\OldDuplicateDocument $dupDoc = null): array
     {
         $student = $this->studentFor($transcript->enrollment_no);
 
@@ -415,7 +415,18 @@ class OldTranscriptService
             }
         }
 
-        $transcriptNo = (string) $transcript->transcript_no;
+        // A duplicate transcript prints the DUPLICATE's own unique number + date
+        // (barcode/QR encode it) and shows the original number as a reference.
+        $originalTranscriptNo = null;
+        if ($dupDoc) {
+            $originalTranscriptNo = (string) $transcript->transcript_no;
+            $issueDateForQr = $dupDoc->date_of_issue
+                ? \Carbon\Carbon::parse($dupDoc->date_of_issue)->format('d-m-Y')
+                : '';
+        }
+        $transcriptNo = $dupDoc && $dupDoc->duplicate_no
+            ? (string) $dupDoc->duplicate_no
+            : (string) $transcript->transcript_no;
         $barcodeImg = null;
         try {
             $barcodeImg = base64_encode((new \Picqer\Barcode\BarcodeGeneratorPNG())->getBarcode(
@@ -428,14 +439,17 @@ class OldTranscriptService
             $barcodeImg = null;
         }
 
-        $qrText = 'NAME: ' . ($transcript->student_name ?? '') . ', ENROLLMENT NO: ' . ($transcript->enrollment_no ?? '') . ', COURSE: ' . ($transcript->course ?? '') . ', TRANSCRIPT NO: ' . $transcriptNo . ', DATE OF ISSUE: ' . ($transcript->issue_date ? \Carbon\Carbon::parse($transcript->issue_date)->format('d-m-Y') : '');
+        $issueDateForQr = $issueDateForQr ?? ($transcript->issue_date
+            ? \Carbon\Carbon::parse($transcript->issue_date)->format('d-m-Y')
+            : '');
+        $qrText = 'NAME: ' . ($transcript->student_name ?? '') . ', ENROLLMENT NO: ' . ($transcript->enrollment_no ?? '') . ', COURSE: ' . ($transcript->course ?? '') . ', TRANSCRIPT NO: ' . $transcriptNo . ', DATE OF ISSUE: ' . $issueDateForQr;
 
         $institute = \App\Models\AddInstitute::find($transcript->institute_id);
 
         return compact(
             'transcript', 'student', 'yearData', 'grandFull', 'grandObtained',
             'grandTheoryHours', 'grandPracticalHours', 'overallGrade', 'percentage',
-            'barcodeImg', 'qrText', 'institute',
+            'barcodeImg', 'qrText', 'institute', 'originalTranscriptNo', 'dupDoc',
         );
     }
 }

@@ -4793,4 +4793,147 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Save &amp; Send for Approval');
             });
         });
+
+        // ═══════════════════════════════════════════════════════════
+        // OLD STUDENT DUPLICATE DOCUMENT (institute)
+        // ═══════════════════════════════════════════════════════════
+        var instOldDupEnrollment = '';
+
+        function instOldDMsg(sel, type, msg) {
+            var icon = type === 'success' ? 'bi-check-circle' : (type === 'warning' ? 'bi-exclamation-triangle' : 'bi-x-circle');
+            $(sel).html('<div class="alert alert-' + type + ' fze py-2 mb-2"><i class="bi ' + icon + ' me-2"></i>' + msg + '</div>');
+        }
+
+        $('#inst-old-d-check-btn').on('click', function () {
+            var enroll = $('#inst-old-d-enrollment').val().trim();
+            instOldDMsg('.result-inst-old-d-lookup', 'warning', '');
+            if (!enroll) {
+                instOldDMsg('.result-inst-old-d-lookup', 'danger', 'Please enter an enrollment number.');
+                return;
+            }
+            $('#inst-old-d-docs-wrap').hide();
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
+            $.get('{{ route("institute-old-duplicate-lookup") }}', { enrollment_no: enroll, _t: Date.now() }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-search me-1"></i>Check Eligibility');
+                instOldDMsg('.result-inst-old-d-lookup', '', '');
+                if (res.status !== 200) {
+                    instOldDMsg('.result-inst-old-d-lookup', 'danger', res.message || 'Lookup failed.');
+                    return;
+                }
+                var d = res.data;
+                instOldDEnrollment = d.enrollment_no;
+                var list = '';
+                (d.options || []).forEach(function (opt) {
+                    var check = opt.enabled
+                        ? '<input class="form-check-input me-2 inst-old-d-chk" type="checkbox" data-type="' + opt.type + '" data-fee="' + Number(opt.fee || 0) + '" data-copies="' + (opt.copies || 1) + '" data-label="' + opt.label + '">'
+                        : '<input class="form-check-input me-2" type="checkbox" disabled>';
+                    var helper = opt.enabled
+                        ? 'Rs ' + Number(opt.fee || 0).toFixed(2) + (opt.type === 'marksheet' && opt.copies > 1 ? ' per semester copy (' + opt.copies + ' copies = Rs ' + Number((opt.fee || 0) * opt.copies).toFixed(2) + ')' : '')
+                        : '<span class="text-danger">' + (opt.reason || 'Not eligible') + '</span>';
+                    list += '<div class="form-check border rounded p-2 mb-2 bg-light">' +
+                        '<div class="d-flex align-items-start justify-content-between">' +
+                        '<label class="form-check-label fze main-font">' + check + '<b>' + opt.label + '</b></label>' +
+                        '<small class="fze">' + helper + '</small>' +
+                        '</div></div>';
+                });
+                $('#inst-old-d-docs-list').html(list);
+                $('.result-inst-old-d-lookup').html('<div class="alert alert-success fze py-2 mb-2"><i class="bi bi-check-circle me-2"></i>Student: <b>' + (d.student_name || '') + '</b> (' + d.enrollment_no + ') — Course: <b>' + (d.course || '') + '</b></div>');
+                $('#inst-old-d-docs-wrap').show();
+                $('#inst-old-d-total').text('Rs 0.00');
+                $('.result-inst-old-d-apply').html('');
+            }).fail(function (xhr) {
+                btn.prop('disabled', false).html('<i class="bi bi-search me-1"></i>Check Eligibility');
+                instOldDMsg('.result-inst-old-d-lookup', 'danger', (xhr.responseJSON && xhr.responseJSON.message) || 'Lookup failed.');
+            });
+        });
+
+        $(document).on('change', '.inst-old-d-chk', function () {
+            var total = 0;
+            $('.inst-old-d-chk:checked').each(function () {
+                total += Number($(this).data('fee')) * Number($(this).data('copies'));
+            });
+            $('#inst-old-d-total').text('Rs ' + total.toFixed(2));
+        });
+
+        $('#inst-old-d-apply-btn').on('click', function () {
+            var docTypes = [];
+            $('.inst-old-d-chk:checked').each(function () { docTypes.push($(this).data('type')); });
+            if (!docTypes.length) {
+                instOldDMsg('.result-inst-old-d-apply', 'danger', 'Select at least one document to request a duplicate of.');
+                return;
+            }
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Applying...');
+            $.post('{{ route("institute-old-duplicate-apply") }}', { _token: '{{ csrf_token() }}', enrollment_no: instOldDEnrollment, doc_types: docTypes }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Apply for Duplicate');
+                instOldDMsg('.result-inst-old-d-apply', 'success', res.message || 'Application submitted.');
+                $('#inst-old-d-docs-wrap').hide();
+                $('#inst-old-d-enrollment').val('');
+                loadInstOldDuplicates('request');
+            }).fail(function (xhr) {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Apply for Duplicate');
+                instOldDMsg('.result-inst-old-d-apply', 'danger', (xhr.responseJSON && xhr.responseJSON.message) || 'Apply failed.');
+            });
+        });
+
+        function loadInstOldDuplicates(tab) {
+            var tbody = tab === 'approved' ? '#inst-old-d-app-tbody' : '#inst-old-d-req-tbody';
+            var empty = tab === 'approved' ? '#inst-old-d-app-empty' : '#inst-old-d-req-empty';
+            $(tbody).html('<tr><td colspan="8" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(empty).hide();
+            $.get('{{ route("institute-old-duplicates") }}', { tab: tab, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                if (!rows.length) {
+                    $(tbody).html('');
+                    $(empty).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (a, i) {
+                    var badges = (a.documents || []).map(function (d) {
+                        return '<span class="badge bg-secondary fze me-1">' + d.label + '</span>';
+                    }).join('');
+                    if (tab === 'approved') {
+                        var btnViews = (a.documents || []).map(function (d) {
+                            return '<a href="{{ url("institute/old-duplicate/view") }}/' + d.id + '" target="_blank" class="btn btn-sm btn-info fze me-1 mb-1"><i class="bi bi-eye me-1"></i>' + d.doc_type.charAt(0).toUpperCase() + d.doc_type.slice(1) + '</a>';
+                        }).join('');
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="fze">' + a.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
+                            '<td class="fze">' + badges + '</td>' +
+                            '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].duplicate_no ? a.documents[0].duplicate_no : '-') + '</td>' +
+                            '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].date_of_issue ? a.documents[0].date_of_issue : '-') + '</td>' +
+                            '<td class="text-center">' + btnViews + '</td></tr>';
+                    } else {
+                        var statusBadge = a.status === 'rejected'
+                            ? '<span class="badge bg-danger fze" title="' + (a.rejection_reason || '') + '">Rejected</span>'
+                            : '<span class="badge bg-warning text-dark fze">Waiting for admin</span>';
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="fze">' + a.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
+                            '<td class="fze">' + badges + '</td>' +
+                            '<td class="fze text-center">' + (a.total_amount !== null && a.total_amount !== undefined ? 'Rs ' + Number(a.total_amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="text-center fze">' + statusBadge + '</td>' +
+                            '<td class="fze text-center">' + (a.requested_at || '-') + '</td></tr>';
+                    }
+                });
+                $(tbody).html(html);
+                $(empty).hide();
+            }).fail(function () {
+                $(tbody).html('');
+                $(empty).show();
+            });
+        }
+
+        $('#v-pills-old-duplicate-tab').on('shown.bs.tab', function () {
+            loadInstOldDuplicates('request');
+            loadInstOldDuplicates('approved');
+        });
+        $('button[data-bs-target="#inst-old-d-req-pane"]').on('shown.bs.tab', function () { loadInstOldDuplicates('request'); });
+        $('button[data-bs-target="#inst-old-d-app-pane"]').on('shown.bs.tab', function () { loadInstOldDuplicates('approved'); });
 </script>

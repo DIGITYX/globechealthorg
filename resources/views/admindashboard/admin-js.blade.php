@@ -869,6 +869,10 @@
                 view: '.nav-old-student-transcript-view'
             },
             {
+                nav: '.nav-old-student-duplicate',
+                view: '.nav-old-student-duplicate-view'
+            },
+            {
                 nav: '#students-multiple-courses-nav',
                 view: '.students-multiple-courses-view'
             }];
@@ -11889,6 +11893,7 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="fze text-center"><span class="badge bg-success">' + std.approved_count + '/' + std.total_semesters + '</span></td>';
                         html += '<td class="text-center">';
                         html += '<a href="{{ url("old-certificate") }}/' + std.enrollment_no + '" target="_blank" class="btn btn-sm btn-success fze" title="View Certificate"><i class="bi bi-file-earmark-medical me-1"></i>Certificate</a>';
+                        if (std.has_duplicate) html += ' <span class="badge bg-warning text-dark fze"><i class="bi bi-files me-1"></i>Duplicate generated</span>';
                         html += '</td></tr>';
                     });
                     $('#old-certificate-tbody').html(html);
@@ -16536,6 +16541,7 @@ function dsFormatDisplay(dateStr) {
                             html += '<span class="badge bg-success fze" title="' + tip + '">' + sem.syllabus_year
                                 + (sem.exam_held_date ? ' — Exam: ' + sem.exam_held_date : '') + '</span>';
                             html += '<a href="{{ url("admin/old-marksheet/semester/view") }}/' + sem.semester_id + '" target="_blank" class="btn btn-sm btn-success shadow-none fze" title="' + tip + '"><i class="bi bi-file-text me-1"></i> View Result</a>';
+                            if (sem.has_dup) html += '<span class="badge bg-warning text-dark fze"><i class="bi bi-files me-1"></i>Duplicate generated</span>';
                             html += '</div>';
                         });
                         html += '</div>';
@@ -17025,7 +17031,9 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.amount !== null && t.amount !== undefined ? Number(t.amount).toFixed(2) : '-') + '</td>' +
-                            '<td class="text-center"><a href="{{ url("admin/old-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                            '<td class="text-center"><a href="{{ url("admin/old-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a>' +
+                            (t.has_duplicate ? ' <span class="badge bg-warning text-dark fze"><i class="bi bi-files me-1"></i>Duplicate generated</span>' : '') +
+                            '</td></tr>';
                     }
                 });
                 $tbody.html(html);
@@ -17122,6 +17130,143 @@ function dsFormatDisplay(dateStr) {
                 var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
                 $('.result-oldt-final').html('<div class="alert alert-danger fze py-2 mb-2">' + msg + '</div>');
                 btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════
+        // OLD STUDENT DUPLICATE APPLICATION — pending / approved
+        // ═══════════════════════════════════════════════════════════
+        var oldDupActiveTab = 'pending';
+        var oldDupDocsStore = {}; // application id -> its documents
+
+        function oldDupToday() {
+            var d = new Date();
+            return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
+        }
+
+        function loadAdminOldDuplicates(tab) {
+            oldDupActiveTab = tab;
+            var institute = $('#old-duplicate-institute-filter').val() || '';
+            var tbody = tab === 'pending' ? '#old-dup-pending-tbody' : '#old-dup-approved-tbody';
+            var empty = tab === 'pending' ? '#old-dup-pending-empty' : '#old-dup-approved-empty';
+            $(tbody).html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(empty).hide();
+            $.get('{{ route("admin-old-duplicates") }}', { tab: tab, institute: institute, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                if (!rows.length) {
+                    $(tbody).html('');
+                    $(empty).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (a, i) {
+                    if (tab === 'pending') {
+                        oldDupDocsStore[a.id] = a.documents || [];
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="fze">' + a.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
+                            '<td class="fze">' + (a.documents || []).map(function (d) { return '<span class="badge bg-secondary fze me-1">' + d.label + '</span>'; }).join('') + '</td>' +
+                            '<td class="fze text-center">' + (a.total_amount !== null && a.total_amount !== undefined ? 'Rs ' + Number(a.total_amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="fze text-center">' + (a.requested_at || '-') + '</td>' +
+                            '<td class="text-center">' +
+                            '<button class="btn btn-sm btn-success fze me-1 olddup-approve" data-id="' + a.id + '" title="Check eligibility + wallet, then approve"><i class="bi bi-check-circle me-1"></i>Approve</button>' +
+                            '<button class="btn btn-sm btn-warning fze olddup-reject" data-id="' + a.id + '"><i class="bi bi-x-circle me-1"></i>Reject</button>' +
+                            '</td></tr>';
+                    } else {
+                        var docBadges = (a.documents || []).map(function (d) {
+                            return '<span class="badge bg-warning text-dark fze d-inline-block me-1 mb-1">' + d.label + '<br><small>' + (d.duplicate_no || '') + '</small></span>';
+                        }).join('');
+                        var docBtns = (a.documents || []).map(function (d) {
+                            return '<a href="{{ url("admin/old-duplicate/view") }}/' + d.id + '" target="_blank" class="btn btn-sm btn-info fze me-1 mb-1"><i class="bi bi-eye me-1"></i>' + d.doc_type.charAt(0).toUpperCase() + d.doc_type.slice(1) + '</a>';
+                        }).join('');
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="fze">' + a.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
+                            '<td class="fze">' + docBadges + '</td>' +
+                            '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].date_of_issue ? a.documents[0].date_of_issue : '-') + '</td>' +
+                            '<td class="text-center">' + docBtns + '</td></tr>';
+                    }
+                });
+                $(tbody).html(html);
+                $(empty).hide();
+            }).fail(function () {
+                $(tbody).html('');
+                $(empty).show();
+            });
+        }
+
+        $(document).on('click', '.nav-old-student-duplicate', function () {
+            loadAdminOldDuplicates('pending');
+        });
+        $('button[data-bs-target="#old-dup-pending-pane"]').on('shown.bs.tab', function () { loadAdminOldDuplicates('pending'); });
+        $('button[data-bs-target="#old-dup-approved-pane"]').on('shown.bs.tab', function () { loadAdminOldDuplicates('approved'); });
+        $('#old-duplicate-institute-filter').on('change', function () {
+            loadAdminOldDuplicates(oldDupActiveTab);
+        });
+
+        // Approve — modal with a date-of-issue input per individual document
+        $(document).on('click', '.olddup-approve', function () {
+            var appId = $(this).data('id');
+            var docs = oldDupDocsStore[appId] || [];
+            var rows = '';
+            docs.forEach(function (d) {
+                rows += '<tr><td class="fze">' + d.label + '</td><td class="fze">Rs ' + Number(d.fee).toFixed(2) + '</td><td><input type="text" class="form-control form-control-sm fze olddup-date" data-doc-id="' + d.id + '" value="' + oldDupToday() + '" placeholder="dd/mm/yyyy"></td></tr>';
+            });
+            $('#olddup-approve-docs').html(rows);
+            $('#olddup-approve-confirm-btn').data('app-id', appId);
+            $('.result-olddup-approve').html('');
+            new bootstrap.Modal(document.getElementById('oldDupApproveModal')).show();
+        });
+
+        $('#olddup-approve-confirm-btn').on('click', function () {
+            var btn = $(this);
+            var appId = btn.data('app-id');
+            var dates = {};
+            var bad = false;
+            $('.olddup-date').each(function () {
+                var v = $(this).val().trim();
+                if (!/^\d{2}\/\d{2}\/\d{4}$/.test(v)) { bad = true; return; }
+                dates[$(this).data('doc-id')] = v;
+            });
+            if (bad) {
+                $('.result-olddup-approve').html('<div class="alert alert-danger fze py-2 mb-2">Every document needs a valid date in dd/mm/yyyy format.</div>');
+                return;
+            }
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
+            $.post('{{ route("admin-old-duplicate-approve") }}', { _token: '{{ csrf_token() }}', id: appId, dates: dates }, function (res) {
+                bootstrap.Modal.getInstance(document.getElementById('oldDupApproveModal')).hide();
+                showLiveToast('success', 'Old Student Duplicate', res.message || 'Approved.');
+                loadAdminOldDuplicates('pending');
+                loadAdminOldDuplicates('approved');
+                btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve & Issue Duplicates');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                $('.result-olddup-approve').html('<div class="alert alert-danger fze py-2 mb-2">' + msg + '</div>');
+                btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve & Issue Duplicates');
+            });
+        });
+
+        // Reject with a reason
+        $(document).on('click', '.olddup-reject', function () {
+            var appId = $(this).data('id');
+            var reason = prompt('Reason for rejecting this duplicate application:');
+            if (reason === null) return;
+            reason = (reason || '').trim();
+            if (!reason) {
+                showLiveToast('warning', 'Old Student Duplicate', 'Please enter a reason.');
+                return;
+            }
+            $.post('{{ route("admin-old-duplicate-reject") }}', { _token: '{{ csrf_token() }}', id: appId, reason: reason }, function (res) {
+                showLiveToast('success', 'Old Student Duplicate', res.message || 'Rejected.');
+                loadAdminOldDuplicates(oldDupActiveTab);
+            }).fail(function (xhr) {
+                showLiveToast('danger', 'Old Student Duplicate', (xhr.responseJSON && xhr.responseJSON.message) || 'Failed.');
             });
         });
 

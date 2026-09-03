@@ -177,6 +177,24 @@
     </div>
 
     <div class="sheet" id="transcriptSheet">
+        @php
+            $dup = $dupDoc ?? null;
+            $shownNo = $dup ? $dup->duplicate_no : $transcript->transcript_no;
+            $shownDate = $dup && $dup->date_of_issue
+                ? $dup->date_of_issue->format('d/m/Y')
+                : ($transcript->issue_date ? \Carbon\Carbon::parse($transcript->issue_date)->format('d/m/Y') : '');
+        @endphp
+        @if($dup)
+            <style>
+                .dup-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; overflow: hidden; }
+                .dup-watermark { position: absolute; top: 42%; left: 50%; transform: translate(-50%,-50%) rotate(-28deg); font-size: 120px; font-weight: 900; color: rgba(169,50,38,.09); letter-spacing: 16px; white-space: nowrap; border: 8px solid rgba(169,50,38,.16); padding: 8px 48px; }
+                .dup-band { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); background: #a93226; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 3px; padding: 4px 22px; border-radius: 3px; }
+            </style>
+            <div class="dup-overlay">
+                <div class="dup-watermark">DUPLICATE</div>
+                <div class="dup-band">DUPLICATE DOCUMENT</div>
+            </div>
+        @endif
         <!-- Header -->
         <div class="header">
             <div>
@@ -187,8 +205,14 @@
                 <div class="sub-title">(An Autonomous Institution, Recognized by the Government of India)</div>
             </div>
             <div class="transcript-no-box">
-                Transcript No:<br>
-                <span style="color:#a93226;">{{ $transcript->transcript_no }}</span>
+                @if($dup)
+                    <span style="color:#666; font-size:11px;">Original Transcript No:<br>{{ $transcript->transcript_no }}</span><br>
+                    Duplicate No:<br>
+                    <span style="color:#a93226;">{{ $dup->duplicate_no }}</span>
+                @else
+                    Transcript No:<br>
+                    <span style="color:#a93226;">{{ $transcript->transcript_no }}</span>
+                @endif
             </div>
         </div>
 
@@ -209,7 +233,7 @@
                 <div class="info-item"><b>Mother's Name</b> : <span class="val">{{ $motherName }}</span></div>
                 <div class="info-item"><b>Date of Birth</b> : <span class="val">{{ $dob }}</span></div>
                 <div class="info-item"><b>Enrollment No.</b> : <span class="val">{{ $transcript->enrollment_no }}</span></div>
-                <div class="info-item"><b>Date of Issue</b> : <span class="val">{{ $transcript->issue_date ? \Carbon\Carbon::parse($transcript->issue_date)->format('d/m/Y') : '' }}</span></div>
+                <div class="info-item"><b>Date of Issue</b> : <span class="val">{{ $shownDate }}</span></div>
                 <div class="info-item"><b>Centre / Institute</b> : <span class="val">{{ $transcript->institute_name }}@if($institute && $institute->institute_code) ({{ $institute->institute_code }})@endif</span></div>
                 <div class="info-item"><b>Course</b> : <span class="val">{{ $transcript->course }}@if($duration) ({{ $duration }})@endif</span></div>
             </div>
@@ -278,14 +302,14 @@
             <div class="barcode-box">
                 @if($barcodeImg)
                     <img src="data:image/png;base64,{{ $barcodeImg }}" alt="Barcode">
-                    <p><b>{{ $transcript->transcript_no }}</b></p>
+                    <p><b>{{ $shownNo }}</b></p>
                 @else
-                    <p><b>{{ $transcript->transcript_no }}</b></p>
+                    <p><b>{{ $shownNo }}</b></p>
                 @endif
             </div>
             <div class="issue-date">
                 Date of Issue<br>
-                <b>{{ $transcript->issue_date ? \Carbon\Carbon::parse($transcript->issue_date)->format('d/m/Y') : '' }}</b>
+                <b>{{ $shownDate }}</b>
             </div>
             <div class="qr-box">
                 <img src="https://quickchart.io/qr?text={{ urlencode($qrText) }}" alt="QR Code">

@@ -46,4 +46,28 @@ class DocumentFee extends Model
 
         return (float) $amount;
     }
+
+    /**
+     * Duplicate fee for a document type of an old-student course.
+     *
+     * $docType = 'transcript' | 'marksheet' | 'certificate'. Returns 0.0 when
+     * no fee row / column is configured.
+     */
+    public static function duplicateFeeFor(string $courseName, string $docType): float
+    {
+        $row = self::where('course', $courseName)->first();
+
+        if (!$row) {
+            return 0.0;
+        }
+
+        $column = match ($docType) {
+            'transcript' => $row->transcript_duplicate_fee,
+            'marksheet' => $row->marksheet_duplicate_fee,
+            'certificate' => $row->certificate_duplicate_fee,
+            default => 0,
+        };
+
+        return (float) $column;
+    }
 }

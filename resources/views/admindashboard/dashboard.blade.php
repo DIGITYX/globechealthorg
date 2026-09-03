@@ -3214,6 +3214,112 @@
                                         </div>
                                     </div>
 
+                                    {{-- Old Student Duplicate Application (pending / approved) --}}
+                                    <div class="nav-old-student-duplicate-view" style="display:none;">
+                                        <div class="container-fluid">
+                                            <div class="card border-0 shadow-sm mb-3">
+                                                <div class="card-header d-flex align-items-center justify-content-between" style="background-color:#ffcbc8;">
+                                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-files me-2"></i>Old Student Duplicate Application</h5>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label fze main-font text-capitalize">filter by institute</label>
+                                                    <select class="form-select shadow-none fze main-font" id="old-duplicate-institute-filter">
+                                                        <option value="">-- All Institutes --</option>
+                                                        @foreach($institutesdata as $inst)
+                                                            <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-8 d-flex align-items-end">
+                                                    <small class="text-muted fze">Institutes request duplicate copies of <strong>transcript / marksheet / certificate</strong>. Approval re-checks eligibility, takes the date of issue for each document and debits the document fee from the institute wallet.</small>
+                                                </div>
+                                            </div>
+                                            <ul class="nav nav-tabs mb-2" id="oldDuplicateTabs" role="tablist">
+                                                <li class="nav-item">
+                                                    <button class="nav-link active fze main-font text-capitalize" id="old-dup-pending-tab" data-bs-toggle="tab" data-bs-target="#old-dup-pending-pane" type="button" role="tab">pending</button>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <button class="nav-link fze main-font text-capitalize" id="old-dup-approved-tab" data-bs-toggle="tab" data-bs-target="#old-dup-approved-pane" type="button" role="tab">approved</button>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content" id="oldDuplicateTabContent">
+                                                <div class="tab-pane fade show active" id="old-dup-pending-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0 old-application-student-table">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Total Fee</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Actions</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="old-dup-pending-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="old-dup-pending-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No duplicate applications pending.
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="old-dup-approved-pane" role="tabpanel">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0 old-application-student-table">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Institute</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                                    <th class="fze text-capitalize" style="color:#7a0202;">Duplicate No.</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Actions</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="old-dup-approved-tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div id="old-dup-approved-empty" class="text-center text-muted fze py-4" style="display:none;">
+                                                        <i class="bi bi-info-circle me-2"></i>No approved duplicates yet.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Old Duplicate Approve Modal --}}
+                                    <div class="modal fade" id="oldDupApproveModal" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                                            <div class="modal-content border-0 shadow">
+                                                <div class="modal-header" style="background-color:#7a0202;">
+                                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-check-circle me-2"></i>Approve Duplicate Application</h5>
+                                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="result-olddup-approve mb-2"></div>
+                                                    <p class="fze text-muted mb-2">Eligibility and the institute wallet are re-checked before approval. Enter the <b>date of issue</b> for each individual duplicate document (dd/mm/yyyy).</p>
+                                                    <table class="table table-bordered mb-0">
+                                                        <thead>
+                                                            <tr><th class="fze">Document</th><th class="fze">Fee</th><th class="fze">Date of Issue</th></tr>
+                                                        </thead>
+                                                        <tbody id="olddup-approve-docs"></tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Cancel</button>
+                                                    <button type="button" class="btn fze text-white" id="olddup-approve-confirm-btn" style="background-color:#7a0202;"><i class="bi bi-check-lg me-1"></i>Approve & Issue Duplicates</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     {{-- Old Transcript Reject Modal --}}
                                     <div class="modal fade" id="oldTRejectModal" tabindex="-1" aria-hidden="true">
                                         <div class="modal-dialog modal-dialog-centered">

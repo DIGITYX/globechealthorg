@@ -371,6 +371,10 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("admin/old-transcript/reject", "RejectTranscriptRequest")->name("admin-old-transcript-reject");
         Route::post("admin/old-transcript/final-approve", "ApproveTranscriptFinal")->name("admin-old-transcript-final-approve");
         Route::get("admin/old-transcript/view/{transcriptId}", "ViewOldStudentTranscript")->name("admin-old-transcript-view");
+        Route::get("admin/old-duplicates", "FetchOldDuplicateApplications")->name("admin-old-duplicates");
+        Route::post("admin/old-duplicate/approve", "ApproveOldDuplicateApplication")->name("admin-old-duplicate-approve");
+        Route::post("admin/old-duplicate/reject", "RejectOldDuplicateApplication")->name("admin-old-duplicate-reject");
+        Route::get("admin/old-duplicate/view/{dupId}", "AdminViewOldDuplicate")->name("admin-old-duplicate-view");
 
         // Old Department / Course / Subject views
         Route::get("admin/old-departments", "FetchOldDepartments")->name("admin-old-departments");
@@ -998,6 +1002,10 @@ Route::middleware("auth:center")->group(function () {
             Route::post("institute/old-transcript/hours", "SaveInstituteTranscriptHours")->name("institute-old-transcript-hours");
             Route::post("institute/old-transcript/submit", "SubmitTranscriptForApproval")->name("institute-old-transcript-submit");
             Route::get("institute/old-transcript/view/{transcriptId}", "InstituteViewTranscript")->name("institute-old-transcript-view");
+            Route::get("institute/old-duplicate/lookup", "InstituteDuplicateLookup")->name("institute-old-duplicate-lookup");
+            Route::post("institute/old-duplicate/apply", "InstituteApplyDuplicate")->name("institute-old-duplicate-apply");
+            Route::get("institute/old-duplicates", "InstituteDuplicateLists")->name("institute-old-duplicates");
+            Route::get("institute/old-duplicate/view/{dupId}", "InstituteViewDuplicate")->name("institute-old-duplicate-view");
 
             Route::get("institute/student/lookup/{identifier}", "LookupStudent");
 

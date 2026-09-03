@@ -92,6 +92,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-student-marksheet-approved"><i class="bi bi-check-circle me-2"></i>old marksheet approved</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-student-certificate"><i class="bi bi-file-earmark-medical me-2"></i>certificate</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-student-transcript"><i class="bi bi-file-earmark-text me-2"></i>transcript</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-student-duplicate"><i class="bi bi-files me-2"></i>duplicate application</li>
         </ul>
     </div>
 

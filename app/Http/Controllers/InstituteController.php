@@ -4809,4 +4809,294 @@ class InstituteController extends Controller
 
         return view('admindashboard.old-student-transcript', $data);
     }
+
+    /* ───────────────────────────────────────────────────────────────────
+     * OLD STUDENT DUPLICATE DOCUMENTS (institute side)
+     * ─────────────────────────────────────────────────────────────────── */
+
+    /**
+     * Institute enters an enrollment → eligibility + fee preview per document
+     * type (transcript / marksheet / certificate) with checkboxes.
+     */
+    public function InstituteDuplicateLookup(Request $request)
+    {
+        $request->validate(['enrollment_no' => 'required|string']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+
+            $student = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentNo)
+                ->where('old_centre', $institute->institute_name)
+                ->first();
+            $isLegacy = false;
+            if (!$student) {
+                $legacy = \Illuminate\Support\Facades\DB::table('clg_certificate')
+                    ->where('enrollment_no', $enrollmentNo)
+                    ->where('deleted', 0)
+                    ->orderBy('id')
+                    ->first();
+                if ($legacy) {
+                    $instituteCode = trim((string) ($institute->institute_code ?? ''));
+                    $centerCode = trim((string) ($legacy->center_code ?? ''));
+                    $centerName = (string) ($legacy->center_name ?? '');
+                    $owned = ($instituteCode !== '' && $centerCode !== '' && strcasecmp($instituteCode, $centerCode) === 0)
+                        || (!empty($institute->institute_name) && $centerName !== '' && stripos($centerName, $institute->institute_name) !== false);
+                    if ($owned) {
+                        $student = (new \App\Services\OldTranscriptService())->legacyCertificateStudent($enrollmentNo);
+                        $isLegacy = true;
+                    }
+                }
+            }
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No old student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            $course = $student->old_course ?? $student->course ?? '';
+            $options = (new \App\Services\OldDuplicateService())->documentOptionsFor($student, $course);
+
+            return response()->json([
+                'status' => 200,
+                'data' => [
+                    'enrollment_no' => $enrollmentNo,
+                    'student_name' => $student->old_name ?? $student->student_name ?? '',
+                    'course' => $course,
+                    'is_legacy' => $isLegacy,
+                    'options' => array_values($options),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute submits the duplicate application for the checked document(s).
+     */
+    public function InstituteApplyDuplicate(Request $request)
+    {
+        $request->validate([
+            'enrollment_no' => 'required|string',
+            'doc_types' => 'required|array|min:1',
+            'doc_types.*' => 'required|in:transcript,marksheet,certificate',
+        ]);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+            $docTypes = array_values(array_unique($request->doc_types));
+
+            // Ownership + re-compute eligibility exactly like the lookup screen.
+            $lookup = $this->duplicateLookupInternal($institute, $enrollmentNo);
+            if (!$lookup) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No old student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+            [$student, $course] = $lookup;
+
+            if (\App\Models\OldDuplicateApplication::hasActiveApplication($enrollmentNo)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A duplicate application for this student is already waiting for admin approval.',
+                ], 422);
+            }
+
+            $svc = new \App\Services\OldDuplicateService();
+            $options = $svc->documentOptionsFor($student, $course);
+
+            $docsToCreate = [];
+            $total = 0.0;
+            foreach ($docTypes as $type) {
+                $opt = $options[$type] ?? null;
+                if (!$opt || !$opt['enabled']) {
+                    return response()->json([
+                        'status' => 422,
+                        'message' => ucfirst($type) . ' is not eligible: ' . ($opt['reason'] ?? 'Not eligible.'),
+                    ], 422);
+                }
+                $copies = (int) $opt['copies'];
+                $fee = (float) $opt['fee'];
+                $total += $fee * max(1, $copies);
+                $docsToCreate[$type] = ['copies' => $copies, 'fee' => $fee];
+            }
+
+            $app = \App\Models\OldDuplicateApplication::create([
+                'institute_id' => $institute->id,
+                'institute_name' => $institute->institute_name,
+                'enrollment_no' => $enrollmentNo,
+                'student_name' => $student->old_name ?? $student->student_name ?? '',
+                'course' => $course,
+                'department' => null,
+                'status' => \App\Models\OldDuplicateApplication::STATUS_REQUEST,
+                'total_amount' => $total,
+                'requested_at' => now(),
+            ]);
+
+            foreach ($docTypes as $type) {
+                $meta = $docsToCreate[$type];
+                if ($type === \App\Models\OldDuplicateDocument::TYPE_MARKSHEET) {
+                    foreach ($svc->approvedSemesterCopies($enrollmentNo) as $sem) {
+                        $app->documents()->create([
+                            'doc_type' => 'marksheet',
+                            'source_id' => $sem->id,
+                            'doc_label' => $sem->syllabus_year,
+                            'fee' => $meta['fee'],
+                        ]);
+                    }
+                } elseif ($type === \App\Models\OldDuplicateDocument::TYPE_TRANSCRIPT) {
+                    $original = \App\Models\OldTranscript::where('enrollment_no', $enrollmentNo)
+                        ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
+                        ->orderByDesc('id')
+                        ->first();
+                    $app->documents()->create([
+                        'doc_type' => 'transcript',
+                        'source_id' => $original?->id,
+                        'doc_label' => null,
+                        'fee' => $meta['fee'],
+                    ]);
+                } else {
+                    $app->documents()->create([
+                        'doc_type' => 'certificate',
+                        'source_id' => null,
+                        'doc_label' => null,
+                        'fee' => $meta['fee'],
+                    ]);
+                }
+            }
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Duplicate application submitted to admin. Total fee Rs ' . number_format($total, 2) . ' will be debited from the institute wallet on approval.',
+                'id' => $app->id,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute duplicate lists: request (incl. rejected) and approved.
+     */
+    public function InstituteDuplicateLists(Request $request)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $tab = $request->get('tab', 'request');
+            $query = \App\Models\OldDuplicateApplication::with('documents')
+                ->where('institute_id', $institute->id);
+
+            if ($tab === 'request') {
+                $query->whereIn('status', [
+                    \App\Models\OldDuplicateApplication::STATUS_REQUEST,
+                    \App\Models\OldDuplicateApplication::STATUS_REJECTED,
+                ]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\OldDuplicateApplication::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            $rows = $query->orderByDesc('id')->get()->map(function ($app) {
+                return [
+                    'id' => $app->id,
+                    'enrollment_no' => $app->enrollment_no,
+                    'student_name' => $app->student_name,
+                    'course' => $app->course,
+                    'status' => $app->status,
+                    'rejection_reason' => $app->rejection_reason,
+                    'total_amount' => $app->total_amount !== null ? (float) $app->total_amount : null,
+                    'requested_at' => $app->requested_at ? $app->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $app->approved_at ? $app->approved_at->format('d-m-Y h:i A') : null,
+                    'documents' => $app->documents->map(function ($d) {
+                        return [
+                            'id' => $d->id,
+                            'doc_type' => $d->doc_type,
+                            'label' => $d->doc_type === 'marksheet'
+                                ? 'Marksheet (' . ($d->doc_label ?: 'Semester') . ')'
+                                : ucfirst($d->doc_type),
+                            'fee' => (float) $d->fee,
+                            'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
+                            'duplicate_no' => $d->duplicate_no,
+                        ];
+                    })->values(),
+                ];
+            })->values();
+
+            return response()->json(['status' => 200, 'data' => $rows]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute view of an approved duplicate document.
+     */
+    public function InstituteViewDuplicate($dupId)
+    {
+        $institute = Auth::guard('center')->user();
+        $doc = \App\Models\OldDuplicateDocument::with('application')->findOrFail($dupId);
+        if ($doc->application->institute_id !== $institute->id
+            || $doc->application->status !== \App\Models\OldDuplicateApplication::STATUS_APPROVED) {
+            abort(404, 'Duplicate document not found.');
+        }
+
+        if ($doc->doc_type === \App\Models\OldDuplicateDocument::TYPE_TRANSCRIPT) {
+            $transcript = \App\Models\OldTranscript::with('subjects')
+                ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
+                ->findOrFail($doc->source_id);
+            $data = (new \App\Services\OldTranscriptService())->buildTranscriptViewData($transcript, $doc);
+            return view('admindashboard.old-student-transcript', $data);
+        }
+
+        $svc = new \App\Services\OldDuplicateService();
+        if ($doc->doc_type === \App\Models\OldDuplicateDocument::TYPE_MARKSHEET) {
+            $data = $svc->marksheetFrontData((int) $doc->source_id, $doc);
+            return view('admindashboard.old-marksheet-front', $data);
+        }
+
+        if ($doc->doc_type === \App\Models\OldDuplicateDocument::TYPE_CERTIFICATE) {
+            $data = $svc->certificateData($doc->application->enrollment_no, $doc);
+            return view('admindashboard.old-certificate', $data);
+        }
+
+        abort(404, 'Unknown duplicate document type.');
+    }
+
+    /**
+     * Shared ownership + student resolution used by lookup and apply.
+     *
+     * @return array{0: object, 1: string}|null
+     */
+    private function duplicateLookupInternal($institute, string $enrollmentNo): ?array
+    {
+        $student = OldStudentfromInstituteNew::where('enrollment_no', $enrollmentNo)
+            ->where('old_centre', $institute->institute_name)
+            ->first();
+        if (!$student) {
+            $legacy = \Illuminate\Support\Facades\DB::table('clg_certificate')
+                ->where('enrollment_no', $enrollmentNo)
+                ->where('deleted', 0)
+                ->orderBy('id')
+                ->first();
+            if ($legacy) {
+                $instituteCode = trim((string) ($institute->institute_code ?? ''));
+                $centerCode = trim((string) ($legacy->center_code ?? ''));
+                $centerName = (string) ($legacy->center_name ?? '');
+                $owned = ($instituteCode !== '' && $centerCode !== '' && strcasecmp($instituteCode, $centerCode) === 0)
+                    || (!empty($institute->institute_name) && $centerName !== '' && stripos($centerName, $institute->institute_name) !== false);
+                if ($owned) {
+                    $student = (new \App\Services\OldTranscriptService())->legacyCertificateStudent($enrollmentNo);
+                }
+            }
+        }
+        if (!$student) {
+            return null;
+        }
+        return [$student, $student->old_course ?? $student->course ?? ''];
+    }
 }

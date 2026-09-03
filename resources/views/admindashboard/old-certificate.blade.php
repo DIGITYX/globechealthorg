@@ -103,6 +103,18 @@
 
 <div class="cert" id="printableArea">
 
+  @if(!empty($dupDoc))
+    <style>
+      .dup-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; overflow: hidden; }
+      .dup-watermark { position: absolute; top: 45%; left: 50%; transform: translate(-50%,-50%) rotate(-28deg); font-size: 120px; font-weight: 900; color: rgba(169,50,38,.09); letter-spacing: 16px; white-space: nowrap; border: 8px solid rgba(169,50,38,.16); padding: 8px 48px; }
+      .dup-band { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: #a93226; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 3px; padding: 4px 22px; border-radius: 3px; z-index: 61; }
+    </style>
+    <div class="dup-overlay">
+      <div class="dup-watermark">DUPLICATE</div>
+      <div class="dup-band">DUPLICATE DOCUMENT</div>
+    </div>
+  @endif
+
   <div class="abs sr-no">SR. NO. {{ $studentData->serial_no ?? 'N/A' }}</div>
 
   <img class="abs logo" src="{{ asset('assets/images/old-logo.webp') }}" alt="RAHSC Logo">

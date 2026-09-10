@@ -150,6 +150,14 @@
   .sig-name { font-size:13.5px; font-weight:800; color:#7a0e0e; font-family:'Montserrat',sans-serif; }
   .sig-title { font-size:11.5px; font-weight:600; color:#333; margin-top:2px; line-height:1.3; font-family:'Montserrat',sans-serif; }
 
+  /* Accreditation / partner logos — a vertical column down the LEFT side (below
+     the main badge), using the empty left-side space. Kept narrow (right edge
+     well left of the details column at x305) so it never overlaps the text.
+     Transparent PNG variants blend with the background (no white boxes). */
+  .accreditations { top:398px; left:92px; width:230px; z-index:3; }
+  .accred-col { display:flex; flex-direction:column; align-items:center; gap:20px; }
+  .accred-col img { width:95px; height:auto; max-height:95px; object-fit:contain; }
+
   .no-print { display: flex; justify-content: center; gap: 10px; margin: 15px 0; z-index: 100; position: relative; }
   .no-print button { padding: 10px 30px; font-size: 16px; border: none; border-radius: 5px; cursor: pointer; background-color: #7A0202; color: white; font-weight: 600; transition: all 0.3s ease; }
   .no-print button:hover { background-color: #a00202; transform: scale(1.05); }
@@ -262,7 +270,7 @@ function printCertificate() {
     <div class="affil-detail">
       is hereby granted affiliation by<br>
       <strong>GLOBE ALLIED HEALTHCARE SKILL COUNCIL</strong><br>
-      to conduct the approved Healthcare &amp; Paramedical Courses<br>
+      to conduct the approved Allied Healthcare &amp; Paramedical Courses<br>
       as per the rules, regulations and norms of the Council.
     </div>
   </div>
@@ -304,24 +312,30 @@ function printCertificate() {
   </div>
 
   @php
-    // ===== Director signature base64 =====
+    // ===== Director signature base64 (from Add Sign modal) =====
+    // Try both the app storage path and the public/storage copy (the two can
+    // drift apart on this server, and some signs only exist in one of them).
     $directorSigBase64 = null;
     if ($sign && $sign->director_academics) {
-        $sigPath = storage_path('app/public/' . $sign->director_academics);
-        if (file_exists($sigPath)) {
-            $ext = strtolower(pathinfo($sigPath, PATHINFO_EXTENSION));
-            $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
-            $directorSigBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($sigPath));
+        foreach ([storage_path('app/public/' . $sign->director_academics), public_path('storage/' . $sign->director_academics)] as $sigPath) {
+            if (is_file($sigPath)) {
+                $ext = strtolower(pathinfo($sigPath, PATHINFO_EXTENSION));
+                $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
+                $directorSigBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($sigPath));
+                break;
+            }
         }
     }
-    // ===== Stamp base64 =====
+    // ===== Stamp base64 (same dual-path lookup) =====
     $stampBase64 = null;
     if ($sign && $sign->stamp_pic) {
-        $stampPath = storage_path('app/public/' . $sign->stamp_pic);
-        if (file_exists($stampPath)) {
-            $ext = strtolower(pathinfo($stampPath, PATHINFO_EXTENSION));
-            $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
-            $stampBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($stampPath));
+        foreach ([storage_path('app/public/' . $sign->stamp_pic), public_path('storage/' . $sign->stamp_pic)] as $stampPath) {
+            if (is_file($stampPath)) {
+                $ext = strtolower(pathinfo($stampPath, PATHINFO_EXTENSION));
+                $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
+                $stampBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($stampPath));
+                break;
+            }
         }
     }
   @endphp
@@ -344,6 +358,14 @@ function printCertificate() {
       <div class="sig-line"></div>
       <div class="sig-name">AUTHORISED SIGNATORY</div>
       <div class="sig-title">Globe Allied Healthcare Skill Council</div>
+    </div>
+  </div>
+
+  <div class="abs accreditations">
+    <div class="accred-col">
+      <img src="{{ asset('assets/images/skillbg.png') }}" alt="United State Digital University, USA">
+      <img src="{{ asset('assets/images/isobg.png') }}" alt="Global Certification Corporation, UK">
+      <img src="{{ asset('assets/images/ncvetbg.png') }}" alt="Global Skill Certification Council, UK">
     </div>
   </div>
 

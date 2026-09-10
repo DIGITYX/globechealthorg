@@ -8675,6 +8675,7 @@ $(document).on('change', '#occupied-department', function() {
     $c.html('<option value="">Choose Course</option>');
     $('#occupied-session').html('<option value="">Choose Department & Course First</option>');
     $('#occupied-year').html('<option value="">Select Session First</option>');
+    $('#occupied-month').html('<option value="">Select Course & Session First</option>');
     $('.seat-availability-msg').text('');
     if (!dept) return;
     $.ajax({
@@ -8749,14 +8750,15 @@ $(document).on('change', '#occupied-session', function() {
 
 // ── Occupied: Session → Load Months from Batch Schedule ──
 function loadOccupiedBatchMonths() {
+    var department = $('#occupied-department').val();
     var course = $('#occupied-course').val();
     var session = $('#occupied-session').val();
-    if (!course || !session) {
+    if (!department || !course || !session) {
         $('#occupied-month').html('<option value="">Select Course & Session First</option>');
         return;
     }
     $('#occupied-month').html('<option value="">Loading months...</option>');
-    $.get("{{ route('academics-get-batches') }}", { course: course, session: session, source: 'occupied' }, function(res) {
+    $.get("{{ route('academics-get-batches') }}", { department: department, course: course, session: session, source: 'occupied' }, function(res) {
         if (res.success && res.batches && res.batches.length > 0) {
             var configured = res.configured_months || [];
             var opts = '<option value="">Select Month</option>';
@@ -9468,7 +9470,20 @@ function dsFormatDisplay(dateStr) {
                 data: { course: course, session: session },
                 success: function(r) {
                     if (r.success && r.batches && r.batches.length) {
-                        $.each(r.batches, function(_, b) { $('#eh-batch').append($('<option>', { value: b, text: b })); });
+                        // Hide months that already have an exam held record for this course+session
+                        // (compare trimmed + case-insensitive so formatting drift doesn't leak an added month)
+                        var recorded = (r.exam_held_months || []).map(function(m) { return String(m).trim().toLowerCase(); });
+                        var available = 0;
+                        $.each(r.batches, function(_, b) {
+                            if (recorded.indexOf(String(b).trim().toLowerCase()) === -1) {
+                                $('#eh-batch').append($('<option>', { value: b, text: b }));
+                                available++;
+                            }
+                        });
+                        if (available === 0) {
+                            $('#eh-batch').html('<option value="">Choose Batch</option>');
+                            $('#eh-filter-msg').html('<div class="alert alert-success fze py-2 mb-0"><i class="bi bi-check-circle me-2"></i>All months added for this course &amp; session.</div>');
+                        }
                     } else {
                         $('#eh-filter-msg').html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-info-circle me-2"></i>No batches found. Please configure batches first.</div>');
                     }
@@ -10261,7 +10276,12 @@ function dsFormatDisplay(dateStr) {
         showCourseDetailsPanel('#applicant-course', '#admin-course-info-panel');
         populateBatchMonths('#applicant-course', '#applicant-session', '#applicant-months');
         checkSeatBeforeAdmission('#applicant-course', '#applicant-session', '#applicant-months');
-        populateBatchMonths('#occupied-course', '#occupied-session', '#occupied-month');
+        // NOTE: the occupied (Seat Configuration) month dropdown is handled solely by
+        // loadOccupiedBatchMonths() — it enforces source:'occupied' + department scoping
+        // so months only appear when a batch schedule exists for the selected
+        // department + course + session. Do NOT also wire populateBatchMonths() here:
+        // it hits /academics/batches without source:'occupied', which falls back to all
+        // 12 months when no batch is configured and races/overwrites the correct result.
 
         // Year dropdown: populate from session (same as institute panel)
         $(document).on('change', '#applicant-session', function() {
@@ -13991,11 +14011,12 @@ function dsFormatDisplay(dateStr) {
                 success: function(res) {
                     if (res.success && res.batches && res.batches.length > 0) {
                         // Hide months that already have an exam held record for this course+session
-                        var recorded = res.exam_held_months || [];
+                        // (compare trimmed + case-insensitive so formatting drift doesn't leak an added month)
+                        var recorded = (res.exam_held_months || []).map(function(m) { return String(m).trim().toLowerCase(); });
                         var available = 0;
                         var opts = '<option value="">Choose Batch</option>';
                         $.each(res.batches, function(_, b) {
-                            if (recorded.indexOf(b) === -1) {
+                            if (recorded.indexOf(String(b).trim().toLowerCase()) === -1) {
                                 opts += '<option value="' + b + '">' + b + '</option>';
                                 available++;
                             }
@@ -14273,6 +14294,7 @@ function dsFormatDisplay(dateStr) {
             $('#academics-old-occ-course').html('<option value="">Choose Course</option>');
             $('#academics-old-occ-session').html('<option value="">Choose Department & Course First</option>');
             $('#academics-old-occ-year').html('<option value="">Select Session First</option>');
+            $('#academics-old-occ-month').html('<option value="">Select Course & Session First</option>');
             $('.old-seat-availability-msg').text('');
             if (!dept) return;
             $.ajax({
@@ -14345,14 +14367,15 @@ function dsFormatDisplay(dateStr) {
 
         // ── Old Occupied: Course/Session → Load Months from Batch Data ──
         function loadOldOccupiedBatchMonths() {
+            var department = $('#academics-old-occ-dept').val();
             var course = $('#academics-old-occ-course').val();
             var session = $('#academics-old-occ-session').val();
-            if (!course || !session) {
+            if (!department || !course || !session) {
                 $('#academics-old-occ-month').html('<option value="">Select Course & Session First</option>');
                 return;
             }
             $('#academics-old-occ-month').html('<option value="">Loading months...</option>');
-            $.get('{{ route("academics-old-get-batch-months") }}', { course: course, session: session }, function(res) {
+            $.get('{{ route("academics-old-get-batch-months") }}', { department: department, course: course, session: session }, function(res) {
                 if (res.success && res.batches && res.batches.length > 0) {
                     var configured = res.configured_months || [];
                     var opts = '<option value="">Select Month</option>';
@@ -15992,11 +16015,12 @@ function dsFormatDisplay(dateStr) {
                 success: function(res) {
                     if (res.success && res.batches && res.batches.length > 0) {
                         // Hide months that already have an exam held record for this course+session
-                        var recorded = res.exam_held_months || [];
+                        // (compare trimmed + case-insensitive so formatting drift doesn't leak an added month)
+                        var recorded = (res.exam_held_months || []).map(function(m) { return String(m).trim().toLowerCase(); });
                         var available = 0;
                         var opts = '<option value="">Choose Batch</option>';
                         $.each(res.batches, function(_, b) {
-                            if (recorded.indexOf(b) === -1) {
+                            if (recorded.indexOf(String(b).trim().toLowerCase()) === -1) {
                                 opts += '<option value="' + b + '">' + b + '</option>';
                                 available++;
                             }
@@ -16274,6 +16298,7 @@ function dsFormatDisplay(dateStr) {
             $('#academics-22-26-occ-course').html('<option value="">Choose Course</option>');
             $('#academics-22-26-occ-session').html('<option value="">Choose Department & Course First</option>');
             $('#academics-22-26-occ-year').html('<option value="">Select Session First</option>');
+            $('#academics-22-26-occ-month').html('<option value="">Select Course & Session First</option>');
             $('.226-seat-availability-msg').text('');
             if (!dept) return;
             $.ajax({
@@ -16346,14 +16371,15 @@ function dsFormatDisplay(dateStr) {
 
         // ── Old Occupied: Course/Session → Load Months from Batch Data ──
         function loadOccupied226BatchMonths() {
+            var department = $('#academics-22-26-occ-dept').val();
             var course = $('#academics-22-26-occ-course').val();
             var session = $('#academics-22-26-occ-session').val();
-            if (!course || !session) {
+            if (!department || !course || !session) {
                 $('#academics-22-26-occ-month').html('<option value="">Select Course & Session First</option>');
                 return;
             }
             $('#academics-22-26-occ-month').html('<option value="">Loading months...</option>');
-            $.get('{{ route("academics-22-26-get-batch-months") }}', { course: course, session: session }, function(res) {
+            $.get('{{ route("academics-22-26-get-batch-months") }}', { department: department, course: course, session: session }, function(res) {
                 if (res.success && res.batches && res.batches.length > 0) {
                     var configured = res.configured_months || [];
                     var opts = '<option value="">Select Month</option>';

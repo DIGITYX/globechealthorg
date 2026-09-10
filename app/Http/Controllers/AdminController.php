@@ -7206,18 +7206,25 @@ class AdminController extends Controller
                 $sessions = $query->get();
                 return response()->json($sessions);
             } else {
-                // Get session names that already have batch configurations for this course
+                // Session names that already have a batch configuration for this
+                // course. Normalize (trim + lowercase) so that trailing spaces or
+                // casing drift in the stored value doesn't let an already-added
+                // session slip back into the dropdown — that was the cause of
+                // "All sessions added" still occasionally showing a session.
                 $configuredSessions = \App\Models\CourseBatch::where('course', $course)
                     ->pluck('session')
+                    ->filter(fn($s) => $s !== null && trim($s) !== '')
+                    ->map(fn($s) => mb_strtolower(trim($s)))
                     ->unique()
-                    ->toArray();
+                    ->values()
+                    ->all();
 
                 // Return only sessions NOT already configured for this course
-                if (count($configuredSessions) > 0) {
-                    $query->whereNotIn('session_name', $configuredSessions);
-                }
+                // (compared on the same normalized basis).
+                $sessions = $query->get()->filter(function ($s) use ($configuredSessions) {
+                    return !in_array(mb_strtolower(trim($s->session_name)), $configuredSessions, true);
+                })->values();
 
-                $sessions = $query->get();
                 return response()->json($sessions);
             }
         }
@@ -7480,13 +7487,24 @@ class AdminController extends Controller
         }
 
         try {
-            $batches = \App\Models\CourseBatch::where('course', $course)
-                ->where('session', $session)
-                ->where('status', 'active')
-                ->pluck('batch_month')
-                ->toArray();
-
             $fallbackToAllMonths = $request->input('source') !== 'occupied';
+
+            $batchQuery = \App\Models\CourseBatch::where('course', $course)
+                ->where('session', $session)
+                ->where('status', 'active');
+
+            // Batch schedules are department-scoped. The Seat Configuration
+            // (occupied) month filter must only show months from a batch
+            // schedule created for THIS exact department + course + session —
+            // otherwise a batch with the same course/session under a different
+            // department leaks its months in. Only enforce this for the
+            // occupied source (and only when a department was supplied) so the
+            // datesheet / exam flows keep their existing behaviour.
+            if (!$fallbackToAllMonths && $department) {
+                $batchQuery->where('department', $department);
+            }
+
+            $batches = $batchQuery->pluck('batch_month')->toArray();
 
             if (empty($batches)) {
                 if (!$fallbackToAllMonths) {
@@ -7515,33 +7533,44 @@ class AdminController extends Controller
                 $batches = \App\Support\MonthHelper::calendarSort($batches);
             }
 
-            // Filter out batches that already have datesheets for this combination
-            $usedQuery = \App\Models\Datesheet::where('department', $department)
-                ->where('course', $course)
-                ->where('session', $session);
+            // Filter out batches that already have datesheets for this combination.
+            // This only applies to the datesheet/exam flows — the occupied (Seat
+            // Configuration) filter must not hide months because of datesheets; it
+            // is filtered solely by what is already configured in CourseSeat below.
+            if ($fallbackToAllMonths) {
+                $usedQuery = \App\Models\Datesheet::where('department', $department)
+                    ->where('course', $course)
+                    ->where('session', $session);
 
-            if ($year) {
-                $usedQuery->where('year', $year);
-            }
-            if ($semester) {
-                $usedQuery->where('semester', $semester);
-            }
-
-            $usedBatches = $usedQuery->whereNotNull('batch')
-                ->distinct()
-                ->pluck('batch')
-                ->toArray();
-
-            if (!empty($usedBatches)) {
-                $filtered = array_values(array_diff($batches, $usedBatches));
-                if (empty($filtered)) {
-                    return response()->json([
-                        'success' => true,
-                        'batches' => [],
-                        'all_used' => true
-                    ]);
+                if ($year) {
+                    $usedQuery->where('year', $year);
                 }
-                $batches = $filtered;
+                if ($semester) {
+                    $usedQuery->where('semester', $semester);
+                }
+
+                $usedBatches = $usedQuery->whereNotNull('batch')
+                    ->distinct()
+                    ->pluck('batch')
+                    ->toArray();
+
+                if (!empty($usedBatches)) {
+                    // Compare on a normalized (trim + lowercase) basis so a datesheet
+                    // batch value with trailing spaces / different casing still removes
+                    // the matching month. Original batch labels are preserved for display.
+                    $usedNorm = array_map(fn($b) => mb_strtolower(trim((string) $b)), $usedBatches);
+                    $filtered = array_values(array_filter($batches, function ($b) use ($usedNorm) {
+                        return !in_array(mb_strtolower(trim((string) $b)), $usedNorm, true);
+                    }));
+                    if (empty($filtered)) {
+                        return response()->json([
+                            'success' => true,
+                            'batches' => [],
+                            'all_used' => true
+                        ]);
+                    }
+                    $batches = $filtered;
+                }
             }
 
             // Get months already configured in CourseSeat (occupied) for this course+session
@@ -7554,10 +7583,25 @@ class AdminController extends Controller
                     ->all()
             );
 
+            // Months already recorded in exam_held for this course+session — the
+            // Exam Held batch filter uses this to hide a month once its exam-held
+            // record has been added (so a month is never added twice).
+            $examHeldMonths = \App\Support\MonthHelper::calendarSort(
+                \App\Models\ExamHeld::where('course', $course)
+                    ->where('session', $session)
+                    ->whereNotNull('batch')
+                    ->where('batch', '!=', '')
+                    ->pluck('batch')
+                    ->unique()
+                    ->values()
+                    ->all()
+            );
+
             return response()->json([
                 'success' => true,
                 'batches' => $batches,
                 'configured_months' => $seatConfiguredMonths,
+                'exam_held_months' => $examHeldMonths,
             ]);
         } catch (\Exception $e) {
             return response()->json([
@@ -12308,13 +12352,22 @@ class AdminController extends Controller
     {
         $course = $request->query('course');
         $session = $request->query('session');
-        
+        $department = $request->query('department');
+
         $months = collect();
         $configuredMonths = collect();
         if ($course && $session) {
             $query = ClgBatchScheduleOld::where('session', $session)
                 ->where('status', 'active');
-            
+
+            // Batch schedules are department-scoped — the occupied (Seat
+            // Configuration) month filter must only show months from a batch
+            // schedule created for THIS department, otherwise a batch with the
+            // same course/session under another department leaks its months in.
+            if ($department) {
+                $query->where('department', $department);
+            }
+
             // Try matching by course name first
             $query->where(function($q) use ($course) {
                 $q->where('course', $course);
@@ -12324,7 +12377,7 @@ class AdminController extends Controller
                     $q->orWhere('course', (string)$courseRec->id);
                 }
             });
-            
+
             $months = $this->sortMonthsByCalendar($query->pluck('batch_month')->unique()->values()->toArray());
 
             // Get months already configured in occupied_old for this course+session
@@ -12732,18 +12785,30 @@ class AdminController extends Controller
                 $sessions = $query->orderBy('session_name')->get();
                 return response()->json($sessions);
             } else {
-                // Get session names that already have batch configs for this course
-                $configuredSessions = ClgBatchScheduleOld::where('course', $course)
+                // Session names that already have a batch config for this course.
+                // The batch table can store the course as either its name or its
+                // numeric id, so match both (same as GetOldBatchMonths). Normalize
+                // (trim + lowercase) so formatting drift doesn't let an already-added
+                // session slip back into the dropdown.
+                $courseRec = ClgSkillDevelopment::where('course', $course)->first();
+                $configuredSessions = ClgBatchScheduleOld::where(function ($q) use ($course, $courseRec) {
+                        $q->where('course', $course);
+                        if ($courseRec) {
+                            $q->orWhere('course', (string) $courseRec->id);
+                        }
+                    })
                     ->pluck('session')
+                    ->filter(fn($s) => $s !== null && trim($s) !== '')
+                    ->map(fn($s) => mb_strtolower(trim($s)))
                     ->unique()
-                    ->toArray();
+                    ->values()
+                    ->all();
 
-                // Return only sessions NOT already configured for this course
-                if (count($configuredSessions) > 0) {
-                    $query->whereNotIn('session_name', $configuredSessions);
-                }
+                // Return only sessions NOT already configured for this course.
+                $sessions = $query->orderBy('session_name')->get()->filter(function ($s) use ($configuredSessions) {
+                    return !in_array(mb_strtolower(trim($s->session_name)), $configuredSessions, true);
+                })->values();
 
-                $sessions = $query->orderBy('session_name')->get();
                 return response()->json($sessions);
             }
         }
@@ -13109,12 +13174,20 @@ class AdminController extends Controller
     {
         $course = $request->query('course');
         $session = $request->query('session');
+        $department = $request->query('department');
 
         $months = collect();
         $configuredMonths = collect();
         if ($course && $session) {
             $query = ClgBatchSchedule226::where('session', $session)
                 ->where('status', 'active');
+
+            // Department-scoped: only show months from a batch schedule created
+            // for THIS department (otherwise a same course/session batch under a
+            // different department leaks its months into the occupied filter).
+            if ($department) {
+                $query->where('department', $department);
+            }
 
             $query->where(function ($q) use ($course) {
                 $q->where('course', $course);
@@ -13298,16 +13371,27 @@ class AdminController extends Controller
                 $sessions = $query->orderBy('session_name')->get();
                 return response()->json($sessions);
             } else {
-                $configuredSessions = ClgBatchSchedule226::where('course', $course)
+                // Match course by name OR numeric id (batch table can store either),
+                // and normalize (trim + lowercase) so formatting drift doesn't let an
+                // already-added session slip back into the dropdown.
+                $courseRec = ClgSkillDevelopment226::where('course', $course)->first();
+                $configuredSessions = ClgBatchSchedule226::where(function ($q) use ($course, $courseRec) {
+                        $q->where('course', $course);
+                        if ($courseRec) {
+                            $q->orWhere('course', (string) $courseRec->id);
+                        }
+                    })
                     ->pluck('session')
+                    ->filter(fn($s) => $s !== null && trim($s) !== '')
+                    ->map(fn($s) => mb_strtolower(trim($s)))
                     ->unique()
-                    ->toArray();
+                    ->values()
+                    ->all();
 
-                if (count($configuredSessions) > 0) {
-                    $query->whereNotIn('session_name', $configuredSessions);
-                }
+                $sessions = $query->orderBy('session_name')->get()->filter(function ($s) use ($configuredSessions) {
+                    return !in_array(mb_strtolower(trim($s->session_name)), $configuredSessions, true);
+                })->values();
 
-                $sessions = $query->orderBy('session_name')->get();
                 return response()->json($sessions);
             }
         }

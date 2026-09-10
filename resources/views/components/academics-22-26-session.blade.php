@@ -17,11 +17,11 @@
             </div>
             <div class="col-md-4">
                 <label class="form-label fze main-font text-capitalize">start date</label>
-                <input type="date" class="form-control shadow-none fze main-font" id="academics-22-26-session-start" name="start_date">
+                <input type="text" class="form-control shadow-none fze main-font datepicker" id="academics-22-26-session-start" name="start_date" placeholder="dd/mm/yyyy" maxlength="10">
             </div>
             <div class="col-md-4">
                 <label class="form-label fze main-font text-capitalize">end date</label>
-                <input type="date" class="form-control shadow-none fze main-font" id="academics-22-26-session-end" name="end_date">
+                <input type="text" class="form-control shadow-none fze main-font datepicker" id="academics-22-26-session-end" name="end_date" placeholder="dd/mm/yyyy" maxlength="10">
             </div>
         </div>
         <button type="submit" class="btn web-btn-2 px-4 py-2 mt-3 fze"><i class="bi bi-plus-circle me-1"></i>Add Session</button>
@@ -68,11 +68,11 @@
                         <div class="row mb-3">
                             <div class="col-md-6">
                                 <label class="form-label fze main-font text-capitalize">start date</label>
-                                <input type="date" class="form-control shadow-none fze main-font" id="edit-session-226-start" name="start_date">
+                                <input type="text" class="form-control shadow-none fze main-font datepicker" id="edit-session-226-start" name="start_date" placeholder="dd/mm/yyyy" maxlength="10">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label fze main-font text-capitalize">end date</label>
-                                <input type="date" class="form-control shadow-none fze main-font" id="edit-session-226-end" name="end_date">
+                                <input type="text" class="form-control shadow-none fze main-font datepicker" id="edit-session-226-end" name="end_date" placeholder="dd/mm/yyyy" maxlength="10">
                             </div>
                         </div>
                         <div class="mb-3">

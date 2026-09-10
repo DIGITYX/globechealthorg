@@ -788,7 +788,7 @@ class AdminController extends Controller
             [
                 "website-youtube-videos-images-tags" => "required|min:2",
                 "website-youtube-videos-url" => "required|min:2|url",
-                "website-video-image" => "required|mimes:png,jpg,jpeg|max:300",
+                "website-video-image" => "required|mimes:png,jpg,jpeg|max:500",
             ],
             [
                 "website-youtube-videos-images-tags.required" =>
@@ -806,7 +806,7 @@ class AdminController extends Controller
                 "website-video-image.mimes" =>
                     "The video img must be an PNG, JPG, JPEG file!",
                 "website-video-image.max" =>
-                    "The video Img file size must not exceed 300 KB!",
+                    "The video Img file size must not exceed 500 KB!",
             ],
         );
 
@@ -870,7 +870,7 @@ class AdminController extends Controller
                         "update-youtube-modal-firstinput" => "nullable|min:2",
                         "update-youtube-modal-thirdinput" => "nullable|min:2",
                         "update-youtube-modal-secondinput" =>
-                            "nullable|mimes:png,jpg,jpeg|max:300",
+                            "nullable|mimes:png,jpg,jpeg|max:500",
                     ],
                     [
                         "update-youtube-modal-firstinput.min" =>
@@ -1151,7 +1151,7 @@ class AdminController extends Controller
             [
                 "website-blog-title" => "required|min:2",
                 "website-blog-content" => "required",
-                "website-blog-image" => "required|mimes:png,jpg,jpeg|max:250",
+                "website-blog-image" => "required|mimes:png,jpg,jpeg|max:500",
             ],
             [
                 "website-blog-title.required" => "The blog title is required!",
@@ -1164,7 +1164,7 @@ class AdminController extends Controller
                 "website-blog-image.mimes" =>
                     "The blog image must be a PNG, JPG, or JPEG file!",
                 "website-blog-image.max" =>
-                    "The blog image file size must not exceed 250 KB!",
+                    "The blog image file size must not exceed 500 KB!",
             ],
         );
 
@@ -1226,7 +1226,7 @@ class AdminController extends Controller
                         "update-blog-modal-firstinput" => "nullable|min:2",
                         "update-blog-modal-thirdinput" => "nullable",
                         "update-blog-modal-secondinput" =>
-                            "nullable|mimes:png,jpg,jpeg|max:300",
+                            "nullable|mimes:png,jpg,jpeg|max:500",
                     ],
                     [
                         "update-blog-modal-firstinput.min" =>
@@ -7486,7 +7486,18 @@ class AdminController extends Controller
                 ->pluck('batch_month')
                 ->toArray();
 
+            $fallbackToAllMonths = $request->input('source') !== 'occupied';
+
             if (empty($batches)) {
+                if (!$fallbackToAllMonths) {
+                    // Months must come from batch schedule only — no all-months fallback
+                    // when populating the Seat Configuration (occupied) month filter.
+                    return response()->json([
+                        'success' => true,
+                        'batches' => [],
+                        'configured_months' => [],
+                    ]);
+                }
                 $batches = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
             } else {
                 $batches = array_map(function($month) {

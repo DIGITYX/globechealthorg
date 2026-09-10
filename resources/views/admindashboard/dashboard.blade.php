@@ -512,6 +512,7 @@
                                                 <div class="mb-5">
                                                     <label for="website-video-image" class="form-label fze main-font font-500">Videos Image</label>
                                                     <input class="form-control shadow-none fze main-font" type="file" id="website-video-image" name="website-video-image" accept=".png,.jpg,.jpeg">
+                                                    <small class="text-muted fze">Max size: 500 KB | Formats: PNG, JPG, JPEG</small>
                                                 </div>
                                                 <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                             </form>
@@ -681,7 +682,7 @@
                                                 <div class="mb-5">
                                                     <label for="website-blog-image" class="form-label fze main-font font-500">Blog Image</label>
                                                     <input class="form-control shadow-none fze main-font" type="file" id="website-blog-image" name="website-blog-image" accept=".png,.jpg,.jpeg">
-                                                    <small class="text-muted fze">Max size: 250 KB | Formats: PNG, JPG, JPEG</small>
+                                                    <small class="text-muted fze">Max size: 500 KB | Formats: PNG, JPG, JPEG</small>
                                                 </div>
                                                 <button type="submit" class="btn web-btn-2 px-3 py-2 fze">Submit</button>
                                             </form>
@@ -2319,11 +2320,12 @@
                                                                 <th class="fze" style="color:#7a0202;">Name</th>
                                                                 <th class="fze" style="color:#7a0202;">Institute</th>
                                                                 <th class="fze" style="color:#7a0202;">Course</th>
+                                                                <th class="fze" style="color:#7a0202;">Month</th>
                                                                 <th class="fze" style="color:#7a0202;">Session</th>
                                                                 <th class="fze text-center" style="color:#7a0202;">Actions</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="old-inst-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                        <tbody id="old-inst-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -2435,11 +2437,12 @@
                                                                 <th class="fze" style="color:#7a0202;">Name</th>
                                                                 <th class="fze" style="color:#7a0202;">Institute</th>
                                                                 <th class="fze" style="color:#7a0202;">Course</th>
+                                                                <th class="fze" style="color:#7a0202;">Month</th>
                                                                 <th class="fze" style="color:#7a0202;">Session</th>
                                                                 <th class="fze text-center" style="color:#7a0202;">Actions</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="s226-inst-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                        <tbody id="s226-inst-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>

@@ -260,6 +260,10 @@ class InstituteController extends Controller
         // affiliation_no / renewal_date becomes the displayed center code / expiry.
         $legacyAffiliation = $currentInstitute->getLegacyAffiliationInfo();
 
+        // Admin bank details (shown in the Wallet tab, same data as the
+        // online admission payment form) so institutes can top up via transfer.
+        $bankDetails = \App\Models\BankDetail::first();
+
         return view('institute.dashboard', compact(
             'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'instituteMarksEntryStudents', 'oldstudents',
             'newoldStudents', 'oldMarksEntryStudents', 'oldResultStudents', 'allSessions', 'noSyllabusDepartments',
@@ -268,7 +272,7 @@ class InstituteController extends Controller
             'student226MarksEntryStudents', 'student226ResultStudents',
             'renewalDaysRemaining', 'isExpired',
             'pendingMarksheetWarnings', 'instituteAffiliations',
-            'clgStudentCount', 'legacyAffiliation'
+            'clgStudentCount', 'legacyAffiliation', 'bankDetails'
         ));
     }
 

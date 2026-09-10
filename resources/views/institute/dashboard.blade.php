@@ -3656,6 +3656,215 @@
 
 
 
+                                {{-- Admin payment details — same data as the online admission
+                                     payment form, split section-wise: UPI QR + bank transfer --}}
+
+                                {{-- SECTION 1: UPI / Scan QR Code --}}
+
+                                <div class="card border-0 shadow mb-4">
+
+
+
+                                    <div class="card-header" style="background-color:#ffcbc8;">
+
+
+
+                                        <h6 class="main-font fw-bold mb-0 fze"><i class="bi bi-qr-code me-2"></i>Scan QR Code to Pay (UPI)</h6>
+
+
+
+                                    </div>
+
+
+
+                                    <div class="card-body text-center">
+
+
+
+                                        @if($bankDetails && $bankDetails->qr_image)
+
+
+
+                                            <img src="{{ asset('storage/' . $bankDetails->qr_image) }}" alt="QR Code" style="max-height:250px; border:2px solid #ddd; padding:10px; border-radius:12px;">
+
+
+
+                                            <p class="fze main-font text-muted mt-2 mb-0"><i class="bi bi-phone me-1"></i>Scan with any UPI app to pay</p>
+
+
+
+                                        @else
+
+
+
+                                            <div class="alert alert-warning fze mb-0">
+
+
+
+                                                <i class="bi bi-exclamation-triangle me-2"></i>QR code not available. Please use NEFT/RTGS option.
+
+
+
+                                            </div>
+
+
+
+                                        @endif
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                {{-- SECTION 2: Bank Transfer Details --}}
+
+
+
+                                <div class="card border-0 shadow mb-4">
+
+
+
+                                    <div class="card-header" style="background-color:#ffcbc8;">
+
+
+
+                                        <h6 class="main-font fw-bold mb-0 fze"><i class="bi bi-bank me-2"></i>Bank Transfer Details (NEFT / RTGS)</h6>
+
+
+
+                                    </div>
+
+
+
+                                    <div class="card-body">
+
+
+
+                                        @if($bankDetails)
+
+
+
+                                            <div class="row g-3">
+
+
+
+                                                <div class="col-md-4">
+
+
+
+                                                    <label class="form-label fze main-font font-500 text-muted">Bank Name</label>
+
+
+
+                                                    <p class="fze main-font fw-bold mb-0">{{ $bankDetails->bank_name ?? 'N/A' }}</p>
+
+
+
+                                                </div>
+
+
+
+                                                <div class="col-md-4">
+
+
+
+                                                    <label class="form-label fze main-font font-500 text-muted">Branch Name</label>
+
+
+
+                                                    <p class="fze main-font fw-bold mb-0">{{ $bankDetails->branch_name ?? 'N/A' }}</p>
+
+
+
+                                                </div>
+
+
+
+                                                <div class="col-md-4">
+
+
+
+                                                    <label class="form-label fze main-font font-500 text-muted">Account Holder</label>
+
+
+
+                                                    <p class="fze main-font fw-bold mb-0">{{ $bankDetails->holder_name ?? 'N/A' }}</p>
+
+
+
+                                                </div>
+
+
+
+                                                <div class="col-md-4">
+
+
+
+                                                    <label class="form-label fze main-font font-500 text-muted">Account Number</label>
+
+
+
+                                                    <p class="fze main-font fw-bold mb-0">{{ $bankDetails->account_number ?? 'N/A' }}</p>
+
+
+
+                                                </div>
+
+
+
+                                                <div class="col-md-4">
+
+
+
+                                                    <label class="form-label fze main-font font-500 text-muted">IFSC Code</label>
+
+
+
+                                                    <p class="fze main-font fw-bold mb-0">{{ $bankDetails->ifsc_code ?? 'N/A' }}</p>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        @else
+
+
+
+                                            <div class="alert alert-warning fze mb-0">
+
+
+
+                                                <i class="bi bi-exclamation-triangle me-2"></i>Bank details not available. Please use QR Code option.
+
+
+
+                                            </div>
+
+
+
+                                        @endif
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
                                 <div class="card border-0 shadow mb-4">
 
 

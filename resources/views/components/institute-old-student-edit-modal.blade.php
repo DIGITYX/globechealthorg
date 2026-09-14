@@ -221,15 +221,18 @@
                         <div class="row g-3 mb-3">
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">class 10th supported document</label>
-                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none fze main-font" id="inst-old-edit-ten-doc" name="old-class-tensupporteddocument">
+                                <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-old-edit-ten-doc" name="old-class-tensupporteddocument">
+                                <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">class 12th supported document</label>
-                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none fze main-font" id="inst-old-edit-tw-doc" name="old-class-twsupporteddocument">
+                                <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-old-edit-tw-doc" name="old-class-twsupporteddocument">
+                                <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">graduation/professional supported document</label>
-                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none fze main-font" id="inst-old-edit-prof-doc" name="old-class-professionalsupporteddocument">
+                                <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-old-edit-prof-doc" name="old-class-professionalsupporteddocument">
+                                <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                             </div>
                         </div>
 

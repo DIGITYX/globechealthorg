@@ -210,15 +210,18 @@
                         <div class="row g-3 mb-3">
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">class 10th supported document</label>
-                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none fze main-font" id="inst-s226-edit-ten-doc" name="s226-class-tensupporteddocument">
+                                <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-s226-edit-ten-doc" name="s226-class-tensupporteddocument">
+                                <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">class 12th supported document</label>
-                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none fze main-font" id="inst-s226-edit-tw-doc" name="s226-class-twsupporteddocument">
+                                <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-s226-edit-tw-doc" name="s226-class-twsupporteddocument">
+                                <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">graduation/professional supported document</label>
-                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none fze main-font" id="inst-s226-edit-prof-doc" name="s226-class-professionalsupporteddocument">
+                                <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-s226-edit-prof-doc" name="s226-class-professionalsupporteddocument">
+                                <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                             </div>
                         </div>
 

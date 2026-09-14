@@ -1278,7 +1278,7 @@
 
 
 
-                                                                <small class="text-muted fze main-font">Allowed: JPG, PNG | Max: 300KB</small>
+                                                                <small class="text-muted fze main-font">Allowed: JPG, PNG | Max: 100KB</small>
 
 
 
@@ -1306,7 +1306,7 @@
 
 
 
-                                                                <small class="text-muted fze main-font">Allowed: PDF</small>
+                                                                <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
 
 
 
@@ -1334,7 +1334,7 @@
 
 
 
-                                                                <small class="text-muted fze main-font">Allowed: JPG, PNG | Max: 300KB</small>
+                                                                <small class="text-muted fze main-font">Allowed: JPG, PNG | Max: 50KB</small>
 
 
 
@@ -1763,7 +1763,11 @@
 
 
 
-                                                                                    <input accept=".pdf,.jpg,.jpeg,.png" type="file" class="form-control shadow-none" id="applicant-class-tensupporteddocument" name="applicant-class-tensupporteddocument">
+                                                                                    <input accept=".pdf" type="file" class="form-control shadow-none" id="applicant-class-tensupporteddocument" name="applicant-class-tensupporteddocument">
+
+
+
+                                                                                    <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
 
 
 
@@ -1887,7 +1891,11 @@
 
 
 
-                                                                                    <input accept=".pdf,.jpg,.jpeg,.png" type="file" class="form-control shadow-none" id="applicant-class-twsupporteddocument" name="applicant-class-twsupporteddocument">
+                                                                                    <input accept=".pdf" type="file" class="form-control shadow-none" id="applicant-class-twsupporteddocument" name="applicant-class-twsupporteddocument">
+
+
+
+                                                                                    <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
 
 
 
@@ -2313,6 +2321,10 @@
 
 
 
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Year</th>
+
+
+
                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Batch</th>
 
 
@@ -2329,7 +2341,7 @@
 
 
 
-                                            <tbody id="inst-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                            <tbody id="inst-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
 
 
 
@@ -2554,6 +2566,10 @@
 
 
 
+                                                    <th class="fze text-capitalize">Year</th>
+
+
+
                                                     <th class="fze text-capitalize">Batch</th>
 
 
@@ -2570,7 +2586,7 @@
 
 
 
-                                            <tbody id="inst-approved-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                            <tbody id="inst-approved-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
 
 
 
@@ -3659,85 +3675,53 @@
                                 {{-- Admin payment details — same data as the online admission
                                      payment form, split section-wise: UPI QR + bank transfer --}}
 
-                                {{-- SECTION 1: UPI / Scan QR Code --}}
+                                {{-- SECTION 1 + 2: UPI QR + Bank Transfer side by side --}}
 
-                                <div class="card border-0 shadow mb-4">
+                                <div class="row g-4 mb-4">
 
+                                    <div class="col-md-6">
 
+                                        <div class="card border-0 shadow h-100">
 
-                                    <div class="card-header" style="background-color:#ffcbc8;">
+                                            <div class="card-header" style="background-color:#ffcbc8;">
 
-
-
-                                        <h6 class="main-font fw-bold mb-0 fze"><i class="bi bi-qr-code me-2"></i>Scan QR Code to Pay (UPI)</h6>
-
-
-
-                                    </div>
-
-
-
-                                    <div class="card-body text-center">
-
-
-
-                                        @if($bankDetails && $bankDetails->qr_image)
-
-
-
-                                            <img src="{{ asset('storage/' . $bankDetails->qr_image) }}" alt="QR Code" style="max-height:250px; border:2px solid #ddd; padding:10px; border-radius:12px;">
-
-
-
-                                            <p class="fze main-font text-muted mt-2 mb-0"><i class="bi bi-phone me-1"></i>Scan with any UPI app to pay</p>
-
-
-
-                                        @else
-
-
-
-                                            <div class="alert alert-warning fze mb-0">
-
-
-
-                                                <i class="bi bi-exclamation-triangle me-2"></i>QR code not available. Please use NEFT/RTGS option.
-
-
+                                                <h6 class="main-font fw-bold mb-0 fze"><i class="bi bi-qr-code me-2"></i>Scan QR Code to Pay (UPI)</h6>
 
                                             </div>
 
+                                            <div class="card-body text-center">
 
+                                                @if($bankDetails && $bankDetails->qr_image)
 
-                                        @endif
+                                                    <img src="{{ asset('storage/' . $bankDetails->qr_image) }}" alt="QR Code" style="max-height:250px; border:2px solid #ddd; padding:10px; border-radius:12px; cursor:zoom-in;" data-bs-toggle="modal" data-bs-target="#instituteUpiQrModal">
 
+                                                    <p class="fze main-font text-muted mt-2 mb-0"><i class="bi bi-phone me-1"></i>Scan with any UPI app to pay</p>
 
+                                                @else
 
-                                    </div>
+                                                    <div class="alert alert-warning fze mb-0">
 
+                                                        <i class="bi bi-exclamation-triangle me-2"></i>QR code not available. Please use NEFT/RTGS option.
 
+                                                    </div>
 
-                                </div>
+                                                @endif
 
+                                            </div>
 
-
-                                {{-- SECTION 2: Bank Transfer Details --}}
-
-
-
-                                <div class="card border-0 shadow mb-4">
-
-
-
-                                    <div class="card-header" style="background-color:#ffcbc8;">
-
-
-
-                                        <h6 class="main-font fw-bold mb-0 fze"><i class="bi bi-bank me-2"></i>Bank Transfer Details (NEFT / RTGS)</h6>
-
-
+                                        </div>
 
                                     </div>
+
+                                    <div class="col-md-6">
+
+                                        <div class="card border-0 shadow h-100">
+
+                                            <div class="card-header" style="background-color:#ffcbc8;">
+
+                                                <h6 class="main-font fw-bold mb-0 fze"><i class="bi bi-bank me-2"></i>Bank Transfer Details (NEFT / RTGS)</h6>
+
+                                            </div>
 
 
 
@@ -3865,6 +3849,10 @@
 
 
 
+                                </div>
+
+
+
                                 <div class="card border-0 shadow mb-4">
 
 
@@ -3942,6 +3930,10 @@
 
 
 
+
+
+
+                    </div>
 
 
 
@@ -4205,21 +4197,9 @@
 
 
                         </div>
-
-
-
                     </div>
 
-
-
-
-
-
-
-                    {{-- ═══ CENTER FEE TAB PANE ═══ --}}
-
-
-
+                                            {{-- ═══ CENTER FEE TAB PANE ═══ --}}
                     <div class="tab-pane fade" id="v-pills-center-fee-view" role="tabpanel" aria-labelledby="v-pills-center-fee-tab" tabindex="0">
 
 
@@ -6200,6 +6180,38 @@
 
 
 
+
+
+
+    {{-- QR Code Enlarge Modal --}}
+
+    <div class="modal fade" id="instituteUpiQrModal" tabindex="-1" aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header" style="background-color:#ffcbc8;">
+
+                    <h5 class="modal-title main-font fw-bold fze"><i class="bi bi-qr-code me-2"></i>Scan QR Code to Pay (UPI)</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                </div>
+
+                <div class="modal-body text-center p-4">
+
+                    <img src="{{ asset('storage/' . $bankDetails->qr_image) }}" alt="QR Code" style="max-width:100%; max-height:500px; border:2px solid #ddd; padding:15px; border-radius:12px;">
+
+                    <p class="fze main-font text-muted mt-3 mb-0"><i class="bi bi-phone me-1"></i>Scan with any UPI app to pay</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
 
 

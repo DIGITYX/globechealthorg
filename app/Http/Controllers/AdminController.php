@@ -78,6 +78,7 @@ use App\Services\PassoutService;
 use App\Services\StudentDocumentService;
 use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -7597,6 +7598,21 @@ class AdminController extends Controller
                     ->all()
             );
 
+            // When a year is selected, restrict batch months to those that fall
+            // inside the intersection of that calendar year and the session's
+            // start_date/end_date window.
+            // (Applied for the institute admission form's new-student flow which
+            // doesn't send a 'source' param, and for the admin occupied flow which
+            // sends source=occupied.)
+            if ($year) {
+                $allowedMonths = \App\Support\MonthHelper::monthsForSessionYear($session, $year, AcademicSession::class);
+                if ($allowedMonths) {
+                    $batches = array_values(array_filter($batches, function ($m) use ($allowedMonths) {
+                        return in_array($m, $allowedMonths, true);
+                    }));
+                }
+            }
+
             return response()->json([
                 'success' => true,
                 'batches' => $batches,
@@ -12350,13 +12366,18 @@ class AdminController extends Controller
 
     public function GetOldBatchMonths(Request $request)
     {
-        $course = $request->query('course');
-        $session = $request->query('session');
+        $course     = $request->query('course');
+        $session    = $request->query('session');
         $department = $request->query('department');
+        $year       = $request->query('year');
 
         $months = collect();
         $configuredMonths = collect();
+        $examHeldMonths = collect();
         if ($course && $session) {
+            // Determine which months fall inside the selected year for this session.
+            $allowedMonths = $this->monthsForYearInSessionOld($session, $year);
+
             $query = ClgBatchScheduleOld::where('session', $session)
                 ->where('status', 'active');
 
@@ -12377,6 +12398,12 @@ class AdminController extends Controller
                     $q->orWhere('course', (string)$courseRec->id);
                 }
             });
+
+            // If a year is selected, restrict to months that fall inside that year
+            // of the session; otherwise return all configured batch months.
+            if ($year && $allowedMonths) {
+                $query->whereIn('batch_month', $allowedMonths);
+            }
 
             $months = $this->sortMonthsByCalendar($query->pluck('batch_month')->unique()->values()->toArray());
 
@@ -12408,8 +12435,17 @@ class AdminController extends Controller
             'success' => true,
             'batches' => $months,
             'configured_months' => $configuredMonths,
-            'exam_held_months' => $examHeldMonths ?? [],
+            'exam_held_months' => $examHeldMonths,
         ]);
+    }
+
+    /**
+     * Same as monthsForYearInSession() but uses ClgSessionOld for the old
+     * academics module.
+     */
+    private function monthsForYearInSessionOld(string $session, ?string $year): array
+    {
+        return \App\Support\MonthHelper::monthsForSessionYear($session, $year, ClgSessionOld::class);
     }
 
     // ── Academics Old: Batch Schedule (matched to academic batch logic) ──
@@ -12759,11 +12795,24 @@ class AdminController extends Controller
             'session'    => 'required|string',
         ]);
 
+        $year = $request->query('year');
+
         $months = ClgBatchScheduleOld::activeMonthsFor(
             $request->department,
             $request->course,
             $request->session
         );
+
+        if ($year) {
+            $allowed = \App\Support\MonthHelper::monthsForSessionYear(
+                $request->session, $year, ClgSessionOld::class
+            );
+            if ($allowed) {
+                $months = array_values(array_filter($months, function ($m) use ($allowed) {
+                    return in_array($m, $allowed, true);
+                }));
+            }
+        }
 
         return response()->json([
             'status' => 200,
@@ -13172,13 +13221,22 @@ class AdminController extends Controller
 
     public function Get226BatchMonths(Request $request)
     {
-        $course = $request->query('course');
-        $session = $request->query('session');
+        $course   = $request->query('course');
+        $session  = $request->query('session');
         $department = $request->query('department');
+        $year     = $request->query('year');
 
         $months = collect();
         $configuredMonths = collect();
+        $examHeldMonths = collect();
+
         if ($course && $session) {
+            // Determine which months fall inside the selected year for this session.
+            // Session boundaries (session_22_26.start_date / end_date) define the
+            // actual active window; a year that sits partly outside the session
+            // should only expose the months that really belong to that year.
+            $allowedMonths = $this->monthsForYearInSession($session, $year);
+
             $query = ClgBatchSchedule226::where('session', $session)
                 ->where('status', 'active');
 
@@ -13196,6 +13254,12 @@ class AdminController extends Controller
                     $q->orWhere('course', (string) $courseRec->id);
                 }
             });
+
+            // If a year is selected, restrict to months that fall inside that year
+            // of the session; otherwise return all configured batch months.
+            if ($year && $allowedMonths) {
+                $query->whereIn('batch_month', $allowedMonths);
+            }
 
             $months = $this->sortMonthsByCalendar($query->pluck('batch_month')->unique()->values()->toArray());
 
@@ -13226,8 +13290,37 @@ class AdminController extends Controller
             'success' => true,
             'batches' => $months,
             'configured_months' => $configuredMonths,
-            'exam_held_months' => $examHeldMonths ?? [],
+            'exam_held_months' => $examHeldMonths,
         ]);
+    }
+
+    /**
+     * Parse a session date that may be stored in different formats (dd/mm/yyyy
+     * from the jQuery UI datepicker, yyyy-mm-dd from direct DB inserts, etc.).
+     * Returns null when the value can't be parsed.
+     */
+    /**
+     * Given a session name and a target year, return the list of month names that
+     * fall inside the intersection of that calendar year and the session's
+     * start_date/end_date window (uses ClgSession226).
+     *
+     * Example: session "2026-27" with start_date 01/06/2026, end_date 30/07/2027.
+     *   year=2026 → June..December 2026
+     *   year=2027 → January..July 2027
+     *   year=2025 → [] (session hasn't started yet)
+     */
+    private function monthsForYearInSession(string $session, ?string $year): array
+    {
+        return \App\Support\MonthHelper::monthsForSessionYear($session, $year, ClgSession226::class);
+    }
+
+    /**
+     * Same as monthsForYearInSession() but uses the general AcademicSession
+     * model (used by the main academics occupied / seat configuration section).
+     */
+    private function monthsForAcademicSessionYear(string $session, ?string $year): array
+    {
+        return \App\Support\MonthHelper::monthsForSessionYear($session, $year, AcademicSession::class);
     }
 
     // ─────────────────────────────────────────────────────────────────────
@@ -14112,11 +14205,24 @@ class AdminController extends Controller
             'session'    => 'required|string',
         ]);
 
+        $year = $request->query('year');
+
         $months = ClgBatchSchedule226::activeMonthsFor(
             $request->department,
             $request->course,
             $request->session
         );
+
+        if ($year) {
+            $allowed = \App\Support\MonthHelper::monthsForSessionYear(
+                $request->session, $year, ClgSession226::class
+            );
+            if ($allowed) {
+                $months = array_values(array_filter($months, function ($m) use ($allowed) {
+                    return in_array($m, $allowed, true);
+                }));
+            }
+        }
 
         return response()->json([
             'status' => 200,

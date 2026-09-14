@@ -59,7 +59,7 @@
         
         function renderInstituteStudentApplications(status, students) {
             var $tbody = $('#inst-' + status + '-tbody');
-            var colspan = (status === 'pending') ? 7 : (status === 'rejected') ? 9 : 8;
+            var colspan = (status === 'pending') ? 9 : (status === 'rejected') ? 10 : 10;
 
             if (!students.length) {
                 var emptyMessage = status === 'pending'
@@ -85,6 +85,7 @@
                 rows += '<td class="fze text-capitalize">' + name + (student.is_online ? ' <span class="badge bg-info" style="font-size:0.6em;">online</span>' : '') + '</td>';
                 rows += '<td class="fze text-capitalize">' + course + '</td>';
                 rows += '<td class="fze">' + session + '</td>';
+                rows += '<td class="fze">' + (student.applicant_course_year || '-') + '</td>';
                 rows += '<td class="fze">' + (student.applicant_course_month || '-') + '</td>';
                 if (status === 'rejected') {
                     rows += '<td class="fze">' + (student.rejected_reason || '-') + '</td>';
@@ -150,9 +151,9 @@
                     $('#inst-pending-count').text('0');
                     $('#inst-approved-count').text('0');
                     $('#inst-rejected-count').text('0');
-                    $('#inst-pending-tbody').html('<tr><td colspan="6" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
-                    $('#inst-approved-tbody').html('<tr><td colspan="6" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
-                    $('#inst-rejected-tbody').html('<tr><td colspan="7" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
+                    $('#inst-pending-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
+                    $('#inst-approved-tbody').html('<tr><td colspan="10" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
+                    $('#inst-rejected-tbody').html('<tr><td colspan="10" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
                 }
             });
         }
@@ -1483,35 +1484,71 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             });
         });
 
+        // Track session dates for the new student admission form.
+        var _instNewSessionDates = {};
+
         // ── Batch months population (same as admin) ───────────────────────
         function populateInstBatchMonths() {
-            $(document).on('change', '#applicant-course, #applicant-session', function() {
-                const course  = $('#applicant-course').val();
-                const session = $('#applicant-session').val();
-                if (!course || !session) {
-                    $('#applicant-months').html('<option value="">Select Course and Session First</option>');
-                    return;
-                }
-                $.ajax({
-                    url: '/academics/batches',
-                    type: 'GET',
-                    data: { course: course, session: session },
-                    success: function(res) {
-                        if (res.success && res.batches && res.batches.length > 0) {
-                            let opts = '<option value="">Select Month</option>';
-                            res.batches.forEach(function(m) { opts += '<option value="' + m + '" class="main-font fze text-capitalize">' + m + '</option>'; });
-                            $('#applicant-months').html(opts);
-                        } else {
-                            $('#applicant-months').html('<option value="">No batches configured</option>');
-                        }
-                    },
-                    error: function() {
-                        const all = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-                        let opts = '<option value="">Select Month</option>';
-                        all.forEach(function(m) { opts += '<option value="' + m + '">' + m + '</option>'; });
-                        $('#applicant-months').html(opts);
+            // Session change → fetch session start/end dates + populate year
+            $(document).on('change', '#applicant-session', function() {
+                const session = $(this).val();
+                _instNewSessionDates = {};
+                if (session) {
+                    // The session options already have data-start / data-end attributes
+                    // (rendered from AcademicSession.start_date / end_date).
+                    const $opt = $('#applicant-session option[value="' + session + '"]');
+                    if ($opt.length && $opt.data('start') && $opt.data('end')) {
+                        _instNewSessionDates[session] = {
+                            start: $opt.data('start'),
+                            end:   $opt.data('end')
+                        };
                     }
-                });
+                }
+                populateYearFromSessionSelect('#applicant-session', '#applicant-year');
+                loadInstBatchMonths();
+            });
+
+            // Year change → re-filter months
+            $(document).on('change', '#applicant-year', function() {
+                loadInstBatchMonths();
+            });
+
+            // Course change → reset + reload
+            $(document).on('change', '#applicant-course', function() {
+                _instNewSessionDates = {};
+                loadInstBatchMonths();
+            });
+
+            loadInstBatchMonths();
+        }
+
+        function loadInstBatchMonths() {
+            const course  = $('#applicant-course').val();
+            const session = $('#applicant-session').val();
+            const year    = $('#applicant-year').val();
+            if (!course || !session) {
+                $('#applicant-months').html('<option value="">Select Course and Session First</option>');
+                return;
+            }
+            $.ajax({
+                url: '/academics/batches',
+                type: 'GET',
+                data: { course: course, session: session, year: year },
+                success: function(res) {
+                    if (res.success && res.batches && res.batches.length > 0) {
+                        let opts = '<option value="">Select Month</option>';
+                        res.batches.forEach(function(m) { opts += '<option value="' + m + '" class="main-font fze text-capitalize">' + m + '</option>'; });
+                        $('#applicant-months').html(opts);
+                    } else {
+                        $('#applicant-months').html('<option value="">No batches configured</option>');
+                    }
+                },
+                error: function() {
+                    const all = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+                    let opts = '<option value="">Select Month</option>';
+                    all.forEach(function(m) { opts += '<option value="' + m + '">' + m + '</option>'; });
+                    $('#applicant-months').html(opts);
+                }
             });
         }
         populateInstBatchMonths();
@@ -1678,11 +1715,15 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             });
         });
 
+        // Track session dates for the old student admission form.
+        var _instOldSessionDates = {};
+
         // OLD academics cascade: session → batch months (batch_schedule_old), dependent on course
         function loadOldBatchMonths() {
             var dept = $('#old-course-department').val();
             var course = $('#old-course').val();
             var session = $('#old-session').val();
+            var year = $('#old-year').val();
             if (!dept || !course || !session) {
                 $('#old-months').html('<option value="">Choose Months</option>');
                 return;
@@ -1690,7 +1731,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             $.ajax({
                 url: "{{ route('institute-old-batch-months-fetch') }}",
                 method: 'GET',
-                data: { department: dept, course: course, session: session },
+                data: { department: dept, course: course, session: session, year: year },
                 success: function(response) {
                     if (response.status == 200 && response.month && response.month.length) {
                         $('#old-months').html('<option value="">Choose Months</option>');
@@ -1731,11 +1772,16 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         }
 
         $(document).on('change', '#old-session', function() {
+            _instOldSessionDates = {};
             loadOldBatchMonths();
             fetchOldFeePreview();
             populateYearFromSessionSelect('#old-session', '#old-year');
         });
+        $(document).on('change', '#old-year', function() {
+            loadOldBatchMonths();
+        });
         $(document).on('change', '#old-course', function() {
+            _instOldSessionDates = {};
             loadOldBatchMonths();
             fetchOldFeePreview();
         });
@@ -1743,6 +1789,77 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $(this).on('submit', '#old-student-admission', function(e) {
             e.preventDefault();
             let form = $(this);
+
+            // ── Academic details validation ───────────────────────────────
+            // Class 10th: if any field is filled, all are required
+            const $tenthSchool  = $('#old-class-tenschoolorinstitution').val().trim();
+            const $tenthBoard   = $('#old-class-tenboardorcouncil').val().trim();
+            const $tenthFull    = $('#old-class-tenfullmarks').val().trim();
+            const $tenthMarks   = $('#old-class-tenmarksobtained').val().trim();
+            const $tenthDoc     = $('#old-class-tensupporteddocument')[0].files[0];
+            const $tenthFilled  = $tenthSchool || $tenthBoard || $tenthFull || $tenthMarks || $tenthDoc;
+            if ($tenthFilled) {
+                if (!$tenthSchool || !$tenthBoard || !$tenthFull || !$tenthMarks) {
+                    form.find('.result-old-student-admission').html(`
+                        <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                            <strong>Class 10th details are incomplete.</strong> If you start filling 10th details, all fields are required.
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                    showLiveToast('danger', 'Error', 'Class 10th details are incomplete.');
+                    return;
+                }
+            } else {
+                form.find('.result-old-student-admission').html(`
+                    <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                        <strong>Class 10th details are required.</strong> Please fill at least the school/institution name.
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
+                showLiveToast('danger', 'Error', 'Class 10th details are required.');
+                return;
+            }
+
+            // Class 12th: if any field is filled, all are required
+            const $twSchool   = $('#old-class-twschoolinstitution').val().trim();
+            const $twBoard    = $('#old-class-twboardorcouncil').val().trim();
+            const $twFull     = $('#old-class-twfullmarks').val().trim();
+            const $twMarks    = $('#old-class-twmarksobtained').val().trim();
+            const $twDoc      = $('#old-class-twsupporteddocument')[0].files[0];
+            const $twFilled   = $twSchool || $twBoard || $twFull || $twMarks || $twDoc;
+            if ($twFilled) {
+                if (!$twSchool || !$twBoard || !$twFull || !$twMarks || !$twDoc) {
+                    form.find('.result-old-student-admission').html(`
+                        <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                            <strong>Class 12th details are incomplete.</strong> If you start filling 12th details, all fields are required.
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                    showLiveToast('danger', 'Error', 'Class 12th details are incomplete.');
+                    return;
+                }
+            }
+
+            // Graduation/Professional: if any field is filled, all are required
+            const $profInst   = $('#old-class-professionalinstitution').val().trim();
+            const $profBoard  = $('#old-class-professionalboard').val().trim();
+            const $profFull   = $('#old-class-professionalfullmarks').val().trim();
+            const $profMarks  = $('#old-class-professionalmarksobtained').val().trim();
+            const $profDoc    = $('#old-class-professionalsupporteddocument')[0].files[0];
+            const $profFilled = $profInst || $profBoard || $profFull || $profMarks || $profDoc;
+            if ($profFilled) {
+                if (!$profInst || !$profBoard || !$profFull || !$profMarks || !$profDoc) {
+                    form.find('.result-old-student-admission').html(`
+                        <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                            <strong>Graduation/Professional details are incomplete.</strong> If you start filling these fields, all are required.
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                    showLiveToast('danger', 'Error', 'Graduation/Professional details are incomplete.');
+                    return;
+                }
+            }
+
             let oldMobile = $('#old-mobile-number').val();
             let oldAadhaar = $('#old-aadhaar-no').val();
             if (!/^\d{10}$/.test(oldMobile)) {
@@ -3528,11 +3645,15 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             });
         });
 
+        // Track session dates for the 22-6 student admission form.
+        var _instS226SessionDates = {};
+
         // Session → batch months cascade (batch_schedule_22_26)
         function loadS226BatchMonths() {
             var dept = $('#s226-course-department').val();
             var course = $('#s226-course').val();
             var session = $('#s226-session').val();
+            var year = $('#s226-year').val();
             if (!dept || !course || !session) {
                 $('#s226-months').html('<option value="">Choose Months</option>');
                 return;
@@ -3540,7 +3661,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             $.ajax({
                 url: "{{ route('institute-226-batch-months-fetch') }}",
                 method: 'GET',
-                data: { department: dept, course: course, session: session },
+                data: { department: dept, course: course, session: session, year: year },
                 success: function(response) {
                     if (response.status == 200 && response.month && response.month.length) {
                         $('#s226-months').html('<option value="">Choose Months</option>');
@@ -3581,11 +3702,16 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         }
 
         $(document).on('change', '#s226-session', function() {
+            _instS226SessionDates = {};
             loadS226BatchMonths();
             fetchS226FeePreview();
             populateYearFromSessionSelect('#s226-session', '#s226-year');
         });
+        $(document).on('change', '#s226-year', function() {
+            loadS226BatchMonths();
+        });
         $(document).on('change', '#s226-course', function() {
+            _instS226SessionDates = {};
             loadS226BatchMonths();
             fetchS226FeePreview();
         });
@@ -3594,6 +3720,64 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $(document).on('submit', '#student-226-admission', function(e) {
             e.preventDefault();
             let form = $(this);
+
+            // ── Academic details validation ───────────────────────────────
+            // Class 10th: always required
+            const $tenthSchool  = $('#s226-class-tenschoolorinstitution').val().trim();
+            const $tenthBoard   = $('#s226-class-tenboardorcouncil').val().trim();
+            const $tenthFull    = $('#s226-class-tenfullmarks').val().trim();
+            const $tenthMarks   = $('#s226-class-tenmarksobtained').val().trim();
+            if (!$tenthSchool && !$tenthBoard && !$tenthFull && !$tenthMarks) {
+                form.find('.result-student-226-admission').html(`
+                    <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                        <strong>Class 10th details are required.</strong> Please fill at least the school/institution name.
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
+                showLiveToast('danger', 'Error', 'Class 10th details are required.');
+                return;
+            }
+
+            // Class 12th: if any field is filled, all are required
+            const $twSchool   = $('#s226-class-twschoolinstitution').val().trim();
+            const $twBoard    = $('#s226-class-twboardorcouncil').val().trim();
+            const $twFull     = $('#s226-class-twfullmarks').val().trim();
+            const $twMarks    = $('#s226-class-twmarksobtained').val().trim();
+            const $twDoc      = $('#s226-class-twsupporteddocument')[0].files[0];
+            const $twFilled   = $twSchool || $twBoard || $twFull || $twMarks || $twDoc;
+            if ($twFilled) {
+                if (!$twSchool || !$twBoard || !$twFull || !$twMarks || !$twDoc) {
+                    form.find('.result-student-226-admission').html(`
+                        <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                            <strong>Class 12th details are incomplete.</strong> If you start filling 12th details, all fields are required.
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                    showLiveToast('danger', 'Error', 'Class 12th details are incomplete.');
+                    return;
+                }
+            }
+
+            // Graduation/Professional: if any field is filled, all are required
+            const $profInst   = $('#s226-class-professionalinstitution').val().trim();
+            const $profBoard  = $('#s226-class-professionalboard').val().trim();
+            const $profFull   = $('#s226-class-professionalfullmarks').val().trim();
+            const $profMarks  = $('#s226-class-professionalmarksobtained').val().trim();
+            const $profDoc    = $('#s226-class-professionalsupporteddocument')[0].files[0];
+            const $profFilled = $profInst || $profBoard || $profFull || $profMarks || $profDoc;
+            if ($profFilled) {
+                if (!$profInst || !$profBoard || !$profFull || !$profMarks || !$profDoc) {
+                    form.find('.result-student-226-admission').html(`
+                        <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                            <strong>Graduation/Professional details are incomplete.</strong> If you start filling these fields, all are required.
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                    showLiveToast('danger', 'Error', 'Graduation/Professional details are incomplete.');
+                    return;
+                }
+            }
+
             let s226Mobile = $('#s226-mobile-number').val();
             let s226Aadhaar = $('#s226-aadhaar-no').val();
             if (!/^\d{10}$/.test(s226Mobile)) {
@@ -3718,7 +3902,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         function renderInstituteS226Applications(status, students) {
             var $tbody = $('#inst-s226-' + status + '-tbody');
             if (!students.length) {
-                $tbody.html('<tr><td colspan="8" class="text-center fze text-muted py-3">No ' + status + ' applications.</td></tr>');
+                $tbody.html(status === 'pending' ? '<tr><td colspan="9" class="text-center fze text-muted py-3">No ' + status + ' applications.</td></tr>' : '<tr><td colspan="11" class="text-center fze text-muted py-3">No ' + status + ' applications.</td></tr>');
                 return;
             }
             var rows = '';
@@ -3744,6 +3928,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     rows += '<td class="fze">' + (s.enrollment_no || '-') + '</td>';
                     rows += '<td class="fze text-capitalize">' + (s.old_course || '-') + '</td>';
                     rows += '<td class="fze">' + (s.old_session || '-') + '</td>';
+                    rows += '<td class="fze">' + (s.old_year || '-') + '</td>';
                     rows += '<td class="fze">' + (s.old_months || '-') + '</td>';
                     rows += '<td class="fze text-center">';
                     rows += '<button class="btn btn-sm inst-s226-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
@@ -3756,6 +3941,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     rows += '<td class="fze text-capitalize">' + _oldName + '</td>';
                     rows += '<td class="fze text-capitalize">' + (s.old_course || '-') + '</td>';
                     rows += '<td class="fze">' + (s.old_session || '-') + '</td>';
+                    rows += '<td class="fze">' + (s.old_year || '-') + '</td>';
                     rows += '<td class="fze">' + (s.old_months || '-') + '</td>';
                     if (status === 'rejected') {
                         rows += '<td class="fze">' + (s.reject_reason || '-') + '</td>';
@@ -3806,8 +3992,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $('#inst-s226-pending-count').text('0');
                     $('#inst-s226-approved-count').text('0');
                     $('#inst-s226-rejected-count').text('0');
-                    $('#inst-s226-pending-tbody').html('<tr><td colspan="7" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
-                    $('#inst-s226-approved-tbody').html('<tr><td colspan="10" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                    $('#inst-s226-pending-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                    $('#inst-s226-approved-tbody').html('<tr><td colspan="11" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
                     $('#inst-s226-rejected-tbody').html('<tr><td colspan="7" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
                 }
             });
@@ -4264,6 +4450,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $('#inst-s226-view-std-dept').text(s.old_course_department || '—');
                     $('#inst-s226-view-std-course').text(s.old_course || '—');
                     $('#inst-s226-view-std-session').text(s.old_session || '—');
+                    $('#inst-s226-view-std-year').text(s.old_year || '—');
                     $('#inst-s226-view-std-month').text(s.old_months || '—');
                     $('#inst-s226-view-std-nationality').text(s.old_nationality || '—');
                     $('#inst-s226-view-std-aadhaar').text(s.old_aadhaar_no || '—');

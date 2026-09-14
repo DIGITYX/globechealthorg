@@ -129,14 +129,31 @@
                     </div>
                     <div class="card-body text-center">
                         @if($bankDetails && $bankDetails->qr_image)
-                        <div class="mb-3">
-                            <img src="{{ asset('storage/' . $bankDetails->qr_image) }}" alt="QR Code" style="max-height:250px; border:2px solid #ddd; padding:10px; border-radius:12px;">
+                        <div class="mb-3 text-center">
+                            <img src="{{ asset('storage/' . $bankDetails->qr_image) }}" alt="QR Code" id="online-admission-qr-img" style="max-height:250px; border:2px solid #ddd; padding:10px; border-radius:12px; cursor:zoom-in;" data-bs-toggle="modal" data-bs-target="#onlineAdmissionQrModal">
+                            <small class="text-muted fze"><i class="bi bi-zoom-in me-1"></i>Click QR to enlarge</small>
                         </div>
                         @else
                         <div class="alert alert-warning fze">
                             <i class="bi bi-exclamation-triangle me-2"></i>QR code not available. Please use NEFT/RTGS option.
                         </div>
                         @endif
+
+                        {{-- QR Code Enlarge Modal --}}
+                        <div class="modal fade" id="onlineAdmissionQrModal" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog modal-lg modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header" style="background-color:#ffcbc8;">
+                                        <h5 class="modal-title main-font fw-bold fze"><i class="bi bi-qr-code me-2"></i>Scan QR Code to Pay</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body text-center p-4">
+                                        <img src="{{ asset('storage/' . $bankDetails->qr_image) }}" alt="QR Code" style="max-width:100%; max-height:500px; border:2px solid #ddd; padding:15px; border-radius:12px;">
+                                        <p class="fze main-font text-muted mt-3 mb-0"><i class="bi bi-phone me-1"></i>Scan with any UPI app to pay</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
                         <div class="mb-3">
                             <label for="qr-screenshot" class="form-label fze main-font font-500">Upload Payment Screenshot <span class="text-danger">*</span></label>

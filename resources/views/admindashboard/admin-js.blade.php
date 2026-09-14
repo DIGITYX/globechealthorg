@@ -4308,7 +4308,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             const institute = $('#old-inst-pending-filter').val();
             const search = $('#old-inst-pending-search').val();
             $.get('{{ route("admin-old-student-institute-apps") }}', { institute: institute, search: search, status: 'pending', _t: Date.now() }, function(data) { // _t busts browser cache so approved rows vanish without a page reload
-                if (!data.length) { $('#old-inst-pending-tbody').html('<tr><td colspan="10" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); paginateOldTables(); return; }
+                if (!data.length) { $('#old-inst-pending-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); paginateOldTables(); return; }
                 let html = '';
                 data.forEach(function(s, i) {
                     html += '<tr>';
@@ -4318,7 +4318,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     html += '<td class="fze text-capitalize">' + (s.old_centre || '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
                     html += '<td class="fze">' + (s.old_months || '-') + '</td>';
-                    html += '<td class="fze">' + (s.old_year || '-') + '</td>';
+                    html += '<td class="fze">' + ((s.year || s.old_year) || '-') + '</td>';
                     html += '<td class="fze">' + (s.old_session || '-') + '</td>';
                     html += '<td class="text-center">';
                     html += '<button class="btn btn-sm btn-info fze me-1 old-inst-view-btn" data-id="' + s.id + '" data-application="' + (s.application_no || '') + '" data-name="' + (s.old_name || '') + '" data-institute="' + (s.old_centre || '') + '" data-course="' + (s.old_course || '') + '" data-session="' + (s.old_session || '') + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View"><i class="bi bi-eye"></i></button>';
@@ -4328,7 +4328,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 });
                 $('#old-inst-pending-tbody').html(html);
                 paginateOldTables();
-            }).fail(function() { $('#old-inst-pending-tbody').html('<tr><td colspan="10" class="text-center text-danger fze">Failed to load.</td></tr>'); });
+            }).fail(function() { $('#old-inst-pending-tbody').html('<tr><td colspan="9" class="text-center text-danger fze">Failed to load.</td></tr>'); });
         };
 
         // Legacy image fallback: some imported photos live under old_student_new/
@@ -4374,7 +4374,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     html += '<td class="fze">' + (s.enrollment_no || '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
                     html += '<td class="fze text-center">' + (s.old_session || '-') + '</td>';
-                    html += '<td class="fze text-center">' + (s.old_year || '-') + '</td>';
+                    html += '<td class="fze text-center">' + ((s.year || s.old_year) || '-') + '</td>';
                     html += '<td class="fze text-center">' + (s.old_months || '-') + '</td>';
                     html += '<td class="text-center">';
                     html += '<button class="btn btn-sm btn-info fze old-inst-view-btn" data-id="' + s.id + '" data-application="' + (s.application_no || '') + '" data-enrollment="' + (s.enrollment_no || '') + '" data-name="' + (s.old_name || '') + '" data-institute="' + (s.old_centre || '') + '" data-course="' + (s.old_course || '') + '" data-session="' + (s.old_session || '') + '" title="View"><i class="bi bi-eye"></i></button>';
@@ -4691,7 +4691,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             var institute = $('#s226-inst-pending-filter').val();
             var search = $('#s226-inst-pending-search').val();
             $.get('{{ route("admin-student-226-apps") }}', { institute: institute, search: search, status: 'pending', _t: Date.now() }, function(data) {
-                if (!data.length) { $('#s226-inst-pending-tbody').html('<tr><td colspan="10" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); paginateOldTables(); return; }
+                if (!data.length) { $('#s226-inst-pending-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); paginateOldTables(); return; }
                 var html = '';
                 $.each(data, function(i, s) {
                     html += '<tr>';
@@ -4701,7 +4701,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     html += '<td class="fze text-capitalize">' + (s.old_centre || '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
                     html += '<td class="fze">' + (s.old_months || '-') + '</td>';
-                    html += '<td class="fze">' + (s.old_year || '-') + '</td>';
+                    html += '<td class="fze">' + ((s.year || s.old_year) || '-') + '</td>';
                     html += '<td class="fze">' + (s.old_session || '-') + '</td>';
                     html += '<td class="text-center">';
                     html += '<button class="btn btn-sm btn-info fze me-1 s226-inst-view-btn" data-id="' + s.id + '" data-application="' + (s.application_no || '') + '" data-enrollment="' + (s.enrollment_no || '') + '" data-name="' + (s.old_name || '') + '" data-institute="' + (s.old_centre || '') + '" data-course="' + (s.old_course || '') + '" data-session="' + (s.old_session || '') + '" data-months="' + (s.old_months || '') + '" data-status="' + (s.status || 'pending') + '" title="View"><i class="bi bi-eye"></i></button>';
@@ -4711,7 +4711,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 });
                 $('#s226-inst-pending-tbody').html(html);
                 paginateOldTables();
-            }).fail(function() { $('#s226-inst-pending-tbody').html('<tr><td colspan="10" class="text-center text-danger fze">Failed to load.</td></tr>'); });
+            }).fail(function() { $('#s226-inst-pending-tbody').html('<tr><td colspan="9" class="text-center text-danger fze">Failed to load.</td></tr>'); });
         };
 
         // ── Admin lists: approved (with Old badge + Old Data filter) ──
@@ -4739,7 +4739,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     html += '<td class="fze">' + (s.enrollment_no || '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
                     html += '<td class="fze text-center">' + (s.old_session || '-') + '</td>';
-                    html += '<td class="fze text-center">' + (s.old_year || '-') + '</td>';
+                    html += '<td class="fze text-center">' + ((s.year || s.old_year) || '-') + '</td>';
                     html += '<td class="fze text-center">' + (s.old_months || '-') + '</td>';
                     html += '<td class="text-center">';
                     html += '<button class="btn btn-sm btn-info fze s226-inst-view-btn" data-id="' + s.id + '" data-application="' + (s.application_no || '') + '" data-enrollment="' + (s.enrollment_no || '') + '" data-name="' + (s.old_name || '') + '" data-institute="' + (s.old_centre || '') + '" data-course="' + (s.old_course || '') + '" data-session="' + (s.old_session || '') + '" data-months="' + (s.old_months || '') + '" data-status="' + (s.status || 'approved') + '" title="View"><i class="bi bi-eye"></i></button>';
@@ -4867,7 +4867,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#inst-s226-view-std-dept').text(s.old_course_department || '—');
                     $('#inst-s226-view-std-course').text(s.old_course || '—');
                     $('#inst-s226-view-std-session').text(s.old_session || '—');
-                    $('#inst-s226-view-std-year').text(s.old_year || '—');
+                    $('#inst-s226-view-std-year').text((s.year || s.old_year) || '—');
                     $('#inst-s226-view-std-month').text(s.old_months || '—');
                     $('#inst-s226-view-std-nationality').text(s.old_nationality || '—');
                     $('#inst-s226-view-std-aadhaar').text(s.old_aadhaar_no || '—');
@@ -5192,7 +5192,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#inst-old-view-std-app-no').text(s.application_no || '—');
                     $('#inst-old-view-std-dept').text(s.old_course_department || '—');                    $('#inst-old-view-std-course').text(s.old_course || '—');
                     $('#inst-old-view-std-session').text(s.old_session || '—');
-                    $('#inst-old-view-std-year').text(s.old_year || '—');
+                    $('#inst-old-view-std-year').text((s.year || s.old_year) || '—');
 
                     $('#inst-old-view-std-month').text(s.old_months || '—');
                     $('#inst-old-view-std-nationality').text(s.old_nationality || '—');

@@ -26,7 +26,7 @@
                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                         </tr>
                     </thead>
-                    <tbody id="inst-s226-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                    <tbody id="inst-s226-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -64,9 +64,10 @@
                             <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
                             <th class="fze text-capitalize" style="color:#7a0202;">Batch</th>
                             <th class="fze text-capitalize" style="color:#7a0202;">Reason</th>
+                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                         </tr>
                     </thead>
-                    <tbody id="inst-s226-rejected-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                    <tbody id="inst-s226-rejected-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
                 </table>
             </div>
         </div>

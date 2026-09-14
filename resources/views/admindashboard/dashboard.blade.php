@@ -2328,7 +2328,7 @@
                                                                 <th class="fze text-center" style="color:#7a0202;">Actions</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="old-inst-pending-tbody"><tr><td colspan="10" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                        <tbody id="old-inst-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -2447,7 +2447,7 @@
                                                                 <th class="fze text-center" style="color:#7a0202;">Actions</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="s226-inst-pending-tbody"><tr><td colspan="10" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                        <tbody id="s226-inst-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>

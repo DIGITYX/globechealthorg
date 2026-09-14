@@ -139,6 +139,12 @@
                                 </select>
                             </div>
                             <div class="col-md-6">
+                                <label class="form-label fze main-font text-capitalize">year</label>
+                                <select class="form-select shadow-none fze main-font" id="inst-s226-edit-year" name="s226-year">
+                                    <option value="">Select Year</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
                                 <label class="form-label fze main-font text-capitalize">batch month</label>
                                 <select class="form-select shadow-none fze main-font" id="inst-s226-edit-batch" name="s226-months">
                                     <option value="">Select Batch</option>

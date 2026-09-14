@@ -281,7 +281,7 @@ class InstituteController extends Controller
         $institute = Auth::guard('center')->user();
         $query = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
             ->select('id', 'application_no', 'applicant_enrollment_no', 'applicant_first_name', 'applicant_last_name',
-                     'applicant_course', 'applicant_course_session', 'applicant_course_month',
+                     'applicant_course', 'applicant_course_session', 'applicant_course_month', 'applicant_course_year',
                      'applicant_course_department', 'applicant_mobile_no',
                      'status', 'rejected_reason', 'marksheet_status', 'marksheet_rejected_reason');
 
@@ -343,7 +343,7 @@ class InstituteController extends Controller
         $query = OldStudentfromInstituteNew::where('old_centre', $institute->institute_name)
             ->select('id', 'application_no', 'enrollment_no', 'old_name', 'old_fathername',
                      'old_dob', 'old_profile_img', 'old_course',
-                     'old_session', 'old_months', 'old_course_department',
+                     'old_session', 'old_months', 'year', 'old_course_department',
                      'status', 'reject_reason', 'legacy_clg_admission_id');
 
         if ($request->filled('legacy')) {
@@ -500,8 +500,10 @@ class InstituteController extends Controller
             ->where('old_centre', $institute->institute_name)
             ->firstOrFail();
 
-        // Only allow editing while the application is still pending
-        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending') {
+        // Allow editing while pending — or when rejected, so the institute can
+        // fix the issues and resubmit (resubmission moves it back to pending).
+        $wasRejected = in_array(strtolower((string) $student->status), ['rejected', 'reject'], true);
+        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending' && !$wasRejected) {
             return response()->json([
                 'status' => 400,
                 'message' => 'Cannot edit an application that has already been processed.',
@@ -522,6 +524,7 @@ class InstituteController extends Controller
             'old-course-department' => 'required',
             'old-course' => 'required',
             'old-session' => 'required',
+            'old-year' => 'required',
             'old-months' => 'required',
             'old-nationality' => 'nullable',
             'old-village' => 'required',
@@ -562,6 +565,7 @@ class InstituteController extends Controller
             'old_course_department' => $validated['old-course-department'],
             'old_course' => $validated['old-course'],
             'old_session' => $validated['old-session'],
+            'year' => $validated['old-year'],
             'old_months' => $validated['old-months'],
             'old_nationality' => $validated['old-nationality'],
             'old_village' => $validated['old-village'],
@@ -598,9 +602,17 @@ class InstituteController extends Controller
 
         $student->update($updateData);
 
+        // Resubmission: a rejected application that the institute just edited
+        // goes back to pending so admin can review it again.
+        if ($wasRejected) {
+            $student->update(['status' => 'pending', 'reject_reason' => null]);
+        }
+
         return response()->json([
             'status' => 200,
-            'message' => 'Old student application updated successfully!',
+            'message' => $wasRejected
+                ? 'Old student application resubmitted for approval!'
+                : 'Old student application updated successfully!',
         ]);
     }
 
@@ -817,7 +829,7 @@ class InstituteController extends Controller
         $query = OldStudentfromInstituteNew226::where('old_centre', $institute->institute_name)
             ->select('id', 'application_no', 'enrollment_no', 'old_name', 'old_fathername',
                      'old_dob', 'old_profile_img', 'old_course',
-                     'old_session', 'old_months', 'old_course_department',
+                     'old_session', 'old_months', 'year', 'old_course_department',
                      'status', 'reject_reason', 'legacy_clg_admission_id');
 
         if ($request->filled('legacy')) {
@@ -1119,7 +1131,10 @@ class InstituteController extends Controller
             ->where('old_centre', $institute->institute_name)
             ->firstOrFail();
 
-        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending') {
+        // Rejected applications can be edited and resubmitted — they go back to
+        // pending for admin review.
+        $wasRejected226 = in_array(strtolower((string) $student->status), ['rejected', 'reject'], true);
+        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending' && !$wasRejected226) {
             return response()->json([
                 'status' => 400,
                 'message' => 'Cannot edit an application that has already been processed.',
@@ -1140,6 +1155,7 @@ class InstituteController extends Controller
             's226-course-department' => 'required',
             's226-course' => 'required',
             's226-session' => 'required',
+            's226-year' => 'required',
             's226-months' => 'required',
             's226-nationality' => 'nullable',
             's226-village' => 'required',
@@ -1180,6 +1196,7 @@ class InstituteController extends Controller
             'old_course_department' => $validated['s226-course-department'],
             'old_course' => $validated['s226-course'],
             'old_session' => $validated['s226-session'],
+            'year' => $validated['s226-year'],
             'old_months' => $validated['s226-months'],
             'old_nationality' => $validated['s226-nationality'],
             'old_village' => $validated['s226-village'],
@@ -1216,9 +1233,16 @@ class InstituteController extends Controller
 
         $student->update($updateData);
 
+        // Resubmission: rejected → pending after an institute edit.
+        if (!empty($wasRejected226)) {
+        $student->update(['status' => 'pending', 'reject_reason' => null]);
+        }
+
         return response()->json([
             'status' => 200,
-            'message' => 'Student 22-26 application updated successfully!',
+            'message' => !empty($wasRejected226)
+                ? 'Student 22-26 application resubmitted for approval!'
+                : 'Student 22-26 application updated successfully!',
         ]);
     }
 
@@ -1436,8 +1460,9 @@ class InstituteController extends Controller
             ->where('institute_name', $institute->institute_name)
             ->firstOrFail();
         
-        // Only allow editing if status is pending
-        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending') {
+        // Only allow editing if status is pending or rejected (resubmission)
+        $wasRejected = in_array(strtolower((string) $student->status), ['rejected', 'reject'], true);
+        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending' && !$wasRejected) {
             return response()->json([
                 'status' => 400,
                 'message' => 'Cannot edit an application that has already been processed.',
@@ -1463,6 +1488,7 @@ class InstituteController extends Controller
             'edit-department' => 'required',
             'edit-course' => 'required',
             'edit-session' => 'required',
+            'edit-year' => 'required',
             'edit-batch' => 'required',
             'edit-profile-img' => 'nullable|mimes:png,jpg,jpeg|max:300',
             'edit-aadhaar-img' => 'nullable|mimes:pdf',
@@ -1488,6 +1514,7 @@ class InstituteController extends Controller
             'applicant_course_department' => $validated['edit-department'],
             'applicant_course' => $validated['edit-course'],
             'applicant_course_session' => $validated['edit-session'],
+            'applicant_course_year' => $validated['edit-year'],
             'applicant_course_month' => $validated['edit-batch'],
         ];
 
@@ -1503,9 +1530,16 @@ class InstituteController extends Controller
 
         $student->update($updateData);
 
+        // Resubmission: rejected → pending after an institute edit.
+        if (!empty($wasRejected)) {
+            $student->update(['status' => 'pending', 'rejected_reason' => null]);
+        }
+
         return response()->json([
             'status' => 200,
-            'message' => 'Student application updated successfully!',
+            'message' => !empty($wasRejected)
+                ? 'Student application resubmitted for approval!'
+                : 'Student application updated successfully!',
         ]);
     }
 

@@ -59,7 +59,7 @@
         
         function renderInstituteStudentApplications(status, students) {
             var $tbody = $('#inst-' + status + '-tbody');
-            var colspan = (status === 'pending') ? 9 : (status === 'rejected') ? 10 : 10;
+            var colspan = (status === 'pending') ? 8 : (status === 'rejected') ? 9 : 9;
 
             if (!students.length) {
                 var emptyMessage = status === 'pending'
@@ -85,13 +85,15 @@
                 rows += '<td class="fze text-capitalize">' + name + (student.is_online ? ' <span class="badge bg-info" style="font-size:0.6em;">online</span>' : '') + '</td>';
                 rows += '<td class="fze text-capitalize">' + course + '</td>';
                 rows += '<td class="fze">' + session + '</td>';
-                rows += '<td class="fze">' + (student.applicant_course_year || '-') + '</td>';
+                if (status !== 'rejected') {
+                    rows += '<td class="fze">' + (student.applicant_course_year || '-') + '</td>';
+                }
                 rows += '<td class="fze">' + (student.applicant_course_month || '-') + '</td>';
                 if (status === 'rejected') {
                     rows += '<td class="fze">' + (student.rejected_reason || '-') + '</td>';
                 }
-                // Action buttons for pending and approved
-                if (status === 'pending') {
+                // Action buttons for pending, approved and rejected
+                if (status === 'pending' || status === 'rejected') {
                     rows += '<td class="fze text-center">';
                     rows += '<div class="d-flex justify-content-center align-items-center gap-1">';
                     // View button
@@ -101,8 +103,8 @@
                         rows += '<a href="{{ url("institute/id-card") }}/' + student.applicant_enrollment_no + '" target="_blank" style="background-color:#7a0202; color:white; margin-left:4px;" class="btn btn-sm" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'" title="View ID Card"><i class="bi bi-person-vcard"></i></a>';
                     }
 
-                    // Edit button
-                    rows += '<button class="btn btn-sm btn-primary inst-edit-std-btn" data-id="' + student.id + '" data-enrollment="' + (student.applicant_enrollment_no || '') + '" title="Edit Application"><i class="bi bi-pencil-square"></i></button>';
+                    // Edit button (pending or rejected → resubmission)
+                    rows += '<button class="btn btn-sm btn-primary inst-edit-std-btn" data-id="' + student.id + '" data-enrollment="' + (student.applicant_enrollment_no || '') + '" title="' + (status === 'rejected' ? 'Edit & Resubmit' : 'Edit Application') + '"><i class="bi bi-pencil-square"></i></button>';
                     rows += '</div>';
                     rows += '</td>';
                 } else if (status === 'approved') {
@@ -112,8 +114,6 @@
                     rows += '<button class="btn btn-sm inst-view-std-btn" data-id="' + student.id + '" data-enrollment="' + (student.applicant_enrollment_no || '') + '" data-application="' + (student.application_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
                     rows += '</div>';
                     rows += '</td>';
-                } else {
-                    rows += '<td class="fze text-center">—</td>';
                 }
                 rows += '</tr>';
             });
@@ -129,6 +129,7 @@
                 url: "{{ route('institute-my-students') }}",
                 method: 'GET',
                 dataType: 'json',
+                cache: false, // never serve a stale list after an add / resubmit
                 success: function(data) {
                     var students = Array.isArray(data) ? data : [];
                     var pending = students.filter(function(student) {
@@ -151,9 +152,9 @@
                     $('#inst-pending-count').text('0');
                     $('#inst-approved-count').text('0');
                     $('#inst-rejected-count').text('0');
-                    $('#inst-pending-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
-                    $('#inst-approved-tbody').html('<tr><td colspan="10" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
-                    $('#inst-rejected-tbody').html('<tr><td colspan="10" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
+                    $('#inst-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
+                    $('#inst-approved-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
+                    $('#inst-rejected-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
                 }
             });
         }
@@ -203,13 +204,22 @@
 
         function renderInstituteOldStudentApplications(status, students) {
             let $tbody = $('#inst-old-' + status + '-tbody');
-            let colspan = status === 'approved' ? 10 : 7;
+            let colspan = status === 'approved' ? 11 : (status === 'pending' ? 8 : 9);
+            let tableEl = $tbody.closest('table')[0];
+
+            // Destroy any existing DataTable on this table BEFORE replacing the rows.
+            // DataTables' destroy() restores the rows it cached at init time, so if we
+            // replace the tbody first and let paginateOldTables() destroy afterwards it
+            // wipes the fresh data — that was why the count updated but the table kept
+            // showing stale rows (old rejected row lingering / new pending row missing)
+            // until a manual page refresh.
+            if (tableEl && $.fn.DataTable.isDataTable(tableEl)) { $(tableEl).DataTable().destroy(); }
 
             if (!students.length) {
                 let msg = status === 'pending' ? 'No pending old student applications.' :
                           (status === 'approved' ? 'No approved old student applications.' : 'No rejected old student applications.');
                 $tbody.html('<tr><td colspan="' + colspan + '" class="text-center fze text-muted py-3">' + msg + '</td></tr>');
-                paginateOldTables(); // destroys any stale DataTable; colspan guard skips re-init
+                paginateOldTables(); // colspan guard skips re-init for the 1-cell empty row
                 return;
             }
 
@@ -241,6 +251,7 @@
                     rows += '<td class="fze">' + (s.enrollment_no || '-') + '</td>';
                     rows += '<td class="fze text-capitalize">' + (s.old_course || '-') + '</td>';
                     rows += '<td class="fze">' + (s.old_session || '-') + '</td>';
+                    rows += '<td class="fze">' + (s.year || '-') + '</td>';
                     rows += '<td class="fze">' + (s.old_months || '-') + '</td>';
                     rows += '<td class="fze text-center">';
                     rows += '<button class="btn btn-sm inst-old-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
@@ -254,9 +265,17 @@
                     rows += '<td class="fze text-capitalize">' + _oldName + '</td>';
                     rows += '<td class="fze text-capitalize">' + (s.old_course || '-') + '</td>';
                     rows += '<td class="fze">' + (s.old_session || '-') + '</td>';
+                    rows += '<td class="fze">' + (s.year || '-') + '</td>';
                     rows += '<td class="fze">' + (s.old_months || '-') + '</td>';
                     if (status === 'rejected') {
                         rows += '<td class="fze">' + (s.reject_reason || '-') + '</td>';
+                        // Edit & resubmit button for rejected applications
+                        rows += '<td class="fze text-center">';
+                        rows += '<div class="d-flex justify-content-center align-items-center gap-1">';
+                        rows += '<button class="btn btn-sm inst-old-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
+                        rows += '<button class="btn btn-sm btn-primary inst-old-edit-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="Edit & Resubmit"><i class="bi bi-pencil-square"></i></button>';
+                        rows += '</div>';
+                        rows += '</td>';
                     } else {
                         rows += '<td class="fze text-center">';
                         rows += '<div class="d-flex justify-content-center align-items-center gap-1">';
@@ -302,9 +321,9 @@
                     $('#inst-old-pending-count').text('0');
                     $('#inst-old-approved-count').text('0');
                     $('#inst-old-rejected-count').text('0');
-                    $('#inst-old-pending-tbody').html('<tr><td colspan="7" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
-                    $('#inst-old-approved-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
-                    $('#inst-old-rejected-tbody').html('<tr><td colspan="7" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                    $('#inst-old-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                    $('#inst-old-approved-tbody').html('<tr><td colspan="11" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                    $('#inst-old-rejected-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
                 }
             });
         }
@@ -403,7 +422,7 @@
                     renderInstituteOldStudentApplications(status, students);
                 },
                 error: function() {
-                    $(prefix + '-tbody').html('<tr><td colspan="7" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                    $(prefix + '-tbody').html('<tr><td colspan="' + (status === 'approved' ? 11 : 8) + '" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
                 }
             });
         }
@@ -475,7 +494,7 @@
                     renderInstituteStudentApplications(status, students);
                 },
                 error: function() {
-                    $(prefix + '-tbody').html('<tr><td colspan="7" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
+                    $(prefix + '-tbody').html('<tr><td colspan="' + (status === 'approved' ? 9 : 9) + '" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
                 }
             });
         }
@@ -757,7 +776,10 @@
         loadInstEditCourses(dept, s.applicant_course || '');
 
         $('#inst-edit-session').val(s.applicant_course_session || '');
-        $('#inst-edit-batch').val(s.applicant_course_month || '');
+        // Year mirrors the session (2025-2026 → 2025 / 2026), like the admission form
+        populateYearFromSessionSelect('#inst-edit-session', '#inst-edit-year');
+        $('#inst-edit-year').val(s.applicant_course_year || '');
+        loadInstEditBatchMonths(s.applicant_course_month || '');
 
         if (s.applicant_profile) {
             $('#inst-edit-current-profile').html('Current: <a href="/storage/' + s.applicant_profile + '" target="_blank" class="text-decoration-none"><i class="bi bi-eye me-1"></i>View</a>').show();
@@ -858,7 +880,9 @@
         updateInstEditAcademicFields();
 
         var name = [s.applicant_first_name, s.applicant_last_name].filter(Boolean).join(' ') || '—';
-        $('#inst-edit-modal-subtitle').text(name + ' — ' + (s.application_no || ''));
+        var _editStatus = (s.status || 'pending');
+        var _editStatusText = _editStatus === 'approved' ? 'Approved' : ((_editStatus === 'rejected' || _editStatus === 'reject') ? 'Rejected — save to resubmit for approval' : 'Pending');
+        $('#inst-edit-modal-subtitle').text(name + ' — ' + (s.application_no || '') + ' (' + _editStatusText + ')');
         $('#inst-edit-modal-loading').hide();
         $('#inst-edit-modal-body-content').show();
         var course = $('#inst-edit-course').val();
@@ -909,6 +933,48 @@
         var dept = $(this).val();
         loadInstEditCourses(dept, '');
         $('#inst-edit-fee-preview').hide();
+    });
+
+    // Edit modal: batch months follow course + session + year (same as the
+    // admission form) so only months inside the selected year of the session
+    // are offered.
+    function loadInstEditBatchMonths(selectedMonth) {
+        var course  = $('#inst-edit-course').val();
+        var session = $('#inst-edit-session').val();
+        var year    = $('#inst-edit-year').val();
+        if (!course || !session) {
+            $('#inst-edit-batch').html('<option value="">Select Batch</option>');
+            return;
+        }
+        $.ajax({
+            url: '/academics/batches',
+            type: 'GET',
+            data: { course: course, session: session, year: year },
+            success: function(res) {
+                var $sel = $('#inst-edit-batch');
+                $sel.empty().html('<option value="">Select Batch</option>');
+                if (res.success && res.batches && res.batches.length) {
+                    $.each(res.batches, function(idx, val) {
+                        var selected = String(val) === String(selectedMonth) ? ' selected' : '';
+                        $sel.append('<option value="' + val + '"' + selected + '>' + val + '</option>');
+                    });
+                }
+            },
+            error: function() {
+                $('#inst-edit-batch').html('<option value="">Select Batch</option>');
+            }
+        });
+    }
+
+    $(document).on('change', '#inst-edit-session', function() {
+        populateYearFromSessionSelect('#inst-edit-session', '#inst-edit-year');
+        loadInstEditBatchMonths('');
+    });
+    $(document).on('change', '#inst-edit-year', function() {
+        loadInstEditBatchMonths('');
+    });
+    $(document).on('change', '#inst-edit-course', function() {
+        loadInstEditBatchMonths('');
     });
 
     function fetchInstEditFeePreview() {
@@ -1010,6 +1076,7 @@
                     $('#inst-old-view-std-dept').text(s.old_course_department || '—');
                     $('#inst-old-view-std-course').text(s.old_course || '—');
                     $('#inst-old-view-std-session').text(s.old_session || '—');
+                    $('#inst-old-view-std-year').text(s.year || s.old_year || '—');
                     $('#inst-old-view-std-month').text(s.old_months || '—');
                     $('#inst-old-view-std-nationality').text(s.old_nationality || '—');
                     $('#inst-old-view-std-aadhaar').text(s.old_aadhaar_no || '—');
@@ -1106,6 +1173,39 @@
             loadInstOldEditCourses($(this).val(), '');
         });
 
+        // Old-student edit modal: batch months follow course + session + year
+        function loadInstOldEditMonths(selectedMonth) {
+            var dept = $('#inst-old-edit-department').val();
+            var course = $('#inst-old-edit-course').val();
+            var session = $('#inst-old-edit-session').val();
+            var year = $('#inst-old-edit-year').val();
+            if (!dept || !course || !session) {
+                $('#inst-old-edit-batch').html('<option value="">Select Batch</option>');
+                return;
+            }
+            $.ajax({
+                url: "{{ route('institute-old-batch-months-fetch') }}",
+                method: 'GET',
+                data: { department: dept, course: course, session: session, year: year },
+                success: function(response) {
+                    var $sel = $('#inst-old-edit-batch');
+                    $sel.empty().html('<option value="">Select Batch</option>');
+                    if (response.status == 200 && response.month) {
+                        $.each(response.month, function(idx, val) {
+                            var selected = String(val) === String(selectedMonth) ? ' selected' : '';
+                            $sel.append('<option value="' + val + '"' + selected + '>' + val + '</option>');
+                        });
+                    }
+                }
+            });
+        }
+        $(document).on('change', '#inst-old-edit-course', function() { loadInstOldEditMonths(''); });
+        $(document).on('change', '#inst-old-edit-session', function() {
+            populateYearFromSessionSelect('#inst-old-edit-session', '#inst-old-edit-year');
+            loadInstOldEditMonths('');
+        });
+        $(document).on('change', '#inst-old-edit-year', function() { loadInstOldEditMonths(''); });
+
         // ─── Edit Old Student Application (Modal) ────────────────────────
         $(document).on('click', '.inst-old-edit-std-btn', function() {
             var id = $(this).data('id');
@@ -1141,7 +1241,10 @@
                     loadInstOldEditCourses(dept, s.old_course || '');
 
                     $('#inst-old-edit-session').val(s.old_session || '');
-                    $('#inst-old-edit-batch').val(s.old_months || '');
+                    // Year mirrors the session, batch months follow course+session+year
+                    populateYearFromSessionSelect('#inst-old-edit-session', '#inst-old-edit-year');
+                    $('#inst-old-edit-year').val(s.year || s.old_year || '');
+                    loadInstOldEditMonths(s.old_months || '');
                     $('#inst-old-edit-nationality').val(s.old_nationality || '');
                     $('#inst-old-edit-village').val(s.old_village || '');
                     $('#inst-old-edit-post').val(s.old_post || '');
@@ -3901,8 +4004,18 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         // ─── 22-26 Applications (pending / approved / rejected) ────────────
         function renderInstituteS226Applications(status, students) {
             var $tbody = $('#inst-s226-' + status + '-tbody');
+            var tableEl = $tbody.closest('table')[0];
+
+            // Destroy any existing DataTable BEFORE replacing rows (same reason as
+            // renderInstituteOldStudentApplications) — otherwise destroy() restores the
+            // old cached rows and the table shows stale data (lingering rejected row /
+            // missing new pending row) until a manual refresh.
+            if (tableEl && $.fn.DataTable.isDataTable(tableEl)) { $(tableEl).DataTable().destroy(); }
+
             if (!students.length) {
-                $tbody.html(status === 'pending' ? '<tr><td colspan="9" class="text-center fze text-muted py-3">No ' + status + ' applications.</td></tr>' : '<tr><td colspan="11" class="text-center fze text-muted py-3">No ' + status + ' applications.</td></tr>');
+                var emptyColspan = status === 'pending' ? 8 : (status === 'approved' ? 11 : 8);
+                $tbody.html('<tr><td colspan="' + emptyColspan + '" class="text-center fze text-muted py-3">No ' + status + ' applications.</td></tr>');
+                paginateOldTables(); // colspan guard skips re-init for the 1-cell empty row
                 return;
             }
             var rows = '';
@@ -3928,7 +4041,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     rows += '<td class="fze">' + (s.enrollment_no || '-') + '</td>';
                     rows += '<td class="fze text-capitalize">' + (s.old_course || '-') + '</td>';
                     rows += '<td class="fze">' + (s.old_session || '-') + '</td>';
-                    rows += '<td class="fze">' + (s.old_year || '-') + '</td>';
+                    rows += '<td class="fze">' + (s.year || '-') + '</td>';
                     rows += '<td class="fze">' + (s.old_months || '-') + '</td>';
                     rows += '<td class="fze text-center">';
                     rows += '<button class="btn btn-sm inst-s226-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
@@ -3941,10 +4054,19 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     rows += '<td class="fze text-capitalize">' + _oldName + '</td>';
                     rows += '<td class="fze text-capitalize">' + (s.old_course || '-') + '</td>';
                     rows += '<td class="fze">' + (s.old_session || '-') + '</td>';
-                    rows += '<td class="fze">' + (s.old_year || '-') + '</td>';
+                    if (status !== 'rejected') {
+                        rows += '<td class="fze">' + (s.year || '-') + '</td>';
+                    }
                     rows += '<td class="fze">' + (s.old_months || '-') + '</td>';
                     if (status === 'rejected') {
                         rows += '<td class="fze">' + (s.reject_reason || '-') + '</td>';
+                        // Edit & resubmit button for rejected applications
+                        rows += '<td class="fze text-center">';
+                        rows += '<div class="d-flex justify-content-center align-items-center gap-1">';
+                        rows += '<button class="btn btn-sm inst-s226-view-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View Details" style="background-color:#7a0202; color:white;" onmouseover="this.style.backgroundColor=\'#5a0101\'" onmouseout="this.style.backgroundColor=\'#7a0202\'"><i class="bi bi-eye"></i></button>';
+                        rows += '<button class="btn btn-sm btn-primary inst-s226-edit-std-btn" data-id="' + s.id + '" data-enrollment="' + (s.enrollment_no || '') + '" title="Edit & Resubmit"><i class="bi bi-pencil-square"></i></button>';
+                        rows += '</div>';
+                        rows += '</td>';
                     } else {
                         rows += '<td class="fze text-center">';
                         rows += '<div class="d-flex justify-content-center align-items-center gap-1">';
@@ -3992,9 +4114,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $('#inst-s226-pending-count').text('0');
                     $('#inst-s226-approved-count').text('0');
                     $('#inst-s226-rejected-count').text('0');
-                    $('#inst-s226-pending-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                    $('#inst-s226-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
                     $('#inst-s226-approved-tbody').html('<tr><td colspan="11" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
-                    $('#inst-s226-rejected-tbody').html('<tr><td colspan="7" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                    $('#inst-s226-rejected-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
                 }
             });
         }
@@ -4450,7 +4572,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $('#inst-s226-view-std-dept').text(s.old_course_department || '—');
                     $('#inst-s226-view-std-course').text(s.old_course || '—');
                     $('#inst-s226-view-std-session').text(s.old_session || '—');
-                    $('#inst-s226-view-std-year').text(s.old_year || '—');
+                    $('#inst-s226-view-std-year').text(s.year || '—');
                     $('#inst-s226-view-std-month').text(s.old_months || '—');
                     $('#inst-s226-view-std-nationality').text(s.old_nationality || '—');
                     $('#inst-s226-view-std-aadhaar').text(s.old_aadhaar_no || '—');
@@ -4561,6 +4683,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             var dept = $('#inst-s226-edit-department').val();
             var course = $('#inst-s226-edit-course').val();
             var session = $('#inst-s226-edit-session').val();
+            var year = $('#inst-s226-edit-year').val();
             if (!dept || !course || !session) {
                 $('#inst-s226-edit-batch').html('<option value="">Select Batch</option>');
                 return;
@@ -4568,7 +4691,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             $.ajax({
                 url: "{{ route('institute-226-batch-months-fetch') }}",
                 method: 'GET',
-                data: { department: dept, course: course, session: session },
+                data: { department: dept, course: course, session: session, year: year },
                 success: function(response) {
                     var $sel = $('#inst-s226-edit-batch');
                     $sel.empty().html('<option value="">Select Batch</option>');
@@ -4586,7 +4709,11 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             loadInstS226EditCourses($(this).val(), '');
         });
         $(document).on('change', '#inst-s226-edit-course', function() { loadInstS226EditMonths(); });
-        $(document).on('change', '#inst-s226-edit-session', function() { loadInstS226EditMonths(); });
+        $(document).on('change', '#inst-s226-edit-session', function() {
+            populateYearFromSessionSelect('#inst-s226-edit-session', '#inst-s226-edit-year');
+            loadInstS226EditMonths();
+        });
+        $(document).on('change', '#inst-s226-edit-year', function() { loadInstS226EditMonths(); });
 
         $(document).on('click', '.inst-s226-edit-std-btn', function() {
             var id = $(this).data('id');
@@ -4621,6 +4748,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $('#inst-s226-edit-department').val(dept);
 
                     $('#inst-s226-edit-session').val(s.old_session || '');
+                    // Year mirrors the session, batch months follow course+session+year
+                    populateYearFromSessionSelect('#inst-s226-edit-session', '#inst-s226-edit-year');
+                    $('#inst-s226-edit-year').val(s.year || s.old_year || '');
                     loadInstS226EditCourses(dept, s.old_course || '', function() { loadInstS226EditMonths(s.old_months || ''); });
                     $('#inst-s226-edit-nationality').val(s.old_nationality || '');
                     $('#inst-s226-edit-village').val(s.old_village || '');

@@ -3879,7 +3879,7 @@ class AdminController extends Controller
             'old_aadhaar_no', 'old_profile_img', 'old_aadhaar_img',
             'old_nationality', 'old_district', 'old_city', 'old_state', 'old_zip', 'old_village', 'old_post',
             'old_course_department', 'old_course', 'old_months',
-            'old_session', 'old_centre', 'status', 'reject_reason', 'legacy_clg_admission_id'
+            'old_session', 'year', 'old_centre', 'status', 'reject_reason', 'legacy_clg_admission_id'
         );
 
         if ($request->filled('legacy')) {
@@ -13862,7 +13862,7 @@ class AdminController extends Controller
             'old_aadhaar_no', 'old_profile_img', 'old_aadhaar_img',
             'old_nationality', 'old_district', 'old_city', 'old_state', 'old_zip', 'old_village', 'old_post',
             'old_course_department', 'old_course', 'old_months',
-            'old_session', 'old_centre', 'status', 'reject_reason', 'legacy_clg_admission_id'
+            'old_session', 'year', 'old_centre', 'status', 'reject_reason', 'legacy_clg_admission_id'
         );
 
         if ($request->filled('legacy')) {

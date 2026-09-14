@@ -149,14 +149,14 @@
                                 <span class="input-group-text main-font fze" id="profile">Profile</span>
                                 <input type="file" class="form-control shadow-none main-font" id="s226-profile-img" name="s226-profile-img" aria-describedby="profile" accept=".jpg,.jpeg,.png,.gif">
                             </div>
-                            <small class="text-muted fze main-font">Allowed: JPG, PNG, GIF | Max: 300KB</small>
+                            <small class="text-muted fze main-font">Allowed: JPG, PNG, GIF | Max: 100KB</small>
                         </div>
                         <div class="col-md-12 mb-2">
                             <div class="input-group">
                                 <span class="input-group-text main-font fze" id="applicantAadhaar">Aadhaar</span>
                                 <input type="file" class="form-control shadow-none main-font" id="s226-aadhaar-img" accept=".pdf" name="s226-aadhaar-img" aria-describedby="applicantAadhaar">
                             </div>
-                            <small class="text-muted fze main-font">Allowed: PDF</small>
+                            <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                         </div>
                         <div class="col-md-12 mb-2 ps-1">
                             <div class="row">
@@ -242,7 +242,7 @@
                                         <div class="col-md-12">
                                             <label for="s226-class-tensupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
                                             <input accept=".pdf" type="file" class="form-control shadow-none" id="s226-class-tensupporteddocument" name="s226-class-tensupporteddocument">
-                                            <small class="text-muted fze main-font">Allowed: PDF</small>
+                                            <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                                         </div>
                                     </div>
                                 </div>
@@ -279,7 +279,7 @@
                                         <div class="col-md-12">
                                             <label for="s226-class-twsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
                                             <input accept=".pdf" type="file" class="form-control shadow-none" id="s226-class-twsupporteddocument" name="s226-class-twsupporteddocument">
-                                            <small class="text-muted fze main-font">Allowed: PDF</small>
+                                            <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                                         </div>
                                     </div>
                                 </div>
@@ -314,7 +314,7 @@
                                         <div class="col-md-12">
                                             <label for="s226-class-professionalsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
                                             <input type="file" accept=".pdf" class="form-control shadow-none" id="s226-class-professionalsupporteddocument" name="s226-class-professionalsupporteddocument">
-                                            <small class="text-muted fze main-font">Allowed: PDF</small>
+                                            <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                                         </div>
                                     </div>
                                 </div>

@@ -265,7 +265,7 @@
                         name="applicant-CSession" value="{{ old('applicant-CSession') }}">
                         <option class="fze main-font" value="">Course Session</option>
                         @forelse($allSessions as $session)
-                            <option value="{{ $session->session_name }}" class="main-font fze text-capitalize">
+                            <option value="{{ $session->session_name }}" data-start="{{ $session->start_date }}" data-end="{{ $session->end_date }}" class="main-font fze text-capitalize">
                                 {{ $session->session_name }}</option>
                         @empty
                             <option value="" class="main-font fze text-capitalize">No active sessions found
@@ -351,7 +351,7 @@
                                     placeholder="Choose Your Profile" aria-label="Choose Your Profile"
                                     id="applicant-profile" name="applicant-profile" aria-describedby="basic-addon99">
                             </div>
-                            <small class="text-muted fze main-font small">Allowed: JPG, PNG | Max: 300KB</small>
+                            <small class="text-muted fze main-font small">Allowed: JPG, PNG, GIF | Max: 100KB</small>
                             @error('applicant-profile')
                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                             @enderror
@@ -377,7 +377,7 @@
                                     id="applicant-signature" name="applicant-signature"
                                     aria-describedby="basic-addon-sig">
                             </div>
-                            <small class="text-muted fze main-font small">Allowed: JPG, PNG | Max: 300KB</small>
+                            <small class="text-muted fze main-font small">Allowed: JPG, PNG | Max: 50KB</small>
                             @error('applicant-signature')
                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                             @enderror
@@ -553,10 +553,10 @@
 
                 populateYearFromSession();
 
-                $(courseSelector + ', ' + sessionSelector).on('change', function() {
-                    populateYearFromSession();
+                function loadMonths() {
                     const course = $(courseSelector).val();
                     const session = $(sessionSelector).val();
+                    const year = $("#applicant-CYear").val();
 
                     if (!course || !session) {
                         $(monthSelector).html('<option value="">Select Course and Session First</option>');
@@ -568,7 +568,8 @@
                         type: 'GET',
                         data: {
                             course: course,
-                            session: session
+                            session: session,
+                            year: year
                         },
                         success: function(response) {
                             if (response.success) {
@@ -594,7 +595,11 @@
                             $(monthSelector).html(options);
                         }
                     });
-                });
+                }
+
+                $(courseSelector).on('change', loadMonths);
+                $(sessionSelector).on('change', function() { populateYearFromSession(); loadMonths(); });
+                $("#applicant-CYear").on('change', loadMonths);
             }
 
             $(document).ready(function() {

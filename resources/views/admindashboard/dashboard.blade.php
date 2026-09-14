@@ -977,10 +977,8 @@
                                             <div class="d-flex justify-content-center align-items-center w-100">
                                                 <form id="bank-details-form" class="w-100 p-3 border shadow-sm rounded-2" enctype="multipart/form-data">
                                                     @csrf
-                                                    <div class="bank-details-form-result mb-3"></div>
-
-                                                    <div class="row">
-                                                        <div class="col-md-6">
+                                                    <div class="bank-details-form-result mb-3"></div>                                                        <div class="row">
+                                                        <div class="col-6">
                                                             <div class="mb-3">
                                                                 <label for="bank-qr-image" class="form-label fze main-font font-500">QR Code Image</label>
                                                                 <input class="form-control shadow-none fze main-font" type="file" id="bank-qr-image" name="qr_image" accept=".png,.jpg,.jpeg">
@@ -988,7 +986,7 @@
                                                                 <div id="bank-qr-preview" class="mt-2"></div>
                                                             </div>
                                                         </div>
-                                                        <div class="col-md-6">
+                                                        <div class="col-6">
                                                             <div class="mb-3">
                                                                 <label for="bank-account-number" class="form-label fze main-font font-500">A/c Number</label>
                                                                 <input type="text" class="form-control shadow-none fze main-font" id="bank-account-number" name="account_number" placeholder="Enter Account Number">
@@ -1241,7 +1239,7 @@
                                                                                 <span class="input-group-text main-font fze" id="profile">Profile</span>
                                                                                 <input type="file" class="form-control shadow-none main-font" id="applicant-profile-img" name="applicant-profile-img" aria-describedby="profile">
                                                                             </div>
-                                                                            <small class="text-muted fze main-font small">Allowed: JPG, PNG | Max: 300KB</small>
+                                                                            <small class="text-muted fze main-font small">Allowed: JPG, PNG | Max: 100KB</small>
                                                                         </div>
                                                                         <div class="col-md-6 ps-1 mb-2">
                                                                             <div class="input-group">
@@ -1255,7 +1253,7 @@
                                                                                 <span class="input-group-text main-font fze" id="applicantSignature">Signature</span>
                                                                                 <input type="file" class="form-control shadow-none main-font" id="applicant-signature" accept=".jpg,.jpeg,.png" name="applicant-signature" aria-describedby="applicantSignature">
                                                                             </div>
-                                                                            <small class="text-muted fze main-font small">Allowed: JPG, PNG | Max: 300KB</small>
+                                                                            <small class="text-muted fze main-font small">Allowed: JPG, PNG | Max: 50KB</small>
                                                                         </div>
                                                                         <div class="col-md-12 ps-1">
                                                                             <div class="row">
@@ -1367,7 +1365,8 @@
                                                                                         <div class="row mb-2">
                                                                                             <div class="col-md-12">
                                                                                                 <label for="applicant-class-tensupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                                                                <input accept=".pdf, .jpg, .jpeg, .png" type="file" class="form-control shadow-none" id="applicant-class-tensupporteddocument" name="applicant-class-tensupporteddocument">
+                                                                                                <input accept=".pdf" type="file" class="form-control shadow-none" id="applicant-class-tensupporteddocument" name="applicant-class-tensupporteddocument">
+                                                                                                <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
@@ -1398,8 +1397,9 @@
                                                                                         <div class="row mb-2">
                                                                                             <div class="col-md-12">
                                                                                                 <label for="applicant-class-twsupporteddocument" class="form-label fze main-font text-capitalize">supported document</label>
-                                                                                                <input accept=".pdf, .jpg, .jpeg, .png" type="file" class="form-control shadow-none" id="applicant-class-twsupporteddocument" name="applicant-class-twsupporteddocument">
-                                                                                            </div>
+                                                                                        <input accept=".pdf" type="file" class="form-control shadow-none" id="applicant-class-twsupporteddocument" name="applicant-class-twsupporteddocument">
+                                                                                                <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
+                                                                                    </div>
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
@@ -2174,11 +2174,12 @@
                                                                 <th class="fze" style="color:#7a0202;">Institute</th>
                                                                 <th class="fze" style="color:#7a0202;">Course</th>
                                                                 <th class="fze" style="color:#7a0202;">Session</th>
+                                                                <th class="fze" style="color:#7a0202;">Year</th>
                                                                 <th class="fze" style="color:#7a0202;">Batch</th>
                                                                 <th class="fze text-center" style="color:#7a0202;">Actions</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="admin-inst-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                        <tbody id="admin-inst-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -2216,11 +2217,12 @@
                                                                 <th class="fze">Institute</th>
                                                                 <th class="fze">Course</th>
                                                                 <th class="fze">Session</th>
+                                                                <th class="fze">Year</th>
                                                                 <th class="fze">Batch</th>
                                                                 <th class="fze text-center">Actions</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="admin-inst-approved-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                                        <tbody id="admin-inst-approved-tbody"><tr><td colspan="10" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -2321,11 +2323,12 @@
                                                                 <th class="fze" style="color:#7a0202;">Institute</th>
                                                                 <th class="fze" style="color:#7a0202;">Course</th>
                                                                 <th class="fze" style="color:#7a0202;">Month</th>
+                                                                <th class="fze" style="color:#7a0202;">Year</th>
                                                                 <th class="fze" style="color:#7a0202;">Session</th>
                                                                 <th class="fze text-center" style="color:#7a0202;">Actions</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="old-inst-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                        <tbody id="old-inst-pending-tbody"><tr><td colspan="10" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -2364,11 +2367,12 @@
                                                                 <th class="fze">Enrollment</th>
                                                                 <th class="fze">Course</th>
                                                                 <th class="fze text-center">Session</th>
+                                                                <th class="fze text-center">Year</th>
                                                                 <th class="fze text-center">Month</th>
                                                                 <th class="fze text-center">Action</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="old-inst-approved-tbody"><tr><td colspan="10" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                                        <tbody id="old-inst-approved-tbody"><tr><td colspan="11" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -2438,11 +2442,12 @@
                                                                 <th class="fze" style="color:#7a0202;">Institute</th>
                                                                 <th class="fze" style="color:#7a0202;">Course</th>
                                                                 <th class="fze" style="color:#7a0202;">Month</th>
+                                                                <th class="fze" style="color:#7a0202;">Year</th>
                                                                 <th class="fze" style="color:#7a0202;">Session</th>
                                                                 <th class="fze text-center" style="color:#7a0202;">Actions</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="s226-inst-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                        <tbody id="s226-inst-pending-tbody"><tr><td colspan="10" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -2481,11 +2486,12 @@
                                                                 <th class="fze">Enrollment</th>
                                                                 <th class="fze">Course</th>
                                                                 <th class="fze text-center">Session</th>
+                                                                <th class="fze text-center">Year</th>
                                                                 <th class="fze text-center">Month</th>
                                                                 <th class="fze text-center">Action</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="s226-inst-approved-tbody"><tr><td colspan="10" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                                        <tbody id="s226-inst-approved-tbody"><tr><td colspan="11" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>

@@ -102,6 +102,10 @@
                                     <small class="text-muted fze main-font d-block text-capitalize">Session</small>
                                     <p class="fze main-font fw-semibold mb-0" id="inst-old-view-std-session">—</p>
                                 </div>
+                                <div class="col-md-3">
+                                    <small class="text-muted fze main-font d-block text-capitalize">Year</small>
+                                    <p class="fze main-font fw-semibold mb-0" id="inst-old-view-std-year">—</p>
+                                </div>
                             </div>
                             <div class="row g-2 mt-2">
                                 <div class="col-md-3">

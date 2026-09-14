@@ -1258,11 +1258,27 @@ class InstituteController extends Controller
             'session'    => 'required|string',
         ]);
 
+        $year = $request->query('year');
+
+        // Start from all active batch months for this department + course + session.
         $months = ClgBatchSchedule226::activeMonthsFor(
             $request->department,
             $request->course,
             $request->session
         );
+
+        // When a year is selected, restrict to months that fall inside the
+        // intersection of that calendar year and the session's start/end dates.
+        if ($year) {
+            $allowed = \App\Support\MonthHelper::monthsForSessionYear(
+                $request->session, $year, ClgSession226::class
+            );
+            if ($allowed) {
+                $months = array_values(array_filter($months, function ($m) use ($allowed) {
+                    return in_array($m, $allowed, true);
+                }));
+            }
+        }
 
         return response()->json([
             'status' => 200,
@@ -2478,11 +2494,27 @@ class InstituteController extends Controller
             'session'    => 'required|string',
         ]);
 
+        $year = $request->query('year');
+
+        // Start from all active batch months for this department + course + session.
         $months = ClgBatchScheduleOld::activeMonthsFor(
             $request->department,
             $request->course,
             $request->session
         );
+
+        // When a year is selected, restrict to months that fall inside the
+        // intersection of that calendar year and the session's start/end dates.
+        if ($year) {
+            $allowed = \App\Support\MonthHelper::monthsForSessionYear(
+                $request->session, $year, ClgSessionOld::class
+            );
+            if ($allowed) {
+                $months = array_values(array_filter($months, function ($m) use ($allowed) {
+                    return in_array($m, $allowed, true);
+                }));
+            }
+        }
 
         return response()->json([
             'status' => 200,

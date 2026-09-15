@@ -2109,81 +2109,27 @@ class AdminController extends Controller
             \App\Models\StudentAcademicPgDetails::create($pgMatchData);
         }
 
-        // After academic details saved, check wallet and generate enrollment + approve
+        // After academic details saved the student simply stays PENDING — same as
+        // the online admission flow. Wallet is checked/cut only when admin approves
+        // from the pending tab, never automatically here.
         $linkKey = $getData["student_enrollment_no_one"];
         $student = \App\Models\InstituteStudentPersonalDetails::where('application_no', $linkKey)
             ->orWhere('applicant_enrollment_no', $linkKey)
             ->first();
 
-        $applicationNo = $student ? $student->application_no : $linkKey;
-        $enrollmentNo = null;
-        $approved = false;
-        $walletWarning = null;
-
         if ($student) {
-            $institute = \App\Models\AddInstitute::where('institute_name', $student->institute_name)->first();
-            $courseFees = \App\Models\CreateCourse::where('academic_course_name', $student->applicant_course)->value('academic_total_fees');
-            $courseFees = $courseFees ? (float) $courseFees : 0;
-
-            if ($institute && $courseFees > 0) {
-                $walletService = new \App\Services\WalletService();
-                if ($walletService->hasSufficientBalance($institute->id, $courseFees)) {
-                    // Wallet sufficient - generate enrollment, debit, approve
-                    $enrollmentNo = 'G' . rand(100000000, 999999999);
-                    try {
-                        DB::transaction(function () use ($student, $enrollmentNo, $institute, $courseFees, $walletService) {
-                            $student->update([
-                                'applicant_enrollment_no' => $enrollmentNo,
-                                'status' => 'approved',
-                            ]);
-
-                            $walletService->debit(
-                                $institute->id,
-                                $courseFees,
-                                'student_admission_admin',
-                                $enrollmentNo,
-                                'admin',
-                                Auth::guard('admin')->id(),
-                                $student->applicant_course_session ?? null,
-                            );
-                        });
-                        $approved = true;
-                    } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
-                        // Race condition — wallet was depleted between check and debit
-                        $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
-                        $student->update(['status' => 'pending']);
-                        $walletWarning = "Wallet balance became insufficient during processing. Student saved as pending.";
-                    }
-                } else {
-                    // Wallet insufficient - save as pending, no enrollment
-                    $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
-                    $walletWarning = "Institute wallet has insufficient balance. Current balance: ₹{$currentBalance}, Required: ₹{$courseFees}. Student saved as pending. Admin will approve after wallet top-up.";
-                }
-            } else {
-                // No institute or zero fees - approve directly without wallet
-                $enrollmentNo = 'G' . rand(100000000, 999999999);
-                $student->update([
-                    'applicant_enrollment_no' => $enrollmentNo,
-                    'status' => 'approved',
-                    'serial_no' => rand(10000, 99999),
-                    'certificate_no' => rand(10000, 99999),
-                    'barcode_no' => rand(100000000000, 999999999999),
-                ]);
-                $approved = true;
-            }
+            $student->update(['status' => 'pending']);
         }
 
-        $message = $approved
-            ? 'Academic details saved. Student approved! Enrollment No: ' . $enrollmentNo
-            : 'Academic details saved. Student is pending approval.';
+        $applicationNo = $student ? $student->application_no : $linkKey;
 
         return response()->json([
             'status' => 'success',
-            'message' => $message,
+            'message' => 'Academic details saved successfully! Application submitted for admin approval.',
             'application_no' => $applicationNo,
-            'enrollment_no' => $enrollmentNo,
-            'approved' => $approved,
-            'wallet_warning' => $walletWarning,
+            'enrollment_no' => null,
+            'approved' => false,
+            'wallet_warning' => null,
         ]);
     }
 

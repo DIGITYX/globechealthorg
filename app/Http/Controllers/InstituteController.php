@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AcademicSession;
 use App\Models\AddInstitute;
 use App\Models\AddSign;
+use App\Models\InstituteAffiliation;
 use App\Models\CreateCourse;
 use App\Models\CreateDepartment;
 use App\Models\InstituteStudentPersonalDetails;
@@ -61,6 +62,67 @@ class InstituteController extends Controller
     public function __construct()
     {
         $this->walletService = new WalletService();
+    }
+
+    /**
+     * Level-of-Courses prefixes assigned to this institute via its affiliation
+     * details (institute_affiliations.field_type = 'level_of_courses').
+     * A course is visible to the institute only when its name starts with one
+     * of these values (e.g. "Certificate", "Diploma", "Advanced Certificate").
+     *
+     * @return string[] Lowercased prefix list. Empty array = no levels assigned
+     *                 (caller decides the fallback: show all courses).
+     */
+    protected function instituteLevelOfCourses(AddInstitute $institute): array
+    {
+        return InstituteAffiliation::where('institute_id', $institute->id)
+            ->where('field_type', 'level_of_courses')
+            ->pluck('value')
+            ->filter()
+            ->map(fn ($v) => mb_strtolower(trim($v)))
+            ->unique()
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Normalize a course/level name for prefix comparison: collapses the
+     * "Advance"/"Advanced" spelling variants into a common token so an
+     * assigned level "Advanced Diploma" also matches courses named
+     * "Advance Diploma in …" (and vice versa).
+     */
+    protected function normalizeLevelName(string $name): string
+    {
+        $name = mb_strtolower(trim($name));
+        return (string) preg_replace('/\badvanced\b/', 'advance', $name);
+    }
+
+    /**
+     * Filter a course collection to those whose name starts with one of the
+     * allotted level prefixes (case-insensitive, with Advance/Advanced fuzzy
+     * matching). When $levels is empty, the collection is returned
+     * unchanged (fallback: no restriction configured).
+     */
+    protected function filterCoursesByLevels($courses, array $levels)
+    {
+        if (empty($levels)) {
+            return $courses;
+        }
+        // Normalize prefixes once (Advance/Advanced → common token)
+        $levels = array_map(function ($p) {
+            return $this->normalizeLevelName((string) $p);
+        }, $levels);
+
+        return $courses->filter(function ($course) use ($levels) {
+            $name = mb_strtolower(trim(is_array($course) ? ($course['academic_course_name'] ?? ($course['course'] ?? '')) : ($course->academic_course_name ?? $course->course ?? '')));
+            $name = $this->normalizeLevelName($name);
+            foreach ($levels as $prefix) {
+                if ($prefix !== '' && str_starts_with($name, $prefix)) {
+                    return true;
+                }
+            }
+            return false;
+        })->values();
     }
 
     public function GetAmountDue()
@@ -383,6 +445,15 @@ class InstituteController extends Controller
                     $q->whereNull('status')
                       ->orWhere('status', '')
                       ->orWhereRaw('LOWER(status) = ?', [$status]);
+                });
+                // Only show in pending once academic details have been submitted
+                // (mirrors the online admission flow: personal step alone is a draft).
+                $query->where(function ($q) {
+                    $q->whereIn('applicant_enrollment_no', function ($sub) {
+                        $sub->select('student_enrollment_no_one')->from('studentacademicdetails');
+                    })->orWhereIn('application_no', function ($sub) {
+                        $sub->select('student_enrollment_no_one')->from('studentacademicdetails');
+                    });
                 });
             } else {
                 $query->whereRaw('LOWER(status) = ?', [$status]);
@@ -1335,6 +1406,14 @@ class InstituteController extends Controller
             ->orderBy('course')
             ->get(['id', 'course', 'short_name']);
 
+        // Level-of-Courses restriction (course-name prefix match); no levels
+        // assigned → all courses remain visible (fallback).
+        $institute = Auth::guard('center')->user();
+        if ($institute) {
+            $levels = $this->instituteLevelOfCourses($institute);
+            $courses = $this->filterCoursesByLevels($courses, $levels);
+        }
+
         return response()->json([
             'status' => 200,
             'course' => $courses,
@@ -1925,6 +2004,15 @@ class InstituteController extends Controller
             ->toArray();
 
         $result = array_merge($regularCourses, $uniCourses);
+
+        // Level-of-Courses restriction: only courses whose name starts with a
+        // level assigned to this institute (affiliation details). Institutes
+        // without any assigned levels keep seeing all courses (fallback).
+        $institute = Auth::guard('center')->user();
+        if ($institute) {
+            $levels = $this->instituteLevelOfCourses($institute);
+            $result = $this->filterCoursesByLevels(collect($result), $levels)->all();
+        }
 
         if (count($result) > 0) {
             return response()->json([
@@ -2579,6 +2667,14 @@ class InstituteController extends Controller
             ->orderByRaw($this->durationSortSql('duration'))
             ->orderBy('course')
             ->get(['id', 'course', 'short_name']);
+
+        // Level-of-Courses restriction (course-name prefix match); no levels
+        // assigned → all courses remain visible (fallback).
+        $institute = Auth::guard('center')->user();
+        if ($institute) {
+            $levels = $this->instituteLevelOfCourses($institute);
+            $courses = $this->filterCoursesByLevels($courses, $levels);
+        }
 
         return response()->json([
             'status'  => 200,

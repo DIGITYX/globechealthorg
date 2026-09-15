@@ -1814,6 +1814,34 @@
 
 
 
+                                                            {{-- Minimum criteria banner (same as online admission): shown once
+
+
+
+                                                                 the course is known from the personal step --}}
+
+
+
+                                                            <div class="alert alert-info fze small mb-3" id="inst-min-criteria-banner" style="display:none;">
+
+
+
+                                                                <strong>Selected Course:</strong> <span id="inst-min-criteria-course">—</span><br>
+
+
+
+                                                                <strong>Required Minimum Qualification:</strong> <span id="inst-min-criteria-eligibility">N/A</span><br>
+
+
+
+                                                                <small class="fze text-muted">Your last qualification must meet or exceed this requirement to continue.</small>
+
+
+
+                                                            </div>
+
+
+
                                                             <div class="row mb-3">
 
 

@@ -63,6 +63,76 @@ class InstituteController extends Controller
         $this->walletService = new WalletService();
     }
 
+    public function GetAmountDue()
+    {
+        $institute = Auth::guard('center')->user();
+
+        // Amount Due = total fees of all PENDING admissions for this institute.
+        // Flow: institute submits admission form → student saved as 'pending' →
+        // due goes UP by the fee. Admin approves → fee debited from wallet and
+        // status becomes 'approved' → due automatically goes DOWN. Uses the same
+        // fee resolvers as the approval flow, so it matches what will be cut.
+
+        // New students (institute panel form + admin-created): pending students
+        $newStudentsDue = 0;
+        InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
+            ->where('status', 'pending')
+            ->get()
+            ->each(function ($student) use ($institute, &$newStudentsDue) {
+                try {
+                    $newStudentsDue += \App\Models\CenterFee::resolveForAdmission(
+                        $institute,
+                        $student->applicant_course,
+                        $student->applicant_course_session ?? null
+                    );
+                } catch (\Throwable $e) {
+                }
+            });
+
+        // Old students: pending students
+        $oldStudentsDue = 0;
+        OldStudentfromInstituteNew::where('old_centre', $institute->institute_name)
+            ->where('status', 'pending')
+            ->get()
+            ->each(function ($student) use ($institute, &$oldStudentsDue) {
+                try {
+                    $oldStudentsDue += \App\Models\OldCenterFee::resolveForAdmission(
+                        $institute,
+                        $student->old_course
+                    );
+                } catch (\Throwable $e) {
+                }
+            });
+
+        // 22-26 students: pending students
+        $students226Due = 0;
+        OldStudentfromInstituteNew226::where('old_centre', $institute->institute_name)
+            ->where('status', 'pending')
+            ->get()
+            ->each(function ($student) use ($institute, &$students226Due) {
+                try {
+                    $students226Due += \App\Models\OldCenterFee226::resolveForAdmission(
+                        $institute,
+                        $student->old_course,
+                        $student->old_session ?? null
+                    );
+                } catch (\Throwable $e) {
+                }
+            });
+
+        $amountDue = $newStudentsDue + $oldStudentsDue + $students226Due;
+
+        return response()->json([
+            'status' => 200,
+            'amount_due' => round($amountDue, 2),
+            'breakdown' => [
+                'new_students' => round($newStudentsDue, 2),
+                'old_students' => round($oldStudentsDue, 2),
+                'students_226' => round($students226Due, 2),
+            ],
+        ]);
+    }
+
     public function index()
     {
         $currentInstitute = Auth::guard('center')->user();

@@ -631,53 +631,70 @@ class AdminController extends Controller
 
     public function CreatecourseContent(Request $request)
     {
-        $request->validate([
-            "website-course-about" => "required|min:2",
-            "website-course-description" => "nullable",
-            "website-course-image-tags" => "required",
-            "website-course-image" => "required|mimes:png,jpg,jpeg|max:2048",
-        ], [
-            "website-course-about.required" => "The course content is required!",
-            "website-course-about.min" => "The course content must be at least 2 characters long!",
-            "website-course-image-tags.required" => "The course img tags are required!",
-            "website-course-image.required" => "A course img file is required!",
-            "website-course-image.mimes" => "The course img must be an PNG, JPG, JPEG file!",
-            "website-course-image.max" => "The course image must not exceed 2 MB!",
-        ]);
+        try {
+            $request->validate([
+                "website-course-about" => "required|min:2",
+                "website-course-description" => "nullable|string",
+                "website-course-image-tags" => "required|min:2",
+                "website-course-image" => "required|mimes:png,jpg,jpeg|max:2048",
+            ], [
+                "website-course-about.required" => "The course content is required!",
+                "website-course-about.min" => "The course content must be at least 2 characters long!",
+                "website-course-image-tags.required" => "The course img tags are required!",
+                "website-course-image-tags.min" => "The course img tags must be at least 2 characters long!",
+                "website-course-image.required" => "A course img file is required!",
+                "website-course-image.mimes" => "The course img must be an PNG, JPG, JPEG file!",
+                "website-course-image.max" => "The course image must not exceed 2 MB!",
+            ]);
 
-        $image = $request->file("website-course-image");
-        $imageSize = getimagesize($image);
-        if ($imageSize[0] < 800 || $imageSize[1] < 400) {
+            $image = $request->file("website-course-image");
+            $imagePath = $image->getPathname();
+            $imageSize = @getimagesize($imagePath);
+            
+            if (!$imageSize) {
+                return response()->json([
+                    "status" => "error",
+                    "message" => "Invalid image file. Please upload a valid PNG, JPG, or JPEG image.",
+                ], 422);
+            }
+            
+            if ($imageSize[0] < 800 || $imageSize[1] < 400) {
+                return response()->json([
+                    "status" => "error",
+                    "message" => "Image dimensions must be at least 800x400 pixels!",
+                ], 422);
+            }
+
+            $getData = $request->only([
+                "website-course-about",
+                "website-course-description",
+                "website-course-image-tags",
+            ]);
+
+            $matchData = [
+                "about_course" => $getData["website-course-about"],
+                "course_description" => $getData["website-course-description"] ?? null,
+                "course_img_tags" => $getData["website-course-image-tags"],
+            ];
+
+            if ($request->hasFile("website-course-image")) {
+                $matchData["course_img"] = $request
+                    ->file("website-course-image")
+                    ->store("landingcourse", "public");
+            }
+
+            CourseContent::create($matchData);
+
+            return response()->json([
+                "status" => "success",
+                "message" => "Course added successfully!",
+            ]);
+        } catch (\Exception $e) {
             return response()->json([
                 "status" => "error",
-                "message" => "Image dimensions must be at least 800x400 pixels!",
-            ], 422);
+                "message" => "An error occurred: " . $e->getMessage(),
+            ], 500);
         }
-
-        $getData = $request->only([
-            "website-course-about",
-            "website-course-description",
-            "website-course-image-tags",
-        ]);
-
-        $matchData = [
-            "about_course" => $getData["website-course-about"],
-            "course_description" => $getData["website-course-description"] ?? null,
-            "course_img_tags" => $getData["website-course-image-tags"],
-        ];
-
-        if ($request->hasFile("website-course-image")) {
-            $matchData["course_img"] = $request
-                ->file("website-course-image")
-                ->store("landingcourse", "public");
-        }
-
-        CourseContent::create($matchData);
-
-        return response()->json([
-            "status" => "success",
-            "message" => "Course added successfully!",
-        ]);
     }
 
     public function FetchCourseContent()
@@ -2842,6 +2859,7 @@ class AdminController extends Controller
                 $request["academic-department-content"],
             "is_visible" => $request->has('academic-department-visibility') ? 1 : 0,
             "has_syllabus" => $request->has('academic-department-has-syllabus') ? 1 : 0,
+            "full_payment" => $request->has('academic-department-full-payment') ? 1 : 0,
         ];
 
         $result = CreateDepartment::create($matchData);
@@ -2878,6 +2896,7 @@ class AdminController extends Controller
                     $validated["department-description"],
                 "is_visible" => $request->has('department-is-visible') ? 1 : 0,
                 "has_syllabus" => $request->has('department-has-syllabus') ? 1 : 0,
+                "full_payment" => $request->has('department-full-payment') ? 1 : 0,
             ],
         );
         if ($department) {

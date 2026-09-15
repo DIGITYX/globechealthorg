@@ -2969,7 +2969,13 @@
                 const course = response.find(c => c.id == courseId);
                 if (course) {
                     $('#update-course-modal-firstinput').val(course.about_course || '');
-                    courseDescriptionQuill.root.innerHTML = course.course_description || '';
+                    // Decode escaped entities (e.g. &lt;p&gt;) so the editor shows real HTML
+                    const decodeHtmlEntities = (text) => {
+                        const el = document.createElement('textarea');
+                        el.innerHTML = text || '';
+                        return el.value;
+                    };
+                    courseDescriptionQuill.root.innerHTML = decodeHtmlEntities(course.course_description) || '';
                     $('#update-course-modal-thirdinput').val(course.course_img_tags || '');
                 }
             });
@@ -5743,12 +5749,14 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             let id = $(this).data('id');
             let isVisible = $(this).data('visible');
             let hasSyllabus = $(this).data('has-syllabus');
+            let fullPayment = $(this).data('full-payment');
 
             $(document).find('#edit-department-form #department-name').val(departmentName);
             $(document).find('#edit-department-form #department-description').val(departmentDes);
             $(document).find('#edit-department-form #id').val(id);
             $(document).find('#edit-department-form #department-is-visible').prop('checked', isVisible == 1);
             $(document).find('#edit-department-form #department-has-syllabus').prop('checked', hasSyllabus == 1);
+            $(document).find('#edit-department-form #department-full-payment').prop('checked', fullPayment == 1);
         });
 
         $(this).on('submit', '#edit-department-form', function(e) {
@@ -10594,6 +10602,7 @@ function dsFormatDisplay(dateStr) {
                             <tr data-course="${courseName}" data-department="${dept}">
                                 <td class="fze text-center align-middle">${startFrom + index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
+                                <td class="fze main-font text-center align-middle">${c.choose_duration || '—'}</td>
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-fee1 text-center" min="0" step="0.01" value="${v1}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-fee2 text-center" min="0" step="0.01" value="${v2}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-fee3 text-center" min="0" step="0.01" value="${v3}" placeholder="0"></td>
@@ -10848,6 +10857,7 @@ function dsFormatDisplay(dateStr) {
                             <tr data-id="${f ? f.id : ''}">
                                 <td class="fze text-center align-middle">${startFrom + index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
+                                <td class="fze main-font text-center align-middle">${c.choose_duration || '—'}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.center_fee1 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.center_fee2 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.center_fee3 : 0)}</td>
@@ -10905,6 +10915,9 @@ function dsFormatDisplay(dateStr) {
             const btn = $(this);
             $('#cf-edit-id').val(btn.data('id'));
             $('#cf-edit-course-name').text(btn.data('course'));
+            // Read-only duration: taken from the row's Course Duration cell
+            const duration = $('#cf-view-tbody tr[data-id="' + btn.data('id') + '"] td:nth-child(3)').text().trim() || '—';
+            $('#cf-edit-course-duration').text(duration);
             $('#cf-edit-fee1').val(btn.data('fee1'));
             $('#cf-edit-fee2').val(btn.data('fee2'));
             $('#cf-edit-fee3').val(btn.data('fee3'));
@@ -11126,6 +11139,7 @@ function dsFormatDisplay(dateStr) {
                             <tr data-course="${courseName}" data-department="${dept}">
                                 <td class="fze text-center align-middle">${index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
+                                <td class="fze main-font text-center align-middle">${c.duration || '—'}</td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf-old-fee1 text-center" min="0" step="0.01" value="${v1}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf-old-fee2 text-center" min="0" step="0.01" value="${v2}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf-old-fee3 text-center" min="0" step="0.01" value="${v3}" placeholder="0"></td>
@@ -11416,10 +11430,13 @@ function dsFormatDisplay(dateStr) {
                                 </button>`
                     : '<span class="text-muted fze small">Not set</span>';
 
+                // Duration lives on the course record (read-only display)
+                const duration = c.duration || '—';
                 rows += `
                             <tr data-id="${f ? f.id : ''}">
                                 <td class="fze text-center align-middle">${index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
+                                <td class="fze main-font text-center align-middle">${duration}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.old_fee1 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.old_fee2 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.old_fee3 : 0)}</td>
@@ -11471,6 +11488,9 @@ function dsFormatDisplay(dateStr) {
             const btn = $(this);
             $('#ocf-edit-id').val(btn.data('id'));
             $('#ocf-edit-course-name').text(btn.data('course'));
+            // Read-only duration: resolved from the cached course list
+            const editCourseRow = ocfViewCourses.find(x => x.course === btn.data('course'));
+            $('#ocf-edit-course-duration').text(editCourseRow ? (editCourseRow.duration || '—') : '—');
             $('#ocf-edit-old-fee1').val(btn.data('old1'));
             $('#ocf-edit-old-fee2').val(btn.data('old2'));
             $('#ocf-edit-old-fee3').val(btn.data('old3'));
@@ -14890,6 +14910,7 @@ function dsFormatDisplay(dateStr) {
                             <tr data-course="${courseName}" data-department="${dept}">
                                 <td class="fze text-center align-middle">${index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
+                                <td class="fze main-font text-center align-middle">${c.duration || '—'}</td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf226-old-fee1 text-center" min="0" step="0.01" value="${v1}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf226-old-fee2 text-center" min="0" step="0.01" value="${v2}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf226-old-fee3 text-center" min="0" step="0.01" value="${v3}" placeholder="0"></td>
@@ -15186,10 +15207,13 @@ function dsFormatDisplay(dateStr) {
                                 </button>`
                     : '<span class="text-muted fze small">Not set</span>';
 
+                // Duration lives on the course record (read-only display)
+                const duration = c.duration || '—';
                 rows += `
                             <tr data-id="${f ? f.id : ''}">
                                 <td class="fze text-center align-middle">${index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
+                                <td class="fze main-font text-center align-middle">${duration}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.old_fee1 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.old_fee2 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.old_fee3 : 0)}</td>
@@ -15242,6 +15266,9 @@ function dsFormatDisplay(dateStr) {
             const btn = $(this);
             $('#ocf226-edit-id').val(btn.data('id'));
             $('#ocf226-edit-course-name').text(btn.data('course'));
+            // Read-only duration: resolved from the cached course list
+            const editCourseRow = ocf226ViewCourses.find(x => x.course === btn.data('course'));
+            $('#ocf226-edit-course-duration').text(editCourseRow ? (editCourseRow.duration || '—') : '—');
             $('#ocf226-edit-old-fee1').val(btn.data('old1'));
             $('#ocf226-edit-old-fee2').val(btn.data('old2'));
             $('#ocf226-edit-old-fee3').val(btn.data('old3'));

@@ -892,14 +892,16 @@
             <div class="card-group mt-5 px-5">
                 @forelse($landingblogs as $blog)
                 <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden" style="background-color: #fff3e3;">
-                    <img src="{{ asset('storage/' . $blog->blog_image) }}" class="card-img-top blogs-img" alt="{{ $blog->blog_title }}" title="{{ $blog->blog_content }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';" style="height: 25vh; object-fit: cover;">
-                    <div class="card-body">
-                        <h5 class="card-title font-500 main-font text-capitalize text-truncate">{{ $blog->blog_title }}</h5>
-                        <p class="card-text main-font text-capitalize">{{ $blog->truncated_text }}</p>
-                    </div>
-                    <div class="card-footer">
-                        <small class="opacity-50 main-font">{{ $blog->created_at->diffForHumans() }}</small>
-                    </div>
+                    <a href="{{ route('blog-detail', $blog->id) }}" class="text-decoration-none">
+                        <img src="{{ asset('storage/' . $blog->blog_image) }}" class="card-img-top blogs-img" alt="{{ $blog->blog_title }}" title="{{ $blog->blog_content }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';" style="height: 25vh; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title font-500 main-font text-capitalize text-truncate">{{ $blog->blog_title }}</h5>
+                            <p class="card-text main-font text-capitalize">{{ $blog->truncated_text }}</p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="opacity-50 main-font">{{ $blog->created_at->diffForHumans() }}</small>
+                        </div>
+                    </a>
                 </div>
                 @empty
                 <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden" style="background-color: #fff3e3;">

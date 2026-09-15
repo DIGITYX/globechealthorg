@@ -168,6 +168,37 @@
 
         loadInstituteStudentApplications();
 
+        // Load dashboard widgets (wallet balance + amount due)
+        function loadDashboardWidgets() {
+            // Fetch wallet balance
+            $.get('{{ route("institute-wallet-dashboard") }}', function(walletData) {
+                if (walletData && walletData.balance !== undefined) {
+                    $('#dashboard-wallet-balance').text('₹' + parseFloat(walletData.balance).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+                }
+            }).fail(function() {
+                console.error('Failed to load wallet balance');
+            });
+
+            // Fetch amount due (total debited + pending uncut fees)
+            $.get('{{ route("institute-dashboard-amount-due") }}', function(dueData) {
+                if (dueData && dueData.amount_due !== undefined) {
+                    var amount = parseFloat(dueData.amount_due);
+                    if (amount > 0) {
+                        $('#dashboard-amount-due').text('₹' + amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+                        $('#dashboard-amount-due').css('color', '#dc3545');
+                    } else {
+                        $('#dashboard-amount-due').text('₹0');
+                        $('#dashboard-amount-due').css('color', '#198754');
+                    }
+                }
+            }).fail(function() {
+                console.error('Failed to load amount due');
+                $('#dashboard-amount-due').text('₹0');
+            });
+        }
+
+        loadDashboardWidgets();
+
         // ─── Old Student Applications (pending/approved/rejected) ───────
         // Paginate old-student tables to 10 rows per page (destroy + re-init so it
         // works for AJAX-filled tbody tables as well as server-rendered ones).

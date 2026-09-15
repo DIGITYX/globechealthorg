@@ -193,7 +193,7 @@
                         ]" />
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link main-font font-500 text-capitalize fze" href="{{ url('/') }}#latest-blogs" role="button">
+                        <a class="nav-link main-font font-500 text-capitalize fze" href="{{ route('blogs-listing') }}" role="button">
                             blog
                         </a>
                     </li>

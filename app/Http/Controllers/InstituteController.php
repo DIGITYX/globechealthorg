@@ -461,6 +461,14 @@ class InstituteController extends Controller
         }
         $students = $query->orderByDesc('id')->get();
 
+        // Course durations (read-only) for the table — from the institute/new-student
+        // course table (create_courses) via the student's department.
+        $courseDurations = \App\Models\CreateCourse::whereIn('academic_course_name', $students->pluck('applicant_course')->filter()->unique()->values())
+            ->pluck('choose_duration', 'academic_course_name');
+        $students->each(function ($s) use ($courseDurations) {
+            $s->course_duration = $s->applicant_course ? ($courseDurations[$s->applicant_course] ?? null) : null;
+        });
+
         // Flag students who came from online admission
         $onlineEnrollments = \App\Models\OnlineApplication::whereNotNull('online_applicant_enrollment_no')
             ->pluck('online_applicant_enrollment_no')
@@ -486,6 +494,9 @@ class InstituteController extends Controller
                      'old_dob', 'old_profile_img', 'old_course',
                      'old_session', 'old_months', 'year', 'old_course_department',
                      'status', 'reject_reason', 'legacy_clg_admission_id');
+
+        // Course durations (read-only) from the old-academic course table (clg_skill_development)
+        $oldCourseDurations = \App\Models\ClgSkillDevelopment::pluck('duration', 'course');
 
         if ($request->filled('legacy')) {
             if ((string) $request->legacy === '1') {
@@ -525,7 +536,14 @@ class InstituteController extends Controller
                 $query->whereRaw('LOWER(status) = ?', [$status]);
             }
         }
-        return response()->json($query->orderByDesc('id')->get());
+        $students = $query->orderByDesc('id')->get();
+
+        // Attach course durations (read-only) from the old-academic course table (clg_skill_development)
+        $students->each(function ($s) use ($oldCourseDurations) {
+            $s->course_duration = $s->old_course ? ($oldCourseDurations[$s->old_course] ?? null) : null;
+        });
+
+        return response()->json($students);
     }
 
     /**
@@ -1011,7 +1029,15 @@ class InstituteController extends Controller
                 $query->whereRaw('LOWER(status) = ?', [$status]);
             }
         }
-        return response()->json($query->orderByDesc('id')->get());
+        $students = $query->orderByDesc('id')->get();
+
+        // Attach course durations (read-only) from the 22-26 course table (clg_skill_development_22_26)
+        $s226Durations = \App\Models\ClgSkillDevelopment226::pluck('duration', 'course');
+        $students->each(function ($s) use ($s226Durations) {
+            $s->course_duration = $s->old_course ? ($s226Durations[$s->old_course] ?? null) : null;
+        });
+
+        return response()->json($students);
     }
 
     /**
@@ -3951,7 +3977,7 @@ class InstituteController extends Controller
             'payment_reference' => 'required|string|max:100',
             'payment_mode' => 'required|string|max:50',
             'payment_date' => 'required|date',
-            'payment_screenshot' => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'payment_screenshot' => 'required|file|mimes:jpg,jpeg,png,pdf|max:200',
         ], [
             'requested_amount.required' => 'Please enter amount.',
             'requested_amount.numeric' => 'Amount must be a number.',
@@ -3962,7 +3988,7 @@ class InstituteController extends Controller
             'payment_date.required' => 'Please select payment date.',
             'payment_screenshot.required' => 'Please upload payment screenshot.',
             'payment_screenshot.mimes' => 'Screenshot must be jpg, jpeg, png or pdf.',
-            'payment_screenshot.max' => 'Screenshot must not exceed 2MB.',
+            'payment_screenshot.max' => 'Screenshot must not exceed 200KB.',
         ]);
 
         $pendingCount = WalletCreditRequest::where('institute_id', $institute->id)
@@ -4224,14 +4250,25 @@ class InstituteController extends Controller
 
         $institute = Auth::guard('center')->user();
 
+        // Course durations — each student type reads from its OWN course table:
+        //   new → create_courses, old → clg_skill_development, 22-26 → clg_skill_development_22_26
+        $newDurations = \App\Models\CreateCourse::where('department', $request->department)
+            ->pluck('choose_duration', 'academic_course_name');
+        $oldDurations = \App\Models\ClgSkillDevelopment::where('department', $request->department)
+            ->pluck('duration', 'course');
+        $s226Durations = \App\Models\ClgSkillDevelopment226::where('department', $request->department)
+            ->where('deleted', 0)
+            ->pluck('duration', 'course');
+
         // New student fees — the institute's allotted center tier applies to the
         // current session, concluded sessions use the course's old fee.
         $newFees = \App\Models\CenterFee::where('department', $request->department)
             ->orderBy('course')
             ->get()
-            ->map(function ($row) use ($institute) {
+            ->map(function ($row) use ($institute, $newDurations) {
                 return [
                     'course'      => $row->course,
+                    'duration'    => $newDurations[$row->course] ?? null,
                     'current_fee' => match ($institute->center_fee_type) {
                         'center1' => (float) $row->center_fee1,
                         'center2' => (float) $row->center_fee2,
@@ -4246,11 +4283,12 @@ class InstituteController extends Controller
         $oldFees = \App\Models\OldCenterFee::where('department', $request->department)
             ->orderBy('course')
             ->get()
-            ->map(function ($row) use ($institute) {
+            ->map(function ($row) use ($institute, $oldDurations) {
                 $type = $institute->old_center_fee_type;
                 return [
-                    'course' => $row->course,
-                    'fee'    => in_array($type, \App\Models\OldCenterFee::FEE_TYPES, true)
+                    'course'   => $row->course,
+                    'duration' => $oldDurations[$row->course] ?? null,
+                    'fee'      => in_array($type, \App\Models\OldCenterFee::FEE_TYPES, true)
                         ? (float) $row->{$type}
                         : null,
                 ];
@@ -4261,10 +4299,11 @@ class InstituteController extends Controller
         $s226Fees = \App\Models\OldCenterFee226::where('department', $request->department)
             ->orderBy('course')
             ->get()
-            ->map(function ($row) use ($institute) {
+            ->map(function ($row) use ($institute, $s226Durations) {
                 $type = $institute->fee_226_type;
                 return [
                     'course'      => $row->course,
+                    'duration'    => $s226Durations[$row->course] ?? null,
                     'current_fee' => $row->new_fee !== null ? (float) $row->new_fee : null,
                     'old_fee'     => in_array($type, \App\Models\OldCenterFee226::FEE_TYPES, true)
                         ? (float) $row->{$type}

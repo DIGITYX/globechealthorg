@@ -2603,6 +2603,10 @@
                                                                 @endforeach
                                                             </select>
                                                         </div>
+                                                        <div class="col-md-4">
+                                                            <label class="form-label fze main-font text-capitalize">search</label>
+                                                            <input type="text" class="form-control shadow-none fze main-font" id="cf-add-search" placeholder="Search by course name...">
+                                                        </div>
                                                     </div>
                                                     <div id="cf-add-table-wrapper" style="display:none;">
                                                         <div class="d-flex justify-content-end mb-2">
@@ -2656,6 +2660,10 @@
                                                                     <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
                                                                 @endforeach
                                                             </select>
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <label class="form-label fze main-font text-capitalize">search</label>
+                                                            <input type="text" class="form-control shadow-none fze main-font" id="cf-view-search" placeholder="Search by course name...">
                                                         </div>
                                                     </div>
                                                     <div id="cf-view-table-wrapper" style="display:none;">

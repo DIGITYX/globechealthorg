@@ -4288,15 +4288,23 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $(document).find('table.old-application-student-table, table.old-admin-application-table').each(function() {
                 var $t = $(this);
                 if ($.fn.DataTable.isDataTable($t[0])) {
-                    // DataTables' destroy() restores the tbody to the rows it cached
-                    // when it was first initialised — which would wipe out the fresh
-                    // rows a reload (e.g. after Approve/Reject) just inserted via
-                    // .html(), making the approved row reappear until a full page
-                    // refresh. Capture the current (fresh) tbody, destroy, then put
-                    // the fresh rows back so the re-init reads the updated data.
-                    var $tbody = $t.children('tbody').first();
-                    var freshBody = $tbody.html();
-                    $t.DataTable().destroy();
+                    // Only rebuild a table that was JUST re-rendered (its tbody replaced
+                    // via .html()). If the first row currently in the DOM is still a node
+                    // that DataTables manages, this is an untouched, already-paginated
+                    // DataTable — leave it completely alone. Rebuilding it here would
+                    // capture only the visible page (~10 rows, the rest are detached by
+                    // DataTables) and permanently truncate the table to 10 rows until a
+                    // full page refresh — the bug that made Approve shrink the list.
+                    var dt = $t.DataTable();
+                    var managed = dt.rows().nodes().toArray();
+                    var firstDomRow = $t.children('tbody').first().children('tr')[0];
+                    var reRendered = !firstDomRow || managed.indexOf(firstDomRow) === -1;
+                    if (!reRendered) return;
+
+                    // Re-rendered: preserve the fresh rows across destroy() (which would
+                    // otherwise restore DataTables' stale cached rows), then re-init.
+                    var freshBody = $t.children('tbody').first().html();
+                    dt.destroy();
                     $t.children('tbody').first().html(freshBody);
                 }
                 if ($t.find('tbody tr').length && $t.find('tbody tr:first td').length > 1) {
@@ -10551,6 +10559,9 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
 
+            // Live search term (server-side filtering)
+            const search = ($('#cf-add-search').val() || '').trim();
+
             // Fetch existing fees once per department to pre-fill inputs
             const fetchFees = function (feeRes) {
                 const existingFees = {};
@@ -10558,24 +10569,33 @@ function dsFormatDisplay(dateStr) {
                     feeRes.data.forEach(f => { existingFees[f.course] = f; });
                 }
                 cfAddFeesCache[dept] = existingFees;
-                renderCfAddPage(dept, page);
+                renderCfAddPage(dept, page, search);
             };
 
             if (cfAddFeesCache[dept]) {
-                renderCfAddPage(dept, page);
+                renderCfAddPage(dept, page, search);
             } else {
                 $.get("{{ route('admin-center-fees-fetch') }}", { department: dept }, fetchFees);
             }
         }
 
-        function renderCfAddPage(dept, page) {
+        function renderCfAddPage(dept, page, search) {
+            search = (search || '').trim();
             // Fetch courses for this department (paginated)
             $.ajax({
                 url: "{{ route('fetchcourse-by-department') }}",
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept, page: page },
+                data: { _token: '{{ csrf_token() }}', department: dept, page: page, search: search },
                 success: function (res) {
                     if (res.status != 200 || !res.data || res.data.length === 0) {
+                        if (search !== '') {
+                            // Distinguish "department has no courses" from "no search match"
+                            $('#cf-add-table-wrapper').show();
+                            $('#cf-add-empty').hide();
+                            $('#cf-add-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                            $('#cf-add-pagination').empty();
+                            return;
+                        }
                         $('#cf-add-table-wrapper').hide();
                         $('#cf-add-empty').show();
                         $('#cf-add-pagination').empty();
@@ -10641,7 +10661,8 @@ function dsFormatDisplay(dateStr) {
             });
         }
 
-        // Load courses for selected department (page 1) and pre-fill existing fee data
+        // Load courses for selected department (page 1) and pre-fill existing fee data.
+        // Department switch resets the search so the new department starts unfiltered.
         $('#cf-add-department').on('change', function () {
             const dept = $(this).val();
             if (lastCfAddDept && dept !== lastCfAddDept) {
@@ -10649,7 +10670,18 @@ function dsFormatDisplay(dateStr) {
                 cacheCfAddPageEdits(lastCfAddDept);
             }
             lastCfAddDept = dept;
+            $('#cf-add-search').val('');
             loadCenterFeeAddTable(dept, 1);
+        });
+
+        // Search input: debounced server-side reload from page 1
+        let cfAddSearchTimer = null;
+        $('#cf-add-search').on('input', function () {
+            if (!lastCfAddDept) return; // nothing to search until a department is chosen
+            clearTimeout(cfAddSearchTimer);
+            cfAddSearchTimer = setTimeout(function () {
+                loadCenterFeeAddTable(lastCfAddDept, 1);
+            }, 300);
         });
 
         // Handle pagination link clicks
@@ -10788,6 +10820,9 @@ function dsFormatDisplay(dateStr) {
             }
             page = page || 1;
 
+            // Live search term (server-side filtering)
+            const search = ($('#cf-view-search').val() || '').trim();
+
             // Fetch the department's fee records once, then merge into every page
             const fetchFees = function (feeRes) {
                 // Ignore stale responses if the admin switched departments meanwhile
@@ -10797,11 +10832,11 @@ function dsFormatDisplay(dateStr) {
                     feeRes.data.forEach(f => { feeMap[f.course] = f; });
                 }
                 cfViewFeesCache[dept] = feeMap;
-                renderCfViewPage(dept, page);
+                renderCfViewPage(dept, page, search);
             };
 
             if (cfViewFeesCache[dept]) {
-                renderCfViewPage(dept, page);
+                renderCfViewPage(dept, page, search);
             } else {
                 $.get("{{ route('admin-center-fees-fetch') }}", { department: dept }, fetchFees)
                     .fail(function () {
@@ -10812,15 +10847,24 @@ function dsFormatDisplay(dateStr) {
             }
         }
 
-        function renderCfViewPage(dept, page) {
+        function renderCfViewPage(dept, page, search) {
+            search = (search || '').trim();
             $.ajax({
                 url: "{{ route('fetchcourse-by-department') }}",
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept, page: page },
+                data: { _token: '{{ csrf_token() }}', department: dept, page: page, search: search },
                 success: function (res) {
                     // Ignore stale responses if the admin switched departments meanwhile
                     if (dept !== lastCfViewDept || currentCfViewPage !== page) return;
                     if (res.status != 200 || !res.data || res.data.length === 0) {
+                        if (search !== '') {
+                            // Distinguish "department has no courses" from "no search match"
+                            $('#cf-view-table-wrapper').show();
+                            $('#cf-view-empty').hide();
+                            $('#cf-view-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                            $('#cf-view-pagination').empty();
+                            return;
+                        }
                         $('#cf-view-table-wrapper').hide();
                         $('#cf-view-empty').show();
                         $('#cf-view-pagination').empty();
@@ -10892,11 +10936,23 @@ function dsFormatDisplay(dateStr) {
             });
         }
 
-        // Department change → reload page 1
+        // Department change → reload page 1 (search reset for the new department)
         $('#cf-view-department').on('change', function () {
             lastCfViewDept = $(this).val();
             currentCfViewPage = 1;
+            $('#cf-view-search').val('');
             loadCenterFeeViewTable(lastCfViewDept, 1);
+        });
+
+        // Search input: debounced server-side reload from page 1
+        let cfViewSearchTimer = null;
+        $('#cf-view-search').on('input', function () {
+            if (!lastCfViewDept) return; // nothing to search until a department is chosen
+            clearTimeout(cfViewSearchTimer);
+            cfViewSearchTimer = setTimeout(function () {
+                currentCfViewPage = 1;
+                loadCenterFeeViewTable(lastCfViewDept, 1);
+            }, 300);
         });
 
         // Handle view table pagination clicks
@@ -11060,6 +11116,27 @@ function dsFormatDisplay(dateStr) {
             $bar.html(html);
         }
 
+        // Client-side search filter shared by the Old Academic + 22-26 center fee
+        // tables (course records shaped { course, duration }). Empty term → all.
+        function ocfSearchFilter(courses, searchSel) {
+            const term = ($(searchSel).val() || '').trim().toLowerCase();
+            if (!term) return courses;
+            return courses.filter(function (c) {
+                return ((c.course || '') + '').toLowerCase().indexOf(term) !== -1
+                    || ((c.duration || '') + '').toLowerCase().indexOf(term) !== -1;
+            });
+        }
+
+        // Search inputs: reset to page 1 and re-render on each keystroke.
+        ['#ocf-add-search', '#ocf-view-search', '#ocf226-add-search', '#ocf226-view-search'].forEach(function (sel) {
+            $(document).on('input', sel, function () {
+                if (sel === '#ocf-add-search') { ocfAddPage = 1; renderOcfAddPage(lastOcfAddDept); }
+                else if (sel === '#ocf-view-search') { ocfViewPage = 1; renderOcfViewPage(lastOcfViewDept); }
+                else if (sel === '#ocf226-add-search') { ocf226AddPage = 1; renderOcf226AddPage(lastOcf226AddDept); }
+                else { ocf226ViewPage = 1; renderOcf226ViewPage(lastOcf226ViewDept); }
+            });
+        });
+
         function loadOcfAddTable(dept) {
             if (!dept) {
                 $('#ocf-add-table-wrapper').hide();
@@ -11114,13 +11191,22 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
 
-            const total = ocfAddCourses.length;
+            const courses = ocfSearchFilter(ocfAddCourses, '#ocf-add-search');
+            if (courses.length === 0) {
+                $('#ocf-add-table-wrapper').show();
+                $('#ocf-add-empty').hide();
+                $('#ocf-add-tbody').html('<tr><td colspan="8" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                $('#ocf-add-pagination').empty();
+                return;
+            }
+
+            const total = courses.length;
             const totalPages = Math.max(1, Math.ceil(total / OCF_PAGE_SIZE));
             if (ocfAddPage > totalPages) ocfAddPage = totalPages;
             if (ocfAddPage < 1) ocfAddPage = 1;
 
             const start = (ocfAddPage - 1) * OCF_PAGE_SIZE;
-            const pageCourses = ocfAddCourses.slice(start, start + OCF_PAGE_SIZE);
+            const pageCourses = courses.slice(start, start + OCF_PAGE_SIZE);
             const existingFees = ocfAddFeesCache[dept] || {};
             const pendingEdits = ocfAddPendingEdit[dept] || {};
 
@@ -11178,7 +11264,7 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '.ocf-add-page-link', function (e) {
             e.preventDefault();
             const p = parseInt($(this).data('page'), 10);
-            const totalPages = Math.max(1, Math.ceil(ocfAddCourses.length / OCF_PAGE_SIZE));
+            const totalPages = Math.max(1, Math.ceil(ocfSearchFilter(ocfAddCourses, '#ocf-add-search').length / OCF_PAGE_SIZE));
             if (isNaN(p) || p < 1 || p > totalPages || p === ocfAddPage) return;
             cacheOcfAddPageEdits(lastOcfAddDept); // keep any visible unsaved edits
             ocfAddPage = p;
@@ -11399,13 +11485,22 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
 
-            const total = ocfViewCourses.length;
+            const courses = ocfSearchFilter(ocfViewCourses, '#ocf-view-search');
+            if (courses.length === 0) {
+                $('#ocf-view-table-wrapper').show();
+                $('#ocf-view-empty').hide();
+                $('#ocf-view-tbody').html('<tr><td colspan="8" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                $('#ocf-view-pagination').empty();
+                return;
+            }
+
+            const total = courses.length;
             const totalPages = Math.max(1, Math.ceil(total / OCF_PAGE_SIZE));
             if (ocfViewPage > totalPages) ocfViewPage = totalPages;
             if (ocfViewPage < 1) ocfViewPage = 1;
 
             const start = (ocfViewPage - 1) * OCF_PAGE_SIZE;
-            const pageCourses = ocfViewCourses.slice(start, start + OCF_PAGE_SIZE);
+            const pageCourses = courses.slice(start, start + OCF_PAGE_SIZE);
             const feeMap = ocfViewFeesCache[dept] || {};
 
             let rows = '';
@@ -11477,7 +11572,7 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '.ocf-view-page-link', function (e) {
             e.preventDefault();
             const p = parseInt($(this).data('page'), 10);
-            const totalPages = Math.max(1, Math.ceil(ocfViewCourses.length / OCF_PAGE_SIZE));
+            const totalPages = Math.max(1, Math.ceil(ocfSearchFilter(ocfViewCourses, '#ocf-view-search').length / OCF_PAGE_SIZE));
             if (isNaN(p) || p < 1 || p > totalPages || p === ocfViewPage) return;
             ocfViewPage = p;
             renderOcfViewPage(lastOcfViewDept);
@@ -14884,13 +14979,22 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
 
-            const total = ocf226AddCourses.length;
+            const courses = ocfSearchFilter(ocf226AddCourses, '#ocf226-add-search');
+            if (courses.length === 0) {
+                $('#ocf226-add-table-wrapper').show();
+                $('#ocf226-add-empty').hide();
+                $('#ocf226-add-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                $('#ocf226-add-pagination').empty();
+                return;
+            }
+
+            const total = courses.length;
             const totalPages = Math.max(1, Math.ceil(total / OCF226_PAGE_SIZE));
             if (ocf226AddPage > totalPages) ocf226AddPage = totalPages;
             if (ocf226AddPage < 1) ocf226AddPage = 1;
 
             const start = (ocf226AddPage - 1) * OCF226_PAGE_SIZE;
-            const pageCourses = ocf226AddCourses.slice(start, start + OCF226_PAGE_SIZE);
+            const pageCourses = courses.slice(start, start + OCF226_PAGE_SIZE);
             const existingFees = ocf226AddFeesCache[dept] || {};
             const pendingEdits = ocf226AddPendingEdit[dept] || {};
 
@@ -14951,7 +15055,7 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '.ocf226-add-page-link', function (e) {
             e.preventDefault();
             const p = parseInt($(this).data('page'), 10);
-            const totalPages = Math.max(1, Math.ceil(ocf226AddCourses.length / OCF226_PAGE_SIZE));
+            const totalPages = Math.max(1, Math.ceil(ocfSearchFilter(ocf226AddCourses, '#ocf226-add-search').length / OCF226_PAGE_SIZE));
             if (isNaN(p) || p < 1 || p > totalPages || p === ocf226AddPage) return;
             cacheOcf226AddPageEdits(lastOcf226AddDept); // keep any visible unsaved edits
             ocf226AddPage = p;
@@ -15175,13 +15279,22 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
 
-            const total = ocf226ViewCourses.length;
+            const courses = ocfSearchFilter(ocf226ViewCourses, '#ocf226-view-search');
+            if (courses.length === 0) {
+                $('#ocf226-view-table-wrapper').show();
+                $('#ocf226-view-empty').hide();
+                $('#ocf226-view-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                $('#ocf226-view-pagination').empty();
+                return;
+            }
+
+            const total = courses.length;
             const totalPages = Math.max(1, Math.ceil(total / OCF226_PAGE_SIZE));
             if (ocf226ViewPage > totalPages) ocf226ViewPage = totalPages;
             if (ocf226ViewPage < 1) ocf226ViewPage = 1;
 
             const start = (ocf226ViewPage - 1) * OCF226_PAGE_SIZE;
-            const pageCourses = ocf226ViewCourses.slice(start, start + OCF226_PAGE_SIZE);
+            const pageCourses = courses.slice(start, start + OCF226_PAGE_SIZE);
             const feeMap = ocf226ViewFeesCache[dept] || {};
 
             let rows = '';
@@ -15255,7 +15368,7 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '.ocf226-view-page-link', function (e) {
             e.preventDefault();
             const p = parseInt($(this).data('page'), 10);
-            const totalPages = Math.max(1, Math.ceil(ocf226ViewCourses.length / OCF226_PAGE_SIZE));
+            const totalPages = Math.max(1, Math.ceil(ocfSearchFilter(ocf226ViewCourses, '#ocf226-view-search').length / OCF226_PAGE_SIZE));
             if (isNaN(p) || p < 1 || p > totalPages || p === ocf226ViewPage) return;
             ocf226ViewPage = p;
             renderOcf226ViewPage(lastOcf226ViewDept);

@@ -613,6 +613,14 @@ public function onlineApplication(Request $request)
             $application = OnlineApplication::where('online_applicant_applicstion_no', $applicationNo)->first();
             if ($application) {
                 $courseDetails = \App\Models\CreateCourse::where('academic_course_name', $application->online_applicant_chcourse)->first();
+                // Department full-payment flag: when ticked, the applicant pays the
+                // FULL course fee now (no admission+registration-only first deposit,
+                // no post-approval payment).
+                $departmentFullPayment = false;
+                if ($courseDetails && $courseDetails->department) {
+                    $dept = \App\Models\CreateDepartment::where('academic_department_name', $courseDetails->department)->first();
+                    $departmentFullPayment = $dept ? (bool) $dept->full_payment : false;
+                }
                 // Check if payment already submitted
                 if ($application->payment_status === 'submitted' || !empty($application->payment_mode)) {
                     $paymentDone = true;
@@ -620,7 +628,7 @@ public function onlineApplication(Request $request)
             }
         }
 
-        return view('studentsupport.online-admission-payment', compact('application', 'bankDetails', 'courseDetails', 'paymentDone'));
+        return view('studentsupport.online-admission-payment', compact('application', 'bankDetails', 'courseDetails', 'paymentDone', 'departmentFullPayment'));
     }
 
     public function SubmitOnlinePayment(Request $request)

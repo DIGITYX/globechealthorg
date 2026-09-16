@@ -168,6 +168,37 @@
 
         loadInstituteStudentApplications();
 
+        // Load dashboard widgets (wallet balance + amount due)
+        function loadDashboardWidgets() {
+            // Fetch wallet balance
+            $.get('{{ route("institute-wallet-dashboard") }}', function(walletData) {
+                if (walletData && walletData.balance !== undefined) {
+                    $('#dashboard-wallet-balance').text('₹' + parseFloat(walletData.balance).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+                }
+            }).fail(function() {
+                console.error('Failed to load wallet balance');
+            });
+
+            // Fetch amount due (total debited + pending uncut fees)
+            $.get('{{ route("institute-dashboard-amount-due") }}', function(dueData) {
+                if (dueData && dueData.amount_due !== undefined) {
+                    var amount = parseFloat(dueData.amount_due);
+                    if (amount > 0) {
+                        $('#dashboard-amount-due').text('₹' + amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+                        $('#dashboard-amount-due').css('color', '#dc3545');
+                    } else {
+                        $('#dashboard-amount-due').text('₹0');
+                        $('#dashboard-amount-due').css('color', '#198754');
+                    }
+                }
+            }).fail(function() {
+                console.error('Failed to load amount due');
+                $('#dashboard-amount-due').text('₹0');
+            });
+        }
+
+        loadDashboardWidgets();
+
         // ─── Old Student Applications (pending/approved/rejected) ───────
         // Paginate old-student tables to 10 rows per page (destroy + re-init so it
         // works for AJAX-filled tbody tables as well as server-rendered ones).
@@ -728,20 +759,28 @@
             });
         });
     // Frontend filter on any filter change
-    // Reset both forms and show personal details when clicking personal details tab
-    $(document).on('click', '.online-application-view-data .list-group .personal-details-li', function() {
+    // Reset both forms and show personal details when clicking personal details tab.
+    // Also clears the hidden application-no + min-criteria banner so a new
+    // application never inherits the previous submission's reference.
+    function resetNewAdmissionForms() {
         $('#personal-details-form-show')[0].reset();
         $('#personal-details-form-show .personal-details-form-show-result').html('');
         $('#academic-basic-details-form-view')[0].reset();
         $('#academic-basic-details-form-view .academic-basic-details-form-view-result').html('');
+        $('#student-enrollment-no').val('');
+        $('#inst-selected-course-eligibility').val('');
+        $('#inst-min-criteria-banner').hide();
+        $('#inst-course-info-panel').hide();
+        $('#inst-academic-eligibility-error').hide();
+    }
+
+    $(document).on('click', '.online-application-view-data .list-group .personal-details-li', function() {
+        resetNewAdmissionForms();
     });
 
     // Reset forms and show personal details when clicking admission form tab
     $('#v-pills-new-students-tab').on('shown.bs.tab', function() {
-        $('#personal-details-form-show')[0].reset();
-        $('#personal-details-form-show .personal-details-form-show-result').html('');
-        $('#academic-basic-details-form-view')[0].reset();
-        $('#academic-basic-details-form-view .academic-basic-details-form-view-result').html('');
+        resetNewAdmissionForms();
         $('.online-application-view-data .col-md-9 .personal-details-form').siblings().hide();
         $('.online-application-view-data .col-md-9 .personal-details-form').show();
         $('.online-application-view-data .list-group .personal-details-li').siblings().removeClass('student-application-list').addClass('bg-transparent');
@@ -1579,12 +1618,28 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         $('#inst-course-info-panel-semyearly-fees').val(fmt(c.semoryearly_fees));
                         $('#inst-course-info-panel-total-fees').val(fmt(c.total_fees));
                         $('#inst-selected-course-eligibility').val(c.eligibility || '');
+                        // Minimum criteria banner on the academic step (same as online admission)
+                        $('#inst-min-criteria-course').text(course);
+                        $('#inst-min-criteria-eligibility').text(c.eligibility || 'N/A');
+                        $('#inst-min-criteria-banner').show();
                         validateInstAcademicEligibility($('#inst-last-qualification').val(), c.eligibility || '');
                         $('#inst-course-info-panel').show();
                         if ($('#applicant-session').val()) fetchFeePreview();
                     }
                 }
             });
+        });
+
+        // Keep the min-criteria banner in sync when the academic step is opened
+        // (personal step already saved the course by this point).
+        $(document).on('click', '.online-application-view-data .list-group .academic-details-li', function() {
+            const course = $('#personal-details-form-show #applicant-course').val();
+            if (course) {
+                $('#inst-min-criteria-course').text(course);
+                const elig = $('#inst-selected-course-eligibility').val();
+                $('#inst-min-criteria-eligibility').text(elig || 'N/A');
+                $('#inst-min-criteria-banner').show();
+            }
         });
 
         // Track session dates for the new student admission form.
@@ -1690,7 +1745,16 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 contentType: false,
                 success: function(response) {
                     if (response.status === 'success') {
-                        $('#academic-basic-details-form-view').html('<div class="alert alert-success text-center fze p-4 mb-0"><h5 class="fw-bold"><i class="bi bi-check-circle-fill me-2"></i>Form Submitted Successfully!</h5><p class="mb-1 fze-1">Application No: <strong>' + (response.application_no || '') + '</strong></p><p class="mb-0">' + response.message + '</p></div>');
+                        // Show the message in the result div — never replace the
+                        // form itself, so a fresh application starts with a clean
+                        // academic form (not the previous submission's success box).
+                        $('#academic-basic-details-form-view .academic-basic-details-form-view-result').html('<div class="alert alert-success alert-dismissible fade show text-center fze"><h5 class="fw-bold mb-1"><i class="bi bi-check-circle-fill me-2"></i>Application Submitted!</h5><p class="mb-1 fze-1">Application No: <strong>' + (response.application_no || '') + '</strong></p><p class="mb-0">' + (response.message || 'Student is now in the pending list awaiting admin approval.') + '</p><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                        showLiveToast('success', 'Submitted', 'Student moved to pending list for admin approval.');
+                        // Clear the hidden application-no so a NEW personal submission
+                        // never reuses this application's reference.
+                        $('#student-enrollment-no').val('');
+                        $('#inst-selected-course-eligibility').val('');
+                        $('#inst-min-criteria-banner').hide();
                         // New application was created — show it in the applications list
                         loadInstituteStudentApplications();
                     }

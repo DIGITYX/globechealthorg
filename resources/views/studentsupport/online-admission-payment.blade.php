@@ -56,7 +56,36 @@
             $totalFees = (float) ($courseDetails->academic_total_fees ?? 0);
             $firstDeposit = $admissionFees + $registrationFees;
             $remainingFees = $totalFees - $firstDeposit;
+            $isFullPayment = (bool) ($departmentFullPayment ?? false);
         @endphp
+        @if($isFullPayment)
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100" style="background-color:#e8f5e9;">
+                    <div class="card-body text-center py-3">
+                        <p class="fze main-font mb-1" style="color:#2e7d32;"><i class="bi bi-cash-coin me-1"></i>Full Payment (Pay Now)</p>
+                        <h4 class="main-font fw-bold" style="color:#2e7d32;">₹{{ number_format($totalFees, 2) }}</h4>
+                        <small class="fze main-font text-muted">Full course fee — pay everything now</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100" style="background-color:#e3f2fd;">
+                    <div class="card-body text-center py-3">
+                        <p class="fze main-font mb-1" style="color:#1565c0;">Payment Breakdown</p>
+                        <small class="fze main-font d-block">Admission Fee: ₹{{ number_format($admissionFees, 2) }}</small>
+                        <small class="fze main-font d-block">Registration Fee: ₹{{ number_format($registrationFees, 2) }}</small>
+                        <small class="fze main-font d-block">Tuition / Semester Fee: ₹{{ number_format($remainingFees > 0 ? $remainingFees : 0, 2) }}</small>
+                        <small class="fze main-font d-block fw-bold mt-1">Nothing will be collected after approval.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="alert alert-warning fze mb-3">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            <strong>Full Payment Department:</strong> This department requires the <strong>full course fee of ₹{{ number_format($totalFees, 2) }}</strong> to be paid now along with the admission submission. No remaining fees will be collected after admin approval.
+        </div>
+        @else
         <div class="row g-3 mb-4">
             <div class="col-md-4">
                 <div class="card border-0 shadow-sm h-100" style="background-color:#e8f5e9;">
@@ -90,6 +119,7 @@
             <i class="bi bi-info-circle me-2"></i>
             <strong>Please pay ₹{{ number_format($firstDeposit, 2) }} now</strong> (Admission Fee ₹{{ number_format($admissionFees, 2) }} + Registration Fee ₹{{ number_format($registrationFees, 2) }}). Remaining semester fees of <strong>₹{{ number_format($remainingFees > 0 ? $remainingFees : 0, 2) }}</strong> will be collected after admin approval.
         </div>
+        @endif
         @endif
 
         {{-- Two Payment Options --}}

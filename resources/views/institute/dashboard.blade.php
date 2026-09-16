@@ -371,11 +371,11 @@
 
 
 
-                            <div class="row mb-4">
+                            <div class="row mb-4 g-4">
 
 
 
-                                <div class="col-md-6">
+                                <div class="col-md-4">
 
 
 
@@ -411,6 +411,138 @@
 
 
 
+                                <div class="col-md-4">
+
+
+
+                                    <div class="card border-0 shadow">
+
+
+
+                                        <div class="card-body py-4">
+
+
+
+                                            <div class="text-center">
+
+
+
+                                                <i class="bi bi-people" style="font-size:2rem; color:#0d6efd;"></i>
+
+
+
+                                                <h6 class="fze main-font text-capitalize text-muted mt-2">total students</h6>
+
+
+
+                                                <h4 class="fw-bold main-font mb-0 text-primary">
+
+
+
+                                                    {{ $instituteStudents->where('status', 'approved')->count() + $newoldStudents->where('status', 'approved')->count() + $student226Students->where('status', 'approved')->count() }}
+
+
+
+                                                </h4>
+
+
+
+                                                <small class="d-block text-muted fze" style="font-size:0.75rem;">
+
+
+
+                                                    <span class="badge bg-primary me-1">New: {{ $instituteStudents->where('status', 'approved')->count() }}</span>
+
+
+
+                                                    <span class="badge bg-success me-1">Old: {{ $newoldStudents->where('status', 'approved')->count() }}</span>
+
+
+
+                                                    <span class="badge bg-warning me-1">22-26: {{ $student226Students->where('status', 'approved')->count() }}</span>
+
+
+
+                                                </small>
+
+
+
+                                            </div>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div class="col-md-4">
+
+
+
+                                    <div class="card border-0 shadow">
+
+
+
+                                        <div class="card-body py-4">
+
+
+
+                                            <div class="text-center">
+
+
+
+                                                <i class="bi bi-currency-rupee" style="font-size:2rem; color:#198754;"></i>
+
+
+
+                                                <h6 class="fze main-font text-capitalize text-muted mt-2">amount due</h6>
+
+
+
+                                                <h4 class="fw-bold main-font mb-0 text-danger" id="dashboard-amount-due">
+
+
+
+                                                    ₹0
+
+
+
+                                                </h4>                                                <small class="d-block text-muted fze" style="font-size:0.75rem;">
+
+                                                    Pending admission fees (cleared on approval)
+
+                                                </small>
+
+
+
+                                            </div>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                            </div>                            <div class="row mb-4 g-4">
+
+
+
                                 <div class="col-md-6">
 
 
@@ -423,43 +555,119 @@
 
 
 
-                                            <div class="d-flex justify-content-around">
+                                            <div class="text-center">
 
 
 
-                                                <div class="text-center">
+                                                <i class="bi bi-hourglass-split" style="font-size:2rem; color:#fd7e14; cursor:pointer;" onclick="document.getElementById('v-pills-student-applications-tab').click();"></i>
 
 
 
-                                                    <h6 class="fze main-font text-capitalize text-muted">students</h6>
+                                                <h6 class="fze main-font text-capitalize text-muted mt-2">pending students</h6>
 
 
 
-                                                    <h4 class="fw-bold main-font mb-0 text-primary">{{ $instituteStudents->count() }}</h4>
+                                                <h4 class="fw-bold main-font mb-0" style="color:#fd7e14;">
 
 
 
-                                                </div>
+                                                    {{ $instituteStudents->where('status', 'pending')->count() + $newoldStudents->where('status', 'pending')->count() + $student226Students->where('status', 'pending')->count() }}
 
 
 
-                                                <div class="vr"></div>
+                                                </h4>
 
 
 
-                                                <div class="text-center">
+                                                <small class="d-block text-muted fze" style="font-size:0.75rem;">
 
 
 
-                                                    <h6 class="fze main-font text-capitalize text-muted">old students</h6>
+                                                    <span class="badge bg-primary me-1">New: {{ $instituteStudents->where('status', 'pending')->count() }}</span>
 
 
 
-                                                    <h4 class="fw-bold main-font mb-0 text-success">{{ count($oldstudents) }}</h4>
+                                                    <span class="badge bg-success me-1">Old: {{ $newoldStudents->where('status', 'pending')->count() }}</span>
 
 
 
-                                                </div>
+                                                    <span class="badge bg-warning me-1">22-26: {{ $student226Students->where('status', 'pending')->count() }}</span>
+
+
+
+                                                </small>
+
+
+
+                                            </div>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div class="col-md-6">
+
+
+
+                                    <div class="card border-0 shadow">
+
+
+
+                                        <div class="card-body py-4">
+
+
+
+                                            <div class="text-center">
+
+
+
+                                                <i class="bi bi-x-circle" style="font-size:2rem; color:#dc3545; cursor:pointer;" onclick="document.getElementById('v-pills-student-applications-tab').click();"></i>
+
+
+
+                                                <h6 class="fze main-font text-capitalize text-muted mt-2">rejected students</h6>
+
+
+
+                                                <h4 class="fw-bold main-font mb-0 text-danger">
+
+
+
+                                                    {{ $instituteStudents->where('status', 'rejected')->count() + $newoldStudents->where('status', 'rejected')->count() + $student226Students->where('status', 'rejected')->count() }}
+
+
+
+                                                </h4>
+
+
+
+                                                <small class="d-block text-muted fze" style="font-size:0.75rem;">
+
+
+
+                                                    <span class="badge bg-primary me-1">New: {{ $instituteStudents->where('status', 'rejected')->count() }}</span>
+
+
+
+                                                    <span class="badge bg-success me-1">Old: {{ $newoldStudents->where('status', 'rejected')->count() }}</span>
+
+
+
+                                                    <span class="badge bg-warning me-1">22-26: {{ $student226Students->where('status', 'rejected')->count() }}</span>
+
+
+
+                                                </small>
 
 
 
@@ -487,7 +695,15 @@
 
 
 
+
+
+
+
                                 <div class="card-body">
+
+
+
+
 
 
 
@@ -1595,6 +1811,34 @@
 
 
                                                             <input type="hidden" id="inst-selected-course-eligibility" name="inst-selected-course-eligibility">
+
+
+
+                                                            {{-- Minimum criteria banner (same as online admission): shown once
+
+
+
+                                                                 the course is known from the personal step --}}
+
+
+
+                                                            <div class="alert alert-info fze small mb-3" id="inst-min-criteria-banner" style="display:none;">
+
+
+
+                                                                <strong>Selected Course:</strong> <span id="inst-min-criteria-course">—</span><br>
+
+
+
+                                                                <strong>Required Minimum Qualification:</strong> <span id="inst-min-criteria-eligibility">N/A</span><br>
+
+
+
+                                                                <small class="fze text-muted">Your last qualification must meet or exceed this requirement to continue.</small>
+
+
+
+                                                            </div>
 
 
 
@@ -6209,7 +6453,7 @@
 
                 <div class="modal-body text-center p-4">
 
-                    <img src="{{ asset('storage/' . $bankDetails->qr_image) }}" alt="QR Code" style="max-width:100%; max-height:500px; border:2px solid #ddd; padding:15px; border-radius:12px;">
+                    <img src="{{ asset('storage/' . $bankDetails->qr_image) }}" alt="QR Code" style="max-width:100%; max-height:900px; border:2px solid #ddd; padding:15px; border-radius:12px;">
 
                     <p class="fze main-font text-muted mt-3 mb-0"><i class="bi bi-phone me-1"></i>Scan with any UPI app to pay</p>
 

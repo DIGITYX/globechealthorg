@@ -34,7 +34,7 @@
             <div class="card border-0 shadow-sm mt-4" style="background-color: #fff3e3;">
                 <div class="card-body p-4">
                     <h4 class="main-font fw-bold fze-2 text-capitalize mb-3"><i class="bi bi-info-circle me-2"></i>About This Course</h4>
-                    <div class="main-font fze" style="line-height: 1.8;">{!! $course->course_description !!}</div>
+                    <div class="main-font fze" style="line-height: 1.8;">{!! html_entity_decode($course->course_description) !!}</div>
                 </div>
             </div>
             @elseif($course->about_course)

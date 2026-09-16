@@ -631,53 +631,70 @@ class AdminController extends Controller
 
     public function CreatecourseContent(Request $request)
     {
-        $request->validate([
-            "website-course-about" => "required|min:2",
-            "website-course-description" => "nullable",
-            "website-course-image-tags" => "required",
-            "website-course-image" => "required|mimes:png,jpg,jpeg|max:2048",
-        ], [
-            "website-course-about.required" => "The course content is required!",
-            "website-course-about.min" => "The course content must be at least 2 characters long!",
-            "website-course-image-tags.required" => "The course img tags are required!",
-            "website-course-image.required" => "A course img file is required!",
-            "website-course-image.mimes" => "The course img must be an PNG, JPG, JPEG file!",
-            "website-course-image.max" => "The course image must not exceed 2 MB!",
-        ]);
+        try {
+            $request->validate([
+                "website-course-about" => "required|min:2",
+                "website-course-description" => "nullable|string",
+                "website-course-image-tags" => "required|min:2",
+                "website-course-image" => "required|mimes:png,jpg,jpeg|max:2048",
+            ], [
+                "website-course-about.required" => "The course content is required!",
+                "website-course-about.min" => "The course content must be at least 2 characters long!",
+                "website-course-image-tags.required" => "The course img tags are required!",
+                "website-course-image-tags.min" => "The course img tags must be at least 2 characters long!",
+                "website-course-image.required" => "A course img file is required!",
+                "website-course-image.mimes" => "The course img must be an PNG, JPG, JPEG file!",
+                "website-course-image.max" => "The course image must not exceed 2 MB!",
+            ]);
 
-        $image = $request->file("website-course-image");
-        $imageSize = getimagesize($image);
-        if ($imageSize[0] < 800 || $imageSize[1] < 400) {
+            $image = $request->file("website-course-image");
+            $imagePath = $image->getPathname();
+            $imageSize = @getimagesize($imagePath);
+            
+            if (!$imageSize) {
+                return response()->json([
+                    "status" => "error",
+                    "message" => "Invalid image file. Please upload a valid PNG, JPG, or JPEG image.",
+                ], 422);
+            }
+            
+            if ($imageSize[0] < 800 || $imageSize[1] < 400) {
+                return response()->json([
+                    "status" => "error",
+                    "message" => "Image dimensions must be at least 800x400 pixels!",
+                ], 422);
+            }
+
+            $getData = $request->only([
+                "website-course-about",
+                "website-course-description",
+                "website-course-image-tags",
+            ]);
+
+            $matchData = [
+                "about_course" => $getData["website-course-about"],
+                "course_description" => $getData["website-course-description"] ?? null,
+                "course_img_tags" => $getData["website-course-image-tags"],
+            ];
+
+            if ($request->hasFile("website-course-image")) {
+                $matchData["course_img"] = $request
+                    ->file("website-course-image")
+                    ->store("landingcourse", "public");
+            }
+
+            CourseContent::create($matchData);
+
+            return response()->json([
+                "status" => "success",
+                "message" => "Course added successfully!",
+            ]);
+        } catch (\Exception $e) {
             return response()->json([
                 "status" => "error",
-                "message" => "Image dimensions must be at least 800x400 pixels!",
-            ], 422);
+                "message" => "An error occurred: " . $e->getMessage(),
+            ], 500);
         }
-
-        $getData = $request->only([
-            "website-course-about",
-            "website-course-description",
-            "website-course-image-tags",
-        ]);
-
-        $matchData = [
-            "about_course" => $getData["website-course-about"],
-            "course_description" => $getData["website-course-description"] ?? null,
-            "course_img_tags" => $getData["website-course-image-tags"],
-        ];
-
-        if ($request->hasFile("website-course-image")) {
-            $matchData["course_img"] = $request
-                ->file("website-course-image")
-                ->store("landingcourse", "public");
-        }
-
-        CourseContent::create($matchData);
-
-        return response()->json([
-            "status" => "success",
-            "message" => "Course added successfully!",
-        ]);
     }
 
     public function FetchCourseContent()
@@ -2092,81 +2109,27 @@ class AdminController extends Controller
             \App\Models\StudentAcademicPgDetails::create($pgMatchData);
         }
 
-        // After academic details saved, check wallet and generate enrollment + approve
+        // After academic details saved the student simply stays PENDING — same as
+        // the online admission flow. Wallet is checked/cut only when admin approves
+        // from the pending tab, never automatically here.
         $linkKey = $getData["student_enrollment_no_one"];
         $student = \App\Models\InstituteStudentPersonalDetails::where('application_no', $linkKey)
             ->orWhere('applicant_enrollment_no', $linkKey)
             ->first();
 
-        $applicationNo = $student ? $student->application_no : $linkKey;
-        $enrollmentNo = null;
-        $approved = false;
-        $walletWarning = null;
-
         if ($student) {
-            $institute = \App\Models\AddInstitute::where('institute_name', $student->institute_name)->first();
-            $courseFees = \App\Models\CreateCourse::where('academic_course_name', $student->applicant_course)->value('academic_total_fees');
-            $courseFees = $courseFees ? (float) $courseFees : 0;
-
-            if ($institute && $courseFees > 0) {
-                $walletService = new \App\Services\WalletService();
-                if ($walletService->hasSufficientBalance($institute->id, $courseFees)) {
-                    // Wallet sufficient - generate enrollment, debit, approve
-                    $enrollmentNo = 'G' . rand(100000000, 999999999);
-                    try {
-                        DB::transaction(function () use ($student, $enrollmentNo, $institute, $courseFees, $walletService) {
-                            $student->update([
-                                'applicant_enrollment_no' => $enrollmentNo,
-                                'status' => 'approved',
-                            ]);
-
-                            $walletService->debit(
-                                $institute->id,
-                                $courseFees,
-                                'student_admission_admin',
-                                $enrollmentNo,
-                                'admin',
-                                Auth::guard('admin')->id(),
-                                $student->applicant_course_session ?? null,
-                            );
-                        });
-                        $approved = true;
-                    } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
-                        // Race condition — wallet was depleted between check and debit
-                        $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
-                        $student->update(['status' => 'pending']);
-                        $walletWarning = "Wallet balance became insufficient during processing. Student saved as pending.";
-                    }
-                } else {
-                    // Wallet insufficient - save as pending, no enrollment
-                    $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
-                    $walletWarning = "Institute wallet has insufficient balance. Current balance: ₹{$currentBalance}, Required: ₹{$courseFees}. Student saved as pending. Admin will approve after wallet top-up.";
-                }
-            } else {
-                // No institute or zero fees - approve directly without wallet
-                $enrollmentNo = 'G' . rand(100000000, 999999999);
-                $student->update([
-                    'applicant_enrollment_no' => $enrollmentNo,
-                    'status' => 'approved',
-                    'serial_no' => rand(10000, 99999),
-                    'certificate_no' => rand(10000, 99999),
-                    'barcode_no' => rand(100000000000, 999999999999),
-                ]);
-                $approved = true;
-            }
+            $student->update(['status' => 'pending']);
         }
 
-        $message = $approved
-            ? 'Academic details saved. Student approved! Enrollment No: ' . $enrollmentNo
-            : 'Academic details saved. Student is pending approval.';
+        $applicationNo = $student ? $student->application_no : $linkKey;
 
         return response()->json([
             'status' => 'success',
-            'message' => $message,
+            'message' => 'Academic details saved successfully! Application submitted for admin approval.',
             'application_no' => $applicationNo,
-            'enrollment_no' => $enrollmentNo,
-            'approved' => $approved,
-            'wallet_warning' => $walletWarning,
+            'enrollment_no' => null,
+            'approved' => false,
+            'wallet_warning' => null,
         ]);
     }
 
@@ -2842,6 +2805,7 @@ class AdminController extends Controller
                 $request["academic-department-content"],
             "is_visible" => $request->has('academic-department-visibility') ? 1 : 0,
             "has_syllabus" => $request->has('academic-department-has-syllabus') ? 1 : 0,
+            "full_payment" => $request->has('academic-department-full-payment') ? 1 : 0,
         ];
 
         $result = CreateDepartment::create($matchData);
@@ -2878,6 +2842,7 @@ class AdminController extends Controller
                     $validated["department-description"],
                 "is_visible" => $request->has('department-is-visible') ? 1 : 0,
                 "has_syllabus" => $request->has('department-has-syllabus') ? 1 : 0,
+                "full_payment" => $request->has('department-full-payment') ? 1 : 0,
             ],
         );
         if ($department) {

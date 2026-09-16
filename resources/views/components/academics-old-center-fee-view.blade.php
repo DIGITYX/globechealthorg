@@ -12,6 +12,10 @@
                             <option value="">-- Select Department --</option>
                         </select>
                     </div>
+                    <div class="col-md-4">
+                        <label class="form-label fze main-font text-capitalize">search</label>
+                        <input type="text" class="form-control shadow-none fze main-font" id="ocf-view-search" placeholder="Search by course / duration...">
+                    </div>
                 </div>
                 <div id="ocf-view-table-wrapper" style="display:none;">
                     <div class="table-responsive">

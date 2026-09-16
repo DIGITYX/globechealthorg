@@ -2561,6 +2561,10 @@
 
 
 
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
+
+
+
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
 
 
@@ -2585,7 +2589,7 @@
 
 
 
-                                            <tbody id="inst-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                            <tbody id="inst-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
 
 
 
@@ -3277,13 +3281,14 @@
                                                     <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Year</th>
                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Batch</th>
                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                 </tr>
                                             </thead>
-                                            <tbody id="inst-old-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                            <tbody id="inst-old-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
                                         </table>
                                     </div>
                                 </div>
@@ -4484,17 +4489,22 @@
                                                     @endforeach
                                                 </select>
                                             </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label fze main-font text-capitalize">search</label>
+                                                <input type="text" class="form-control shadow-none fze main-font" id="inst-cf-search-new" placeholder="Search by course / duration...">
+                                            </div>
                                         </div>
                                         <div class="table-responsive">
                                             <table class="table table-bordered table-striped table-hover mb-0">
                                                 <thead style="background-color:#ffcbc8;">
                                                     <tr>
                                                         <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Current Session (₹)</th>
                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Session (₹)</th>
                                                     </tr>
                                                 </thead>
-                                                <tbody id="inst-cf-new-tbody"><tr><td colspan="3" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
+                                                <tbody id="inst-cf-new-tbody"><tr><td colspan="4" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
                                             </table>
                                             <nav class="mt-2 d-flex justify-content-center" id="inst-cf-new-pagination" aria-label="New student fee table pagination"></nav>
                                         </div>
@@ -4512,16 +4522,21 @@
                                                     @endforelse
                                                 </select>
                                             </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label fze main-font text-capitalize">search</label>
+                                                <input type="text" class="form-control shadow-none fze main-font" id="inst-cf-search-old" placeholder="Search by course / duration...">
+                                            </div>
                                         </div>
                                         <div class="table-responsive">
                                             <table class="table table-bordered table-striped table-hover mb-0">
                                                 <thead style="background-color:#d1e7dd;">
                                                     <tr>
                                                         <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                     </tr>
                                                 </thead>
-                                                <tbody id="inst-cf-old-tbody"><tr><td colspan="2" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
+                                                <tbody id="inst-cf-old-tbody"><tr><td colspan="3" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
                                             </table>
                                             <nav class="mt-2 d-flex justify-content-center" id="inst-cf-old-pagination" aria-label="Old student fee table pagination"></nav>
                                         </div>
@@ -4539,17 +4554,22 @@
                                                     @endforelse
                                                 </select>
                                             </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label fze main-font text-capitalize">search</label>
+                                                <input type="text" class="form-control shadow-none fze main-font" id="inst-cf-search-s226" placeholder="Search by course / duration...">
+                                            </div>
                                         </div>
                                         <div class="table-responsive">
                                             <table class="table table-bordered table-striped table-hover mb-0">
                                                 <thead style="background-color:#fff3cd;">
                                                     <tr>
                                                         <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Current Session (₹)</th>
                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Session (₹)</th>
                                                     </tr>
                                                 </thead>
-                                                <tbody id="inst-cf-s226-tbody"><tr><td colspan="3" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
+                                                <tbody id="inst-cf-s226-tbody"><tr><td colspan="4" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
                                             </table>
                                             <nav class="mt-2 d-flex justify-content-center" id="inst-cf-s226-pagination" aria-label="Student 22-26 fee table pagination"></nav>
                                         </div>
@@ -6627,7 +6647,7 @@
 
 
 
-                            <small class="fze main-font text-muted">jpg, jpeg, png, pdf — max 2MB</small>
+                            <small class="fze main-font text-muted">jpg, jpeg, png, pdf — max 200KB</small>
 
 
 

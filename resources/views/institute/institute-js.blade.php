@@ -59,7 +59,7 @@
         
         function renderInstituteStudentApplications(status, students) {
             var $tbody = $('#inst-' + status + '-tbody');
-            var colspan = (status === 'pending') ? 8 : (status === 'rejected') ? 9 : 9;
+            var colspan = (status === 'pending') ? 9 : (status === 'rejected') ? 9 : 9;
 
             if (!students.length) {
                 var emptyMessage = status === 'pending'
@@ -84,6 +84,9 @@
                 }
                 rows += '<td class="fze text-capitalize">' + name + (student.is_online ? ' <span class="badge bg-info" style="font-size:0.6em;">online</span>' : '') + '</td>';
                 rows += '<td class="fze text-capitalize">' + course + '</td>';
+                if (status === 'pending') {
+                    rows += '<td class="fze text-center">' + (student.course_duration || '-') + '</td>';
+                }
                 rows += '<td class="fze">' + session + '</td>';
                 if (status !== 'rejected') {
                     rows += '<td class="fze">' + (student.applicant_course_year || '-') + '</td>';
@@ -152,7 +155,7 @@
                     $('#inst-pending-count').text('0');
                     $('#inst-approved-count').text('0');
                     $('#inst-rejected-count').text('0');
-                    $('#inst-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
+                    $('#inst-pending-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
                     $('#inst-approved-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
                     $('#inst-rejected-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
                 }
@@ -235,7 +238,7 @@
 
         function renderInstituteOldStudentApplications(status, students) {
             let $tbody = $('#inst-old-' + status + '-tbody');
-            let colspan = status === 'approved' ? 11 : (status === 'pending' ? 8 : 9);
+            let colspan = status === 'approved' ? 11 : (status === 'pending' ? 9 : 9);
             let tableEl = $tbody.closest('table')[0];
 
             // Destroy any existing DataTable on this table BEFORE replacing the rows.
@@ -289,12 +292,15 @@
                     rows += '</td>';
                     rows += '</tr>';
                 } else {
-                    // ── pending / rejected layout unchanged ──
+                    // ── pending / rejected layout ──
                     rows += '<tr>';
                     rows += '<td class="fze">' + (i + 1) + '</td>';
                     rows += '<td class="fze">' + (s.application_no || '-') + '</td>';
                     rows += '<td class="fze text-capitalize">' + _oldName + '</td>';
                     rows += '<td class="fze text-capitalize">' + (s.old_course || '-') + '</td>';
+                    if (status === 'pending') {
+                        rows += '<td class="fze text-center">' + (s.course_duration || '-') + '</td>';
+                    }
                     rows += '<td class="fze">' + (s.old_session || '-') + '</td>';
                     rows += '<td class="fze">' + (s.year || '-') + '</td>';
                     rows += '<td class="fze">' + (s.old_months || '-') + '</td>';
@@ -352,7 +358,7 @@
                     $('#inst-old-pending-count').text('0');
                     $('#inst-old-approved-count').text('0');
                     $('#inst-old-rejected-count').text('0');
-                    $('#inst-old-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                    $('#inst-old-pending-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
                     $('#inst-old-approved-tbody').html('<tr><td colspan="11" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
                     $('#inst-old-rejected-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
                 }
@@ -3195,27 +3201,50 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
     var INST_CF_PAGE_SIZE = 15;
 
     function instCfRowHtml(f, useSessionCols) {
+        var duration = f.duration ? f.duration : '-';
         if (useSessionCols) {
             return '<tr>'
                 + '<td class="fze main-font text-capitalize align-middle">' + f.course + '</td>'
+                + '<td class="fze main-font text-center align-middle">' + duration + '</td>'
                 + '<td class="fze main-font text-center align-middle fw-bold" style="color:#7a0202;">' + instCfMoney(f.current_fee) + '</td>'
                 + '<td class="fze main-font text-center align-middle">' + instCfMoney(f.old_fee) + '</td>'
                 + '</tr>';
         }
         return '<tr>'
             + '<td class="fze main-font text-capitalize align-middle">' + f.course + '</td>'
+            + '<td class="fze main-font text-center align-middle">' + duration + '</td>'
             + '<td class="fze main-font text-center align-middle fw-bold" style="color:#7a0202;">' + instCfMoney(f.fee) + '</td>'
             + '</tr>';
+    }
+
+    // Search term for one student-type fee table (filters course + duration).
+    function instCfSearchTerm(type) {
+        return ($('#inst-cf-search-' + type).val() || '').trim().toLowerCase();
+    }
+
+    // Rows after applying the search box filter (empty term → all rows).
+    function instCfFilteredRows(type) {
+        var term = instCfSearchTerm(type);
+        var rows = instCfData[type] || [];
+        if (!term) return rows;
+        return rows.filter(function (f) {
+            return ((f.course || '') + '').toLowerCase().indexOf(term) !== -1
+                || ((f.duration || '') + '').toLowerCase().indexOf(term) !== -1;
+        });
     }
 
     // Render the current page of one student-type fee table (15 rows/page).
     function renderInstCfPage(type) {
         var useSessionCols = type !== 'old';
-        var colspan = useSessionCols ? 3 : 2;
+        var colspan = useSessionCols ? 4 : 3;
         var $tbody = $('#inst-cf-' + type + '-tbody');
-        var rows = instCfData[type] || [];
+        var rows = instCfFilteredRows(type);
         if (!rows.length) {
-            $tbody.html('<tr><td colspan="' + colspan + '" class="text-center fze text-muted py-3">No fee records found for this student type.</td></tr>');
+            var term = instCfSearchTerm(type);
+            var emptyMsg = (instCfData[type] || []).length
+                ? 'No courses match your search.'
+                : 'No fee records found for this student type.';
+            $tbody.html('<tr><td colspan="' + colspan + '" class="text-center fze text-muted py-3">' + emptyMsg + '</td></tr>');
             $('#inst-cf-' + type + '-pagination').empty();
             return;
         }
@@ -3267,7 +3296,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         var type = $(this).data('type');
         var page = parseInt($(this).data('page'), 10);
         if (!type || isNaN(page)) return;
-        var totalPages = Math.max(1, Math.ceil((instCfData[type] || []).length / INST_CF_PAGE_SIZE));
+        var totalPages = Math.max(1, Math.ceil(instCfFilteredRows(type).length / INST_CF_PAGE_SIZE));
         if (page < 1 || page > totalPages) return;
         instCfPage[type] = page;
         renderInstCfPage(type);
@@ -3280,7 +3309,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         var useSessionCols = type !== 'old';
         var dept = $dept.val();
         if (!dept) {
-            $tbody.html('<tr><td colspan="' + (useSessionCols ? 3 : 2) + '" class="text-center fze text-muted py-3">Select a department to view fees</td></tr>');
+            $tbody.html('<tr><td colspan="' + (useSessionCols ? 4 : 3) + '" class="text-center fze text-muted py-3">Select a department to view fees</td></tr>');
             $('#inst-cf-' + type + '-pagination').empty();
             return;
         }
@@ -3289,7 +3318,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             instCfPage[type] = 1; // reset to page 1 on a fresh department load
             renderInstCfPage(type);
         }).fail(function () {
-            $tbody.html('<tr><td colspan="' + (useSessionCols ? 3 : 2) + '" class="text-center fze text-danger py-3">Failed to load fees.</td></tr>');
+            $tbody.html('<tr><td colspan="' + (useSessionCols ? 4 : 3) + '" class="text-center fze text-danger py-3">Failed to load fees.</td></tr>');
             $('#inst-cf-' + type + '-pagination').empty();
         });
     }
@@ -3297,6 +3326,14 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
     $('#inst-cf-dept-new').on('change', function () { loadInstCfFees('new'); });
     $('#inst-cf-dept-old').on('change', function () { loadInstCfFees('old'); });
     $('#inst-cf-dept-s226').on('change', function () { loadInstCfFees('s226'); });
+
+    // Search box filters client-side (course / duration) and resets pagination.
+    $('#inst-cf-search-new, #inst-cf-search-old, #inst-cf-search-s226').on('input', function () {
+        var type = this.id.replace('inst-cf-search-', '');
+        if (!instCfData[type] || !instCfData[type].length) return; // no department loaded yet
+        instCfPage[type] = 1;
+        renderInstCfPage(type);
+    });
 
     // ========== ADMIT CARD TAB ==========
     document.getElementById('v-pills-admit-card-tab').addEventListener('shown.bs.tab', function () {
@@ -4077,7 +4114,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             if (tableEl && $.fn.DataTable.isDataTable(tableEl)) { $(tableEl).DataTable().destroy(); }
 
             if (!students.length) {
-                var emptyColspan = status === 'pending' ? 8 : (status === 'approved' ? 11 : 8);
+                var emptyColspan = status === 'pending' ? 9 : (status === 'approved' ? 11 : 8);
                 $tbody.html('<tr><td colspan="' + emptyColspan + '" class="text-center fze text-muted py-3">No ' + status + ' applications.</td></tr>');
                 paginateOldTables(); // colspan guard skips re-init for the 1-cell empty row
                 return;
@@ -4117,6 +4154,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     rows += '<td class="fze">' + (s.application_no || '-') + '</td>';
                     rows += '<td class="fze text-capitalize">' + _oldName + '</td>';
                     rows += '<td class="fze text-capitalize">' + (s.old_course || '-') + '</td>';
+                    if (status === 'pending') {
+                        rows += '<td class="fze text-center">' + (s.course_duration || '-') + '</td>';
+                    }
                     rows += '<td class="fze">' + (s.old_session || '-') + '</td>';
                     if (status !== 'rejected') {
                         rows += '<td class="fze">' + (s.year || '-') + '</td>';
@@ -4178,7 +4218,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $('#inst-s226-pending-count').text('0');
                     $('#inst-s226-approved-count').text('0');
                     $('#inst-s226-rejected-count').text('0');
-                    $('#inst-s226-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
+                    $('#inst-s226-pending-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
                     $('#inst-s226-approved-tbody').html('<tr><td colspan="11" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
                     $('#inst-s226-rejected-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-3">Failed to load.</td></tr>');
                 }

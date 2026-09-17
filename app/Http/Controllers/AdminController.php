@@ -8782,6 +8782,7 @@ class AdminController extends Controller
                 'institutestudentpersonaldetails.institute_name',
                 'institutestudentpersonaldetails.applicant_course',
                 'institutestudentpersonaldetails.applicant_course_session',
+                'institutestudentpersonaldetails.applicant_course_year',
                 'institutestudentpersonaldetails.applicant_course_month',
                 'institutestudentpersonaldetails.applicant_course_department',
                 'marksheet_semesters.exam_held_date'
@@ -9473,6 +9474,7 @@ class AdminController extends Controller
                 \DB::raw('COALESCE(oldstudents_fromnew_institute.old_course, oldstudents_fromnew.old_course) as old_course'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute.old_session, oldstudents_fromnew.old_session) as course_session'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute.old_months, oldstudents_fromnew.old_months) as course_month'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.year, oldstudents_fromnew.year) as course_year'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute.old_course_department, oldstudents_fromnew.old_course_department) as course_department')
             );
 
@@ -9508,6 +9510,8 @@ class AdminController extends Controller
                 'old_name'      => $first->old_name,
                 'old_centre'    => $first->old_centre,
                 'old_course'    => $first->old_course,
+                'course_year'   => $first->course_year,
+                'course_month'  => $first->course_month,
                 'semesters'     => $group->map(function ($s) {
                     return [
                         'semester_id'   => $s->semester_id,
@@ -9539,6 +9543,8 @@ class AdminController extends Controller
                 'old_name'      => $s->old_name,
                 'old_course'    => $s->old_course,
                 'old_centre'    => $s->old_centre,
+                'course_year'   => $s->year,
+                'course_month'  => $s->old_months,
             ]);
 
         return response()->json(['status' => 200, 'students' => $students]);
@@ -10237,6 +10243,7 @@ class AdminController extends Controller
                 \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_course, oldstudents_fromnew_22_26.old_course) as old_course'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_session, oldstudents_fromnew_22_26.old_session) as course_session'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_months, oldstudents_fromnew_22_26.old_months) as course_month'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.year, oldstudents_fromnew_22_26.year) as course_year'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_course_department, oldstudents_fromnew_22_26.old_course_department) as course_department')
             );
 
@@ -10267,6 +10274,8 @@ class AdminController extends Controller
                 'old_name'      => $first->old_name,
                 'old_centre'    => $first->old_centre,
                 'old_course'    => $first->old_course,
+                'course_year'   => $first->course_year,
+                'course_month'  => $first->course_month,
                 'semesters'     => $group->map(function ($s) {
                     return [
                         'semester_id'   => $s->semester_id,
@@ -10297,6 +10306,8 @@ class AdminController extends Controller
                 'old_name'      => $s->old_name,
                 'old_course'    => $s->old_course,
                 'old_centre'    => $s->old_centre,
+                'course_year'   => $s->year,
+                'course_month'  => $s->old_months,
             ]);
 
         return response()->json(['status' => 200, 'students' => $students]);

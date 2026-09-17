@@ -8,6 +8,8 @@
                         <th scope="col" class="text-capitalize fze main-font text-center">enrollment no</th>
                         <th scope="col" class="text-capitalize fze main-font text-center">name</th>
                         <th scope="col" class="text-capitalize fze main-font text-center">course</th>
+                        <th scope="col" class="text-capitalize fze main-font text-center">year</th>
+                        <th scope="col" class="text-capitalize fze main-font text-center">month</th>
                         <th scope="col" class="text-capitalize fze main-font text-center">institute</th>
                         <th scope="col" class="text-capitalize fze main-font text-center">action</th>
                     </tr>
@@ -19,6 +21,8 @@
                         <td class="text-capitalize fze main-font text-center">{{ $student->enrollment_no }}</td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->old_name }}</td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->old_course }}</td>
+                        <td class="text-capitalize fze main-font text-center">{{ $student->year ?: '-' }}</td>
+                        <td class="text-capitalize fze main-font text-center">{{ $student->old_months ?: '-' }}</td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->old_centre }}</td>
                         <td class="text-capitalize fze main-font text-center">
                             <a href="{{ route('admin-226-marksheet-edit', $student->enrollment_no) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Enter Marks (Auto-Approved)"><i class="fa-solid fa-file-invoice me-1"></i>Enter Marks</a>
@@ -26,7 +30,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" class="text-center text-muted fze py-4">No 22-26 students pending marks entry — all marksheets approved.</td>
+                        <td colspan="8" class="text-center text-muted fze py-4">No 22-26 students pending marks entry — all marksheets approved.</td>
                     </tr>
                     @endforelse
                 </tbody>

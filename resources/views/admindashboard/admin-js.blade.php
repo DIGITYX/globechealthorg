@@ -139,26 +139,25 @@
                 }
             });
 
-        var courseDescriptionQuill;
-
-        $('#update-course-modal').on('shown.bs.modal', function() {
-            if (!courseDescriptionQuill) {
-                courseDescriptionQuill = new Quill('#update-course-description-editor', {
-                    theme: 'snow',
-                    placeholder: 'Enter course description...',
-                    modules: {
-                        toolbar: [
-                            [{ 'header': [1, 2, 3, false] }],
-                            ['bold', 'italic', 'underline', 'strike'],
-                            [{ 'color': [] }, { 'background': [] }],
-                            [{ 'align': [] }],
-                            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-                            [{ 'indent': '-1'}, { 'indent': '+1' }],
-                            ['link', 'image'],
-                            ['clean']
-                        ]
-                    }
-                });
+        // Update-modal description editor: initialized eagerly at page load (the
+        // modal markup renders before this script). Initializing lazily on
+        // 'shown.bs.modal' raced with the course-fetch callback — when the fetch
+        // resolved before the modal finished animating, courseDescriptionQuill was
+        // still undefined, throwing an error and leaving the form half-populated.
+        var courseDescriptionQuill = new Quill('#update-course-description-editor', {
+            theme: 'snow',
+            placeholder: 'Enter course description...',
+            modules: {
+                toolbar: [
+                    [{ 'header': [1, 2, 3, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    [{ 'color': [] }, { 'background': [] }],
+                    [{ 'align': [] }],
+                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                    [{ 'indent': '-1'}, { 'indent': '+1' }],
+                    ['link', 'image'],
+                    ['clean']
+                ]
             }
         });
 
@@ -1788,6 +1787,7 @@
                             `);
                         fetchCoursesContent();
                         $('#courses-content-view-data-form')[0].reset();
+                        createCourseQuill.setText(''); // Quill is a div — form.reset() never clears it
                     }
 
                 },
@@ -2965,19 +2965,31 @@
         $(document).on('click', '.update-course-tr', function() {
             const courseId = $(this).data('id');
             $('#update-course-modal').data('id', courseId);
+            // Clear any previous course's data first so stale values never linger
+            // (e.g. if the fetch fails, the form shows empty — never another course's data)
+            $('#update-course-modal-form')[0].reset();
+            $('#update-course-modal-form').find('.update-course-modal-result').html('');
+            courseDescriptionQuill.setText('');
             $.get('{{ route("fetch-course-content") }}', function(response) {
-                const course = response.find(c => c.id == courseId);
-                if (course) {
-                    $('#update-course-modal-firstinput').val(course.about_course || '');
-                    // Decode escaped entities (e.g. &lt;p&gt;) so the editor shows real HTML
-                    const decodeHtmlEntities = (text) => {
-                        const el = document.createElement('textarea');
-                        el.innerHTML = text || '';
-                        return el.value;
-                    };
-                    courseDescriptionQuill.root.innerHTML = decodeHtmlEntities(course.course_description) || '';
-                    $('#update-course-modal-thirdinput').val(course.course_img_tags || '');
-                }
+                const list = Array.isArray(response) ? response : (response && response.data) || [];
+                const course = list.find(c => c.id == courseId);
+                if (!course) return; // cleared form remains; no stale data
+                $('#update-course-modal-firstinput').val(course.about_course || '');
+                // Decode escaped entities (e.g. &lt;p&gt;) so the editor shows real HTML
+                const decodeHtmlEntities = (text) => {
+                    const el = document.createElement('textarea');
+                    el.innerHTML = text || '';
+                    return el.value;
+                };
+                courseDescriptionQuill.root.innerHTML = decodeHtmlEntities(course.course_description) || '';
+                $('#update-course-modal-thirdinput').val(course.course_img_tags || '');
+            }).fail(function() {
+                $('#update-course-modal-form').find('.update-course-modal-result').html(`
+                    <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
+                        <strong><i class="bi bi-exclamation-triangle me-2"></i>Failed to load course data. Please close and try again.</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
             });
         });
 
@@ -3052,6 +3064,7 @@
                             `);
                         fetchCoursesContent();
                         $('#update-course-modal-form')[0].reset();
+                        courseDescriptionQuill.setText('');
                         setTimeout(() => { $('#update-course-modal .btn-close').click(); }, 2000);
                     } else {
                         $resultBox.html(`
@@ -11918,7 +11931,7 @@ function dsFormatDisplay(dateStr) {
         const institute = $('#marksheet-pending-institute-filter').val();
         const search = $('#marksheet-pending-search-input').val();
 
-        showMarksheetTableLoading('#marksheet-pending-tbody', '#marksheet-pending-empty', 9);
+        showMarksheetTableLoading('#marksheet-pending-tbody', '#marksheet-pending-empty', 11);
 
         $.ajax({
             url: '{{ route("admin-marksheet-pending") }}',
@@ -11937,6 +11950,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="fze"><span class="badge bg-info text-dark">' + sem.syllabus_year + '</span></td>';
                         html += '<td class="fze">' + sem.institute_name + '</td>';
                         html += '<td class="fze">' + sem.applicant_course + '</td>';
+                        html += '<td class="fze text-center">' + (sem.applicant_course_year || '-') + '</td>';
+                        html += '<td class="fze text-center">' + (sem.applicant_course_month || '-') + '</td>';
                         html += '<td class="fze">' + subAt + '</td>';
                         html += '<td class="fze">' + (sem.exam_held_date || '-') + '</td>';
                         html += '<td class="text-center">';
@@ -11955,7 +11970,7 @@ function dsFormatDisplay(dateStr) {
                 }
             },
             error: function() {
-                $('#marksheet-pending-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load pending marksheets.</td></tr>');
+                $('#marksheet-pending-tbody').html('<tr><td colspan="11" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load pending marksheets.</td></tr>');
                 $('#marksheet-pending-empty').hide();
             }
         });
@@ -16946,6 +16961,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="text-capitalize fze main-font text-center">' + stu.enrollment_no + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_name || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_course || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (stu.course_year || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (stu.course_month || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_centre || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">';
                         html += '<a href="{{ route("admin-old-marksheet-edit", "") }}/' + stu.enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Enter Marks (Auto-Approved)"><i class="fa-solid fa-file-invoice me-1"></i>Enter Marks</a>';
@@ -16953,7 +16970,7 @@ function dsFormatDisplay(dateStr) {
                         html += '</tr>';
                     });
                 } else {
-                    html = '<tr><td colspan="6" class="text-center text-muted fze py-4">No old students pending marks entry — all marksheets approved.</td></tr>';
+                    html = '<tr><td colspan="8" class="text-center text-muted fze py-4">No old students pending marks entry — all marksheets approved.</td></tr>';
                 }
                 $('#admin-old-marks-entry-tbody').html(html);
                 paginateOldTables();
@@ -16966,7 +16983,7 @@ function dsFormatDisplay(dateStr) {
         const institute = $('#old-stu-marksheet-pending-institute-filter').val();
         const search = $('#old-stu-marksheet-pending-search-input').val();
 
-        showMarksheetTableLoading('#old-stu-marksheet-pending-tbody', '#old-stu-marksheet-pending-empty', 6);
+        showMarksheetTableLoading('#old-stu-marksheet-pending-tbody', '#old-stu-marksheet-pending-empty', 8);
 
         $.ajax({
             url: '{{ route("admin-old-marksheet-pending") }}',
@@ -16983,6 +17000,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="fze">' + fullName + '</td>';
                         html += '<td class="fze">' + (stu.old_centre || '-') + '</td>';
                         html += '<td class="fze">' + (stu.old_course || '-') + '</td>';
+                        html += '<td class="fze text-center">' + (stu.course_year || '-') + '</td>';
+                        html += '<td class="fze text-center">' + (stu.course_month || '-') + '</td>';
                         html += '<td>';
                         html += '<div class="d-flex flex-column align-items-center gap-1" style="min-width:240px;">';
                         stu.semesters.forEach(function(sem) {
@@ -17007,7 +17026,7 @@ function dsFormatDisplay(dateStr) {
                 }
             },
             error: function() {
-                $('#old-stu-marksheet-pending-tbody').html('<tr><td colspan="6" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load old marksheets.</td></tr>');
+                $('#old-stu-marksheet-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load old marksheets.</td></tr>');
                 $('#old-stu-marksheet-pending-empty').hide();
             }
         });
@@ -17170,6 +17189,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="text-capitalize fze main-font text-center">' + stu.enrollment_no + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_name || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_course || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (stu.course_year || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (stu.course_month || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_centre || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">';
                         html += '<a href="{{ route("admin-226-marksheet-edit", "") }}/' + stu.enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Enter Marks (Auto-Approved)"><i class="fa-solid fa-file-invoice me-1"></i>Enter Marks</a>';
@@ -17177,7 +17198,7 @@ function dsFormatDisplay(dateStr) {
                         html += '</tr>';
                     });
                 } else {
-                    html = '<tr><td colspan="6" class="text-center text-muted fze py-4">No 22-26 students pending marks entry — all marksheets approved.</td></tr>';
+                    html = '<tr><td colspan="8" class="text-center text-muted fze py-4">No 22-26 students pending marks entry — all marksheets approved.</td></tr>';
                 }
                 $('#admin-226-marks-entry-tbody').html(html);
                 paginateOldTables();
@@ -17190,7 +17211,7 @@ function dsFormatDisplay(dateStr) {
         const institute = $('#stu226-marksheet-pending-institute-filter').val();
         const search = $('#stu226-marksheet-pending-search-input').val();
 
-        showMarksheetTableLoading('#stu226-marksheet-pending-tbody', '#stu226-marksheet-pending-empty', 6);
+        showMarksheetTableLoading('#stu226-marksheet-pending-tbody', '#stu226-marksheet-pending-empty', 8);
 
         $.ajax({
             url: '{{ route("admin-226-marksheet-pending") }}',
@@ -17207,6 +17228,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="fze">' + fullName + '</td>';
                         html += '<td class="fze">' + (stu.old_centre || '-') + '</td>';
                         html += '<td class="fze">' + (stu.old_course || '-') + '</td>';
+                        html += '<td class="fze text-center">' + (stu.course_year || '-') + '</td>';
+                        html += '<td class="fze text-center">' + (stu.course_month || '-') + '</td>';
                         html += '<td>';
                         html += '<div class="d-flex flex-column align-items-center gap-1" style="min-width:240px;">';
                         stu.semesters.forEach(function(sem) {
@@ -17231,7 +17254,7 @@ function dsFormatDisplay(dateStr) {
                 }
             },
             error: function() {
-                $('#stu226-marksheet-pending-tbody').html('<tr><td colspan="6" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load 22-26 marksheets.</td></tr>');
+                $('#stu226-marksheet-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load 22-26 marksheets.</td></tr>');
                 $('#stu226-marksheet-pending-empty').hide();
             }
         });

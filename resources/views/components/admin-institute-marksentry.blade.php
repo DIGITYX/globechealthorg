@@ -8,6 +8,8 @@
                         <th scope="col" class="text-capitalize fze main-font text-center">enrollment no</th>
                         <th scope="col" class="text-capitalize fze main-font text-center">name</th>
                         <th scope="col" class="text-capitalize fze main-font text-center">course</th>
+                        <th scope="col" class="text-capitalize fze main-font text-center">year</th>
+                        <th scope="col" class="text-capitalize fze main-font text-center">month</th>
                         <th scope="col" class="text-capitalize fze main-font text-center">institute</th>
                         <th scope="col" class="text-capitalize fze main-font text-center">semester statuses</th>
                         <th scope="col" class="text-capitalize fze main-font text-center">action</th>
@@ -24,6 +26,8 @@
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_enrollment_no }}</td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}@if($student->is_online ?? false) <span class="badge bg-info" style="font-size:0.6em;">online</span>@endif</td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course }}</td>
+                        <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_year ?: '-' }}</td>
+                        <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_month ?: '-' }}</td>
                         <td class="text-capitalize fze main-font text-center">{{ $student->institute_name }}</td>
                         <td class="text-capitalize fze main-font text-center">
                             @if($semStatuses->isNotEmpty())
@@ -61,7 +65,7 @@
                     @endif
                     @empty
                     <tr>
-                        <td colspan="7" class="text-center text-muted fze py-4">No approved students found.</td>
+                        <td colspan="9" class="text-center text-muted fze py-4">No approved students found.</td>
                     </tr>
                     @endforelse
                 </tbody>

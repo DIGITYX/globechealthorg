@@ -373,11 +373,11 @@
 
 
 
-                            <div class="row mb-4">
+                            <div class="row mb-4 g-4">
 
 
 
-                                <div class="col-md-6">
+                                <div class="col-md-4">
 
 
 
@@ -413,6 +413,138 @@
 
 
 
+                                <div class="col-md-4">
+
+
+
+                                    <div class="card border-0 shadow">
+
+
+
+                                        <div class="card-body py-4">
+
+
+
+                                            <div class="text-center">
+
+
+
+                                                <i class="bi bi-people" style="font-size:2rem; color:#0d6efd;"></i>
+
+
+
+                                                <h6 class="fze main-font text-capitalize text-muted mt-2">total students</h6>
+
+
+
+                                                <h4 class="fw-bold main-font mb-0 text-primary">
+
+
+
+                                                    {{ $instituteStudents->where('status', 'approved')->count() + $newoldStudents->where('status', 'approved')->count() + $student226Students->where('status', 'approved')->count() }}
+
+
+
+                                                </h4>
+
+
+
+                                                <small class="d-block text-muted fze" style="font-size:0.75rem;">
+
+
+
+                                                    <span class="badge bg-primary me-1">New: {{ $instituteStudents->where('status', 'approved')->count() }}</span>
+
+
+
+                                                    <span class="badge bg-success me-1">Old: {{ $newoldStudents->where('status', 'approved')->count() }}</span>
+
+
+
+                                                    <span class="badge bg-warning me-1">22-26: {{ $student226Students->where('status', 'approved')->count() }}</span>
+
+
+
+                                                </small>
+
+
+
+                                            </div>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div class="col-md-4">
+
+
+
+                                    <div class="card border-0 shadow">
+
+
+
+                                        <div class="card-body py-4">
+
+
+
+                                            <div class="text-center">
+
+
+
+                                                <i class="bi bi-currency-rupee" style="font-size:2rem; color:#198754;"></i>
+
+
+
+                                                <h6 class="fze main-font text-capitalize text-muted mt-2">amount due</h6>
+
+
+
+                                                <h4 class="fw-bold main-font mb-0 text-danger" id="dashboard-amount-due">
+
+
+
+                                                    ₹0
+
+
+
+                                                </h4>                                                <small class="d-block text-muted fze" style="font-size:0.75rem;">
+
+                                                    Pending admission fees (cleared on approval)
+
+                                                </small>
+
+
+
+                                            </div>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                            </div>                            <div class="row mb-4 g-4">
+
+
+
                                 <div class="col-md-6">
 
 
@@ -425,43 +557,119 @@
 
 
 
-                                            <div class="d-flex justify-content-around">
+                                            <div class="text-center">
 
 
 
-                                                <div class="text-center">
+                                                <i class="bi bi-hourglass-split" style="font-size:2rem; color:#fd7e14; cursor:pointer;" onclick="document.getElementById('v-pills-student-applications-tab').click();"></i>
 
 
 
-                                                    <h6 class="fze main-font text-capitalize text-muted">students</h6>
+                                                <h6 class="fze main-font text-capitalize text-muted mt-2">pending students</h6>
 
 
 
-                                                    <h4 class="fw-bold main-font mb-0 text-primary">{{ $instituteStudents->count() }}</h4>
+                                                <h4 class="fw-bold main-font mb-0" style="color:#fd7e14;">
 
 
 
-                                                </div>
+                                                    {{ $instituteStudents->where('status', 'pending')->count() + $newoldStudents->where('status', 'pending')->count() + $student226Students->where('status', 'pending')->count() }}
 
 
 
-                                                <div class="vr"></div>
+                                                </h4>
 
 
 
-                                                <div class="text-center">
+                                                <small class="d-block text-muted fze" style="font-size:0.75rem;">
 
 
 
-                                                    <h6 class="fze main-font text-capitalize text-muted">old students</h6>
+                                                    <span class="badge bg-primary me-1">New: {{ $instituteStudents->where('status', 'pending')->count() }}</span>
 
 
 
-                                                    <h4 class="fw-bold main-font mb-0 text-success">{{ count($oldstudents) }}</h4>
+                                                    <span class="badge bg-success me-1">Old: {{ $newoldStudents->where('status', 'pending')->count() }}</span>
 
 
 
-                                                </div>
+                                                    <span class="badge bg-warning me-1">22-26: {{ $student226Students->where('status', 'pending')->count() }}</span>
+
+
+
+                                                </small>
+
+
+
+                                            </div>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div class="col-md-6">
+
+
+
+                                    <div class="card border-0 shadow">
+
+
+
+                                        <div class="card-body py-4">
+
+
+
+                                            <div class="text-center">
+
+
+
+                                                <i class="bi bi-x-circle" style="font-size:2rem; color:#dc3545; cursor:pointer;" onclick="document.getElementById('v-pills-student-applications-tab').click();"></i>
+
+
+
+                                                <h6 class="fze main-font text-capitalize text-muted mt-2">rejected students</h6>
+
+
+
+                                                <h4 class="fw-bold main-font mb-0 text-danger">
+
+
+
+                                                    {{ $instituteStudents->where('status', 'rejected')->count() + $newoldStudents->where('status', 'rejected')->count() + $student226Students->where('status', 'rejected')->count() }}
+
+
+
+                                                </h4>
+
+
+
+                                                <small class="d-block text-muted fze" style="font-size:0.75rem;">
+
+
+
+                                                    <span class="badge bg-primary me-1">New: {{ $instituteStudents->where('status', 'rejected')->count() }}</span>
+
+
+
+                                                    <span class="badge bg-success me-1">Old: {{ $newoldStudents->where('status', 'rejected')->count() }}</span>
+
+
+
+                                                    <span class="badge bg-warning me-1">22-26: {{ $student226Students->where('status', 'rejected')->count() }}</span>
+
+
+
+                                                </small>
 
 
 
@@ -489,7 +697,15 @@
 
 
 
+
+
+
+
                                 <div class="card-body">
+
+
+
+
 
 
 
@@ -1280,7 +1496,7 @@
 
 
 
-                                                                <small class="text-muted fze main-font">Allowed: JPG, PNG | Max: 300KB</small>
+                                                                <small class="text-muted fze main-font">Allowed: JPG, PNG | Max: 100KB</small>
 
 
 
@@ -1308,7 +1524,7 @@
 
 
 
-                                                                <small class="text-muted fze main-font">Allowed: PDF</small>
+                                                                <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
 
 
 
@@ -1336,7 +1552,7 @@
 
 
 
-                                                                <small class="text-muted fze main-font">Allowed: JPG, PNG | Max: 300KB</small>
+                                                                <small class="text-muted fze main-font">Allowed: JPG, PNG | Max: 50KB</small>
 
 
 
@@ -1600,6 +1816,34 @@
 
 
 
+                                                            {{-- Minimum criteria banner (same as online admission): shown once
+
+
+
+                                                                 the course is known from the personal step --}}
+
+
+
+                                                            <div class="alert alert-info fze small mb-3" id="inst-min-criteria-banner" style="display:none;">
+
+
+
+                                                                <strong>Selected Course:</strong> <span id="inst-min-criteria-course">—</span><br>
+
+
+
+                                                                <strong>Required Minimum Qualification:</strong> <span id="inst-min-criteria-eligibility">N/A</span><br>
+
+
+
+                                                                <small class="fze text-muted">Your last qualification must meet or exceed this requirement to continue.</small>
+
+
+
+                                                            </div>
+
+
+
                                                             <div class="row mb-3">
 
 
@@ -1765,7 +2009,11 @@
 
 
 
-                                                                                    <input accept=".pdf,.jpg,.jpeg,.png" type="file" class="form-control shadow-none" id="applicant-class-tensupporteddocument" name="applicant-class-tensupporteddocument">
+                                                                                    <input accept=".pdf" type="file" class="form-control shadow-none" id="applicant-class-tensupporteddocument" name="applicant-class-tensupporteddocument">
+
+
+
+                                                                                    <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
 
 
 
@@ -1889,7 +2137,11 @@
 
 
 
-                                                                                    <input accept=".pdf,.jpg,.jpeg,.png" type="file" class="form-control shadow-none" id="applicant-class-twsupporteddocument" name="applicant-class-twsupporteddocument">
+                                                                                    <input accept=".pdf" type="file" class="form-control shadow-none" id="applicant-class-twsupporteddocument" name="applicant-class-twsupporteddocument">
+
+
+
+                                                                                    <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
 
 
 
@@ -2311,7 +2563,15 @@
 
 
 
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
+
+
+
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+
+
+
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Year</th>
 
 
 
@@ -2331,7 +2591,7 @@
 
 
 
-                                            <tbody id="inst-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                            <tbody id="inst-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
 
 
 
@@ -2556,6 +2816,10 @@
 
 
 
+                                                    <th class="fze text-capitalize">Year</th>
+
+
+
                                                     <th class="fze text-capitalize">Batch</th>
 
 
@@ -2572,7 +2836,7 @@
 
 
 
-                                            <tbody id="inst-approved-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                            <tbody id="inst-approved-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
 
 
 
@@ -2776,8 +3040,8 @@
 
 
 
+                    <th class="fze text-capitalize">#</th>
                     <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
-                                                    <th class="fze text-capitalize">#</th>
 
 
 
@@ -2805,6 +3069,10 @@
 
 
 
+                                                    <th class="fze text-capitalize text-center">Action</th>
+
+
+
                                                 </tr>
 
 
@@ -2813,7 +3081,7 @@
 
 
 
-                                            <tbody id="inst-rejected-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                            <tbody id="inst-rejected-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
 
 
 
@@ -3015,12 +3283,14 @@
                                                     <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Year</th>
                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Batch</th>
                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                 </tr>
                                             </thead>
-                                            <tbody id="inst-old-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                            <tbody id="inst-old-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
                                         </table>
                                     </div>
                                 </div>
@@ -3037,11 +3307,12 @@
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Year</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Month</th>
                                                     <th class="fze text-capitalize text-center" style="width:10%;">Action</th>
                                                 </tr>
                                             </thead>
-                                            <tbody id="inst-old-approved-tbody"><tr><td colspan="10" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                            <tbody id="inst-old-approved-tbody"><tr><td colspan="11" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
                                         </table>
                                     </div>
                                 </div>
@@ -3076,11 +3347,13 @@
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Year</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Batch</th>
                                                     <th class="fze text-capitalize" style="color:#7a0202;">Reason</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                 </tr>
                                             </thead>
-                                            <tbody id="inst-old-rejected-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                            <tbody id="inst-old-rejected-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
                                         </table>
                                     </div>
                                 </div>
@@ -3850,6 +4123,187 @@
 
 
 
+                                {{-- Admin payment details — same data as the online admission
+                                     payment form, split section-wise: UPI QR + bank transfer --}}
+
+                                {{-- SECTION 1 + 2: UPI QR + Bank Transfer side by side --}}
+
+                                <div class="row g-4 mb-4">
+
+                                    <div class="col-md-6">
+
+                                        <div class="card border-0 shadow h-100">
+
+                                            <div class="card-header" style="background-color:#ffcbc8;">
+
+                                                <h6 class="main-font fw-bold mb-0 fze"><i class="bi bi-qr-code me-2"></i>Scan QR Code to Pay (UPI)</h6>
+
+                                            </div>
+
+                                            <div class="card-body text-center">
+
+                                                @if($bankDetails && $bankDetails->qr_image)
+
+                                                    <img src="{{ asset('storage/' . $bankDetails->qr_image) }}" alt="QR Code" style="max-height:250px; border:2px solid #ddd; padding:10px; border-radius:12px; cursor:zoom-in;" data-bs-toggle="modal" data-bs-target="#instituteUpiQrModal">
+
+                                                    <p class="fze main-font text-muted mt-2 mb-0"><i class="bi bi-phone me-1"></i>Scan with any UPI app to pay</p>
+
+                                                @else
+
+                                                    <div class="alert alert-warning fze mb-0">
+
+                                                        <i class="bi bi-exclamation-triangle me-2"></i>QR code not available. Please use NEFT/RTGS option.
+
+                                                    </div>
+
+                                                @endif
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <div class="card border-0 shadow h-100">
+
+                                            <div class="card-header" style="background-color:#ffcbc8;">
+
+                                                <h6 class="main-font fw-bold mb-0 fze"><i class="bi bi-bank me-2"></i>Bank Transfer Details (NEFT / RTGS)</h6>
+
+                                            </div>
+
+
+
+                                    <div class="card-body">
+
+
+
+                                        @if($bankDetails)
+
+
+
+                                            <div class="row g-3">
+
+
+
+                                                <div class="col-md-4">
+
+
+
+                                                    <label class="form-label fze main-font font-500 text-muted">Bank Name</label>
+
+
+
+                                                    <p class="fze main-font fw-bold mb-0">{{ $bankDetails->bank_name ?? 'N/A' }}</p>
+
+
+
+                                                </div>
+
+
+
+                                                <div class="col-md-4">
+
+
+
+                                                    <label class="form-label fze main-font font-500 text-muted">Branch Name</label>
+
+
+
+                                                    <p class="fze main-font fw-bold mb-0">{{ $bankDetails->branch_name ?? 'N/A' }}</p>
+
+
+
+                                                </div>
+
+
+
+                                                <div class="col-md-4">
+
+
+
+                                                    <label class="form-label fze main-font font-500 text-muted">Account Holder</label>
+
+
+
+                                                    <p class="fze main-font fw-bold mb-0">{{ $bankDetails->holder_name ?? 'N/A' }}</p>
+
+
+
+                                                </div>
+
+
+
+                                                <div class="col-md-4">
+
+
+
+                                                    <label class="form-label fze main-font font-500 text-muted">Account Number</label>
+
+
+
+                                                    <p class="fze main-font fw-bold mb-0">{{ $bankDetails->account_number ?? 'N/A' }}</p>
+
+
+
+                                                </div>
+
+
+
+                                                <div class="col-md-4">
+
+
+
+                                                    <label class="form-label fze main-font font-500 text-muted">IFSC Code</label>
+
+
+
+                                                    <p class="fze main-font fw-bold mb-0">{{ $bankDetails->ifsc_code ?? 'N/A' }}</p>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        @else
+
+
+
+                                            <div class="alert alert-warning fze mb-0">
+
+
+
+                                                <i class="bi bi-exclamation-triangle me-2"></i>Bank details not available. Please use QR Code option.
+
+
+
+                                            </div>
+
+
+
+                                        @endif
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                </div>
+
+
+
                                 <div class="card border-0 shadow mb-4">
 
 
@@ -3927,6 +4381,10 @@
 
 
 
+
+
+
+                    </div>
 
 
 
@@ -4190,21 +4648,9 @@
 
 
                         </div>
-
-
-
                     </div>
 
-
-
-
-
-
-
-                    {{-- ═══ CENTER FEE TAB PANE ═══ --}}
-
-
-
+                                            {{-- ═══ CENTER FEE TAB PANE ═══ --}}
                     <div class="tab-pane fade" id="v-pills-center-fee-view" role="tabpanel" aria-labelledby="v-pills-center-fee-tab" tabindex="0">
 
 
@@ -4237,17 +4683,22 @@
                                                     @endforeach
                                                 </select>
                                             </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label fze main-font text-capitalize">search</label>
+                                                <input type="text" class="form-control shadow-none fze main-font" id="inst-cf-search-new" placeholder="Search by course / duration...">
+                                            </div>
                                         </div>
                                         <div class="table-responsive">
                                             <table class="table table-bordered table-striped table-hover mb-0">
                                                 <thead style="background-color:#ffcbc8;">
                                                     <tr>
                                                         <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Current Session (₹)</th>
                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Session (₹)</th>
                                                     </tr>
                                                 </thead>
-                                                <tbody id="inst-cf-new-tbody"><tr><td colspan="3" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
+                                                <tbody id="inst-cf-new-tbody"><tr><td colspan="4" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
                                             </table>
                                             <nav class="mt-2 d-flex justify-content-center" id="inst-cf-new-pagination" aria-label="New student fee table pagination"></nav>
                                         </div>
@@ -4265,16 +4716,21 @@
                                                     @endforelse
                                                 </select>
                                             </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label fze main-font text-capitalize">search</label>
+                                                <input type="text" class="form-control shadow-none fze main-font" id="inst-cf-search-old" placeholder="Search by course / duration...">
+                                            </div>
                                         </div>
                                         <div class="table-responsive">
                                             <table class="table table-bordered table-striped table-hover mb-0">
                                                 <thead style="background-color:#d1e7dd;">
                                                     <tr>
                                                         <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Fee (₹)</th>
                                                     </tr>
                                                 </thead>
-                                                <tbody id="inst-cf-old-tbody"><tr><td colspan="2" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
+                                                <tbody id="inst-cf-old-tbody"><tr><td colspan="3" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
                                             </table>
                                             <nav class="mt-2 d-flex justify-content-center" id="inst-cf-old-pagination" aria-label="Old student fee table pagination"></nav>
                                         </div>
@@ -4292,17 +4748,22 @@
                                                     @endforelse
                                                 </select>
                                             </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label fze main-font text-capitalize">search</label>
+                                                <input type="text" class="form-control shadow-none fze main-font" id="inst-cf-search-s226" placeholder="Search by course / duration...">
+                                            </div>
                                         </div>
                                         <div class="table-responsive">
                                             <table class="table table-bordered table-striped table-hover mb-0">
                                                 <thead style="background-color:#fff3cd;">
                                                     <tr>
                                                         <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                        <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Current Session (₹)</th>
                                                         <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Session (₹)</th>
                                                     </tr>
                                                 </thead>
-                                                <tbody id="inst-cf-s226-tbody"><tr><td colspan="3" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
+                                                <tbody id="inst-cf-s226-tbody"><tr><td colspan="4" class="text-center fze text-muted py-3">Select a department to view fees</td></tr></tbody>
                                             </table>
                                             <nav class="mt-2 d-flex justify-content-center" id="inst-cf-s226-pagination" aria-label="Student 22-26 fee table pagination"></nav>
                                         </div>
@@ -6188,6 +6649,38 @@
 
 
 
+    {{-- QR Code Enlarge Modal --}}
+
+    <div class="modal fade" id="instituteUpiQrModal" tabindex="-1" aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header" style="background-color:#ffcbc8;">
+
+                    <h5 class="modal-title main-font fw-bold fze"><i class="bi bi-qr-code me-2"></i>Scan QR Code to Pay (UPI)</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                </div>
+
+                <div class="modal-body text-center p-4">
+
+                    <img src="{{ asset('storage/' . $bankDetails->qr_image) }}" alt="QR Code" style="max-width:100%; max-height:900px; border:2px solid #ddd; padding:15px; border-radius:12px;">
+
+                    <p class="fze main-font text-muted mt-3 mb-0"><i class="bi bi-phone me-1"></i>Scan with any UPI app to pay</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
     <div class="modal fade" id="requestTopupModal" tabindex="-1">
 
 
@@ -6348,7 +6841,7 @@
 
 
 
-                            <small class="fze main-font text-muted">jpg, jpeg, png, pdf — max 2MB</small>
+                            <small class="fze main-font text-muted">jpg, jpeg, png, pdf — max 200KB</small>
 
 
 

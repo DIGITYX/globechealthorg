@@ -22,6 +22,12 @@
                 <i class="bi bi-eye me-1"></i> Show to Institutes
             </label>
         </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input shadow-none" id="academic-department-full-payment" name="academic-department-full-payment" value="1">
+            <label class="form-check-label main-font fze text-capitalize" for="academic-department-full-payment">
+                <i class="bi bi-cash-coin me-1"></i> Full Payment Only <small class="text-muted fze">(online admission: pay full course fee upfront, no post-approval payment)</small>
+            </label>
+        </div>
         <button type="submit" class="btn btn-success px-4 py-2 shadow-none border-0">Submit</button>
     </form>
     <div class="card border-0 bg-light shadow-sm mt-2">

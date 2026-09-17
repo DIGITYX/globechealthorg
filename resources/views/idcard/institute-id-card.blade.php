@@ -575,25 +575,31 @@
 
 
 @php
-// ===== Director signature base64 (same path as student id card) =====
+// ===== Director signature base64 (from Add Sign modal) =====
+// Try both the app storage path and the public/storage copy (the two can
+// drift apart on this server, and some signs only exist in one of them).
 $directorSigBase64 = null;
 if (!empty($director_signature)) {
-    $sigPath = storage_path('app/public/' . $director_signature);
-    if (file_exists($sigPath)) {
-        $ext = strtolower(pathinfo($sigPath, PATHINFO_EXTENSION));
-        $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
-        $directorSigBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($sigPath));
+    foreach ([storage_path('app/public/' . $director_signature), public_path('storage/' . $director_signature)] as $sigPath) {
+        if (is_file($sigPath)) {
+            $ext = strtolower(pathinfo($sigPath, PATHINFO_EXTENSION));
+            $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
+            $directorSigBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($sigPath));
+            break;
+        }
     }
 }
 
-// ===== Stamp base64 (same path as student id card) =====
+// ===== Stamp base64 (same dual-path lookup) =====
 $stampBase64 = null;
 if (!empty($official_stamp)) {
-    $stampPath = storage_path('app/public/' . $official_stamp);
-    if (file_exists($stampPath)) {
-        $ext = strtolower(pathinfo($stampPath, PATHINFO_EXTENSION));
-        $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
-        $stampBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($stampPath));
+    foreach ([storage_path('app/public/' . $official_stamp), public_path('storage/' . $official_stamp)] as $stampPath) {
+        if (is_file($stampPath)) {
+            $ext = strtolower(pathinfo($stampPath, PATHINFO_EXTENSION));
+            $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : ($ext === 'png' ? 'png' : 'jpeg');
+            $stampBase64 = 'data:image/' . $mime . ';base64,' . base64_encode(file_get_contents($stampPath));
+            break;
+        }
     }
 }
 

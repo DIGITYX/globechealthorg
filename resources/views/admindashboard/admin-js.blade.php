@@ -35,6 +35,48 @@
         toast.show();
     }
 
+    // Date helpers — top-level scope so ALL blocks (inside and outside
+    // $(document).ready) can use them: session, old session, 22-26 session.
+    function convertDateToIso(dateStr) {
+        if (!dateStr) return '';
+        const m = dateStr.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        if (!m) return dateStr;
+        return `${m[3]}-${m[2]}-${m[1]}`;
+    }
+
+    function formatDateForDisplay(isoDate) {
+        if (!isoDate) return '';
+        const m = isoDate.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return isoDate;
+        return `${m[3]}/${m[2]}/${m[1]}`;
+    }
+
+    // Expand abbreviated years in a session: "2024-25" → "2024", "2025"
+    // (also handles the full "2024-2025" format). The century is taken from
+    // the first full 4-digit year in the session. Top-level scope so ALL
+    // blocks (inside and outside $(document).ready) can use it — the seat
+    // occupied year dropdown + batch-month loading depend on it.
+    function instExpandSessionYear(p, baseYear) {
+        p = String(p || '').trim();
+        if (/^\d{2}$/.test(p)) {
+            var century = (/^\d{4}$/.test(String(baseYear || ''))) ? String(baseYear).slice(0, 2) : '20';
+            return century + p;
+        }
+        return p;
+    }
+
+    // Prefill the AHA Edge update modal from its stored record. Top-level scope
+    // so the (outer-scope) update-aha-edge-tr click handler can call it.
+    function prefillAhaEdgeModal() {
+        const item = $('#update-aha-edge-modal').data('item');
+        if (!item) return;
+        $('#update-aha-edge-title').val(item.title || '');
+        $('#update-aha-edge-short-desc').val(item.short_desc || '');
+        if (window.updateAhaEdgeQuill) {
+            window.updateAhaEdgeQuill.root.innerHTML = item.content || '';
+        }
+    }
+
     // Check seat availability before admission
     function checkSeatBeforeAdmission(courseSelector, sessionSelector, monthSelector) {
         $(courseSelector).on('change', function() {
@@ -97,26 +139,25 @@
                 }
             });
 
-        var courseDescriptionQuill;
-
-        $('#update-course-modal').on('shown.bs.modal', function() {
-            if (!courseDescriptionQuill) {
-                courseDescriptionQuill = new Quill('#update-course-description-editor', {
-                    theme: 'snow',
-                    placeholder: 'Enter course description...',
-                    modules: {
-                        toolbar: [
-                            [{ 'header': [1, 2, 3, false] }],
-                            ['bold', 'italic', 'underline', 'strike'],
-                            [{ 'color': [] }, { 'background': [] }],
-                            [{ 'align': [] }],
-                            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-                            [{ 'indent': '-1'}, { 'indent': '+1' }],
-                            ['link', 'image'],
-                            ['clean']
-                        ]
-                    }
-                });
+        // Update-modal description editor: initialized eagerly at page load (the
+        // modal markup renders before this script). Initializing lazily on
+        // 'shown.bs.modal' raced with the course-fetch callback — when the fetch
+        // resolved before the modal finished animating, courseDescriptionQuill was
+        // still undefined, throwing an error and leaving the form half-populated.
+        var courseDescriptionQuill = new Quill('#update-course-description-editor', {
+            theme: 'snow',
+            placeholder: 'Enter course description...',
+            modules: {
+                toolbar: [
+                    [{ 'header': [1, 2, 3, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    [{ 'color': [] }, { 'background': [] }],
+                    [{ 'align': [] }],
+                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                    [{ 'indent': '-1'}, { 'indent': '+1' }],
+                    ['link', 'image'],
+                    ['clean']
+                ]
             }
         });
 
@@ -218,17 +259,7 @@
 
         window.updateAhaEdgeQuill;
 
-        // Prefills every field of the AHA Edge update modal from the item
-        // record stored on the modal element by the edit button handler.
-        function prefillAhaEdgeModal() {
-            const item = $('#update-aha-edge-modal').data('item');
-            if (!item) return;
-            $('#update-aha-edge-title').val(item.title || '');
-            $('#update-aha-edge-short-desc').val(item.short_desc || '');
-            if (window.updateAhaEdgeQuill) {
-                window.updateAhaEdgeQuill.root.innerHTML = item.content || '';
-            }
-        }
+        // (prefillAhaEdgeModal now lives at top-level scope; see file top.)
 
         $('#update-aha-edge-modal').on('shown.bs.modal', function() {
             if (!window.updateAhaEdgeQuill) {
@@ -1768,6 +1799,7 @@
                             `);
                         fetchCoursesContent();
                         $('#courses-content-view-data-form')[0].reset();
+                        createCourseQuill.setText(''); // Quill is a div — form.reset() never clears it
                     }
 
                 },
@@ -1811,11 +1843,11 @@
                 return;
 
             }
-            if (Videosimg.size > 307200) {
+            if (Videosimg.size > 512000) {
                 $(this).find('.youtube-videos-content-view-data-form-result').html(`
 
                         <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
-                            <i class="bi bi-dash-circle me-3"></i><strong>Video image file size should be less than 300KB!</strong>
+                            <i class="bi bi-dash-circle me-3"></i><strong>Video image file size should be less than 500KB!</strong>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
 
@@ -2072,11 +2104,11 @@
                 return;
 
             }
-            if (Blogimg.size > 256000) {
+            if (Blogimg.size > 512000) {
                 $(this).find('.blogs-content-view-data-form-result').html(`
 
                         <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
-                            <i class="bi bi-dash-circle me-3"></i><strong>Blog image file size should be less than 250KB!</strong>
+                            <i class="bi bi-dash-circle me-3"></i><strong>Blog image file size should be less than 500KB!</strong>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
 
@@ -2945,13 +2977,31 @@
         $(document).on('click', '.update-course-tr', function() {
             const courseId = $(this).data('id');
             $('#update-course-modal').data('id', courseId);
+            // Clear any previous course's data first so stale values never linger
+            // (e.g. if the fetch fails, the form shows empty — never another course's data)
+            $('#update-course-modal-form')[0].reset();
+            $('#update-course-modal-form').find('.update-course-modal-result').html('');
+            courseDescriptionQuill.setText('');
             $.get('{{ route("fetch-course-content") }}', function(response) {
-                const course = response.find(c => c.id == courseId);
-                if (course) {
-                    $('#update-course-modal-firstinput').val(course.about_course || '');
-                    courseDescriptionQuill.root.innerHTML = course.course_description || '';
-                    $('#update-course-modal-thirdinput').val(course.course_img_tags || '');
-                }
+                const list = Array.isArray(response) ? response : (response && response.data) || [];
+                const course = list.find(c => c.id == courseId);
+                if (!course) return; // cleared form remains; no stale data
+                $('#update-course-modal-firstinput').val(course.about_course || '');
+                // Decode escaped entities (e.g. &lt;p&gt;) so the editor shows real HTML
+                const decodeHtmlEntities = (text) => {
+                    const el = document.createElement('textarea');
+                    el.innerHTML = text || '';
+                    return el.value;
+                };
+                courseDescriptionQuill.root.innerHTML = decodeHtmlEntities(course.course_description) || '';
+                $('#update-course-modal-thirdinput').val(course.course_img_tags || '');
+            }).fail(function() {
+                $('#update-course-modal-form').find('.update-course-modal-result').html(`
+                    <div class="alert alert-danger alert-dismissible fade show text-center fze" role="alert">
+                        <strong><i class="bi bi-exclamation-triangle me-2"></i>Failed to load course data. Please close and try again.</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
             });
         });
 
@@ -3026,6 +3076,7 @@
                             `);
                         fetchCoursesContent();
                         $('#update-course-modal-form')[0].reset();
+                        courseDescriptionQuill.setText('');
                         setTimeout(() => { $('#update-course-modal .btn-close').click(); }, 2000);
                     } else {
                         $resultBox.html(`
@@ -4160,7 +4211,7 @@
                 _t: Date.now() // busts browser cache so approved rows vanish without a page reload
             }, function(data) {
                 if (!data.length) { 
-                    $('#admin-inst-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); 
+                    $('#admin-inst-pending-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); 
                     return; 
                 }
                 let html = '';
@@ -4172,6 +4223,7 @@
                     html += '<td class="fze text-capitalize">' + s.institute_name + '</td>';
                     html += '<td class="fze text-capitalize">' + s.applicant_course + '</td>';
                     html += '<td class="fze">' + (s.applicant_course_session || '-') + '</td>';
+                    html += '<td class="fze">' + (s.applicant_course_year || '-') + '</td>';
                     html += '<td class="fze">' + (s.applicant_course_month || '-') + '</td>';
                     html += '<td class="text-center">';
                     html += '<button class="btn btn-sm btn-info fze me-1 view-inst-pending-btn" data-application="' + s.application_no + '" data-enrollment="' + (s.applicant_enrollment_no || '') + '" data-name="' + s.applicant_first_name + ' ' + s.applicant_last_name + '" data-father="' + (s.applicant_father_name || '') + '" data-mother="' + (s.applicant_mother_name || '') + '" data-dob="' + (s.applicant_dob || '') + '" data-gender="' + (s.applicant_gender || '') + '" data-religion="' + (s.applicant_religion || '') + '" data-caste="' + (s.applicant_caste || '') + '" data-blood="' + (s.applicant_blood_grp || '') + '" data-physical="' + (s.applicant_physicallychallenged || '') + '" data-mobile="' + (s.applicant_mobile_no || '') + '" data-email="' + (s.applicant_email_id || '') + '" data-aadhaar-no="' + (s.applicant_aadhaar_no || '') + '" data-address="' + (s.applicant_district || '') + ', ' + (s.applicant_city || '') + ', ' + (s.applicant_state || '') + ' - ' + (s.applicant_zip || '') + '" data-institute="' + s.institute_name + '" data-course="' + s.applicant_course + '" data-session="' + (s.applicant_course_session || '') + '" data-batch="' + (s.applicant_course_month || '') + '" data-year="' + (s.applicant_course_year || '') + '" data-profile="' + (s.applicant_profile || '') + '" data-aadhaar="' + (s.applicant_aadhaar || '') + '" data-signature="' + (s.applicant_signature || '') + '" title="View Details"><i class="bi bi-eye"></i></button>';
@@ -4182,7 +4234,7 @@
                 });
                 $('#admin-inst-pending-tbody').html(html);
             }).fail(function() { 
-                $('#admin-inst-pending-tbody').html('<tr><td colspan="8" class="text-center text-danger fze">Failed to load.</td></tr>'); 
+                $('#admin-inst-pending-tbody').html('<tr><td colspan="9" class="text-center text-danger fze">Failed to load.</td></tr>'); 
             });
         };
 
@@ -4203,7 +4255,7 @@
                 month: month,
                 _t: Date.now() // busts browser cache
             }, function(data) {
-                if (!data.length) { $('#admin-inst-approved-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No approved applications.</td></tr>'); return; }
+                if (!data.length) { $('#admin-inst-approved-tbody').html('<tr><td colspan="10" class="text-center fze text-muted py-3">No approved applications.</td></tr>'); return; }
                 let html = '';
                 data.forEach(function(s, i) {
                     html += '<tr>';
@@ -4214,6 +4266,7 @@
                     html += '<td class="fze text-capitalize">' + s.institute_name + '</td>';
                     html += '<td class="fze text-capitalize">' + s.applicant_course + '</td>';
                     html += '<td class="fze">' + (s.applicant_course_session || '-') + '</td>';
+                    html += '<td class="fze">' + (s.applicant_course_year || '-') + '</td>';
                     html += '<td class="fze">' + (s.applicant_course_month || '-') + '</td>';
                     html += '<td class="text-center">';
                                         html += '<div class="d-flex gap-1 justify-content-center">';
@@ -4223,7 +4276,7 @@ html += '<button class="btn btn-sm btn-info fze view-inst-approved-btn" data-app
                     html += '</td></tr>';
                 });
                 $('#admin-inst-approved-tbody').html(html);
-            }).fail(function() { $('#admin-inst-approved-tbody').html('<tr><td colspan="9" class="text-center text-danger fze">Failed to load.</td></tr>'); });
+            }).fail(function() { $('#admin-inst-approved-tbody').html('<tr><td colspan="10" class="text-center text-danger fze">Failed to load.</td></tr>'); });
         };
 
         window.loadAdminInstRejected = function() {
@@ -4260,15 +4313,23 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $(document).find('table.old-application-student-table, table.old-admin-application-table').each(function() {
                 var $t = $(this);
                 if ($.fn.DataTable.isDataTable($t[0])) {
-                    // DataTables' destroy() restores the tbody to the rows it cached
-                    // when it was first initialised — which would wipe out the fresh
-                    // rows a reload (e.g. after Approve/Reject) just inserted via
-                    // .html(), making the approved row reappear until a full page
-                    // refresh. Capture the current (fresh) tbody, destroy, then put
-                    // the fresh rows back so the re-init reads the updated data.
-                    var $tbody = $t.children('tbody').first();
-                    var freshBody = $tbody.html();
-                    $t.DataTable().destroy();
+                    // Only rebuild a table that was JUST re-rendered (its tbody replaced
+                    // via .html()). If the first row currently in the DOM is still a node
+                    // that DataTables manages, this is an untouched, already-paginated
+                    // DataTable — leave it completely alone. Rebuilding it here would
+                    // capture only the visible page (~10 rows, the rest are detached by
+                    // DataTables) and permanently truncate the table to 10 rows until a
+                    // full page refresh — the bug that made Approve shrink the list.
+                    var dt = $t.DataTable();
+                    var managed = dt.rows().nodes().toArray();
+                    var firstDomRow = $t.children('tbody').first().children('tr')[0];
+                    var reRendered = !firstDomRow || managed.indexOf(firstDomRow) === -1;
+                    if (!reRendered) return;
+
+                    // Re-rendered: preserve the fresh rows across destroy() (which would
+                    // otherwise restore DataTables' stale cached rows), then re-init.
+                    var freshBody = $t.children('tbody').first().html();
+                    dt.destroy();
                     $t.children('tbody').first().html(freshBody);
                 }
                 if ($t.find('tbody tr').length && $t.find('tbody tr:first td').length > 1) {
@@ -4286,7 +4347,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             const institute = $('#old-inst-pending-filter').val();
             const search = $('#old-inst-pending-search').val();
             $.get('{{ route("admin-old-student-institute-apps") }}', { institute: institute, search: search, status: 'pending', _t: Date.now() }, function(data) { // _t busts browser cache so approved rows vanish without a page reload
-                if (!data.length) { $('#old-inst-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); paginateOldTables(); return; }
+                if (!data.length) { $('#old-inst-pending-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); paginateOldTables(); return; }
                 let html = '';
                 data.forEach(function(s, i) {
                     html += '<tr>';
@@ -4295,6 +4356,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     html += '<td class="fze text-capitalize">' + (s.old_name || '') + (s.legacy_clg_admission_id ? ' <span class="badge bg-dark text-white fze ms-1" title="Imported old student">Old</span>' : '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_centre || '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
+                    html += '<td class="fze">' + (s.old_months || '-') + '</td>';
+                    html += '<td class="fze">' + ((s.year || s.old_year) || '-') + '</td>';
                     html += '<td class="fze">' + (s.old_session || '-') + '</td>';
                     html += '<td class="text-center">';
                     html += '<button class="btn btn-sm btn-info fze me-1 old-inst-view-btn" data-id="' + s.id + '" data-application="' + (s.application_no || '') + '" data-name="' + (s.old_name || '') + '" data-institute="' + (s.old_centre || '') + '" data-course="' + (s.old_course || '') + '" data-session="' + (s.old_session || '') + '" data-enrollment="' + (s.enrollment_no || '') + '" title="View"><i class="bi bi-eye"></i></button>';
@@ -4304,7 +4367,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 });
                 $('#old-inst-pending-tbody').html(html);
                 paginateOldTables();
-            }).fail(function() { $('#old-inst-pending-tbody').html('<tr><td colspan="8" class="text-center text-danger fze">Failed to load.</td></tr>'); });
+            }).fail(function() { $('#old-inst-pending-tbody').html('<tr><td colspan="9" class="text-center text-danger fze">Failed to load.</td></tr>'); });
         };
 
         // Legacy image fallback: some imported photos live under old_student_new/
@@ -4327,7 +4390,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             const institute = $('#old-inst-approved-filter').val();
             const legacy = $('#old-inst-approved-legacy').val();
             $.get('{{ route("admin-old-student-institute-apps") }}', { institute: institute, status: 'approved', legacy: legacy, _t: Date.now() }, function(data) { // _t busts browser cache
-                if (!data.length) { $('#old-inst-approved-tbody').html('<tr><td colspan="10" class="text-center fze text-muted py-3">No approved applications.</td></tr>'); paginateOldTables(); return; }
+                if (!data.length) { $('#old-inst-approved-tbody').html('<tr><td colspan="11" class="text-center fze text-muted py-3">No approved applications.</td></tr>'); paginateOldTables(); return; }
                 let html = '';
                 data.forEach(function(s, i) {
                     // Photo: legacy-imported images live in old_student/ (or old_student_new/), new ones in studentdetails/
@@ -4350,6 +4413,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     html += '<td class="fze">' + (s.enrollment_no || '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
                     html += '<td class="fze text-center">' + (s.old_session || '-') + '</td>';
+                    html += '<td class="fze text-center">' + ((s.year || s.old_year) || '-') + '</td>';
                     html += '<td class="fze text-center">' + (s.old_months || '-') + '</td>';
                     html += '<td class="text-center">';
                     html += '<button class="btn btn-sm btn-info fze old-inst-view-btn" data-id="' + s.id + '" data-application="' + (s.application_no || '') + '" data-enrollment="' + (s.enrollment_no || '') + '" data-name="' + (s.old_name || '') + '" data-institute="' + (s.old_centre || '') + '" data-course="' + (s.old_course || '') + '" data-session="' + (s.old_session || '') + '" title="View"><i class="bi bi-eye"></i></button>';
@@ -4357,7 +4421,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 });
                 $('#old-inst-approved-tbody').html(html);
                 paginateOldTables();
-            }).fail(function() { $('#old-inst-approved-tbody').html('<tr><td colspan="10" class="text-center text-danger fze">Failed to load.</td></tr>'); });
+            }).fail(function() { $('#old-inst-approved-tbody').html('<tr><td colspan="11" class="text-center text-danger fze">Failed to load.</td></tr>'); });
         };
 
         window.loadOldInstRejected = function() {
@@ -4499,6 +4563,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             var dept = $('#s226-course-department').val();
             var course = $('#s226-course').val();
             var session = $('#s226-session').val();
+            var year = $('#s226-year').val();
             if (!dept || !course || !session) {
                 $('#s226-months').html('<option value="">Choose Months</option>');
                 return;
@@ -4506,7 +4571,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $.ajax({
                 url: "{{ route('admin-student-226-batch-months') }}",
                 method: 'GET',
-                data: { department: dept, course: course, session: session },
+                data: { department: dept, course: course, session: session, year: year },
                 success: function(response) {
                     if (response.status == 200 && response.month && response.month.length) {
                         $('#s226-months').html('<option value="">Choose Months</option>');
@@ -4521,7 +4586,9 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 }
             });
         }
-        $(document).on('change', '#s226-session, #s226-course', function() { loadAdmin226BatchMonths(); populateYearFromSessionSelect('#s226-session', '#s226-year'); });
+        $(document).on('change', '#s226-session', function() { loadAdmin226BatchMonths(); populateYearFromSessionSelect('#s226-session', '#s226-year'); });
+        $(document).on('change', '#s226-year', function() { loadAdmin226BatchMonths(); });
+        $(document).on('change', '#s226-course', function() { loadAdmin226BatchMonths(); });
 
         // ── Admission form submit (wallet cut from institute — approved or pending) ──
         $(document).on('submit', '#student-226-admission', function(e) {
@@ -4554,6 +4621,56 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     return;
                 }
             }
+
+            // Class 10th: if any field is filled, all are required
+            var $tenthSchool  = $('#s226-class-tenschoolorinstitution').val().trim();
+            var $tenthBoard   = $('#s226-class-tenboardorcouncil').val().trim();
+            var $tenthFull    = $('#s226-class-tenfullmarks').val().trim();
+            var $tenthMarks   = $('#s226-class-tenmarksobtained').val().trim();
+            var $tenthDoc     = $('#s226-class-tensupporteddocument')[0].files[0];
+            var $tenthFilled  = $tenthSchool || $tenthBoard || $tenthFull || $tenthMarks || $tenthDoc;
+            if ($tenthFilled) {
+                if (!$tenthSchool || !$tenthBoard || !$tenthFull || !$tenthMarks || !$tenthDoc) {
+                    form.find('.result-student-226-admission').html('<div class="alert alert-danger fze alert-dismissible fade show" role="alert"><strong>Class 10th details are incomplete.</strong> If you start filling 10th details, all fields are required.<button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    showLiveToast('danger', 'Error', 'Class 10th details are incomplete.');
+                    return;
+                }
+            } else {
+                form.find('.result-student-226-admission').html('<div class="alert alert-danger fze alert-dismissible fade show" role="alert"><strong>Class 10th details are required.</strong> Please fill all Class 10th fields (school, board, full marks, marks obtained, document).<button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                showLiveToast('danger', 'Error', 'Class 10th details are required.');
+                return;
+            }
+
+            // Class 12th: if any field is filled, all are required
+            var $twSchool   = $('#s226-class-twschoolinstitution').val().trim();
+            var $twBoard    = $('#s226-class-twboardorcouncil').val().trim();
+            var $twFull     = $('#s226-class-twfullmarks').val().trim();
+            var $twMarks    = $('#s226-class-twmarksobtained').val().trim();
+            var $twDoc      = $('#s226-class-twsupporteddocument')[0].files[0];
+            var $twFilled   = $twSchool || $twBoard || $twFull || $twMarks || $twDoc;
+            if ($twFilled) {
+                if (!$twSchool || !$twBoard || !$twFull || !$twMarks || !$twDoc) {
+                    form.find('.result-student-226-admission').html('<div class="alert alert-danger fze alert-dismissible fade show" role="alert"><strong>Class 12th details are incomplete.</strong> If you start filling 12th details, all fields are required.<button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    showLiveToast('danger', 'Error', 'Class 12th details are incomplete.');
+                    return;
+                }
+            }
+
+            // Graduation/Professional: if any field is filled, all are required
+            var $profInst   = $('#s226-class-professionalinstitution').val().trim();
+            var $profBoard  = $('#s226-class-professionalboard').val().trim();
+            var $profFull   = $('#s226-class-professionalfullmarks').val().trim();
+            var $profMarks  = $('#s226-class-professionalmarksobtained').val().trim();
+            var $profDoc    = $('#s226-class-professionalsupporteddocument')[0].files[0];
+            var $profFilled = $profInst || $profBoard || $profFull || $profMarks || $profDoc;
+            if ($profFilled) {
+                if (!$profInst || !$profBoard || !$profFull || !$profMarks || !$profDoc) {
+                    form.find('.result-student-226-admission').html('<div class="alert alert-danger fze alert-dismissible fade show" role="alert"><strong>Graduation/Professional details are incomplete.</strong> If you start filling these fields, all are required.<button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button></div>');
+                    showLiveToast('danger', 'Error', 'Graduation/Professional details are incomplete.');
+                    return;
+                }
+            }
+
             // DOB: minimum age 16 years
             var s226DobVal = $('#s226-dob').val();
             if (s226DobVal) {
@@ -4613,7 +4730,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             var institute = $('#s226-inst-pending-filter').val();
             var search = $('#s226-inst-pending-search').val();
             $.get('{{ route("admin-student-226-apps") }}', { institute: institute, search: search, status: 'pending', _t: Date.now() }, function(data) {
-                if (!data.length) { $('#s226-inst-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); paginateOldTables(); return; }
+                if (!data.length) { $('#s226-inst-pending-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No pending applications.</td></tr>'); paginateOldTables(); return; }
                 var html = '';
                 $.each(data, function(i, s) {
                     html += '<tr>';
@@ -4622,6 +4739,8 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     html += '<td class="fze text-capitalize">' + (s.old_name || '') + (s.legacy_clg_admission_id ? ' <span class="badge bg-dark text-white fze ms-1" title="Imported old student">Old</span>' : '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_centre || '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
+                    html += '<td class="fze">' + (s.old_months || '-') + '</td>';
+                    html += '<td class="fze">' + ((s.year || s.old_year) || '-') + '</td>';
                     html += '<td class="fze">' + (s.old_session || '-') + '</td>';
                     html += '<td class="text-center">';
                     html += '<button class="btn btn-sm btn-info fze me-1 s226-inst-view-btn" data-id="' + s.id + '" data-application="' + (s.application_no || '') + '" data-enrollment="' + (s.enrollment_no || '') + '" data-name="' + (s.old_name || '') + '" data-institute="' + (s.old_centre || '') + '" data-course="' + (s.old_course || '') + '" data-session="' + (s.old_session || '') + '" data-months="' + (s.old_months || '') + '" data-status="' + (s.status || 'pending') + '" title="View"><i class="bi bi-eye"></i></button>';
@@ -4631,7 +4750,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 });
                 $('#s226-inst-pending-tbody').html(html);
                 paginateOldTables();
-            }).fail(function() { $('#s226-inst-pending-tbody').html('<tr><td colspan="8" class="text-center text-danger fze">Failed to load.</td></tr>'); });
+            }).fail(function() { $('#s226-inst-pending-tbody').html('<tr><td colspan="9" class="text-center text-danger fze">Failed to load.</td></tr>'); });
         };
 
         // ── Admin lists: approved (with Old badge + Old Data filter) ──
@@ -4639,7 +4758,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             var institute = $('#s226-inst-approved-filter').val();
             var legacy = $('#s226-inst-approved-legacy').val();
             $.get('{{ route("admin-student-226-apps") }}', { institute: institute, status: 'approved', legacy: legacy, _t: Date.now() }, function(data) {
-                if (!data.length) { $('#s226-inst-approved-tbody').html('<tr><td colspan="10" class="text-center fze text-muted py-3">No approved applications.</td></tr>'); paginateOldTables(); return; }
+                if (!data.length) { $('#s226-inst-approved-tbody').html('<tr><td colspan="11" class="text-center fze text-muted py-3">No approved applications.</td></tr>'); paginateOldTables(); return; }
                 var html = '';
                 $.each(data, function(i, s) {
                     var photoHtml = '';
@@ -4659,6 +4778,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     html += '<td class="fze">' + (s.enrollment_no || '') + '</td>';
                     html += '<td class="fze text-capitalize">' + (s.old_course || '') + '</td>';
                     html += '<td class="fze text-center">' + (s.old_session || '-') + '</td>';
+                    html += '<td class="fze text-center">' + ((s.year || s.old_year) || '-') + '</td>';
                     html += '<td class="fze text-center">' + (s.old_months || '-') + '</td>';
                     html += '<td class="text-center">';
                     html += '<button class="btn btn-sm btn-info fze s226-inst-view-btn" data-id="' + s.id + '" data-application="' + (s.application_no || '') + '" data-enrollment="' + (s.enrollment_no || '') + '" data-name="' + (s.old_name || '') + '" data-institute="' + (s.old_centre || '') + '" data-course="' + (s.old_course || '') + '" data-session="' + (s.old_session || '') + '" data-months="' + (s.old_months || '') + '" data-status="' + (s.status || 'approved') + '" title="View"><i class="bi bi-eye"></i></button>';
@@ -4667,7 +4787,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 });
                 $('#s226-inst-approved-tbody').html(html);
                 paginateOldTables();
-            }).fail(function() { $('#s226-inst-approved-tbody').html('<tr><td colspan="10" class="text-center text-danger fze">Failed to load.</td></tr>'); });
+            }).fail(function() { $('#s226-inst-approved-tbody').html('<tr><td colspan="11" class="text-center text-danger fze">Failed to load.</td></tr>'); });
         };
 
         // ── Admin lists: rejected ──
@@ -4786,6 +4906,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#inst-s226-view-std-dept').text(s.old_course_department || '—');
                     $('#inst-s226-view-std-course').text(s.old_course || '—');
                     $('#inst-s226-view-std-session').text(s.old_session || '—');
+                    $('#inst-s226-view-std-year').text((s.year || s.old_year) || '—');
                     $('#inst-s226-view-std-month').text(s.old_months || '—');
                     $('#inst-s226-view-std-nationality').text(s.old_nationality || '—');
                     $('#inst-s226-view-std-aadhaar').text(s.old_aadhaar_no || '—');
@@ -5108,9 +5229,10 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#inst-old-view-std-mobile').text(s.old_mobile_number || '—');
                     $('#inst-old-view-std-email').text(s.old_email || '—');
                     $('#inst-old-view-std-app-no').text(s.application_no || '—');
-                    $('#inst-old-view-std-dept').text(s.old_course_department || '—');
-                    $('#inst-old-view-std-course').text(s.old_course || '—');
+                    $('#inst-old-view-std-dept').text(s.old_course_department || '—');                    $('#inst-old-view-std-course').text(s.old_course || '—');
                     $('#inst-old-view-std-session').text(s.old_session || '—');
+                    $('#inst-old-view-std-year').text((s.year || s.old_year) || '—');
+
                     $('#inst-old-view-std-month').text(s.old_months || '—');
                     $('#inst-old-view-std-nationality').text(s.old_nationality || '—');
                     $('#inst-old-view-std-aadhaar').text(s.old_aadhaar_no || '—');
@@ -5660,12 +5782,14 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             let id = $(this).data('id');
             let isVisible = $(this).data('visible');
             let hasSyllabus = $(this).data('has-syllabus');
+            let fullPayment = $(this).data('full-payment');
 
             $(document).find('#edit-department-form #department-name').val(departmentName);
             $(document).find('#edit-department-form #department-description').val(departmentDes);
             $(document).find('#edit-department-form #id').val(id);
             $(document).find('#edit-department-form #department-is-visible').prop('checked', isVisible == 1);
             $(document).find('#edit-department-form #department-has-syllabus').prop('checked', hasSyllabus == 1);
+            $(document).find('#edit-department-form #department-full-payment').prop('checked', fullPayment == 1);
         });
 
         $(this).on('submit', '#edit-department-form', function(e) {
@@ -6544,7 +6668,9 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     let day = ("0" + start.getDate()).slice(-2);
                     let month = ("0" + (start.getMonth() + 1)).slice(-2);
                     let year = start.getFullYear();
-                    $('#' + endDateId).val(year + '-' + month + '-' + day);
+                    // Keep dd/mm/yyyy — matches the start-date format so the backend
+                    // (strtotime with / → - swap) parses it consistently.
+                    $('#' + endDateId).val(day + '/' + month + '/' + year);
                     return;
                 }
                 $('#' + endDateId).val('');
@@ -6594,8 +6720,11 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#edit-institute-date').val(editDate);
                     $('#edit-institute-years').val(inst.institute_years || '');
                     $('#edit-center-fee-type').val(inst.center_fee_type || '');
-                    $('#edit-old-fee-type').val(inst.old_center_fee_type || '');
-                    $('#edit-226-fee-type').val(inst.fee_226_type || '');
+                    // Fee-tier allotment options were trimmed to Old Fee 1-3 (they come from
+                    // the Academic Old / 22-26 center fee menus). Legacy consultant/new-fee
+                    // allotments deliberately show as "-- None --" instead of a blank select.
+                    $('#edit-old-fee-type').val(['old_fee1', 'old_fee2', 'old_fee3'].indexOf(inst.old_center_fee_type) !== -1 ? inst.old_center_fee_type : '');
+                    $('#edit-226-fee-type').val(['old_fee1', 'old_fee2', 'old_fee3'].indexOf(inst.fee_226_type) !== -1 ? inst.fee_226_type : '');
                     $('#edit-head-name').val(inst.head_name || '');
                     $('#edit-head-position').val(inst.head_position || '');
 
@@ -8070,6 +8199,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             var dept = $('#old-course-department').val();
             var course = $('#old-course').val();
             var session = $('#old-session').val();
+            var year = $('#old-year').val();
             if (!dept || !course || !session) {
                 $('#old-months').html('<option value="">Choose Months</option>');
                 return;
@@ -8077,7 +8207,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $.ajax({
                 url: "{{ route('admin-old-batch-months-fetch') }}",
                 method: 'GET',
-                data: { department: dept, course: course, session: session },
+                data: { department: dept, course: course, session: session, year: year },
                 success: function(response) {
                     if (response.status == 200 && response.month && response.month.length) {
                         $('#old-months').html('<option value="">Choose Months</option>');
@@ -8091,17 +8221,6 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     }
                 }
             });
-        }
-        // Expand abbreviated years in a session: "2024-25" → "2024", "2025"
-        // (also handles the full "2024-2025" format). The century is taken from
-        // the first full 4-digit year in the session.
-        function instExpandSessionYear(p, baseYear) {
-            p = String(p || '').trim();
-            if (/^\d{2}$/.test(p)) {
-                var century = (/^\d{4}$/.test(String(baseYear || ''))) ? String(baseYear).slice(0, 2) : '20';
-                return century + p;
-            }
-            return p;
         }
 
         // Year dropdown mirrors the session (2025-2026 → 2025, 2026) — like the new admission form
@@ -8122,7 +8241,9 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $(yearSelector).html(opts);
         }
 
-        $(document).on('change', '#old-session, #old-course', function() { loadAdminOldBatchMonths(); populateYearFromSessionSelect('#old-session', '#old-year'); });
+        $(document).on('change', '#old-session', function() { loadAdminOldBatchMonths(); populateYearFromSessionSelect('#old-session', '#old-year'); });
+        $(document).on('change', '#old-year', function() { loadAdminOldBatchMonths(); });
+        $(document).on('change', '#old-course', function() { loadAdminOldBatchMonths(); });
 
         // Admin old student admission — show the old center fee allotted to the selected
         // institute (old_center_fee_type → old_center_fees), not session based.
@@ -8178,6 +8299,76 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                 showLiveToast('danger', 'Error', 'Aadhaar number must be exactly 12 digits!');
                 return;
             }
+            // ── Academic details validation ───────────────────────────────
+            // Class 10th: if any field is filled, all are required
+            const $tenthSchool  = $('#old-class-tenschoolorinstitution').val().trim();
+            const $tenthBoard   = $('#old-class-tenboardorcouncil').val().trim();
+            const $tenthFull    = $('#old-class-tenfullmarks').val().trim();
+            const $tenthMarks   = $('#old-class-tenmarksobtained').val().trim();
+            const $tenthDoc     = $('#old-class-tensupporteddocument')[0].files[0];
+            const $tenthFilled  = $tenthSchool || $tenthBoard || $tenthFull || $tenthMarks || $tenthDoc;
+            if ($tenthFilled) {
+                if (!$tenthSchool || !$tenthBoard || !$tenthFull || !$tenthMarks || !$tenthDoc) {
+                    form.find('.result-old-student-admission').html(`
+                        <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                            <strong>Class 10th details are incomplete.</strong> If you start filling 10th details, all fields are required.
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                    showLiveToast('danger', 'Error', 'Class 10th details are incomplete.');
+                    return;
+                }
+            } else {
+                form.find('.result-old-student-admission').html(`
+                    <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                        <strong>Class 10th details are required.</strong> Please fill all Class 10th fields (school, board, full marks, marks obtained, document).
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
+                showLiveToast('danger', 'Error', 'Class 10th details are required.');
+                return;
+            }
+
+            // Class 12th: if any field is filled, all are required
+            const $twSchool   = $('#old-class-twschoolinstitution').val().trim();
+            const $twBoard    = $('#old-class-twboardorcouncil').val().trim();
+            const $twFull     = $('#old-class-twfullmarks').val().trim();
+            const $twMarks    = $('#old-class-twmarksobtained').val().trim();
+            const $twDoc      = $('#old-class-twsupporteddocument')[0].files[0];
+            const $twFilled   = $twSchool || $twBoard || $twFull || $twMarks || $twDoc;
+            if ($twFilled) {
+                if (!$twSchool || !$twBoard || !$twFull || !$twMarks || !$twDoc) {
+                    form.find('.result-old-student-admission').html(`
+                        <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                            <strong>Class 12th details are incomplete.</strong> If you start filling 12th details, all fields are required.
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                    showLiveToast('danger', 'Error', 'Class 12th details are incomplete.');
+                    return;
+                }
+            }
+
+            // Graduation/Professional: if any field is filled, all are required
+            const $profInst   = $('#old-class-professionalinstitution').val().trim();
+            const $profBoard  = $('#old-class-professionalboard').val().trim();
+            const $profFull   = $('#old-class-professionalfullmarks').val().trim();
+            const $profMarks  = $('#old-class-professionalmarksobtained').val().trim();
+            const $profDoc    = $('#old-class-professionalsupporteddocument')[0].files[0];
+            const $profFilled = $profInst || $profBoard || $profFull || $profMarks || $profDoc;
+            if ($profFilled) {
+                if (!$profInst || !$profBoard || !$profFull || !$profMarks || !$profDoc) {
+                    form.find('.result-old-student-admission').html(`
+                        <div class="alert alert-danger fze alert-dismissible fade show" role="alert">
+                            <strong>Graduation/Professional details are incomplete.</strong> If you start filling these fields, all are required.
+                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `);
+                    showLiveToast('danger', 'Error', 'Graduation/Professional details are incomplete.');
+                    return;
+                }
+            }
+
             // Name fields: allow only letters, spaces, dots, hyphens and apostrophes
             let nameRegex = /^[A-Za-z.'\s-]+$/;
             let nameFields = [
@@ -8456,20 +8647,6 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             refreshBatchSessionOptions();
         });
 
-        function convertDateToIso(dateStr) {
-            if (!dateStr) return '';
-            const m = dateStr.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-            if (!m) return dateStr;
-            return `${m[3]}-${m[2]}-${m[1]}`;
-        }
-
-        function formatDateForDisplay(isoDate) {
-            if (!isoDate) return '';
-            const m = isoDate.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
-            if (!m) return isoDate;
-            return `${m[3]}/${m[2]}/${m[1]}`;
-        }
-
         // Session form submit
         $(document).on('submit', '#academics-session-form', function(e) {
             e.preventDefault();
@@ -8673,6 +8850,7 @@ $(document).on('change', '#occupied-department', function() {
     $c.html('<option value="">Choose Course</option>');
     $('#occupied-session').html('<option value="">Choose Department & Course First</option>');
     $('#occupied-year').html('<option value="">Select Session First</option>');
+    $('#occupied-month').html('<option value="">Select Course & Session First</option>');
     $('.seat-availability-msg').text('');
     if (!dept) return;
     $.ajax({
@@ -8695,7 +8873,9 @@ $(document).on('change', '#occupied-course', function() {
     const $s = $('#occupied-session');
     $s.html('<option value="">Loading sessions...</option>');
     $('#occupied-year').html('<option value="">Select Session First</option>');
+    $('#occupied-month').html('<option value="">Select Course & Session First</option>');
     $('.seat-availability-msg').text('');
+    _academicsOccSessionDates = {};
     if (!course) {
         $s.html('<option value="">Choose Department & Course First</option>');
         return;
@@ -8741,7 +8921,67 @@ $(document).on('change', '#occupied-session', function() {
         yrHtml = '<option value="">Select Session First</option>';
     }
     $('#occupied-year').html(yrHtml);
+    _academicsOccSessionDates = {};
+    if (session) {
+        // Fetch session start/end dates from AcademicSession so year-based
+        // month filtering can restrict months to the session window.
+        $.get("{{ route('academics-fetch-sessions') }}", { course: '', source: 'occupied' }, function(data) {
+            if (Array.isArray(data)) {
+                for (var i = 0; i < data.length; i++) {
+                    if (data[i].session_name === session && data[i].start_date && data[i].end_date) {
+                        _academicsOccSessionDates[session] = {
+                            start: data[i].start_date,
+                            end:   data[i].end_date
+                        };
+                        break;
+                    }
+                }
+            }
+        }).fail(function() { /* degrade gracefully */ });
+    }
+    loadOccupiedBatchMonths();
 });
+
+// ── Occupied: Year → Re-filter months by the selected year ──
+$(document).on('change', '#occupied-year', function() {
+    loadOccupiedBatchMonths();
+});
+
+// Track session date range for the main academics occupied section.
+var _academicsOccSessionDates = {};
+
+// ── Occupied: Session → Load Months from Batch Schedule ──
+function loadOccupiedBatchMonths() {
+    var department = $('#occupied-department').val();
+    var course = $('#occupied-course').val();
+    var session = $('#occupied-session').val();
+    var year = $('#occupied-year').val();
+    if (!department || !course || !session) {
+        $('#occupied-month').html('<option value="">Select Course & Session First</option>');
+        return;
+    }
+    $('#occupied-month').html('<option value="">Loading months...</option>');
+    $.get("{{ route('academics-get-batches') }}", { department: department, course: course, session: session, source: 'occupied', year: year }, function(res) {
+        if (res.success && res.batches && res.batches.length > 0) {
+            var configured = res.configured_months || [];
+            var opts = '<option value="">Select Month</option>';
+            $.each(res.batches, function(i, m) {
+                // Hide months already configured in occupied for this course+session
+                if (configured.indexOf(m) === -1) {
+                    opts += '<option value="' + m + '">' + m + '</option>';
+                }
+            });
+            if (opts === '<option value="">Select Month</option>') {
+                opts = '<option value="">All months added for this session</option>';
+            }
+            $('#occupied-month').html(opts);
+        } else {
+            $('#occupied-month').html('<option value="">No batch months configured</option>');
+        }
+    }).fail(function() {
+        $('#occupied-month').html('<option value="">Error loading months</option>');
+    });
+}
 
 $(document).on('change', '#occupied-course, #occupied-session, #occupied-month', function() {
             const course   = $('#occupied-course').val();
@@ -8776,6 +9016,7 @@ $(document).on('change', '#occupied-course, #occupied-session, #occupied-month',
                         $('#academics-occupied-form')[0].reset();
                 $('#occupied-course').html('<option value="">Choose Department First</option>');
                 $('#occupied-year').html('<option value="">Select Session First</option>');
+                $('#occupied-month').html('<option value="">Select Course & Session First</option>');
                         $('.seat-availability-msg').text('');
                         loadOccupiedTable();
                         setTimeout(() => $result.find('.alert').alert('close'), 3000);
@@ -9432,7 +9673,20 @@ function dsFormatDisplay(dateStr) {
                 data: { course: course, session: session },
                 success: function(r) {
                     if (r.success && r.batches && r.batches.length) {
-                        $.each(r.batches, function(_, b) { $('#eh-batch').append($('<option>', { value: b, text: b })); });
+                        // Hide months that already have an exam held record for this course+session
+                        // (compare trimmed + case-insensitive so formatting drift doesn't leak an added month)
+                        var recorded = (r.exam_held_months || []).map(function(m) { return String(m).trim().toLowerCase(); });
+                        var available = 0;
+                        $.each(r.batches, function(_, b) {
+                            if (recorded.indexOf(String(b).trim().toLowerCase()) === -1) {
+                                $('#eh-batch').append($('<option>', { value: b, text: b }));
+                                available++;
+                            }
+                        });
+                        if (available === 0) {
+                            $('#eh-batch').html('<option value="">Choose Batch</option>');
+                            $('#eh-filter-msg').html('<div class="alert alert-success fze py-2 mb-0"><i class="bi bi-check-circle me-2"></i>All months added for this course &amp; session.</div>');
+                        }
                     } else {
                         $('#eh-filter-msg').html('<div class="alert alert-info fze py-2 mb-0"><i class="bi bi-info-circle me-2"></i>No batches found. Please configure batches first.</div>');
                     }
@@ -10013,11 +10267,11 @@ function dsFormatDisplay(dateStr) {
         });
 
         // ===== POPULATE BATCH MONTHS IN ADMISSION FORMS =====
-        function populateBatchMonths(courseSelector, sessionSelector, monthSelector) {
+        function populateBatchMonths(courseSelector, sessionSelector, yearSelector, monthSelector) {
             function populateYearFromSession() {
                 const session = $(sessionSelector).val();
                 if (!session) {
-                    $('#applicant-year').html('<option value="">Choose Year</option>');
+                    $(yearSelector).html('<option value="">Choose Year</option>');
                     return;
                 }
                 const parts = session.split('-');
@@ -10028,19 +10282,21 @@ function dsFormatDisplay(dateStr) {
                     let opts = '<option value="">Choose Year</option>';
                     opts += '<option value="' + year1 + '">' + year1 + '</option>';
                     opts += '<option value="' + year2 + '">' + year2 + '</option>';
-                    $('#applicant-year').html(opts);
+                    $(yearSelector).html(opts);
                 } else {
-                    $('#applicant-year').html('<option value="">Choose Year</option>');
+                    $(yearSelector).html('<option value="">Choose Year</option>');
                 }
             }
             populateYearFromSession();
-            $(courseSelector + ', ' + sessionSelector).on('change', function() {
+
+            function loadMonths() {
                 const course = $(courseSelector).val();
                 const session = $(sessionSelector).val();
+                const year = $(yearSelector).val();
 
                 if (!course || !session) {
                     $(monthSelector).html('<option value="">Select Course and Session First</option>');
-            populateYearFromSession();
+                    populateYearFromSession();
                     return;
                 }
 
@@ -10049,7 +10305,8 @@ function dsFormatDisplay(dateStr) {
                     type: 'GET',
                     data: {
                         course: course,
-                        session: session
+                        session: session,
+                        year: year
                     },
                     success: function(response) {
                         if (response.success) {
@@ -10077,7 +10334,12 @@ function dsFormatDisplay(dateStr) {
                         $(monthSelector).html(options);
                     }
                 });
-            });
+            }
+
+            $(courseSelector).on('change', loadMonths);
+            $(sessionSelector).on('change', function() { populateYearFromSession(); loadMonths(); });
+            $(yearSelector).on('change', loadMonths);
+            loadMonths();
         }
 
         function initBatchMonthsSelector() {
@@ -10223,9 +10485,14 @@ function dsFormatDisplay(dateStr) {
 
         // ===== ADMISSION FORM INITIALIZATIONS =====
         showCourseDetailsPanel('#applicant-course', '#admin-course-info-panel');
-        populateBatchMonths('#applicant-course', '#applicant-session', '#applicant-months');
+        populateBatchMonths('#applicant-course', '#applicant-session', '#applicant-year', '#applicant-months');
         checkSeatBeforeAdmission('#applicant-course', '#applicant-session', '#applicant-months');
-        populateBatchMonths('#occupied-course', '#occupied-session', '#occupied-month');
+        // NOTE: the occupied (Seat Configuration) month dropdown is handled solely by
+        // loadOccupiedBatchMonths() — it enforces source:'occupied' + department scoping
+        // so months only appear when a batch schedule exists for the selected
+        // department + course + session. Do NOT also wire populateBatchMonths() here:
+        // it hits /academics/batches without source:'occupied', which falls back to all
+        // 12 months when no batch is configured and races/overwrites the correct result.
 
         // Year dropdown: populate from session (same as institute panel)
         $(document).on('change', '#applicant-session', function() {
@@ -10317,6 +10584,9 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
 
+            // Live search term (server-side filtering)
+            const search = ($('#cf-add-search').val() || '').trim();
+
             // Fetch existing fees once per department to pre-fill inputs
             const fetchFees = function (feeRes) {
                 const existingFees = {};
@@ -10324,24 +10594,33 @@ function dsFormatDisplay(dateStr) {
                     feeRes.data.forEach(f => { existingFees[f.course] = f; });
                 }
                 cfAddFeesCache[dept] = existingFees;
-                renderCfAddPage(dept, page);
+                renderCfAddPage(dept, page, search);
             };
 
             if (cfAddFeesCache[dept]) {
-                renderCfAddPage(dept, page);
+                renderCfAddPage(dept, page, search);
             } else {
                 $.get("{{ route('admin-center-fees-fetch') }}", { department: dept }, fetchFees);
             }
         }
 
-        function renderCfAddPage(dept, page) {
+        function renderCfAddPage(dept, page, search) {
+            search = (search || '').trim();
             // Fetch courses for this department (paginated)
             $.ajax({
                 url: "{{ route('fetchcourse-by-department') }}",
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept, page: page },
+                data: { _token: '{{ csrf_token() }}', department: dept, page: page, search: search },
                 success: function (res) {
                     if (res.status != 200 || !res.data || res.data.length === 0) {
+                        if (search !== '') {
+                            // Distinguish "department has no courses" from "no search match"
+                            $('#cf-add-table-wrapper').show();
+                            $('#cf-add-empty').hide();
+                            $('#cf-add-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                            $('#cf-add-pagination').empty();
+                            return;
+                        }
                         $('#cf-add-table-wrapper').hide();
                         $('#cf-add-empty').show();
                         $('#cf-add-pagination').empty();
@@ -10368,6 +10647,7 @@ function dsFormatDisplay(dateStr) {
                             <tr data-course="${courseName}" data-department="${dept}">
                                 <td class="fze text-center align-middle">${startFrom + index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
+                                <td class="fze main-font text-center align-middle">${c.choose_duration || '—'}</td>
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-fee1 text-center" min="0" step="0.01" value="${v1}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-fee2 text-center" min="0" step="0.01" value="${v2}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font cf-fee3 text-center" min="0" step="0.01" value="${v3}" placeholder="0"></td>
@@ -10406,7 +10686,8 @@ function dsFormatDisplay(dateStr) {
             });
         }
 
-        // Load courses for selected department (page 1) and pre-fill existing fee data
+        // Load courses for selected department (page 1) and pre-fill existing fee data.
+        // Department switch resets the search so the new department starts unfiltered.
         $('#cf-add-department').on('change', function () {
             const dept = $(this).val();
             if (lastCfAddDept && dept !== lastCfAddDept) {
@@ -10414,7 +10695,18 @@ function dsFormatDisplay(dateStr) {
                 cacheCfAddPageEdits(lastCfAddDept);
             }
             lastCfAddDept = dept;
+            $('#cf-add-search').val('');
             loadCenterFeeAddTable(dept, 1);
+        });
+
+        // Search input: debounced server-side reload from page 1
+        let cfAddSearchTimer = null;
+        $('#cf-add-search').on('input', function () {
+            if (!lastCfAddDept) return; // nothing to search until a department is chosen
+            clearTimeout(cfAddSearchTimer);
+            cfAddSearchTimer = setTimeout(function () {
+                loadCenterFeeAddTable(lastCfAddDept, 1);
+            }, 300);
         });
 
         // Handle pagination link clicks
@@ -10553,6 +10845,9 @@ function dsFormatDisplay(dateStr) {
             }
             page = page || 1;
 
+            // Live search term (server-side filtering)
+            const search = ($('#cf-view-search').val() || '').trim();
+
             // Fetch the department's fee records once, then merge into every page
             const fetchFees = function (feeRes) {
                 // Ignore stale responses if the admin switched departments meanwhile
@@ -10562,11 +10857,11 @@ function dsFormatDisplay(dateStr) {
                     feeRes.data.forEach(f => { feeMap[f.course] = f; });
                 }
                 cfViewFeesCache[dept] = feeMap;
-                renderCfViewPage(dept, page);
+                renderCfViewPage(dept, page, search);
             };
 
             if (cfViewFeesCache[dept]) {
-                renderCfViewPage(dept, page);
+                renderCfViewPage(dept, page, search);
             } else {
                 $.get("{{ route('admin-center-fees-fetch') }}", { department: dept }, fetchFees)
                     .fail(function () {
@@ -10577,15 +10872,24 @@ function dsFormatDisplay(dateStr) {
             }
         }
 
-        function renderCfViewPage(dept, page) {
+        function renderCfViewPage(dept, page, search) {
+            search = (search || '').trim();
             $.ajax({
                 url: "{{ route('fetchcourse-by-department') }}",
                 method: 'POST',
-                data: { _token: '{{ csrf_token() }}', department: dept, page: page },
+                data: { _token: '{{ csrf_token() }}', department: dept, page: page, search: search },
                 success: function (res) {
                     // Ignore stale responses if the admin switched departments meanwhile
                     if (dept !== lastCfViewDept || currentCfViewPage !== page) return;
                     if (res.status != 200 || !res.data || res.data.length === 0) {
+                        if (search !== '') {
+                            // Distinguish "department has no courses" from "no search match"
+                            $('#cf-view-table-wrapper').show();
+                            $('#cf-view-empty').hide();
+                            $('#cf-view-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                            $('#cf-view-pagination').empty();
+                            return;
+                        }
                         $('#cf-view-table-wrapper').hide();
                         $('#cf-view-empty').show();
                         $('#cf-view-pagination').empty();
@@ -10622,6 +10926,7 @@ function dsFormatDisplay(dateStr) {
                             <tr data-id="${f ? f.id : ''}">
                                 <td class="fze text-center align-middle">${startFrom + index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
+                                <td class="fze main-font text-center align-middle">${c.choose_duration || '—'}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.center_fee1 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.center_fee2 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.center_fee3 : 0)}</td>
@@ -10656,11 +10961,23 @@ function dsFormatDisplay(dateStr) {
             });
         }
 
-        // Department change → reload page 1
+        // Department change → reload page 1 (search reset for the new department)
         $('#cf-view-department').on('change', function () {
             lastCfViewDept = $(this).val();
             currentCfViewPage = 1;
+            $('#cf-view-search').val('');
             loadCenterFeeViewTable(lastCfViewDept, 1);
+        });
+
+        // Search input: debounced server-side reload from page 1
+        let cfViewSearchTimer = null;
+        $('#cf-view-search').on('input', function () {
+            if (!lastCfViewDept) return; // nothing to search until a department is chosen
+            clearTimeout(cfViewSearchTimer);
+            cfViewSearchTimer = setTimeout(function () {
+                currentCfViewPage = 1;
+                loadCenterFeeViewTable(lastCfViewDept, 1);
+            }, 300);
         });
 
         // Handle view table pagination clicks
@@ -10679,6 +10996,9 @@ function dsFormatDisplay(dateStr) {
             const btn = $(this);
             $('#cf-edit-id').val(btn.data('id'));
             $('#cf-edit-course-name').text(btn.data('course'));
+            // Read-only duration: taken from the row's Course Duration cell
+            const duration = $('#cf-view-tbody tr[data-id="' + btn.data('id') + '"] td:nth-child(3)').text().trim() || '—';
+            $('#cf-edit-course-duration').text(duration);
             $('#cf-edit-fee1').val(btn.data('fee1'));
             $('#cf-edit-fee2').val(btn.data('fee2'));
             $('#cf-edit-fee3').val(btn.data('fee3'));
@@ -10821,6 +11141,27 @@ function dsFormatDisplay(dateStr) {
             $bar.html(html);
         }
 
+        // Client-side search filter shared by the Old Academic + 22-26 center fee
+        // tables (course records shaped { course, duration }). Empty term → all.
+        function ocfSearchFilter(courses, searchSel) {
+            const term = ($(searchSel).val() || '').trim().toLowerCase();
+            if (!term) return courses;
+            return courses.filter(function (c) {
+                return ((c.course || '') + '').toLowerCase().indexOf(term) !== -1
+                    || ((c.duration || '') + '').toLowerCase().indexOf(term) !== -1;
+            });
+        }
+
+        // Search inputs: reset to page 1 and re-render on each keystroke.
+        ['#ocf-add-search', '#ocf-view-search', '#ocf226-add-search', '#ocf226-view-search'].forEach(function (sel) {
+            $(document).on('input', sel, function () {
+                if (sel === '#ocf-add-search') { ocfAddPage = 1; renderOcfAddPage(lastOcfAddDept); }
+                else if (sel === '#ocf-view-search') { ocfViewPage = 1; renderOcfViewPage(lastOcfViewDept); }
+                else if (sel === '#ocf226-add-search') { ocf226AddPage = 1; renderOcf226AddPage(lastOcf226AddDept); }
+                else { ocf226ViewPage = 1; renderOcf226ViewPage(lastOcf226ViewDept); }
+            });
+        });
+
         function loadOcfAddTable(dept) {
             if (!dept) {
                 $('#ocf-add-table-wrapper').hide();
@@ -10875,13 +11216,22 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
 
-            const total = ocfAddCourses.length;
+            const courses = ocfSearchFilter(ocfAddCourses, '#ocf-add-search');
+            if (courses.length === 0) {
+                $('#ocf-add-table-wrapper').show();
+                $('#ocf-add-empty').hide();
+                $('#ocf-add-tbody').html('<tr><td colspan="8" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                $('#ocf-add-pagination').empty();
+                return;
+            }
+
+            const total = courses.length;
             const totalPages = Math.max(1, Math.ceil(total / OCF_PAGE_SIZE));
             if (ocfAddPage > totalPages) ocfAddPage = totalPages;
             if (ocfAddPage < 1) ocfAddPage = 1;
 
             const start = (ocfAddPage - 1) * OCF_PAGE_SIZE;
-            const pageCourses = ocfAddCourses.slice(start, start + OCF_PAGE_SIZE);
+            const pageCourses = courses.slice(start, start + OCF_PAGE_SIZE);
             const existingFees = ocfAddFeesCache[dept] || {};
             const pendingEdits = ocfAddPendingEdit[dept] || {};
 
@@ -10900,6 +11250,7 @@ function dsFormatDisplay(dateStr) {
                             <tr data-course="${courseName}" data-department="${dept}">
                                 <td class="fze text-center align-middle">${index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
+                                <td class="fze main-font text-center align-middle">${c.duration || '—'}</td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf-old-fee1 text-center" min="0" step="0.01" value="${v1}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf-old-fee2 text-center" min="0" step="0.01" value="${v2}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf-old-fee3 text-center" min="0" step="0.01" value="${v3}" placeholder="0"></td>
@@ -10938,7 +11289,7 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '.ocf-add-page-link', function (e) {
             e.preventDefault();
             const p = parseInt($(this).data('page'), 10);
-            const totalPages = Math.max(1, Math.ceil(ocfAddCourses.length / OCF_PAGE_SIZE));
+            const totalPages = Math.max(1, Math.ceil(ocfSearchFilter(ocfAddCourses, '#ocf-add-search').length / OCF_PAGE_SIZE));
             if (isNaN(p) || p < 1 || p > totalPages || p === ocfAddPage) return;
             cacheOcfAddPageEdits(lastOcfAddDept); // keep any visible unsaved edits
             ocfAddPage = p;
@@ -11159,13 +11510,22 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
 
-            const total = ocfViewCourses.length;
+            const courses = ocfSearchFilter(ocfViewCourses, '#ocf-view-search');
+            if (courses.length === 0) {
+                $('#ocf-view-table-wrapper').show();
+                $('#ocf-view-empty').hide();
+                $('#ocf-view-tbody').html('<tr><td colspan="8" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                $('#ocf-view-pagination').empty();
+                return;
+            }
+
+            const total = courses.length;
             const totalPages = Math.max(1, Math.ceil(total / OCF_PAGE_SIZE));
             if (ocfViewPage > totalPages) ocfViewPage = totalPages;
             if (ocfViewPage < 1) ocfViewPage = 1;
 
             const start = (ocfViewPage - 1) * OCF_PAGE_SIZE;
-            const pageCourses = ocfViewCourses.slice(start, start + OCF_PAGE_SIZE);
+            const pageCourses = courses.slice(start, start + OCF_PAGE_SIZE);
             const feeMap = ocfViewFeesCache[dept] || {};
 
             let rows = '';
@@ -11190,10 +11550,13 @@ function dsFormatDisplay(dateStr) {
                                 </button>`
                     : '<span class="text-muted fze small">Not set</span>';
 
+                // Duration lives on the course record (read-only display)
+                const duration = c.duration || '—';
                 rows += `
                             <tr data-id="${f ? f.id : ''}">
                                 <td class="fze text-center align-middle">${index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
+                                <td class="fze main-font text-center align-middle">${duration}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.old_fee1 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.old_fee2 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.old_fee3 : 0)}</td>
@@ -11234,7 +11597,7 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '.ocf-view-page-link', function (e) {
             e.preventDefault();
             const p = parseInt($(this).data('page'), 10);
-            const totalPages = Math.max(1, Math.ceil(ocfViewCourses.length / OCF_PAGE_SIZE));
+            const totalPages = Math.max(1, Math.ceil(ocfSearchFilter(ocfViewCourses, '#ocf-view-search').length / OCF_PAGE_SIZE));
             if (isNaN(p) || p < 1 || p > totalPages || p === ocfViewPage) return;
             ocfViewPage = p;
             renderOcfViewPage(lastOcfViewDept);
@@ -11245,6 +11608,9 @@ function dsFormatDisplay(dateStr) {
             const btn = $(this);
             $('#ocf-edit-id').val(btn.data('id'));
             $('#ocf-edit-course-name').text(btn.data('course'));
+            // Read-only duration: resolved from the cached course list
+            const editCourseRow = ocfViewCourses.find(x => x.course === btn.data('course'));
+            $('#ocf-edit-course-duration').text(editCourseRow ? (editCourseRow.duration || '—') : '—');
             $('#ocf-edit-old-fee1').val(btn.data('old1'));
             $('#ocf-edit-old-fee2').val(btn.data('old2'));
             $('#ocf-edit-old-fee3').val(btn.data('old3'));
@@ -11577,7 +11943,7 @@ function dsFormatDisplay(dateStr) {
         const institute = $('#marksheet-pending-institute-filter').val();
         const search = $('#marksheet-pending-search-input').val();
 
-        showMarksheetTableLoading('#marksheet-pending-tbody', '#marksheet-pending-empty', 9);
+        showMarksheetTableLoading('#marksheet-pending-tbody', '#marksheet-pending-empty', 11);
 
         $.ajax({
             url: '{{ route("admin-marksheet-pending") }}',
@@ -11596,6 +11962,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="fze"><span class="badge bg-info text-dark">' + sem.syllabus_year + '</span></td>';
                         html += '<td class="fze">' + sem.institute_name + '</td>';
                         html += '<td class="fze">' + sem.applicant_course + '</td>';
+                        html += '<td class="fze text-center">' + (sem.applicant_course_year || '-') + '</td>';
+                        html += '<td class="fze text-center">' + (sem.applicant_course_month || '-') + '</td>';
                         html += '<td class="fze">' + subAt + '</td>';
                         html += '<td class="fze">' + (sem.exam_held_date || '-') + '</td>';
                         html += '<td class="text-center">';
@@ -11614,7 +11982,7 @@ function dsFormatDisplay(dateStr) {
                 }
             },
             error: function() {
-                $('#marksheet-pending-tbody').html('<tr><td colspan="9" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load pending marksheets.</td></tr>');
+                $('#marksheet-pending-tbody').html('<tr><td colspan="11" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load pending marksheets.</td></tr>');
                 $('#marksheet-pending-empty').hide();
             }
         });
@@ -12647,13 +13015,13 @@ function dsFormatDisplay(dateStr) {
                     }
                     // Show preview card
                     let previewHtml = '<div class="row">';
-                    previewHtml += '<div class="col-md-4"><strong class="fze">Account Number:</strong><p class="fze text-muted mb-2">' + (response.account_number || '—') + '</p></div>';
-                    previewHtml += '<div class="col-md-4"><strong class="fze">IFSC Code:</strong><p class="fze text-muted mb-2">' + (response.ifsc_code || '—') + '</p></div>';
-                    previewHtml += '<div class="col-md-4"><strong class="fze">Holder Name:</strong><p class="fze text-muted mb-2">' + (response.holder_name || '—') + '</p></div>';
-                    previewHtml += '<div class="col-md-4"><strong class="fze">Bank Name:</strong><p class="fze text-muted mb-2">' + (response.bank_name || '—') + '</p></div>';
-                    previewHtml += '<div class="col-md-4"><strong class="fze">Branch Name:</strong><p class="fze text-muted mb-2">' + (response.branch_name || '—') + '</p></div>';
+                    previewHtml += '<div class="col-6"><strong class="fze">Account Number:</strong><p class="fze text-muted mb-2">' + (response.account_number || '—') + '</p></div>';
+                    previewHtml += '<div class="col-6"><strong class="fze">IFSC Code:</strong><p class="fze text-muted mb-2">' + (response.ifsc_code || '—') + '</p></div>';
+                    previewHtml += '<div class="col-6"><strong class="fze">Holder Name:</strong><p class="fze text-muted mb-2">' + (response.holder_name || '—') + '</p></div>';
+                    previewHtml += '<div class="col-6"><strong class="fze">Bank Name:</strong><p class="fze text-muted mb-2">' + (response.bank_name || '—') + '</p></div>';
+                    previewHtml += '<div class="col-6"><strong class="fze">Branch Name:</strong><p class="fze text-muted mb-2">' + (response.branch_name || '—') + '</p></div>';
                     if (response.qr_image) {
-                        previewHtml += '<div class="col-md-4"><strong class="fze">QR Code:</strong><br><img src="' + '{{ asset("storage") }}/' + response.qr_image + '" alt="QR Code" style="max-height:100px;border:1px solid #ddd;padding:5px;border-radius:8px;"></div>';
+                        previewHtml += '<div class="col-6"><strong class="fze">QR Code:</strong><br><img src="' + '{{ asset("storage") }}/' + response.qr_image + '" alt="QR Code" style="max-height:100px;border:1px solid #ddd;padding:5px;border-radius:8px;"></div>';
                     }
                     previewHtml += '</div>';
                     $('#bank-details-preview-body').html(previewHtml);
@@ -13482,8 +13850,8 @@ function dsFormatDisplay(dateStr) {
                                 '<tr>' +
                                 '<td class="fze main-font text-center">' + (i + 1) + '</td>' +
                                 '<td class="fze main-font">' + (item.session_name || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.start_date || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.end_date || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (formatDateForDisplay(item.start_date) || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (formatDateForDisplay(item.end_date) || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + statusBadge + '</td>' +
                                 '<td class="fze main-font text-center">' +
                                     '<button class="btn btn-sm btn-outline-primary fze me-1 edit-old-session-btn" type="button"' +
@@ -13518,11 +13886,18 @@ function dsFormatDisplay(dateStr) {
             e.preventDefault();
             var $form = $(this);
             var btn = $form.find('button[type="submit"]');
+            var startDate = convertDateToIso($form.find('[name="start_date"]').val());
+            var endDate = convertDateToIso($form.find('[name="end_date"]').val());
+            var formData = $form.serializeArray().map(function(field) {
+                if (field.name === 'start_date') field.value = startDate;
+                if (field.name === 'end_date') field.value = endDate;
+                return field;
+            });
             btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
             $.ajax({
                 url: '{{ route("academics-old-add-session") }}',
                 method: 'POST',
-                data: $form.serialize(),
+                data: $.param(formData),
                 success: function(r) {
                     $form.find('.academics-old-add-session-result').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
                     $form[0].reset();
@@ -13579,8 +13954,8 @@ function dsFormatDisplay(dateStr) {
             var btn = $(this);
             $('#edit-session-old-id').val(btn.data('id'));
             $('#edit-session-old-name').val(btn.data('name'));
-            $('#edit-session-old-start').val(btn.data('start'));
-            $('#edit-session-old-end').val(btn.data('end'));
+            $('#edit-session-old-start').val(formatDateForDisplay(btn.data('start')));
+            $('#edit-session-old-end').val(formatDateForDisplay(btn.data('end')));
             $('#edit-session-old-status').val(btn.data('status'));
             $('.edit-session-old-result').empty();
             $('#edit-session-old-modal').modal('show');
@@ -13591,11 +13966,18 @@ function dsFormatDisplay(dateStr) {
             e.preventDefault();
             var $form = $(this);
             var btn = $form.find('button[type="submit"]');
+            var startDate = convertDateToIso($form.find('[name="start_date"]').val());
+            var endDate = convertDateToIso($form.find('[name="end_date"]').val());
+            var formData = $form.serializeArray().map(function(field) {
+                if (field.name === 'start_date') field.value = startDate;
+                if (field.name === 'end_date') field.value = endDate;
+                return field;
+            });
             btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
             $.ajax({
                 url: '{{ route("academics-old-update-session", ["id" => "__ID__"]) }}'.replace('__ID__', $('#edit-session-old-id').val()),
                 method: 'POST',
-                data: $form.serialize() + '&_method=PATCH',
+                data: $.param(formData) + '&_method=PATCH',
                 success: function(r) {
                     if (r.status === 'success') {
                         $('#edit-session-old-modal').modal('hide');
@@ -13903,11 +14285,12 @@ function dsFormatDisplay(dateStr) {
                 success: function(res) {
                     if (res.success && res.batches && res.batches.length > 0) {
                         // Hide months that already have an exam held record for this course+session
-                        var recorded = res.exam_held_months || [];
+                        // (compare trimmed + case-insensitive so formatting drift doesn't leak an added month)
+                        var recorded = (res.exam_held_months || []).map(function(m) { return String(m).trim().toLowerCase(); });
                         var available = 0;
                         var opts = '<option value="">Choose Batch</option>';
                         $.each(res.batches, function(_, b) {
-                            if (recorded.indexOf(b) === -1) {
+                            if (recorded.indexOf(String(b).trim().toLowerCase()) === -1) {
                                 opts += '<option value="' + b + '">' + b + '</option>';
                                 available++;
                             }
@@ -14102,8 +14485,8 @@ function dsFormatDisplay(dateStr) {
             var btn = $(this);
             $('#edit-session-old-id').val(btn.data('id'));
             $('#edit-session-old-name').val(btn.data('name'));
-            $('#edit-session-old-start').val(btn.data('start'));
-            $('#edit-session-old-end').val(btn.data('end'));
+            $('#edit-session-old-start').val(formatDateForDisplay(btn.data('start')));
+            $('#edit-session-old-end').val(formatDateForDisplay(btn.data('end')));
             $('.edit-session-old-result').empty();
             $('#edit-session-old-modal').modal('show');
         });
@@ -14185,6 +14568,7 @@ function dsFormatDisplay(dateStr) {
             $('#academics-old-occ-course').html('<option value="">Choose Course</option>');
             $('#academics-old-occ-session').html('<option value="">Choose Department & Course First</option>');
             $('#academics-old-occ-year').html('<option value="">Select Session First</option>');
+            $('#academics-old-occ-month').html('<option value="">Select Course & Session First</option>');
             $('.old-seat-availability-msg').text('');
             if (!dept) return;
             $.ajax({
@@ -14208,7 +14592,9 @@ function dsFormatDisplay(dateStr) {
             var $s = $('#academics-old-occ-session');
             $s.html('<option value="">Loading sessions...</option>');
             $('#academics-old-occ-year').html('<option value="">Select Session First</option>');
+            $('#academics-old-occ-month').html('<option value="">Select Course & Session First</option>');
             $('.old-seat-availability-msg').text('');
+            _oldOccSessionDates = {};
             if (!course) {
                 $s.html('<option value="">Choose Department & Course First</option>');
                 return;
@@ -14231,6 +14617,10 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
+        // Track session date range for old occupied (academics-old) so the
+        // month dropdown can be filtered by the selected year.
+        var _oldOccSessionDates = {}; // { session_name: { start, end } }
+
         // ── Old Occupied: Session → Populate Year from session name ──
         $(document).on('change', '#academics-old-occ-session', function() {
             var session = $(this).val();
@@ -14251,19 +14641,43 @@ function dsFormatDisplay(dateStr) {
                 yrHtml = '<option value="">Select Session First</option>';
             }
             $('#academics-old-occ-year').html(yrHtml);
+            _oldOccSessionDates = {};
+            if (session) {
+                // Fetch session start/end dates from ClgSessionOld.
+                $.get('{{ route("academics-old-fetch-sessions-for-batch") }}', { course: '', source: 'occupied' }, function(data) {
+                    if (Array.isArray(data)) {
+                        for (var i = 0; i < data.length; i++) {
+                            if (data[i].session_name === session && data[i].start_date && data[i].end_date) {
+                                _oldOccSessionDates[session] = {
+                                    start: data[i].start_date,
+                                    end:   data[i].end_date
+                                };
+                                break;
+                            }
+                        }
+                    }
+                }).fail(function() { /* degrade gracefully */ });
+            }
             loadOldOccupiedBatchMonths();
         });
 
-        // ── Old Occupied: Course/Session → Load Months from Batch Data ──
+        // ── Old Occupied: Year → Re-filter months by the selected year ──
+        $(document).on('change', '#academics-old-occ-year', function() {
+            loadOldOccupiedBatchMonths();
+        });
+
+        // ── Old Occupied: Course/Session (+ optional Year) → Load Months from Batch Data ──
         function loadOldOccupiedBatchMonths() {
-            var course = $('#academics-old-occ-course').val();
-            var session = $('#academics-old-occ-session').val();
-            if (!course || !session) {
+            var department = $('#academics-old-occ-dept').val();
+            var course     = $('#academics-old-occ-course').val();
+            var session    = $('#academics-old-occ-session').val();
+            var year       = $('#academics-old-occ-year').val();
+            if (!department || !course || !session) {
                 $('#academics-old-occ-month').html('<option value="">Select Course & Session First</option>');
                 return;
             }
             $('#academics-old-occ-month').html('<option value="">Loading months...</option>');
-            $.get('{{ route("academics-old-get-batch-months") }}', { course: course, session: session }, function(res) {
+            $.get('{{ route("academics-old-get-batch-months") }}', { department: department, course: course, session: session, year: year }, function(res) {
                 if (res.success && res.batches && res.batches.length > 0) {
                     var configured = res.configured_months || [];
                     var opts = '<option value="">Select Month</option>';
@@ -14554,13 +14968,22 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
 
-            const total = ocf226AddCourses.length;
+            const courses = ocfSearchFilter(ocf226AddCourses, '#ocf226-add-search');
+            if (courses.length === 0) {
+                $('#ocf226-add-table-wrapper').show();
+                $('#ocf226-add-empty').hide();
+                $('#ocf226-add-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                $('#ocf226-add-pagination').empty();
+                return;
+            }
+
+            const total = courses.length;
             const totalPages = Math.max(1, Math.ceil(total / OCF226_PAGE_SIZE));
             if (ocf226AddPage > totalPages) ocf226AddPage = totalPages;
             if (ocf226AddPage < 1) ocf226AddPage = 1;
 
             const start = (ocf226AddPage - 1) * OCF226_PAGE_SIZE;
-            const pageCourses = ocf226AddCourses.slice(start, start + OCF226_PAGE_SIZE);
+            const pageCourses = courses.slice(start, start + OCF226_PAGE_SIZE);
             const existingFees = ocf226AddFeesCache[dept] || {};
             const pendingEdits = ocf226AddPendingEdit[dept] || {};
 
@@ -14580,6 +15003,7 @@ function dsFormatDisplay(dateStr) {
                             <tr data-course="${courseName}" data-department="${dept}">
                                 <td class="fze text-center align-middle">${index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
+                                <td class="fze main-font text-center align-middle">${c.duration || '—'}</td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf226-old-fee1 text-center" min="0" step="0.01" value="${v1}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf226-old-fee2 text-center" min="0" step="0.01" value="${v2}" placeholder="0"></td>
                                 <td><input type="number" class="form-control shadow-none fze main-font ocf226-old-fee3 text-center" min="0" step="0.01" value="${v3}" placeholder="0"></td>
@@ -14620,7 +15044,7 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '.ocf226-add-page-link', function (e) {
             e.preventDefault();
             const p = parseInt($(this).data('page'), 10);
-            const totalPages = Math.max(1, Math.ceil(ocf226AddCourses.length / OCF226_PAGE_SIZE));
+            const totalPages = Math.max(1, Math.ceil(ocfSearchFilter(ocf226AddCourses, '#ocf226-add-search').length / OCF226_PAGE_SIZE));
             if (isNaN(p) || p < 1 || p > totalPages || p === ocf226AddPage) return;
             cacheOcf226AddPageEdits(lastOcf226AddDept); // keep any visible unsaved edits
             ocf226AddPage = p;
@@ -14844,13 +15268,22 @@ function dsFormatDisplay(dateStr) {
                 return;
             }
 
-            const total = ocf226ViewCourses.length;
+            const courses = ocfSearchFilter(ocf226ViewCourses, '#ocf226-view-search');
+            if (courses.length === 0) {
+                $('#ocf226-view-table-wrapper').show();
+                $('#ocf226-view-empty').hide();
+                $('#ocf226-view-tbody').html('<tr><td colspan="9" class="text-center fze text-muted py-3">No courses match your search.</td></tr>');
+                $('#ocf226-view-pagination').empty();
+                return;
+            }
+
+            const total = courses.length;
             const totalPages = Math.max(1, Math.ceil(total / OCF226_PAGE_SIZE));
             if (ocf226ViewPage > totalPages) ocf226ViewPage = totalPages;
             if (ocf226ViewPage < 1) ocf226ViewPage = 1;
 
             const start = (ocf226ViewPage - 1) * OCF226_PAGE_SIZE;
-            const pageCourses = ocf226ViewCourses.slice(start, start + OCF226_PAGE_SIZE);
+            const pageCourses = courses.slice(start, start + OCF226_PAGE_SIZE);
             const feeMap = ocf226ViewFeesCache[dept] || {};
 
             let rows = '';
@@ -14876,10 +15309,13 @@ function dsFormatDisplay(dateStr) {
                                 </button>`
                     : '<span class="text-muted fze small">Not set</span>';
 
+                // Duration lives on the course record (read-only display)
+                const duration = c.duration || '—';
                 rows += `
                             <tr data-id="${f ? f.id : ''}">
                                 <td class="fze text-center align-middle">${index}</td>
                                 <td class="fze main-font text-capitalize align-middle">${courseName}</td>
+                                <td class="fze main-font text-center align-middle">${duration}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.old_fee1 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.old_fee2 : 0)}</td>
                                 <td class="fze main-font text-center align-middle">${money(f ? f.old_fee3 : 0)}</td>
@@ -14921,7 +15357,7 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '.ocf226-view-page-link', function (e) {
             e.preventDefault();
             const p = parseInt($(this).data('page'), 10);
-            const totalPages = Math.max(1, Math.ceil(ocf226ViewCourses.length / OCF226_PAGE_SIZE));
+            const totalPages = Math.max(1, Math.ceil(ocfSearchFilter(ocf226ViewCourses, '#ocf226-view-search').length / OCF226_PAGE_SIZE));
             if (isNaN(p) || p < 1 || p > totalPages || p === ocf226ViewPage) return;
             ocf226ViewPage = p;
             renderOcf226ViewPage(lastOcf226ViewDept);
@@ -14932,6 +15368,9 @@ function dsFormatDisplay(dateStr) {
             const btn = $(this);
             $('#ocf226-edit-id').val(btn.data('id'));
             $('#ocf226-edit-course-name').text(btn.data('course'));
+            // Read-only duration: resolved from the cached course list
+            const editCourseRow = ocf226ViewCourses.find(x => x.course === btn.data('course'));
+            $('#ocf226-edit-course-duration').text(editCourseRow ? (editCourseRow.duration || '—') : '—');
             $('#ocf226-edit-old-fee1').val(btn.data('old1'));
             $('#ocf226-edit-old-fee2').val(btn.data('old2'));
             $('#ocf226-edit-old-fee3').val(btn.data('old3'));
@@ -15397,8 +15836,8 @@ function dsFormatDisplay(dateStr) {
                                 '<tr>' +
                                 '<td class="fze main-font text-center">' + (i + 1) + '</td>' +
                                 '<td class="fze main-font">' + (item.session_name || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.start_date || 'N/A') + '</td>' +
-                                '<td class="fze main-font text-center">' + (item.end_date || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (formatDateForDisplay(item.start_date) || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' + (formatDateForDisplay(item.end_date) || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + statusBadge + '</td>' +
                                 '<td class="fze main-font text-center">' + currentBadge + '</td>' +
                                 '<td class="fze main-font text-center">' +
@@ -15434,11 +15873,18 @@ function dsFormatDisplay(dateStr) {
             e.preventDefault();
             var $form = $(this);
             var btn = $form.find('button[type="submit"]');
+            var startDate = convertDateToIso($form.find('[name="start_date"]').val());
+            var endDate = convertDateToIso($form.find('[name="end_date"]').val());
+            var formData = $form.serializeArray().map(function(field) {
+                if (field.name === 'start_date') field.value = startDate;
+                if (field.name === 'end_date') field.value = endDate;
+                return field;
+            });
             btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
             $.ajax({
                 url: '{{ route("academics-22-26-add-session") }}',
                 method: 'POST',
-                data: $form.serialize(),
+                data: $.param(formData),
                 success: function(r) {
                     $form.find('.academics-22-26-add-session-result').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + r.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
                     $form[0].reset();
@@ -15495,8 +15941,8 @@ function dsFormatDisplay(dateStr) {
             var btn = $(this);
             $('#edit-session-226-id').val(btn.data('id'));
             $('#edit-session-226-name').val(btn.data('name'));
-            $('#edit-session-226-start').val(btn.data('start'));
-            $('#edit-session-226-end').val(btn.data('end'));
+            $('#edit-session-226-start').val(formatDateForDisplay(btn.data('start')));
+            $('#edit-session-226-end').val(formatDateForDisplay(btn.data('end')));
             $('#edit-session-226-status').val(btn.data('status'));
             $('.edit-session-226-result').empty();
             $('#edit-session-226-modal').modal('show');
@@ -15507,11 +15953,18 @@ function dsFormatDisplay(dateStr) {
             e.preventDefault();
             var $form = $(this);
             var btn = $form.find('button[type="submit"]');
+            var startDate = convertDateToIso($form.find('[name="start_date"]').val());
+            var endDate = convertDateToIso($form.find('[name="end_date"]').val());
+            var formData = $form.serializeArray().map(function(field) {
+                if (field.name === 'start_date') field.value = startDate;
+                if (field.name === 'end_date') field.value = endDate;
+                return field;
+            });
             btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
             $.ajax({
                 url: '{{ route("academics-22-26-update-session", ["id" => "__ID__"]) }}'.replace('__ID__', $('#edit-session-226-id').val()),
                 method: 'POST',
-                data: $form.serialize() + '&_method=PATCH',
+                data: $.param(formData) + '&_method=PATCH',
                 success: function(r) {
                     if (r.status === 'success') {
                         $('#edit-session-226-modal').modal('hide');
@@ -15635,7 +16088,6 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
-        // ── Old Batch: Course change → reset session options ──
         // ── Old Batch: Course change → load sessions dynamically ──
         $(document).on('change', '#academics-22-26-batch-course', function() {
             refreshBatch226SessionOptions();
@@ -15889,11 +16341,12 @@ function dsFormatDisplay(dateStr) {
                 success: function(res) {
                     if (res.success && res.batches && res.batches.length > 0) {
                         // Hide months that already have an exam held record for this course+session
-                        var recorded = res.exam_held_months || [];
+                        // (compare trimmed + case-insensitive so formatting drift doesn't leak an added month)
+                        var recorded = (res.exam_held_months || []).map(function(m) { return String(m).trim().toLowerCase(); });
                         var available = 0;
                         var opts = '<option value="">Choose Batch</option>';
                         $.each(res.batches, function(_, b) {
-                            if (recorded.indexOf(b) === -1) {
+                            if (recorded.indexOf(String(b).trim().toLowerCase()) === -1) {
                                 opts += '<option value="' + b + '">' + b + '</option>';
                                 available++;
                             }
@@ -16088,8 +16541,8 @@ function dsFormatDisplay(dateStr) {
             var btn = $(this);
             $('#edit-session-226-id').val(btn.data('id'));
             $('#edit-session-226-name').val(btn.data('name'));
-            $('#edit-session-226-start').val(btn.data('start'));
-            $('#edit-session-226-end').val(btn.data('end'));
+            $('#edit-session-226-start').val(formatDateForDisplay(btn.data('start')));
+            $('#edit-session-226-end').val(formatDateForDisplay(btn.data('end')));
             $('.edit-session-226-result').empty();
             $('#edit-session-226-modal').modal('show');
         });
@@ -16171,6 +16624,7 @@ function dsFormatDisplay(dateStr) {
             $('#academics-22-26-occ-course').html('<option value="">Choose Course</option>');
             $('#academics-22-26-occ-session').html('<option value="">Choose Department & Course First</option>');
             $('#academics-22-26-occ-year').html('<option value="">Select Session First</option>');
+            $('#academics-22-26-occ-month').html('<option value="">Select Course & Session First</option>');
             $('.226-seat-availability-msg').text('');
             if (!dept) return;
             $.ajax({
@@ -16190,10 +16644,12 @@ function dsFormatDisplay(dateStr) {
 
         // ── Old Occupied: Course → Load Sessions ──
         $(document).on('change', '#academics-22-26-occ-course', function() {
+            _occSessionDates = {};
             var course = $(this).val();
             var $s = $('#academics-22-26-occ-session');
             $s.html('<option value="">Loading sessions...</option>');
             $('#academics-22-26-occ-year').html('<option value="">Select Session First</option>');
+            $('#academics-22-26-occ-month').html('<option value="">Select Course & Session First</option>');
             $('.226-seat-availability-msg').text('');
             if (!course) {
                 $s.html('<option value="">Choose Department & Course First</option>');
@@ -16217,6 +16673,10 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
+        // Track session date range so the month dropdown can be filtered by
+        // the selected year (session start/end dates drive the valid months).
+        var _occSessionDates = {}; // { session_name: { start: Carbon-string, end: Carbon-string } }
+
         // ── Old Occupied: Session → Populate Year from session name ──
         $(document).on('change', '#academics-22-26-occ-session', function() {
             var session = $(this).val();
@@ -16237,19 +16697,50 @@ function dsFormatDisplay(dateStr) {
                 yrHtml = '<option value="">Select Session First</option>';
             }
             $('#academics-22-26-occ-year').html(yrHtml);
+            // Reset stored dates for the previous session when a new one is picked.
+            _occSessionDates = {};
+            if (session) {
+                // Fetch session start/end dates so year-based month filtering can
+                // restrict months to the intersection of the year and the session.
+                $.get('{{ route("academics-22-26-fetch-sessions-for-batch") }}', { course: '', source: 'occupied' }, function(data) {
+                    if (Array.isArray(data)) {
+                        for (var i = 0; i < data.length; i++) {
+                            if (data[i].session_name === session && data[i].start_date && data[i].end_date) {
+                                _occSessionDates[session] = {
+                                    start: data[i].start_date,
+                                    end:   data[i].end_date
+                                };
+                                break;
+                            }
+                        }
+                    }
+                }).fail(function() { /* ignore – month filtering degrades gracefully */ });
+            }
             loadOccupied226BatchMonths();
         });
 
-        // ── Old Occupied: Course/Session → Load Months from Batch Data ──
+        // ── Old Occupied: Year → Re-filter months by the selected year ──
+        $(document).on('change', '#academics-22-26-occ-year', function() {
+            loadOccupied226BatchMonths();
+        });
+
+        // ── Old Occupied: Course/Session (+ optional Year) → Load Months from Batch Data ──
         function loadOccupied226BatchMonths() {
-            var course = $('#academics-22-26-occ-course').val();
-            var session = $('#academics-22-26-occ-session').val();
-            if (!course || !session) {
+            var department = $('#academics-22-26-occ-dept').val();
+            var course     = $('#academics-22-26-occ-course').val();
+            var session    = $('#academics-22-26-occ-session').val();
+            var year       = $('#academics-22-26-occ-year').val();
+            if (!department || !course || !session) {
                 $('#academics-22-26-occ-month').html('<option value="">Select Course & Session First</option>');
                 return;
             }
             $('#academics-22-26-occ-month').html('<option value="">Loading months...</option>');
-            $.get('{{ route("academics-22-26-get-batch-months") }}', { course: course, session: session }, function(res) {
+            $.get('{{ route("academics-22-26-get-batch-months") }}', {
+                department: department,
+                course:     course,
+                session:    session,
+                year:       year
+            }, function(res) {
                 if (res.success && res.batches && res.batches.length > 0) {
                     var configured = res.configured_months || [];
                     var opts = '<option value="">Select Month</option>';
@@ -16444,6 +16935,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="text-capitalize fze main-font text-center">' + stu.enrollment_no + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_name || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_course || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (stu.course_year || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (stu.course_month || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_centre || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">';
                         html += '<a href="{{ route("admin-old-marksheet-edit", "") }}/' + stu.enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Enter Marks (Auto-Approved)"><i class="fa-solid fa-file-invoice me-1"></i>Enter Marks</a>';
@@ -16451,7 +16944,7 @@ function dsFormatDisplay(dateStr) {
                         html += '</tr>';
                     });
                 } else {
-                    html = '<tr><td colspan="6" class="text-center text-muted fze py-4">No old students pending marks entry — all marksheets approved.</td></tr>';
+                    html = '<tr><td colspan="8" class="text-center text-muted fze py-4">No old students pending marks entry — all marksheets approved.</td></tr>';
                 }
                 $('#admin-old-marks-entry-tbody').html(html);
                 paginateOldTables();
@@ -16464,7 +16957,7 @@ function dsFormatDisplay(dateStr) {
         const institute = $('#old-stu-marksheet-pending-institute-filter').val();
         const search = $('#old-stu-marksheet-pending-search-input').val();
 
-        showMarksheetTableLoading('#old-stu-marksheet-pending-tbody', '#old-stu-marksheet-pending-empty', 6);
+        showMarksheetTableLoading('#old-stu-marksheet-pending-tbody', '#old-stu-marksheet-pending-empty', 8);
 
         $.ajax({
             url: '{{ route("admin-old-marksheet-pending") }}',
@@ -16481,6 +16974,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="fze">' + fullName + '</td>';
                         html += '<td class="fze">' + (stu.old_centre || '-') + '</td>';
                         html += '<td class="fze">' + (stu.old_course || '-') + '</td>';
+                        html += '<td class="fze text-center">' + (stu.course_year || '-') + '</td>';
+                        html += '<td class="fze text-center">' + (stu.course_month || '-') + '</td>';
                         html += '<td>';
                         html += '<div class="d-flex flex-column align-items-center gap-1" style="min-width:240px;">';
                         stu.semesters.forEach(function(sem) {
@@ -16505,7 +17000,7 @@ function dsFormatDisplay(dateStr) {
                 }
             },
             error: function() {
-                $('#old-stu-marksheet-pending-tbody').html('<tr><td colspan="6" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load old marksheets.</td></tr>');
+                $('#old-stu-marksheet-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load old marksheets.</td></tr>');
                 $('#old-stu-marksheet-pending-empty').hide();
             }
         });
@@ -16669,6 +17164,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="text-capitalize fze main-font text-center">' + stu.enrollment_no + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_name || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_course || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (stu.course_year || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (stu.course_month || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (stu.old_centre || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">';
                         html += '<a href="{{ route("admin-226-marksheet-edit", "") }}/' + stu.enrollment_no + '" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Enter Marks (Auto-Approved)"><i class="fa-solid fa-file-invoice me-1"></i>Enter Marks</a>';
@@ -16676,7 +17173,7 @@ function dsFormatDisplay(dateStr) {
                         html += '</tr>';
                     });
                 } else {
-                    html = '<tr><td colspan="6" class="text-center text-muted fze py-4">No 22-26 students pending marks entry — all marksheets approved.</td></tr>';
+                    html = '<tr><td colspan="8" class="text-center text-muted fze py-4">No 22-26 students pending marks entry — all marksheets approved.</td></tr>';
                 }
                 $('#admin-226-marks-entry-tbody').html(html);
                 paginateOldTables();
@@ -16689,7 +17186,7 @@ function dsFormatDisplay(dateStr) {
         const institute = $('#stu226-marksheet-pending-institute-filter').val();
         const search = $('#stu226-marksheet-pending-search-input').val();
 
-        showMarksheetTableLoading('#stu226-marksheet-pending-tbody', '#stu226-marksheet-pending-empty', 6);
+        showMarksheetTableLoading('#stu226-marksheet-pending-tbody', '#stu226-marksheet-pending-empty', 8);
 
         $.ajax({
             url: '{{ route("admin-226-marksheet-pending") }}',
@@ -16706,6 +17203,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="fze">' + fullName + '</td>';
                         html += '<td class="fze">' + (stu.old_centre || '-') + '</td>';
                         html += '<td class="fze">' + (stu.old_course || '-') + '</td>';
+                        html += '<td class="fze text-center">' + (stu.course_year || '-') + '</td>';
+                        html += '<td class="fze text-center">' + (stu.course_month || '-') + '</td>';
                         html += '<td>';
                         html += '<div class="d-flex flex-column align-items-center gap-1" style="min-width:240px;">';
                         stu.semesters.forEach(function(sem) {
@@ -16730,7 +17229,7 @@ function dsFormatDisplay(dateStr) {
                 }
             },
             error: function() {
-                $('#stu226-marksheet-pending-tbody').html('<tr><td colspan="6" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load 22-26 marksheets.</td></tr>');
+                $('#stu226-marksheet-pending-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load 22-26 marksheets.</td></tr>');
                 $('#stu226-marksheet-pending-empty').hide();
             }
         });

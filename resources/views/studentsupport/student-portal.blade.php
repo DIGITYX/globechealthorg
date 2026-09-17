@@ -248,12 +248,21 @@
                                 id="oci-total-fees" readonly style="color: green; font-weight: bold;">
                         </div>
                         <div class="col-12 mb-2">
-                            <div class="alert alert-success mb-0 py-2" style="background-color:#e8f5e9; border:1px solid #a5d6a7;">
+                            {{-- Normal departments: first deposit now, rest after approval --}}
+                            <div id="oci-deposit-block" class="alert alert-success mb-0 py-2" style="background-color:#e8f5e9; border:1px solid #a5d6a7;">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <span class="fze main-font fw-bold" style="color:#2e7d32;"><i class="bi bi-cash-stack me-2"></i>First Time Deposit (Admission + Registration)</span>
                                     <span class="fze main-font fw-bold" style="color:#2e7d32; font-size:1.1rem;" id="oci-first-deposit">₹0.00</span>
                                 </div>
                                 <small class="fze main-font text-muted">Remaining semester fees to be paid after admin approval.</small>
+                            </div>
+                            {{-- Full-payment departments: pay the whole course fee now --}}
+                            <div id="oci-fullpay-block" class="alert alert-warning mb-0 py-2" style="display:none; background-color:#fff8e1; border:1px solid #ffe082;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fze main-font fw-bold" style="color:#e65100;"><i class="bi bi-cash-coin me-2"></i>Full Payment (Pay Now)</span>
+                                    <span class="fze main-font fw-bold" style="color:#e65100; font-size:1.1rem;" id="oci-fullpay-amount">₹0.00</span>
+                                </div>
+                                <small class="fze main-font text-muted">This department requires the full course fee to be paid now. Nothing will be collected after admin approval.</small>
                             </div>
                         </div>
                     </div>
@@ -265,7 +274,7 @@
                         name="applicant-CSession" value="{{ old('applicant-CSession') }}">
                         <option class="fze main-font" value="">Course Session</option>
                         @forelse($allSessions as $session)
-                            <option value="{{ $session->session_name }}" class="main-font fze text-capitalize">
+                            <option value="{{ $session->session_name }}" data-start="{{ $session->start_date }}" data-end="{{ $session->end_date }}" class="main-font fze text-capitalize">
                                 {{ $session->session_name }}</option>
                         @empty
                             <option value="" class="main-font fze text-capitalize">No active sessions found
@@ -351,7 +360,7 @@
                                     placeholder="Choose Your Profile" aria-label="Choose Your Profile"
                                     id="applicant-profile" name="applicant-profile" aria-describedby="basic-addon99">
                             </div>
-                            <small class="text-muted fze main-font small">Allowed: JPG, PNG | Max: 300KB</small>
+                            <small class="text-muted fze main-font small">Allowed: JPG, PNG, GIF | Max: 100KB</small>
                             @error('applicant-profile')
                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                             @enderror
@@ -377,7 +386,7 @@
                                     id="applicant-signature" name="applicant-signature"
                                     aria-describedby="basic-addon-sig">
                             </div>
-                            <small class="text-muted fze main-font small">Allowed: JPG, PNG | Max: 300KB</small>
+                            <small class="text-muted fze main-font small">Allowed: JPG, PNG | Max: 50KB</small>
                             @error('applicant-signature')
                                 <p class="text-danger fst-italic fze">{{ $message }}</p>
                             @enderror
@@ -553,10 +562,10 @@
 
                 populateYearFromSession();
 
-                $(courseSelector + ', ' + sessionSelector).on('change', function() {
-                    populateYearFromSession();
+                function loadMonths() {
                     const course = $(courseSelector).val();
                     const session = $(sessionSelector).val();
+                    const year = $("#applicant-CYear").val();
 
                     if (!course || !session) {
                         $(monthSelector).html('<option value="">Select Course and Session First</option>');
@@ -568,7 +577,8 @@
                         type: 'GET',
                         data: {
                             course: course,
-                            session: session
+                            session: session,
+                            year: year
                         },
                         success: function(response) {
                             if (response.success) {
@@ -594,12 +604,27 @@
                             $(monthSelector).html(options);
                         }
                     });
-                });
+                }
+
+                $(courseSelector).on('change', loadMonths);
+                $(sessionSelector).on('change', function() { populateYearFromSession(); loadMonths(); });
+                $("#applicant-CYear").on('change', loadMonths);
             }
+
+            // ── Department Full Payment → show "pay full course fee now" block ──
+            // Declared before the ready block so the course-change handler can use it.
+            var departmentFullPaymentMap = {
+                @foreach($allDepartments as $dept)
+                    "{!! $dept->academic_department_name !!}": {{ $dept->full_payment ? 'true' : 'false' }},
+                @endforeach
+            };
 
             $(document).ready(function() {
                 $(this).on('change', '#applicant-CD', function() {
                     var val = $(this).val();
+                    // Carry the selected department's full-payment flag onto every
+                    // course option so the course change handler can read it.
+                    var deptFullPay = departmentFullPaymentMap[val] ? 1 : 0;
                     $.ajax({
                         url: "{{ route('course-fetch') }}",
                         method: 'POST',
@@ -624,7 +649,8 @@
                                             .academic_registration_fees || '') +
                                         '" data-semyearly-fees="' + (value
                                             .academic_semoryearly_fees || '') +
-                                        '" class="text-capitalize main-font fze">' +
+                                        '" data-full-payment="' + deptFullPay + '"' +
+                                        ' class="text-capitalize main-font fze">' +
                                         value.academic_course_name + '</option>');
                                 });
                             } else {
@@ -675,6 +701,22 @@
                             minimumFractionDigits: 2,
                             maximumFractionDigits: 2
                         }));
+                        // Full-payment departments: show the total as "pay now" instead
+                        var totalFeesNum = parseFloat(fees) || 0;
+                        $('#oci-fullpay-amount').text('\u20B9' + totalFeesNum.toLocaleString('en-IN', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        }));
+                        // Full-payment departments: pay the whole course fee now.
+                        // Flag rides on the selected option (set from the dept map).
+                        var isFullPay = selected.data('full-payment') == 1;
+                        if (isFullPay) {
+                            $('#oci-deposit-block').hide();
+                            $('#oci-fullpay-block').show();
+                        } else {
+                            $('#oci-fullpay-block').hide();
+                            $('#oci-deposit-block').show();
+                        }
                         $('#course-fees-display').hide();
                     } else {
                         $('#online-course-info-panel').hide();

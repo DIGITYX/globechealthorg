@@ -12,6 +12,10 @@
                             <option value="">-- Select Department --</option>
                         </select>
                     </div>
+                    <div class="col-md-4">
+                        <label class="form-label fze main-font text-capitalize">search</label>
+                        <input type="text" class="form-control shadow-none fze main-font" id="ocf-add-search" placeholder="Search by course / duration...">
+                    </div>
                 </div>
                 <div id="ocf-add-table-wrapper" style="display:none;">
                     <div class="d-flex justify-content-end mb-2">
@@ -25,6 +29,7 @@
                                 <tr>
                                     <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">Sr. No.</th>
                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Course Duration</th>
                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 1</th>
                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 2</th>
                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 3</th>

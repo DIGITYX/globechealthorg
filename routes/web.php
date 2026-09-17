@@ -777,6 +777,7 @@ Route::middleware("auth:center")->group(function () {
     Route::controller(InstituteController::class)->group(function () {
         // ─── Dashboard (always accessible) ───
         Route::get("institute-dashboard", "index")->name("center-dashboard");
+        Route::get("institute/dashboard/amount-due", "GetAmountDue")->name("institute-dashboard-amount-due");
 
         // ─── Wallet (always accessible when expired) ───
         Route::get("institute/wallet", "WalletDashboard")->name("institute-wallet-dashboard");

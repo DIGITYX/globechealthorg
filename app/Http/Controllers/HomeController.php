@@ -50,11 +50,12 @@ class HomeController extends Controller
         $landingContent = \App\Models\LandingContents::first();
         $ahaEdgeImage = $landingContent ? $landingContent->aha_edge_image : null;
         $landingblogs->each(function ($singleblog) {
-            $words = str_word_count($singleblog->blog_content, 1);
+            $plainText = strip_tags($singleblog->blog_content);
+            $words = str_word_count($plainText, 1);
             $singleblog->truncated_text =
                 count($words) > 25
                     ? implode(" ", array_slice($words, 0, 25)) . "..."
-                    : $singleblog->blog_content;
+                    : $plainText;
         });
 
         // Stats counters
@@ -134,11 +135,12 @@ class HomeController extends Controller
     {
         $blogs = BlogsContent::orderBy("id", "desc")->get();
         $blogs->each(function ($singleblog) {
-            $words = str_word_count($singleblog->blog_content, 1);
+            $plainText = strip_tags($singleblog->blog_content);
+            $words = str_word_count($plainText, 1);
             $singleblog->truncated_text =
                 count($words) > 40
                     ? implode(" ", array_slice($words, 0, 40)) . "..."
-                    : $singleblog->blog_content;
+                    : $plainText;
         });
         return view('all-blogs', compact('blogs'));
     }

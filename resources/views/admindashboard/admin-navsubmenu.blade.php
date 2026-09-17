@@ -32,8 +32,8 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-view-eligibility"><i class="bi bi-list-check me-2"></i>view eligibility</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-add-syllabus">add syllabus</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-view-syllabus">view syllabus</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-timetable"><i class="bi bi-collection me-2"></i>batch schedule</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-session"><i class="bi bi-calendar-range me-2"></i>session</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-timetable"><i class="bi bi-collection me-2"></i>batch schedule</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-occupied"><i class="bi bi-people me-2"></i>occupied</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-datesheet"><i class="bi bi-calendar2-week me-2"></i>datesheet</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-exam-held"><i class="bi bi-calendar-check me-2"></i>exam held</li>
@@ -46,8 +46,8 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-add-department"><i class="bi bi-building me-2"></i>add department</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-add-course"><i class="bi bi-book me-2"></i>add course</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-view-course"><i class="bi bi-eye me-2"></i>view course</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-timetable"><i class="bi bi-collection me-2"></i>batch schedule</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-session"><i class="bi bi-calendar-range me-2"></i>session</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-timetable"><i class="bi bi-collection me-2"></i>batch schedule</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-occupied"><i class="bi bi-people me-2"></i>occupied</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-exam-held"><i class="bi bi-calendar-check me-2"></i>exam held</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-old-center-fee-add"><i class="bi bi-currency-rupee me-2"></i>add center fee</li>
@@ -61,8 +61,8 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-22-26-add-department"><i class="bi bi-building me-2"></i>add department</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-22-26-add-course"><i class="bi bi-book me-2"></i>add course</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-22-26-view-course"><i class="bi bi-eye me-2"></i>view course</li>
-            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-22-26-timetable"><i class="bi bi-collection me-2"></i>batch schedule</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-22-26-session"><i class="bi bi-calendar-range me-2"></i>session</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-22-26-timetable"><i class="bi bi-collection me-2"></i>batch schedule</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-22-26-occupied"><i class="bi bi-people me-2"></i>occupied</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-22-26-exam-held"><i class="bi bi-calendar-check me-2"></i>exam held</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-22-26-center-fee-add"><i class="bi bi-currency-rupee me-2"></i>add center fee</li>

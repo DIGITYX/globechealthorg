@@ -78,6 +78,7 @@ use App\Services\PassoutService;
 use App\Services\StudentDocumentService;
 use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -630,53 +631,70 @@ class AdminController extends Controller
 
     public function CreatecourseContent(Request $request)
     {
-        $request->validate([
-            "website-course-about" => "required|min:2",
-            "website-course-description" => "nullable",
-            "website-course-image-tags" => "required",
-            "website-course-image" => "required|mimes:png,jpg,jpeg|max:2048",
-        ], [
-            "website-course-about.required" => "The course content is required!",
-            "website-course-about.min" => "The course content must be at least 2 characters long!",
-            "website-course-image-tags.required" => "The course img tags are required!",
-            "website-course-image.required" => "A course img file is required!",
-            "website-course-image.mimes" => "The course img must be an PNG, JPG, JPEG file!",
-            "website-course-image.max" => "The course image must not exceed 2 MB!",
-        ]);
+        try {
+            $request->validate([
+                "website-course-about" => "required|min:2",
+                "website-course-description" => "nullable|string",
+                "website-course-image-tags" => "required|min:2",
+                "website-course-image" => "required|mimes:png,jpg,jpeg|max:2048",
+            ], [
+                "website-course-about.required" => "The course content is required!",
+                "website-course-about.min" => "The course content must be at least 2 characters long!",
+                "website-course-image-tags.required" => "The course img tags are required!",
+                "website-course-image-tags.min" => "The course img tags must be at least 2 characters long!",
+                "website-course-image.required" => "A course img file is required!",
+                "website-course-image.mimes" => "The course img must be an PNG, JPG, JPEG file!",
+                "website-course-image.max" => "The course image must not exceed 2 MB!",
+            ]);
 
-        $image = $request->file("website-course-image");
-        $imageSize = getimagesize($image);
-        if ($imageSize[0] < 800 || $imageSize[1] < 400) {
+            $image = $request->file("website-course-image");
+            $imagePath = $image->getPathname();
+            $imageSize = @getimagesize($imagePath);
+            
+            if (!$imageSize) {
+                return response()->json([
+                    "status" => "error",
+                    "message" => "Invalid image file. Please upload a valid PNG, JPG, or JPEG image.",
+                ], 422);
+            }
+            
+            if ($imageSize[0] < 800 || $imageSize[1] < 400) {
+                return response()->json([
+                    "status" => "error",
+                    "message" => "Image dimensions must be at least 800x400 pixels!",
+                ], 422);
+            }
+
+            $getData = $request->only([
+                "website-course-about",
+                "website-course-description",
+                "website-course-image-tags",
+            ]);
+
+            $matchData = [
+                "about_course" => $getData["website-course-about"],
+                "course_description" => $getData["website-course-description"] ?? null,
+                "course_img_tags" => $getData["website-course-image-tags"],
+            ];
+
+            if ($request->hasFile("website-course-image")) {
+                $matchData["course_img"] = $request
+                    ->file("website-course-image")
+                    ->store("landingcourse", "public");
+            }
+
+            CourseContent::create($matchData);
+
+            return response()->json([
+                "status" => "success",
+                "message" => "Course added successfully!",
+            ]);
+        } catch (\Exception $e) {
             return response()->json([
                 "status" => "error",
-                "message" => "Image dimensions must be at least 800x400 pixels!",
-            ], 422);
+                "message" => "An error occurred: " . $e->getMessage(),
+            ], 500);
         }
-
-        $getData = $request->only([
-            "website-course-about",
-            "website-course-description",
-            "website-course-image-tags",
-        ]);
-
-        $matchData = [
-            "about_course" => $getData["website-course-about"],
-            "course_description" => $getData["website-course-description"] ?? null,
-            "course_img_tags" => $getData["website-course-image-tags"],
-        ];
-
-        if ($request->hasFile("website-course-image")) {
-            $matchData["course_img"] = $request
-                ->file("website-course-image")
-                ->store("landingcourse", "public");
-        }
-
-        CourseContent::create($matchData);
-
-        return response()->json([
-            "status" => "success",
-            "message" => "Course added successfully!",
-        ]);
     }
 
     public function FetchCourseContent()
@@ -788,7 +806,7 @@ class AdminController extends Controller
             [
                 "website-youtube-videos-images-tags" => "required|min:2",
                 "website-youtube-videos-url" => "required|min:2|url",
-                "website-video-image" => "required|mimes:png,jpg,jpeg|max:300",
+                "website-video-image" => "required|mimes:png,jpg,jpeg|max:500",
             ],
             [
                 "website-youtube-videos-images-tags.required" =>
@@ -806,7 +824,7 @@ class AdminController extends Controller
                 "website-video-image.mimes" =>
                     "The video img must be an PNG, JPG, JPEG file!",
                 "website-video-image.max" =>
-                    "The video Img file size must not exceed 300 KB!",
+                    "The video Img file size must not exceed 500 KB!",
             ],
         );
 
@@ -870,7 +888,7 @@ class AdminController extends Controller
                         "update-youtube-modal-firstinput" => "nullable|min:2",
                         "update-youtube-modal-thirdinput" => "nullable|min:2",
                         "update-youtube-modal-secondinput" =>
-                            "nullable|mimes:png,jpg,jpeg|max:300",
+                            "nullable|mimes:png,jpg,jpeg|max:500",
                     ],
                     [
                         "update-youtube-modal-firstinput.min" =>
@@ -1151,7 +1169,7 @@ class AdminController extends Controller
             [
                 "website-blog-title" => "required|min:2",
                 "website-blog-content" => "required",
-                "website-blog-image" => "required|mimes:png,jpg,jpeg|max:250",
+                "website-blog-image" => "required|mimes:png,jpg,jpeg|max:500",
             ],
             [
                 "website-blog-title.required" => "The blog title is required!",
@@ -1164,7 +1182,7 @@ class AdminController extends Controller
                 "website-blog-image.mimes" =>
                     "The blog image must be a PNG, JPG, or JPEG file!",
                 "website-blog-image.max" =>
-                    "The blog image file size must not exceed 250 KB!",
+                    "The blog image file size must not exceed 500 KB!",
             ],
         );
 
@@ -1226,7 +1244,7 @@ class AdminController extends Controller
                         "update-blog-modal-firstinput" => "nullable|min:2",
                         "update-blog-modal-thirdinput" => "nullable",
                         "update-blog-modal-secondinput" =>
-                            "nullable|mimes:png,jpg,jpeg|max:300",
+                            "nullable|mimes:png,jpg,jpeg|max:500",
                     ],
                     [
                         "update-blog-modal-firstinput.min" =>
@@ -2091,81 +2109,27 @@ class AdminController extends Controller
             \App\Models\StudentAcademicPgDetails::create($pgMatchData);
         }
 
-        // After academic details saved, check wallet and generate enrollment + approve
+        // After academic details saved the student simply stays PENDING — same as
+        // the online admission flow. Wallet is checked/cut only when admin approves
+        // from the pending tab, never automatically here.
         $linkKey = $getData["student_enrollment_no_one"];
         $student = \App\Models\InstituteStudentPersonalDetails::where('application_no', $linkKey)
             ->orWhere('applicant_enrollment_no', $linkKey)
             ->first();
 
-        $applicationNo = $student ? $student->application_no : $linkKey;
-        $enrollmentNo = null;
-        $approved = false;
-        $walletWarning = null;
-
         if ($student) {
-            $institute = \App\Models\AddInstitute::where('institute_name', $student->institute_name)->first();
-            $courseFees = \App\Models\CreateCourse::where('academic_course_name', $student->applicant_course)->value('academic_total_fees');
-            $courseFees = $courseFees ? (float) $courseFees : 0;
-
-            if ($institute && $courseFees > 0) {
-                $walletService = new \App\Services\WalletService();
-                if ($walletService->hasSufficientBalance($institute->id, $courseFees)) {
-                    // Wallet sufficient - generate enrollment, debit, approve
-                    $enrollmentNo = 'G' . rand(100000000, 999999999);
-                    try {
-                        DB::transaction(function () use ($student, $enrollmentNo, $institute, $courseFees, $walletService) {
-                            $student->update([
-                                'applicant_enrollment_no' => $enrollmentNo,
-                                'status' => 'approved',
-                            ]);
-
-                            $walletService->debit(
-                                $institute->id,
-                                $courseFees,
-                                'student_admission_admin',
-                                $enrollmentNo,
-                                'admin',
-                                Auth::guard('admin')->id(),
-                                $student->applicant_course_session ?? null,
-                            );
-                        });
-                        $approved = true;
-                    } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
-                        // Race condition — wallet was depleted between check and debit
-                        $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
-                        $student->update(['status' => 'pending']);
-                        $walletWarning = "Wallet balance became insufficient during processing. Student saved as pending.";
-                    }
-                } else {
-                    // Wallet insufficient - save as pending, no enrollment
-                    $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
-                    $walletWarning = "Institute wallet has insufficient balance. Current balance: ₹{$currentBalance}, Required: ₹{$courseFees}. Student saved as pending. Admin will approve after wallet top-up.";
-                }
-            } else {
-                // No institute or zero fees - approve directly without wallet
-                $enrollmentNo = 'G' . rand(100000000, 999999999);
-                $student->update([
-                    'applicant_enrollment_no' => $enrollmentNo,
-                    'status' => 'approved',
-                    'serial_no' => rand(10000, 99999),
-                    'certificate_no' => rand(10000, 99999),
-                    'barcode_no' => rand(100000000000, 999999999999),
-                ]);
-                $approved = true;
-            }
+            $student->update(['status' => 'pending']);
         }
 
-        $message = $approved
-            ? 'Academic details saved. Student approved! Enrollment No: ' . $enrollmentNo
-            : 'Academic details saved. Student is pending approval.';
+        $applicationNo = $student ? $student->application_no : $linkKey;
 
         return response()->json([
             'status' => 'success',
-            'message' => $message,
+            'message' => 'Academic details saved successfully! Application submitted for admin approval.',
             'application_no' => $applicationNo,
-            'enrollment_no' => $enrollmentNo,
-            'approved' => $approved,
-            'wallet_warning' => $walletWarning,
+            'enrollment_no' => null,
+            'approved' => false,
+            'wallet_warning' => null,
         ]);
     }
 
@@ -2853,6 +2817,7 @@ class AdminController extends Controller
                 $request["academic-department-content"],
             "is_visible" => $request->has('academic-department-visibility') ? 1 : 0,
             "has_syllabus" => $request->has('academic-department-has-syllabus') ? 1 : 0,
+            "full_payment" => $request->has('academic-department-full-payment') ? 1 : 0,
         ];
 
         $result = CreateDepartment::create($matchData);
@@ -2889,6 +2854,7 @@ class AdminController extends Controller
                     $validated["department-description"],
                 "is_visible" => $request->has('department-is-visible') ? 1 : 0,
                 "has_syllabus" => $request->has('department-has-syllabus') ? 1 : 0,
+                "full_payment" => $request->has('department-full-payment') ? 1 : 0,
             ],
         );
         if ($department) {
@@ -3890,7 +3856,7 @@ class AdminController extends Controller
             'old_aadhaar_no', 'old_profile_img', 'old_aadhaar_img',
             'old_nationality', 'old_district', 'old_city', 'old_state', 'old_zip', 'old_village', 'old_post',
             'old_course_department', 'old_course', 'old_months',
-            'old_session', 'old_centre', 'status', 'reject_reason', 'legacy_clg_admission_id'
+            'old_session', 'year', 'old_centre', 'status', 'reject_reason', 'legacy_clg_admission_id'
         );
 
         if ($request->filled('legacy')) {
@@ -7228,18 +7194,25 @@ class AdminController extends Controller
                 $sessions = $query->get();
                 return response()->json($sessions);
             } else {
-                // Get session names that already have batch configurations for this course
+                // Session names that already have a batch configuration for this
+                // course. Normalize (trim + lowercase) so that trailing spaces or
+                // casing drift in the stored value doesn't let an already-added
+                // session slip back into the dropdown — that was the cause of
+                // "All sessions added" still occasionally showing a session.
                 $configuredSessions = \App\Models\CourseBatch::where('course', $course)
                     ->pluck('session')
+                    ->filter(fn($s) => $s !== null && trim($s) !== '')
+                    ->map(fn($s) => mb_strtolower(trim($s)))
                     ->unique()
-                    ->toArray();
+                    ->values()
+                    ->all();
 
                 // Return only sessions NOT already configured for this course
-                if (count($configuredSessions) > 0) {
-                    $query->whereNotIn('session_name', $configuredSessions);
-                }
+                // (compared on the same normalized basis).
+                $sessions = $query->get()->filter(function ($s) use ($configuredSessions) {
+                    return !in_array(mb_strtolower(trim($s->session_name)), $configuredSessions, true);
+                })->values();
 
-                $sessions = $query->get();
                 return response()->json($sessions);
             }
         }
@@ -7502,13 +7475,35 @@ class AdminController extends Controller
         }
 
         try {
-            $batches = \App\Models\CourseBatch::where('course', $course)
+            $fallbackToAllMonths = $request->input('source') !== 'occupied';
+
+            $batchQuery = \App\Models\CourseBatch::where('course', $course)
                 ->where('session', $session)
-                ->where('status', 'active')
-                ->pluck('batch_month')
-                ->toArray();
+                ->where('status', 'active');
+
+            // Batch schedules are department-scoped. The Seat Configuration
+            // (occupied) month filter must only show months from a batch
+            // schedule created for THIS exact department + course + session —
+            // otherwise a batch with the same course/session under a different
+            // department leaks its months in. Only enforce this for the
+            // occupied source (and only when a department was supplied) so the
+            // datesheet / exam flows keep their existing behaviour.
+            if (!$fallbackToAllMonths && $department) {
+                $batchQuery->where('department', $department);
+            }
+
+            $batches = $batchQuery->pluck('batch_month')->toArray();
 
             if (empty($batches)) {
+                if (!$fallbackToAllMonths) {
+                    // Months must come from batch schedule only — no all-months fallback
+                    // when populating the Seat Configuration (occupied) month filter.
+                    return response()->json([
+                        'success' => true,
+                        'batches' => [],
+                        'configured_months' => [],
+                    ]);
+                }
                 $batches = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
             } else {
                 $batches = array_map(function($month) {
@@ -7526,33 +7521,44 @@ class AdminController extends Controller
                 $batches = \App\Support\MonthHelper::calendarSort($batches);
             }
 
-            // Filter out batches that already have datesheets for this combination
-            $usedQuery = \App\Models\Datesheet::where('department', $department)
-                ->where('course', $course)
-                ->where('session', $session);
+            // Filter out batches that already have datesheets for this combination.
+            // This only applies to the datesheet/exam flows — the occupied (Seat
+            // Configuration) filter must not hide months because of datesheets; it
+            // is filtered solely by what is already configured in CourseSeat below.
+            if ($fallbackToAllMonths) {
+                $usedQuery = \App\Models\Datesheet::where('department', $department)
+                    ->where('course', $course)
+                    ->where('session', $session);
 
-            if ($year) {
-                $usedQuery->where('year', $year);
-            }
-            if ($semester) {
-                $usedQuery->where('semester', $semester);
-            }
-
-            $usedBatches = $usedQuery->whereNotNull('batch')
-                ->distinct()
-                ->pluck('batch')
-                ->toArray();
-
-            if (!empty($usedBatches)) {
-                $filtered = array_values(array_diff($batches, $usedBatches));
-                if (empty($filtered)) {
-                    return response()->json([
-                        'success' => true,
-                        'batches' => [],
-                        'all_used' => true
-                    ]);
+                if ($year) {
+                    $usedQuery->where('year', $year);
                 }
-                $batches = $filtered;
+                if ($semester) {
+                    $usedQuery->where('semester', $semester);
+                }
+
+                $usedBatches = $usedQuery->whereNotNull('batch')
+                    ->distinct()
+                    ->pluck('batch')
+                    ->toArray();
+
+                if (!empty($usedBatches)) {
+                    // Compare on a normalized (trim + lowercase) basis so a datesheet
+                    // batch value with trailing spaces / different casing still removes
+                    // the matching month. Original batch labels are preserved for display.
+                    $usedNorm = array_map(fn($b) => mb_strtolower(trim((string) $b)), $usedBatches);
+                    $filtered = array_values(array_filter($batches, function ($b) use ($usedNorm) {
+                        return !in_array(mb_strtolower(trim((string) $b)), $usedNorm, true);
+                    }));
+                    if (empty($filtered)) {
+                        return response()->json([
+                            'success' => true,
+                            'batches' => [],
+                            'all_used' => true
+                        ]);
+                    }
+                    $batches = $filtered;
+                }
             }
 
             // Get months already configured in CourseSeat (occupied) for this course+session
@@ -7565,10 +7571,40 @@ class AdminController extends Controller
                     ->all()
             );
 
+            // Months already recorded in exam_held for this course+session — the
+            // Exam Held batch filter uses this to hide a month once its exam-held
+            // record has been added (so a month is never added twice).
+            $examHeldMonths = \App\Support\MonthHelper::calendarSort(
+                \App\Models\ExamHeld::where('course', $course)
+                    ->where('session', $session)
+                    ->whereNotNull('batch')
+                    ->where('batch', '!=', '')
+                    ->pluck('batch')
+                    ->unique()
+                    ->values()
+                    ->all()
+            );
+
+            // When a year is selected, restrict batch months to those that fall
+            // inside the intersection of that calendar year and the session's
+            // start_date/end_date window.
+            // (Applied for the institute admission form's new-student flow which
+            // doesn't send a 'source' param, and for the admin occupied flow which
+            // sends source=occupied.)
+            if ($year) {
+                $allowedMonths = \App\Support\MonthHelper::monthsForSessionYear($session, $year, AcademicSession::class);
+                if ($allowedMonths) {
+                    $batches = array_values(array_filter($batches, function ($m) use ($allowedMonths) {
+                        return in_array($m, $allowedMonths, true);
+                    }));
+                }
+            }
+
             return response()->json([
                 'success' => true,
                 'batches' => $batches,
                 'configured_months' => $seatConfiguredMonths,
+                'exam_held_months' => $examHeldMonths,
             ]);
         } catch (\Exception $e) {
             return response()->json([
@@ -8768,6 +8804,7 @@ class AdminController extends Controller
                 'institutestudentpersonaldetails.institute_name',
                 'institutestudentpersonaldetails.applicant_course',
                 'institutestudentpersonaldetails.applicant_course_session',
+                'institutestudentpersonaldetails.applicant_course_year',
                 'institutestudentpersonaldetails.applicant_course_month',
                 'institutestudentpersonaldetails.applicant_course_department',
                 'marksheet_semesters.exam_held_date'
@@ -9478,6 +9515,7 @@ class AdminController extends Controller
                 \DB::raw('COALESCE(oldstudents_fromnew_institute.old_course, oldstudents_fromnew.old_course) as old_course'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute.old_session, oldstudents_fromnew.old_session) as course_session'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute.old_months, oldstudents_fromnew.old_months) as course_month'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.year, oldstudents_fromnew.year) as course_year'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute.old_course_department, oldstudents_fromnew.old_course_department) as course_department')
             );
 
@@ -9513,6 +9551,8 @@ class AdminController extends Controller
                 'old_name'      => $first->old_name,
                 'old_centre'    => $first->old_centre,
                 'old_course'    => $first->old_course,
+                'course_year'   => $first->course_year,
+                'course_month'  => $first->course_month,
                 'semesters'     => $group->map(function ($s) {
                     return [
                         'semester_id'   => $s->semester_id,
@@ -9544,6 +9584,8 @@ class AdminController extends Controller
                 'old_name'      => $s->old_name,
                 'old_course'    => $s->old_course,
                 'old_centre'    => $s->old_centre,
+                'course_year'   => $s->year,
+                'course_month'  => $s->old_months,
             ]);
 
         return response()->json(['status' => 200, 'students' => $students]);
@@ -10252,6 +10294,7 @@ class AdminController extends Controller
                 \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_course, oldstudents_fromnew_22_26.old_course) as old_course'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_session, oldstudents_fromnew_22_26.old_session) as course_session'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_months, oldstudents_fromnew_22_26.old_months) as course_month'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.year, oldstudents_fromnew_22_26.year) as course_year'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_course_department, oldstudents_fromnew_22_26.old_course_department) as course_department')
             );
 
@@ -10282,6 +10325,8 @@ class AdminController extends Controller
                 'old_name'      => $first->old_name,
                 'old_centre'    => $first->old_centre,
                 'old_course'    => $first->old_course,
+                'course_year'   => $first->course_year,
+                'course_month'  => $first->course_month,
                 'semesters'     => $group->map(function ($s) {
                     return [
                         'semester_id'   => $s->semester_id,
@@ -10312,6 +10357,8 @@ class AdminController extends Controller
                 'old_name'      => $s->old_name,
                 'old_course'    => $s->old_course,
                 'old_centre'    => $s->old_centre,
+                'course_year'   => $s->year,
+                'course_month'  => $s->old_months,
             ]);
 
         return response()->json(['status' => 200, 'students' => $students]);
@@ -12370,15 +12417,29 @@ class AdminController extends Controller
 
     public function GetOldBatchMonths(Request $request)
     {
-        $course = $request->query('course');
-        $session = $request->query('session');
-        
+        $course     = $request->query('course');
+        $session    = $request->query('session');
+        $department = $request->query('department');
+        $year       = $request->query('year');
+
         $months = collect();
         $configuredMonths = collect();
+        $examHeldMonths = collect();
         if ($course && $session) {
+            // Determine which months fall inside the selected year for this session.
+            $allowedMonths = $this->monthsForYearInSessionOld($session, $year);
+
             $query = ClgBatchScheduleOld::where('session', $session)
                 ->where('status', 'active');
-            
+
+            // Batch schedules are department-scoped — the occupied (Seat
+            // Configuration) month filter must only show months from a batch
+            // schedule created for THIS department, otherwise a batch with the
+            // same course/session under another department leaks its months in.
+            if ($department) {
+                $query->where('department', $department);
+            }
+
             // Try matching by course name first
             $query->where(function($q) use ($course) {
                 $q->where('course', $course);
@@ -12388,7 +12449,13 @@ class AdminController extends Controller
                     $q->orWhere('course', (string)$courseRec->id);
                 }
             });
-            
+
+            // If a year is selected, restrict to months that fall inside that year
+            // of the session; otherwise return all configured batch months.
+            if ($year && $allowedMonths) {
+                $query->whereIn('batch_month', $allowedMonths);
+            }
+
             $months = $this->sortMonthsByCalendar($query->pluck('batch_month')->unique()->values()->toArray());
 
             // Get months already configured in occupied_old for this course+session
@@ -12419,8 +12486,17 @@ class AdminController extends Controller
             'success' => true,
             'batches' => $months,
             'configured_months' => $configuredMonths,
-            'exam_held_months' => $examHeldMonths ?? [],
+            'exam_held_months' => $examHeldMonths,
         ]);
+    }
+
+    /**
+     * Same as monthsForYearInSession() but uses ClgSessionOld for the old
+     * academics module.
+     */
+    private function monthsForYearInSessionOld(string $session, ?string $year): array
+    {
+        return \App\Support\MonthHelper::monthsForSessionYear($session, $year, ClgSessionOld::class);
     }
 
     // ── Academics Old: Batch Schedule (matched to academic batch logic) ──
@@ -12770,11 +12846,24 @@ class AdminController extends Controller
             'session'    => 'required|string',
         ]);
 
+        $year = $request->query('year');
+
         $months = ClgBatchScheduleOld::activeMonthsFor(
             $request->department,
             $request->course,
             $request->session
         );
+
+        if ($year) {
+            $allowed = \App\Support\MonthHelper::monthsForSessionYear(
+                $request->session, $year, ClgSessionOld::class
+            );
+            if ($allowed) {
+                $months = array_values(array_filter($months, function ($m) use ($allowed) {
+                    return in_array($m, $allowed, true);
+                }));
+            }
+        }
 
         return response()->json([
             'status' => 200,
@@ -12796,18 +12885,30 @@ class AdminController extends Controller
                 $sessions = $query->orderBy('session_name')->get();
                 return response()->json($sessions);
             } else {
-                // Get session names that already have batch configs for this course
-                $configuredSessions = ClgBatchScheduleOld::where('course', $course)
+                // Session names that already have a batch config for this course.
+                // The batch table can store the course as either its name or its
+                // numeric id, so match both (same as GetOldBatchMonths). Normalize
+                // (trim + lowercase) so formatting drift doesn't let an already-added
+                // session slip back into the dropdown.
+                $courseRec = ClgSkillDevelopment::where('course', $course)->first();
+                $configuredSessions = ClgBatchScheduleOld::where(function ($q) use ($course, $courseRec) {
+                        $q->where('course', $course);
+                        if ($courseRec) {
+                            $q->orWhere('course', (string) $courseRec->id);
+                        }
+                    })
                     ->pluck('session')
+                    ->filter(fn($s) => $s !== null && trim($s) !== '')
+                    ->map(fn($s) => mb_strtolower(trim($s)))
                     ->unique()
-                    ->toArray();
+                    ->values()
+                    ->all();
 
-                // Return only sessions NOT already configured for this course
-                if (count($configuredSessions) > 0) {
-                    $query->whereNotIn('session_name', $configuredSessions);
-                }
+                // Return only sessions NOT already configured for this course.
+                $sessions = $query->orderBy('session_name')->get()->filter(function ($s) use ($configuredSessions) {
+                    return !in_array(mb_strtolower(trim($s->session_name)), $configuredSessions, true);
+                })->values();
 
-                $sessions = $query->orderBy('session_name')->get();
                 return response()->json($sessions);
             }
         }
@@ -13171,14 +13272,31 @@ class AdminController extends Controller
 
     public function Get226BatchMonths(Request $request)
     {
-        $course = $request->query('course');
-        $session = $request->query('session');
+        $course   = $request->query('course');
+        $session  = $request->query('session');
+        $department = $request->query('department');
+        $year     = $request->query('year');
 
         $months = collect();
         $configuredMonths = collect();
+        $examHeldMonths = collect();
+
         if ($course && $session) {
+            // Determine which months fall inside the selected year for this session.
+            // Session boundaries (session_22_26.start_date / end_date) define the
+            // actual active window; a year that sits partly outside the session
+            // should only expose the months that really belong to that year.
+            $allowedMonths = $this->monthsForYearInSession($session, $year);
+
             $query = ClgBatchSchedule226::where('session', $session)
                 ->where('status', 'active');
+
+            // Department-scoped: only show months from a batch schedule created
+            // for THIS department (otherwise a same course/session batch under a
+            // different department leaks its months into the occupied filter).
+            if ($department) {
+                $query->where('department', $department);
+            }
 
             $query->where(function ($q) use ($course) {
                 $q->where('course', $course);
@@ -13187,6 +13305,12 @@ class AdminController extends Controller
                     $q->orWhere('course', (string) $courseRec->id);
                 }
             });
+
+            // If a year is selected, restrict to months that fall inside that year
+            // of the session; otherwise return all configured batch months.
+            if ($year && $allowedMonths) {
+                $query->whereIn('batch_month', $allowedMonths);
+            }
 
             $months = $this->sortMonthsByCalendar($query->pluck('batch_month')->unique()->values()->toArray());
 
@@ -13217,8 +13341,37 @@ class AdminController extends Controller
             'success' => true,
             'batches' => $months,
             'configured_months' => $configuredMonths,
-            'exam_held_months' => $examHeldMonths ?? [],
+            'exam_held_months' => $examHeldMonths,
         ]);
+    }
+
+    /**
+     * Parse a session date that may be stored in different formats (dd/mm/yyyy
+     * from the jQuery UI datepicker, yyyy-mm-dd from direct DB inserts, etc.).
+     * Returns null when the value can't be parsed.
+     */
+    /**
+     * Given a session name and a target year, return the list of month names that
+     * fall inside the intersection of that calendar year and the session's
+     * start_date/end_date window (uses ClgSession226).
+     *
+     * Example: session "2026-27" with start_date 01/06/2026, end_date 30/07/2027.
+     *   year=2026 → June..December 2026
+     *   year=2027 → January..July 2027
+     *   year=2025 → [] (session hasn't started yet)
+     */
+    private function monthsForYearInSession(string $session, ?string $year): array
+    {
+        return \App\Support\MonthHelper::monthsForSessionYear($session, $year, ClgSession226::class);
+    }
+
+    /**
+     * Same as monthsForYearInSession() but uses the general AcademicSession
+     * model (used by the main academics occupied / seat configuration section).
+     */
+    private function monthsForAcademicSessionYear(string $session, ?string $year): array
+    {
+        return \App\Support\MonthHelper::monthsForSessionYear($session, $year, AcademicSession::class);
     }
 
     // ─────────────────────────────────────────────────────────────────────
@@ -13362,16 +13515,27 @@ class AdminController extends Controller
                 $sessions = $query->orderBy('session_name')->get();
                 return response()->json($sessions);
             } else {
-                $configuredSessions = ClgBatchSchedule226::where('course', $course)
+                // Match course by name OR numeric id (batch table can store either),
+                // and normalize (trim + lowercase) so formatting drift doesn't let an
+                // already-added session slip back into the dropdown.
+                $courseRec = ClgSkillDevelopment226::where('course', $course)->first();
+                $configuredSessions = ClgBatchSchedule226::where(function ($q) use ($course, $courseRec) {
+                        $q->where('course', $course);
+                        if ($courseRec) {
+                            $q->orWhere('course', (string) $courseRec->id);
+                        }
+                    })
                     ->pluck('session')
+                    ->filter(fn($s) => $s !== null && trim($s) !== '')
+                    ->map(fn($s) => mb_strtolower(trim($s)))
                     ->unique()
-                    ->toArray();
+                    ->values()
+                    ->all();
 
-                if (count($configuredSessions) > 0) {
-                    $query->whereNotIn('session_name', $configuredSessions);
-                }
+                $sessions = $query->orderBy('session_name')->get()->filter(function ($s) use ($configuredSessions) {
+                    return !in_array(mb_strtolower(trim($s->session_name)), $configuredSessions, true);
+                })->values();
 
-                $sessions = $query->orderBy('session_name')->get();
                 return response()->json($sessions);
             }
         }
@@ -13749,7 +13913,7 @@ class AdminController extends Controller
             'old_aadhaar_no', 'old_profile_img', 'old_aadhaar_img',
             'old_nationality', 'old_district', 'old_city', 'old_state', 'old_zip', 'old_village', 'old_post',
             'old_course_department', 'old_course', 'old_months',
-            'old_session', 'old_centre', 'status', 'reject_reason', 'legacy_clg_admission_id'
+            'old_session', 'year', 'old_centre', 'status', 'reject_reason', 'legacy_clg_admission_id'
         );
 
         if ($request->filled('legacy')) {
@@ -14102,11 +14266,24 @@ class AdminController extends Controller
             'session'    => 'required|string',
         ]);
 
+        $year = $request->query('year');
+
         $months = ClgBatchSchedule226::activeMonthsFor(
             $request->department,
             $request->course,
             $request->session
         );
+
+        if ($year) {
+            $allowed = \App\Support\MonthHelper::monthsForSessionYear(
+                $request->session, $year, ClgSession226::class
+            );
+            if ($allowed) {
+                $months = array_values(array_filter($months, function ($m) use ($allowed) {
+                    return in_array($m, $allowed, true);
+                }));
+            }
+        }
 
         return response()->json([
             'status' => 200,

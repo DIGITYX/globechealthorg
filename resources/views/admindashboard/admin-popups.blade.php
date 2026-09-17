@@ -376,6 +376,12 @@
               <i class="bi bi-eye me-1"></i> Show to Institutes
             </label>
           </div>
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input shadow-none" id="department-full-payment" name="department-full-payment" value="1">
+            <label class="form-check-label main-font fze text-capitalize" for="department-full-payment">
+              <i class="bi bi-cash-coin me-1"></i> Full Payment Only
+            </label>
+          </div>
           <button type="submit" class="btn btn-success shadow-none border-0 px-4 py-2">Submit</button>
         </form>
       </div>
@@ -761,6 +767,10 @@
                 <div class="mb-3">
                     <label class="form-label fze main-font text-capitalize fw-bold">Course</label>
                     <p class="fze main-font mb-0 text-capitalize" id="cf-edit-course-name" style="font-size:1rem; color:#7a0202;"></p>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fze main-font text-capitalize fw-bold">Course Duration</label>
+                    <p class="fze main-font mb-0" id="cf-edit-course-duration" style="font-size:1rem; color:#7a0202;"></p>
                 </div>
                 <hr>
                 <div class="row g-3">

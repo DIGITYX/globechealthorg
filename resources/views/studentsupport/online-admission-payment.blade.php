@@ -56,7 +56,36 @@
             $totalFees = (float) ($courseDetails->academic_total_fees ?? 0);
             $firstDeposit = $admissionFees + $registrationFees;
             $remainingFees = $totalFees - $firstDeposit;
+            $isFullPayment = (bool) ($departmentFullPayment ?? false);
         @endphp
+        @if($isFullPayment)
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100" style="background-color:#e8f5e9;">
+                    <div class="card-body text-center py-3">
+                        <p class="fze main-font mb-1" style="color:#2e7d32;"><i class="bi bi-cash-coin me-1"></i>Full Payment (Pay Now)</p>
+                        <h4 class="main-font fw-bold" style="color:#2e7d32;">₹{{ number_format($totalFees, 2) }}</h4>
+                        <small class="fze main-font text-muted">Full course fee — pay everything now</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100" style="background-color:#e3f2fd;">
+                    <div class="card-body text-center py-3">
+                        <p class="fze main-font mb-1" style="color:#1565c0;">Payment Breakdown</p>
+                        <small class="fze main-font d-block">Admission Fee: ₹{{ number_format($admissionFees, 2) }}</small>
+                        <small class="fze main-font d-block">Registration Fee: ₹{{ number_format($registrationFees, 2) }}</small>
+                        <small class="fze main-font d-block">Tuition / Semester Fee: ₹{{ number_format($remainingFees > 0 ? $remainingFees : 0, 2) }}</small>
+                        <small class="fze main-font d-block fw-bold mt-1">Nothing will be collected after approval.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="alert alert-warning fze mb-3">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            <strong>Full Payment Department:</strong> This department requires the <strong>full course fee of ₹{{ number_format($totalFees, 2) }}</strong> to be paid now along with the admission submission. No remaining fees will be collected after admin approval.
+        </div>
+        @else
         <div class="row g-3 mb-4">
             <div class="col-md-4">
                 <div class="card border-0 shadow-sm h-100" style="background-color:#e8f5e9;">
@@ -90,6 +119,7 @@
             <i class="bi bi-info-circle me-2"></i>
             <strong>Please pay ₹{{ number_format($firstDeposit, 2) }} now</strong> (Admission Fee ₹{{ number_format($admissionFees, 2) }} + Registration Fee ₹{{ number_format($registrationFees, 2) }}). Remaining semester fees of <strong>₹{{ number_format($remainingFees > 0 ? $remainingFees : 0, 2) }}</strong> will be collected after admin approval.
         </div>
+        @endif
         @endif
 
         {{-- Two Payment Options --}}
@@ -129,14 +159,31 @@
                     </div>
                     <div class="card-body text-center">
                         @if($bankDetails && $bankDetails->qr_image)
-                        <div class="mb-3">
-                            <img src="{{ asset('storage/' . $bankDetails->qr_image) }}" alt="QR Code" style="max-height:250px; border:2px solid #ddd; padding:10px; border-radius:12px;">
+                        <div class="mb-3 text-center">
+                            <img src="{{ asset('storage/' . $bankDetails->qr_image) }}" alt="QR Code" id="online-admission-qr-img" style="max-height:250px; border:2px solid #ddd; padding:10px; border-radius:12px; cursor:zoom-in;" data-bs-toggle="modal" data-bs-target="#onlineAdmissionQrModal">
+                            <small class="text-muted fze"><i class="bi bi-zoom-in me-1"></i>Click QR to enlarge</small>
                         </div>
                         @else
                         <div class="alert alert-warning fze">
                             <i class="bi bi-exclamation-triangle me-2"></i>QR code not available. Please use NEFT/RTGS option.
                         </div>
                         @endif
+
+                        {{-- QR Code Enlarge Modal --}}
+                        <div class="modal fade" id="onlineAdmissionQrModal" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog modal-lg modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header" style="background-color:#ffcbc8;">
+                                        <h5 class="modal-title main-font fw-bold fze"><i class="bi bi-qr-code me-2"></i>Scan QR Code to Pay</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body text-center p-4">
+                                        <img src="{{ asset('storage/' . $bankDetails->qr_image) }}" alt="QR Code" style="max-width:100%; max-height:500px; border:2px solid #ddd; padding:15px; border-radius:12px;">
+                                        <p class="fze main-font text-muted mt-3 mb-0"><i class="bi bi-phone me-1"></i>Scan with any UPI app to pay</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
                         <div class="mb-3">
                             <label for="qr-screenshot" class="form-label fze main-font font-500">Upload Payment Screenshot <span class="text-danger">*</span></label>

@@ -139,21 +139,15 @@
                                 </select>
                             </div>
                             <div class="col-md-6">
+                                <label class="form-label fze main-font text-capitalize">year</label>
+                                <select class="form-select shadow-none fze main-font" id="inst-old-edit-year" name="old-year">
+                                    <option value="">Select Year</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
                                 <label class="form-label fze main-font text-capitalize">batch month</label>
                                 <select class="form-select shadow-none fze main-font" id="inst-old-edit-batch" name="old-months">
                                     <option value="">Select Batch</option>
-                                    <option value="January">January</option>
-                                    <option value="February">February</option>
-                                    <option value="March">March</option>
-                                    <option value="April">April</option>
-                                    <option value="May">May</option>
-                                    <option value="June">June</option>
-                                    <option value="July">July</option>
-                                    <option value="August">August</option>
-                                    <option value="September">September</option>
-                                    <option value="October">October</option>
-                                    <option value="November">November</option>
-                                    <option value="December">December</option>
                                 </select>
                             </div>
                             <div class="col-md-6">
@@ -221,15 +215,18 @@
                         <div class="row g-3 mb-3">
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">class 10th supported document</label>
-                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none fze main-font" id="inst-old-edit-ten-doc" name="old-class-tensupporteddocument">
+                                <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-old-edit-ten-doc" name="old-class-tensupporteddocument">
+                                <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">class 12th supported document</label>
-                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none fze main-font" id="inst-old-edit-tw-doc" name="old-class-twsupporteddocument">
+                                <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-old-edit-tw-doc" name="old-class-twsupporteddocument">
+                                <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">graduation/professional supported document</label>
-                                <input type="file" accept=".pdf, .jpg, .jpeg, .png" class="form-control shadow-none fze main-font" id="inst-old-edit-prof-doc" name="old-class-professionalsupporteddocument">
+                                <input type="file" accept=".pdf" class="form-control shadow-none fze main-font" id="inst-old-edit-prof-doc" name="old-class-professionalsupporteddocument">
+                                <small class="text-muted fze main-font">Allowed: PDF | Max: 300KB</small>
                             </div>
                         </div>
 

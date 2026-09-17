@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AcademicSession;
 use App\Models\AddInstitute;
 use App\Models\AddSign;
+use App\Models\InstituteAffiliation;
 use App\Models\CreateCourse;
 use App\Models\CreateDepartment;
 use App\Models\InstituteStudentPersonalDetails;
@@ -61,6 +62,137 @@ class InstituteController extends Controller
     public function __construct()
     {
         $this->walletService = new WalletService();
+    }
+
+    /**
+     * Level-of-Courses prefixes assigned to this institute via its affiliation
+     * details (institute_affiliations.field_type = 'level_of_courses').
+     * A course is visible to the institute only when its name starts with one
+     * of these values (e.g. "Certificate", "Diploma", "Advanced Certificate").
+     *
+     * @return string[] Lowercased prefix list. Empty array = no levels assigned
+     *                 (caller decides the fallback: show all courses).
+     */
+    protected function instituteLevelOfCourses(AddInstitute $institute): array
+    {
+        return InstituteAffiliation::where('institute_id', $institute->id)
+            ->where('field_type', 'level_of_courses')
+            ->pluck('value')
+            ->filter()
+            ->map(fn ($v) => mb_strtolower(trim($v)))
+            ->unique()
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Normalize a course/level name for prefix comparison: collapses the
+     * "Advance"/"Advanced" spelling variants into a common token so an
+     * assigned level "Advanced Diploma" also matches courses named
+     * "Advance Diploma in …" (and vice versa).
+     */
+    protected function normalizeLevelName(string $name): string
+    {
+        $name = mb_strtolower(trim($name));
+        return (string) preg_replace('/\badvanced\b/', 'advance', $name);
+    }
+
+    /**
+     * Filter a course collection to those whose name starts with one of the
+     * allotted level prefixes (case-insensitive, with Advance/Advanced fuzzy
+     * matching). When $levels is empty, the collection is returned
+     * unchanged (fallback: no restriction configured).
+     */
+    protected function filterCoursesByLevels($courses, array $levels)
+    {
+        if (empty($levels)) {
+            return $courses;
+        }
+        // Normalize prefixes once (Advance/Advanced → common token)
+        $levels = array_map(function ($p) {
+            return $this->normalizeLevelName((string) $p);
+        }, $levels);
+
+        return $courses->filter(function ($course) use ($levels) {
+            $name = mb_strtolower(trim(is_array($course) ? ($course['academic_course_name'] ?? ($course['course'] ?? '')) : ($course->academic_course_name ?? $course->course ?? '')));
+            $name = $this->normalizeLevelName($name);
+            foreach ($levels as $prefix) {
+                if ($prefix !== '' && str_starts_with($name, $prefix)) {
+                    return true;
+                }
+            }
+            return false;
+        })->values();
+    }
+
+    public function GetAmountDue()
+    {
+        $institute = Auth::guard('center')->user();
+
+        // Amount Due = total fees of all PENDING admissions for this institute.
+        // Flow: institute submits admission form → student saved as 'pending' →
+        // due goes UP by the fee. Admin approves → fee debited from wallet and
+        // status becomes 'approved' → due automatically goes DOWN. Uses the same
+        // fee resolvers as the approval flow, so it matches what will be cut.
+
+        // New students (institute panel form + admin-created): pending students
+        $newStudentsDue = 0;
+        InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
+            ->where('status', 'pending')
+            ->get()
+            ->each(function ($student) use ($institute, &$newStudentsDue) {
+                try {
+                    $newStudentsDue += \App\Models\CenterFee::resolveForAdmission(
+                        $institute,
+                        $student->applicant_course,
+                        $student->applicant_course_session ?? null
+                    );
+                } catch (\Throwable $e) {
+                }
+            });
+
+        // Old students: pending students
+        $oldStudentsDue = 0;
+        OldStudentfromInstituteNew::where('old_centre', $institute->institute_name)
+            ->where('status', 'pending')
+            ->get()
+            ->each(function ($student) use ($institute, &$oldStudentsDue) {
+                try {
+                    $oldStudentsDue += \App\Models\OldCenterFee::resolveForAdmission(
+                        $institute,
+                        $student->old_course
+                    );
+                } catch (\Throwable $e) {
+                }
+            });
+
+        // 22-26 students: pending students
+        $students226Due = 0;
+        OldStudentfromInstituteNew226::where('old_centre', $institute->institute_name)
+            ->where('status', 'pending')
+            ->get()
+            ->each(function ($student) use ($institute, &$students226Due) {
+                try {
+                    $students226Due += \App\Models\OldCenterFee226::resolveForAdmission(
+                        $institute,
+                        $student->old_course,
+                        $student->old_session ?? null
+                    );
+                } catch (\Throwable $e) {
+                }
+            });
+
+        $amountDue = $newStudentsDue + $oldStudentsDue + $students226Due;
+
+        return response()->json([
+            'status' => 200,
+            'amount_due' => round($amountDue, 2),
+            'breakdown' => [
+                'new_students' => round($newStudentsDue, 2),
+                'old_students' => round($oldStudentsDue, 2),
+                'students_226' => round($students226Due, 2),
+            ],
+        ]);
     }
 
     public function index()
@@ -260,6 +392,10 @@ class InstituteController extends Controller
         // affiliation_no / renewal_date becomes the displayed center code / expiry.
         $legacyAffiliation = $currentInstitute->getLegacyAffiliationInfo();
 
+        // Admin bank details (shown in the Wallet tab, same data as the
+        // online admission payment form) so institutes can top up via transfer.
+        $bankDetails = \App\Models\BankDetail::first();
+
         return view('institute.dashboard', compact(
             'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'instituteMarksEntryStudents', 'oldstudents',
             'newoldStudents', 'oldMarksEntryStudents', 'oldResultStudents', 'allSessions', 'noSyllabusDepartments',
@@ -268,7 +404,7 @@ class InstituteController extends Controller
             'student226MarksEntryStudents', 'student226ResultStudents',
             'renewalDaysRemaining', 'isExpired',
             'pendingMarksheetWarnings', 'instituteAffiliations',
-            'clgStudentCount', 'legacyAffiliation'
+            'clgStudentCount', 'legacyAffiliation', 'bankDetails'
         ));
     }
 
@@ -277,7 +413,7 @@ class InstituteController extends Controller
         $institute = Auth::guard('center')->user();
         $query = InstituteStudentPersonalDetails::where('institute_name', $institute->institute_name)
             ->select('id', 'application_no', 'applicant_enrollment_no', 'applicant_first_name', 'applicant_last_name',
-                     'applicant_course', 'applicant_course_session', 'applicant_course_month',
+                     'applicant_course', 'applicant_course_session', 'applicant_course_month', 'applicant_course_year',
                      'applicant_course_department', 'applicant_mobile_no',
                      'status', 'rejected_reason', 'marksheet_status', 'marksheet_rejected_reason');
 
@@ -310,11 +446,28 @@ class InstituteController extends Controller
                       ->orWhere('status', '')
                       ->orWhereRaw('LOWER(status) = ?', [$status]);
                 });
+                // Only show in pending once academic details have been submitted
+                // (mirrors the online admission flow: personal step alone is a draft).
+                $query->where(function ($q) {
+                    $q->whereIn('applicant_enrollment_no', function ($sub) {
+                        $sub->select('student_enrollment_no_one')->from('studentacademicdetails');
+                    })->orWhereIn('application_no', function ($sub) {
+                        $sub->select('student_enrollment_no_one')->from('studentacademicdetails');
+                    });
+                });
             } else {
                 $query->whereRaw('LOWER(status) = ?', [$status]);
             }
         }
         $students = $query->orderByDesc('id')->get();
+
+        // Course durations (read-only) for the table — from the institute/new-student
+        // course table (create_courses) via the student's department.
+        $courseDurations = \App\Models\CreateCourse::whereIn('academic_course_name', $students->pluck('applicant_course')->filter()->unique()->values())
+            ->pluck('choose_duration', 'academic_course_name');
+        $students->each(function ($s) use ($courseDurations) {
+            $s->course_duration = $s->applicant_course ? ($courseDurations[$s->applicant_course] ?? null) : null;
+        });
 
         // Flag students who came from online admission
         $onlineEnrollments = \App\Models\OnlineApplication::whereNotNull('online_applicant_enrollment_no')
@@ -339,8 +492,11 @@ class InstituteController extends Controller
         $query = OldStudentfromInstituteNew::where('old_centre', $institute->institute_name)
             ->select('id', 'application_no', 'enrollment_no', 'old_name', 'old_fathername',
                      'old_dob', 'old_profile_img', 'old_course',
-                     'old_session', 'old_months', 'old_course_department',
+                     'old_session', 'old_months', 'year', 'old_course_department',
                      'status', 'reject_reason', 'legacy_clg_admission_id');
+
+        // Course durations (read-only) from the old-academic course table (clg_skill_development)
+        $oldCourseDurations = \App\Models\ClgSkillDevelopment::pluck('duration', 'course');
 
         if ($request->filled('legacy')) {
             if ((string) $request->legacy === '1') {
@@ -380,7 +536,14 @@ class InstituteController extends Controller
                 $query->whereRaw('LOWER(status) = ?', [$status]);
             }
         }
-        return response()->json($query->orderByDesc('id')->get());
+        $students = $query->orderByDesc('id')->get();
+
+        // Attach course durations (read-only) from the old-academic course table (clg_skill_development)
+        $students->each(function ($s) use ($oldCourseDurations) {
+            $s->course_duration = $s->old_course ? ($oldCourseDurations[$s->old_course] ?? null) : null;
+        });
+
+        return response()->json($students);
     }
 
     /**
@@ -496,8 +659,10 @@ class InstituteController extends Controller
             ->where('old_centre', $institute->institute_name)
             ->firstOrFail();
 
-        // Only allow editing while the application is still pending
-        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending') {
+        // Allow editing while pending — or when rejected, so the institute can
+        // fix the issues and resubmit (resubmission moves it back to pending).
+        $wasRejected = in_array(strtolower((string) $student->status), ['rejected', 'reject'], true);
+        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending' && !$wasRejected) {
             return response()->json([
                 'status' => 400,
                 'message' => 'Cannot edit an application that has already been processed.',
@@ -518,6 +683,7 @@ class InstituteController extends Controller
             'old-course-department' => 'required',
             'old-course' => 'required',
             'old-session' => 'required',
+            'old-year' => 'required',
             'old-months' => 'required',
             'old-nationality' => 'nullable',
             'old-village' => 'required',
@@ -558,6 +724,7 @@ class InstituteController extends Controller
             'old_course_department' => $validated['old-course-department'],
             'old_course' => $validated['old-course'],
             'old_session' => $validated['old-session'],
+            'year' => $validated['old-year'],
             'old_months' => $validated['old-months'],
             'old_nationality' => $validated['old-nationality'],
             'old_village' => $validated['old-village'],
@@ -594,9 +761,17 @@ class InstituteController extends Controller
 
         $student->update($updateData);
 
+        // Resubmission: a rejected application that the institute just edited
+        // goes back to pending so admin can review it again.
+        if ($wasRejected) {
+            $student->update(['status' => 'pending', 'reject_reason' => null]);
+        }
+
         return response()->json([
             'status' => 200,
-            'message' => 'Old student application updated successfully!',
+            'message' => $wasRejected
+                ? 'Old student application resubmitted for approval!'
+                : 'Old student application updated successfully!',
         ]);
     }
 
@@ -813,7 +988,7 @@ class InstituteController extends Controller
         $query = OldStudentfromInstituteNew226::where('old_centre', $institute->institute_name)
             ->select('id', 'application_no', 'enrollment_no', 'old_name', 'old_fathername',
                      'old_dob', 'old_profile_img', 'old_course',
-                     'old_session', 'old_months', 'old_course_department',
+                     'old_session', 'old_months', 'year', 'old_course_department',
                      'status', 'reject_reason', 'legacy_clg_admission_id');
 
         if ($request->filled('legacy')) {
@@ -854,7 +1029,15 @@ class InstituteController extends Controller
                 $query->whereRaw('LOWER(status) = ?', [$status]);
             }
         }
-        return response()->json($query->orderByDesc('id')->get());
+        $students = $query->orderByDesc('id')->get();
+
+        // Attach course durations (read-only) from the 22-26 course table (clg_skill_development_22_26)
+        $s226Durations = \App\Models\ClgSkillDevelopment226::pluck('duration', 'course');
+        $students->each(function ($s) use ($s226Durations) {
+            $s->course_duration = $s->old_course ? ($s226Durations[$s->old_course] ?? null) : null;
+        });
+
+        return response()->json($students);
     }
 
     /**
@@ -1115,7 +1298,10 @@ class InstituteController extends Controller
             ->where('old_centre', $institute->institute_name)
             ->firstOrFail();
 
-        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending') {
+        // Rejected applications can be edited and resubmitted — they go back to
+        // pending for admin review.
+        $wasRejected226 = in_array(strtolower((string) $student->status), ['rejected', 'reject'], true);
+        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending' && !$wasRejected226) {
             return response()->json([
                 'status' => 400,
                 'message' => 'Cannot edit an application that has already been processed.',
@@ -1136,6 +1322,7 @@ class InstituteController extends Controller
             's226-course-department' => 'required',
             's226-course' => 'required',
             's226-session' => 'required',
+            's226-year' => 'required',
             's226-months' => 'required',
             's226-nationality' => 'nullable',
             's226-village' => 'required',
@@ -1176,6 +1363,7 @@ class InstituteController extends Controller
             'old_course_department' => $validated['s226-course-department'],
             'old_course' => $validated['s226-course'],
             'old_session' => $validated['s226-session'],
+            'year' => $validated['s226-year'],
             'old_months' => $validated['s226-months'],
             'old_nationality' => $validated['s226-nationality'],
             'old_village' => $validated['s226-village'],
@@ -1212,9 +1400,16 @@ class InstituteController extends Controller
 
         $student->update($updateData);
 
+        // Resubmission: rejected → pending after an institute edit.
+        if (!empty($wasRejected226)) {
+        $student->update(['status' => 'pending', 'reject_reason' => null]);
+        }
+
         return response()->json([
             'status' => 200,
-            'message' => 'Student 22-26 application updated successfully!',
+            'message' => !empty($wasRejected226)
+                ? 'Student 22-26 application resubmitted for approval!'
+                : 'Student 22-26 application updated successfully!',
         ]);
     }
 
@@ -1237,6 +1432,14 @@ class InstituteController extends Controller
             ->orderBy('course')
             ->get(['id', 'course', 'short_name']);
 
+        // Level-of-Courses restriction (course-name prefix match); no levels
+        // assigned → all courses remain visible (fallback).
+        $institute = Auth::guard('center')->user();
+        if ($institute) {
+            $levels = $this->instituteLevelOfCourses($institute);
+            $courses = $this->filterCoursesByLevels($courses, $levels);
+        }
+
         return response()->json([
             'status' => 200,
             'course' => $courses,
@@ -1254,11 +1457,27 @@ class InstituteController extends Controller
             'session'    => 'required|string',
         ]);
 
+        $year = $request->query('year');
+
+        // Start from all active batch months for this department + course + session.
         $months = ClgBatchSchedule226::activeMonthsFor(
             $request->department,
             $request->course,
             $request->session
         );
+
+        // When a year is selected, restrict to months that fall inside the
+        // intersection of that calendar year and the session's start/end dates.
+        if ($year) {
+            $allowed = \App\Support\MonthHelper::monthsForSessionYear(
+                $request->session, $year, ClgSession226::class
+            );
+            if ($allowed) {
+                $months = array_values(array_filter($months, function ($m) use ($allowed) {
+                    return in_array($m, $allowed, true);
+                }));
+            }
+        }
 
         return response()->json([
             'status' => 200,
@@ -1416,8 +1635,9 @@ class InstituteController extends Controller
             ->where('institute_name', $institute->institute_name)
             ->firstOrFail();
         
-        // Only allow editing if status is pending
-        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending') {
+        // Only allow editing if status is pending or rejected (resubmission)
+        $wasRejected = in_array(strtolower((string) $student->status), ['rejected', 'reject'], true);
+        if ($student->status !== null && $student->status !== '' && $student->status !== 'pending' && !$wasRejected) {
             return response()->json([
                 'status' => 400,
                 'message' => 'Cannot edit an application that has already been processed.',
@@ -1443,6 +1663,7 @@ class InstituteController extends Controller
             'edit-department' => 'required',
             'edit-course' => 'required',
             'edit-session' => 'required',
+            'edit-year' => 'required',
             'edit-batch' => 'required',
             'edit-profile-img' => 'nullable|mimes:png,jpg,jpeg|max:300',
             'edit-aadhaar-img' => 'nullable|mimes:pdf',
@@ -1468,6 +1689,7 @@ class InstituteController extends Controller
             'applicant_course_department' => $validated['edit-department'],
             'applicant_course' => $validated['edit-course'],
             'applicant_course_session' => $validated['edit-session'],
+            'applicant_course_year' => $validated['edit-year'],
             'applicant_course_month' => $validated['edit-batch'],
         ];
 
@@ -1483,9 +1705,16 @@ class InstituteController extends Controller
 
         $student->update($updateData);
 
+        // Resubmission: rejected → pending after an institute edit.
+        if (!empty($wasRejected)) {
+            $student->update(['status' => 'pending', 'rejected_reason' => null]);
+        }
+
         return response()->json([
             'status' => 200,
-            'message' => 'Student application updated successfully!',
+            'message' => !empty($wasRejected)
+                ? 'Student application resubmitted for approval!'
+                : 'Student application updated successfully!',
         ]);
     }
 
@@ -1801,6 +2030,15 @@ class InstituteController extends Controller
             ->toArray();
 
         $result = array_merge($regularCourses, $uniCourses);
+
+        // Level-of-Courses restriction: only courses whose name starts with a
+        // level assigned to this institute (affiliation details). Institutes
+        // without any assigned levels keep seeing all courses (fallback).
+        $institute = Auth::guard('center')->user();
+        if ($institute) {
+            $levels = $this->instituteLevelOfCourses($institute);
+            $result = $this->filterCoursesByLevels(collect($result), $levels)->all();
+        }
 
         if (count($result) > 0) {
             return response()->json([
@@ -2456,6 +2694,14 @@ class InstituteController extends Controller
             ->orderBy('course')
             ->get(['id', 'course', 'short_name']);
 
+        // Level-of-Courses restriction (course-name prefix match); no levels
+        // assigned → all courses remain visible (fallback).
+        $institute = Auth::guard('center')->user();
+        if ($institute) {
+            $levels = $this->instituteLevelOfCourses($institute);
+            $courses = $this->filterCoursesByLevels($courses, $levels);
+        }
+
         return response()->json([
             'status'  => 200,
             'course'  => $courses,
@@ -2474,11 +2720,27 @@ class InstituteController extends Controller
             'session'    => 'required|string',
         ]);
 
+        $year = $request->query('year');
+
+        // Start from all active batch months for this department + course + session.
         $months = ClgBatchScheduleOld::activeMonthsFor(
             $request->department,
             $request->course,
             $request->session
         );
+
+        // When a year is selected, restrict to months that fall inside the
+        // intersection of that calendar year and the session's start/end dates.
+        if ($year) {
+            $allowed = \App\Support\MonthHelper::monthsForSessionYear(
+                $request->session, $year, ClgSessionOld::class
+            );
+            if ($allowed) {
+                $months = array_values(array_filter($months, function ($m) use ($allowed) {
+                    return in_array($m, $allowed, true);
+                }));
+            }
+        }
 
         return response()->json([
             'status' => 200,
@@ -3715,7 +3977,7 @@ class InstituteController extends Controller
             'payment_reference' => 'required|string|max:100',
             'payment_mode' => 'required|string|max:50',
             'payment_date' => 'required|date',
-            'payment_screenshot' => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'payment_screenshot' => 'required|file|mimes:jpg,jpeg,png,pdf|max:200',
         ], [
             'requested_amount.required' => 'Please enter amount.',
             'requested_amount.numeric' => 'Amount must be a number.',
@@ -3726,7 +3988,7 @@ class InstituteController extends Controller
             'payment_date.required' => 'Please select payment date.',
             'payment_screenshot.required' => 'Please upload payment screenshot.',
             'payment_screenshot.mimes' => 'Screenshot must be jpg, jpeg, png or pdf.',
-            'payment_screenshot.max' => 'Screenshot must not exceed 2MB.',
+            'payment_screenshot.max' => 'Screenshot must not exceed 200KB.',
         ]);
 
         $pendingCount = WalletCreditRequest::where('institute_id', $institute->id)
@@ -3988,14 +4250,25 @@ class InstituteController extends Controller
 
         $institute = Auth::guard('center')->user();
 
+        // Course durations — each student type reads from its OWN course table:
+        //   new → create_courses, old → clg_skill_development, 22-26 → clg_skill_development_22_26
+        $newDurations = \App\Models\CreateCourse::where('department', $request->department)
+            ->pluck('choose_duration', 'academic_course_name');
+        $oldDurations = \App\Models\ClgSkillDevelopment::where('department', $request->department)
+            ->pluck('duration', 'course');
+        $s226Durations = \App\Models\ClgSkillDevelopment226::where('department', $request->department)
+            ->where('deleted', 0)
+            ->pluck('duration', 'course');
+
         // New student fees — the institute's allotted center tier applies to the
         // current session, concluded sessions use the course's old fee.
         $newFees = \App\Models\CenterFee::where('department', $request->department)
             ->orderBy('course')
             ->get()
-            ->map(function ($row) use ($institute) {
+            ->map(function ($row) use ($institute, $newDurations) {
                 return [
                     'course'      => $row->course,
+                    'duration'    => $newDurations[$row->course] ?? null,
                     'current_fee' => match ($institute->center_fee_type) {
                         'center1' => (float) $row->center_fee1,
                         'center2' => (float) $row->center_fee2,
@@ -4010,11 +4283,12 @@ class InstituteController extends Controller
         $oldFees = \App\Models\OldCenterFee::where('department', $request->department)
             ->orderBy('course')
             ->get()
-            ->map(function ($row) use ($institute) {
+            ->map(function ($row) use ($institute, $oldDurations) {
                 $type = $institute->old_center_fee_type;
                 return [
-                    'course' => $row->course,
-                    'fee'    => in_array($type, \App\Models\OldCenterFee::FEE_TYPES, true)
+                    'course'   => $row->course,
+                    'duration' => $oldDurations[$row->course] ?? null,
+                    'fee'      => in_array($type, \App\Models\OldCenterFee::FEE_TYPES, true)
                         ? (float) $row->{$type}
                         : null,
                 ];
@@ -4025,10 +4299,11 @@ class InstituteController extends Controller
         $s226Fees = \App\Models\OldCenterFee226::where('department', $request->department)
             ->orderBy('course')
             ->get()
-            ->map(function ($row) use ($institute) {
+            ->map(function ($row) use ($institute, $s226Durations) {
                 $type = $institute->fee_226_type;
                 return [
                     'course'      => $row->course,
+                    'duration'    => $s226Durations[$row->course] ?? null,
                     'current_fee' => $row->new_fee !== null ? (float) $row->new_fee : null,
                     'old_fee'     => in_array($type, \App\Models\OldCenterFee226::FEE_TYPES, true)
                         ? (float) $row->{$type}

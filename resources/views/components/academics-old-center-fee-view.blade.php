@@ -12,6 +12,10 @@
                             <option value="">-- Select Department --</option>
                         </select>
                     </div>
+                    <div class="col-md-4">
+                        <label class="form-label fze main-font text-capitalize">search</label>
+                        <input type="text" class="form-control shadow-none fze main-font" id="ocf-view-search" placeholder="Search by course / duration...">
+                    </div>
                 </div>
                 <div id="ocf-view-table-wrapper" style="display:none;">
                     <div class="table-responsive">
@@ -20,6 +24,7 @@
                                 <tr>
                                     <th class="fze text-capitalize text-center" style="color:#7a0202;width:60px;">Sr. No.</th>
                                     <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Course Duration</th>
                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 1</th>
                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 2</th>
                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Old Fee 3</th>
@@ -58,6 +63,10 @@
                 <div class="mb-3">
                     <label class="form-label fze main-font text-capitalize fw-bold">Course</label>
                     <p class="fze main-font mb-0 text-capitalize" id="ocf-edit-course-name" style="font-size:1rem; color:#7a0202;"></p>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fze main-font text-capitalize fw-bold">Course Duration</label>
+                    <p class="fze main-font mb-0" id="ocf-edit-course-duration" style="font-size:1rem; color:#7a0202;"></p>
                 </div>
                 <hr>
                 <div class="row g-3">

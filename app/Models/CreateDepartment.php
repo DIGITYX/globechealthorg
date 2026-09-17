@@ -14,6 +14,7 @@ class CreateDepartment extends Model
         'academic_department_content',
         'is_visible',
         'has_syllabus',
+        'full_payment',
     ];
 
     protected $casts = [

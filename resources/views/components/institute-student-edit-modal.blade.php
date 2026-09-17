@@ -121,21 +121,15 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
+                                <label class="form-label fze main-font text-capitalize">year</label>
+                                <select class="form-select shadow-none fze main-font" id="inst-edit-year" name="edit-year">
+                                    <option value="">Select Year</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
                                 <label class="form-label fze main-font text-capitalize">batch month</label>
                                 <select class="form-select shadow-none fze main-font" id="inst-edit-batch" name="edit-batch">
                                     <option value="">Select Batch</option>
-                                    <option value="January">January</option>
-                                    <option value="February">February</option>
-                                    <option value="March">March</option>
-                                    <option value="April">April</option>
-                                    <option value="May">May</option>
-                                    <option value="June">June</option>
-                                    <option value="July">July</option>
-                                    <option value="August">August</option>
-                                    <option value="September">September</option>
-                                    <option value="October">October</option>
-                                    <option value="November">November</option>
-                                    <option value="December">December</option>
                                 </select>
                             </div>
                         </div>
@@ -325,18 +319,21 @@
                         <div class="row g-3 mb-3">
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">profile photo</label>
-                                <input type="file" class="form-control shadow-none fze main-font" name="edit-profile-img" accept="image/*">
+                                <input type="file" class="form-control shadow-none fze main-font" name="edit-profile-img" accept=".jpg,.jpeg,.png,.gif">
                                 <small class="text-muted fze" id="inst-edit-current-profile" style="display:none;"></small>
+                                <small class="text-muted fze small mt-1">Allowed: JPG, PNG, GIF | Max: 100KB</small>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">aadhaar (PDF)</label>
                                 <input type="file" class="form-control shadow-none fze main-font" name="edit-aadhaar-img" accept=".pdf">
                                 <small class="text-muted fze" id="inst-edit-current-aadhaar" style="display:none;"></small>
+                                <small class="text-muted fze small mt-1">Allowed: PDF | Max: 300KB</small>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fze main-font text-capitalize">signature</label>
                                 <input type="file" class="form-control shadow-none fze main-font" name="edit-signature-img" accept=".jpg,.jpeg,.png">
                                 <small class="text-muted fze" id="inst-edit-current-signature" style="display:none;"></small>
+                                <small class="text-muted fze small mt-1">Allowed: JPG, PNG | Max: 50KB</small>
                             </div>
                         </div>
                     </form>

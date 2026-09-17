@@ -20,12 +20,14 @@
                             <th class="fze text-capitalize" style="color:#7a0202;">App No</th>
                             <th class="fze text-capitalize" style="color:#7a0202;">Name</th>
                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
                             <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+                            <th class="fze text-capitalize" style="color:#7a0202;">Year</th>
                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Batch</th>
                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                         </tr>
                     </thead>
-                    <tbody id="inst-s226-pending-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                    <tbody id="inst-s226-pending-tbody"><tr><td colspan="9" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -42,11 +44,12 @@
                             <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                             <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
+                            <th class="fze text-capitalize" style="color:#7a0202;">Year</th>
                             <th class="fze text-capitalize" style="color:#7a0202;">Month</th>
                             <th class="fze text-capitalize text-center" style="width:10%;">Action</th>
                         </tr>
                     </thead>
-                    <tbody id="inst-s226-approved-tbody"><tr><td colspan="10" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                    <tbody id="inst-s226-approved-tbody"><tr><td colspan="11" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -62,9 +65,10 @@
                             <th class="fze text-capitalize" style="color:#7a0202;">Session</th>
                             <th class="fze text-capitalize" style="color:#7a0202;">Batch</th>
                             <th class="fze text-capitalize" style="color:#7a0202;">Reason</th>
+                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                         </tr>
                     </thead>
-                    <tbody id="inst-s226-rejected-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                    <tbody id="inst-s226-rejected-tbody"><tr><td colspan="8" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
                 </table>
             </div>
         </div>

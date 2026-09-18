@@ -156,7 +156,7 @@
                 @php
                     // Generation number: 1st, 2nd, 3rd… copy of the transcript
                     // for this enrollment.
-                    $dupCount = \App\Models\OldDuplicateApplication::duplicateGenerationFor($dup) + 1;
+                    $dupCount = \App\Models\OldDuplicateApplication::duplicateGenerationFor($dup);
                 @endphp
                 <div class="dup-band">DUPLICATE DOCUMENT {{ $dupCount }}</div>
             @endif

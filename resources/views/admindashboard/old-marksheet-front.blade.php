@@ -564,7 +564,7 @@
             @php
                 // Generation number: 1st, 2nd, 3rd… copy of THIS document for
                 // this enrollment (per semester for marksheets).
-                $dupCount = \App\Models\OldDuplicateApplication::duplicateGenerationFor($dupDoc) + 1;
+                $dupCount = \App\Models\OldDuplicateApplication::duplicateGenerationFor($dupDoc);
             @endphp
             <style>
                 .dup-band { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); background: #a93226; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 3px; padding: 5px 26px; border-radius: 0 0 6px 6px; z-index: 61; }

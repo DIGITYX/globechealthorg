@@ -5174,15 +5174,31 @@ class InstituteController extends Controller
             }
             [$student, $course] = $lookup;
 
-            if (\App\Models\OldDuplicateApplication::hasActiveApplication($enrollmentNo)) {
+            if (\App\Models\OldDuplicateApplication::where('enrollment_no', $enrollmentNo)
+                ->where('status', \App\Models\OldDuplicateApplication::STATUS_REQUEST)
+                ->whereHas('documents', fn ($q) => $q->whereIn('doc_type', $docTypes))
+                ->exists()) {
                 return response()->json([
                     'status' => 422,
-                    'message' => 'A duplicate application for this student is already waiting for admin approval.',
+                    'message' => 'A duplicate application for one of the selected documents is already waiting for admin approval. Please wait until it is processed.',
                 ], 422);
             }
 
             $svc = new \App\Services\OldDuplicateService();
             $options = $svc->documentOptionsFor($student, $course);
+
+            // Marksheet: institute may pick WHICH approved semesters to duplicate.
+            $marksheetIds = [];
+            if (in_array(\App\Models\OldDuplicateDocument::TYPE_MARKSHEET, $docTypes, true)) {
+                $marksheetIds = array_values(array_unique(array_map('intval', (array) ($request->marksheet_ids ?? []))));
+                $eligibleIds = $svc->approvedSemesterCopies($enrollmentNo)->pluck('id')->all();
+                if (!count($marksheetIds)) {
+                    return response()->json(['status' => 422, 'message' => 'Select at least one marksheet (semester) to duplicate.'], 422);
+                }
+                if (array_diff($marksheetIds, $eligibleIds)) {
+                    return response()->json(['status' => 422, 'message' => 'Invalid marksheet selection.'], 422);
+                }
+            }
 
             $docsToCreate = [];
             $total = 0.0;
@@ -5194,7 +5210,9 @@ class InstituteController extends Controller
                         'message' => ucfirst($type) . ' is not eligible: ' . ($opt['reason'] ?? 'Not eligible.'),
                     ], 422);
                 }
-                $copies = (int) $opt['copies'];
+                $copies = $type === \App\Models\OldDuplicateDocument::TYPE_MARKSHEET
+                    ? count($marksheetIds)
+                    : (int) $opt['copies'];
                 $fee = (float) $opt['fee'];
                 $total += $fee * max(1, $copies);
                 $docsToCreate[$type] = ['copies' => $copies, 'fee' => $fee];
@@ -5216,6 +5234,9 @@ class InstituteController extends Controller
                 $meta = $docsToCreate[$type];
                 if ($type === \App\Models\OldDuplicateDocument::TYPE_MARKSHEET) {
                     foreach ($svc->approvedSemesterCopies($enrollmentNo) as $sem) {
+                        if (!in_array((int) $sem->id, $marksheetIds, true)) {
+                            continue;
+                        }
                         $app->documents()->create([
                             'doc_type' => 'marksheet',
                             'source_id' => $sem->id,

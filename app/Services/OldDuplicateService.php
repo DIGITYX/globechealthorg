@@ -58,6 +58,7 @@ class OldDuplicateService
             'copies' => 1,
             'label' => 'Transcript',
             'reason' => '',
+            'generated' => OldDuplicateApplication::hasApprovedDuplicateCount($enrollment, 'transcript'),
         ];
         if (!$transcriptOk) {
             $transcript['enabled'] = false;
@@ -65,10 +66,6 @@ class OldDuplicateService
         } elseif ($transcriptFee <= 0) {
             $transcript['enabled'] = false;
             $transcript['reason'] = 'Transcript duplicate fee is not configured for this course.';
-        }
-        if (OldDuplicateApplication::hasApprovedDuplicate($enrollment, 'transcript')) {
-            $transcript['enabled'] = false;
-            $transcript['reason'] = 'A duplicate transcript is already approved for this student.';
         }
 
         // Marksheet: current old-module admissions with every semester approved.
@@ -79,11 +76,19 @@ class OldDuplicateService
             'copies' => 0,
             'label' => 'Marksheet',
             'reason' => '',
+            'generated' => OldDuplicateApplication::hasApprovedDuplicateCount($enrollment, 'marksheet'),
+            'semesters' => [],
         ];
         if ($legacy) {
             $marksheet['reason'] = 'Duplicate marksheet is issued only for current old-student module marksheets.';
         } else {
             $copies = $this->approvedSemesterCopies($enrollment);
+            $marksheet['semesters'] = $copies->map(function ($s) {
+                return [
+                    'id' => $s->id,
+                    'label' => $s->syllabus_year ?: ($s->semester_label ?: ('Semester #' . $s->id)),
+                ];
+            })->values()->all();
             $allApproved = $this->allSemestersApproved($enrollment);
             if ($copies->isEmpty()) {
                 $marksheet['reason'] = 'No admin-approved semester marksheet found for this course yet.';
@@ -95,10 +100,6 @@ class OldDuplicateService
                 $marksheet['enabled'] = true;
                 $marksheet['copies'] = $copies->count();
             }
-            if ($marksheet['enabled'] && OldDuplicateApplication::hasApprovedDuplicate($enrollment, 'marksheet')) {
-                $marksheet['enabled'] = false;
-                $marksheet['reason'] = 'A duplicate marksheet is already approved for this student.';
-            }
         }
 
         // Certificate: only when the certificate is actually generated (DB).
@@ -109,6 +110,7 @@ class OldDuplicateService
             'copies' => 1,
             'label' => 'Certificate',
             'reason' => '',
+            'generated' => OldDuplicateApplication::hasApprovedDuplicateCount($enrollment, 'certificate'),
         ];
         if ($legacy) {
             $certificate['reason'] = 'Duplicate certificate is issued only for current old-student module certificates.';
@@ -120,10 +122,6 @@ class OldDuplicateService
                 $certificate['reason'] = 'Certificate duplicate fee is not configured for this course.';
             } else {
                 $certificate['enabled'] = true;
-            }
-            if ($certificate['enabled'] && OldDuplicateApplication::hasApprovedDuplicate($enrollment, 'certificate')) {
-                $certificate['enabled'] = false;
-                $certificate['reason'] = 'A duplicate certificate is already approved for this student.';
             }
         }
 

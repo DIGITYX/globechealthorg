@@ -5246,19 +5246,44 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 instOldDEnrollment = d.enrollment_no;
                 var list = '';
                 (d.options || []).forEach(function (opt) {
+                    var genTxt = opt.generated > 0 ? '<small class="text-muted fze d-block mt-1">Duplicate generated ' + opt.generated + ' time' + (opt.generated > 1 ? 's' : '') + ' so far.</small>' : '';
+                    if (opt.type === 'marksheet' && opt.enabled && (opt.semesters || []).length) {
+                        // One selectable row PER semester marksheet — no parent checkbox
+                        list += '<div class="border rounded p-2 mb-2 bg-light">' +
+                            '<div class="d-flex align-items-start justify-content-between">' +
+                            '<label class="form-check-label fze main-font"><b>Marksheet</b>' + genTxt + '</label>' +
+                            '<small class="fze">Rs ' + Number(opt.fee || 0).toFixed(2) + ' per marksheet — ' +
+                            '<a href="javascript:void(0)" class="inst-old-d-sem-all">Select all</a> / ' +
+                            '<a href="javascript:void(0)" class="inst-old-d-sem-none">Clear</a>' +
+                            '</small>' +
+                            '</div>';
+                        opt.semesters.forEach(function (s) {
+                            list += '<div class="form-check border-top pt-2 mt-2">' +
+                                '<label class="form-check-label fze d-flex justify-content-between align-items-center">' +
+                                '<span><input class="form-check-input me-2 inst-old-d-chk" type="checkbox" data-type="marksheet" data-fee="' + Number(opt.fee || 0) + '" data-copies="1" data-sem-id="' + s.id + '">' +
+                                (s.label || ('Semester #' + s.id)) + '</span>' +
+                                '<small class="fze text-muted">Rs ' + Number(opt.fee || 0).toFixed(2) + '</small>' +
+                                '</label></div>';
+                        });
+                        list += '</div>';
+                        return;
+                    }
                     var check = opt.enabled
                         ? '<input class="form-check-input me-2 inst-old-d-chk" type="checkbox" data-type="' + opt.type + '" data-fee="' + Number(opt.fee || 0) + '" data-copies="' + (opt.copies || 1) + '" data-label="' + opt.label + '">'
                         : '<input class="form-check-input me-2" type="checkbox" disabled>';
                     var helper = opt.enabled
-                        ? 'Rs ' + Number(opt.fee || 0).toFixed(2) + (opt.type === 'marksheet' && opt.copies > 1 ? ' per semester copy (' + opt.copies + ' copies = Rs ' + Number((opt.fee || 0) * opt.copies).toFixed(2) + ')' : '')
+                        ? 'Rs ' + Number(opt.fee || 0).toFixed(2)
                         : '<span class="text-danger">' + (opt.reason || 'Not eligible') + '</span>';
                     list += '<div class="form-check border rounded p-2 mb-2 bg-light">' +
                         '<div class="d-flex align-items-start justify-content-between">' +
-                        '<label class="form-check-label fze main-font">' + check + '<b>' + opt.label + '</b></label>' +
+                        '<label class="form-check-label fze main-font">' + check + '<b>' + opt.label + '</b>' + genTxt + '</label>' +
                         '<small class="fze">' + helper + '</small>' +
                         '</div></div>';
                 });
                 $('#inst-old-d-docs-list').html(list);
+                $(document).off('change.dupdoc').on('change.dupdoc', '.inst-old-d-chk', instOldDTotal);
+                $('.inst-old-d-sem-all').off('click').on('click', function () { $('.inst-old-d-chk[data-type="marksheet"]').prop('checked', true); instOldDTotal(); });
+                $('.inst-old-d-sem-none').off('click').on('click', function () { $('.inst-old-d-chk[data-type="marksheet"]').prop('checked', false); instOldDTotal(); });
                 $('.result-inst-old-d-lookup').html('<div class="alert alert-success fze py-2 mb-2"><i class="bi bi-check-circle me-2"></i>Student: <b>' + (d.student_name || '') + '</b> (' + d.enrollment_no + ') — Course: <b>' + (d.course || '') + '</b></div>');
                 $('#inst-old-d-docs-wrap').show();
                 $('#inst-old-d-total').text('Rs 0.00');
@@ -5269,24 +5294,33 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             });
         });
 
-        $(document).on('change', '.inst-old-d-chk', function () {
+        function instOldDTotal() {
             var total = 0;
             $('.inst-old-d-chk:checked').each(function () {
                 total += Number($(this).data('fee')) * Number($(this).data('copies'));
             });
             $('#inst-old-d-total').text('Rs ' + total.toFixed(2));
-        });
+        }
 
         $('#inst-old-d-apply-btn').on('click', function () {
             var docTypes = [];
-            $('.inst-old-d-chk:checked').each(function () { docTypes.push($(this).data('type')); });
+            var semIds = [];
+            $('.inst-old-d-chk:checked').each(function () {
+                docTypes.push($(this).data('type'));
+                if ($(this).data('type') === 'marksheet') { semIds.push(String($(this).data('sem-id'))); }
+            });
+            docTypes = docTypes.filter(function (v, i, a) { return a.indexOf(v) === i; });
             if (!docTypes.length) {
                 instOldDMsg('.result-inst-old-d-apply', 'danger', 'Select at least one document to request a duplicate of.');
                 return;
             }
+            var payload = { _token: '{{ csrf_token() }}', enrollment_no: instOldDEnrollment, doc_types: docTypes };
+            if (semIds.length) {
+                payload.marksheet_ids = semIds;
+            }
             var btn = $(this);
             btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Applying...');
-            $.post('{{ route("institute-old-duplicate-apply") }}', { _token: '{{ csrf_token() }}', enrollment_no: instOldDEnrollment, doc_types: docTypes }, function (res) {
+            $.post('{{ route("institute-old-duplicate-apply") }}', payload, function (res) {
                 btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Apply for Duplicate');
                 instOldDMsg('.result-inst-old-d-apply', 'success', res.message || 'Application submitted.');
                 $('#inst-old-d-docs-wrap').hide();

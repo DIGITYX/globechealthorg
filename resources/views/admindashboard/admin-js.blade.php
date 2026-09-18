@@ -9668,13 +9668,18 @@ function dsFormatDisplay(dateStr) {
             const course = $('#eh-course').val(), session = $('#eh-session').val(), yearSem = $('#eh-year-sem').val();
             ehResetFrom(3);
             if (!course || !session || !yearSem) return;
+            // Send the selected year/semester so already-added months are scoped
+            // per year/sem — the same batch month can exist once per year/sem
+            // (e.g. January for 1st Year and January again for 2nd Year).
+            const ehSel = $('#eh-year-sem option:selected');
             $.ajax({
                 url: "{{ route('academics-get-batches') }}", method: 'GET',
-                data: { course: course, session: session },
+                data: { course: course, session: session, year: ehSel.data('year') || '', semester: ehSel.data('sem') || '' },
                 success: function(r) {
                     if (r.success && r.batches && r.batches.length) {
-                        // Hide months that already have an exam held record for this course+session
-                        // (compare trimmed + case-insensitive so formatting drift doesn't leak an added month)
+                        // Hide months that already have an exam held record for this
+                        // course+session+year/sem (compare trimmed + case-insensitive so
+                        // formatting drift doesn't leak an added month)
                         var recorded = (r.exam_held_months || []).map(function(m) { return String(m).trim().toLowerCase(); });
                         var available = 0;
                         $.each(r.batches, function(_, b) {
@@ -9767,8 +9772,13 @@ function dsFormatDisplay(dateStr) {
                         setTimeout(function() { $('#eh-save-msg').html(''); }, 3000);
                         // Reload all records
                         ehLoadAllRecords();
-                        // Clear input fields
-                        $('#eh-date-publication, #eh-date-issue').val('');
+                        // Reset the whole form after a successful save (same as Old / 22-26)
+                        ehResetFrom(1);
+                        $('#eh-department').val('');
+                        $('#eh-session').val('');
+                        $('#eh-exam-held').val('');
+                        $('#eh-date-publication').val('');
+                        $('#eh-date-issue').val('');
                     }
                 },
                 error: function(xhr) {
@@ -14278,10 +14288,13 @@ function dsFormatDisplay(dateStr) {
             var course = $('#academics-old-eh-course').val(), session = $('#academics-old-eh-session').val(), yearSem = $('#academics-old-eh-year-sem').val();
             ehOldResetFrom(3);
             if (!course || !session || !yearSem) return;
+            // Send the selected year/semester so already-added months are scoped
+            // per year/sem — January can exist once for 1st Year AND once for 2nd Year.
+            var ehOldSel = $('#academics-old-eh-year-sem option:selected');
             $.ajax({
                 url: '{{ route("academics-old-get-batch-months") }}',
                 method: 'GET',
-                data: { course: course, session: session },
+                data: { course: course, session: session, year: ehOldSel.data('year') || '', semester: ehOldSel.data('sem') || '' },
                 success: function(res) {
                     if (res.success && res.batches && res.batches.length > 0) {
                         // Hide months that already have an exam held record for this course+session
@@ -16334,10 +16347,13 @@ function dsFormatDisplay(dateStr) {
             var course = $('#academics-22-26-eh-course').val(), session = $('#academics-22-26-eh-session').val(), yearSem = $('#academics-22-26-eh-year-sem').val();
             eh226ResetFrom(3);
             if (!course || !session || !yearSem) return;
+            // Send the selected year/semester so already-added months are scoped
+            // per year/sem — January can exist once for 1st Year AND once for 2nd Year.
+            var eh226Sel = $('#academics-22-26-eh-year-sem option:selected');
             $.ajax({
                 url: '{{ route("academics-22-26-get-batch-months") }}',
                 method: 'GET',
-                data: { course: course, session: session },
+                data: { course: course, session: session, year: eh226Sel.data('year') || '', semester: eh226Sel.data('sem') || '' },
                 success: function(res) {
                     if (res.success && res.batches && res.batches.length > 0) {
                         // Hide months that already have an exam held record for this course+session

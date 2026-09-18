@@ -7574,15 +7574,18 @@ class AdminController extends Controller
             // Months already recorded in exam_held for this course+session — the
             // Exam Held batch filter uses this to hide a month once its exam-held
             // record has been added (so a month is never added twice).
+            // Scoped to the selected year/sem when provided — the same batch
+            // month can exist once per year/sem.
             $examHeldMonths = \App\Support\MonthHelper::calendarSort(
-                \App\Models\ExamHeld::where('course', $course)
-                    ->where('session', $session)
-                    ->whereNotNull('batch')
-                    ->where('batch', '!=', '')
-                    ->pluck('batch')
-                    ->unique()
-                    ->values()
-                    ->all()
+                $this->filterExamHeldMonths(
+                    \App\Models\ExamHeld::where('course', $course)
+                        ->where('session', $session)
+                        ->whereNotNull('batch')
+                        ->where('batch', '!=', '')
+                        ->get(['batch', 'year', 'semester']),
+                    $year,
+                    $semester
+                )
             );
 
             // When a year is selected, restrict batch months to those that fall
@@ -9158,7 +9161,8 @@ class AdminController extends Controller
             ->where('course', $student->applicant_course)
             ->where('session', $student->applicant_course_session);
 
-        // Batch filter — only apply when the student has a course month set
+        // Batch filter — only apply when the student has a course month set.
+        // Records with NULL batch still match so "all batches" exam rows show up.
         if ($student->applicant_course_month) {
             $query->where(function ($q) use ($student) {
                 $q->where('batch', $student->applicant_course_month)
@@ -9178,7 +9182,10 @@ class AdminController extends Controller
             });
         }
 
-        $records = $query->orderBy('exam_held', 'desc')->get();
+        $records = $query->orderBy('exam_held', 'desc')->get()
+            // Session normalized in PHP — see sessionMatches().
+            ->filter(fn ($ex) => $this->sessionMatches($student->applicant_course_session, $ex->session))
+            ->values();
 
         return response()->json(['status' => 200, 'records' => $records, 'syllabus_year' => $syllabusYear]);
     }
@@ -9351,12 +9358,15 @@ class AdminController extends Controller
         // batch so only the admission's own exam held appears in the dropdown.
         $examHeldOptions = ClgExamHeldOld::where('department', $data->old_course_department)
             ->where('course', $data->old_course)
-            ->where('session', $data->old_session)
             ->when($data->old_months, function ($q, $months) {
                 return $q->where('batch', $months);
             })
             ->orderBy('id', 'desc')
-            ->get();
+            ->get()
+            // Session normalized in PHP — student rows may store a single year
+            // while exam-held rows store a range.
+            ->filter(fn ($ex) => $this->sessionMatches($data->old_session, $ex->session))
+            ->values();
 
         return view('admindashboard.admin-old-marksheet-edit', compact('data', 'courses', 'previousResult', 'semesterStatuses', 'examHeldOptions'));
     }
@@ -9717,12 +9727,14 @@ class AdminController extends Controller
             // Only exam-held records matching this student's dept + course + session
             // + batch month (same strict filter as the admin mark entry page).
             $examHeldQuery = ClgExamHeldOld::where('department', $student->old_course_department)
-                ->where('course', $student->old_course)
-                ->where('session', $student->old_session);
+                ->where('course', $student->old_course);
             if ($student->old_months) {
                 $examHeldQuery->where('batch', $student->old_months);
             }
-            $examHeldRecords = $examHeldQuery->orderBy('id', 'desc')->get();
+            $examHeldRecords = $examHeldQuery->orderBy('id', 'desc')->get()
+                // Session normalized in PHP — see sessionMatches().
+                ->filter(fn ($ex) => $this->sessionMatches($student->old_session, $ex->session))
+                ->values();
             $examHeldOptions = $examHeldRecords->map(function ($ex) {
                 return [
                     'id' => $ex->id,
@@ -9812,6 +9824,64 @@ class AdminController extends Controller
         } catch (\Throwable $e) {
             return null;
         }
+    }
+
+    /**
+     * Compare a student's session value against an exam-held session value.
+     * Sessions are stored inconsistently across tables — some rows carry a
+     * single admission year ("2024", "2022") while others carry a range
+     * ("2022-23", "2025-26", "2025-2026"). Rules:
+     *  - exact string match always passes
+     *  - a single-year student value matches when that year falls within the
+     *    exam-held session's range ("2024" ∈ "2023-24")
+     *  - range-vs-range only matches when both ranges are identical
+     *  - empty values on either side never filter
+     */
+    private function sessionMatches(?string $studentSession, ?string $examSession): bool
+    {
+        $studentSession = trim((string) $studentSession);
+        $examSession    = trim((string) $examSession);
+
+        if ($studentSession === '' || $examSession === '') {
+            return true; // nothing to compare — don't filter
+        }
+        if (strcasecmp($studentSession, $examSession) === 0) {
+            return true;
+        }
+
+        $normYears = function (string $value): array {
+            preg_match_all('/\d{2,4}/', $value, $m);
+            $years = [];
+            foreach ($m[0] as $y) {
+                $y = (int) $y;
+                if ($y < 100) {
+                    $y = $y >= 70 ? 1900 + $y : 2000 + $y; // "27" -> 2027
+                }
+                $years[] = $y;
+            }
+            sort($years);
+            return array_values(array_unique($years));
+        };
+
+        $sYears = $normYears($studentSession);
+        $eYears = $normYears($examSession);
+        if (empty($sYears) || empty($eYears)) {
+            return false;
+        }
+
+        $sStart = $sYears[0];
+        $sEnd   = end($sYears);
+        $eStart = $eYears[0];
+        $eEnd   = end($eYears);
+
+        // Either side being a single year: that year must fall inside the
+        // other side's range ("2024" ∈ "2023-24", or exam "2025" ∈ "2025-26").
+        if ($sStart === $sEnd || $eStart === $eEnd) {
+            return max($sStart, $eStart) <= min($sEnd, $eEnd);
+        }
+
+        // Range vs range: both ranges must be identical.
+        return $sStart === $eStart && $sEnd === $eEnd;
     }
 
     /**
@@ -10135,14 +10205,17 @@ class AdminController extends Controller
         // Exam-held records for this student's course/session/batch-month only
         // (exam_held_22_26). The batch month (old_months) must match the exam-held
         // record's batch so only the admission's own exam held appears.
+        // Session is normalized in PHP because student rows may store a single
+        // admission year ("2024") while exam-held rows store a range ("2022-23").
         $examHeldOptions = ClgExamHeld226::where('department', $data->old_course_department)
             ->where('course', $data->old_course)
-            ->where('session', $data->old_session)
             ->when($data->old_months, function ($q, $months) {
                 return $q->where('batch', $months);
             })
             ->orderBy('id', 'desc')
-            ->get();
+            ->get()
+            ->filter(fn ($ex) => $this->sessionMatches($data->old_session, $ex->session))
+            ->values();
 
         return view('admindashboard.admin-226-marksheet-edit', compact('data', 'courses', 'previousResult', 'semesterStatuses', 'examHeldOptions'));
     }
@@ -10474,15 +10547,19 @@ class AdminController extends Controller
 
         $examHeldOptions = collect();
         if ($student) {
-            $examHeldQuery = ClgExamHeld226::where('department', $student->old_course_department)
-                ->where('course', $student->old_course)
-                ->where('session', $student->old_session);
-            // Only exam-held records matching this student's batch month too, so a
-            // 2024-2026 January admission only sees January exam-held records.
-            if ($student->old_months) {
-                $examHeldQuery->where('batch', $student->old_months);
-            }
-            $examHeldOptions = $examHeldQuery->orderBy('id', 'desc')->get()->map(function ($ex) {
+        $examHeldQuery = ClgExamHeld226::where('department', $student->old_course_department)
+            ->where('course', $student->old_course);
+        // Only exam-held records matching this student's batch month too, so a
+        // 2024-2026 January admission only sees January exam-held records.
+        if ($student->old_months) {
+            $examHeldQuery->where('batch', $student->old_months);
+        }
+        $examHeldOptions = $examHeldQuery->orderBy('id', 'desc')->get()
+            // Session normalized in PHP — students may store "2024" while
+            // exam-held rows store "2022-23" style ranges.
+            ->filter(fn ($ex) => $this->sessionMatches($student->old_session, $ex->session))
+            ->values()
+            ->map(function ($ex) {
                 return [
                     'id' => $ex->id,
                     'exam_held' => $ex->exam_held,
@@ -12421,6 +12498,7 @@ class AdminController extends Controller
         $session    = $request->query('session');
         $department = $request->query('department');
         $year       = $request->query('year');
+        $semester   = $request->query('semester');
 
         $months = collect();
         $configuredMonths = collect();
@@ -12470,15 +12548,18 @@ class AdminController extends Controller
 
             // Months already recorded in exam_held_old for this course+session
             // (so the exam held filter can hide batches that are already added).
+            // Scoped to the selected year/sem when provided — the same batch
+            // month can exist once per year/sem.
             $examHeldMonths = \App\Support\MonthHelper::calendarSort(
-                ClgExamHeldOld::where('course', $course)
-                    ->where('session', $session)
-                    ->whereNotNull('batch')
-                    ->where('batch', '!=', '')
-                    ->pluck('batch')
-                    ->unique()
-                    ->values()
-                    ->all()
+                $this->filterExamHeldMonths(
+                    ClgExamHeldOld::where('course', $course)
+                        ->where('session', $session)
+                        ->whereNotNull('batch')
+                        ->where('batch', '!=', '')
+                        ->get(['batch', 'year', 'semester']),
+                    $year,
+                    $semester
+                )
             );
         }
         
@@ -12497,6 +12578,31 @@ class AdminController extends Controller
     private function monthsForYearInSessionOld(string $session, ?string $year): array
     {
         return \App\Support\MonthHelper::monthsForSessionYear($session, $year, ClgSessionOld::class);
+    }
+
+    /**
+     * Batch months that already have an exam-held record, for the Exam Held
+     * form's batch filter. When the request carries a year/semester (the Exam
+     * Held forms always select one), only records for THAT exact year/semester
+     * hide a month — the same batch month can legitimately exist once per
+     * year/sem (e.g. January for 1st Year and January again for 2nd Year).
+     * Rows saved without any year/semester (legacy data) only block the
+     * no-year ("Final") selection, so year-scoped entries are never deadlocked.
+     */
+    private function filterExamHeldMonths($rows, ?string $year, ?string $semester): array
+    {
+        if ($year === null && $semester === null) {
+            // Legacy callers (seat config / datesheet flows) — old behaviour.
+            return $rows->pluck('batch')->unique()->values()->all();
+        }
+
+        $year     = trim((string) $year);
+        $semester = trim((string) $semester);
+
+        return $rows->filter(function ($r) use ($year, $semester) {
+            return trim((string) ($r->year ?? '')) === $year
+                && trim((string) ($r->semester ?? '')) === $semester;
+        })->pluck('batch')->unique()->values()->all();
     }
 
     // ── Academics Old: Batch Schedule (matched to academic batch logic) ──
@@ -13276,6 +13382,7 @@ class AdminController extends Controller
         $session  = $request->query('session');
         $department = $request->query('department');
         $year     = $request->query('year');
+        $semester = $request->query('semester');
 
         $months = collect();
         $configuredMonths = collect();
@@ -13325,15 +13432,18 @@ class AdminController extends Controller
 
             // Months already recorded in exam_held_22_26 for this course+session
             // (so the exam held filter can hide batches that are already added).
+            // Scoped to the selected year/sem when provided — the same batch
+            // month can exist once per year/sem.
             $examHeldMonths = \App\Support\MonthHelper::calendarSort(
-                ClgExamHeld226::where('course', $course)
-                    ->where('session', $session)
-                    ->whereNotNull('batch')
-                    ->where('batch', '!=', '')
-                    ->pluck('batch')
-                    ->unique()
-                    ->values()
-                    ->all()
+                $this->filterExamHeldMonths(
+                    ClgExamHeld226::where('course', $course)
+                        ->where('session', $session)
+                        ->whereNotNull('batch')
+                        ->where('batch', '!=', '')
+                        ->get(['batch', 'year', 'semester']),
+                    $year,
+                    $semester
+                )
             );
         }
 

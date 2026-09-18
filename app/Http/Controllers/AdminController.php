@@ -7552,15 +7552,18 @@ class AdminController extends Controller
             // Months already recorded in exam_held for this course+session — the
             // Exam Held batch filter uses this to hide a month once its exam-held
             // record has been added (so a month is never added twice).
+            // Scoped to the selected year/sem when provided — the same batch
+            // month can exist once per year/sem.
             $examHeldMonths = \App\Support\MonthHelper::calendarSort(
-                \App\Models\ExamHeld::where('course', $course)
-                    ->where('session', $session)
-                    ->whereNotNull('batch')
-                    ->where('batch', '!=', '')
-                    ->pluck('batch')
-                    ->unique()
-                    ->values()
-                    ->all()
+                $this->filterExamHeldMonths(
+                    \App\Models\ExamHeld::where('course', $course)
+                        ->where('session', $session)
+                        ->whereNotNull('batch')
+                        ->where('batch', '!=', '')
+                        ->get(['batch', 'year', 'semester']),
+                    $year,
+                    $semester
+                )
             );
 
             // When a year is selected, restrict batch months to those that fall
@@ -12420,6 +12423,7 @@ class AdminController extends Controller
         $session    = $request->query('session');
         $department = $request->query('department');
         $year       = $request->query('year');
+        $semester   = $request->query('semester');
 
         $months = collect();
         $configuredMonths = collect();
@@ -12469,15 +12473,18 @@ class AdminController extends Controller
 
             // Months already recorded in exam_held_old for this course+session
             // (so the exam held filter can hide batches that are already added).
+            // Scoped to the selected year/sem when provided — the same batch
+            // month can exist once per year/sem.
             $examHeldMonths = \App\Support\MonthHelper::calendarSort(
-                ClgExamHeldOld::where('course', $course)
-                    ->where('session', $session)
-                    ->whereNotNull('batch')
-                    ->where('batch', '!=', '')
-                    ->pluck('batch')
-                    ->unique()
-                    ->values()
-                    ->all()
+                $this->filterExamHeldMonths(
+                    ClgExamHeldOld::where('course', $course)
+                        ->where('session', $session)
+                        ->whereNotNull('batch')
+                        ->where('batch', '!=', '')
+                        ->get(['batch', 'year', 'semester']),
+                    $year,
+                    $semester
+                )
             );
         }
         
@@ -12496,6 +12503,31 @@ class AdminController extends Controller
     private function monthsForYearInSessionOld(string $session, ?string $year): array
     {
         return \App\Support\MonthHelper::monthsForSessionYear($session, $year, ClgSessionOld::class);
+    }
+
+    /**
+     * Batch months that already have an exam-held record, for the Exam Held
+     * form's batch filter. When the request carries a year/semester (the Exam
+     * Held forms always select one), only records for THAT exact year/semester
+     * hide a month — the same batch month can legitimately exist once per
+     * year/sem (e.g. January for 1st Year and January again for 2nd Year).
+     * Rows saved without any year/semester (legacy data) only block the
+     * no-year ("Final") selection, so year-scoped entries are never deadlocked.
+     */
+    private function filterExamHeldMonths($rows, ?string $year, ?string $semester): array
+    {
+        if ($year === null && $semester === null) {
+            // Legacy callers (seat config / datesheet flows) — old behaviour.
+            return $rows->pluck('batch')->unique()->values()->all();
+        }
+
+        $year     = trim((string) $year);
+        $semester = trim((string) $semester);
+
+        return $rows->filter(function ($r) use ($year, $semester) {
+            return trim((string) ($r->year ?? '')) === $year
+                && trim((string) ($r->semester ?? '')) === $semester;
+        })->pluck('batch')->unique()->values()->all();
     }
 
     // ── Academics Old: Batch Schedule (matched to academic batch logic) ──
@@ -13275,6 +13307,7 @@ class AdminController extends Controller
         $session  = $request->query('session');
         $department = $request->query('department');
         $year     = $request->query('year');
+        $semester = $request->query('semester');
 
         $months = collect();
         $configuredMonths = collect();
@@ -13324,15 +13357,18 @@ class AdminController extends Controller
 
             // Months already recorded in exam_held_22_26 for this course+session
             // (so the exam held filter can hide batches that are already added).
+            // Scoped to the selected year/sem when provided — the same batch
+            // month can exist once per year/sem.
             $examHeldMonths = \App\Support\MonthHelper::calendarSort(
-                ClgExamHeld226::where('course', $course)
-                    ->where('session', $session)
-                    ->whereNotNull('batch')
-                    ->where('batch', '!=', '')
-                    ->pluck('batch')
-                    ->unique()
-                    ->values()
-                    ->all()
+                $this->filterExamHeldMonths(
+                    ClgExamHeld226::where('course', $course)
+                        ->where('session', $session)
+                        ->whereNotNull('batch')
+                        ->where('batch', '!=', '')
+                        ->get(['batch', 'year', 'semester']),
+                    $year,
+                    $semester
+                )
             );
         }
 

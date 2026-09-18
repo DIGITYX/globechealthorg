@@ -14516,38 +14516,30 @@ class AdminController extends Controller
     // ═══════════════════════════════════════════════════════════════
 
     /**
-     * List document fee rows for old-academic courses (optional department filter).
+     * Global document fees — one row shared by ALL old-academic courses.
      */
     public function FetchOldDocumentFees(Request $request)
     {
         try {
-            $query = \App\Models\DocumentFee::query();
-            if ($request->filled('department')) {
-                $query->where('department', $request->department);
-            }
-            $fees = $query->orderBy('department')->orderBy('course')->get();
+            $fee = \App\Models\DocumentFee::globalRow();
 
-            return response()->json(['status' => 200, 'data' => $fees]);
+            return response()->json(['status' => 200, 'data' => [$fee]]);
         } catch (\Exception $e) {
             return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
         }
     }
 
     /**
-     * Save (create/update) a document fee row for a course. Row-by-row save.
+     * Save the global document fees (same for every old-academic course).
      */
     public function SaveOldDocumentFee(Request $request)
     {
         $validated = $request->validate([
-            'department'             => 'required|string',
-            'course'                 => 'required|string',
             'transcript_new_fee'     => 'required|numeric|min:0',
             'transcript_duplicate_fee' => 'required|numeric|min:0',
             'marksheet_duplicate_fee'  => 'required|numeric|min:0',
             'certificate_duplicate_fee' => 'required|numeric|min:0',
         ], [
-            'department.required'   => 'Department is required.',
-            'course.required'       => 'Course is required.',
             'transcript_new_fee.required' => 'Transcript new fee is required.',
             'transcript_duplicate_fee.required' => 'Transcript duplicate fee is required.',
             'marksheet_duplicate_fee.required' => 'Marksheet duplicate fee is required.',
@@ -14555,19 +14547,17 @@ class AdminController extends Controller
         ]);
 
         try {
-            $fee = \App\Models\DocumentFee::updateOrCreate(
-                ['department' => $validated['department'], 'course' => $validated['course']],
-                [
-                    'transcript_new_fee'      => $validated['transcript_new_fee'],
-                    'transcript_duplicate_fee' => $validated['transcript_duplicate_fee'],
-                    'marksheet_duplicate_fee'  => $validated['marksheet_duplicate_fee'],
-                    'certificate_duplicate_fee' => $validated['certificate_duplicate_fee'],
-                ]
-            );
+            $fee = \App\Models\DocumentFee::globalRow();
+            $fee->update([
+                'transcript_new_fee'      => $validated['transcript_new_fee'],
+                'transcript_duplicate_fee' => $validated['transcript_duplicate_fee'],
+                'marksheet_duplicate_fee'  => $validated['marksheet_duplicate_fee'],
+                'certificate_duplicate_fee' => $validated['certificate_duplicate_fee'],
+            ]);
 
             return response()->json([
                 'status' => 200,
-                'message' => 'Document fee saved successfully.',
+                'message' => 'Document fees saved successfully — applied to all courses.',
                 'data' => $fee,
             ]);
         } catch (\Exception $e) {

@@ -561,15 +561,15 @@
 <body>
     <div class="certificate-container" id="printableArea">
         @if(!empty($dupDoc))
+            @php
+                // Generation number: 1st, 2nd, 3rd… copy of THIS document for
+                // this enrollment (per semester for marksheets).
+                $dupCount = \App\Models\OldDuplicateApplication::duplicateGenerationFor($dupDoc) + 1;
+            @endphp
             <style>
-                .dup-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; overflow: hidden; }
-                .dup-watermark { position: absolute; top: 45%; left: 50%; transform: translate(-50%,-50%) rotate(-28deg); font-size: 150px; font-weight: 900; color: rgba(169,50,38,.09); letter-spacing: 16px; white-space: nowrap; border: 8px solid rgba(169,50,38,.16); padding: 8px 52px; }
-                .dup-band { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: #a93226; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 3px; padding: 5px 26px; border-radius: 3px; z-index: 61; }
+                .dup-band { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); background: #a93226; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 3px; padding: 5px 26px; border-radius: 0 0 6px 6px; z-index: 61; }
             </style>
-            <div class="dup-overlay">
-                <div class="dup-watermark">DUPLICATE</div>
-                <div class="dup-band">DUPLICATE DOCUMENT</div>
-            </div>
+            <div class="dup-band">DUPLICATE DOCUMENT {{ $dupCount }}</div>
         @endif
         <!-- Background image layer (real <img> = visible in browser, print & JPG) -->
         <img class="bg-layer" src="{{ asset('assets/images/' . rawurlencode('old student front.jpg')) }}" alt="Marksheet Background">

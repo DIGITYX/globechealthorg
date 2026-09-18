@@ -17,7 +17,7 @@
   .script { font-family:'Brush Script MT','Segoe Script',cursive; }
   .bold-val { font-family:'Verdana','Arial',sans-serif; }
 
-  .sr-no { top:74px; left:83px; font-size:18px; font-weight:800; color:#111; letter-spacing:.5px; }
+  .sr-no { top:85px; left:83px; font-size:17px; font-weight:800; color:#111; letter-spacing:.5px; }
 
   .logo { top:82px; left:375px; width:122px; }
 
@@ -104,15 +104,15 @@
 <div class="cert" id="printableArea">
 
   @if(!empty($dupDoc))
+    @php
+        // Generation number: 1st, 2nd, 3rd… copy of THIS document for this
+        // enrollment.
+        $dupCount = \App\Models\OldDuplicateApplication::duplicateGenerationFor($dupDoc) + 1;
+    @endphp
     <style>
-      .dup-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; overflow: hidden; }
-      .dup-watermark { position: absolute; top: 45%; left: 50%; transform: translate(-50%,-50%) rotate(-28deg); font-size: 120px; font-weight: 900; color: rgba(169,50,38,.09); letter-spacing: 16px; white-space: nowrap; border: 8px solid rgba(169,50,38,.16); padding: 8px 48px; }
-      .dup-band { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: #a93226; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 3px; padding: 4px 22px; border-radius: 3px; z-index: 61; }
+      .dup-band { position: absolute; top: 50; left: 50%; transform: translateX(-50%); background: #a93226; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 3px; padding: 6px 22px; border-radius: 0 0 6px 6px; z-index: 61; }
     </style>
-    <div class="dup-overlay">
-      <div class="dup-watermark">DUPLICATE</div>
-      <div class="dup-band">DUPLICATE DOCUMENT</div>
-    </div>
+    <div class="dup-band">DUPLICATE DOCUMENT {{ $dupCount }}</div>
   @endif
 
   <div class="abs sr-no">SR. NO. {{ $studentData->serial_no ?? 'N/A' }}</div>

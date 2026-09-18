@@ -4,13 +4,17 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * Document fees (transcript new/duplicate, marksheet duplicate, certificate
+ * duplicate) — ONE global row shared by ALL old-academic courses. Fees are not
+ * course-specific anymore; $course arguments are accepted (and ignored) so
+ * existing call sites keep working.
+ */
 class DocumentFee extends Model
 {
     protected $table = 'document_fees';
 
     protected $fillable = [
-        'department',
-        'course',
         'transcript_new_fee',
         'transcript_duplicate_fee',
         'marksheet_duplicate_fee',
@@ -27,20 +31,30 @@ class DocumentFee extends Model
         ];
     }
 
+    /** The single global fee row (auto-created on first use). */
+    public static function globalRow(): self
+    {
+        return static::query()->firstOrCreate(
+            ['id' => 1],
+            [
+                'transcript_new_fee'        => 0,
+                'transcript_duplicate_fee'  => 0,
+                'marksheet_duplicate_fee'   => 0,
+                'certificate_duplicate_fee' => 0,
+            ],
+        );
+    }
+
     /**
      * Resolve the transcript fee to charge for an old-student course.
      *
      * $duplicate = true charges the duplicate (re-issue) fee instead of the
-     * first-time transcript fee. Returns 0.0 when no fee row exists so callers
+     * first-time transcript fee. Returns 0.0 when no fee is set so callers
      * can show an explicit "fee not configured" message.
      */
     public static function resolveTranscriptFee(string $courseName, bool $duplicate = false): float
     {
-        $row = self::where('course', $courseName)->first();
-
-        if (!$row) {
-            return 0.0;
-        }
+        $row = self::globalRow();
 
         $amount = $duplicate ? $row->transcript_duplicate_fee : $row->transcript_new_fee;
 
@@ -51,15 +65,11 @@ class DocumentFee extends Model
      * Duplicate fee for a document type of an old-student course.
      *
      * $docType = 'transcript' | 'marksheet' | 'certificate'. Returns 0.0 when
-     * no fee row / column is configured.
+     * the fee is not configured.
      */
     public static function duplicateFeeFor(string $courseName, string $docType): float
     {
-        $row = self::where('course', $courseName)->first();
-
-        if (!$row) {
-            return 0.0;
-        }
+        $row = self::globalRow();
 
         $column = match ($docType) {
             'transcript' => $row->transcript_duplicate_fee,

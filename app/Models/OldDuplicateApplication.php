@@ -70,6 +70,44 @@ class OldDuplicateApplication extends Model
     }
 
     /**
+     * How many times a document type has been generated for an enrollment —
+     * the number of approved duplicate documents so far. Rendered on the
+     * duplicate as "DUPLICATE DOCUMENT {n+1}" (generation number).
+     */
+    public static function hasApprovedDuplicateCount(string $enrollmentNo, string $docType): int
+    {
+        if (trim($enrollmentNo) === '') {
+            return 0;
+        }
+
+        return self::where('old_duplicate_applications.enrollment_no', $enrollmentNo)
+            ->where('old_duplicate_applications.status', self::STATUS_APPROVED)
+            ->where('old_duplicate_documents.doc_type', $docType)
+            ->join('old_duplicate_documents', 'old_duplicate_documents.application_id', '=', 'old_duplicate_applications.id')
+            ->count('old_duplicate_documents.id');
+    }
+
+    /**
+     * Generation number of ONE duplicate document (1st, 2nd, 3rd copy…).
+     * Ranked among approved duplicates of the same doc type for the same
+     * enrollment — for marksheets the source semester is matched too, so each
+     * semester marksheet counts its own generations.
+     */
+    public static function duplicateGenerationFor(\App\Models\OldDuplicateDocument $doc): int
+    {
+        $query = self::where('old_duplicate_applications.enrollment_no', $doc->application->enrollment_no ?? '')
+            ->where('old_duplicate_applications.status', self::STATUS_APPROVED)
+            ->where('old_duplicate_documents.doc_type', $doc->doc_type)
+            ->join('old_duplicate_documents', 'old_duplicate_documents.application_id', '=', 'old_duplicate_applications.id');
+
+        if ($doc->source_id) {
+            $query->where('old_duplicate_documents.source_id', $doc->source_id);
+        }
+
+        return $query->where('old_duplicate_documents.id', '<=', $doc->id)->count('old_duplicate_documents.id');
+    }
+
+    /**
      * Ids of the approved duplicate documents of one type for an enrollment.
      */
     public static function duplicateDocIds(string $enrollmentNo, string $docType): array

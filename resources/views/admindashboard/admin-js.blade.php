@@ -17362,66 +17362,34 @@ function dsFormatDisplay(dateStr) {
     });
 
         // ═══════════════════════════════════════════════════════════
-        // DOCUMENT FEE (old academic) — row-by-row save per course
+        // DOCUMENT FEE (old academic) — ONE global fee row for ALL courses
         // ═══════════════════════════════════════════════════════════
+        function loadGlobalDocumentFees() {
+            $('#docfee-tbody').html('<tr><td colspan="5" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $.get('{{ route("admin-old-document-fees") }}', { _t: Date.now() }, function (feeRes) {
+                var f = (feeRes.data && feeRes.data[0]) ? feeRes.data[0] : {};
+                var v1 = (f.transcript_new_fee !== undefined && f.transcript_new_fee !== null) ? f.transcript_new_fee : 0;
+                var v2 = (f.transcript_duplicate_fee !== undefined && f.transcript_duplicate_fee !== null) ? f.transcript_duplicate_fee : 0;
+                var v3 = (f.marksheet_duplicate_fee !== undefined && f.marksheet_duplicate_fee !== null) ? f.marksheet_duplicate_fee : 0;
+                var v4 = (f.certificate_duplicate_fee !== undefined && f.certificate_duplicate_fee !== null) ? f.certificate_duplicate_fee : 0;
+                var rows =
+                    '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee-tn" min="0" step="0.01" value="' + v1 + '"></td>' +
+                    '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee-td" min="0" step="0.01" value="' + v2 + '"></td>' +
+                    '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee-md" min="0" step="0.01" value="' + v3 + '"></td>' +
+                    '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee-cd" min="0" step="0.01" value="' + v4 + '"></td>' +
+                    '<td class="text-center align-middle"><button class="btn btn-sm text-white fze docfee-save" style="background-color:#7a0202;"><i class="bi bi-save me-1"></i>Save</button></td>';
+                $('#docfee-tbody').html('<tr>' + rows + '</tr>');
+            }).fail(function () {
+                $('#docfee-tbody').html('<tr><td colspan="5" class="text-center fze text-danger py-3">Failed to load document fees.</td></tr>');
+            });
+        }
+
         $(document).on('click', '.nav-academics-old-document-fee', function () {
-            if ($('#docfee-dept').find('option').length <= 1) {
-                $.get('{{ route("academics-old-fetch-departments") }}', function (res) {
-                    var html = '<option value="">-- Select Department --</option>';
-                    if (res && res.length) {
-                        res.forEach(function (item) {
-                            if (item.department) html += '<option value="' + item.department + '">' + item.department + '</option>';
-                        });
-                    }
-                    $('#docfee-dept').html(html);
-                });
-            }
+            loadGlobalDocumentFees();
         });
 
-        $('#docfee-dept').on('change', function () {
-            var dept = $(this).val();
-            if (!dept) {
-                $('#docfee-table-wrapper').hide();
-                $('#docfee-empty').show();
-                return;
-            }
-            $('#docfee-tbody').html('<tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr>');
-            $.get('{{ route("admin-old-document-fees") }}', { department: dept, _t: Date.now() }, function (feeRes) {
-                var existing = {};
-                (feeRes.data || []).forEach(function (f) { existing[f.course] = f; });
-                $.post('{{ route("academics-old-fetch-courses-by-dept") }}', { _token: '{{ csrf_token() }}', department: dept }, function (res) {
-                    var courses = (res && res.courses) ? res.courses : [];
-                    if (!courses.length) {
-                        $('#docfee-tbody').html('');
-                        $('#docfee-table-wrapper').hide();
-                        $('#docfee-empty').show();
-                        return;
-                    }
-                    var rows = '';
-                    courses.forEach(function (c, idx) {
-                        var f = existing[c.course] || {};
-                        var v1 = (f.transcript_new_fee !== undefined && f.transcript_new_fee !== null) ? f.transcript_new_fee : 0;
-                        var v2 = (f.transcript_duplicate_fee !== undefined && f.transcript_duplicate_fee !== null) ? f.transcript_duplicate_fee : 0;
-                        var v3 = (f.marksheet_duplicate_fee !== undefined && f.marksheet_duplicate_fee !== null) ? f.marksheet_duplicate_fee : 0;
-                        var v4 = (f.certificate_duplicate_fee !== undefined && f.certificate_duplicate_fee !== null) ? f.certificate_duplicate_fee : 0;
-                        rows += '<tr data-course="' + c.course + '" data-dept="' + dept + '">' +
-                            '<td class="fze text-center align-middle">' + (idx + 1) + '</td>' +
-                            '<td class="fze main-font text-capitalize align-middle">' + c.course + '</td>' +
-                            '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee-tn" min="0" step="0.01" value="' + v1 + '"></td>' +
-                            '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee-td" min="0" step="0.01" value="' + v2 + '"></td>' +
-                            '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee-md" min="0" step="0.01" value="' + v3 + '"></td>' +
-                            '<td><input type="number" class="form-control shadow-none fze main-font text-center docfee-cd" min="0" step="0.01" value="' + v4 + '"></td>' +
-                            '<td class="text-center align-middle"><button class="btn btn-sm text-white fze docfee-save" style="background-color:#7a0202;"><i class="bi bi-save me-1"></i>Save</button></td></tr>';
-                    });
-                    $('#docfee-tbody').html(rows);
-                    $('#docfee-table-wrapper').show();
-                    $('#docfee-empty').hide();
-                }).fail(function () {
-                    $('#docfee-tbody').html('');
-                    $('#docfee-table-wrapper').hide();
-                    $('#docfee-empty').show();
-                });
-            });
+        $(window).on('load', function () {
+            if ($('#docfee-tbody').length) loadGlobalDocumentFees();
         });
 
         $(document).on('click', '.docfee-save', function () {
@@ -17429,8 +17397,6 @@ function dsFormatDisplay(dateStr) {
             var btn = $(this);
             var payload = {
                 _token: '{{ csrf_token() }}',
-                department: row.data('dept'),
-                course: row.data('course'),
                 transcript_new_fee: row.find('.docfee-tn').val(),
                 transcript_duplicate_fee: row.find('.docfee-td').val(),
                 marksheet_duplicate_fee: row.find('.docfee-md').val(),

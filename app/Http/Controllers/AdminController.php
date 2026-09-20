@@ -6283,7 +6283,9 @@ class AdminController extends Controller
         $groupedByYear = $students->groupBy("syllabus_year");
         if (!$studentsprofile->course) { abort(404, 'Course not found.'); }
         $course = $studentsprofile->course;
-        $institutecode = $studentsprofile->institute;
+        // Centre/School Code: the student's institute's ORIGINAL legacy centre
+        // code (e.g. SMEG EDULABS → RAHSC/KL/101), never its current code.
+        $institutecode = \App\Services\OldStudentDocumentService::centreCodeFor($studentsprofile->old_centre);
         $student = $students->first();
         $sign = AddSign::first();
         return view(
@@ -6316,7 +6318,9 @@ class AdminController extends Controller
         $groupedByYear = $students->groupBy("syllabus_year");
         if (!$studentsprofile->course) { abort(404, 'Course not found.'); }
         $course = $studentsprofile->course;
-        $institutecode = $studentsprofile->institute;
+        // Centre/School Code: the student's institute's ORIGINAL legacy centre
+        // code (e.g. SMEG EDULABS → RAHSC/KL/101), never its current code.
+        $institutecode = \App\Services\OldStudentDocumentService::centreCodeFor($studentsprofile->old_centre);
         $student = $students->first();
         $sign = AddSign::first();
         return view(
@@ -6349,7 +6353,9 @@ class AdminController extends Controller
         $groupedByYear = $students->groupBy("syllabus_year");
         if (!$studentsprofile->course) { abort(404, 'Course not found.'); }
         $course = $studentsprofile->course;
-        $institutecode = $studentsprofile->institute;
+        // Centre/School Code: the student's institute's ORIGINAL legacy centre
+        // code (e.g. SMEG EDULABS → RAHSC/KL/101), never its current code.
+        $institutecode = \App\Services\OldStudentDocumentService::centreCodeFor($studentsprofile->old_centre);
         $student = $students->first();
         $sign = AddSign::first();
         return view(
@@ -6382,7 +6388,9 @@ class AdminController extends Controller
         $groupedByYear = $students->groupBy("syllabus_year");
         if (!$studentsprofile->course) { abort(404, 'Course not found.'); }
         $course = $studentsprofile->course;
-        $institutecode = $studentsprofile->institute;
+        // Centre/School Code: the student's institute's ORIGINAL legacy centre
+        // code (e.g. SMEG EDULABS → RAHSC/KL/101), never its current code.
+        $institutecode = \App\Services\OldStudentDocumentService::centreCodeFor($studentsprofile->old_centre);
         $student = $students->first();
         $sign = AddSign::first();
         return view(
@@ -6415,7 +6423,12 @@ class AdminController extends Controller
         }
         $sign = AddSign::first();
         $marksheets = $student->marksheets;
-        $firstMarksheet = $marksheets->first();
+        // The certificate reflects the FINAL marksheet (highest syllabus year):
+        // a student with a Dec-2020 and a Dec-2021 marksheet shows the Dec-2021
+        // exam month + its date of issue, not the 1st-year ones.
+        $lastMarksheet = $marksheets
+            ->sortBy(fn ($m) => $this->oldMarksheetYearNumber($m->syllabus_year))
+            ->last();
         $course = $student->course;
         $institute = $student->institute;
 
@@ -6443,15 +6456,18 @@ class AdminController extends Controller
             }
         }
 
-        // Exam month: aggregate "main_examheld", else the marksheet exam_held_date.
-        $examMonth = $firstMarksheet?->main_examheld ?: $firstMarksheet?->exam_held_date;
+        // Exam month: the final year's "main_examheld", else its exam_held_date.
+        $examMonth = $lastMarksheet?->main_examheld ?: $lastMarksheet?->exam_held_date;
 
-        // Date of issue (blade formats it as dd/mm/yyyy): main_dateofissue ->
-        // date_of_issue -> semester date_of_issue/date_of_publication -> approved_at.
-        $issueDate = $firstMarksheet?->main_dateofissue ?: $firstMarksheet?->date_of_issue;
+        // Date of issue (blade formats it as dd/mm/yyyy): final marksheet
+        // main_dateofissue -> date_of_issue -> highest-year semester
+        // date_of_issue/date_of_publication -> latest approved_at.
+        $issueDate = $lastMarksheet?->main_dateofissue ?: $lastMarksheet?->date_of_issue;
         if (!$issueDate && method_exists($student, 'semesterStatuses')) {
             $semStatuses = $student->semesterStatuses;
-            $issueDate = $semStatuses->pluck('date_of_issue')->filter()->first()
+            $issueDate = $semStatuses
+                ->sortByDesc(fn ($s) => $this->oldMarksheetYearNumber($s->syllabus_year))
+                ->pluck('date_of_issue')->filter()->first()
                 ?: $semStatuses->pluck('date_of_publication')->filter()->first()
                 ?: $semStatuses->max('approved_at');
         }
@@ -6473,14 +6489,16 @@ class AdminController extends Controller
             ?: '';
         $studentData = (object) [
             'student_name' => $student->old_name ?? '',
-            'serial_no' => $student->serial_no ?: ($firstMarksheet?->serial_no ?? ''),
+            'serial_no' => $student->serial_no ?: ($lastMarksheet?->serial_no ?? ''),
             'profile_image' => $student->old_profile_img ?? '',
             'enrollment_no' => $student->enrollment_no ?? '',
             'course' => $student->old_course ?? '',
             'duration' => $duration,
             'grade' => $grade,
             'center_name' => $institute?->institute_name ?? '',
-            'center_code' => $institute?->institute_code ?? '',
+            // Institute's ORIGINAL legacy centre code (e.g. SMEG → RAHSC/KL/101),
+            // never its current/renewed code.
+            'center_code' => \App\Services\OldStudentDocumentService::centreCodeFor($student->old_centre ?? ''),
             'exam_month' => $examMonth ?? '',
             'date_of_issue' => $issueDate ?? '',
             'dob' => $student->old_dob ?? '',
@@ -6767,7 +6785,14 @@ class AdminController extends Controller
                 return $q->where('batch', $months);
             })
             ->orderBy('id', 'desc')
-            ->get();
+            ->get()
+            // Display-only formatted values for the exam-held select dropdown
+            // (mm-yyyy exam month, dd-mm-yyyy pub/issue dates).
+            ->each(function ($ex) {
+                $ex->exam_held_display = $this->formatExamHeldMonth($ex->exam_held);
+                $ex->date_of_publication_display = $this->formatDisplayDate($ex->date_of_publication);
+                $ex->date_of_issue_display = $this->formatDisplayDate($ex->date_of_issue);
+            });
 
         return view(
             "admindashboard.admin-institute-marksheet-edit",
@@ -8848,12 +8873,23 @@ class AdminController extends Controller
             });
         }
 
-        // Month filter (by approved_at)
-        if ($request->filled('month') && $request->month !== 'all') {
-            $monthParts = explode('-', $request->month);
-            if (count($monthParts) === 2) {
-                $query->whereYear('marksheet_semesters.approved_at', $monthParts[0])
-                      ->whereMonth('marksheet_semesters.approved_at', $monthParts[1]);
+        // Month filter (by approved_at) — "this"/"" (the UI default, "-- Current
+        // Month --") shows only semesters approved in the current month, "all"
+        // disables the filter, "YYYY-MM" filters that exact month.
+        $monthFilter = $request->input('month', 'this');
+        if ($monthFilter === null || $monthFilter === '') {
+            $monthFilter = 'this';
+        }
+        if ($monthFilter !== 'all') {
+            if ($monthFilter === 'this') {
+                $query->whereYear('marksheet_semesters.approved_at', now()->year)
+                      ->whereMonth('marksheet_semesters.approved_at', now()->month);
+            } else {
+                $monthParts = explode('-', $monthFilter);
+                if (count($monthParts) === 2) {
+                    $query->whereYear('marksheet_semesters.approved_at', $monthParts[0])
+                          ->whereMonth('marksheet_semesters.approved_at', $monthParts[1]);
+                }
             }
         }
 
@@ -9163,7 +9199,14 @@ class AdminController extends Controller
         $records = $query->orderBy('exam_held', 'desc')->get()
             // Session normalized in PHP — see sessionMatches().
             ->filter(fn ($ex) => $this->sessionMatches($student->applicant_course_session, $ex->session))
-            ->values();
+            ->values()
+            // Display-only formatted fields for the approval modal labels
+            // (mm-yyyy exam month, dd-mm-yyyy pub/issue dates).
+            ->each(function ($ex) {
+                $ex->exam_held_display = $this->formatExamHeldMonth($ex->exam_held);
+                $ex->date_of_publication_display = $this->formatDisplayDate($ex->date_of_publication);
+                $ex->date_of_issue_display = $this->formatDisplayDate($ex->date_of_issue);
+            });
 
         return response()->json(['status' => 200, 'records' => $records, 'syllabus_year' => $syllabusYear]);
     }
@@ -9325,7 +9368,14 @@ class AdminController extends Controller
             // Session normalized in PHP — student rows may store a single year
             // while exam-held rows store a range.
             ->filter(fn ($ex) => $this->sessionMatches($data->old_session, $ex->session))
-            ->values();
+            ->values()
+            // Display-only formatted values for the exam-held select dropdown
+            // (mm-yyyy exam month, dd-mm-yyyy pub/issue dates).
+            ->each(function ($ex) {
+                $ex->exam_held_display = $this->formatExamHeldMonth($ex->exam_held);
+                $ex->date_of_publication_display = $this->formatDisplayDate($ex->date_of_publication);
+                $ex->date_of_issue_display = $this->formatDisplayDate($ex->date_of_issue);
+            });
 
         return view('admindashboard.admin-old-marksheet-edit', compact('data', 'courses', 'previousResult', 'semesterStatuses', 'examHeldOptions'));
     }
@@ -9603,15 +9653,28 @@ class AdminController extends Controller
             });
         }
 
-        if ($request->filled('month') && $request->month !== 'all') {
-            $monthParts = explode('-', $request->month);
-            if (count($monthParts) === 2) {
-                $query->whereYear('old_marksheet_semesters.approved_at', $monthParts[0])
-                      ->whereMonth('old_marksheet_semesters.approved_at', $monthParts[1]);
+        // Month filter — "this" (default from the UI) shows only semesters
+        // approved in the current month, "all" disables the filter, and a
+        // specific "YYYY-MM" value filters that exact month.
+        $monthFilter = $request->input('month', 'this');
+        if ($monthFilter !== 'all' && $monthFilter !== '') {
+            if ($monthFilter === 'this') {
+                $query->whereYear('old_marksheet_semesters.approved_at', now()->year)
+                      ->whereMonth('old_marksheet_semesters.approved_at', now()->month);
+            } else {
+                $monthParts = explode('-', $monthFilter);
+                if (count($monthParts) === 2) {
+                    $query->whereYear('old_marksheet_semesters.approved_at', $monthParts[0])
+                          ->whereMonth('old_marksheet_semesters.approved_at', $monthParts[1]);
+                }
             }
         }
 
-        $semesters = $query->orderBy('old_marksheet_semesters.approved_at', 'desc')->get();
+        // Latest approvals first; newest semester as the tiebreak for the
+        // imported rows that all share one approval timestamp.
+        $semesters = $query->orderBy('old_marksheet_semesters.approved_at', 'desc')
+            ->orderBy('old_marksheet_semesters.id', 'desc')
+            ->get();
 
         // Group by student — one row per student with all their approved semesters
         // together (same style as the institute old result view).
@@ -9687,9 +9750,12 @@ class AdminController extends Controller
             $examHeldOptions = $examHeldRecords->map(function ($ex) {
                 return [
                     'id' => $ex->id,
-                    'exam_held' => $ex->exam_held,
-                    'date_of_publication' => $ex->date_of_publication,
-                    'date_of_issue' => $ex->date_of_issue,
+                    // Display-only formats (mm-yyyy / dd-mm-yyyy) — same as the
+                    // 22-26 modal. The option value is the record id and
+                    // approval re-reads the record server-side.
+                    'exam_held' => $this->formatExamHeldMonth($ex->exam_held),
+                    'date_of_publication' => $this->formatDisplayDate($ex->date_of_publication),
+                    'date_of_issue' => $this->formatDisplayDate($ex->date_of_issue),
                 ];
             });
         }
@@ -9772,6 +9838,40 @@ class AdminController extends Controller
             return \Carbon\Carbon::parse($value)->startOfMonth()->toDateString();
         } catch (\Throwable $e) {
             return null;
+        }
+    }
+
+    /**
+     * Display format for an exam-held month value in the "select exam held"
+     * dropdowns (new-students, old-students & 22-26 modules). Handles both
+     * "2026-09" and "09/2026" → "09-2026" (mm-yyyy). Falls back to the raw
+     * value when it can't be parsed, so nothing silently disappears.
+     */
+    private function formatExamHeldMonth(?string $value): string
+    {
+        $value = trim((string) $value);
+        if ($value === '') {
+            return '';
+        }
+        $parsed = $this->parseExamHeldDate($value);
+        return $parsed ? \Carbon\Carbon::parse($parsed)->format('m-Y') : $value;
+    }
+
+    /**
+     * Display format for a stored date in the "select exam held" dropdowns
+     * (all modules): "2026-09-01" → "01-09-2026" (dd-mm-yyyy). Falls back to
+     * the raw value when it can't be parsed.
+     */
+    private function formatDisplayDate(?string $value): string
+    {
+        $value = trim((string) $value);
+        if ($value === '') {
+            return '';
+        }
+        try {
+            return \Carbon\Carbon::parse($value)->format('d-m-Y');
+        } catch (\Throwable $e) {
+            return $value;
         }
     }
 
@@ -9867,6 +9967,27 @@ class AdminController extends Controller
      * Admin view of an old semester marksheet
      */
     /**
+     * Numeric year of an old-student syllabus-year label ("1st Year" → 1,
+     * "First Year" → 1; blank/unknown → 0) so marksheets/semesters can be
+     * ordered by their real year regardless of the stored label format.
+     */
+    private function oldMarksheetYearNumber(?string $year): int
+    {
+        $y = trim((string) $year);
+        $digit = (int) preg_replace('/\D/', '', $y);
+        if ($digit > 0) {
+            return $digit;
+        }
+        $words = ['first' => 1, 'second' => 2, 'third' => 3, 'fourth' => 4, 'fifth' => 5, 'sixth' => 6];
+        foreach ($words as $word => $n) {
+            if (stripos($y, $word) === 0) {
+                return $n;
+            }
+        }
+        return 0;
+    }
+
+    /**
      * Look up institute name from old student record.
      */
     private function getOldStudentInstituteName($enrollmentNo): string
@@ -9896,11 +10017,10 @@ class AdminController extends Controller
         $student = OldStudentfromInstituteNew::where('enrollment_no', $semSem->enrollment_no)->first()
             ?: OldStudentfromNew::where('enrollment_no', $semSem->enrollment_no)->first();
 
-        // Institute code for "Centre/School Code" (e.g. RAHSC/KL/101).
-        $institute = $instituteName
-            ? AddInstitute::where('institute_name', $instituteName)->first()
-            : null;
-        $centreCode = $institute?->institute_code ?: '';
+        // Centre/School Code: the old-student section prints the student's
+        // institute's ORIGINAL legacy centre code (e.g. SMEG EDULABS →
+        // RAHSC/KL/101), never its current/renewed code.
+        $centreCode = \App\Services\OldStudentDocumentService::centreCodeFor($instituteName);
 
         // Subject codes from the old syllabus (clg_subject_old.subject_code).
         $subjectCodes = [];
@@ -10164,7 +10284,14 @@ class AdminController extends Controller
             ->orderBy('id', 'desc')
             ->get()
             ->filter(fn ($ex) => $this->sessionMatches($data->old_session, $ex->session))
-            ->values();
+            ->values()
+            // Decorate with display-only formatted values (mm-yyyy exam month,
+            // dd-mm-yyyy pub/issue dates) for the exam-held select dropdown.
+            ->each(function ($ex) {
+                $ex->exam_held_display = $this->formatExamHeldMonth($ex->exam_held);
+                $ex->date_of_publication_display = $this->formatDisplayDate($ex->date_of_publication);
+                $ex->date_of_issue_display = $this->formatDisplayDate($ex->date_of_issue);
+            });
 
         return view('admindashboard.admin-226-marksheet-edit', compact('data', 'courses', 'previousResult', 'semesterStatuses', 'examHeldOptions'));
     }
@@ -10427,17 +10554,28 @@ class AdminController extends Controller
             });
         }
 
-        // Month filter removed — show all approved semesters by default.
-        // If a specific month is requested (e.g. from old UI), still honour it.
-        if ($request->filled('month') && $request->month !== 'all') {
-            $monthParts = explode('-', $request->month);
-            if (count($monthParts) === 2) {
-                $query->whereYear('old_marksheet_semesters_22_26.approved_at', $monthParts[0])
-                      ->whereMonth('old_marksheet_semesters_22_26.approved_at', $monthParts[1]);
+        // Month filter — "this" (default from the UI) shows only semesters
+        // approved in the current month, "all" disables the filter, and a
+        // specific "YYYY-MM" value filters that exact month.
+        $monthFilter = $request->input('month', 'this');
+        if ($monthFilter !== 'all' && $monthFilter !== '') {
+            if ($monthFilter === 'this') {
+                $query->whereYear('old_marksheet_semesters_22_26.approved_at', now()->year)
+                      ->whereMonth('old_marksheet_semesters_22_26.approved_at', now()->month);
+            } else {
+                $monthParts = explode('-', $monthFilter);
+                if (count($monthParts) === 2) {
+                    $query->whereYear('old_marksheet_semesters_22_26.approved_at', $monthParts[0])
+                          ->whereMonth('old_marksheet_semesters_22_26.approved_at', $monthParts[1]);
+                }
             }
         }
 
-        $semesters = $query->orderBy('old_marksheet_semesters_22_26.approved_at', 'desc')->get();
+        // Latest approvals first; newest semester as the tiebreak for the
+        // imported rows that all share one approval timestamp.
+        $semesters = $query->orderBy('old_marksheet_semesters_22_26.approved_at', 'desc')
+            ->orderBy('old_marksheet_semesters_22_26.id', 'desc')
+            ->get();
 
         $students = $semesters->groupBy('enrollment_no')->map(function ($group) {
             $first = $group->first();
@@ -10446,6 +10584,9 @@ class AdminController extends Controller
                 'old_name'      => $first->old_name,
                 'old_centre'    => $first->old_centre,
                 'old_course'    => $first->old_course,
+                // Latest semester first (4th → 3rd → 2nd → 1st), regardless of
+                // approval order — imported rows share one approval timestamp,
+                // which used to leave the badges in ascending insertion order.
                 'semesters'     => $group->map(function ($s) {
                     return [
                         'semester_id'    => $s->semester_id,
@@ -10453,7 +10594,8 @@ class AdminController extends Controller
                         'exam_held_date' => $s->exam_held_date,
                         'date_of_issue'  => $s->date_of_issue,
                     ];
-                })->values(),
+                })->sortByDesc(fn ($s) => $this->oldMarksheetYearNumber($s['syllabus_year']))
+                  ->values(),
             ];
         })->values();
 
@@ -10511,9 +10653,12 @@ class AdminController extends Controller
             ->map(function ($ex) {
                 return [
                     'id' => $ex->id,
-                    'exam_held' => $ex->exam_held,
-                    'date_of_publication' => $ex->date_of_publication,
-                    'date_of_issue' => $ex->date_of_issue,
+                    // Display-only formats (mm-yyyy / dd-mm-yyyy). The option
+                    // value is the record id and approval re-reads the record
+                    // server-side, so formatting here never touches stored data.
+                    'exam_held' => $this->formatExamHeldMonth($ex->exam_held),
+                    'date_of_publication' => $this->formatDisplayDate($ex->date_of_publication),
+                    'date_of_issue' => $this->formatDisplayDate($ex->date_of_issue),
                 ];
             });
         }
@@ -11081,7 +11226,8 @@ class AdminController extends Controller
     public function FetchCertificateReadyStudents(Request $request)
     {
         try {
-            $query = \App\Models\InstituteStudentPersonalDetails::where('status', 'approved');
+            $query = \App\Models\InstituteStudentPersonalDetails::where('status', 'approved')
+                ->with('semesterStatuses');
 
             if ($request->filled('institute')) {
                 $query->where('institute_name', $request->institute);
@@ -11095,6 +11241,11 @@ class AdminController extends Controller
                       ->orWhere('applicant_last_name', 'like', "%{$s}%");
                 });
             }
+
+            // Month filter — "this" (default from the UI) keeps only students
+            // whose latest marksheet approval falls in the current month;
+            // "all" disables the filter; "YYYY-MM" filters that exact month.
+            $monthFilter = $request->input('month', 'this');
 
             $students = $query->get();
             $result = [];
@@ -11111,6 +11262,30 @@ class AdminController extends Controller
                         ->where('document_type', 'certificate')
                         ->exists();
 
+                    $latestApprovedAt = $semStatuses
+                        ->where('marksheet_status', 'approved')
+                        ->max('approved_at');
+
+                    // Month filter on the student's latest marksheet approval.
+                    if ($monthFilter !== 'all' && $monthFilter !== '') {
+                        if (!$latestApprovedAt) {
+                            continue;
+                        }
+                        $latestAt = \Carbon\Carbon::parse($latestApprovedAt);
+                        if ($monthFilter === 'this') {
+                            if (!$latestAt->isSameMonth(now())) {
+                                continue;
+                            }
+                        } else {
+                            $monthParts = explode('-', $monthFilter);
+                            if (count($monthParts) === 2
+                                && ((int) $monthParts[0] !== (int) $latestAt->format('Y')
+                                    || (int) $monthParts[1] !== (int) $latestAt->format('n'))) {
+                                continue;
+                            }
+                        }
+                    }
+
                     $result[] = [
                         'enrollment_no'    => $std->applicant_enrollment_no,
                         'first_name'       => $std->applicant_first_name,
@@ -11120,9 +11295,15 @@ class AdminController extends Controller
                         'total_semesters'  => $total,
                         'approved_count'   => $approved,
                         'certificate_issued' => $certIssued,
+                        'latest_approved_at' => $latestApprovedAt,
                     ];
                 }
             }
+
+            // Latest certificate-ready students first — newest final approval at
+            // the top, students whose marksheets were never approved (no date)
+            // pushed to the end.
+            $result = collect($result)->sortByDesc('latest_approved_at')->values()->all();
 
             return response()->json(['status' => 200, 'students' => $result]);
         } catch (\Exception $e) {
@@ -11140,12 +11321,20 @@ class AdminController extends Controller
     public function FetchOldStudentCertificateReady(Request $request)
     {
         try {
+            // Newest admissions first — stable tiebreak for the imported rows
+            // that all share one approval timestamp (the final sort below).
             $query = OldStudentfromInstituteNew::with('semesterStatuses')
-                ->whereRaw('LOWER(status) = ?', ['approved']);
+                ->whereRaw('LOWER(status) = ?', ['approved'])
+                ->orderByDesc('id');
 
             if ($request->filled('institute')) {
                 $query->where('old_centre', $request->institute);
             }
+
+            // Month filter — "this" (default from the UI) keeps only students
+            // whose latest marksheet approval falls in the current month;
+            // "all" disables the filter; "YYYY-MM" filters that exact month.
+            $monthFilter = $request->input('month', 'this');
 
             $students = $query->get();
             $result = [];
@@ -11174,6 +11363,30 @@ class AdminController extends Controller
                     }
                 }
 
+                $latestApprovedAt = $semStatuses
+                    ->where('marksheet_status', 'approved')
+                    ->max('approved_at');
+
+                // Month filter on the student's latest marksheet approval.
+                if ($monthFilter !== 'all' && $monthFilter !== '') {
+                    if (!$latestApprovedAt) {
+                        continue;
+                    }
+                    $latestAt = \Carbon\Carbon::parse($latestApprovedAt);
+                    if ($monthFilter === 'this') {
+                        if (!$latestAt->isSameMonth(now())) {
+                            continue;
+                        }
+                    } else {
+                        $monthParts = explode('-', $monthFilter);
+                        if (count($monthParts) === 2
+                            && ((int) $monthParts[0] !== (int) $latestAt->format('Y')
+                                || (int) $monthParts[1] !== (int) $latestAt->format('n'))) {
+                            continue;
+                        }
+                    }
+                }
+
                 $result[] = [
                     'enrollment_no'   => $std->enrollment_no,
                     'student_name'    => $std->old_name,
@@ -11181,8 +11394,22 @@ class AdminController extends Controller
                     'course'          => $std->old_course,
                     'total_semesters' => $total,
                     'approved_count'  => $approved,
+                    'student_id'      => $std->id,
+                    'latest_approved_at' => $latestApprovedAt,
                 ];
             }
+
+            // Latest certificate-ready students first — the student whose most
+            // recent marksheet approval is newest appears at the top. Ties
+            // (imported batches sharing one approval timestamp) keep the
+            // newest-admission-first order from the query above.
+            $result = collect($result)->sort(function ($a, $b) {
+                $byApproval = $b['latest_approved_at'] <=> $a['latest_approved_at'];
+                if ($byApproval !== 0) {
+                    return $byApproval;
+                }
+                return $b['student_id'] <=> $a['student_id'];
+            })->values()->all();
 
             return response()->json(['status' => 200, 'students' => $result]);
         } catch (\Exception $e) {
@@ -11197,12 +11424,20 @@ class AdminController extends Controller
     public function Fetch226StudentCertificateReady(Request $request)
     {
         try {
+            // Newest admissions first — stable tiebreak for the imported rows
+            // that all share one approval timestamp (the final sort below).
             $query = OldStudentfromInstituteNew226::with('semesterStatuses226')
-                ->whereRaw('LOWER(status) = ?', ['approved']);
+                ->whereRaw('LOWER(status) = ?', ['approved'])
+                ->orderByDesc('id');
 
             if ($request->filled('institute')) {
                 $query->where('old_centre', $request->institute);
             }
+
+            // Month filter — "this" (default from the UI) keeps only students
+            // whose latest marksheet approval falls in the current month;
+            // "all" disables the filter; "YYYY-MM" filters that exact month.
+            $monthFilter = $request->input('month', 'this');
 
             $students = $query->get();
             $result = [];
@@ -11243,6 +11478,30 @@ class AdminController extends Controller
                     }
                 }
 
+                $latestApprovedAt = $semStatuses
+                    ->where('marksheet_status', 'approved')
+                    ->max('approved_at');
+
+                // Month filter on the student's latest marksheet approval.
+                if ($monthFilter !== 'all' && $monthFilter !== '') {
+                    if (!$latestApprovedAt) {
+                        continue;
+                    }
+                    $latestAt = \Carbon\Carbon::parse($latestApprovedAt);
+                    if ($monthFilter === 'this') {
+                        if (!$latestAt->isSameMonth(now())) {
+                            continue;
+                        }
+                    } else {
+                        $monthParts = explode('-', $monthFilter);
+                        if (count($monthParts) === 2
+                            && ((int) $monthParts[0] !== (int) $latestAt->format('Y')
+                                || (int) $monthParts[1] !== (int) $latestAt->format('n'))) {
+                            continue;
+                        }
+                    }
+                }
+
                 $result[] = [
                     'enrollment_no'   => $std->enrollment_no,
                     'student_name'    => $std->old_name,
@@ -11250,8 +11509,22 @@ class AdminController extends Controller
                     'course'          => $std->old_course,
                     'total_semesters' => $total,
                     'approved_count'  => $approved,
+                    'student_id'      => $std->id,
+                    'latest_approved_at' => $latestApprovedAt,
                 ];
             }
+
+            // Latest certificate-ready students first — the student whose most
+            // recent marksheet approval is newest appears at the top. Ties
+            // (imported batches sharing one approval timestamp) keep the
+            // newest-admission-first order from the query above.
+            $result = collect($result)->sort(function ($a, $b) {
+                $byApproval = $b['latest_approved_at'] <=> $a['latest_approved_at'];
+                if ($byApproval !== 0) {
+                    return $byApproval;
+                }
+                return $b['student_id'] <=> $a['student_id'];
+            })->values()->all();
 
             return response()->json(['status' => 200, 'students' => $result]);
         } catch (\Exception $e) {

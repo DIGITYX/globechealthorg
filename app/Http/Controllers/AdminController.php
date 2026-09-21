@@ -54,6 +54,7 @@ use App\Models\OnlineApplication;
 use App\Services\ClgOldStudentViewService;
 use App\Services\OldMarksheetNumberService;
 use App\Services\OldMarksheetNumberService226;
+use App\Services\UniqueDocumentNumberService;
 use App\Models\PassoutStudent;
 use App\Models\PassoutDocumentAccessLog;
 use App\Models\PlacementpartnerContent;
@@ -9044,9 +9045,16 @@ class AdminController extends Controller
                 ->value('duration')
             ?: '';
 
-        // Certificate no. + serial + barcode (same pattern as the institute certificate).
-        $serialNo = $student->serial_no ?: ($firstMarksheet?->serial_no ?? '');
-        $barcodeValue = $student->bar_code ?: $student->enrollment_no;
+        // Certificate identity: the certificate's OWN pair (minted when the
+        // last marksheet was approved). Legacy 22-26 students keep their
+        // authentic legacy certificate_serial_no (already imported into
+        // serial_no); new admissions get a freshly minted pair.
+        $serialNo = $student->certificate_serial_no
+            ?: $student->serial_no
+            ?: ($firstMarksheet?->serial_no ?? '');
+        $barcodeValue = $student->certificate_barcode
+            ?: $student->bar_code
+            ?: $student->enrollment_no;
 
         // Certificate no: for legacy (old) students use the certificate_no archived
         // in the admission table (e.g. "01095"); otherwise generate CERT/YYYY/serial.
@@ -9550,6 +9558,22 @@ class AdminController extends Controller
             ]
         );
 
+        // Per-document identity at approval (legacy stamps preserved).
+        [$msSerial, $msBar] = UniqueDocumentNumberService::issueMarksheetPair('old_marksheet_submits', $enrollmentNo, $syllabusYear);
+        UniqueDocumentNumberService::stampMarksheet('old_marksheet_submits', 'old_marksheet_semesters', $enrollmentNo, $syllabusYear, $msSerial, $msBar);
+        UniqueDocumentNumberService::issueCertificatePairIfNeeded(
+            'oldstudents_fromnew_institute',
+            'old_marksheet_submits',
+            'old_marksheet_semesters',
+            $enrollmentNo,
+            function () use ($enrollmentNo) {
+                $student = \App\Models\OldStudentfromInstituteNew::where('enrollment_no', $enrollmentNo)->first()
+                    ?? \App\Models\OldStudentfromNew::where('enrollment_no', $enrollmentNo)->first();
+
+                return $student ? $student->expectedSemesterTerms() : collect();
+            }
+        );
+
         return response()->json([
             'status' => 200,
             'message' => 'Semester marks saved and auto-approved successfully!',
@@ -9851,6 +9875,26 @@ class AdminController extends Controller
                     'main_dateofissue' => $examHeld->date_of_issue,
                     'main_examheld' => $examHeldDate,
                 ]);
+
+            // Per-document identity: this marksheet gets its OWN serial +
+            // barcode (legacy stamps are preserved), generated at approval.
+            [$msSerial, $msBar] = UniqueDocumentNumberService::issueMarksheetPair('old_marksheet_submits', $semSem->enrollment_no, $semSem->syllabus_year);
+            UniqueDocumentNumberService::stampMarksheet('old_marksheet_submits', 'old_marksheet_semesters', $semSem->enrollment_no, $semSem->syllabus_year, $msSerial, $msBar);
+
+            // If that was the LAST marksheet of the course, issue the
+            // certificate's own unique pair now.
+            UniqueDocumentNumberService::issueCertificatePairIfNeeded(
+                'oldstudents_fromnew_institute',
+                'old_marksheet_submits',
+                'old_marksheet_semesters',
+                $semSem->enrollment_no,
+                function () use ($semSem) {
+                    $student = \App\Models\OldStudentfromInstituteNew::where('enrollment_no', $semSem->enrollment_no)->first()
+                        ?? \App\Models\OldStudentfromNew::where('enrollment_no', $semSem->enrollment_no)->first();
+
+                    return $student ? $student->expectedSemesterTerms() : collect();
+                }
+            );
 
             return response()->json(['status' => 200, 'message' => 'Semester marksheet approved successfully!']);
         } catch (ValidationException $e) {
@@ -10754,6 +10798,26 @@ class AdminController extends Controller
                     'main_dateofissue' => $examHeld->date_of_issue,
                     'main_examheld' => $examHeldDate,
                 ]);
+
+            // Per-document identity: this marksheet gets its OWN serial +
+            // barcode (legacy stamps are preserved), generated at approval.
+            [$msSerial, $msBar] = UniqueDocumentNumberService::issueMarksheetPair('old_marksheet_submits_22_26', $semSem->enrollment_no, $semSem->syllabus_year);
+            UniqueDocumentNumberService::stampMarksheet('old_marksheet_submits_22_26', 'old_marksheet_semesters_22_26', $semSem->enrollment_no, $semSem->syllabus_year, $msSerial, $msBar);
+
+            // If that was the LAST marksheet of the course, issue the
+            // certificate's own unique pair now.
+            UniqueDocumentNumberService::issueCertificatePairIfNeeded(
+                'oldstudents_fromnew_institute_22_26',
+                'old_marksheet_submits_22_26',
+                'old_marksheet_semesters_22_26',
+                $semSem->enrollment_no,
+                function () use ($semSem) {
+                    $student = \App\Models\OldStudentfromInstituteNew226::where('enrollment_no', $semSem->enrollment_no)->first()
+                        ?? \App\Models\OldStudentfromNew226::where('enrollment_no', $semSem->enrollment_no)->first();
+
+                    return $student ? $student->expectedSemesterTerms226() : collect();
+                }
+            );
 
             return response()->json(['status' => 200, 'message' => 'Semester marksheet approved successfully!']);
         } catch (ValidationException $e) {

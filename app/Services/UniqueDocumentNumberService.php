@@ -1,0 +1,211 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\MarksheetSubmit;
+use App\Models\OldMarksheetSubmit;
+use App\Models\OldMarksheetSubmit226;
+use App\Models\OldStudentfromInstituteNew;
+use App\Models\OldStudentfromInstituteNew226;
+use App\Models\OldStudentfromNew;
+use App\Models\OldStudentfromNew226;
+use App\Models\StudentDocument;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
+
+/**
+ * Generates document identity numbers (serial no + barcode) whose uniqueness
+ * is enforced ACROSS ALL THREE student sections — old students, student 22-26
+ * and new students — so no two documents anywhere share a serial or barcode.
+ *
+ * Owner decision (2026-09-21): every document (each year's marksheet AND the
+ * certificate) carries its own unique sr.no + barcode:
+ *
+ *   - A marksheet's pair is stamped when that marksheet is APPROVED (admin
+ *     approves the semester) and applied to all its subject rows.
+ *   - The certificate's pair is generated when the student's LAST marksheet
+ *     is approved (every expected semester approved) and stored in the
+ *     student row's certificate_serial_no / certificate_barcode columns.
+ *   - Legacy stamped values (old-student imports) are never overwritten.
+ */
+class UniqueDocumentNumberService
+{
+    /**
+     * Every table across the three sections that stores a document serial.
+     * A generated serial must exist in NONE of them.
+     */
+    public static function serialTaken(string $serial): bool
+    {
+        return OldMarksheetSubmit::where('serial_no', $serial)->exists()
+            || OldStudentfromInstituteNew::where('serial_no', $serial)->exists()
+            || OldStudentfromNew::where('serial_no', $serial)->exists()
+            || OldMarksheetSubmit226::where('serial_no', $serial)->exists()
+            || OldStudentfromInstituteNew226::where('serial_no', $serial)->exists()
+            || OldStudentfromNew226::where('serial_no', $serial)->exists()
+            || MarksheetSubmit::where('serial_no', $serial)->exists()
+            || StudentDocument::where('serial_no', $serial)->exists();
+    }
+
+    /**
+     * Barcode uniqueness spans the same sections. Old/22-26 documents use the
+     * legacy 8-char alphanumeric style; StudentDocument rows use DOC- prefixed
+     * values and student rows carry 10-digit ones, so collisions are checked
+     * by exact value across all of them.
+     */
+    public static function barcodeTaken(string $bar): bool
+    {
+        return OldMarksheetSubmit::where('bar_code', $bar)->exists()
+            || OldStudentfromInstituteNew::where('bar_code', $bar)->exists()
+            || OldStudentfromNew::where('bar_code', $bar)->exists()
+            || OldMarksheetSubmit226::where('bar_code', $bar)->exists()
+            || OldStudentfromInstituteNew226::where('bar_code', $bar)->exists()
+            || OldStudentfromNew226::where('bar_code', $bar)->exists()
+            || MarksheetSubmit::where('bar_code', $bar)->exists()
+            || StudentDocument::where('barcode_value', $bar)->exists();
+    }
+
+    /**
+     * Generate a unique (serial, barcode) pair — 5-digit serial + 8-char
+     * alphanumeric barcode, the same style the legacy marksheet data used.
+     *
+     * @return array{0: string, 1: string}
+     */
+    public static function generatePair(): array
+    {
+        do {
+            $serial = (string) random_int(10000, 99999);
+        } while (self::serialTaken($serial));
+
+        do {
+            $bar = Str::upper(Str::random(8));
+        } while (self::barcodeTaken($bar));
+
+        return [$serial, $bar];
+    }
+
+    /**
+     * Issue a marksheet's own (serial, barcode) pair.
+     *
+     * Order of precedence for the serial/barcode of ONE semester marksheet:
+     *   1. an already-stamped value on this semester's rows (legacy imports
+     *      keep their authentic per-year numbers — never regenerated),
+     *   2. a fresh unique pair from the cross-section generator.
+     *
+     * @return array{0: string, 1: string} [serial_no, bar_code]
+     */
+    public static function issueMarksheetPair(string $marksheetTable, string $enrollmentNo, string $syllabusYear): array
+    {
+        $existing = DB::table($marksheetTable)
+            ->where('enrollment_no', $enrollmentNo)
+            ->where('syllabus_year', $syllabusYear)
+            ->whereNotNull('serial_no')->where('serial_no', '!=', '')
+            ->whereNotNull('bar_code')->where('bar_code', '!=', '')
+            ->first();
+
+        if ($existing) {
+            return [$existing->serial_no, $existing->bar_code];
+        }
+
+        return self::generatePair();
+    }
+
+    /**
+     * Stamp a (serial, barcode) pair onto every subject row of one semester's
+     * marksheet, then persist the pair to the marksheet-semester row too (if
+     * the columns exist there). Rows that already carry a serial are untouched.
+     */
+    public static function stampMarksheet(string $marksheetTable, string $semesterTable, string $enrollmentNo, string $syllabusYear, string $serial, string $bar): void
+    {
+        DB::table($marksheetTable)
+            ->where('enrollment_no', $enrollmentNo)
+            ->where('syllabus_year', $syllabusYear)
+            ->where(function ($q) {
+                $q->whereNull('serial_no')->orWhere('serial_no', '=', '');
+            })
+            ->update(['serial_no' => $serial, 'bar_code' => $bar]);
+
+        if (Schema::hasTable($semesterTable) && Schema::hasColumn($semesterTable, 'serial_no')) {
+            DB::table($semesterTable)
+                ->where('enrollment_no', $enrollmentNo)
+                ->where('syllabus_year', $syllabusYear)
+                ->where(function ($q) {
+                    $q->whereNull('serial_no')->orWhere('serial_no', '=', '');
+                })
+                ->update(['serial_no' => $serial, 'bar_code' => $bar]);
+        }
+    }
+
+    /**
+     * After a semester approval, if EVERY expected semester of the student is
+     * now approved, issue the certificate's own unique pair once and store it
+     * on the student row. Legacy students whose certificate columns were
+     * imported (authentic legacy certificate numbers) are left untouched.
+     *
+     * @param string $studentTable  student master table name
+     * @param string $marksheetTable marksheet subject-row table name
+     * @param string $semesterTable marksheet-semester status table name
+     * @param string $enrollmentNo
+     * @param callable(): \Illuminate\Support\Collection $expectedTerms fn returning expected syllabus_year terms
+     */
+    public static function issueCertificatePairIfNeeded(string $studentTable, string $marksheetTable, string $semesterTable, string $enrollmentNo, callable $expectedTerms): void
+    {
+        $student = DB::table($studentTable)->where('enrollment_no', $enrollmentNo)->first();
+        if (!$student) {
+            return;
+        }
+
+        // Legacy / already-issued certificates keep their number.
+        if (!empty($student->certificate_serial_no)) {
+            return;
+        }
+
+        // A legacy student whose cert columns weren't backfilled yet: copy the
+        // AUTHENTIC legacy certificate number from clg_admission_old (or the
+        // 22-26 equivalent) instead of minting a new one.
+        $legacyTable = match ($studentTable) {
+            'oldstudents_fromnew_institute', 'oldstudents_fromnew' => 'clg_admission_old',
+            'oldstudents_fromnew_institute_22_26', 'oldstudents_fromnew_22_26' => 'clg_admission_22_26',
+            default => null,
+        };
+        if ($legacyTable !== null && !empty($student->legacy_clg_admission_id)) {
+            $legacy = DB::table('clg_admission_old')->find($student->legacy_clg_admission_id);
+            $legacySerial = $legacy ? trim((string) ($legacy->certificate_serial_no ?? '')) : '';
+            $legacyBar = $legacy ? trim((string) ($legacy->certificate_barcode_serial_no ?? '')) : '';
+            if ($legacySerial !== '' || $legacyBar !== '') {
+                DB::table($studentTable)
+                    ->where('enrollment_no', $enrollmentNo)
+                    ->update([
+                        'certificate_serial_no' => $legacySerial !== '' ? $legacySerial : null,
+                        'certificate_barcode' => $legacyBar !== '' ? $legacyBar : null,
+                    ]);
+                return;
+            }
+
+            // Legacy student the old system never certificated: keep the
+            // marksheet-serial fallback — do NOT mint a new number.
+            return;
+        }
+
+        $expected = $expectedTerms();
+        if ($expected->isEmpty()) {
+            return;
+        }
+
+        $approved = DB::table($semesterTable)
+            ->where('enrollment_no', $enrollmentNo)
+            ->where('marksheet_status', 'approved')
+            ->pluck('syllabus_year')
+            ->unique();
+
+        if ($expected->diff($approved)->isNotEmpty()) {
+            return; // not the last marksheet — certificate waits
+        }
+
+        [$serial, $bar] = self::generatePair();
+
+        DB::table($studentTable)
+            ->where('enrollment_no', $enrollmentNo)
+            ->update(['certificate_serial_no' => $serial, 'certificate_barcode' => $bar]);
+    }
+}

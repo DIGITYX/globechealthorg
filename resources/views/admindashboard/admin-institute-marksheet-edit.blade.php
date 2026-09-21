@@ -117,9 +117,9 @@
                                     <option value="">-- Select Exam Held --</option>
                                     @foreach($examHeldOptions as $eh)
                                         <option value="{{ $eh->id }}" @if(optional($status)->exam_held_id == $eh->id) selected @endif>
-                                            {{ $eh->exam_held }}
-                                            @if($eh->date_of_publication) | Pub: {{ $eh->date_of_publication }} @endif
-                                            @if($eh->date_of_issue) | Issue: {{ $eh->date_of_issue }} @endif
+                                            {{ $eh->exam_held_display }}
+                                            @if($eh->date_of_publication_display) | Pub: {{ $eh->date_of_publication_display }} @endif
+                                            @if($eh->date_of_issue_display) | Issue: {{ $eh->date_of_issue_display }} @endif
                                         </option>
                                     @endforeach
                                 </select>

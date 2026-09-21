@@ -12002,7 +12002,7 @@ function dsFormatDisplay(dateStr) {
     function loadMarksheetApprovedTable() {
         const institute = $('#marksheet-approved-institute-filter').val();
         const search = $('#marksheet-approved-search-input').val();
-        const month = $('#marksheet-approved-month-filter').val();
+        const month = $('#marksheet-approved-month-filter').val() || 'this';
 
         showMarksheetTableLoading('#marksheet-approved-tbody', '#marksheet-approved-empty', 8);
 
@@ -12060,9 +12060,9 @@ function dsFormatDisplay(dateStr) {
                     let opts = '<option value="">-- Select Exam Held --</option>';
                     response.records.forEach(function(r) {
                         opts += '<option value="' + r.id + '">';
-                        opts += 'Exam: ' + r.exam_held;
-                        if (r.date_of_publication) opts += ' | Pub: ' + r.date_of_publication;
-                        if (r.date_of_issue) opts += ' | Issue: ' + r.date_of_issue;
+                        opts += 'Exam: ' + (r.exam_held_display || r.exam_held);
+                        if (r.date_of_publication) opts += ' | Pub: ' + (r.date_of_publication_display || r.date_of_publication);
+                        if (r.date_of_issue) opts += ' | Issue: ' + (r.date_of_issue_display || r.date_of_issue);
                         opts += ' (Batch: ' + (r.batch || '-') + ')';
                         opts += '</option>';
                     });
@@ -12196,7 +12196,7 @@ function dsFormatDisplay(dateStr) {
     });
 
     // Filter handlers for certificate table
-    $(document).on('change keyup', '#certificate-institute-filter, #certificate-search-input', function() {
+    $(document).on('change keyup', '#certificate-institute-filter, #certificate-search-input, #certificate-month-filter', function() {
         loadCertificateReadyTable();
     });
 
@@ -12209,11 +12209,12 @@ function dsFormatDisplay(dateStr) {
     function loadCertificateReadyTable() {
         const institute = $('#certificate-institute-filter').val();
         const search = $('#certificate-search-input').val();
+        const month = $('#certificate-month-filter').val() || 'this';
 
         $.ajax({
             url: '{{ route("admin-institute-certificate-ready") }}',
             type: 'GET',
-            data: { institute: institute, search: search, _t: Date.now() },
+            data: { institute: institute, search: search, month: month, _t: Date.now() },
             success: function(response) {
                 if (response.status === 200 && response.students && response.students.length > 0) {
                     let html = '';
@@ -12253,11 +12254,12 @@ function dsFormatDisplay(dateStr) {
     // Load old students whose every course marksheet is approved by admin
     function loadOldStudentCertificateTable() {
         const institute = $('#old-certificate-institute-filter').val();
+        const monthFilter = $('#old-certificate-month-filter').val() || 'this';
 
         $.ajax({
             url: '{{ route("admin-old-student-certificate-ready") }}',
             type: 'GET',
-            data: { institute: institute, _t: Date.now() },
+            data: { institute: institute, month: monthFilter, _t: Date.now() },
             success: function(response) {
                 if (response.status === 200 && response.students && response.students.length > 0) {
                     let html = '';
@@ -12286,7 +12288,7 @@ function dsFormatDisplay(dateStr) {
         });
     }
 
-    $('#old-certificate-institute-filter').on('change', loadOldStudentCertificateTable);
+    $('#old-certificate-institute-filter, #old-certificate-month-filter').on('change', loadOldStudentCertificateTable);
 
     // Nav click: student 22-26 certificate (all course marksheets approved)
     $(document).on('click', '.nav-student-226-certificate', function() {
@@ -12296,11 +12298,12 @@ function dsFormatDisplay(dateStr) {
     // Load 22-26 students whose every course marksheet is approved by admin
     function load226StudentCertificateTable() {
         const institute = $('#stu226-certificate-institute-filter').val();
+        const monthFilter = $('#stu226-certificate-month-filter').val() || 'this';
 
         $.ajax({
             url: '{{ route("admin-226-student-certificate-ready") }}',
             type: 'GET',
-            data: { institute: institute, _t: Date.now() },
+            data: { institute: institute, month: monthFilter, _t: Date.now() },
             success: function(response) {
                 if (response.status === 200 && response.students && response.students.length > 0) {
                     let html = '';
@@ -12328,7 +12331,7 @@ function dsFormatDisplay(dateStr) {
         });
     }
 
-    $('#stu226-certificate-institute-filter').on('change', load226StudentCertificateTable);
+    $('#stu226-certificate-institute-filter, #stu226-certificate-month-filter').on('change', load226StudentCertificateTable);
 
     // Nav click: marksheet pending
     $(document).on('click', '.nav-institute-marksheet-pending', function() {
@@ -17024,13 +17027,14 @@ function dsFormatDisplay(dateStr) {
 
     // Load old marksheet approved table
     function loadOldMarksheetApprovedTable() {        const institute = $('#old-stu-marksheet-approved-institute-filter').val();
+        const monthFilter = $('#old-stu-marksheet-approved-month-filter').val() || 'this';
 
         showMarksheetTableLoading('#old-stu-marksheet-approved-tbody', '#old-stu-marksheet-approved-empty', 6);
 
         $.ajax({
             url: '{{ route("admin-old-marksheet-approved") }}',
             type: 'GET',
-            data: { institute: institute, _t: Date.now() },
+            data: { institute: institute, month: monthFilter, _t: Date.now() },
             success: function(response) {
                 if (response.status === 200 && response.students && response.students.length > 0) {
                     let html = '';
@@ -17109,7 +17113,7 @@ function dsFormatDisplay(dateStr) {
     });
 
     // Filter handlers for old marksheet approved
-    $(document).on('change keyup', '#old-stu-marksheet-approved-institute-filter', function() {
+    $(document).on('change keyup', '#old-stu-marksheet-approved-institute-filter, #old-stu-marksheet-approved-month-filter', function() {
         loadOldMarksheetApprovedTable();
     });
 
@@ -17253,13 +17257,14 @@ function dsFormatDisplay(dateStr) {
 
     // Load 22-26 marksheet approved table
     function load226MarksheetApprovedTable() {        const institute = $('#stu226-marksheet-approved-institute-filter').val();
+        const monthFilter = $('#stu226-marksheet-approved-month-filter').val() || 'this';
 
         showMarksheetTableLoading('#stu226-marksheet-approved-tbody', '#stu226-marksheet-approved-empty', 6);
 
         $.ajax({
             url: '{{ route("admin-226-marksheet-approved") }}',
             type: 'GET',
-            data: { institute: institute, _t: Date.now() },
+            data: { institute: institute, month: monthFilter, _t: Date.now() },
             success: function(response) {
                 if (response.status === 200 && response.students && response.students.length > 0) {
                     let html = '';
@@ -17323,7 +17328,7 @@ function dsFormatDisplay(dateStr) {
     });
 
     // Filter handlers for 22-26 marksheet approved
-    $(document).on('change keyup', '#stu226-marksheet-approved-institute-filter', function() {
+    $(document).on('change keyup', '#stu226-marksheet-approved-institute-filter, #stu226-marksheet-approved-month-filter', function() {
         load226MarksheetApprovedTable();
     });
 

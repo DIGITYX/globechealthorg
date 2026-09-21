@@ -3,14 +3,21 @@
 namespace App\Services;
 
 use App\Models\OldMarksheetSubmit226;
-use App\Models\OldStudentfromInstituteNew226;
-use App\Models\OldStudentfromNew226;
-use Illuminate\Support\Str;
 
 /**
  * Resolves / auto-generates the (serial_no, bar_code) pair for a 22-26
  * student's marksheets — the exact same flow as OldMarksheetNumberService but
  * against the 22-26 tables (old_marksheet_submits_22_26, oldstudents_*_22_26).
+ *
+ * Owner decision (2026-09-21): EVERY document gets its own unique sr.no +
+ * barcode, unique across all three sections (see UniqueDocumentNumberService).
+ *
+ *   1. any serial/bar already stamped on this student's rows for the SAME
+ *      semester wins (keeps re-saves stable and preserves imported values),
+ *   2. otherwise a freshly generated unique pair.
+ *
+ * The admission row's serial_no / bar_code are the ADMISSION's identity only —
+ * they are no longer copied onto marksheets.
  */
 class OldMarksheetNumberService226
 {
@@ -34,67 +41,7 @@ class OldMarksheetNumberService226
             }
         }
 
-        // 2) Values from any other semester of the same student
-        $existing = OldMarksheetSubmit226::where('enrollment_no', $enrollmentNo)
-            ->whereNotNull('serial_no')
-            ->where('serial_no', '!=', '')
-            ->whereNotNull('bar_code')
-            ->where('bar_code', '!=', '')
-            ->first();
-
-        if ($existing) {
-            return [$existing->serial_no, $existing->bar_code];
-        }
-
-        // 3) Student master row values (set at admission / import)
-        $student = OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentNo)->first()
-            ?? OldStudentfromNew226::where('enrollment_no', $enrollmentNo)->first();
-
-        $serial = $student && !empty($student->serial_no) ? $student->serial_no : null;
-        $bar    = $student && !empty($student->bar_code) ? $student->bar_code : null;
-
-        // 4) Generate a unique pair (5-digit serial + 8-char barcode, legacy style)
-        if (!$serial) {
-            do {
-                $serial = (string) rand(10000, 99999);
-            } while ($this->serialExists($serial));
-        }
-        if (!$bar) {
-            do {
-                $bar = Str::upper(Str::random(8));
-            } while ($this->barCodeExists($bar));
-        }
-
-        // Persist generated values back to the master row (fills in blanks only)
-        if ($student) {
-            $dirty = false;
-            if (empty($student->serial_no) && $serial) {
-                $student->serial_no = $serial;
-                $dirty = true;
-            }
-            if (empty($student->bar_code) && $bar) {
-                $student->bar_code = $bar;
-                $dirty = true;
-            }
-            if ($dirty) {
-                $student->save();
-            }
-        }
-
-        return [$serial, $bar];
-    }
-
-    private function serialExists(string $serial): bool
-    {
-        return OldMarksheetSubmit226::where('serial_no', $serial)->exists()
-            || OldStudentfromInstituteNew226::where('serial_no', $serial)->exists()
-            || OldStudentfromNew226::where('serial_no', $serial)->exists();
-    }
-
-    private function barCodeExists(string $bar): bool
-    {
-        return OldMarksheetSubmit226::where('bar_code', $bar)->exists()
-            || OldStudentfromInstituteNew226::where('bar_code', $bar)->exists()
-            || OldStudentfromNew226::where('bar_code', $bar)->exists();
+        // 2) Fresh unique pair for THIS marksheet — unique across all sections.
+        return UniqueDocumentNumberService::generatePair();
     }
 }

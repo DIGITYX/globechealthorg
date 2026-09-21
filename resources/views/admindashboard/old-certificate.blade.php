@@ -58,6 +58,9 @@
 
   .qr-box { top:990px; left:129px; width:112px; height:112px; }
   .qr-box img { width:100%; height:100%; }
+  .barcode-box { top:120px; left:80px; width:200px; }
+  .barcode-box img { width:100%; height:42px; display:block; }
+  .barcode-box .barcode-number { font-size:12px; font-weight:bold; color:#000; letter-spacing:2px; text-align:center; margin-top:2px; }
   .date-issue { top:1128px; left:95px; font-size:15px; font-weight:600; color:#7a1010; }
 
   .stamp-box { top:975px; left:350px; width:132px; height:132px; }
@@ -116,6 +119,15 @@
   @endif
 
   <div class="abs sr-no">SR. NO. {{ $studentData->serial_no ?? 'N/A' }}</div>
+
+  <div class="abs barcode-box">
+    @if(!empty($barcodeImg))
+      {{-- Inline raster PNG: renders in browser, print AND the html2canvas JPG --}}
+      <img src="data:image/png;base64,{{ $barcodeImg }}" alt="Barcode">
+    @elseif(!empty($barcodeValue))
+      <img src="https://quickchart.io/barcode?type=code128&text={{ urlencode($barcodeValue) }}" alt="Barcode">
+    @endif
+  </div>
 
   <img class="abs logo" src="{{ asset('assets/images/old-logo.webp') }}" alt="RAHSC Logo">
 
@@ -260,6 +272,8 @@
     <img src="https://quickchart.io/qr?text={{ urlencode($qrText) }}" alt="QR Code">
   </div>
   <div class="abs date-issue">Date of Issue - {{ $studentData->date_of_issue ? \Carbon\Carbon::parse($studentData->date_of_issue)->format('d-m-Y') : '' }}</div>
+
+  
 
   <img class="abs stamp-box" src="{{ asset('assets/images/old_stamp.png') }}" alt="Stamp">
 

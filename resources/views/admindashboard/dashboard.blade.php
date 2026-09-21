@@ -2934,6 +2934,13 @@
                                                         @endforeach
                                                     </select>
                                                 </div>
+                                                <div class="col-md-3">
+                                                    <label class="form-label fze main-font text-capitalize">filter by month</label>
+                                                    <select class="form-select shadow-none fze main-font" id="old-stu-marksheet-approved-month-filter">
+                                                        <option value="this" selected>this month</option>
+                                                        <option value="all">all</option>
+                                                    </select>
+                                                </div>
                                             </div>
                                             <div class="table-responsive">
                                                 <table class="table table-bordered table-striped table-hover mb-0 old-admin-application-table" id="old-stu-marksheet-approved-table">
@@ -3024,6 +3031,13 @@
                                                         @endforeach
                                                     </select>
                                                 </div>
+                                                <div class="col-md-3">
+                                                    <label class="form-label fze main-font text-capitalize">filter by month</label>
+                                                    <select class="form-select shadow-none fze main-font" id="stu226-marksheet-approved-month-filter">
+                                                        <option value="this" selected>this month</option>
+                                                        <option value="all">all</option>
+                                                    </select>
+                                                </div>
                                             </div>
                                             <div class="table-responsive">
                                                 <table class="table table-bordered table-striped table-hover mb-0 old-admin-application-table" id="stu226-marksheet-approved-table">
@@ -3055,7 +3069,7 @@
                                                 </div>
                                             </div>
                                             <div class="row mb-3">
-                                                <div class="col-md-4">
+                                                <div class="col-md-3">
                                                     <label class="form-label fze main-font text-capitalize">filter by institute</label>
                                                     <select class="form-select shadow-none fze main-font" id="stu226-certificate-institute-filter">
                                                         <option value="">-- All Institutes --</option>
@@ -3064,7 +3078,14 @@
                                                         @endforeach
                                                     </select>
                                                 </div>
-                                                <div class="col-md-8 d-flex align-items-end">
+                                                <div class="col-md-3">
+                                                    <label class="form-label fze main-font text-capitalize">filter by month</label>
+                                                    <select class="form-select shadow-none fze main-font" id="stu226-certificate-month-filter">
+                                                        <option value="this" selected>this month</option>
+                                                        <option value="all">all</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6 d-flex align-items-end">
                                                     <small class="text-muted fze">Only students whose <strong>every</strong> course marksheet (year/semester-wise) is approved by admin are shown here.</small>
                                                 </div>
                                             </div>
@@ -3099,7 +3120,7 @@
                                                 </div>
                                             </div>
                                             <div class="row mb-3">
-                                                <div class="col-md-4">
+                                                <div class="col-md-3">
                                                     <label class="form-label fze main-font text-capitalize">filter by institute</label>
                                                     <select class="form-select shadow-none fze main-font" id="old-certificate-institute-filter">
                                                         <option value="">-- All Institutes --</option>
@@ -3108,7 +3129,14 @@
                                                         @endforeach
                                                     </select>
                                                 </div>
-                                                <div class="col-md-8 d-flex align-items-end">
+                                                <div class="col-md-3">
+                                                    <label class="form-label fze main-font text-capitalize">filter by month</label>
+                                                    <select class="form-select shadow-none fze main-font" id="old-certificate-month-filter">
+                                                        <option value="this" selected>this month</option>
+                                                        <option value="all">all</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6 d-flex align-items-end">
                                                     <small class="text-muted fze">Only students whose <strong>every</strong> course marksheet (year/semester-wise) is approved by admin are shown here.</small>
                                                 </div>
                                             </div>
@@ -3403,13 +3431,20 @@
                                                 </div>
                                             </div>
                                             <div class="row mb-3">
-                                                <div class="col-md-4">
+                                                <div class="col-md-3">
                                                     <label class="form-label fze main-font text-capitalize">filter by institute</label>
                                                     <select class="form-select shadow-none fze main-font" id="certificate-institute-filter">
                                                         <option value="">-- All Institutes --</option>
                                                         @foreach($institutesdata as $inst)
                                                             <option value="{{ $inst->institute_name }}">{{ $inst->institute_name }}</option>
                                                         @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label class="form-label fze main-font text-capitalize">filter by month</label>
+                                                    <select class="form-select shadow-none fze main-font" id="certificate-month-filter">
+                                                        <option value="this" selected>this month</option>
+                                                        <option value="all">all</option>
                                                     </select>
                                                 </div>
                                                 <div class="col-md-4">

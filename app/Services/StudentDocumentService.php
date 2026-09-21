@@ -96,21 +96,9 @@ class StudentDocumentService
 
     private function nextSerial(): string
     {
-        // Generate a unique random 5-digit number (10000-99999)
-        for ($attempt = 0; $attempt < 10; $attempt++) {
-            $serial = (string) rand(10000, 99999);
-            $exists = StudentDocument::where('serial_no', $serial)->exists();
-            if (!$exists) {
-                return $serial;
-            }
-        }
-        // Fallback: extremely unlikely, but try one more with lock
-        return DB::transaction(function () {
-            $serial = (string) rand(10000, 99999);
-            while (StudentDocument::where('serial_no', $serial)->lockForUpdate()->exists()) {
-                $serial = (string) rand(10000, 99999);
-            }
-            return $serial;
-        });
+        // Site-wide uniqueness: checked against every document source on the
+        // site (admissions, marksheets, student_documents, institute_documents)
+        // so a student document serial can never collide anywhere.
+        return UniqueDocumentNumberService::uniqueSerial();
     }
 }

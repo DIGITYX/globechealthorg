@@ -105,56 +105,24 @@ abstract class Controller extends \Illuminate\Routing\Controller
      * regardless of session, batch or course.
      */
     /**
-     * Generate a globally-unique 5-digit serial number across ALL student tables
-     * (old / 22-26) in both institute and admin panels.
+     * Generate a globally-unique 5-digit serial number. Uniqueness is checked
+     * across EVERY document source on the site (all old / 22-26 admission
+     * tables, old / 22-26 marksheet rows, new-student marksheet_submits,
+     * student_documents AND institute_documents) via the shared service, so
+     * an admission serial can never equal any document's serial anywhere.
      */
     protected function uniqueSerialNo(): string
     {
-        $tables = [
-            [\App\Models\OldStudentfromInstituteNew::class, 'serial_no'],
-            [\App\Models\OldStudentfromNew::class, 'serial_no'],
-            [\App\Models\OldStudentfromInstituteNew226::class, 'serial_no'],
-            [\App\Models\OldStudentfromNew226::class, 'serial_no'],
-        ];
-
-        do {
-            $no = (string) random_int(10000, 99999);
-            $exists = false;
-            foreach ($tables as [$model, $col]) {
-                if ($model::where($col, $no)->exists()) {
-                    $exists = true;
-                    break;
-                }
-            }
-        } while ($exists);
-
-        return $no;
+        return \App\Services\UniqueDocumentNumberService::uniqueSerial();
     }
 
     /**
-     * Generate a globally-unique 10-digit barcode across ALL old / 22-26 student tables.
+     * Generate a globally-unique 10-digit admission barcode across every
+     * table that stores a barcode on the site (same 9 sources as above).
      */
     protected function uniqueBarCode(): string
     {
-        $tables = [
-            [\App\Models\OldStudentfromInstituteNew::class, 'bar_code'],
-            [\App\Models\OldStudentfromNew::class, 'bar_code'],
-            [\App\Models\OldStudentfromInstituteNew226::class, 'bar_code'],
-            [\App\Models\OldStudentfromNew226::class, 'bar_code'],
-        ];
-
-        do {
-            $no = (string) random_int(1000000000, 9999999999);
-            $exists = false;
-            foreach ($tables as [$model, $col]) {
-                if ($model::where($col, $no)->exists()) {
-                    $exists = true;
-                    break;
-                }
-            }
-        } while ($exists);
-
-        return $no;
+        return \App\Services\UniqueDocumentNumberService::uniqueAdmissionBarcode();
     }
 
     protected function uniqueApplicationNo(): int

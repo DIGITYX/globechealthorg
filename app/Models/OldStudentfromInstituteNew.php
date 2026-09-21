@@ -25,7 +25,7 @@ class OldStudentfromInstituteNew extends Model
         'applicant_transaction_supported_document', 'applicant_transaction_supported_document_offline',
         'old_class_twschoolinstitution', 'old_class_twboardorcouncil', 'old_class_twfullmarks',
         'old_class_twmarksobtained', 'old_class_twsupporteddocument',
-        'bar_code', 'serial_no', 'application_no', 'password', 'enrollment_no', 'status', 'reject_reason',
+        'bar_code', 'serial_no', 'certificate_serial_no', 'certificate_barcode', 'application_no', 'password', 'enrollment_no', 'status', 'reject_reason',
         'legacy_clg_admission_id',
     ];
 

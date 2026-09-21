@@ -6456,10 +6456,32 @@ class AdminController extends Controller
             }
         }
 
-        // Exam month: the final year's "main_examheld", else its exam_held_date.
-        $examMonth = $lastMarksheet?->main_examheld ?: $lastMarksheet?->exam_held_date;
+        // Legacy certificate identity (owner decision): clg_admission_old stores
+        // its own certificate fields per student — certificate_serial_no
+        // ("5KOFG"-style SR. NO.), certificate_barcode_serial_no,
+        // certificate_date, certificate_exam — distinct from the marksheet
+        // serials. The certificate prints those when present; marksheet values
+        // remain the fallback for students the legacy system never certificated.
+        $legacyAdmission = !empty($student->legacy_clg_admission_id)
+            ? \App\Models\ClgAdmissionOld::find($student->legacy_clg_admission_id)
+            : null;
+        $certSerial = $student->certificate_serial_no
+            ?: $legacyAdmission?->certificate_serial_no
+            ?: '';
+        $certBarcode = $student->certificate_barcode
+            ?: $legacyAdmission?->certificate_barcode_serial_no
+            ?: '';
+        $certExam = $legacyAdmission?->certificate_exam ?: '';
+        $certIssueDate = $legacyAdmission?->certificate_date ?: '';
 
-        // Date of issue (blade formats it as dd/mm/yyyy): final marksheet
+        // Exam month: legacy certificate's own exam date wins (e.g. Joseph's
+        // certificate says Dec 2022 while his last marksheet says Jan 2022),
+        // otherwise the final year's "main_examheld", else its exam_held_date.
+        $examMonth = $certExam
+            ? \Carbon\Carbon::parse($certExam)->format('F Y')
+            : ($lastMarksheet?->main_examheld ?: $lastMarksheet?->exam_held_date);
+
+        // Date of issue: legacy certificate_date wins, then the final marksheet
         // main_dateofissue -> date_of_issue -> highest-year semester
         // date_of_issue/date_of_publication -> latest approved_at.
         $issueDate = $lastMarksheet?->main_dateofissue ?: $lastMarksheet?->date_of_issue;
@@ -6471,6 +6493,7 @@ class AdminController extends Controller
                 ?: $semStatuses->pluck('date_of_publication')->filter()->first()
                 ?: $semStatuses->max('approved_at');
         }
+        $issueDate = $certIssueDate ?: $issueDate;
 
         // Build the same data shape the RAHSC certificate blade expects, so the
         // old-student certificate reuses that exact blade design.
@@ -6487,9 +6510,27 @@ class AdminController extends Controller
                 ->value('duration')
             ?: $course?->choose_duration
             ?: '';
+        // Barcode: the certificate's OWN legacy barcode ("QAGLYI7D"-style),
+        // falling back to the admission barcode (bar_code, e.g. "R50196"),
+        // then the enrollment no.
+        $barcodeValue = $certBarcode ?: $student->bar_code ?: $student->enrollment_no;
+        $barcodeImg = null;
+        if ($barcodeValue !== '' && $barcodeValue !== null) {
+            try {
+                $barcodeImg = base64_encode((new \Picqer\Barcode\BarcodeGeneratorPNG())->getBarcode(
+                    $barcodeValue,
+                    \Picqer\Barcode\BarcodeGeneratorPNG::TYPE_CODE_128,
+                    2,
+                    45
+                ));
+            } catch (\Throwable $e) {
+                $barcodeImg = null;
+            }
+        }
+
         $studentData = (object) [
             'student_name' => $student->old_name ?? '',
-            'serial_no' => $student->serial_no ?: ($lastMarksheet?->serial_no ?? ''),
+            'serial_no' => $certSerial ?: ($student->serial_no ?: ($lastMarksheet?->serial_no ?? '')),
             'profile_image' => $student->old_profile_img ?? '',
             'enrollment_no' => $student->enrollment_no ?? '',
             'course' => $student->old_course ?? '',
@@ -6502,11 +6543,13 @@ class AdminController extends Controller
             'exam_month' => $examMonth ?? '',
             'date_of_issue' => $issueDate ?? '',
             'dob' => $student->old_dob ?? '',
+            'bar_code' => $barcodeValue,
+            'barcode_img' => $barcodeImg,
         ];
 
         return view(
             "admindashboard.old-certificate",
-            compact("studentData", "sign"),
+            compact("studentData", "sign", "barcodeImg", "barcodeValue"),
         );
     }
 

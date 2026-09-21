@@ -46,6 +46,17 @@ class ImportClgOldAdmissions extends Command
                 ->first();
 
             if ($existing) {
+                // Backfill legacy certificate identity for rows imported before
+                // the certificate columns existed (idempotent, safe on re-run).
+                $certSerial = trim((string) $row->certificate_serial_no) ?: null;
+                $certBarcode = trim((string) $row->certificate_barcode_serial_no) ?: null;
+                if ((!$existing->certificate_serial_no && $certSerial) || (!$existing->certificate_barcode && $certBarcode)) {
+                    $existing->certificate_serial_no = $existing->certificate_serial_no ?: $certSerial;
+                    $existing->certificate_barcode = $existing->certificate_barcode ?: $certBarcode;
+                    $existing->save();
+                    $this->line("  ↻ Backfilled legacy certificate serial: {$enrollment}");
+                }
+
                 $this->line("  ⏭  Skipped (already imported, id={$existing->id}): {$enrollment}");
                 $skipped++;
                 continue;
@@ -105,6 +116,11 @@ class ImportClgOldAdmissions extends Command
             'old_zip' => preg_replace('/\D/', '', (string) ($row->present_pin_code ?: $row->pin)),
             'old_state' => trim((string) ($row->present_state ?: $row->states)),
             'serial_no' => trim((string) $row->serial_no),
+            // Legacy certificate identity (clg_admission_old has its own certificate
+            // fields — distinct from the marksheet serials). Null when the legacy
+            // row never got a certificate (7 of 43 rows).
+            'certificate_serial_no' => trim((string) $row->certificate_serial_no) ?: null,
+            'certificate_barcode' => trim((string) $row->certificate_barcode_serial_no) ?: null,
             'bar_code' => trim((string) ($row->admission_no ?: $row->serial_no)),
             'application_no' => $this->uniqueApplicationNo(),
             'password' => $this->generateStrongPassword(8),

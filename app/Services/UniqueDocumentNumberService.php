@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\InstituteDocument;
 use App\Models\MarksheetSubmit;
 use App\Models\OldMarksheetSubmit;
 use App\Models\OldMarksheetSubmit226;
@@ -32,8 +33,11 @@ use Illuminate\Support\Str;
 class UniqueDocumentNumberService
 {
     /**
-     * Every table across the three sections that stores a document serial.
-     * A generated serial must exist in NONE of them.
+     * Every table on the site that stores a document serial — admission rows
+     * (old / 22-26, both panels), marksheet subject rows, the new-student
+     * StudentDocument store and institute certificates (AFF). A generated
+     * serial must exist in NONE of them, so EVERY generator on the site can
+     * share this single source of truth.
      */
     public static function serialTaken(string $serial): bool
     {
@@ -44,7 +48,8 @@ class UniqueDocumentNumberService
             || OldStudentfromInstituteNew226::where('serial_no', $serial)->exists()
             || OldStudentfromNew226::where('serial_no', $serial)->exists()
             || MarksheetSubmit::where('serial_no', $serial)->exists()
-            || StudentDocument::where('serial_no', $serial)->exists();
+            || StudentDocument::where('serial_no', $serial)->exists()
+            || InstituteDocument::where('serial_no', $serial)->exists();
     }
 
     /**
@@ -62,7 +67,33 @@ class UniqueDocumentNumberService
             || OldStudentfromInstituteNew226::where('bar_code', $bar)->exists()
             || OldStudentfromNew226::where('bar_code', $bar)->exists()
             || MarksheetSubmit::where('bar_code', $bar)->exists()
-            || StudentDocument::where('barcode_value', $bar)->exists();
+            || StudentDocument::where('barcode_value', $bar)->exists()
+            || InstituteDocument::where('barcode_value', $bar)->exists();
+    }
+
+    /**
+     * Generate a site-wide-unique 5-digit serial. Used by the admission-time
+     * generators (institute/admin forms) and the document services alike.
+     */
+    public static function uniqueSerial(): string
+    {
+        do {
+            $serial = (string) random_int(10000, 99999);
+        } while (self::serialTaken($serial));
+
+        return $serial;
+    }
+
+    /**
+     * Generate a site-wide-unique 10-digit admission barcode.
+     */
+    public static function uniqueAdmissionBarcode(): string
+    {
+        do {
+            $bar = (string) random_int(1000000000, 9999999999);
+        } while (self::barcodeTaken($bar));
+
+        return $bar;
     }
 
     /**
@@ -74,14 +105,10 @@ class UniqueDocumentNumberService
     public static function generatePair(): array
     {
         do {
-            $serial = (string) random_int(10000, 99999);
-        } while (self::serialTaken($serial));
-
-        do {
             $bar = Str::upper(Str::random(8));
         } while (self::barcodeTaken($bar));
 
-        return [$serial, $bar];
+        return [self::uniqueSerial(), $bar];
     }
 
     /**

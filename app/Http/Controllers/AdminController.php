@@ -3706,6 +3706,7 @@ class AdminController extends Controller
             'date_of_issue'       => 'nullable|date',
             'year'                => 'nullable|string',
             'semester'            => 'nullable|string',
+            'calendar_year'       => 'nullable|string',
         ]);
 
         if ($request->filled('id')) {
@@ -3726,10 +3727,15 @@ class AdminController extends Controller
                     'exam_held'  => $validated['exam_held'],
                     'year'       => $validated['year'] ?? null,
                     'semester'   => $validated['semester'] ?? null,
+                    // Calendar year is part of the identity: the same batch
+                    // month can exist once per session year (June 2025 AND
+                    // June 2026 for a 2025-26 session).
+                    'calendar_year' => $validated['calendar_year'] ?? null,
                 ],
                 [
                     'date_of_publication' => $validated['date_of_publication'] ?? null,
                     'date_of_issue'       => $validated['date_of_issue'] ?? null,
+                    'calendar_year'       => $validated['calendar_year'] ?? null,
                 ]
             );
         }
@@ -7536,6 +7542,15 @@ class AdminController extends Controller
         $year = $request->input('year');
         $semester = $request->input('semester');
 
+        // The Exam Held form passes `year` as the syllabus year (e.g. "1st Year")
+        // and the calendar year separately as `calendar_year`; the occupied form
+        // passes its calendar year as `year`. Prefer the explicit calendar year
+        // so batch months are windowed to it in both flows.
+        $calendarYear = $request->input('calendar_year');
+        if (! $calendarYear || ! preg_match('/^\d{4}$/', (string) $calendarYear)) {
+            $calendarYear = preg_match('/^\d{4}$/', (string) $year) ? $year : null;
+        }
+
         if (!$course || !$session) {
             return response()->json([
                 'success' => false,
@@ -7651,9 +7666,10 @@ class AdminController extends Controller
                         ->where('session', $session)
                         ->whereNotNull('batch')
                         ->where('batch', '!=', '')
-                        ->get(['batch', 'year', 'semester']),
+                        ->get(['batch', 'year', 'semester', 'exam_held', 'calendar_year']),
                     $year,
-                    $semester
+                    $semester,
+                    $request->input('calendar_year')
                 )
             );
 
@@ -7663,8 +7679,8 @@ class AdminController extends Controller
             // (Applied for the institute admission form's new-student flow which
             // doesn't send a 'source' param, and for the admin occupied flow which
             // sends source=occupied.)
-            if ($year) {
-                $allowedMonths = \App\Support\MonthHelper::monthsForSessionYear($session, $year, AcademicSession::class);
+            if ($calendarYear) {
+                $allowedMonths = \App\Support\MonthHelper::monthsForSessionYear($session, $calendarYear, AcademicSession::class);
                 if ($allowedMonths) {
                     $batches = array_values(array_filter($batches, function ($m) use ($allowedMonths) {
                         return in_array($m, $allowedMonths, true);
@@ -9880,6 +9896,9 @@ class AdminController extends Controller
                     'exam_held' => $this->formatExamHeldMonth($ex->exam_held),
                     'date_of_publication' => $this->formatDisplayDate($ex->date_of_publication),
                     'date_of_issue' => $this->formatDisplayDate($ex->date_of_issue),
+                    // Session year (2025/2026) so two records for the same
+                    // batch month (June 2025 vs June 2026) are tellable apart.
+                    'year' => $ex->calendar_year,
                 ];
             });
         }
@@ -10807,6 +10826,9 @@ class AdminController extends Controller
                     'exam_held' => $this->formatExamHeldMonth($ex->exam_held),
                     'date_of_publication' => $this->formatDisplayDate($ex->date_of_publication),
                     'date_of_issue' => $this->formatDisplayDate($ex->date_of_issue),
+                    // Session year (2025/2026) so two records for the same
+                    // batch month (June 2025 vs June 2026) are tellable apart.
+                    'year' => $ex->calendar_year,
                 ];
             });
         }
@@ -12896,12 +12918,22 @@ class AdminController extends Controller
         $year       = $request->query('year');
         $semester   = $request->query('semester');
 
+        // The Exam Held form passes `year` as the syllabus year (e.g. "1st Year")
+        // and the calendar year separately as `calendar_year`; the occupied form
+        // passes its calendar year as `year`. Prefer the explicit calendar year
+        // so batch months are windowed to it in both flows.
+        $calendarYear = $request->query('calendar_year');
+        if (! $calendarYear || ! preg_match('/^\d{4}$/', (string) $calendarYear)) {
+            $calendarYear = preg_match('/^\d{4}$/', (string) $year) ? $year : null;
+        }
+
         $months = collect();
         $configuredMonths = collect();
         $examHeldMonths = collect();
         if ($course && $session) {
-            // Determine which months fall inside the selected year for this session.
-            $allowedMonths = $this->monthsForYearInSessionOld($session, $year);
+            // Determine which months fall inside the selected calendar year for
+            // this session (occupied and exam held dependency alike).
+            $allowedMonths = $this->monthsForYearInSessionOld($session, $calendarYear);
 
             $query = ClgBatchScheduleOld::where('session', $session)
                 ->where('status', 'active');
@@ -12924,9 +12956,10 @@ class AdminController extends Controller
                 }
             });
 
-            // If a year is selected, restrict to months that fall inside that year
-            // of the session; otherwise return all configured batch months.
-            if ($year && $allowedMonths) {
+            // If a calendar year is selected, restrict to months that fall
+            // inside that year of the session; otherwise return all configured
+            // batch months.
+            if ($calendarYear && $allowedMonths) {
                 $query->whereIn('batch_month', $allowedMonths);
             }
 
@@ -12945,16 +12978,20 @@ class AdminController extends Controller
             // Months already recorded in exam_held_old for this course+session
             // (so the exam held filter can hide batches that are already added).
             // Scoped to the selected year/sem when provided — the same batch
-            // month can exist once per year/sem.
+            // month can exist once per year/sem. When the request carries an
+            // explicit calendar_year (Exam Held form), a month only counts as
+            // recorded for THAT calendar year: June can exist once as 06/2025
+            // and again as 06/2026 within a session like 2025-26.
             $examHeldMonths = \App\Support\MonthHelper::calendarSort(
                 $this->filterExamHeldMonths(
                     ClgExamHeldOld::where('course', $course)
                         ->where('session', $session)
                         ->whereNotNull('batch')
                         ->where('batch', '!=', '')
-                        ->get(['batch', 'year', 'semester']),
+                        ->get(['batch', 'year', 'semester', 'exam_held', 'calendar_year']),
                     $year,
-                    $semester
+                    $semester,
+                    $request->query('calendar_year')
                 )
             );
         }
@@ -12984,8 +13021,15 @@ class AdminController extends Controller
      * year/sem (e.g. January for 1st Year and January again for 2nd Year).
      * Rows saved without any year/semester (legacy data) only block the
      * no-year ("Final") selection, so year-scoped entries are never deadlocked.
+     *
+     * When $calendarYear is provided (Exam Held flow, which sends the selected
+     * session year), a month only counts as recorded for THAT calendar year:
+     * June can exist once for 2025 and again for 2026 within a 2025-26 session.
+     * Records saved since the calendar_year column exists are matched against
+     * it; older rows fall back to the year embedded in their exam_held value
+     * (mm/yyyy), and legacy rows without either never block a year-scoped view.
      */
-    private function filterExamHeldMonths($rows, ?string $year, ?string $semester): array
+    private function filterExamHeldMonths($rows, ?string $year, ?string $semester, ?string $calendarYear = null): array
     {
         if ($year === null && $semester === null) {
             // Legacy callers (seat config / datesheet flows) — old behaviour.
@@ -12995,9 +13039,28 @@ class AdminController extends Controller
         $year     = trim((string) $year);
         $semester = trim((string) $semester);
 
-        return $rows->filter(function ($r) use ($year, $semester) {
-            return trim((string) ($r->year ?? '')) === $year
-                && trim((string) ($r->semester ?? '')) === $semester;
+        $calendarYear = ($calendarYear !== null && trim((string) $calendarYear) !== '')
+            ? trim((string) $calendarYear)
+            : null;
+
+        return $rows->filter(function ($r) use ($year, $semester, $calendarYear) {
+            if (trim((string) ($r->year ?? '')) !== $year
+                || trim((string) ($r->semester ?? '')) !== $semester) {
+                return false;
+            }
+            if ($calendarYear === null) {
+                return true;
+            }
+            // Preferred: the calendar_year saved with the record.
+            $savedYear = trim((string) ($r->calendar_year ?? ''));
+            if (preg_match('/^\d{4}$/', $savedYear)) {
+                return $savedYear === $calendarYear;
+            }
+            // Fallback for rows saved before the column existed: the year
+            // embedded in exam_held ("2025-06" from the month input; accept
+            // any mm/yyyy-ish format containing a 4-digit year).
+            $recYear = preg_match('/(\d{4})/', (string) ($r->exam_held ?? ''), $m) ? $m[1] : null;
+            return $recYear !== null && $recYear === $calendarYear;
         })->pluck('batch')->unique()->values()->all();
     }
 
@@ -13143,7 +13206,7 @@ class AdminController extends Controller
         ]);
 
         ClgExamHeldOld::create($request->only([
-            'department', 'course', 'session', 'year', 'semester',
+            'department', 'course', 'session', 'year', 'semester', 'calendar_year',
             'batch', 'exam_held', 'date_of_publication', 'date_of_issue'
         ]));
 
@@ -13780,6 +13843,15 @@ class AdminController extends Controller
         $year     = $request->query('year');
         $semester = $request->query('semester');
 
+        // The Exam Held form passes `year` as the syllabus year (e.g. "1st Year")
+        // and the calendar year separately as `calendar_year`; the occupied form
+        // passes its calendar year as `year`. Prefer the explicit calendar year
+        // so batch months are windowed to it in both flows.
+        $calendarYear = $request->query('calendar_year');
+        if (! $calendarYear || ! preg_match('/^\d{4}$/', (string) $calendarYear)) {
+            $calendarYear = preg_match('/^\d{4}$/', (string) $year) ? $year : null;
+        }
+
         $months = collect();
         $configuredMonths = collect();
         $examHeldMonths = collect();
@@ -13789,7 +13861,7 @@ class AdminController extends Controller
             // Session boundaries (session_22_26.start_date / end_date) define the
             // actual active window; a year that sits partly outside the session
             // should only expose the months that really belong to that year.
-            $allowedMonths = $this->monthsForYearInSession($session, $year);
+            $allowedMonths = $this->monthsForYearInSession($session, $calendarYear);
 
             $query = ClgBatchSchedule226::where('session', $session)
                 ->where('status', 'active');
@@ -13809,9 +13881,10 @@ class AdminController extends Controller
                 }
             });
 
-            // If a year is selected, restrict to months that fall inside that year
-            // of the session; otherwise return all configured batch months.
-            if ($year && $allowedMonths) {
+            // If a calendar year is selected, restrict to months that fall
+            // inside that year of the session; otherwise return all configured
+            // batch months.
+            if ($calendarYear && $allowedMonths) {
                 $query->whereIn('batch_month', $allowedMonths);
             }
 
@@ -13836,9 +13909,10 @@ class AdminController extends Controller
                         ->where('session', $session)
                         ->whereNotNull('batch')
                         ->where('batch', '!=', '')
-                        ->get(['batch', 'year', 'semester']),
+                        ->get(['batch', 'year', 'semester', 'exam_held', 'calendar_year']),
                     $year,
-                    $semester
+                    $semester,
+                    $request->query('calendar_year')
                 )
             );
         }
@@ -14067,7 +14141,7 @@ class AdminController extends Controller
         ]);
 
         ClgExamHeld226::create($request->only([
-            'department', 'course', 'session', 'year', 'semester',
+            'department', 'course', 'session', 'year', 'semester', 'calendar_year',
             'batch', 'exam_held', 'date_of_publication', 'date_of_issue'
         ]));
 

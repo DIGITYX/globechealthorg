@@ -119,6 +119,7 @@
                                     @foreach($examHeldOptions as $eh)
                                         <option value="{{ $eh->id }}" @if(optional($status)->exam_held_id == $eh->id) selected @endif>
                                             {{ $eh->exam_held_display }}
+                                            @if($eh->calendar_year) | Year: {{ $eh->calendar_year }} @endif
                                             @if($eh->date_of_publication_display) | Pub: {{ $eh->date_of_publication_display }} @endif
                                             @if($eh->date_of_issue_display) | Issue: {{ $eh->date_of_issue_display }} @endif
                                         </option>

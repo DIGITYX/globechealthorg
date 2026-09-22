@@ -9626,6 +9626,8 @@ function dsFormatDisplay(dateStr) {
         function ehResetFrom(step) {
             if (step <= 1) $('#eh-course').html('<option value="">Choose Course</option>');
             if (step <= 2) $('#eh-year-sem').html('<option value="">Choose Year / Sem</option>').prop('disabled', true);
+            // Calendar Year (from session) resets with course/dept, like the occupied menu
+            if (step <= 2) { $('#eh-year').html('<option value="">Select Session First</option>'); }
             if (step <= 3) { $('#eh-batch').html('<option value="">Choose Batch</option>'); $('#eh-exam-held').val(''); }
             if (step <= 4) { $('#eh-entry-section').hide(); $('#eh-filter-msg').html(''); }
         }
@@ -9676,17 +9678,62 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
-        $(document).on('change', '#eh-year-sem, #eh-session', function() {
-            const course = $('#eh-course').val(), session = $('#eh-session').val(), yearSem = $('#eh-year-sem').val();
+        // Year/Sem (syllabus) change → reload batch months (calendar year selection kept)
+        $(document).on('change', '#eh-year-sem', function() {
             ehResetFrom(3);
+            loadEhBatchMonths();
+        });
+
+        // Session change → rebuild the calendar Year dropdown (same as the
+        // occupied menu: years parsed from the session name) + reload batches.
+        $(document).on('change', '#eh-session', function() {
+            ehResetFrom(3);
+            ehPopulateYears();
+            loadEhBatchMonths();
+        });
+
+        // Calendar Year change → re-filter batch months by the selected year,
+        // exactly like the occupied menu.
+        $(document).on('change', '#eh-year', function() {
+            ehResetFrom(3);
+            loadEhBatchMonths();
+        });
+
+        // Calendar Year options from the selected session name — mirrors the
+        // occupied menu's year dropdown ("2024-25" → 2024, 2025).
+        function ehPopulateYears() {
+            var session = $('#eh-session').val();
+            var yrHtml = '<option value="">Choose Year</option>';
+            if (session) {
+                var parts = session.split('-');
+                var base = '';
+                $.each(parts, function(i, p) { p = p.trim(); if (/^\d{4}$/.test(p)) { base = p; } });
+                $.each(parts, function(i, p) {
+                    p = instExpandSessionYear(p, base);
+                    if (/^\d{4}$/.test(p)) {
+                        yrHtml += '<option value="' + p + '">' + p + '</option>';
+                    }
+                });
+            }
+            if (yrHtml === '<option value="">Choose Year</option>') {
+                yrHtml = '<option value="">Select Session First</option>';
+            }
+            $('#eh-year').html(yrHtml);
+        }
+
+        function loadEhBatchMonths() {
+            const course = $('#eh-course').val(), session = $('#eh-session').val(), yearSem = $('#eh-year-sem').val();
             if (!course || !session || !yearSem) return;
+            $('#eh-batch').html('<option value="">Loading batches...</option>');
             // Send the selected year/semester so already-added months are scoped
             // per year/sem — the same batch month can exist once per year/sem
             // (e.g. January for 1st Year and January again for 2nd Year).
+            // calendar_year windows the batch months to the selected session year
+            // (same dependency as the occupied menu).
             const ehSel = $('#eh-year-sem option:selected');
             $.ajax({
                 url: "{{ route('academics-get-batches') }}", method: 'GET',
-                data: { course: course, session: session, year: ehSel.data('year') || '', semester: ehSel.data('sem') || '' },
+                data: { course: course, session: session, year: ehSel.data('year') || '', semester: ehSel.data('sem') || '', calendar_year: $('#eh-year').val() || '' },
                 success: function(r) {
                     if (r.success && r.batches && r.batches.length) {
                         // Hide months that already have an exam held record for this
@@ -9710,7 +9757,7 @@ function dsFormatDisplay(dateStr) {
                 },
                 error: function() { $('#eh-filter-msg').html('<div class="alert alert-danger fze py-2 mb-0"><i class="bi bi-exclamation-circle me-2"></i>Failed to load batches.</div>'); }
             });
-        });
+        }
 
         $(document).on('change', '#eh-batch, #eh-exam-held', function() {
             const dept = $('#eh-department').val(), course = $('#eh-course').val(),
@@ -9723,7 +9770,7 @@ function dsFormatDisplay(dateStr) {
         function ehLoadAllRecords() {
             $.get("{{ route('exam-held-fetch') }}", { all: true }, function(r) {
                 if (r.status !== 200 || !r.records || !r.records.length) {
-                    $('#eh-saved-tbody').html('<tr><td colspan="6" class="text-center fze text-muted py-3">No saved records.</td></tr>');
+                    $('#eh-saved-tbody').html('<tr><td colspan="11" class="text-center fze text-muted py-3">No saved records.</td></tr>');
                     return;
                 }
                 let rows = '';
@@ -9734,12 +9781,14 @@ function dsFormatDisplay(dateStr) {
                     } else {
                         yearSem = 'Final';
                     }
+                    var calYear = String(row.calendar_year || '').trim();
                     rows += '<tr>' +
                         '<td class="fze main-font text-center">' + (i+1) + '</td>' +
                         '<td class="fze main-font">' + row.department + '</td>' +
                         '<td class="fze main-font">' + row.course + '</td>' +
                         '<td class="fze main-font">' + yearSem + '</td>' +
                         '<td class="fze main-font">' + row.session + '</td>' +
+                        '<td class="fze main-font">' + (calYear || '\u2014') + '</td>' +
                         '<td class="fze main-font">' + (row.batch || '—') + '</td>' +
                         '<td class="fze main-font text-center">' + row.exam_held + '</td>' +
                         '<td class="fze main-font text-center">' + ehFormatDisplay(row.date_of_publication) + '</td>' +
@@ -9751,18 +9800,19 @@ function dsFormatDisplay(dateStr) {
                 });
                 $('#eh-saved-tbody').html(rows);
             }).fail(function() {
-                $('#eh-saved-tbody').html('<tr><td colspan="6" class="text-center fze text-danger py-3">Failed to load records.</td></tr>');
+                $('#eh-saved-tbody').html('<tr><td colspan="11" class="text-center fze text-danger py-3">Failed to load records.</td></tr>');
             });
         }
 
         $(document).on('click', '#eh-save-btn', function() {
             const dept = $('#eh-department').val(), course = $('#eh-course').val(),
                   yearSem = $('#eh-year-sem').val(), session = $('#eh-session').val(),
-                  batch = $('#eh-batch').val(), examHeld = $('#eh-exam-held').val();
+                  batch = $('#eh-batch').val(), examHeld = $('#eh-exam-held').val(),
+                  calendarYear = $('#eh-year').val() || '';
             const sel = $('#eh-year-sem option:selected');
             const year = sel.data('year') || '', semester = sel.data('sem') || '';
 
-            if (!dept || !course || !yearSem || !session || !batch || !examHeld) {
+            if (!dept || !course || !yearSem || !session || !calendarYear || !batch || !examHeld) {
                 $('#eh-save-msg').html('<div class="alert alert-warning fze py-2 mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Please fill all filter fields.</div>');
                 return;
             }
@@ -9773,7 +9823,7 @@ function dsFormatDisplay(dateStr) {
             $.ajax({
                 url: "{{ route('exam-held-save') }}", method: 'POST', contentType: 'application/json',
                 data: JSON.stringify({ _token: '{{ csrf_token() }}', department: dept, course: course,
-                    year: year, semester: semester, session: session, batch: batch,
+                    year: year, semester: semester, session: session, calendar_year: calendarYear, batch: batch,
                     exam_held: ehFormatToMMYYYY(examHeld), 
                     date_of_publication: $('#eh-date-publication').val(),
                     date_of_issue: $('#eh-date-issue').val() }),
@@ -12075,6 +12125,7 @@ function dsFormatDisplay(dateStr) {
                     response.records.forEach(function(r) {
                         opts += '<option value="' + r.id + '">';
                         opts += 'Exam: ' + (r.exam_held_display || r.exam_held);
+                        if (r.calendar_year) opts += ' | Year: ' + r.calendar_year;
                         if (r.date_of_publication) opts += ' | Pub: ' + (r.date_of_publication_display || r.date_of_publication);
                         if (r.date_of_issue) opts += ' | Issue: ' + (r.date_of_issue_display || r.date_of_issue);
                         opts += ' (Batch: ' + (r.batch || '-') + ')';
@@ -14302,6 +14353,8 @@ function dsFormatDisplay(dateStr) {
             $('#academics-old-eh-filter-msg').html('');
             if (step <= 1) $('#academics-old-eh-course').html('<option value="">Choose Course</option>');
             if (step <= 2) $('#academics-old-eh-year-sem').html('<option value="">Choose Year / Sem</option>').prop('disabled', true);
+            // Calendar Year (from session) resets with course/dept, like the occupied menu
+            if (step <= 2) { $('#academics-old-eh-year').html('<option value="">Select Session First</option>'); }
             if (step <= 3) { $('#academics-old-eh-batch').html('<option value="">Choose Batch</option>'); }
         }
 
@@ -14348,17 +14401,62 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
-        $(document).on('change', '#academics-old-eh-year-sem, #academics-old-eh-session', function() {
-            var course = $('#academics-old-eh-course').val(), session = $('#academics-old-eh-session').val(), yearSem = $('#academics-old-eh-year-sem').val();
+        // Year/Sem (syllabus) change → reload batch months (calendar year selection kept)
+        $(document).on('change', '#academics-old-eh-year-sem', function() {
             ehOldResetFrom(3);
+            loadOldExamHeldBatchMonths();
+        });
+
+        // Session change → rebuild the calendar Year dropdown (same as the
+        // occupied menu: years parsed from the session name) + reload batches.
+        $(document).on('change', '#academics-old-eh-session', function() {
+            ehOldResetFrom(3);
+            ehOldPopulateYears();
+            loadOldExamHeldBatchMonths();
+        });
+
+        // Calendar Year change → re-filter batch months by the selected year,
+        // exactly like the occupied menu.
+        $(document).on('change', '#academics-old-eh-year', function() {
+            ehOldResetFrom(3);
+            loadOldExamHeldBatchMonths();
+        });
+
+        // Calendar Year options from the selected session name — mirrors the
+        // occupied menu's year dropdown ("2024-25" → 2024, 2025).
+        function ehOldPopulateYears() {
+            var session = $('#academics-old-eh-session').val();
+            var yrHtml = '<option value="">Choose Year</option>';
+            if (session) {
+                var parts = session.split('-');
+                var base = '';
+                $.each(parts, function(i, p) { p = p.trim(); if (/^\d{4}$/.test(p)) { base = p; } });
+                $.each(parts, function(i, p) {
+                    p = instExpandSessionYear(p, base);
+                    if (/^\d{4}$/.test(p)) {
+                        yrHtml += '<option value="' + p + '">' + p + '</option>';
+                    }
+                });
+            }
+            if (yrHtml === '<option value="">Choose Year</option>') {
+                yrHtml = '<option value="">Select Session First</option>';
+            }
+            $('#academics-old-eh-year').html(yrHtml);
+        }
+
+        function loadOldExamHeldBatchMonths() {
+            var course = $('#academics-old-eh-course').val(), session = $('#academics-old-eh-session').val(), yearSem = $('#academics-old-eh-year-sem').val();
             if (!course || !session || !yearSem) return;
+            $('#academics-old-eh-batch').html('<option value="">Loading batches...</option>');
             // Send the selected year/semester so already-added months are scoped
             // per year/sem — January can exist once for 1st Year AND once for 2nd Year.
+            // calendar_year windows the batch months to the selected session year
+            // (same dependency as the occupied menu).
             var ehOldSel = $('#academics-old-eh-year-sem option:selected');
             $.ajax({
                 url: '{{ route("academics-old-get-batch-months") }}',
                 method: 'GET',
-                data: { course: course, session: session, year: ehOldSel.data('year') || '', semester: ehOldSel.data('sem') || '' },
+                data: { course: course, session: session, year: ehOldSel.data('year') || '', semester: ehOldSel.data('sem') || '', calendar_year: $('#academics-old-eh-year').val() || '' },
                 success: function(res) {
                     if (res.success && res.batches && res.batches.length > 0) {
                         // Hide months that already have an exam held record for this course+session
@@ -14384,7 +14482,7 @@ function dsFormatDisplay(dateStr) {
                 },
                 error: function() { $('#academics-old-eh-filter-msg').html('<div class="alert alert-danger fze py-2 mb-0"><i class="bi bi-exclamation-circle me-2"></i>Failed to load batches.</div>'); }
             });
-        });
+        }
 
         // ── Old Exam Held: Load All Records ──
         function loadAcademicsOldExamHeld() {
@@ -14392,10 +14490,10 @@ function dsFormatDisplay(dateStr) {
                 if (res.data && res.data.length > 0) {
                     renderOldExamHeldRows(res.data);
                 } else {
-                    $('#academics-old-eh-saved-tbody').html('<tr><td colspan="10" class="text-center fze text-muted py-3">No saved records.</td></tr>');
+                    $('#academics-old-eh-saved-tbody').html('<tr><td colspan="11" class="text-center fze text-muted py-3">No saved records.</td></tr>');
                 }
             }).fail(function() {
-                $('#academics-old-eh-saved-tbody').html('<tr><td colspan="10" class="text-center fze text-danger py-3">Failed to load records.</td></tr>');
+                $('#academics-old-eh-saved-tbody').html('<tr><td colspan="11" class="text-center fze text-danger py-3">Failed to load records.</td></tr>');
             });
         }
 
@@ -14410,6 +14508,7 @@ function dsFormatDisplay(dateStr) {
                 } else {
                     yearSem = 'Final';
                 }
+                var calYear = String(row.calendar_year || '').trim();
                 var pubDate = row.date_of_publication ? (row.date_of_publication.split('T')[0] || row.date_of_publication) : '';
                 var issueDate = row.date_of_issue ? (row.date_of_issue.split('T')[0] || row.date_of_issue) : '';
                 if (pubDate && pubDate.match(/^\d{4}-\d{2}-\d{2}$/)) {
@@ -14428,6 +14527,7 @@ function dsFormatDisplay(dateStr) {
                     '<td class="fze main-font">' + (row.course || '') + '</td>' +
                     '<td class="fze main-font">' + yearSem + '</td>' +
                     '<td class="fze main-font">' + (row.session || '') + '</td>' +
+                    '<td class="fze main-font">' + (calYear || '\u2014') + '</td>' +
                     '<td class="fze main-font">' + (row.batch || '\u2014') + '</td>' +
                     '<td class="fze main-font text-center">' + (row.exam_held || '') + '</td>' +
                     '<td class="fze main-font text-center">' + pubDate + '</td>' +
@@ -14447,11 +14547,12 @@ function dsFormatDisplay(dateStr) {
             var dept = $('#academics-old-eh-dept').val(), course = $('#academics-old-eh-course').val(),
                 yearSem = $('#academics-old-eh-year-sem').val(), session = $('#academics-old-eh-session').val(),
                 batch = $('#academics-old-eh-batch').val(), examHeld = $('#academics-old-eh-exam-held').val(),
-                pubDate = $('#academics-old-eh-date-publication').val(), issueDate = $('#academics-old-eh-date-issue').val();
+                pubDate = $('#academics-old-eh-date-publication').val(), issueDate = $('#academics-old-eh-date-issue').val(),
+                calendarYear = $('#academics-old-eh-year').val() || '';
             var sel = $('#academics-old-eh-year-sem option:selected');
             var year = sel.data('year') || '', semester = sel.data('sem') || '';
 
-            if (!dept || !course || !yearSem || !session || !batch || !examHeld || !pubDate || !issueDate) {
+            if (!dept || !course || !yearSem || !session || !calendarYear || !batch || !examHeld || !pubDate || !issueDate) {
                 $('#academics-old-eh-save-msg').html('<div class="alert alert-warning fze py-2 mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Please fill all required fields.</div>');
                 return;
             }
@@ -14464,7 +14565,7 @@ function dsFormatDisplay(dateStr) {
                 method: 'POST',
                 contentType: 'application/json',
                 data: JSON.stringify({ _token: '{{ csrf_token() }}', department: dept, course: course,
-                    year: year, semester: semester, session: session, batch: batch,
+                    year: year, semester: semester, session: session, calendar_year: calendarYear, batch: batch,
                     exam_held: examHeld,
                     date_of_publication: pubDate,
                     date_of_issue: issueDate }),
@@ -16361,6 +16462,7 @@ function dsFormatDisplay(dateStr) {
             $('#academics-22-26-eh-filter-msg').html('');
             if (step <= 1) $('#academics-22-26-eh-course').html('<option value="">Choose Course</option>');
             if (step <= 2) $('#academics-22-26-eh-year-sem').html('<option value="">Choose Year / Sem</option>').prop('disabled', true);
+            if (step <= 2) { $('#academics-22-26-eh-year').html('<option value="">Select Session First</option>'); }
             if (step <= 3) { $('#academics-22-26-eh-batch').html('<option value="">Choose Batch</option>'); }
         }
 
@@ -16407,17 +16509,61 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
-        $(document).on('change', '#academics-22-26-eh-year-sem, #academics-22-26-eh-session', function() {
-            var course = $('#academics-22-26-eh-course').val(), session = $('#academics-22-26-eh-session').val(), yearSem = $('#academics-22-26-eh-year-sem').val();
+        // Year/Sem (syllabus) change → reload batch months (calendar year selection kept)
+        $(document).on('change', '#academics-22-26-eh-year-sem', function() {
             eh226ResetFrom(3);
+            load226ExamHeldBatchMonths();
+        });
+
+        // Session change → rebuild the calendar Year dropdown (same as the
+        // occupied menu: years parsed from the session name) + reload batches.
+        $(document).on('change', '#academics-22-26-eh-session', function() {
+            eh226ResetFrom(3);
+            eh226PopulateYears();
+            load226ExamHeldBatchMonths();
+        });
+
+        // Calendar Year change → re-filter batch months by the selected year,
+        // exactly like the occupied menu.
+        $(document).on('change', '#academics-22-26-eh-year', function() {
+            eh226ResetFrom(3);
+            load226ExamHeldBatchMonths();
+        });
+
+        // Calendar Year options from the selected session name — mirrors the
+        // occupied menu's year dropdown ("2024-25" → 2024, 2025).
+        function eh226PopulateYears() {
+            var session = $('#academics-22-26-eh-session').val();
+            var yrHtml = '<option value="">Choose Year</option>';
+            if (session) {
+                var parts = session.split('-');
+                var base = '';
+                $.each(parts, function(i, p) { p = p.trim(); if (/^\d{4}$/.test(p)) { base = p; } });
+                $.each(parts, function(i, p) {
+                    p = instExpandSessionYear(p, base);
+                    if (/^\d{4}$/.test(p)) {
+                        yrHtml += '<option value="' + p + '">' + p + '</option>';
+                    }
+                });
+            }
+            if (yrHtml === '<option value="">Choose Year</option>') {
+                yrHtml = '<option value="">Select Session First</option>'; }
+            $('#academics-22-26-eh-year').html(yrHtml);
+        }
+
+        function load226ExamHeldBatchMonths() {
+            var course = $('#academics-22-26-eh-course').val(), session = $('#academics-22-26-eh-session').val(), yearSem = $('#academics-22-26-eh-year-sem').val();
             if (!course || !session || !yearSem) return;
+            $('#academics-22-26-eh-batch').html('<option value="">Loading batches...</option>');
             // Send the selected year/semester so already-added months are scoped
             // per year/sem — January can exist once for 1st Year AND once for 2nd Year.
+            // calendar_year windows the batch months to the selected session year
+            // (same dependency as the occupied menu).
             var eh226Sel = $('#academics-22-26-eh-year-sem option:selected');
             $.ajax({
                 url: '{{ route("academics-22-26-get-batch-months") }}',
                 method: 'GET',
-                data: { course: course, session: session, year: eh226Sel.data('year') || '', semester: eh226Sel.data('sem') || '' },
+                data: { course: course, session: session, year: eh226Sel.data('year') || '', semester: eh226Sel.data('sem') || '', calendar_year: $('#academics-22-26-eh-year').val() || '' },
                 success: function(res) {
                     if (res.success && res.batches && res.batches.length > 0) {
                         // Hide months that already have an exam held record for this course+session
@@ -16443,7 +16589,7 @@ function dsFormatDisplay(dateStr) {
                 },
                 error: function() { $('#academics-22-26-eh-filter-msg').html('<div class="alert alert-danger fze py-2 mb-0"><i class="bi bi-exclamation-circle me-2"></i>Failed to load batches.</div>'); }
             });
-        });
+        }
 
         // ── Old Exam Held: Load All Records ──
         function loadAcademics226ExamHeld() {
@@ -16451,10 +16597,10 @@ function dsFormatDisplay(dateStr) {
                 if (res.data && res.data.length > 0) {
                     render226ExamHeldRows(res.data);
                 } else {
-                    $('#academics-22-26-eh-saved-tbody').html('<tr><td colspan="10" class="text-center fze text-muted py-3">No saved records.</td></tr>');
+                    $('#academics-22-26-eh-saved-tbody').html('<tr><td colspan="11" class="text-center fze text-muted py-3">No saved records.</td></tr>');
                 }
             }).fail(function() {
-                $('#academics-22-26-eh-saved-tbody').html('<tr><td colspan="10" class="text-center fze text-danger py-3">Failed to load records.</td></tr>');
+                $('#academics-22-26-eh-saved-tbody').html('<tr><td colspan="11" class="text-center fze text-danger py-3">Failed to load records.</td></tr>');
             });
         }
 
@@ -16469,6 +16615,7 @@ function dsFormatDisplay(dateStr) {
                 } else {
                     yearSem = 'Final';
                 }
+                var calYear = String(row.calendar_year || '').trim();
                 var pubDate = row.date_of_publication ? (row.date_of_publication.split('T')[0] || row.date_of_publication) : '';
                 var issueDate = row.date_of_issue ? (row.date_of_issue.split('T')[0] || row.date_of_issue) : '';
                 if (pubDate && pubDate.match(/^\d{4}-\d{2}-\d{2}$/)) {
@@ -16487,6 +16634,7 @@ function dsFormatDisplay(dateStr) {
                     '<td class="fze main-font">' + (row.course || '') + '</td>' +
                     '<td class="fze main-font">' + yearSem + '</td>' +
                     '<td class="fze main-font">' + (row.session || '') + '</td>' +
+                    '<td class="fze main-font">' + (calYear || '\u2014') + '</td>' +
                     '<td class="fze main-font">' + (row.batch || '\u2014') + '</td>' +
                     '<td class="fze main-font text-center">' + (row.exam_held || '') + '</td>' +
                     '<td class="fze main-font text-center">' + pubDate + '</td>' +
@@ -16506,11 +16654,12 @@ function dsFormatDisplay(dateStr) {
             var dept = $('#academics-22-26-eh-dept').val(), course = $('#academics-22-26-eh-course').val(),
                 yearSem = $('#academics-22-26-eh-year-sem').val(), session = $('#academics-22-26-eh-session').val(),
                 batch = $('#academics-22-26-eh-batch').val(), examHeld = $('#academics-22-26-eh-exam-held').val(),
-                pubDate = $('#academics-22-26-eh-date-publication').val(), issueDate = $('#academics-22-26-eh-date-issue').val();
+                pubDate = $('#academics-22-26-eh-date-publication').val(), issueDate = $('#academics-22-26-eh-date-issue').val(),
+                calendarYear = $('#academics-22-26-eh-year').val() || '';
             var sel = $('#academics-22-26-eh-year-sem option:selected');
             var year = sel.data('year') || '', semester = sel.data('sem') || '';
 
-            if (!dept || !course || !yearSem || !session || !batch || !examHeld || !pubDate || !issueDate) {
+            if (!dept || !course || !yearSem || !session || !calendarYear || !batch || !examHeld || !pubDate || !issueDate) {
                 $('#academics-22-26-eh-save-msg').html('<div class="alert alert-warning fze py-2 mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Please fill all required fields.</div>');
                 return;
             }
@@ -16523,7 +16672,7 @@ function dsFormatDisplay(dateStr) {
                 method: 'POST',
                 contentType: 'application/json',
                 data: JSON.stringify({ _token: '{{ csrf_token() }}', department: dept, course: course,
-                    year: year, semester: semester, session: session, batch: batch,
+                    year: year, semester: semester, session: session, calendar_year: calendarYear, batch: batch,
                     exam_held: examHeld,
                     date_of_publication: pubDate,
                     date_of_issue: issueDate }),
@@ -17199,6 +17348,7 @@ function dsFormatDisplay(dateStr) {
                     records.forEach(function(r) {
                         opts += '<option value="' + r.id + '">';
                         opts += 'Exam: ' + r.exam_held;
+                        if (r.year) opts += ' | Year: ' + r.year;
                         if (r.date_of_publication) opts += ' | Pub: ' + r.date_of_publication;
                         if (r.date_of_issue) opts += ' | Issue: ' + r.date_of_issue;
                         opts += '</option>';
@@ -17415,6 +17565,7 @@ function dsFormatDisplay(dateStr) {
                     records.forEach(function(r) {
                         opts += '<option value="' + r.id + '">';
                         opts += 'Exam: ' + r.exam_held;
+                        if (r.year) opts += ' | Year: ' + r.year;
                         if (r.date_of_publication) opts += ' | Pub: ' + r.date_of_publication;
                         if (r.date_of_issue) opts += ' | Issue: ' + r.date_of_issue;
                         opts += '</option>';

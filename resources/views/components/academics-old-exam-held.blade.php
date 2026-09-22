@@ -61,6 +61,16 @@
                     </select>
                 </div>
 
+                {{-- Year (calendar year from session — same as occupied menu) --}}
+                <div class="col-md-2">
+                    <label class="form-label fze main-font fw-semibold text-capitalize">
+                        Year
+                    </label>
+                    <select id="academics-old-eh-year" class="form-select shadow-none fze main-font">
+                        <option value="">Select Session First</option>
+                    </select>
+                </div>
+
                 {{-- Batch --}}
                 <div class="col-md-2">
                     <label class="form-label fze main-font fw-semibold text-capitalize">
@@ -130,6 +140,7 @@
                             <th class="fze fw-bold main-font py-2">Course</th>
                             <th class="fze fw-bold main-font py-2">Year/Sem</th>
                             <th class="fze fw-bold main-font py-2">Session</th>
+                            <th class="fze fw-bold main-font py-2">Year</th>
                             <th class="fze fw-bold main-font py-2">Batch</th>
                             <th class="fze fw-bold main-font py-2 text-center">Exam Held</th>
                             <th class="fze fw-bold main-font py-2 text-center">Publication</th>
@@ -138,7 +149,7 @@
                         </tr>
                     </thead>
                     <tbody id="academics-old-eh-saved-tbody">
-                        <tr><td colspan="10" class="text-center fze text-muted py-3">Loading...</td></tr>
+                        <tr><td colspan="11" class="text-center fze text-muted py-3">Loading...</td></tr>
                     </tbody>
                 </table>
             </div>

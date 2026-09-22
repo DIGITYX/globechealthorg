@@ -14,6 +14,7 @@ class ExamHeld extends Model
         'session',
         'year',
         'semester',
+        'calendar_year',
         'batch',
         'exam_held',
         'date_of_publication',

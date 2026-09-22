@@ -9,6 +9,8 @@
                             <th scope="col" class="text-capitalize fze main-font text-center">enrollment no</th>
                             <th scope="col" class="text-capitalize fze main-font text-center">name</th>
                             <th scope="col" class="text-capitalize fze main-font text-center">course</th>
+                            <th scope="col" class="text-capitalize fze main-font text-center">year</th>
+                            <th scope="col" class="text-capitalize fze main-font text-center">batch</th>
                             <th scope="col" class="text-capitalize fze main-font text-center">semester marksheets</th>
                         </tr>
                     </thead>
@@ -22,6 +24,8 @@
                             <td class="text-capitalize fze main-font text-center">{{ $oldStu->enrollment_no }}</td>
                             <td class="text-capitalize fze main-font text-center">{{ $oldStu->old_name }}</td>
                             <td class="text-capitalize fze main-font text-center">{{ $oldStu->old_course }}</td>
+                            <td class="text-capitalize fze main-font text-center">{{ $oldStu->year }}</td>
+                            <td class="text-capitalize fze main-font text-center">{{ $oldStu->old_months ?? '-' }}</td>
                             <td class="text-capitalize fze main-font text-center">
                                 @if($semStatuses->isNotEmpty())
                                     <div class="d-flex justify-content-center gap-2 flex-wrap">
@@ -49,7 +53,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="5" class="text-center text-muted fze py-4">No approved 22-26 students found.</td>
+                            <td colspan="7" class="text-center text-muted fze py-4">No approved 22-26 students found.</td>
                         </tr>
                         @endforelse
                     </tbody>

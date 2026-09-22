@@ -464,78 +464,6 @@
             });
         }
 
-        // ─── Filter logic for Approved / Rejected tables ────────────────
-        function populateInstFilterCourse(filterDeptId, filterCourseId) {
-            var dept = $(filterDeptId).val();
-            if (dept) {
-                $.ajax({
-                    url: "{{ route('course-fetch-institute') }}",
-                    method: 'POST',
-                    data: { _token: '{{ csrf_token() }}', department: dept },
-                    success: function(response) {
-                        var $sel = $(filterCourseId);
-                        $sel.empty().html('<option value="">All Courses</option>');
-                        if (response.status == 200 && response.course) {
-                            $.each(response.course, function(idx, val) {
-                                $sel.append('<option value="' + val.academic_course_name + '">' + val.academic_course_name + '</option>');
-                            });
-                        }
-                    }
-                });
-            } else {
-                $(filterCourseId).html('<option value="">All Courses</option>');
-            }
-        }
-
-        $(document).on('change', '#inst-approved-filter-dept', function() {
-            populateInstFilterCourse('#inst-approved-filter-dept', '#inst-approved-filter-course');
-            filterInstituteAppStudents('approved');
-        });
-        $(document).on('change', '#inst-approved-filter-course, #inst-approved-filter-session, #inst-approved-filter-batch', function() {
-            filterInstituteAppStudents('approved');
-        });
-
-        $(document).on('change', '#inst-rejected-filter-dept', function() {
-            populateInstFilterCourse('#inst-rejected-filter-dept', '#inst-rejected-filter-course');
-            filterInstituteAppStudents('rejected');
-        });
-        $(document).on('change', '#inst-rejected-filter-course, #inst-rejected-filter-session, #inst-rejected-filter-batch', function() {
-            filterInstituteAppStudents('rejected');
-        });
-
-        function filterInstituteAppStudents(status) {
-            var prefix = status === 'approved' ? '#inst-approved' : '#inst-rejected';
-            var dept = $(prefix + '-filter-dept').val();
-            var course = $(prefix + '-filter-course').val();
-            var session = $(prefix + '-filter-session').val();
-            var batch = $(prefix + '-filter-batch').val();
-
-            $.ajax({
-                url: "{{ route('institute-my-students') }}",
-                method: 'GET',
-                data: {
-                    department: dept,
-                    course: course,
-                    session: session,
-                    batch: batch,
-                    status: status === 'rejected' ? 'rejected' : 'approved'
-                },
-                dataType: 'json',
-                success: function(data) {
-                    var students = Array.isArray(data) ? data : [];
-                    if (status === 'approved') {
-                        $('#inst-approved-count').text(students.length);
-                    } else {
-                        $('#inst-rejected-count').text(students.length);
-                    }
-                    renderInstituteStudentApplications(status, students);
-                },
-                error: function() {
-                    $(prefix + '-tbody').html('<tr><td colspan="' + (status === 'approved' ? 9 : 9) + '" class="text-center fze text-danger py-3">Failed to load applications.</td></tr>');
-                }
-            });
-        }
-
         // ─── Academic marksheet cards based on qualification level ─────────
         // Shows Class 10 / 12 / Diploma / Master cards according to the level
         // selected in the student's academic details (derived from course
@@ -2932,53 +2860,6 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             });
         }
 
-        function populateInstAppBatch(target) {
-            var prefix = target === 'approved' ? '#inst-approved' : '#inst-rejected';
-            var dept = $(prefix + '-filter-dept').val();
-            var course = $(prefix + '-filter-course').val();
-            var session = $(prefix + '-filter-session').val();
-            if (!dept) {
-                $(prefix + '-filter-batch').html('<option value="">All Batches</option>');
-                return;
-            }
-            // Fetch distinct batches from FetchMyStudents with filters
-            $.ajax({
-                url: "{{ route('institute-my-students') }}",
-                method: 'GET',
-                data: {
-                    department: dept,
-                    course: course || '',
-                    session: session || '',
-                    status: target === 'approved' ? 'approved' : 'rejected'
-                },
-                dataType: 'json',
-                success: function(data) {
-                    var students = Array.isArray(data) ? data : [];
-                    var batches = [];
-                    students.forEach(function(s) {
-                        if (s.applicant_course_month && batches.indexOf(s.applicant_course_month) === -1) {
-                            batches.push(s.applicant_course_month);
-                        }
-                    });
-                    batches = calendarMonthSort(batches);
-                    var html = '<option value="">All Batches</option>';
-                    batches.forEach(function(b) {
-                        html += '<option value="' + b + '">' + b + '</option>';
-                    });
-                    $(prefix + '-filter-batch').html(html);
-                }
-            });
-        }
-
-        // Wire cascading batch for approved filters
-        $(document).on('change', '#inst-approved-filter-dept, #inst-approved-filter-course, #inst-approved-filter-session', function() {
-            populateInstAppBatch('approved');
-        });
-        // Wire cascading batch for rejected filters
-        $(document).on('change', '#inst-rejected-filter-dept, #inst-rejected-filter-course, #inst-rejected-filter-session', function() {
-            populateInstAppBatch('rejected');
-        });
-
     // ═══════════════════════════════════════════════════════════════
     // CENTER FEE TAB — load tier badge + table on tab show
     // ═══════════════════════════════════════════════════════════════
@@ -4346,7 +4227,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     var students = (data && data.students) ? data.students : [];
                     var $tbody = $('#inst-old-result-tbody');
                     if (!students.length) {
-                        $tbody.html('<tr><td colspan="5" class="text-center text-muted fze py-4">No approved old students found.</td></tr>');
+                        $tbody.html('<tr><td colspan="7" class="text-center text-muted fze py-4">No approved old students found.</td></tr>');
                         paginateOldTables();
                         return;
                     }
@@ -4357,6 +4238,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         html += '<td class="text-capitalize fze main-font text-center">' + (s.enrollment_no || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (s.old_name || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (s.old_course || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (s.year || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (s.batch || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">';
                         if (s.semester_statuses && s.semester_statuses.length) {
                             html += '<div class="d-flex justify-content-center gap-2 flex-wrap">';
@@ -4392,7 +4275,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     var students = (data && data.students) ? data.students : [];
                     var $tbody = $('#inst-s226-result-tbody');
                     if (!students.length) {
-                        $tbody.html('<tr><td colspan="5" class="text-center text-muted fze py-4">No approved 22-26 students found.</td></tr>');
+                        $tbody.html('<tr><td colspan="7" class="text-center text-muted fze py-4">No approved 22-26 students found.</td></tr>');
                         paginateOldTables();
                         return;
                     }
@@ -4403,6 +4286,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         html += '<td class="text-capitalize fze main-font text-center">' + (s.enrollment_no || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (s.old_name || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (s.old_course || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (s.year || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (s.batch || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">';
                         if (s.semester_statuses && s.semester_statuses.length) {
                             html += '<div class="d-flex justify-content-center gap-2 flex-wrap">';
@@ -4494,7 +4379,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     var students = (data && data.students) ? data.students : [];
                     var $tbody = $('#inst-new-result-tbody');
                     if (!students.length) {
-                        $tbody.html('<tr><td colspan="5" class="text-center text-muted fze py-4">No approved students found.</td></tr>');
+                        $tbody.html('<tr><td colspan="7" class="text-center text-muted fze py-4">No approved students found.</td></tr>');
                         return;
                     }
                     var html = '';
@@ -4504,6 +4389,8 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         html += '<td class="text-capitalize fze main-font text-center">' + (s.applicant_enrollment_no || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (s.name || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">' + (s.applicant_course || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (s.applicant_course_year || '-') + '</td>';
+                        html += '<td class="text-capitalize fze main-font text-center">' + (s.applicant_course_month || '-') + '</td>';
                         html += '<td class="text-capitalize fze main-font text-center">';
                         if (s.semester_statuses && s.semester_statuses.length) {
                             html += '<div class="d-flex justify-content-center gap-2 flex-wrap">';

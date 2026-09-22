@@ -5017,7 +5017,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                                 '<td class="fze main-font text-center">' + (item.duration || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.term || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' +
-                                    '<button class="btn btn-sm btn-info fze s226-subject-view-btn" data-subject="' + (item.subject || '') + '" data-code="' + (item.subject_code || '') + '" data-course="' + (item.courseName || '') + '" data-term="' + (item.term || '') + '" data-marks="' + ((item.theory_maximum_marks || 0) + ' / ' + (item.practical_maximum_marks || 0)) + '" data-topic="' + (item.topic || '') + '" title="View"><i class="bi bi-eye"></i></button>' +
+                                    '<button class="btn btn-sm btn-info fze s226-subject-view-btn" data-id="' + item.id + '" data-subject="' + escAttrOldSubject(item.subject || '') + '" data-code="' + escAttrOldSubject(item.subject_code || '') + '" data-department="' + escAttrOldSubject(item.department || '') + '" data-course="' + escAttrOldSubject(item.courseName || '') + '" data-course-id="' + escAttrOldSubject(item.course || '') + '" data-duration="' + escAttrOldSubject(item.duration || '') + '" data-term="' + escAttrOldSubject(item.term || '') + '" data-years="' + escAttrOldSubject(item.years || '') + '" data-th-marks="' + escAttrOldSubject(item.theory_maximum_marks ?? '') + '" data-pr-marks="' + escAttrOldSubject(item.practical_maximum_marks ?? '') + '" data-th-hours="' + escAttrOldSubject(item.theory_maximum_hours ?? '') + '" data-pr-hours="' + escAttrOldSubject(item.practical_maximum_hours ?? '') + '" data-status="' + escAttrOldSubject(item.status ?? '') + '" data-topic="' + escAttrOldSubject(item.topic || '') + '" title="View"><i class="bi bi-eye"></i></button>' +
                                 '</td>' +
                                 '</tr>'
                             );
@@ -5183,12 +5183,24 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
         // ── Syllabus: view subject topic ──
         $(document).on('click', '.s226-subject-view-btn', function() {
             var b = $(this);
+            var statusBadge = (parseInt(b.data('status')) === 1)
+                ? '<span class="badge bg-success fze">Active</span>'
+                : '<span class="badge bg-secondary fze">Inactive</span>';
             var html = '<div class="row g-2 fze">';
+            html += '<div class="col-md-6"><strong>ID:</strong> ' + (b.data('id') || '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Status:</strong> ' + statusBadge + '</div>';
             html += '<div class="col-md-6"><strong>Subject:</strong> ' + (b.data('subject') || '—') + '</div>';
             html += '<div class="col-md-6"><strong>Code:</strong> ' + (b.data('code') || '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Department:</strong> ' + (b.data('department') || '—') + '</div>';
             html += '<div class="col-md-6"><strong>Course:</strong> ' + (b.data('course') || '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Course ID:</strong> ' + (b.data('course-id') || '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Duration:</strong> ' + (b.data('duration') || '—') + '</div>';
             html += '<div class="col-md-6"><strong>Term:</strong> ' + (b.data('term') || '—') + '</div>';
-            html += '<div class="col-md-6"><strong>Marks (Theory/Practical):</strong> ' + (b.data('marks') || '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Years:</strong> ' + (b.data('years') || '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Theory Marks:</strong> ' + (b.data('th-marks') ?? '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Practical Marks:</strong> ' + (b.data('pr-marks') ?? '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Theory Hours:</strong> ' + (b.data('th-hours') ?? '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Practical Hours:</strong> ' + (b.data('pr-hours') ?? '—') + '</div>';
             html += '<div class="col-12 mt-3"><strong>Topic / Syllabus Content:</strong><div class="border rounded-2 p-3 mt-1 bg-light">' + (b.data('topic') || 'Not provided.') + '</div></div>';
             html += '</div>';
             $('#s226-subject-topic-body').html(html);
@@ -12004,7 +12016,7 @@ function dsFormatDisplay(dateStr) {
         const search = $('#marksheet-approved-search-input').val();
         const month = $('#marksheet-approved-month-filter').val() || 'this';
 
-        showMarksheetTableLoading('#marksheet-approved-tbody', '#marksheet-approved-empty', 8);
+        showMarksheetTableLoading('#marksheet-approved-tbody', '#marksheet-approved-empty', 10);
 
         $.ajax({
             url: '{{ route("admin-marksheet-approved") }}',
@@ -12021,6 +12033,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="fze">' + fullName + '</td>';
                         html += '<td class="fze"><span class="badge bg-success">' + sem.syllabus_year + '</span></td>';
                         html += '<td class="fze">' + sem.institute_name + '</td>';
+                        html += '<td class="fze">' + (sem.applicant_course_year || '-') + '</td>';
+                        html += '<td class="fze">' + (sem.applicant_course_month || '-') + '</td>';
                         html += '<td class="fze">' + sem.applicant_course + '</td>';
                         html += '<td class="fze">' + (sem.exam_held_date || '-') + '</td>';
                         html += '<td class="text-center">';
@@ -12037,7 +12051,7 @@ function dsFormatDisplay(dateStr) {
                 }
             },
             error: function() {
-                $('#marksheet-approved-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load approved marksheets.</td></tr>');
+                $('#marksheet-approved-tbody').html('<tr><td colspan="10" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load approved marksheets.</td></tr>');
                 $('#marksheet-approved-empty').hide();
             }
         });
@@ -12226,6 +12240,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="fze">' + std.enrollment_no + '</td>';
                         html += '<td class="fze">' + fullName + '</td>';
                         html += '<td class="fze">' + std.institute_name + '</td>';
+                        html += '<td class="fze">' + (std.year || '-') + '</td>';
+                        html += '<td class="fze">' + (std.batch || '-') + '</td>';
                         html += '<td class="fze">' + std.course + '</td>';
                         html += '<td class="fze text-center"><span class="badge bg-success">' + std.approved_count + '/' + std.total_semesters + '</span></td>';
                         html += '<td class="text-center">';
@@ -12269,6 +12285,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="fze">' + std.enrollment_no + '</td>';
                         html += '<td class="fze text-capitalize">' + (std.student_name || '-') + '</td>';
                         html += '<td class="fze text-capitalize">' + (std.institute_name || '-') + '</td>';
+                        html += '<td class="fze text-capitalize">' + (std.year || '-') + '</td>';
+                        html += '<td class="fze text-capitalize">' + (std.batch || '-') + '</td>';
                         html += '<td class="fze text-capitalize">' + (std.course || '-') + '</td>';
                         html += '<td class="fze text-center"><span class="badge bg-success">' + std.approved_count + '/' + std.total_semesters + '</span></td>';
                         html += '<td class="text-center">';
@@ -12313,6 +12331,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="fze">' + std.enrollment_no + '</td>';
                         html += '<td class="fze text-capitalize">' + (std.student_name || '-') + '</td>';
                         html += '<td class="fze text-capitalize">' + (std.institute_name || '-') + '</td>';
+                        html += '<td class="fze text-capitalize">' + (std.year || '-') + '</td>';
+                        html += '<td class="fze text-capitalize">' + (std.batch || '-') + '</td>';
                         html += '<td class="fze text-capitalize">' + (std.course || '-') + '</td>';
                         html += '<td class="fze text-center"><span class="badge bg-success">' + std.approved_count + '/' + std.total_semesters + '</span></td>';
                         html += '<td class="text-center">';
@@ -13565,7 +13585,7 @@ function dsFormatDisplay(dateStr) {
             var term = $('#old-subject-term-filter').val() || '';
             var tbody = $('#old-subjects-tbody');
             var empty = $('#old-subjects-empty');
-            tbody.html('<tr><td colspan="7" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            tbody.html('<tr><td colspan="8" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
             empty.hide();
             $.ajax({
                 url: '{{ route("admin-old-subjects") }}',
@@ -13584,6 +13604,9 @@ function dsFormatDisplay(dateStr) {
                                 '<td class="fze main-font">' + (item.courseName || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.duration || 'N/A') + '</td>' +
                                 '<td class="fze main-font text-center">' + (item.term || 'N/A') + '</td>' +
+                                '<td class="fze main-font text-center">' +
+                                    '<button class="btn btn-sm btn-info fze old-subject-view-btn" data-id="' + item.id + '" data-subject="' + escAttrOldSubject(item.subject || '') + '" data-code="' + escAttrOldSubject(item.subject_code || '') + '" data-department="' + escAttrOldSubject(item.department || '') + '" data-course="' + escAttrOldSubject(item.courseName || '') + '" data-course-id="' + escAttrOldSubject(item.course || '') + '" data-duration="' + escAttrOldSubject(item.duration || '') + '" data-term="' + escAttrOldSubject(item.term || '') + '" data-years="' + escAttrOldSubject(item.years || '') + '" data-th-marks="' + escAttrOldSubject(item.theory_maximum_marks ?? '') + '" data-pr-marks="' + escAttrOldSubject(item.practical_maximum_marks ?? '') + '" data-th-hours="' + escAttrOldSubject(item.theory_maximum_hours ?? '') + '" data-pr-hours="' + escAttrOldSubject(item.practical_maximum_hours ?? '') + '" data-status="' + escAttrOldSubject(item.status ?? '') + '" data-topic="' + escAttrOldSubject(item.topic || '') + '" title="View"><i class="bi bi-eye"></i></button>' +
+                                '</td>' +
                                 '</tr>'
                             );
                         });
@@ -13606,7 +13629,7 @@ function dsFormatDisplay(dateStr) {
                     }
                 },
                 error: function() {
-                    tbody.html('<tr><td colspan="7" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                    tbody.html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
                 }
             });
         }
@@ -13663,6 +13686,44 @@ function dsFormatDisplay(dateStr) {
                 }
             });
         }
+
+        // ── Old Subjects: view subject topic ──
+        // Helper: escape HTML attribute values (same as escAttr in the institute
+        // clg-students view) so imported topic HTML can't break the data-* payload.
+        function escAttrOldSubject(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/\"/g, '&quot;').replace(/'/g, '&#39;').replace(/\n/g, ' ').replace(/\r/g, '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        $(document).on('click', '.old-subject-view-btn', function() {
+            var b = $(this);
+            var statusBadge = (parseInt(b.data('status')) === 1)
+                ? '<span class="badge bg-success fze">Active</span>'
+                : '<span class="badge bg-secondary fze">Inactive</span>';
+            var html = '<div class="row g-2 fze">';
+            html += '<div class="col-md-6"><strong>ID:</strong> ' + (b.data('id') || '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Status:</strong> ' + statusBadge + '</div>';
+            html += '<div class="col-md-6"><strong>Subject:</strong> ' + (b.data('subject') || '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Code:</strong> ' + (b.data('code') || '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Department:</strong> ' + (b.data('department') || '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Course:</strong> ' + (b.data('course') || '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Course ID:</strong> ' + (b.data('course-id') || '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Duration:</strong> ' + (b.data('duration') || '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Term:</strong> ' + (b.data('term') || '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Years:</strong> ' + (b.data('years') || '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Theory Marks:</strong> ' + (b.data('th-marks') ?? '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Practical Marks:</strong> ' + (b.data('pr-marks') ?? '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Theory Hours:</strong> ' + (b.data('th-hours') ?? '—') + '</div>';
+            html += '<div class="col-md-6"><strong>Practical Hours:</strong> ' + (b.data('pr-hours') ?? '—') + '</div>';
+            html += '<div class="col-12 mt-3"><strong>Topic / Syllabus Content:</strong><div class="border rounded-2 p-3 mt-1 bg-light">' + (b.data('topic') || 'Not provided.') + '</div></div>';
+            html += '</div>';
+            $('#old-subject-topic-body').html(html);
+            var modalEl = document.getElementById('old-subject-topic-modal');
+            if (modalEl) {
+                var modal = bootstrap.Modal.getInstance(modalEl);
+                if (!modal) modal = new bootstrap.Modal(modalEl);
+                modal.show();
+            }
+        });
 
         $(document).on('click', '.nav-old-subjects', function() {
             loadOldSubjectFilters();
@@ -17029,7 +17090,7 @@ function dsFormatDisplay(dateStr) {
     function loadOldMarksheetApprovedTable() {        const institute = $('#old-stu-marksheet-approved-institute-filter').val();
         const monthFilter = $('#old-stu-marksheet-approved-month-filter').val() || 'this';
 
-        showMarksheetTableLoading('#old-stu-marksheet-approved-tbody', '#old-stu-marksheet-approved-empty', 6);
+        showMarksheetTableLoading('#old-stu-marksheet-approved-tbody', '#old-stu-marksheet-approved-empty', 8);
 
         $.ajax({
             url: '{{ route("admin-old-marksheet-approved") }}',
@@ -17045,6 +17106,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="fze">' + stu.enrollment_no + '</td>';
                         html += '<td class="fze">' + fullName + '</td>';
                         html += '<td class="fze">' + (stu.old_centre || '-') + '</td>';
+                        html += '<td class="fze">' + (stu.year || '-') + '</td>';
+                        html += '<td class="fze">' + (stu.batch || '-') + '</td>';
                         html += '<td class="fze">' + (stu.old_course || '-') + '</td>';
                         html += '<td class="text-center">';
                         html += '<div class="d-flex justify-content-center gap-3 flex-wrap">';
@@ -17072,7 +17135,7 @@ function dsFormatDisplay(dateStr) {
                 }
             },
             error: function() {
-                $('#old-stu-marksheet-approved-tbody').html('<tr><td colspan="6" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load approved old marksheets.</td></tr>');
+                $('#old-stu-marksheet-approved-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load approved old marksheets.</td></tr>');
                 $('#old-stu-marksheet-approved-empty').hide();
             }
         });
@@ -17259,7 +17322,7 @@ function dsFormatDisplay(dateStr) {
     function load226MarksheetApprovedTable() {        const institute = $('#stu226-marksheet-approved-institute-filter').val();
         const monthFilter = $('#stu226-marksheet-approved-month-filter').val() || 'this';
 
-        showMarksheetTableLoading('#stu226-marksheet-approved-tbody', '#stu226-marksheet-approved-empty', 6);
+        showMarksheetTableLoading('#stu226-marksheet-approved-tbody', '#stu226-marksheet-approved-empty', 8);
 
         $.ajax({
             url: '{{ route("admin-226-marksheet-approved") }}',
@@ -17275,6 +17338,8 @@ function dsFormatDisplay(dateStr) {
                         html += '<td class="fze">' + stu.enrollment_no + '</td>';
                         html += '<td class="fze">' + fullName + '</td>';
                         html += '<td class="fze">' + (stu.old_centre || '-') + '</td>';
+                        html += '<td class="fze">' + (stu.year || '-') + '</td>';
+                        html += '<td class="fze">' + (stu.batch || '-') + '</td>';
                         html += '<td class="fze">' + (stu.old_course || '-') + '</td>';
                         html += '<td class="text-center">';
                         html += '<div class="d-flex justify-content-center gap-3 flex-wrap">';
@@ -17301,7 +17366,7 @@ function dsFormatDisplay(dateStr) {
                 }
             },
             error: function() {
-                $('#stu226-marksheet-approved-tbody').html('<tr><td colspan="6" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load approved 22-26 marksheets.</td></tr>');
+                $('#stu226-marksheet-approved-tbody').html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load approved 22-26 marksheets.</td></tr>');
                 $('#stu226-marksheet-approved-empty').hide();
             }
         });

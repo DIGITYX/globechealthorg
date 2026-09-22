@@ -2610,175 +2610,6 @@
                                 <div class="tab-pane fade" id="inst-app-approved">
 
 
-
-                                    <div class="row g-2 mb-3">
-
-
-
-                                        <div class="col-md-3">
-
-
-
-                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-approved-filter-dept">
-
-
-
-                                                <option value="">All Departments</option>
-
-
-
-                                                @forelse($instituteDepartments as $dept)
-
-
-
-                                                <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
-
-
-
-                                                @empty
-
-
-
-                                                @endforelse
-
-
-
-                                            </select>
-
-
-
-                                        </div>
-
-
-
-                                        <div class="col-md-3">
-
-
-
-                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-approved-filter-course">
-
-
-
-                                                <option value="">All Courses</option>
-
-
-
-                                            </select>
-
-
-
-                                        </div>
-
-
-
-                                        <div class="col-md-3">
-
-
-
-                                            <select class="form-select shadow-none fze main-font" id="inst-approved-filter-session">
-
-
-
-                                                <option value="">All Sessions</option>
-
-
-
-                                                @forelse($allSessions as $sess)
-
-
-
-                                                <option value="{{ $sess->session_name }}">{{ $sess->session_name }}</option>
-
-
-
-                                                @empty
-
-
-
-                                                @endforelse
-
-
-
-                                            </select>
-
-
-
-                                        </div>
-
-
-
-                                        <div class="col-md-3">
-
-
-
-                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-approved-filter-batch">
-
-
-
-                                                <option value="">All Batches</option>
-
-
-
-                                                <option value="January">January</option>
-
-
-
-                                                <option value="February">February</option>
-
-
-
-                                                <option value="March">March</option>
-
-
-
-                                                <option value="April">April</option>
-
-
-
-                                                <option value="May">May</option>
-
-
-
-                                                <option value="June">June</option>
-
-
-
-                                                <option value="July">July</option>
-
-
-
-                                                <option value="August">August</option>
-
-
-
-                                                <option value="September">September</option>
-
-
-
-                                                <option value="October">October</option>
-
-
-
-                                                <option value="November">November</option>
-
-
-
-                                                <option value="December">December</option>
-
-
-
-                                            </select>
-
-
-
-                                        </div>
-
-
-
-                                    </div>
-
-
-
                                     <div class="table-responsive">
 
 
@@ -2853,174 +2684,6 @@
 
 
                                 <div class="tab-pane fade" id="inst-app-rejected">
-
-
-
-                                    <div class="row g-2 mb-3">
-
-
-
-                                        <div class="col-md-3">
-
-
-
-                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-rejected-filter-dept">
-
-
-
-                                                <option value="">All Departments</option>
-
-
-
-                                                @forelse($instituteDepartments as $dept)
-
-
-
-                                                <option value="{{ $dept->academic_department_name }}">{{ $dept->academic_department_name }}</option>
-
-
-
-                                                @empty
-
-
-
-                                                @endforelse
-
-
-
-                                            </select>
-
-
-
-                                        </div>
-
-
-
-                                        <div class="col-md-3">
-
-
-
-                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-rejected-filter-course">
-
-
-
-                                                <option value="">All Courses</option>
-
-
-
-                                            </select>
-
-
-
-                                        </div>
-
-
-
-                                        <div class="col-md-3">
-
-
-
-                                            <select class="form-select shadow-none fze main-font" id="inst-rejected-filter-session">
-
-
-
-                                                <option value="">All Sessions</option>
-
-
-
-                                                @forelse($allSessions as $sess)
-
-
-
-                                                <option value="{{ $sess->session_name }}">{{ $sess->session_name }}</option>
-
-
-
-                                                @empty
-
-
-
-                                                @endforelse
-
-
-
-                                            </select>
-
-
-
-                                        </div>
-
-
-
-                                        <div class="col-md-3">
-
-
-
-                                            <select class="form-select shadow-none fze main-font text-capitalize" id="inst-rejected-filter-batch">
-
-
-
-                                                <option value="">All Batches</option>
-
-
-
-                                                <option value="January">January</option>
-
-
-
-                                                <option value="February">February</option>
-
-
-
-                                                <option value="March">March</option>
-
-
-
-                                                <option value="April">April</option>
-
-
-
-                                                <option value="May">May</option>
-
-
-
-                                                <option value="June">June</option>
-
-
-
-                                                <option value="July">July</option>
-
-
-
-                                                <option value="August">August</option>
-
-
-
-                                                <option value="September">September</option>
-
-
-
-                                                <option value="October">October</option>
-
-
-
-                                                <option value="November">November</option>
-
-
-
-                                                <option value="December">December</option>
-
-
-
-                                            </select>
-
-
-
-                                        </div>
-
-
-
-                                    </div>
 
 
 
@@ -3200,12 +2863,13 @@
                                             <th scope="col" class="text-capitalize fze main-font text-center">enrollment no</th>
                                             <th scope="col" class="text-capitalize fze main-font text-center">name</th>
                                             <th scope="col" class="text-capitalize fze main-font text-center">course</th>
+                                            <th scope="col" class="text-capitalize fze main-font text-center">year</th>
+                                            <th scope="col" class="text-capitalize fze main-font text-center">batch</th>
                                             <th scope="col" class="text-capitalize fze main-font text-center">semester marksheets</th>
                                         </tr>
                                     </thead>
                                     <tbody id="inst-new-result-tbody">
-                                        @forelse($instituteStudents as $student)
-                                        @if($student->status == 'approved')
+                                        @forelse($instituteResultStudents as $student)
                                         @php
                                             $semStatuses = $student->semesterStatuses;
                                         @endphp
@@ -3214,6 +2878,8 @@
                                             <td class="text-capitalize fze main-font text-center">{{ $student->applicant_enrollment_no }}</td>
                                             <td class="text-capitalize fze main-font text-center">{{ $student->applicant_first_name . ' ' . $student->applicant_last_name }}</td>
                                             <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course }}</td>
+                                            <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_year }}</td>
+                                            <td class="text-capitalize fze main-font text-center">{{ $student->applicant_course_month }}</td>
                                             <td class="text-capitalize fze main-font text-center">
                                                 @if($semStatuses->isNotEmpty())
                                                     <div class="d-flex justify-content-center gap-2 flex-wrap">
@@ -3248,10 +2914,9 @@
                                                 @endif
                                             </td>
                                         </tr>
-                                        @endif
                                         @empty
                                         <tr>
-                                            <td colspan="5" class="text-center text-muted fze py-4">No approved students found.</td>
+                                            <td colspan="7" class="text-center text-muted fze py-4">No approved students found.</td>
                                         </tr>
                                         @endforelse
                                     </tbody>
@@ -3594,6 +3259,8 @@
                                                 <th scope="col" class="text-capitalize fze main-font text-center">enrollment no</th>
                                                 <th scope="col" class="text-capitalize fze main-font text-center">name</th>
                                                 <th scope="col" class="text-capitalize fze main-font text-center">course</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">year</th>
+                                                <th scope="col" class="text-capitalize fze main-font text-center">batch</th>
                                                 <th scope="col" class="text-capitalize fze main-font text-center">semester marksheets</th>
                                             </tr>
                                         </thead>
@@ -3607,6 +3274,8 @@
                                                 <td class="text-capitalize fze main-font text-center">{{ $oldStu->enrollment_no }}</td>
                                                 <td class="text-capitalize fze main-font text-center">{{ $oldStu->old_name }}</td>
                                                 <td class="text-capitalize fze main-font text-center">{{ $oldStu->old_course }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $oldStu->year }}</td>
+                                                <td class="text-capitalize fze main-font text-center">{{ $oldStu->old_months }}</td>
                                                 <td class="text-capitalize fze main-font text-center">
                                                     @if($semStatuses->isNotEmpty())
                                                         <div class="d-flex justify-content-center gap-2 flex-wrap">
@@ -3634,7 +3303,7 @@
                                             </tr>
                                             @empty
                                             <tr>
-                                                <td colspan="5" class="text-center text-muted fze py-4">No approved old students found.</td>
+                                                <td colspan="7" class="text-center text-muted fze py-4">No approved old students found.</td>
                                             </tr>
                                             @endforelse
                                         </tbody>

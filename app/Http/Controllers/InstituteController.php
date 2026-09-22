@@ -250,6 +250,15 @@ class InstituteController extends Controller
             ->sortByDesc($latestActivity)
             ->values();
 
+        // New student result list: only approved students, so the results tab
+        // never renders rows for pending/rejected applications (which broke the
+        // serial numbering and the empty state). Sorted with the most recently
+        // active on top — same convention as the old-student and 22-26 results.
+        $instituteResultStudents = $instituteStudents
+            ->filter(fn ($s) => $s->status === 'approved')
+            ->sortByDesc($latestActivity)
+            ->values();
+
         $allSessions = \App\Models\AcademicSession::where('status', 'active')->orderBy('session_name')->get();
 
         // Departments set as "No Syllabus" — admission forms for syllabus departments
@@ -397,7 +406,7 @@ class InstituteController extends Controller
         $bankDetails = \App\Models\BankDetail::first();
 
         return view('institute.dashboard', compact(
-            'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'instituteMarksEntryStudents', 'oldstudents',
+            'instituteDocuments', 'allDepartments', 'instituteDepartments', 'instituteStudents', 'instituteMarksEntryStudents', 'instituteResultStudents', 'oldstudents',
             'newoldStudents', 'oldMarksEntryStudents', 'oldResultStudents', 'allSessions', 'noSyllabusDepartments',
             'oldInstituteDepartments',
             'oldDepartments', 'oldSessions', 'oldDepartments226', 'oldSessions226', 'student226Students',
@@ -1111,6 +1120,8 @@ class InstituteController extends Controller
                 'enrollment_no'    => $s->enrollment_no,
                 'old_name'         => $s->old_name,
                 'old_course'       => $s->old_course,
+                'year'             => $s->year,
+                'batch'            => $s->old_months,
                 'semester_statuses' => $s->semesterStatuses->map(fn ($sem) => [
                     'syllabus_year'  => $sem->syllabus_year,
                     'marksheet_status' => $sem->marksheet_status,
@@ -1136,6 +1147,8 @@ class InstituteController extends Controller
                 'enrollment_no'    => $s->enrollment_no,
                 'old_name'         => $s->old_name,
                 'old_course'       => $s->old_course,
+                'year'             => $s->year,
+                'batch'            => $s->old_months,
                 'semester_statuses' => $s->semesterStatuses226->map(fn ($sem) => [
                     'syllabus_year'  => $sem->syllabus_year,
                     'marksheet_status' => $sem->marksheet_status,
@@ -1210,6 +1223,8 @@ class InstituteController extends Controller
                 'applicant_enrollment_no'  => $s->applicant_enrollment_no,
                 'name'                     => trim(($s->applicant_first_name ?? '') . ' ' . ($s->applicant_last_name ?? '')),
                 'applicant_course'         => $s->applicant_course,
+                'applicant_course_year'    => $s->applicant_course_year,
+                'applicant_course_month'   => $s->applicant_course_month,
                 'semester_statuses'        => $s->semesterStatuses->map(fn ($sem) => [
                     'syllabus_year'   => $sem->syllabus_year,
                     'marksheet_status' => $sem->marksheet_status,

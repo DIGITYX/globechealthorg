@@ -41,16 +41,33 @@
                             <th class="fze text-capitalize" style="color:#7a0202;">Course Name</th>
                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Duration</th>
                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Term</th>
+                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                         </tr>
                     </thead>
                     <tbody id="old-subjects-tbody">
-                        <tr><td colspan="7" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>
+                        <tr><td colspan="8" class="text-center fze text-muted py-4"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>
                     </tbody>
                 </table>
             </div>
             <div id="old-subjects-pagination" class="d-flex justify-content-center mt-3"></div>
             <div id="old-subjects-empty" class="text-center text-muted fze py-4" style="display:none;">
                 <i class="bi bi-info-circle me-2"></i>No subjects found.
+            </div>
+        </div>
+    </div>
+</div>
+
+{{-- View Subject (topic) Modal --}}
+<div class="modal fade" id="old-subject-topic-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow-sm">
+            <div class="modal-header" style="background-color:#7a0202;">
+                <h5 class="modal-title fze fw-semibold text-white"><i class="bi bi-journal-text me-2"></i>Subject Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="old-subject-topic-body"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>

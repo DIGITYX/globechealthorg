@@ -8923,7 +8923,9 @@ class AdminController extends Controller
                 'institutestudentpersonaldetails.applicant_last_name',
                 'institutestudentpersonaldetails.institute_name',
                 'institutestudentpersonaldetails.applicant_course',
-                'institutestudentpersonaldetails.applicant_course_session'
+                'institutestudentpersonaldetails.applicant_course_session',
+                'institutestudentpersonaldetails.applicant_course_year',
+                'institutestudentpersonaldetails.applicant_course_month'
             );
 
         if ($request->filled('institute')) {
@@ -9738,7 +9740,9 @@ class AdminController extends Controller
                 \DB::raw('COALESCE(oldstudents_fromnew_institute.old_centre, oldstudents_fromnew.old_centre) as old_centre'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute.old_centre, oldstudents_fromnew.old_centre) as institute_name'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute.old_course, oldstudents_fromnew.old_course) as old_course'),
-                \DB::raw('COALESCE(oldstudents_fromnew_institute.old_session, oldstudents_fromnew.old_session) as course_session')
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.old_session, oldstudents_fromnew.old_session) as course_session'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.year, oldstudents_fromnew.year) as student_year'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute.old_months, oldstudents_fromnew.old_months) as old_months')
             );
 
         // Exclude orphan semesters whose student no longer exists in either table
@@ -9801,6 +9805,8 @@ class AdminController extends Controller
                 'old_name'      => $first->old_name,
                 'old_centre'    => $first->old_centre,
                 'old_course'    => $first->old_course,
+                'year'          => $first->student_year,
+                'batch'         => $first->old_months,
                 'has_duplicate' => $group->contains(fn ($s) => in_array((int) $s->semester_id, $dupSemesters, true)),
                 'semesters'     => $group->map(function ($s) use ($dupSemesters) {
                     return [
@@ -10671,7 +10677,9 @@ class AdminController extends Controller
                 \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_centre, oldstudents_fromnew_22_26.old_centre) as old_centre'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_centre, oldstudents_fromnew_22_26.old_centre) as institute_name'),
                 \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_course, oldstudents_fromnew_22_26.old_course) as old_course'),
-                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_session, oldstudents_fromnew_22_26.old_session) as course_session')
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_session, oldstudents_fromnew_22_26.old_session) as course_session'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.year, oldstudents_fromnew_22_26.year) as student_year'),
+                \DB::raw('COALESCE(oldstudents_fromnew_institute_22_26.old_months, oldstudents_fromnew_22_26.old_months) as old_months')
             );
 
         $query->where(function ($q) {
@@ -10722,6 +10730,8 @@ class AdminController extends Controller
                 'old_name'      => $first->old_name,
                 'old_centre'    => $first->old_centre,
                 'old_course'    => $first->old_course,
+                'year'          => $first->student_year,
+                'batch'         => $first->old_months,
                 // Latest semester first (4th → 3rd → 2nd → 1st), regardless of
                 // approval order — imported rows share one approval timestamp,
                 // which used to leave the badges in ascending insertion order.
@@ -11450,6 +11460,8 @@ class AdminController extends Controller
                         'last_name'        => $std->applicant_last_name,
                         'institute_name'   => $std->institute_name,
                         'course'           => $std->applicant_course,
+                        'year'             => $std->applicant_course_year,
+                        'batch'            => $std->applicant_course_month,
                         'total_semesters'  => $total,
                         'approved_count'   => $approved,
                         'certificate_issued' => $certIssued,
@@ -11551,6 +11563,8 @@ class AdminController extends Controller
                     'student_name'    => $std->old_name,
                     'institute_name'  => $std->old_centre,
                     'course'          => $std->old_course,
+                    'year'            => $std->year,
+                    'batch'           => $std->old_months,
                     'total_semesters' => $total,
                     'approved_count'  => $approved,
                     'student_id'      => $std->id,
@@ -11668,6 +11682,8 @@ class AdminController extends Controller
                     'student_name'    => $std->old_name,
                     'institute_name'  => $std->old_centre,
                     'course'          => $std->old_course,
+                    'year'            => $std->year,
+                    'batch'           => $std->old_months,
                     'total_semesters' => $total,
                     'approved_count'  => $approved,
                     'student_id'      => $std->id,

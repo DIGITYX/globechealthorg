@@ -4857,6 +4857,34 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             if (instMarksRefreshPending) instRefreshMarksEntryTables();
         });
 
+        // Shared table pager (10 rows per page) — renders Prev/Next controls
+        // after a table and re-invokes the loader for the requested page.
+        function renderTablePager(tbodySel, pg, onPage) {
+            var $table = $(tbodySel).closest('.table-responsive');
+            var $pager = $table.next('.fz-table-pager');
+            if (!$pager.length) {
+                $pager = $('<div class="fz-table-pager d-flex justify-content-between align-items-center fze mt-2"></div>');
+                $table.after($pager);
+            }
+            if (!pg || !pg.total) { $pager.html(''); return; }
+            if (pg.last_page <= 1) {
+                $pager.html('<span class="text-muted fze">Total: ' + pg.total + '</span>');
+                return;
+            }
+            var from = (pg.current_page - 1) * pg.per_page + 1;
+            var to = Math.min(pg.current_page * pg.per_page, pg.total);
+            $pager.html(
+                '<span class="text-muted fze">Showing ' + from + '\u2013' + to + ' of ' + pg.total + '</span>' +
+                '<div class="d-flex align-items-center">' +
+                '<button class="btn btn-sm btn-outline-secondary fze me-1 fz-pg-prev" ' + (pg.current_page <= 1 ? 'disabled' : '') + '><i class="bi bi-chevron-left me-1"></i>Prev</button>' +
+                '<span class="fze mx-2">Page ' + pg.current_page + ' of ' + pg.last_page + '</span>' +
+                '<button class="btn btn-sm btn-outline-secondary fze fz-pg-next" ' + (pg.current_page >= pg.last_page ? 'disabled' : '') + '>Next<i class="bi bi-chevron-right ms-1"></i></button>' +
+                '</div>'
+            );
+            $pager.find('.fz-pg-prev').off('click').on('click', function () { if (pg.current_page > 1) onPage(pg.current_page - 1); });
+            $pager.find('.fz-pg-next').off('click').on('click', function () { if (pg.current_page < pg.last_page) onPage(pg.current_page + 1); });
+        }
+
         // ═══════════════════════════════════════════════════════════
         // OLD STUDENT TRANSCRIPT (institute) — request / pending / approved
         // ═══════════════════════════════════════════════════════════
@@ -4866,15 +4894,19 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             $(selector).html('<div class="alert alert-' + type + ' alert-dismissible fade show fze py-2 mb-0"><strong>' + text + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
         }
 
-        function instOldTRenderTab(tab) {
+        function instOldTRenderTab(tab, page) {
+            page = page || 1;
             instOldTActiveTab = tab;
             var tbodyMap = { request: '#inst-old-t-request-tbody', pending: '#inst-old-t-pending-tbody', approved: '#inst-old-t-approved-tbody' };
             var emptyMap = { request: '#inst-old-t-request-empty', pending: '#inst-old-t-pending-empty', approved: '#inst-old-t-approved-empty' };
             var $tbody = $(tbodyMap[tab]);
             $tbody.html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
             $(emptyMap[tab]).hide();
-            $.get('{{ route("institute-old-transcripts") }}', { tab: tab, _t: Date.now() }, function (res) {
+            $.get('{{ route("institute-old-transcripts") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
                 var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbodyMap[tab], pg, function (p) { instOldTRenderTab(tab, p); });
                 if (!rows.length) {
                     $tbody.html('');
                     $(emptyMap[tab]).show();
@@ -4882,6 +4914,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 }
                 var html = '';
                 rows.forEach(function (t, i) {
+                    var sr = srBase + i + 1;
                     if (tab === 'request') {
                         var statusHtml, actionHtml = '—';
                         if (t.status === 'rejected') {
@@ -4892,7 +4925,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             statusHtml = '<span class="badge bg-warning text-dark fze">Waiting for admin approval</span>';
                         }
                         html += '<tr>' +
-                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
                             '<td class="fze">' + t.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
@@ -4909,7 +4942,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             pAction = '<button class="btn btn-sm btn-success fze inst-old-t-hours" data-id="' + t.id + '"><i class="bi bi-clock-history me-1"></i>Enter Hours</button>';
                         }
                         html += '<tr>' +
-                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
                             '<td class="fze">' + t.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
@@ -4919,7 +4952,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="text-center">' + pAction + '</td></tr>';
                     } else {
                         html += '<tr>' +
-                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
                             '<td class="fze">' + t.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
@@ -5004,6 +5037,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         '<th class="fze text-center">Max Marks (T/P)</th>' +
                         '<th class="fze text-center">Obtained (T/P)</th>' +
                         '<th class="fze text-center">Grade</th>' +
+                        '<th class="fze text-center">Course Hours (T/P)</th>' +
                         '<th class="fze text-center">Theory Hours</th>' +
                         '<th class="fze text-center">Practical Hours</th>' +
                         '</tr></thead><tbody>';
@@ -5014,20 +5048,32 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                         var obtP = r.practical_marks != null ? r.practical_marks : 0;
                         var thVal = r.theory_hours != null ? r.theory_hours : '';
                         var phVal = r.practical_hours != null ? r.practical_hours : '';
+                        var cth = r.course_theory_hours != null ? parseInt(r.course_theory_hours, 10) : null;
+                        var cph = r.course_practical_hours != null ? parseInt(r.course_practical_hours, 10) : null;
+                        var chTxt = (cth != null ? cth : '-') + ' / ' + (cph != null ? cph : '-');
+                        var thAttrs = 'type="number" min="0" class="form-control form-control-sm fze text-center inst-old-t-th" data-sid="' + r.subject_id + '" value="' + thVal + '"';
+                        var phAttrs = 'type="number" min="0" class="form-control form-control-sm fze text-center inst-old-t-ph" data-sid="' + r.subject_id + '" value="' + phVal + '"';
+                        if (cth != null) thAttrs += ' max="' + cth + '"';
+                        if (cph != null) phAttrs += ' max="' + cph + '"';
+                        if (!data.editable) { thAttrs += ' disabled'; phAttrs += ' disabled'; }
                         body += '<tr>' +
                             '<td class="fze">' + (r.subject_code || '-') + '</td>' +
                             '<td class="fze">' + r.subject_name + '</td>' +
                             '<td class="fze text-center">' + maxT + ' / ' + maxP + '</td>' +
                             '<td class="fze text-center">' + obtT + ' / ' + obtP + '</td>' +
                             '<td class="fze text-center">' + (r.grade || '-') + '</td>' +
-                            '<td class="text-center"><input type="number" min="0" class="form-control form-control-sm fze text-center inst-old-t-th" data-sid="' + r.subject_id + '" value="' + thVal + '" ' + (data.editable ? '' : 'disabled') + '></td>' +
-                            '<td class="text-center"><input type="number" min="0" class="form-control form-control-sm fze text-center inst-old-t-ph" data-sid="' + r.subject_id + '" value="' + phVal + '" ' + (data.editable ? '' : 'disabled') + '></td>' +
+                            '<td class="fze text-center fw-bold">' + chTxt + '</td>' +
+                            '<td class="text-center"><input ' + thAttrs + '></td>' +
+                            '<td class="text-center"><input ' + phAttrs + '></td>' +
                             '</tr>';
                     });
                     body += '</tbody></table></div>';
                 });
                 if (!data.years.length) body = '<p class="text-muted fze">No approved-year subjects found for this student.</p>';
                 $('#inst-old-t-hours-body').html(body);
+                if (data.editable) {
+                    $('#inst-old-t-hours-info').append(' <span class="badge bg-secondary fze">Course hours are shown from the syllabus — entered hours cannot exceed them.</span>');
+                }
                 if (!data.editable) {
                     $('#inst-old-t-save-hours-btn').prop('disabled', true);
                     $('#inst-old-t-send-btn').prop('disabled', true);
@@ -5036,11 +5082,59 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     $('#inst-old-t-save-hours-btn').prop('disabled', false);
                     $('#inst-old-t-send-btn').prop('disabled', false);
                 }
+                // Empty fields start as invalid — send stays disabled until all filled.
+                instOldTRefreshHoursState();
             }).fail(function (xhr) {
                 var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to load subjects.';
                 $('#inst-old-t-hours-body').html('<div class="alert alert-danger fze py-2">' + msg + '</div>');
             });
         }
+
+        // Frontend validation for the hours modal: returns the first error
+        // message ('' when every subject is filled and within course hours).
+        function instOldTHoursError() {
+            var err = '';
+            var hasEmpty = false;
+            $('#inst-old-t-hours-body tr').each(function () {
+                var $tr = $(this);
+                var $th = $tr.find('.inst-old-t-th');
+                var $ph = $tr.find('.inst-old-t-ph');
+                if (!$th.length || $th.prop('disabled')) return;
+                var name = $tr.find('td').eq(1).text().trim();
+                var thVal = $th.val();
+                var phVal = $ph.val();
+                if (thVal === '' || phVal === '') hasEmpty = true;
+                var thMax = parseFloat($th.attr('max'));
+                var phMax = parseFloat($ph.attr('max'));
+                if (!err && thVal !== '' && !isNaN(thMax) && parseFloat(thVal) > thMax) {
+                    err = 'Theory hours for ' + name + ' cannot exceed the course hours (' + thMax + ').';
+                }
+                if (!err && phVal !== '' && !isNaN(phMax) && parseFloat(phVal) > phMax) {
+                    err = 'Practical hours for ' + name + ' cannot exceed the course hours (' + phMax + ').';
+                }
+            });
+            if (!err && hasEmpty) err = 'Please fill theory and practical hours for every subject.';
+            return err;
+        }
+
+        // Red-highlight exceeding inputs + keep the send button disabled while
+        // any validation error exists (re-enables as soon as inputs are fixed).
+        function instOldTRefreshHoursState() {
+            var $first = $('#inst-old-t-hours-body .inst-old-t-th').first();
+            var editable = $first.length && !$first.prop('disabled');
+            $('#inst-old-t-hours-body .inst-old-t-th, #inst-old-t-hours-body .inst-old-t-ph').each(function () {
+                var max = parseFloat($(this).attr('max'));
+                var over = !isNaN(max) && $(this).val() !== '' && parseFloat($(this).val()) > max;
+                $(this).toggleClass('is-invalid', over);
+            });
+            if (editable) {
+                $('#inst-old-t-send-btn').prop('disabled', instOldTHoursError() !== '');
+            }
+        }
+
+        $(document).on('input', '.inst-old-t-th, .inst-old-t-ph', function () {
+            instOldTRefreshHoursState();
+        });
 
         $(document).on('click', '.inst-old-t-hours', function () {
             instOldTLoadHoursModal($(this).data('id'));
@@ -5066,6 +5160,16 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             var invalid = payload.subjects.some(function (s) { return s.theory_hours === '' || s.practical_hours === ''; });
             if (invalid) {
                 instOldTMsg('.result-inst-old-t-hours', 'danger', 'Please fill theory and practical hours for every subject.');
+                instOldTRefreshHoursState(); // keep the send button disabled until fixed
+                if (cbErr) cbErr();
+                return;
+            }
+            // Client-side course-hour ceiling check.
+            var overMsg = instOldTHoursError();
+            if (overMsg) {
+                instOldTMsg('.result-inst-old-t-hours', 'danger', overMsg);
+                instOldTRefreshHoursState();
+                if (cbErr) cbErr();
                 return;
             }
             $.post('{{ route("institute-old-transcript-hours") }}', $.extend({ _token: '{{ csrf_token() }}' }, payload), function (res) {
@@ -5098,7 +5202,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                     instOldTMsg('.result-inst-old-t-hours', 'danger', msg);
                 });
             }, function () {
-                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Save &amp; Send for Approval');
+                // Restore the label; stay disabled while a validation error exists.
+                btn.html('<i class="bi bi-send me-1"></i>Save &amp; Send for Approval');
+                btn.prop('disabled', instOldTHoursError() !== '');
             });
         });
 
@@ -5219,13 +5325,17 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             });
         });
 
-        function loadInstOldDuplicates(tab) {
+        function loadInstOldDuplicates(tab, page) {
+            page = page || 1;
             var tbody = tab === 'approved' ? '#inst-old-d-app-tbody' : '#inst-old-d-req-tbody';
             var empty = tab === 'approved' ? '#inst-old-d-app-empty' : '#inst-old-d-req-empty';
             $(tbody).html('<tr><td colspan="8" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
             $(empty).hide();
-            $.get('{{ route("institute-old-duplicates") }}', { tab: tab, _t: Date.now() }, function (res) {
+            $.get('{{ route("institute-old-duplicates") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
                 var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbody, pg, function (p) { loadInstOldDuplicates(tab, p); });
                 if (!rows.length) {
                     $(tbody).html('');
                     $(empty).show();
@@ -5233,28 +5343,26 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 }
                 var html = '';
                 rows.forEach(function (a, i) {
+                    var sr = srBase + i + 1;
                     var badges = (a.documents || []).map(function (d) {
                         return '<span class="badge bg-secondary fze me-1">' + d.label + '</span>';
                     }).join('');
                     if (tab === 'approved') {
-                        var btnViews = (a.documents || []).map(function (d) {
-                            return '<a href="{{ url("institute/old-duplicate/view") }}/' + d.id + '" target="_blank" class="btn btn-sm btn-info fze me-1 mb-1"><i class="bi bi-eye me-1"></i>' + d.doc_type.charAt(0).toUpperCase() + d.doc_type.slice(1) + '</a>';
-                        }).join('');
                         html += '<tr>' +
-                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
                             '<td class="fze">' + a.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
                             '<td class="fze">' + badges + '</td>' +
                             '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].duplicate_no ? a.documents[0].duplicate_no : '-') + '</td>' +
                             '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].date_of_issue ? a.documents[0].date_of_issue : '-') + '</td>' +
-                            '<td class="text-center">' + btnViews + '</td></tr>';
+                            '<td class="text-center"><span class="badge bg-success fze"><i class="bi bi-check-circle me-1"></i>Approved</span></td></tr>';
                     } else {
                         var statusBadge = a.status === 'rejected'
                             ? '<span class="badge bg-danger fze" title="' + (a.rejection_reason || '') + '">Rejected</span>'
                             : '<span class="badge bg-warning text-dark fze">Waiting for admin</span>';
                         html += '<tr>' +
-                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
                             '<td class="fze">' + a.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +

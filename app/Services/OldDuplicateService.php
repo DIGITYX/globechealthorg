@@ -156,20 +156,42 @@ class OldDuplicateService
     }
 
     /**
-     * Unique duplicate number for a document copy, e.g.
-     * RAHSC/TRD/2026/12345 (TRD transcript, MD marksheet, CD certificate).
+     * Unique duplicate number for a document copy.
+     *
+     *  - Transcript:  RAHSC/TRD/{year}/5 digits
+     *  - Marksheet:   DM/{issue year}/6 random digits
+     *  - Certificate: CD/{issue year}/6 random digits
+     *
+     * Uniqueness follows the same project-wide rule as
+     * UniqueDocumentNumberService: the random numeric core is checked against
+     * EVERY serial stored across all sections (serialTaken), and the full
+     * number is checked against previously issued duplicate numbers.
      */
-    public function generateDuplicateNo(string $docType): string
+    public function generateDuplicateNo(string $docType, ?int $issueYear = null): string
     {
+        $year = $issueYear ?: (int) now()->format('Y');
+
+        if ($docType === OldDuplicateDocument::TYPE_TRANSCRIPT) {
+            do {
+                $no = 'RAHSC/' . self::PREFIX_TRANSCRIPT . '/' . $year . '/' . rand(10000, 99999);
+            } while (OldDuplicateDocument::where('duplicate_no', $no)->exists());
+
+            return $no;
+        }
+
         $prefix = match ($docType) {
-            OldDuplicateDocument::TYPE_TRANSCRIPT => self::PREFIX_TRANSCRIPT,
-            OldDuplicateDocument::TYPE_MARKSHEET => self::PREFIX_MARKSHEET,
-            OldDuplicateDocument::TYPE_CERTIFICATE => self::PREFIX_CERTIFICATE,
+            OldDuplicateDocument::TYPE_MARKSHEET => 'DM',
+            OldDuplicateDocument::TYPE_CERTIFICATE => 'CD',
             default => 'DUP',
         };
+
         do {
-            $no = 'RAHSC/' . $prefix . '/' . now()->format('Y') . '/' . rand(10000, 99999);
-        } while (OldDuplicateDocument::where('duplicate_no', $no)->exists());
+            $digits = (string) rand(100000, 999999);
+            $no = $prefix . '/' . $year . '/' . $digits;
+        } while (
+            OldDuplicateDocument::where('duplicate_no', $no)->exists()
+            || \App\Services\UniqueDocumentNumberService::serialTaken($digits)
+        );
 
         return $no;
     }
@@ -202,7 +224,9 @@ class OldDuplicateService
         $institute = $instituteName !== ''
             ? AddInstitute::where('institute_name', $instituteName)->first()
             : null;
-        $centreCode = $institute?->institute_code ?: '';
+        // Same as the ORIGINAL marksheet: the institute's original legacy
+        // centre code (e.g. RAHSC/KL/101) — never its current/renewed code.
+        $centreCode = \App\Services\OldStudentDocumentService::centreCodeFor($instituteName);
 
         $subjectCodes = [];
         if ($studentRow && $studentRow->old_course) {
@@ -351,6 +375,22 @@ class OldDuplicateService
         $dupIssueDate = $dupDoc->date_of_issue
             ? $dupDoc->date_of_issue->format('Y-m-d')
             : '';
+
+        // The duplicate carries its own barcode too (same treatment as the
+        // original certificate — Picqer inline PNG of the duplicate number).
+        $barcodeValue = $dupNo;
+        $barcodeImg = null;
+        try {
+            $barcodeImg = base64_encode((new \Picqer\Barcode\BarcodeGeneratorPNG())->getBarcode(
+                $dupNo,
+                \Picqer\Barcode\BarcodeGeneratorPNG::TYPE_CODE_128,
+                2,
+                45
+            ));
+        } catch (\Throwable $e) {
+            $barcodeImg = null;
+        }
+
         $studentData = (object) [
             'student_name' => $student->old_name ?? '',
             'serial_no' => $dupNo,
@@ -360,12 +400,16 @@ class OldDuplicateService
             'duration' => $duration,
             'grade' => $grade,
             'center_name' => $institute?->institute_name ?? '',
-            'center_code' => $institute?->institute_code ?? '',
+            // Same as the ORIGINAL certificate: the institute's original legacy
+            // centre code (e.g. RAHSC/KL/101) — never its current/renewed code.
+            'center_code' => \App\Services\OldStudentDocumentService::centreCodeFor(
+                $institute?->institute_name ?? ($student->old_centre ?? '')
+            ),
             'exam_month' => $examMonth ?? '',
             'date_of_issue' => $dupIssueDate,
             'dob' => $student->old_dob ?? '',
         ];
 
-        return compact('studentData', 'sign', 'dupDoc');
+        return compact('studentData', 'sign', 'dupDoc', 'barcodeValue', 'barcodeImg');
     }
 }

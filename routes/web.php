@@ -369,8 +369,8 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/old-transcripts", "FetchAdminTranscripts")->name("admin-old-transcripts");
         Route::post("admin/old-transcript/approve-request", "ApproveTranscriptRequest")->name("admin-old-transcript-approve-request");
         Route::post("admin/old-transcript/reject", "RejectTranscriptRequest")->name("admin-old-transcript-reject");
-        Route::post("admin/old-transcript/final-approve", "ApproveTranscriptFinal")->name("admin-old-transcript-final-approve");
-        Route::get("admin/old-transcript/view/{transcriptId}", "ViewOldStudentTranscript")->name("admin-old-transcript-view");
+        Route::post("admin/old-transcript/final-approve", "ApproveTranscriptFinal")->name("admin-old-transcript-final-approve");            Route::get("admin/old-transcript/view/{transcriptId}", "ViewOldStudentTranscript")->name("admin-old-transcript-view");
+            Route::get("admin/old-transcript/hours/{transcriptId}", "FetchTranscriptHours")->name("admin-old-transcript-hours");
         Route::get("admin/old-duplicates", "FetchOldDuplicateApplications")->name("admin-old-duplicates");
         Route::post("admin/old-duplicate/approve", "ApproveOldDuplicateApplication")->name("admin-old-duplicate-approve");
         Route::post("admin/old-duplicate/reject", "RejectOldDuplicateApplication")->name("admin-old-duplicate-reject");

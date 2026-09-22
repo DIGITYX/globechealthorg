@@ -17650,12 +17650,41 @@ function dsFormatDisplay(dateStr) {
             });
         });
 
+        // Shared table pager (10 rows per page) — renders Prev/Next controls
+        // after a table and re-invokes the loader for the requested page.
+        function renderTablePager(tbodySel, pg, onPage) {
+            var $table = $(tbodySel).closest('.table-responsive');
+            var $pager = $table.next('.fz-table-pager');
+            if (!$pager.length) {
+                $pager = $('<div class="fz-table-pager d-flex justify-content-between align-items-center fze mt-2"></div>');
+                $table.after($pager);
+            }
+            if (!pg || !pg.total) { $pager.html(''); return; }
+            if (pg.last_page <= 1) {
+                $pager.html('<span class="text-muted fze">Total: ' + pg.total + '</span>');
+                return;
+            }
+            var from = (pg.current_page - 1) * pg.per_page + 1;
+            var to = Math.min(pg.current_page * pg.per_page, pg.total);
+            $pager.html(
+                '<span class="text-muted fze">Showing ' + from + '\u2013' + to + ' of ' + pg.total + '</span>' +
+                '<div class="d-flex align-items-center">' +
+                '<button class="btn btn-sm btn-outline-secondary fze me-1 fz-pg-prev" ' + (pg.current_page <= 1 ? 'disabled' : '') + '><i class="bi bi-chevron-left me-1"></i>Prev</button>' +
+                '<span class="fze mx-2">Page ' + pg.current_page + ' of ' + pg.last_page + '</span>' +
+                '<button class="btn btn-sm btn-outline-secondary fze fz-pg-next" ' + (pg.current_page >= pg.last_page ? 'disabled' : '') + '>Next<i class="bi bi-chevron-right ms-1"></i></button>' +
+                '</div>'
+            );
+            $pager.find('.fz-pg-prev').off('click').on('click', function () { if (pg.current_page > 1) onPage(pg.current_page - 1); });
+            $pager.find('.fz-pg-next').off('click').on('click', function () { if (pg.current_page < pg.last_page) onPage(pg.current_page + 1); });
+        }
+
         // ═══════════════════════════════════════════════════════════
         // OLD STUDENT TRANSCRIPT — request / pending / approved
         // ═══════════════════════════════════════════════════════════
         var oldTActiveTab = 'request';
 
-        function loadAdminOldTranscripts(tab) {
+        function loadAdminOldTranscripts(tab, page) {
+            page = page || 1;
             oldTActiveTab = tab;
             var institute = $('#old-transcript-institute-filter').val() || '';
             var tbodyMap = { request: '#old-transcript-request-tbody', pending: '#old-transcript-pending-tbody', approved: '#old-transcript-approved-tbody' };
@@ -17664,8 +17693,11 @@ function dsFormatDisplay(dateStr) {
             $tbody.html('<tr><td colspan="12" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
             $(emptyMap[tab]).hide();
 
-            $.get('{{ route("admin-old-transcripts") }}', { tab: tab, institute: institute, _t: Date.now() }, function (res) {
+            $.get('{{ route("admin-old-transcripts") }}', { tab: tab, institute: institute, page: page, _t: Date.now() }, function (res) {
                 var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbodyMap[tab], pg, function (p) { loadAdminOldTranscripts(tab, p); });
                 if (!rows.length) {
                     $tbody.html('');
                     $(emptyMap[tab]).show();
@@ -17673,6 +17705,7 @@ function dsFormatDisplay(dateStr) {
                 }
                 var html = '';
                 rows.forEach(function (t, i) {
+                    var sr = srBase + i + 1;
                     if (tab === 'request') {
                         var eligHtml = '<span class="badge bg-secondary fze">Student not found</span>';
                         var canApprove = false;
@@ -17691,7 +17724,7 @@ function dsFormatDisplay(dateStr) {
                         var feeTxt = t.fee_configured ? Number(t.fee).toFixed(2) : '<span class="text-danger fze">Not set</span>';
                         var approveTitle = (!t.eligible || !t.fee_configured || t.has_approved_transcript) ? 'Cannot approve — check eligibility/fee above.' : 'Approve request, check eligibility and debit wallet';
                         html += '<tr>' +
-                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
                             '<td class="fze">' + t.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.institute_name || '-') + '</td>' +
@@ -17712,8 +17745,9 @@ function dsFormatDisplay(dateStr) {
                             ? '<button class="btn btn-sm btn-success fze me-1 oldt-final-approve" data-id="' + t.id + '" title="Final approval — enters date of issue and generates transcript number"><i class="bi bi-check-circle me-1"></i>Approve</button>'
                             : '<button class="btn btn-sm btn-success fze me-1" disabled title="Institute must fill subject hours first"><i class="bi bi-check-circle me-1"></i>Approve</button>';
                         var sendBack = isSubmitted ? '<button class="btn btn-sm btn-warning fze oldt-reject" data-id="' + t.id + '"><i class="bi bi-arrow-counterclockwise me-1"></i>Send Back</button>' : '';
+                        var viewHours = '<button class="btn btn-sm btn-info fze me-1 oldt-view-hours" data-id="' + t.id + '"><i class="bi bi-eye me-1"></i>View</button>';
                         html += '<tr>' +
-                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
                             '<td class="fze">' + t.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.institute_name || '-') + '</td>' +
@@ -17722,10 +17756,10 @@ function dsFormatDisplay(dateStr) {
                             '<td class="fze text-center">' + (t.hours_filled !== undefined ? t.hours_filled + '/' + t.hours_total : '-') + '</td>' +
                             '<td class="fze text-center">' + (t.hours_submitted_at || '-') + '</td>' +
                             '<td class="fze text-center">' + (t.amount !== null && t.amount !== undefined ? Number(t.amount).toFixed(2) : '-') + '</td>' +
-                            '<td class="text-center">' + approveBtn + sendBack + '</td></tr>';
+                            '<td class="text-center">' + viewHours + approveBtn + sendBack + '</td></tr>';
                     } else {
                         html += '<tr>' +
-                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
                             '<td class="fze">' + t.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.institute_name || '-') + '</td>' +
@@ -17803,6 +17837,61 @@ function dsFormatDisplay(dateStr) {
         });
 
         // Final approval modal (date of issue input)
+        // View the hours the institute entered (read-only)
+        $(document).on('click', '.oldt-view-hours', function () {
+            var id = $(this).data('id');
+            $('.old-t-hours-view-info').html('');
+            $('#old-t-hours-view-body').html('<p class="text-center text-muted fze py-3"><i class="bi bi-hourglass-split me-2"></i>Loading hours...</p>');
+            new bootstrap.Modal(document.getElementById('oldTHoursViewModal')).show();
+
+            $.get('{{ url("admin/old-transcript/hours") }}/' + id, { _t: Date.now() }, function (res) {
+                var d = res.data;
+                var statusBadge = d.status === 'submitted'
+                    ? '<span class="badge bg-primary fze">Sent for approval</span>'
+                    : '<span class="badge bg-warning text-dark fze">Waiting for institute hours</span>';
+                $('.old-t-hours-view-info').html('<strong>' + d.student_name + '</strong> — ' + d.enrollment_no + ' &nbsp;|&nbsp; ' + d.course +
+                    ' &nbsp;|&nbsp; ' + (d.institute_name || '') + ' &nbsp;' + statusBadge +
+                    (d.hours_submitted_at ? ' &nbsp;<span class="text-muted fze">Hours sent on: ' + d.hours_submitted_at + '</span>' : ''));
+                var body = '';
+                d.years.forEach(function (yr) {
+                    body += '<h6 class="main-font fw-bold fze mt-3" style="background-color:#f9f0c9; padding:5px;">' + yr.year + '</h6>';
+                    body += '<div class="table-responsive"><table class="table table-bordered table-sm mb-2">' +
+                        '<thead><tr>' +
+                        '<th class="fze">Subject Code</th>' +
+                        '<th class="fze">Subject</th>' +
+                        '<th class="fze text-center">Max Marks (T/P)</th>' +
+                        '<th class="fze text-center">Obtained (T/P)</th>' +
+                        '<th class="fze text-center">Grade</th>' +
+                        '<th class="fze text-center">Course Hours (T/P)</th>' +
+                        '<th class="fze text-center">Theory Hours</th>' +
+                        '<th class="fze text-center">Practical Hours</th>' +
+                        '</tr></thead><tbody>';
+                    yr.rows.forEach(function (r) {
+                        var maxT = r.theory_max_marks != null ? r.theory_max_marks : 0;
+                        var maxP = r.practical_max_marks != null ? r.practical_max_marks : 0;
+                        var obtT = r.theory_marks != null ? r.theory_marks : 0;
+                        var obtP = r.practical_marks != null ? r.practical_marks : 0;
+                        body += '<tr>' +
+                            '<td class="fze">' + (r.subject_code || '-') + '</td>' +
+                            '<td class="fze">' + r.subject_name + '</td>' +
+                            '<td class="fze text-center">' + maxT + ' / ' + maxP + '</td>' +
+                            '<td class="fze text-center">' + obtT + ' / ' + obtP + '</td>' +
+                            '<td class="fze text-center">' + (r.grade || '-') + '</td>' +
+                            '<td class="fze text-center fw-bold">' + (r.course_theory_hours != null ? r.course_theory_hours : '-') + ' / ' + (r.course_practical_hours != null ? r.course_practical_hours : '-') + '</td>' +
+                            '<td class="fze text-center">' + (r.theory_hours != null ? r.theory_hours : '-') + '</td>' +
+                            '<td class="fze text-center">' + (r.practical_hours != null ? r.practical_hours : '-') + '</td>' +
+                            '</tr>';
+                    });
+                    body += '</tbody></table></div>';
+                });
+                if (!d.years.length) body = '<p class="text-muted fze">No subjects found for this transcript.</p>';
+                $('#old-t-hours-view-body').html(body);
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to load hours.';
+                $('#old-t-hours-view-body').html('<div class="alert alert-danger fze py-2">' + msg + '</div>');
+            });
+        });
+
         $(document).on('click', '.oldt-final-approve', function () {
             $('#oldt-final-id').val($(this).data('id'));
             $('.result-oldt-final').html('');
@@ -17846,15 +17935,19 @@ function dsFormatDisplay(dateStr) {
             return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
         }
 
-        function loadAdminOldDuplicates(tab) {
+        function loadAdminOldDuplicates(tab, page) {
+            page = page || 1;
             oldDupActiveTab = tab;
             var institute = $('#old-duplicate-institute-filter').val() || '';
             var tbody = tab === 'pending' ? '#old-dup-pending-tbody' : '#old-dup-approved-tbody';
             var empty = tab === 'pending' ? '#old-dup-pending-empty' : '#old-dup-approved-empty';
             $(tbody).html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
             $(empty).hide();
-            $.get('{{ route("admin-old-duplicates") }}', { tab: tab, institute: institute, _t: Date.now() }, function (res) {
+            $.get('{{ route("admin-old-duplicates") }}', { tab: tab, institute: institute, page: page, _t: Date.now() }, function (res) {
                 var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbody, pg, function (p) { loadAdminOldDuplicates(tab, p); });
                 if (!rows.length) {
                     $(tbody).html('');
                     $(empty).show();
@@ -17862,10 +17955,11 @@ function dsFormatDisplay(dateStr) {
                 }
                 var html = '';
                 rows.forEach(function (a, i) {
+                    var sr = srBase + i + 1;
                     if (tab === 'pending') {
                         oldDupDocsStore[a.id] = a.documents || [];
                         html += '<tr>' +
-                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
                             '<td class="fze">' + a.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.institute_name || '-') + '</td>' +
@@ -17885,7 +17979,7 @@ function dsFormatDisplay(dateStr) {
                             return '<a href="{{ url("admin/old-duplicate/view") }}/' + d.id + '" target="_blank" class="btn btn-sm btn-info fze me-1 mb-1"><i class="bi bi-eye me-1"></i>' + d.doc_type.charAt(0).toUpperCase() + d.doc_type.slice(1) + '</a>';
                         }).join('');
                         html += '<tr>' +
-                            '<td class="text-center fze">' + (i + 1) + '</td>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
                             '<td class="fze">' + a.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (a.institute_name || '-') + '</td>' +

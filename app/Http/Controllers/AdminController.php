@@ -15190,11 +15190,13 @@ class AdminController extends Controller
                 $query->where('institute_name', $request->institute);
             }
 
-            $transcripts = $query->orderByDesc('id')->get();
             $service = new \App\Services\OldTranscriptService();
-            $rows = [];
 
-            foreach ($transcripts as $t) {
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($t) use ($tab, $service) {
                 $row = [
                     'id' => $t->id,
                     'institute_id' => $t->institute_id,
@@ -15231,10 +15233,72 @@ class AdminController extends Controller
                     $row['has_approved_transcript'] = \App\Models\OldTranscript::hasApprovedTranscript($t->enrollment_no);
                 }
 
-                $rows[] = $row;
+                return $row;
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Admin view of the hours the institute entered for a transcript
+     * (read-only — same layout as the institute's hour entry screen,
+     * without any inputs).
+     */
+    public function FetchTranscriptHours($transcriptId)
+    {
+        try {
+            $transcript = \App\Models\OldTranscript::with('subjects')->findOrFail($transcriptId);
+
+            $years = [];
+            foreach ($transcript->subjects->groupBy('syllabus_year') as $year => $rows) {
+                $years[] = [
+                    'year' => $year,
+                    'rows' => $rows->values()->map(function ($s) {
+                        return [
+                            'subject_code' => $s->subject_code,
+                            'subject_name' => $s->subject_name,
+                            'theory_max_marks' => $s->theory_max_marks,
+                            'practical_max_marks' => $s->practical_max_marks,
+                            'theory_marks' => $s->theory_marks,
+                            'practical_marks' => $s->practical_marks,
+                            'grade' => $s->grade,
+                            'theory_hours' => $s->theory_hours,
+                            'practical_hours' => $s->practical_hours,
+                            'course_theory_hours' => $s->course_theory_hours,
+                            'course_practical_hours' => $s->course_practical_hours,
+                        ];
+                    }),
+                ];
             }
 
-            return response()->json(['status' => 200, 'data' => $rows]);
+            return response()->json([
+                'status' => 200,
+                'data' => [
+                    'enrollment_no' => $transcript->enrollment_no,
+                    'student_name' => $transcript->student_name,
+                    'course' => $transcript->course,
+                    'institute_name' => $transcript->institute_name,
+                    'status' => $transcript->status,
+                    'hours_submitted_at' => $transcript->hours_submitted_at
+                        ? $transcript->hours_submitted_at->format('d-m-Y h:i A')
+                        : null,
+                    'years' => $years,
+                ],
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
         } catch (\Exception $e) {
             return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
         }
@@ -15321,10 +15385,14 @@ class AdminController extends Controller
             }
 
             // 4. Snapshot every approved-year subject (marks locked at approval).
+            // The syllabus course hours are frozen here too — they become the
+            // ceiling the institute's entered attendance hours can never exceed.
             $transcript->subjects()->delete();
             $codes = $service->subjectCodesFor($student);
+            $courseHours = $service->syllabusHoursFor($student);
             foreach ($service->approvedSemesterYears($student) as $year) {
                 foreach ($service->marksForYear($student->enrollment_no, $year, $codes) as $m) {
+                    $ch = $courseHours[$m->subject_name] ?? null;
                     $transcript->subjects()->create([
                         'syllabus_year' => $year,
                         'subject_code' => $codes[$m->subject_name] ?? $m->subject_code,
@@ -15336,6 +15404,8 @@ class AdminController extends Controller
                         'grade' => $m->grade,
                         'theory_hours' => null,
                         'practical_hours' => null,
+                        'course_theory_hours' => is_array($ch) ? ($ch['theory'] ?: null) : null,
+                        'course_practical_hours' => is_array($ch) ? ($ch['practical'] ?: null) : null,
                     ]);
                 }
             }
@@ -15511,7 +15581,11 @@ class AdminController extends Controller
                 $query->where('institute_name', $request->institute);
             }
 
-            $rows = $query->orderByDesc('id')->get()->map(function ($app) {
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($app) {
                 $docs = $app->documents->map(function ($d) {
                     return [
                         'id' => $d->id,
@@ -15539,7 +15613,16 @@ class AdminController extends Controller
                 ];
             })->values();
 
-            return response()->json(['status' => 200, 'data' => $rows]);
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
         } catch (\Exception $e) {
             return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
         }
@@ -15624,8 +15707,9 @@ class AdminController extends Controller
                 if (!$date) {
                     return response()->json(['status' => 422, 'message' => 'Date of issue is required for every requested document.'], 422);
                 }
-                $doc->date_of_issue = \Carbon\Carbon::createFromFormat('d/m/Y', $date)->format('Y-m-d');
-                $doc->duplicate_no = $service->generateDuplicateNo($doc->doc_type);
+                $issueDate = \Carbon\Carbon::createFromFormat('d/m/Y', $date);
+                $doc->date_of_issue = $issueDate->format('Y-m-d');
+                $doc->duplicate_no = $service->generateDuplicateNo($doc->doc_type, (int) $issueDate->format('Y'));
                 $doc->save();
             }
 

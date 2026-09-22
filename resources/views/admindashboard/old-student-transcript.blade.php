@@ -23,6 +23,16 @@
         .btn-print { background: #0d6efd; }
         .btn-image { background: var(--maroon); }
 
+        @if(!empty($simpleMode))
+        /* Institute/simple view: plain action footer like the result marksheet pages. */
+        .toolbar { display: none !important; }
+        .action-footer { display: flex; justify-content: center; gap: 12px; padding: 18px 0 6px; }
+        .action-footer .btn-outline { padding: 9px 20px; border-radius: 6px; border: 1px solid #444; font-size: 14px; cursor: pointer; text-decoration: none; color: #212529; background: #fff; }
+        .action-footer .btn-outline-primary { background: #0d6efd; border-color: #0d6efd; color: #fff; }
+        .action-footer .btn-outline-secondary { background: #6c757d; border-color: #6c757d; color: #fff; }
+        .action-footer .btn-outline-dark:hover { opacity: .9; }
+        @endif
+
         /* Fixed 1000 x 1414px layout (A4 1:1.414). For print the whole sheet is
            scaled down as ONE layer via transform:scale — this keeps every border
            even (same technique as the old-student marksheet). */
@@ -119,6 +129,13 @@
     <div class="toolbar no-print">
         <button class="btn-print" id="downloadPdfBtn">&#11015; Download PDF</button>
     </div>
+    @if(!empty($simpleMode))
+    <div class="no-print action-footer">
+        <button onclick="document.getElementById('downloadPdfBtn').click()" class="btn-outline btn-outline-primary">&#11015; download transcript</button>
+        <button onclick="printTranscript()" class="btn-outline btn-outline-secondary">&#128424;&#65039; print</button>
+        <a href="{{ url()->previous() }}" class="btn-outline btn-outline-dark">&larr; back</a>
+    </div>
+    @endif
 
     @php
         $dup = $dupDoc ?? null;
@@ -300,6 +317,9 @@
 
         // Native print-to-PDF keeps borders/text crisp (vector). The document title
         // becomes the default file name.
+        window.printTranscript = function () {
+            document.getElementById('downloadPdfBtn').click();
+        };
         document.getElementById('downloadPdfBtn').addEventListener('click', function () {
             fitSheets();
             var original = document.title;

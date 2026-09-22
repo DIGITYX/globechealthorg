@@ -20,6 +20,8 @@ class OldTranscriptSubject extends Model
         'grade',
         'theory_hours',
         'practical_hours',
+        'course_theory_hours',
+        'course_practical_hours',
     ];
 
     public function transcript()

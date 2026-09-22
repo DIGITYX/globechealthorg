@@ -3407,6 +3407,25 @@
                                         </div>
                                     </div>
 
+                                    {{-- Old Transcript Hours View Modal (admin, read-only) --}}
+                                    <div class="modal fade" id="oldTHoursViewModal" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered modal-xl">
+                                            <div class="modal-content border-0 shadow">
+                                                <div class="modal-header" style="background-color:#7a0202;">
+                                                    <h5 class="modal-title fze main-font text-white text-capitalize"><i class="bi bi-clock-history me-2"></i>Subject Hours Entered by Institute</h5>
+                                                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                                <div class="modal-body">
+                                                    <div class="old-t-hours-view-info fze main-font mb-2"></div>
+                                                    <div id="old-t-hours-view-body"></div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     {{-- Old Transcript Final Approve Modal --}}
                                     <div class="modal fade" id="oldTFinalModal" tabindex="-1" aria-hidden="true">
                                         <div class="modal-dialog modal-dialog-centered">

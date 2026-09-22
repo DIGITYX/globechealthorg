@@ -4900,7 +4900,11 @@ class InstituteController extends Controller
                 return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
             }
 
-            $rows = $query->orderByDesc('id')->get()->map(function ($t) {
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($t) {
                 return [
                     'id' => $t->id,
                     'institute_id' => $t->institute_id,
@@ -4925,7 +4929,16 @@ class InstituteController extends Controller
                 ];
             })->values();
 
-            return response()->json(['status' => 200, 'data' => $rows]);
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
         } catch (\Exception $e) {
             return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
         }
@@ -4964,6 +4977,8 @@ class InstituteController extends Controller
                             'grade' => $s->grade,
                             'theory_hours' => $s->theory_hours,
                             'practical_hours' => $s->practical_hours,
+                            'course_theory_hours' => $s->course_theory_hours,
+                            'course_practical_hours' => $s->course_practical_hours,
                         ];
                     }),
                 ];
@@ -5016,6 +5031,9 @@ class InstituteController extends Controller
                 ], 422);
             }
 
+            // Course-hour ceilings are enforced on the frontend (max attributes
+            // on the inputs + save-time check in the hours modal); the server
+            // stores the entered values as-is.
             foreach ($request->subjects as $entry) {
                 $subject = $transcript->subjects()
                     ->where('id', $entry['subject_id'])
@@ -5097,7 +5115,11 @@ class InstituteController extends Controller
 
         $data = (new \App\Services\OldTranscriptService())->buildTranscriptViewData($transcript);
 
-        return view('admindashboard.old-student-transcript', $data);
+        // Institute view: plain white transcript layout (same style as the
+        // institute result marksheet) — not the admin certificate design.
+        $data['sign'] = \App\Models\AddSign::first();
+
+        return view('institute.institute-transcript-view', $data);
     }
 
     /* ───────────────────────────────────────────────────────────────────
@@ -5312,7 +5334,11 @@ class InstituteController extends Controller
                 return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
             }
 
-            $rows = $query->orderByDesc('id')->get()->map(function ($app) {
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($app) {
                 return [
                     'id' => $app->id,
                     'enrollment_no' => $app->enrollment_no,
@@ -5338,7 +5364,16 @@ class InstituteController extends Controller
                 ];
             })->values();
 
-            return response()->json(['status' => 200, 'data' => $rows]);
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
         } catch (\Exception $e) {
             return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
         }

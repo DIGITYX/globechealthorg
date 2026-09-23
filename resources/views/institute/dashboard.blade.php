@@ -3471,8 +3471,9 @@
                                                     <th class="fze" style="color:#7a0202;">Enrollment No</th>
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
                                                     <th class="fze" style="color:#7a0202;">Course</th>
-                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Requested On</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-226-t-request-tbody"></tbody>
@@ -3490,6 +3491,8 @@
                                                     <th class="fze" style="color:#7a0202;">Student Name</th>
                                                     <th class="fze" style="color:#7a0202;">Course</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Fee Paid (₹)</th>
+                                                    <th class="fze text-center" style="color:#7a0202;">Sent On</th>
                                                     <th class="fze text-center" style="color:#7a0202;">Action</th>
                                                 </tr>
                                             </thead>
@@ -3558,6 +3561,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-226-l-request-tbody"></tbody>
@@ -3631,6 +3635,7 @@
                                                             <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
                                                             <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="inst-226-m-request-tbody"></tbody>

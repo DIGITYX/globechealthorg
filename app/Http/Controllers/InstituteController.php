@@ -4850,6 +4850,36 @@ class InstituteController extends Controller
                 ], 422);
             }
 
+            // Re-request after rejection: revive the SAME rejected row back to
+            // "waiting for admin approval" instead of stacking a duplicate, so
+            // the rejected badge does not linger in the institute's request tab.
+            $rejected = \App\Models\OldTranscript::where('enrollment_no', $enrollmentNo)
+                ->where('institute_id', $institute->id)
+                ->where('section', 'old')
+                ->where('status', \App\Models\OldTranscript::STATUS_REJECTED)
+                ->orderByDesc('id')
+                ->first();
+            if ($rejected) {
+                // Drop any older rejected duplicates for the same enrollment.
+                \App\Models\OldTranscript::where('enrollment_no', $enrollmentNo)
+                    ->where('institute_id', $institute->id)
+                    ->where('section', 'old')
+                    ->where('status', \App\Models\OldTranscript::STATUS_REJECTED)
+                    ->where('id', '!=', $rejected->id)
+                    ->delete();
+
+                $rejected->status = \App\Models\OldTranscript::STATUS_REQUEST;
+                $rejected->rejection_reason = null;
+                $rejected->requested_at = now();
+                $rejected->save();
+
+                return response()->json([
+                    'status' => 200,
+                    'message' => 'Transcript request re-sent to admin for approval.',
+                    'id' => $rejected->id,
+                ]);
+            }
+
             $transcript = \App\Models\OldTranscript::create([
                 'institute_id' => $institute->id,
                 'institute_name' => $institute->institute_name,
@@ -5174,6 +5204,36 @@ class InstituteController extends Controller
                     'status' => 422,
                     'message' => 'A transcript request for this student is already in progress.',
                 ], 422);
+            }
+
+            // Re-request after rejection: revive the SAME rejected row back to
+            // "waiting for admin approval" instead of stacking a duplicate, so
+            // the rejected badge does not linger in the institute's request tab.
+            $rejected = \App\Models\OldTranscript::where('enrollment_no', $enrollmentNo)
+                ->where('institute_id', $institute->id)
+                ->where('section', '22_26')
+                ->where('status', \App\Models\OldTranscript::STATUS_REJECTED)
+                ->orderByDesc('id')
+                ->first();
+            if ($rejected) {
+                // Drop any older rejected duplicates for the same enrollment.
+                \App\Models\OldTranscript::where('enrollment_no', $enrollmentNo)
+                    ->where('institute_id', $institute->id)
+                    ->where('section', '22_26')
+                    ->where('status', \App\Models\OldTranscript::STATUS_REJECTED)
+                    ->where('id', '!=', $rejected->id)
+                    ->delete();
+
+                $rejected->status = \App\Models\OldTranscript::STATUS_REQUEST;
+                $rejected->rejection_reason = null;
+                $rejected->requested_at = now();
+                $rejected->save();
+
+                return response()->json([
+                    'status' => 200,
+                    'message' => 'Transcript request re-sent to admin for approval.',
+                    'id' => $rejected->id,
+                ]);
             }
 
             $transcript = \App\Models\OldTranscript::create([
@@ -5805,6 +5865,34 @@ class InstituteController extends Controller
                 ], 422);
             }
 
+            // Re-request after rejection: revive the SAME rejected row back to
+            // "waiting for admin approval" instead of stacking a duplicate, so
+            // the rejected badge does not linger in the institute's request tab.
+            $rejected = \App\Models\Lor226::where('enrollment_no', $enrollmentNo)
+                ->where('institute_id', $institute->id)
+                ->where('status', \App\Models\Lor226::STATUS_REJECTED)
+                ->orderByDesc('id')
+                ->first();
+            if ($rejected) {
+                // Drop any older rejected duplicates for the same enrollment.
+                \App\Models\Lor226::where('enrollment_no', $enrollmentNo)
+                    ->where('institute_id', $institute->id)
+                    ->where('status', \App\Models\Lor226::STATUS_REJECTED)
+                    ->where('id', '!=', $rejected->id)
+                    ->delete();
+
+                $rejected->status = \App\Models\Lor226::STATUS_REQUEST;
+                $rejected->rejection_reason = null;
+                $rejected->requested_at = now();
+                $rejected->save();
+
+                return response()->json([
+                    'status' => 200,
+                    'message' => 'LOR request re-sent to admin for approval.',
+                    'id' => $rejected->id,
+                ]);
+            }
+
             $lor = \App\Models\Lor226::create([
                 'institute_id' => $institute->id,
                 'institute_name' => $institute->institute_name,
@@ -5934,6 +6022,34 @@ class InstituteController extends Controller
                     'status' => 422,
                     'message' => 'An MOI request for this student is already in progress.',
                 ], 422);
+            }
+
+            // Re-request after rejection: revive the SAME rejected row back to
+            // "waiting for admin approval" instead of stacking a duplicate, so
+            // the rejected badge does not linger in the institute's request tab.
+            $rejected = \App\Models\Moi226::where('enrollment_no', $enrollmentNo)
+                ->where('institute_id', $institute->id)
+                ->where('status', \App\Models\Moi226::STATUS_REJECTED)
+                ->orderByDesc('id')
+                ->first();
+            if ($rejected) {
+                // Drop any older rejected duplicates for the same enrollment.
+                \App\Models\Moi226::where('enrollment_no', $enrollmentNo)
+                    ->where('institute_id', $institute->id)
+                    ->where('status', \App\Models\Moi226::STATUS_REJECTED)
+                    ->where('id', '!=', $rejected->id)
+                    ->delete();
+
+                $rejected->status = \App\Models\Moi226::STATUS_REQUEST;
+                $rejected->rejection_reason = null;
+                $rejected->requested_at = now();
+                $rejected->save();
+
+                return response()->json([
+                    'status' => 200,
+                    'message' => 'MOI request re-sent to admin for approval.',
+                    'id' => $rejected->id,
+                ]);
             }
 
             $moi = \App\Models\Moi226::create([

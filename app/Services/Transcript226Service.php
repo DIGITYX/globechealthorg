@@ -89,19 +89,74 @@ class Transcript226Service
             }
         }
 
-        // Certificate generated: the student row carries its certificate serial
-        // (stamped when the last marksheet was approved — 22-26 flow).
-        if (method_exists($student, 'getAttributes')) {
-            $attrs = $student->getAttributes();
-        } else {
-            $attrs = (array) $student;
-        }
-        if (!empty($attrs['certificate_serial_no'])) {
+        // Certificate generated: mirrors exactly what View226Certificate uses
+        // for the certificate identity — the student's certificate serial,
+        // falling back to the legacy admission's authentic certificate serial
+        // (imported 22-26 students keep their original certificate identity).
+        if ($this->certificateExists($student)) {
             $checks['certificate_generated']['ok'] = true;
             $checks['certificate_generated']['message'] = '';
         }
 
         return $checks;
+    }
+
+    /**
+     * True when the certificate document actually resolves for this student —
+     * the same rule as the old-student flow: an explicit certificate identity
+     * (freshly minted pair or the authentic legacy serial from the admission
+     * row). New admissions whose every expected semester is approved always
+     * have a certificate — the pair is lazily minted here if their approval
+     * predates the minting step, so both sections self-heal identically.
+     */
+    public function certificateExists(object $student): bool
+    {
+        if (method_exists($student, 'getAttributes')) {
+            $attrs = $student->getAttributes();
+        } else {
+            $attrs = (array) $student;
+        }
+
+        // Freshly minted (last-marksheet-approved) certificate identity.
+        if (!empty($attrs['certificate_serial_no'])) {
+            return true;
+        }
+
+        // Legacy imported students: the authentic certificate identity lives on
+        // their legacy 22-26 admission row (clg_admission_22_26) — same fields
+        // the old-student flow accepts (serial, certificate no, issue date).
+        if (!empty($student->legacy_clg_admission_id)) {
+            $legacy = DB::table('clg_admission_22_26')
+                ->where('id', $student->legacy_clg_admission_id)
+                ->first();
+            if ($legacy) {
+                return !empty($legacy->certificate_serial_no)
+                    || !empty($legacy->certificate_no);
+            }
+            return false;
+        }
+
+        // New admission with no identity yet: the certificate auto-generates
+        // when the last expected marksheet is approved — mint the pair now if
+        // that moment predates the minting step (same as the old-student flow).
+        $studentTable = method_exists($student, 'getTable')
+            ? $student->getTable()
+            : 'oldstudents_fromnew_institute_22_26';
+        \App\Services\UniqueDocumentNumberService::issueCertificatePairIfNeeded(
+            $studentTable,
+            'old_marksheet_submits_22_26',
+            'old_marksheet_semesters_22_26',
+            (string) $student->enrollment_no,
+            fn () => method_exists($student, 'expectedSemesterTerms226')
+                ? $student->expectedSemesterTerms226()
+                : collect()
+        );
+
+        $fresh = DB::table($studentTable)
+            ->where('enrollment_no', $student->enrollment_no)
+            ->value('certificate_serial_no');
+
+        return !empty($fresh);
     }
 
     /**

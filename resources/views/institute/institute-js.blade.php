@@ -5404,7 +5404,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             var tbodyMap = { request: '#inst-226-t-request-tbody', pending: '#inst-226-t-pending-tbody', approved: '#inst-226-t-approved-tbody' };
             var emptyMap = { request: '#inst-226-t-request-empty', pending: '#inst-226-t-pending-empty', approved: '#inst-226-t-approved-empty' };
             var $tbody = $(tbodyMap[tab]);
-            $tbody.html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
             $(emptyMap[tab]).hide();
             $.get('{{ route("institute-226-transcripts") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
                 var rows = res.data || [];
@@ -5420,28 +5420,42 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 rows.forEach(function (t, i) {
                     var sr = srBase + i + 1;
                     if (tab === 'request') {
-                        var statusBadge = t.status === 'rejected'
-                            ? '<span class="badge bg-danger fze" title="' + (t.rejection_reason || '') + '">Rejected</span>'
-                            : '<span class="badge bg-warning text-dark fze">Waiting for admin</span>';
+                        var statusBadge, actionHtml = '—';
+                        if (t.status === 'rejected') {
+                            statusBadge = '<span class="badge bg-danger fze" title="' + (t.rejection_reason || '') + '">Rejected</span> ' +
+                                '<small class="text-danger fze d-block">' + (t.rejection_reason || '') + '</small>';
+                            actionHtml = '<button class="btn btn-sm btn-outline-primary fze inst-226-t-retry" data-enrollment="' + t.enrollment_no + '"><i class="bi bi-arrow-repeat me-1"></i>Request Again</button>';
+                        } else {
+                            statusBadge = '<span class="badge bg-warning text-dark fze">Waiting for admin approval</span>';
+                        }
                         html += '<tr>' +
                             '<td class="text-center fze">' + sr + '</td>' +
                             '<td class="fze">' + t.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
-                            '<td class="text-center fze">' + statusBadge + '</td>' +
-                            '<td class="fze text-center">' + (t.requested_at || '-') + '</td></tr>';
+                            '<td class="fze text-center">' + (t.requested_at || '-') + '</td>' +
+                            '<td class="fze">' + statusBadge + '</td>' +
+                            '<td class="text-center">' + actionHtml + '</td></tr>';
                     } else if (tab === 'pending') {
                         var isSubmitted = t.status === 'submitted';
-                        var pStatus = isSubmitted
-                            ? '<span class="badge bg-primary fze">Sent for approval — read only</span>'
-                            : '<span class="badge bg-info text-dark fze">Enter subject hours</span>';
-                        var pAction = '<button class="btn btn-sm btn-success fze inst-226-t-hours" data-id="' + t.id + '"><i class="bi bi-clock-history me-1"></i>Enter Hours</button>';
+                        var pStatus, pAction;
+                        if (isSubmitted) {
+                            pStatus = '<span class="badge bg-primary fze">Sent for approval</span>' +
+                                (t.rejection_reason ? ' <small class="text-danger fze d-block">' + t.rejection_reason + '</small>' : '');
+                            pAction = '<span class="text-muted fze">Waiting for admin</span>';
+                        } else {
+                            pStatus = '<span class="badge bg-info text-dark fze">Enter subject hours</span>' +
+                                (t.rejection_reason ? ' <small class="text-danger fze d-block">Admin: ' + t.rejection_reason + '</small>' : '');
+                            pAction = '<button class="btn btn-sm btn-success fze inst-226-t-hours" data-id="' + t.id + '"><i class="bi bi-clock-history me-1"></i>Enter Hours</button>';
+                        }
                         html += '<tr>' +
                             '<td class="text-center fze">' + sr + '</td>' +
                             '<td class="fze">' + t.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
                             '<td class="text-center">' + pStatus + '</td>' +
+                            '<td class="fze text-center">' + (t.amount !== null && t.amount !== undefined ? Number(t.amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.hours_submitted_at || '-') + '</td>' +
                             '<td class="text-center">' + pAction + '</td></tr>';
                     } else {
                         html += '<tr>' +
@@ -5468,6 +5482,22 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         $('button[data-bs-target="#inst-226-t-request-pane"]').on('shown.bs.tab', function () { inst226TRenderTab('request'); });
         $('button[data-bs-target="#inst-226-t-pending-pane"]').on('shown.bs.tab', function () { inst226TRenderTab('pending'); });
         $('button[data-bs-target="#inst-226-t-approved-pane"]').on('shown.bs.tab', function () { inst226TRenderTab('approved'); });
+
+        // Retry a rejected 22-26 transcript request — revives the SAME row
+        $(document).on('click', '.inst-226-t-retry', function () {
+            var enrollment = $(this).data('enrollment');
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-226-transcript-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                inst226TMsg('.result-inst-226-t-request', 'success', res.message || 'Request re-sent.');
+                inst226TRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                inst226TMsg('.result-inst-226-t-request', 'danger', msg);
+            });
+        });
 
         // Send transcript request to admin
         $('#inst-226-t-request-btn').on('click', function () {
@@ -5698,16 +5728,22 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 rows.forEach(function (l, i) {
                     var sr = srBase + i + 1;
                     if (tab === 'request') {
-                        var statusHtml = l.status === 'rejected'
-                            ? '<span class="badge bg-danger fze">Rejected</span>' + (l.rejection_reason ? ' <small class="text-danger fze">' + l.rejection_reason + '</small>' : '')
-                            : '<span class="badge bg-warning text-dark fze">Pending with admin</span>';
+                        var statusHtml, actionHtml = '—';
+                        if (l.status === 'rejected') {
+                            statusHtml = '<span class="badge bg-danger fze" title="' + (l.rejection_reason || '') + '">Rejected</span>' +
+                                (l.rejection_reason ? ' <small class="text-danger fze d-block">' + l.rejection_reason + '</small>' : '');
+                            actionHtml = '<button class="btn btn-sm btn-outline-primary fze inst-226-l-retry" data-enrollment="' + l.enrollment_no + '"><i class="bi bi-arrow-repeat me-1"></i>Request Again</button>';
+                        } else {
+                            statusHtml = '<span class="badge bg-warning text-dark fze">Pending with admin</span>';
+                        }
                         html += '<tr>' +
                             '<td class="text-center fze">' + sr + '</td>' +
                             '<td class="fze">' + l.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (l.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (l.course || '-') + '</td>' +
                             '<td class="fze text-center">' + (l.requested_at || '-') + '</td>' +
-                            '<td class="fze text-center">' + statusHtml + '</td></tr>';
+                            '<td class="fze text-center">' + statusHtml + '</td>' +
+                            '<td class="text-center">' + actionHtml + '</td></tr>';
                     } else {
                         html += '<tr>' +
                             '<td class="text-center fze">' + sr + '</td>' +
@@ -5732,6 +5768,22 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         });
         $('button[data-bs-target="#inst-226-l-request-pane"]').on('shown.bs.tab', function () { inst226LRenderTab('request'); });
         $('button[data-bs-target="#inst-226-l-approved-pane"]').on('shown.bs.tab', function () { inst226LRenderTab('approved'); });
+
+        // Retry a rejected LOR request — revives the SAME row
+        $(document).on('click', '.inst-226-l-retry', function () {
+            var enrollment = $(this).data('enrollment');
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-226-lor-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                inst226LMsg('.result-inst-226-l-request', 'success', res.message || 'Request re-sent.');
+                inst226LRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                inst226LMsg('.result-inst-226-l-request', 'danger', msg);
+            });
+        });
 
         $('#inst-226-l-request-btn').on('click', function () {
             var enroll = $('#inst-226-l-enrollment').val().trim();
@@ -5786,16 +5838,22 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 rows.forEach(function (m, i) {
                     var sr = srBase + i + 1;
                     if (tab === 'request') {
-                        var statusHtml = m.status === 'rejected'
-                            ? '<span class="badge bg-danger fze">Rejected</span>' + (m.rejection_reason ? ' <small class="text-danger fze">' + m.rejection_reason + '</small>' : '')
-                            : '<span class="badge bg-warning text-dark fze">Pending with admin</span>';
+                        var statusHtml, actionHtml = '—';
+                        if (m.status === 'rejected') {
+                            statusHtml = '<span class="badge bg-danger fze" title="' + (m.rejection_reason || '') + '">Rejected</span>' +
+                                (m.rejection_reason ? ' <small class="text-danger fze d-block">' + m.rejection_reason + '</small>' : '');
+                            actionHtml = '<button class="btn btn-sm btn-outline-primary fze inst-226-m-retry" data-enrollment="' + m.enrollment_no + '"><i class="bi bi-arrow-repeat me-1"></i>Request Again</button>';
+                        } else {
+                            statusHtml = '<span class="badge bg-warning text-dark fze">Pending with admin</span>';
+                        }
                         html += '<tr>' +
                             '<td class="text-center fze">' + sr + '</td>' +
                             '<td class="fze">' + m.enrollment_no + '</td>' +
                             '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
                             '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
                             '<td class="fze text-center">' + (m.requested_at || '-') + '</td>' +
-                            '<td class="fze text-center">' + statusHtml + '</td></tr>';
+                            '<td class="fze text-center">' + statusHtml + '</td>' +
+                            '<td class="text-center">' + actionHtml + '</td></tr>';
                     } else {
                         html += '<tr>' +
                             '<td class="text-center fze">' + sr + '</td>' +
@@ -5820,6 +5878,22 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         });
         $('button[data-bs-target="#inst-226-m-request-pane"]').on('shown.bs.tab', function () { inst226MRenderTab('request'); });
         $('button[data-bs-target="#inst-226-m-approved-pane"]').on('shown.bs.tab', function () { inst226MRenderTab('approved'); });
+
+        // Retry a rejected MOI request — revives the SAME row
+        $(document).on('click', '.inst-226-m-retry', function () {
+            var enrollment = $(this).data('enrollment');
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-226-moi-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                inst226MMsg('.result-inst-226-m-request', 'success', res.message || 'Request re-sent.');
+                inst226MRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                inst226MMsg('.result-inst-226-m-request', 'danger', msg);
+            });
+        });
 
         $('#inst-226-m-request-btn').on('click', function () {
             var enroll = $('#inst-226-m-enrollment').val().trim();

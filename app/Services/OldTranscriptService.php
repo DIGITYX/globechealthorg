@@ -209,6 +209,12 @@ class OldTranscriptService
             return true;
         }
 
+        // Freshly minted (last-marksheet-approved) certificate identity on the
+        // student row — same signal the 22-26 flow uses.
+        if (!empty($student->certificate_serial_no)) {
+            return true;
+        }
+
         $legacy = null;
         if (!empty($student->legacy_clg_admission_id)) {
             $legacy = DB::table('clg_admission_old')
@@ -222,13 +228,30 @@ class OldTranscriptService
                 ->first();
         }
 
-        if (!$legacy) {
-            return false;
+        if ($legacy) {
+            return !empty($legacy->certificate_no)
+                || !empty($legacy->certificate_serial_no)
+                || !empty($legacy->certificate_date);
         }
 
-        return !empty($legacy->certificate_no)
-            || !empty($legacy->certificate_serial_no)
-            || !empty($legacy->certificate_date);
+        // New admission with no identity yet: the certificate auto-generates
+        // when the last expected marksheet is approved — mint the pair now if
+        // that moment predates the minting step (same as the 22-26 flow).
+        \App\Services\UniqueDocumentNumberService::issueCertificatePairIfNeeded(
+            $student->getTable(),
+            'old_marksheet_submits',
+            'old_marksheet_semesters',
+            $enrollment,
+            fn () => method_exists($student, 'expectedSemesterTerms')
+                ? $student->expectedSemesterTerms()
+                : collect()
+        );
+
+        $fresh = DB::table($student->getTable())
+            ->where('enrollment_no', $enrollment)
+            ->value('certificate_serial_no');
+
+        return !empty($fresh);
     }
 
     /**

@@ -196,16 +196,22 @@ class UniqueDocumentNumberService
             default => null,
         };
         if ($legacyTable !== null && !empty($student->legacy_clg_admission_id)) {
-            $legacy = DB::table('clg_admission_old')->find($student->legacy_clg_admission_id);
+            // Read the student's OWN legacy admission row — the table depends on
+            // the section (old → clg_admission_old, 22-26 → clg_admission_22_26).
+            $legacy = DB::table($legacyTable)->find($student->legacy_clg_admission_id);
             $legacySerial = $legacy ? trim((string) ($legacy->certificate_serial_no ?? '')) : '';
-            $legacyBar = $legacy ? trim((string) ($legacy->certificate_barcode_serial_no ?? '')) : '';
+            // The barcode column only exists on the old-admission table.
+            $legacyBar = ($legacy && $legacyTable === 'clg_admission_old')
+                ? trim((string) ($legacy->certificate_barcode_serial_no ?? ''))
+                : '';
             if ($legacySerial !== '' || $legacyBar !== '') {
+                $update = ['certificate_serial_no' => $legacySerial !== '' ? $legacySerial : null];
+                if ($legacyBar !== '') {
+                    $update['certificate_barcode'] = $legacyBar;
+                }
                 DB::table($studentTable)
                     ->where('enrollment_no', $enrollmentNo)
-                    ->update([
-                        'certificate_serial_no' => $legacySerial !== '' ? $legacySerial : null,
-                        'certificate_barcode' => $legacyBar !== '' ? $legacyBar : null,
-                    ]);
+                    ->update($update);
                 return;
             }
 

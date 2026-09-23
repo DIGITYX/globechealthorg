@@ -81,4 +81,24 @@ class DocumentFee226 extends Model
 
         return (float) ($duplicate ? $row->moi_duplicate_fee : $row->moi_new_fee);
     }
+
+    /**
+     * Consolidated Marksheet fee — new (first issue) or duplicate.
+     */
+    public static function resolveConsolidatedFee(bool $duplicate = false): float
+    {
+        $row = self::globalRow();
+
+        return (float) ($duplicate ? $row->consolidated_duplicate_fee : $row->consolidated_new_fee);
+    }
+
+    /**
+     * Migration Card fee — new (first issue) or duplicate.
+     */
+    public static function resolveMigrationFee(bool $duplicate = false): float
+    {
+        $row = self::globalRow();
+
+        return (float) ($duplicate ? $row->migration_duplicate_fee : $row->migration_new_fee);
+    }
 }

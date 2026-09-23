@@ -916,6 +916,14 @@
                 view: '.nav-student-226-moi-view'
             },
             {
+                nav: '.nav-student-226-migration',
+                view: '.nav-student-226-migration-view'
+            },
+            {
+                nav: '.nav-student-226-consolidated',
+                view: '.nav-student-226-consolidated-view'
+            },
+            {
                 nav: '.nav-old-student-duplicate',
                 view: '.nav-old-student-duplicate-view'
             },
@@ -18604,6 +18612,242 @@ function dsFormatDisplay(dateStr) {
                 loadAdmin226Moi('request');
             }).fail(function (xhr) {
                 showLiveToast('danger', 'Student 22-26 MOI', (xhr.responseJSON && xhr.responseJSON.message) || 'Failed.');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // STUDENT 22-26 — MIGRATION CARD
+        // ═══════════════════════════════════════════════════════════════════════
+        var t226MigActiveTab = 'request';
+
+        function loadAdmin226Migration(tab, page) {
+            page = page || 1;
+            t226MigActiveTab = tab;
+            var institute = $('#t226-migration-institute-filter').val() || '';
+            var tbodyMap = { request: '#t226-migration-request-tbody', approved: '#t226-migration-approved-tbody' };
+            var emptyMap = { request: '#t226-migration-request-empty', approved: '#t226-migration-approved-empty' };
+            var $tbody = $(tbodyMap[tab]);
+            $tbody.html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(emptyMap[tab]).hide();
+
+            $.get('{{ route("admin-226-migrations") }}', { tab: tab, institute: institute, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbodyMap[tab], pg, function (p) { loadAdmin226Migration(tab, p); });
+                if (!rows.length) {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (m, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'request') {
+                        var eligHtml = '<span class="badge bg-secondary fze">Student not found</span>';
+                        var canApprove = false;
+                        if (m.checks) {
+                            eligHtml = '';
+                            canApprove = true;
+                            m.checks.forEach(function (c) {
+                                var color = c.ok ? 'bg-success' : 'bg-danger';
+                                var mark = c.ok ? '✓' : '✗';
+                                eligHtml += '<span class="badge ' + color + ' fze me-1" title="' + c.message + '">' + c.label + ' ' + mark + '</span>';
+                                if (!c.ok) canApprove = false;
+                            });
+                        }
+                        if (!m.fee_configured) canApprove = false;
+                        if (m.has_approved_migration) canApprove = false;
+                        var feeTxt = m.fee_configured ? Number(m.fee).toFixed(2) : '<span class="text-danger fze">Not set</span>';
+                        var approveTitle = (!m.eligible || !m.fee_configured || m.has_approved_migration) ? 'Cannot approve — check eligibility/fee above.' : 'Approve request, check eligibility and debit wallet';
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.requested_at || '-') + '</td>' +
+                            '<td class="fze">' + eligHtml + '</td>' +
+                            '<td class="fze text-center">' + feeTxt + '</td>' +
+                            '<td class="text-center">' +
+                            '<button class="btn btn-sm btn-success fze me-1 t226-migration-approve" data-id="' + m.id + '" ' + (canApprove ? '' : 'disabled') + ' title="' + approveTitle + '"><i class="bi bi-check-circle me-1"></i>Approve</button>' +
+                            '<button class="btn btn-sm btn-warning fze t226-migration-reject" data-id="' + m.id + '"><i class="bi bi-x-circle me-1"></i>Reject</button>' +
+                            '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze">' + (m.migration_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.amount !== null && m.amount !== undefined ? Number(m.amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="text-center"><a href="{{ url("admin/226-migration/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $tbody.html(html);
+                $(emptyMap[tab]).hide();
+            }).fail(function () {
+                $tbody.html('');
+                $(emptyMap[tab]).show();
+            });
+        }
+
+        $(document).on('click', '.nav-student-226-migration', function () {
+            loadAdmin226Migration('request');
+        });
+        $('button[data-bs-target="#t226-migration-request-pane"]').on('shown.bs.tab', function () { loadAdmin226Migration('request'); });
+        $('button[data-bs-target="#t226-migration-approved-pane"]').on('shown.bs.tab', function () { loadAdmin226Migration('approved'); });
+        $('#t226-migration-institute-filter').on('change', function () {
+            loadAdmin226Migration(t226MigActiveTab);
+        });
+
+        // Approve Migration request → eligibility + wallet debit, migration number minted
+        $(document).on('click', '.t226-migration-approve', function () {
+            var id = $(this).data('id');
+            var btn = $(this);
+            if (!confirm('Approve this 22-26 Migration Card request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The Migration fee will be debited from the institute wallet.')) return;
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
+            $.post('{{ route("admin-226-migration-approve") }}', { _token: '{{ csrf_token() }}', id: id }, function (res) {
+                showLiveToast('success', 'Student 22-26 Migration Card', res.message || 'Migration Card approved.');
+                loadAdmin226Migration('request');
+                loadAdmin226Migration('approved');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                showLiveToast('danger', 'Student 22-26 Migration Card', msg);
+                btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+            });
+        });
+
+        // Reject Migration request
+        $(document).on('click', '.t226-migration-reject', function () {
+            var id = $(this).data('id');
+            var reason = prompt('Reason for rejection:');
+            if (!reason || !reason.trim()) return;
+            $.post('{{ route("admin-226-migration-reject") }}', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+                showLiveToast('success', 'Student 22-26 Migration Card', res.message || 'Rejected.');
+                loadAdmin226Migration('request');
+            }).fail(function (xhr) {
+                showLiveToast('danger', 'Student 22-26 Migration Card', (xhr.responseJSON && xhr.responseJSON.message) || 'Failed.');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // STUDENT 22-26 — CONSOLIDATED MARKSHEET
+        // ═════════════════════════════════22═════════════════════════════════════
+        var t226ConsActiveTab = 'request';
+
+        function loadAdmin226Consolidated(tab, page) {
+            page = page || 1;
+            t226ConsActiveTab = tab;
+            var institute = $('#t226-consolidated-institute-filter').val() || '';
+            var tbodyMap = { request: '#t226-consolidated-request-tbody', approved: '#t226-consolidated-approved-tbody' };
+            var emptyMap = { request: '#t226-consolidated-request-empty', approved: '#t226-consolidated-approved-empty' };
+            var $tbody = $(tbodyMap[tab]);
+            $tbody.html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(emptyMap[tab]).hide();
+
+            $.get('{{ route("admin-226-consolidateds") }}', { tab: tab, institute: institute, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbodyMap[tab], pg, function (p) { loadAdmin226Consolidated(tab, p); });
+                if (!rows.length) {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (m, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'request') {
+                        var eligHtml = '<span class="badge bg-secondary fze">Student not found</span>';
+                        var canApprove = false;
+                        if (m.checks) {
+                            eligHtml = '';
+                            canApprove = true;
+                            m.checks.forEach(function (c) {
+                                var color = c.ok ? 'bg-success' : 'bg-danger';
+                                var mark = c.ok ? '✓' : '✗';
+                                eligHtml += '<span class="badge ' + color + ' fze me-1" title="' + c.message + '">' + c.label + ' ' + mark + '</span>';
+                                if (!c.ok) canApprove = false;
+                            });
+                        }
+                        if (!m.fee_configured) canApprove = false;
+                        if (m.has_approved_consolidated) canApprove = false;
+                        var feeTxt = m.fee_configured ? Number(m.fee).toFixed(2) : '<span class="text-danger fze">Not set</span>';
+                        var approveTitle = (!m.eligible || !m.fee_configured || m.has_approved_consolidated) ? 'Cannot approve — check eligibility/fee above.' : 'Approve request, check eligibility and debit wallet';
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.requested_at || '-') + '</td>' +
+                            '<td class="fze">' + eligHtml + '</td>' +
+                            '<td class="fze text-center">' + feeTxt + '</td>' +
+                            '<td class="text-center">' +
+                            '<button class="btn btn-sm btn-success fze me-1 t226-consolidated-approve" data-id="' + m.id + '" ' + (canApprove ? '' : 'disabled') + ' title="' + approveTitle + '"><i class="bi bi-check-circle me-1"></i>Approve</button>' +
+                            '<button class="btn btn-sm btn-warning fze t226-consolidated-reject" data-id="' + m.id + '"><i class="bi bi-x-circle me-1"></i>Reject</button>' +
+                            '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze">' + (m.consolidated_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.amount !== null && m.amount !== undefined ? Number(m.amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="text-center"><a href="{{ url("admin/226-consolidated/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $tbody.html(html);
+                $(emptyMap[tab]).hide();
+            }).fail(function () {
+                $tbody.html('');
+                $(emptyMap[tab]).show();
+            });
+        }
+
+        $(document).on('click', '.nav-student-226-consolidated', function () {
+            loadAdmin226Consolidated('request');
+        });
+        $('button[data-bs-target="#t226-consolidated-request-pane"]').on('shown.bs.tab', function () { loadAdmin226Consolidated('request'); });
+        $('button[data-bs-target="#t226-consolidated-approved-pane"]').on('shown.bs.tab', function () { loadAdmin226Consolidated('approved'); });
+        $('#t226-consolidated-institute-filter').on('change', function () {
+            loadAdmin226Consolidated(t226ConsActiveTab);
+        });
+
+        // Approve Consolidated request → eligibility + wallet debit, consolidated number minted
+        $(document).on('click', '.t226-consolidated-approve', function () {
+            var id = $(this).data('id');
+            var btn = $(this);
+            if (!confirm('Approve this 22-26 Consolidated Marksheet request?\n\nEligibility (admission approved, all marksheets approved, certificate generated) and the institute wallet will be checked. The Consolidated Marksheet fee will be debited from the institute wallet.')) return;
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
+            $.post('{{ route("admin-226-consolidated-approve") }}', { _token: '{{ csrf_token() }}', id: id }, function (res) {
+                showLiveToast('success', 'Student 22-26 Consolidated Marksheet', res.message || 'Consolidated Marksheet approved.');
+                loadAdmin226Consolidated('request');
+                loadAdmin226Consolidated('approved');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                showLiveToast('danger', 'Student 22-26 Consolidated Marksheet', msg);
+                btn.prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Approve');
+            });
+        });
+
+        // Reject Consolidated request
+        $(document).on('click', '.t226-consolidated-reject', function () {
+            var id = $(this).data('id');
+            var reason = prompt('Reason for rejection:');
+            if (!reason || !reason.trim()) return;
+            $.post('{{ route("admin-226-consolidated-reject") }}', { _token: '{{ csrf_token() }}', id: id, reason: reason.trim() }, function (res) {
+                showLiveToast('success', 'Student 22-26 Consolidated Marksheet', res.message || 'Rejected.');
+                loadAdmin226Consolidated('request');
+            }).fail(function (xhr) {
+                showLiveToast('danger', 'Student 22-26 Consolidated Marksheet', (xhr.responseJSON && xhr.responseJSON.message) || 'Failed.');
             });
         });
 

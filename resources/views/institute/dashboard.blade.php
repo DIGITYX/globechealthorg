@@ -197,6 +197,8 @@
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-transcript-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-226-transcript-view" type="button" role="tab" aria-controls="v-pills-student-226-transcript-view" aria-selected="false">transcript</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-lor-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-226-lor-view" type="button" role="tab" aria-controls="v-pills-student-226-lor-view" aria-selected="false">lor</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-moi-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-226-moi-view" type="button" role="tab" aria-controls="v-pills-student-226-moi-view" aria-selected="false">moi</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-migration-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-226-migration-view" type="button" role="tab" aria-controls="v-pills-student-226-migration-view" aria-selected="false">migration</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-consolidated-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-226-consolidated-view" type="button" role="tab" aria-controls="v-pills-student-226-consolidated-view" aria-selected="false">consolidated marksheet</button>
                         </div>
                     </div>
 
@@ -3667,6 +3669,154 @@
                                         </div>
                                     </div>
                                     <div id="inst-226-m-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved MOIs yet.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- 22-26 Migration Card --}}
+                    <div class="tab-pane fade" id="v-pills-student-226-migration-view" role="tabpanel" aria-labelledby="v-pills-student-226-migration-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-body">
+                                    <h5 class="main-font fw-bold mb-1 fze text-capitalize"><i class="bi bi-box-arrow-right me-2"></i>Student 22-26 Migration Card</h5>
+                                    <p class="fze text-muted mb-0">Enter the enrollment number of your 22-26 student to request a Migration Card. Once the admin approves it (eligibility and wallet are checked), it will appear in the approved tab ready to view, download and print.</p>
+                                </div>
+                            </div>
+                            <ul class="nav nav-tabs mb-2" id="inst226MigrationTabs" role="tablist">
+                                <li class="nav-item" role="presentation"><button class="nav-link active fze main-font text-capitalize" id="inst-226-mig-request-tab" data-bs-toggle="tab" data-bs-target="#inst-226-mig-request-pane" type="button" role="tab">request</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link fze main-font text-capitalize" id="inst-226-mig-approved-tab" data-bs-toggle="tab" data-bs-target="#inst-226-mig-approved-pane" type="button" role="tab">approved</button></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="inst-226-mig-request-pane" role="tabpanel">
+                                    <div class="card border-0 shadow-sm mb-3">
+                                        <div class="card-body">
+                                            <label class="form-label fze main-font text-capitalize">enrollment number</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="text" class="form-control shadow-none fze main-font" id="inst-226-mig-enrollment" placeholder="e.g. G241000002">
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-226-mig-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                            </div>
+                                            <div class="result-inst-226-mig-request mt-2"></div>
+                                        </div>
+                                    </div>
+                                    <div class="card border-0 shadow-sm">
+                                        <div class="card-body p-0">
+                                            <div class="table-responsive">
+                                                <table class="table table-hover align-middle mb-0">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="inst-226-mig-request-tbody"></tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="inst-226-mig-request-empty" class="text-center text-muted fze py-4" style="display:none;">No Migration Card requests yet.</div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-226-mig-approved-pane" role="tabpanel">
+                                    <div class="card border-0 shadow-sm">
+                                        <div class="card-body p-0">
+                                            <div class="table-responsive">
+                                                <table class="table table-hover align-middle mb-0">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Migration No</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="inst-226-mig-approved-tbody"></tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="inst-226-mig-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved Migration Cards yet.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- 22-26 Consolidated Marksheet --}}
+                    <div class="tab-pane fade" id="v-pills-student-226-consolidated-view" role="tabpanel" aria-labelledby="v-pills-student-226-consolidated-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-body">
+                                    <h5 class="main-font fw-bold mb-1 fze text-capitalize"><i class="bi bi-file-earmark-ruled me-2"></i>Student 22-26 Consolidated Marksheet</h5>
+                                    <p class="fze text-muted mb-0">Enter the enrollment number of your 22-26 student to request a Consolidated Marksheet combining all approved years' marks. Once the admin approves it (eligibility and wallet are checked), it will appear in the approved tab ready to view, download and print.</p>
+                                </div>
+                            </div>
+                            <ul class="nav nav-tabs mb-2" id="inst226ConsolidatedTabs" role="tablist">
+                                <li class="nav-item" role="presentation"><button class="nav-link active fze main-font text-capitalize" id="inst-226-c-request-tab" data-bs-toggle="tab" data-bs-target="#inst-226-c-request-pane" type="button" role="tab">request</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link fze main-font text-capitalize" id="inst-226-c-approved-tab" data-bs-toggle="tab" data-bs-target="#inst-226-c-approved-pane" type="button" role="tab">approved</button></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="inst-226-c-request-pane" role="tabpanel">
+                                    <div class="card border-0 shadow-sm mb-3">
+                                        <div class="card-body">
+                                            <label class="form-label fze main-font text-capitalize">enrollment number</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="text" class="form-control shadow-none fze main-font" id="inst-226-c-enrollment" placeholder="e.g. G241000002">
+                                                <button class="btn text-white fze px-3 text-nowrap" id="inst-226-c-request-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Request</button>
+                                            </div>
+                                            <div class="result-inst-226-c-request mt-2"></div>
+                                        </div>
+                                    </div>
+                                    <div class="card border-0 shadow-sm">
+                                        <div class="card-body p-0">
+                                            <div class="table-responsive">
+                                                <table class="table table-hover align-middle mb-0">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="inst-226-c-request-tbody"></tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="inst-226-c-request-empty" class="text-center text-muted fze py-4" style="display:none;">No Consolidated Marksheet requests yet.</div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-226-c-approved-pane" role="tabpanel">
+                                    <div class="card border-0 shadow-sm">
+                                        <div class="card-body p-0">
+                                            <div class="table-responsive">
+                                                <table class="table table-hover align-middle mb-0">
+                                                    <thead style="background-color:#ffcbc8;">
+                                                        <tr>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">#</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                            <th class="fze text-capitalize" style="color:#7a0202;">Consolidated No</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                            <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="inst-226-c-approved-tbody"></tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="inst-226-c-approved-empty" class="text-center text-muted fze py-4" style="display:none;">No approved Consolidated Marksheets yet.</div>
                                 </div>
                             </div>
                         </div>

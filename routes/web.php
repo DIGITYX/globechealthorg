@@ -379,6 +379,16 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("admin/226-moi/approve", "Approve226Moi")->name("admin-226-moi-approve");
         Route::post("admin/226-moi/reject", "Reject226Moi")->name("admin-226-moi-reject");
         Route::get("admin/226-moi/view/{moiId}", "View226Moi")->name("admin-226-moi-view");
+
+        // 22-26 Migration Card + Consolidated Marksheet
+        Route::get("admin/226-migrations", "Fetch226Migration")->name("admin-226-migrations");
+        Route::post("admin/226-migration/approve", "Approve226Migration")->name("admin-226-migration-approve");
+        Route::post("admin/226-migration/reject", "Reject226Migration")->name("admin-226-migration-reject");
+        Route::get("admin/226-migration/view/{migrationId}", "View226Migration")->name("admin-226-migration-view");
+        Route::get("admin/226-consolidateds", "Fetch226Consolidated")->name("admin-226-consolidateds");
+        Route::post("admin/226-consolidated/approve", "Approve226Consolidated")->name("admin-226-consolidated-approve");
+        Route::post("admin/226-consolidated/reject", "Reject226Consolidated")->name("admin-226-consolidated-reject");
+        Route::get("admin/226-consolidated/view/{consolidatedId}", "View226Consolidated")->name("admin-226-consolidated-view");
         Route::get("admin/old-transcripts", "FetchAdminTranscripts")->name("admin-old-transcripts");
         Route::post("admin/old-transcript/approve-request", "ApproveTranscriptRequest")->name("admin-old-transcript-approve-request");
         Route::post("admin/old-transcript/reject", "RejectTranscriptRequest")->name("admin-old-transcript-reject");
@@ -1037,6 +1047,14 @@ Route::middleware("auth:center")->group(function () {
             Route::post("institute/226-moi/request", "Institute226RequestMoi")->name("institute-226-moi-request");
             Route::get("institute/226-mois", "Institute226MoiLists")->name("institute-226-mois");
             Route::get("institute/226-moi/view/{moiId}", "Institute226ViewMoi")->name("institute-226-moi-view");
+
+            // 22-26 Migration Card + Consolidated Marksheet
+            Route::post("institute/226-migration/request", "Institute226RequestMigration")->name("institute-226-migration-request");
+            Route::get("institute/226-migrations", "Institute226MigrationLists")->name("institute-226-migrations");
+            Route::get("institute/226-migration/view/{migrationId}", "Institute226ViewMigration")->name("institute-226-migration-view");
+            Route::post("institute/226-consolidated/request", "Institute226RequestConsolidated")->name("institute-226-consolidated-request");
+            Route::get("institute/226-consolidateds", "Institute226ConsolidatedLists")->name("institute-226-consolidateds");
+            Route::get("institute/226-consolidated/view/{consolidatedId}", "Institute226ViewConsolidated")->name("institute-226-consolidated-view");
             Route::get("institute/old-duplicate/lookup", "InstituteDuplicateLookup")->name("institute-old-duplicate-lookup");
             Route::post("institute/old-duplicate/apply", "InstituteApplyDuplicate")->name("institute-old-duplicate-apply");
             Route::get("institute/old-duplicates", "InstituteDuplicateLists")->name("institute-old-duplicates");

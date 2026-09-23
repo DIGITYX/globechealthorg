@@ -16678,4 +16678,457 @@ class AdminController extends Controller
 
         return view('institute.226-moi-view', ['moi' => $moi]);
     }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // STUDENT 22-26 — MIGRATION CARD
+    // Same eligibility and simplified flow as the LOR/MOI: institute sends a
+    // request → admin approves (eligibility + wallet debit) → institute views
+    // the approved Migration Card. No hours stage.
+    // ═══════════════════════════════════════════════════════════════════════
+
+    /**
+     * Admin Migration Card lists per tab (request / approved), paginated, with
+     * institute filter and live eligibility + fee preview on the request tab.
+     */
+    public function Fetch226Migration(Request $request)
+    {
+        try {
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\Migration226::query();
+            if ($tab === 'request') {
+                $query->where('status', \App\Models\Migration226::STATUS_REQUEST);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\Migration226::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            if ($request->filled('institute')) {
+                $query->where('institute_name', $request->institute);
+            }
+
+            $service = new \App\Services\Transcript226Service();
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service) {
+                $row = [
+                    'id' => $m->id,
+                    'institute_name' => $m->institute_name,
+                    'enrollment_no' => $m->enrollment_no,
+                    'student_name' => $m->student_name,
+                    'course' => $m->course,
+                    'status' => $m->status,
+                    'migration_no' => $m->migration_no,
+                    'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
+                    'amount' => $m->amount !== null ? (float) $m->amount : null,
+                    'rejection_reason' => $m->rejection_reason,
+                    'requested_at' => $m->requested_at ? $m->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $m->approved_at ? $m->approved_at->format('d-m-Y h:i A') : null,
+                ];
+
+                // Live eligibility + fee preview for the request tab.
+                if ($tab === 'request') {
+                    $student = $service->studentFor($m->enrollment_no);
+                    $checks = $student ? $service->eligibilityChecks($student) : null;
+                    $fee = \App\Models\DocumentFee226::resolveMigrationFee(false);
+                    $row['eligible'] = $checks
+                        ? collect($checks)->every(fn ($c) => $c['ok'])
+                        : false;
+                    $row['checks'] = $checks ? array_values($checks) : null;
+                    $row['fee'] = $fee;
+                    $row['fee_configured'] = $fee > 0;
+                    $row['has_approved_migration'] = \App\Models\Migration226::hasApprovedMigration($m->enrollment_no);
+                }
+
+                return $row;
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Approve a Migration Card request — eligibility + fee + wallet checked,
+     * then the migration number, serial and barcode are minted.
+     */
+    public function Approve226Migration(Request $request)
+    {
+        $request->validate(['id' => 'required|integer']);
+
+        try {
+            $migration = \App\Models\Migration226::findOrFail($request->id);
+
+            if ($migration->status !== \App\Models\Migration226::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'This Migration Card request is not awaiting approval.'], 422);
+            }
+
+            if (\App\Models\Migration226::hasApprovedMigration($migration->enrollment_no)) {
+                return response()->json(['status' => 422, 'message' => 'A Migration Card is already approved for this student.'], 422);
+            }
+
+            $service = new \App\Services\Transcript226Service();
+            $student = $service->studentFor($migration->enrollment_no);
+            if (!$student) {
+                return response()->json(['status' => 422, 'message' => '22-26 student not found for this enrollment.'], 422);
+            }
+
+            $checks = $service->eligibilityChecks($student);
+            $failing = array_values(array_filter($checks, fn ($c) => !$c['ok']));
+            if (count($failing) > 0) {
+                $labels = array_map(fn ($c) => $c['label'] . ': ' . $c['message'], $failing);
+                return response()->json(['status' => 'not_eligible', 'message' => 'Cannot approve — ' . implode(' | ', $labels)], 422);
+            }
+
+            $fee = \App\Models\DocumentFee226::resolveMigrationFee(false);
+            if ($fee <= 0) {
+                return response()->json(['status' => 'fee_not_configured', 'message' => 'Migration fee is not configured in the 22-26 Document Fee screen. Set it first.'], 422);
+            }
+
+            $institute = \App\Models\AddInstitute::find($migration->institute_id);
+            if (!$institute) {
+                return response()->json(['status' => 422, 'message' => 'Institute not found for this request.'], 422);
+            }
+
+            $walletService = new \App\Services\WalletService();
+            if (!$walletService->hasSufficientBalance($institute->id, $fee)) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Please top-up first.",
+                ], 422);
+            }
+
+            try {
+                $txn = $walletService->debit(
+                    $institute->id,
+                    $fee,
+                    'student_226_migration',
+                    $migration->enrollment_no,
+                    'admin',
+                    Auth::guard('admin')->id(),
+                    '22-26 Migration Card fee for ' . $migration->student_name . ' (' . $migration->enrollment_no . ')'
+                );
+            } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Approval was not saved.",
+                ], 422);
+            }
+
+            // Unique migration number: RAHSC/MIG/{approval year}/5 random digits.
+            do {
+                $migrationNo = 'RAHSC/MIG/' . date('Y') . '/' . str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+            } while (\App\Models\Migration226::where('migration_no', $migrationNo)->exists());
+
+            // Site-wide-unique serial + barcode (same discipline as every document).
+            $pair = \App\Services\UniqueDocumentNumberService::generatePair();
+
+            $migration->status = \App\Models\Migration226::STATUS_APPROVED;
+            $migration->amount = $fee;
+            $migration->wallet_txn_id = $txn->id;
+            $migration->migration_no = $migrationNo;
+            $migration->serial_no = $pair[0];
+            $migration->barcode = $pair[1];
+            $migration->issue_date = now()->toDateString();
+            $migration->approved_at = now();
+            $migration->rejection_reason = null;
+            $migration->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Migration Card request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Migration No: ' . $migrationNo,
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Migration Card request not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Reject a Migration Card request with a reason (visible to the institute).
+     */
+    public function Reject226Migration(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'reason' => 'required|string|max:500',
+        ]);
+
+        try {
+            $migration = \App\Models\Migration226::findOrFail($request->id);
+
+            if ($migration->status !== \App\Models\Migration226::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'Only pending Migration Card requests can be rejected.'], 422);
+            }
+
+            $migration->status = \App\Models\Migration226::STATUS_REJECTED;
+            $migration->rejection_reason = $request->reason;
+            $migration->save();
+
+            return response()->json(['status' => 200, 'message' => 'Migration Card request rejected.']);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Migration Card request not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Admin views the approved Migration Card document.
+     */
+    public function View226Migration($migrationId)
+    {
+        $migration = \App\Models\Migration226::where('id', $migrationId)
+            ->where('status', \App\Models\Migration226::STATUS_APPROVED)
+            ->firstOrFail();
+
+        return view('institute.226-migration-view', ['migration' => $migration]);
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // STUDENT 22-26 — CONSOLIDATED MARKSHEET
+    // Same eligibility and simplified flow as the LOR/MOI: institute sends a
+    // request → admin approves (eligibility + wallet debit) → institute views
+    // the approved Consolidated Marksheet. One sheet combining every approved
+    // year's marks. No hours stage.
+    // ═══════════════════════════════════════════════════════════════════════
+
+    /**
+     * Admin Consolidated Marksheet lists per tab (request / approved),
+     * paginated, with institute filter and live eligibility + fee preview on
+     * the request tab.
+     */
+    public function Fetch226Consolidated(Request $request)
+    {
+        try {
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\ConsolidatedMarksheet226::query();
+            if ($tab === 'request') {
+                $query->where('status', \App\Models\ConsolidatedMarksheet226::STATUS_REQUEST);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\ConsolidatedMarksheet226::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            if ($request->filled('institute')) {
+                $query->where('institute_name', $request->institute);
+            }
+
+            $service = new \App\Services\Transcript226Service();
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service) {
+                $row = [
+                    'id' => $m->id,
+                    'institute_name' => $m->institute_name,
+                    'enrollment_no' => $m->enrollment_no,
+                    'student_name' => $m->student_name,
+                    'course' => $m->course,
+                    'status' => $m->status,
+                    'consolidated_no' => $m->consolidated_no,
+                    'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
+                    'amount' => $m->amount !== null ? (float) $m->amount : null,
+                    'rejection_reason' => $m->rejection_reason,
+                    'requested_at' => $m->requested_at ? $m->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $m->approved_at ? $m->approved_at->format('d-m-Y h:i A') : null,
+                ];
+
+                // Live eligibility + fee preview for the request tab.
+                if ($tab === 'request') {
+                    $student = $service->studentFor($m->enrollment_no);
+                    $checks = $student ? $service->eligibilityChecks($student) : null;
+                    $fee = \App\Models\DocumentFee226::resolveConsolidatedFee(false);
+                    $row['eligible'] = $checks
+                        ? collect($checks)->every(fn ($c) => $c['ok'])
+                        : false;
+                    $row['checks'] = $checks ? array_values($checks) : null;
+                    $row['fee'] = $fee;
+                    $row['fee_configured'] = $fee > 0;
+                    $row['has_approved_consolidated'] = \App\Models\ConsolidatedMarksheet226::hasApprovedConsolidated($m->enrollment_no);
+                }
+
+                return $row;
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Approve a Consolidated Marksheet request — eligibility + fee + wallet
+     * checked, then the consolidated number, serial and barcode are minted and
+     * the approved years are frozen onto the row.
+     */
+    public function Approve226Consolidated(Request $request)
+    {
+        $request->validate(['id' => 'required|integer']);
+
+        try {
+            $consolidated = \App\Models\ConsolidatedMarksheet226::findOrFail($request->id);
+
+            if ($consolidated->status !== \App\Models\ConsolidatedMarksheet226::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'This Consolidated Marksheet request is not awaiting approval.'], 422);
+            }
+
+            if (\App\Models\ConsolidatedMarksheet226::hasApprovedConsolidated($consolidated->enrollment_no)) {
+                return response()->json(['status' => 422, 'message' => 'A Consolidated Marksheet is already approved for this student.'], 422);
+            }
+
+            $service = new \App\Services\Transcript226Service();
+            $student = $service->studentFor($consolidated->enrollment_no);
+            if (!$student) {
+                return response()->json(['status' => 422, 'message' => '22-26 student not found for this enrollment.'], 422);
+            }
+
+            $checks = $service->eligibilityChecks($student);
+            $failing = array_values(array_filter($checks, fn ($c) => !$c['ok']));
+            if (count($failing) > 0) {
+                $labels = array_map(fn ($c) => $c['label'] . ': ' . $c['message'], $failing);
+                return response()->json(['status' => 'not_eligible', 'message' => 'Cannot approve — ' . implode(' | ', $labels)], 422);
+            }
+
+            $fee = \App\Models\DocumentFee226::resolveConsolidatedFee(false);
+            if ($fee <= 0) {
+                return response()->json(['status' => 'fee_not_configured', 'message' => 'Consolidated Marksheet fee is not configured in the 22-26 Document Fee screen. Set it first.'], 422);
+            }
+
+            $institute = \App\Models\AddInstitute::find($consolidated->institute_id);
+            if (!$institute) {
+                return response()->json(['status' => 422, 'message' => 'Institute not found for this request.'], 422);
+            }
+
+            $walletService = new \App\Services\WalletService();
+            if (!$walletService->hasSufficientBalance($institute->id, $fee)) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Please top-up first.",
+                ], 422);
+            }
+
+            try {
+                $txn = $walletService->debit(
+                    $institute->id,
+                    $fee,
+                    'student_226_consolidated',
+                    $consolidated->enrollment_no,
+                    'admin',
+                    Auth::guard('admin')->id(),
+                    '22-26 Consolidated Marksheet fee for ' . $consolidated->student_name . ' (' . $consolidated->enrollment_no . ')'
+                );
+            } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Approval was not saved.",
+                ], 422);
+            }
+
+            // Unique consolidated number: RAHSC/CM/{approval year}/5 random digits.
+            do {
+                $consolidatedNo = 'RAHSC/CM/' . date('Y') . '/' . str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+            } while (\App\Models\ConsolidatedMarksheet226::where('consolidated_no', $consolidatedNo)->exists());
+
+            // Site-wide-unique serial + barcode (same discipline as every document).
+            $pair = \App\Services\UniqueDocumentNumberService::generatePair();
+
+            // Freeze the approved years at approval time.
+            $years = $service->approvedSemesterYears($student);
+
+            $consolidated->status = \App\Models\ConsolidatedMarksheet226::STATUS_APPROVED;
+            $consolidated->amount = $fee;
+            $consolidated->wallet_txn_id = $txn->id;
+            $consolidated->consolidated_no = $consolidatedNo;
+            $consolidated->years = $years;
+            $consolidated->serial_no = $pair[0];
+            $consolidated->barcode = $pair[1];
+            $consolidated->issue_date = now()->toDateString();
+            $consolidated->approved_at = now();
+            $consolidated->rejection_reason = null;
+            $consolidated->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Consolidated Marksheet request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. Consolidated No: ' . $consolidatedNo,
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Consolidated Marksheet request not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Reject a Consolidated Marksheet request with a reason (visible to the institute).
+     */
+    public function Reject226Consolidated(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'reason' => 'required|string|max:500',
+        ]);
+
+        try {
+            $consolidated = \App\Models\ConsolidatedMarksheet226::findOrFail($request->id);
+
+            if ($consolidated->status !== \App\Models\ConsolidatedMarksheet226::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'Only pending Consolidated Marksheet requests can be rejected.'], 422);
+            }
+
+            $consolidated->status = \App\Models\ConsolidatedMarksheet226::STATUS_REJECTED;
+            $consolidated->rejection_reason = $request->reason;
+            $consolidated->save();
+
+            return response()->json(['status' => 200, 'message' => 'Consolidated Marksheet request rejected.']);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Consolidated Marksheet request not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Admin views the approved Consolidated Marksheet document.
+     */
+    public function View226Consolidated($consolidatedId)
+    {
+        $consolidated = \App\Models\ConsolidatedMarksheet226::where('id', $consolidatedId)
+            ->where('status', \App\Models\ConsolidatedMarksheet226::STATUS_APPROVED)
+            ->firstOrFail();
+
+        return view('institute.226-consolidated-view', ['consolidated' => $consolidated]);
+    }
 }

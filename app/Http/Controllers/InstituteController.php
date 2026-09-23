@@ -6139,4 +6139,323 @@ class InstituteController extends Controller
 
         return view('institute.226-moi-view', ['moi' => $moi]);
     }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // STUDENT 22-26 — MIGRATION CARD
+    // Same eligibility and simplified flow as the LOR/MOI: institute sends a
+    // request → admin approves (eligibility + wallet debit) → institute views
+    // the approved Migration Card. No hours stage.
+    // ═══════════════════════════════════════════════════════════════════════
+
+    /**
+     * Institute sends a Migration Card request for a 22-26 student.
+     */
+    public function Institute226RequestMigration(Request $request)
+    {
+        $request->validate(['enrollment_no' => 'required|string']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+
+            $student = \App\Models\OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentNo)
+                ->where('old_centre', $institute->institute_name)
+                ->first();
+
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No 22-26 student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            if (\App\Models\Migration226::hasApprovedMigration($enrollmentNo)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A Migration Card is already approved for this student.',
+                ], 422);
+            }
+
+            if (\App\Models\Migration226::hasActiveRequest($enrollmentNo)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A Migration Card request for this student is already in progress.',
+                ], 422);
+            }
+
+            // Re-request after rejection: revive the SAME rejected row back to
+            // "waiting for admin approval" instead of stacking a duplicate, so
+            // the rejected badge does not linger in the institute's request tab.
+            $rejected = \App\Models\Migration226::where('enrollment_no', $enrollmentNo)
+                ->where('institute_id', $institute->id)
+                ->where('status', \App\Models\Migration226::STATUS_REJECTED)
+                ->orderByDesc('id')
+                ->first();
+            if ($rejected) {
+                // Drop any older rejected duplicates for the same enrollment.
+                \App\Models\Migration226::where('enrollment_no', $enrollmentNo)
+                    ->where('institute_id', $institute->id)
+                    ->where('status', \App\Models\Migration226::STATUS_REJECTED)
+                    ->where('id', '!=', $rejected->id)
+                    ->delete();
+
+                $rejected->status = \App\Models\Migration226::STATUS_REQUEST;
+                $rejected->rejection_reason = null;
+                $rejected->requested_at = now();
+                $rejected->save();
+
+                return response()->json([
+                    'status' => 200,
+                    'message' => 'Migration Card request re-sent to admin for approval.',
+                    'id' => $rejected->id,
+                ]);
+            }
+
+            $migration = \App\Models\Migration226::create([
+                'institute_id' => $institute->id,
+                'institute_name' => $institute->institute_name,
+                'enrollment_no' => $enrollmentNo,
+                'student_name' => $student->old_name ?? '',
+                'course' => $student->old_course ?? '',
+                'department' => $student->old_course_department ?? null,
+                'status' => \App\Models\Migration226::STATUS_REQUEST,
+                'requested_at' => now(),
+            ]);
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Migration Card request sent to admin for approval.',
+                'id' => $migration->id,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute Migration Card lists per tab (request / approved), paginated.
+     */
+    public function Institute226MigrationLists(Request $request)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\Migration226::where('institute_id', $institute->id);
+            if ($tab === 'request') {
+                $query->whereIn('status', [\App\Models\Migration226::STATUS_REQUEST, \App\Models\Migration226::STATUS_REJECTED]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\Migration226::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($m) {
+                return [
+                    'id' => $m->id,
+                    'enrollment_no' => $m->enrollment_no,
+                    'student_name' => $m->student_name,
+                    'course' => $m->course,
+                    'status' => $m->status,
+                    'migration_no' => $m->migration_no,
+                    'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
+                    'amount' => $m->amount !== null ? (float) $m->amount : null,
+                    'rejection_reason' => $m->rejection_reason,
+                    'requested_at' => $m->requested_at ? $m->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $m->approved_at ? $m->approved_at->format('d-m-Y h:i A') : null,
+                ];
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute views the approved Migration Card document.
+     */
+    public function Institute226ViewMigration($migrationId)
+    {
+        $institute = Auth::guard('center')->user();
+        $migration = \App\Models\Migration226::where('id', $migrationId)
+            ->where('institute_id', $institute->id)
+            ->where('status', \App\Models\Migration226::STATUS_APPROVED)
+            ->firstOrFail();
+
+        return view('institute.226-migration-view', ['migration' => $migration]);
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // STUDENT 22-26 — CONSOLIDATED MARKSHEET
+    // Same eligibility and simplified flow as the LOR/MOI: institute sends a
+    // request → admin approves (eligibility + wallet debit) → institute views
+    // the approved Consolidated Marksheet. One sheet combining every approved
+    // year's marks. No hours stage.
+    // ═══════════════════════════════════════════════════════════════════════
+
+    /**
+     * Institute sends a Consolidated Marksheet request for a 22-26 student.
+     */
+    public function Institute226RequestConsolidated(Request $request)
+    {
+        $request->validate(['enrollment_no' => 'required|string']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+
+            $student = \App\Models\OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentNo)
+                ->where('old_centre', $institute->institute_name)
+                ->first();
+
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No 22-26 student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            if (\App\Models\ConsolidatedMarksheet226::hasApprovedConsolidated($enrollmentNo)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A Consolidated Marksheet is already approved for this student.',
+                ], 422);
+            }
+
+            if (\App\Models\ConsolidatedMarksheet226::hasActiveRequest($enrollmentNo)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A Consolidated Marksheet request for this student is already in progress.',
+                ], 422);
+            }
+
+            // Re-request after rejection: revive the SAME rejected row back to
+            // "waiting for admin approval" instead of stacking a duplicate, so
+            // the rejected badge does not linger in the institute's request tab.
+            $rejected = \App\Models\ConsolidatedMarksheet226::where('enrollment_no', $enrollmentNo)
+                ->where('institute_id', $institute->id)
+                ->where('status', \App\Models\ConsolidatedMarksheet226::STATUS_REJECTED)
+                ->orderByDesc('id')
+                ->first();
+            if ($rejected) {
+                // Drop any older rejected duplicates for the same enrollment.
+                \App\Models\ConsolidatedMarksheet226::where('enrollment_no', $enrollmentNo)
+                    ->where('institute_id', $institute->id)
+                    ->where('status', \App\Models\ConsolidatedMarksheet226::STATUS_REJECTED)
+                    ->where('id', '!=', $rejected->id)
+                    ->delete();
+
+                $rejected->status = \App\Models\ConsolidatedMarksheet226::STATUS_REQUEST;
+                $rejected->rejection_reason = null;
+                $rejected->requested_at = now();
+                $rejected->save();
+
+                return response()->json([
+                    'status' => 200,
+                    'message' => 'Consolidated Marksheet request re-sent to admin for approval.',
+                    'id' => $rejected->id,
+                ]);
+            }
+
+            $consolidated = \App\Models\ConsolidatedMarksheet226::create([
+                'institute_id' => $institute->id,
+                'institute_name' => $institute->institute_name,
+                'enrollment_no' => $enrollmentNo,
+                'student_name' => $student->old_name ?? '',
+                'course' => $student->old_course ?? '',
+                'department' => $student->old_course_department ?? null,
+                'status' => \App\Models\ConsolidatedMarksheet226::STATUS_REQUEST,
+                'requested_at' => now(),
+            ]);
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Consolidated Marksheet request sent to admin for approval.',
+                'id' => $consolidated->id,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute Consolidated Marksheet lists per tab (request / approved), paginated.
+     */
+    public function Institute226ConsolidatedLists(Request $request)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\ConsolidatedMarksheet226::where('institute_id', $institute->id);
+            if ($tab === 'request') {
+                $query->whereIn('status', [\App\Models\ConsolidatedMarksheet226::STATUS_REQUEST, \App\Models\ConsolidatedMarksheet226::STATUS_REJECTED]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\ConsolidatedMarksheet226::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($m) {
+                return [
+                    'id' => $m->id,
+                    'enrollment_no' => $m->enrollment_no,
+                    'student_name' => $m->student_name,
+                    'course' => $m->course,
+                    'status' => $m->status,
+                    'consolidated_no' => $m->consolidated_no,
+                    'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
+                    'amount' => $m->amount !== null ? (float) $m->amount : null,
+                    'rejection_reason' => $m->rejection_reason,
+                    'requested_at' => $m->requested_at ? $m->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $m->approved_at ? $m->approved_at->format('d-m-Y h:i A') : null,
+                ];
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute views the approved Consolidated Marksheet document.
+     */
+    public function Institute226ViewConsolidated($consolidatedId)
+    {
+        $institute = Auth::guard('center')->user();
+        $consolidated = \App\Models\ConsolidatedMarksheet226::where('id', $consolidatedId)
+            ->where('institute_id', $institute->id)
+            ->where('status', \App\Models\ConsolidatedMarksheet226::STATUS_APPROVED)
+            ->firstOrFail();
+
+        return view('institute.226-consolidated-view', ['consolidated' => $consolidated]);
+    }
 }

@@ -5914,4 +5914,224 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Request');
             });
         });
+
+        // ═══════════════════════════════════════════════════════════════════
+        // STUDENT 22-26 — MIGRATION CARD
+        // ═══════════════════════════════════════════════════════════════════
+        var inst226MigActiveTab = 'request';
+
+        function inst226MigMsg(sel, type, msg) {
+            $(sel).html('<div class="alert alert-' + type + ' fze py-2 mb-1">' + msg + '</div>');
+            setTimeout(function () { $(sel).html(''); }, 8000);
+        }
+
+        function inst226MigRenderTab(tab, page) {
+            page = page || 1;
+            inst226MigActiveTab = tab;
+            var tbodyMap = { request: '#inst-226-mig-request-tbody', approved: '#inst-226-mig-approved-tbody' };
+            var emptyMap = { request: '#inst-226-mig-request-empty', approved: '#inst-226-mig-approved-empty' };
+            var $tbody = $(tbodyMap[tab]);
+            $tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(emptyMap[tab]).hide();
+
+            $.get('{{ route("institute-226-migrations") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbodyMap[tab], pg, function (p) { inst226MigRenderTab(tab, p); });
+                if (!rows.length) {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (m, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'request') {
+                        var statusHtml, actionHtml = '—';
+                        if (m.status === 'rejected') {
+                            statusHtml = '<span class="badge bg-danger fze" title="' + (m.rejection_reason || '') + '">Rejected</span>' +
+                                (m.rejection_reason ? ' <small class="text-danger fze d-block">' + m.rejection_reason + '</small>' : '');
+                            actionHtml = '<button class="btn btn-sm btn-outline-primary fze inst-226-mig-retry" data-enrollment="' + m.enrollment_no + '"><i class="bi bi-arrow-repeat me-1"></i>Request Again</button>';
+                        } else {
+                            statusHtml = '<span class="badge bg-warning text-dark fze">Pending with admin</span>';
+                        }
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.requested_at || '-') + '</td>' +
+                            '<td class="fze text-center">' + statusHtml + '</td>' +
+                            '<td class="text-center">' + actionHtml + '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze">' + (m.migration_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
+                            '<td class="text-center"><a href="{{ url("institute/226-migration/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $tbody.html(html);
+                $(emptyMap[tab]).hide();
+            }).fail(function () {
+                $tbody.html('');
+                $(emptyMap[tab]).show();
+            });
+        }
+
+        $(document).on('click', '#v-pills-student-226-migration-tab', function () {
+            inst226MigRenderTab('request');
+        });
+        $('button[data-bs-target="#inst-226-mig-request-pane"]').on('shown.bs.tab', function () { inst226MigRenderTab('request'); });
+        $('button[data-bs-target="#inst-226-mig-approved-pane"]').on('shown.bs.tab', function () { inst226MigRenderTab('approved'); });
+
+        // Retry a rejected Migration request — revives the SAME row
+        $(document).on('click', '.inst-226-mig-retry', function () {
+            var enrollment = $(this).data('enrollment');
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-226-migration-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                inst226MigMsg('.result-inst-226-mig-request', 'success', res.message || 'Request re-sent.');
+                inst226MigRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                inst226MigMsg('.result-inst-226-mig-request', 'danger', msg);
+            });
+        });
+
+        $('#inst-226-mig-request-btn').on('click', function () {
+            var enroll = $('#inst-226-mig-enrollment').val().trim();
+            if (!enroll) {
+                inst226MigMsg('.result-inst-226-mig-request', 'danger', 'Please enter an enrollment number.');
+                return;
+            }
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-226-migration-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+                inst226MigMsg('.result-inst-226-mig-request', 'success', res.message || 'Request sent.');
+                $('#inst-226-mig-enrollment').val('');
+                inst226MigRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                inst226MigMsg('.result-inst-226-mig-request', 'danger', msg);
+            }).always(function () {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Request');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════════
+        // STUDENT 22-26 — CONSOLIDATED MARKSHEET
+        // ═══════════════════════════════════════════════════════════════════
+        var inst226CActiveTab = 'request';
+
+        function inst226CMsg(sel, type, msg) {
+            $(sel).html('<div class="alert alert-' + type + ' fze py-2 mb-1">' + msg + '</div>');
+            setTimeout(function () { $(sel).html(''); }, 8000);
+        }
+
+        function inst226CRenderTab(tab, page) {
+            page = page || 1;
+            inst226CActiveTab = tab;
+            var tbodyMap = { request: '#inst-226-c-request-tbody', approved: '#inst-226-c-approved-tbody' };
+            var emptyMap = { request: '#inst-226-c-request-empty', approved: '#inst-226-c-approved-empty' };
+            var $tbody = $(tbodyMap[tab]);
+            $tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(emptyMap[tab]).hide();
+
+            $.get('{{ route("institute-226-consolidateds") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbodyMap[tab], pg, function (p) { inst226CRenderTab(tab, p); });
+                if (!rows.length) {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (m, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'request') {
+                        var statusHtml, actionHtml = '—';
+                        if (m.status === 'rejected') {
+                            statusHtml = '<span class="badge bg-danger fze" title="' + (m.rejection_reason || '') + '">Rejected</span>' +
+                                (m.rejection_reason ? ' <small class="text-danger fze d-block">' + m.rejection_reason + '</small>' : '');
+                            actionHtml = '<button class="btn btn-sm btn-outline-primary fze inst-226-c-retry" data-enrollment="' + m.enrollment_no + '"><i class="bi bi-arrow-repeat me-1"></i>Request Again</button>';
+                        } else {
+                            statusHtml = '<span class="badge bg-warning text-dark fze">Pending with admin</span>';
+                        }
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.requested_at || '-') + '</td>' +
+                            '<td class="fze text-center">' + statusHtml + '</td>' +
+                            '<td class="text-center">' + actionHtml + '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze">' + (m.consolidated_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
+                            '<td class="text-center"><a href="{{ url("institute/226-consolidated/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $tbody.html(html);
+                $(emptyMap[tab]).hide();
+            }).fail(function () {
+                $tbody.html('');
+                $(emptyMap[tab]).show();
+            });
+        }
+
+        $(document).on('click', '#v-pills-student-226-consolidated-tab', function () {
+            inst226CRenderTab('request');
+        });
+        $('button[data-bs-target="#inst-226-c-request-pane"]').on('shown.bs.tab', function () { inst226CRenderTab('request'); });
+        $('button[data-bs-target="#inst-226-c-approved-pane"]').on('shown.bs.tab', function () { inst226CRenderTab('approved'); });
+
+        // Retry a rejected Consolidated request — revives the SAME row
+        $(document).on('click', '.inst-226-c-retry', function () {
+            var enrollment = $(this).data('enrollment');
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-226-consolidated-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enrollment }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                inst226CMsg('.result-inst-226-c-request', 'success', res.message || 'Request re-sent.');
+                inst226CRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-repeat me-1"></i>Request Again');
+                inst226CMsg('.result-inst-226-c-request', 'danger', msg);
+            });
+        });
+
+        $('#inst-226-c-request-btn').on('click', function () {
+            var enroll = $('#inst-226-c-enrollment').val().trim();
+            if (!enroll) {
+                inst226CMsg('.result-inst-226-c-request', 'danger', 'Please enter an enrollment number.');
+                return;
+            }
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-226-consolidated-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+                inst226CMsg('.result-inst-226-c-request', 'success', res.message || 'Request sent.');
+                $('#inst-226-c-enrollment').val('');
+                inst226CRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                inst226CMsg('.result-inst-226-c-request', 'danger', msg);
+            }).always(function () {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Request');
+            });
+        });
 </script>

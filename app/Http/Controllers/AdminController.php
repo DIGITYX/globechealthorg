@@ -15110,6 +15110,56 @@ class AdminController extends Controller
     }
 
     /**
+     * 22-26 document fees (transcript + LOR / MOI / Consolidated Marksheet /
+     * Migration Card — each with a new and a duplicate fee).
+     */
+    public function Fetch226DocumentFees(Request $request)
+    {
+        try {
+            $fee = \App\Models\DocumentFee226::globalRow();
+
+            return response()->json(['status' => 200, 'data' => [$fee]]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Save the 22-26 document fees.
+     */
+    public function Save226DocumentFee(Request $request)
+    {
+        $validated = $request->validate([
+            'transcript_new_fee'         => 'required|numeric|min:0',
+            'transcript_duplicate_fee'   => 'required|numeric|min:0',
+            'marksheet_duplicate_fee'    => 'required|numeric|min:0',
+            'lor_new_fee'                => 'required|numeric|min:0',
+            'lor_duplicate_fee'          => 'required|numeric|min:0',
+            'moi_new_fee'                => 'required|numeric|min:0',
+            'moi_duplicate_fee'          => 'required|numeric|min:0',
+            'consolidated_new_fee'       => 'required|numeric|min:0',
+            'consolidated_duplicate_fee' => 'required|numeric|min:0',
+            'migration_new_fee'          => 'required|numeric|min:0',
+            'migration_duplicate_fee'    => 'required|numeric|min:0',
+        ], [
+            'transcript_new_fee.required' => 'Transcript new fee is required.',
+            'lor_new_fee.required'        => 'LOR new fee is required.',
+            'moi_new_fee.required'        => 'MOI new fee is required.',
+            'consolidated_new_fee.required' => 'Consolidated Marksheet new fee is required.',
+            'migration_new_fee.required'  => 'Migration Card new fee is required.',
+        ]);
+
+        try {
+            $fee = \App\Models\DocumentFee226::globalRow();
+            $fee->update($validated);
+
+            return response()->json(['status' => 200, 'message' => '22-26 document fees saved successfully.']);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
      * Save the global document fees (same for every old-academic course).
      */
     public function SaveOldDocumentFee(Request $request)
@@ -15172,7 +15222,7 @@ class AdminController extends Controller
         try {
             $tab = $request->get('tab', 'request');
 
-            $query = \App\Models\OldTranscript::query();
+            $query = \App\Models\OldTranscript::query()->where('section', 'old');
             if ($tab === 'request') {
                 $query->where('status', \App\Models\OldTranscript::STATUS_REQUEST);
             } elseif ($tab === 'pending') {
@@ -15259,7 +15309,9 @@ class AdminController extends Controller
     public function FetchTranscriptHours($transcriptId)
     {
         try {
-            $transcript = \App\Models\OldTranscript::with('subjects')->findOrFail($transcriptId);
+            $transcript = \App\Models\OldTranscript::with('subjects')
+                ->where('section', 'old')
+                ->findOrFail($transcriptId);
 
             $years = [];
             foreach ($transcript->subjects->groupBy('syllabus_year') as $year => $rows) {
@@ -15541,10 +15593,400 @@ class AdminController extends Controller
     public function ViewOldStudentTranscript($transcriptId)
     {
         $transcript = \App\Models\OldTranscript::with('subjects')
+            ->where('section', 'old')
             ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
             ->findOrFail($transcriptId);
 
         return $this->renderOldTranscriptView($transcript);
+    }
+
+    /* ───────────────────────────────────────────────────────────────────
+     * STUDENT 22-26 TRANSCRIPT — identical flow to old students, scoped
+     * to section = '22_26' rows of old_transcripts.
+     * ─────────────────────────────────────────────────────────────────── */
+
+    /**
+     * Admin 22-26 transcript lists per tab (request / pending / approved),
+     * paginated 10 per page, with the same eligibility + fee preview.
+     */
+    public function Fetch226Transcripts(Request $request)
+    {
+        try {
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\OldTranscript::query()->where('section', '22_26');
+            if ($tab === 'request') {
+                $query->where('status', \App\Models\OldTranscript::STATUS_REQUEST);
+            } elseif ($tab === 'pending') {
+                $query->whereIn('status', [
+                    \App\Models\OldTranscript::STATUS_PENDING,
+                    \App\Models\OldTranscript::STATUS_SUBMITTED,
+                ]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\OldTranscript::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            if ($request->filled('institute')) {
+                $query->where('institute_name', $request->institute);
+            }
+
+            $service = new \App\Services\Transcript226Service();
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($t) use ($tab, $service) {
+                $row = [
+                    'id' => $t->id,
+                    'institute_id' => $t->institute_id,
+                    'institute_name' => $t->institute_name,
+                    'enrollment_no' => $t->enrollment_no,
+                    'student_name' => $t->student_name,
+                    'course' => $t->course,
+                    'status' => $t->status,
+                    'transcript_no' => $t->transcript_no,
+                    'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
+                    'amount' => $t->amount !== null ? (float) $t->amount : null,
+                    'rejection_reason' => $t->rejection_reason,
+                    'requested_at' => $t->requested_at ? $t->requested_at->format('d-m-Y h:i A') : null,
+                    'request_approved_at' => $t->request_approved_at ? $t->request_approved_at->format('d-m-Y h:i A') : null,
+                    'hours_submitted_at' => $t->hours_submitted_at ? $t->hours_submitted_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $t->approved_at ? $t->approved_at->format('d-m-Y h:i A') : null,
+                    'hours_total' => $t->subjects()->count(),
+                    'hours_filled' => $t->subjects()->whereNotNull('theory_hours')->whereNotNull('practical_hours')->count(),
+                ];
+
+                // Live eligibility + fee preview for the request tab.
+                if ($tab === 'request' || $tab === 'pending') {
+                    $student = $service->studentFor($t->enrollment_no);
+                    $checks = $student ? $service->eligibilityChecks($student) : null;
+                    $fee = \App\Models\DocumentFee226::resolveTranscriptFee(false);
+                    $row['eligible'] = $checks
+                        ? collect($checks)->every(fn ($c) => $c['ok'])
+                        : false;
+                    $row['checks'] = $checks ? array_values($checks) : null;
+                    $row['fee'] = $fee;
+                    $row['fee_configured'] = $fee > 0;
+                    $row['has_approved_transcript'] = \App\Models\OldTranscript::hasApprovedTranscript($t->enrollment_no, '22_26');
+                }
+
+                return $row;
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Approve a 22-26 transcript REQUEST: eligibility checks, wallet debit,
+     * then snapshot the approved-year subjects (with frozen syllabus course
+     * hours) for the institute's hour entry.
+     */
+    public function Approve226TranscriptRequest(Request $request)
+    {
+        $request->validate(['id' => 'required|integer']);
+
+        try {
+            $transcript = \App\Models\OldTranscript::findOrFail($request->id);
+
+            if ($transcript->section !== '22_26' || $transcript->status !== \App\Models\OldTranscript::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'This transcript request is not awaiting approval.'], 422);
+            }
+
+            if (\App\Models\OldTranscript::hasApprovedTranscript($transcript->enrollment_no, '22_26')) {
+                return response()->json(['status' => 422, 'message' => 'A transcript is already approved for this student (duplicates are not allowed).'], 422);
+            }
+
+            if (\App\Models\OldTranscript::where('enrollment_no', $transcript->enrollment_no)
+                ->where('section', '22_26')
+                ->whereIn('status', [\App\Models\OldTranscript::STATUS_REQUEST, \App\Models\OldTranscript::STATUS_PENDING, \App\Models\OldTranscript::STATUS_SUBMITTED])
+                ->where('id', '!=', $transcript->id)
+                ->exists()) {
+                return response()->json(['status' => 422, 'message' => 'Another transcript request for this student is already in progress.'], 422);
+            }
+
+            $service = new \App\Services\Transcript226Service();
+            $student = $service->studentFor($transcript->enrollment_no);
+            if (!$student) {
+                return response()->json(['status' => 422, 'message' => '22-26 student not found for this enrollment.'], 422);
+            }
+
+            $checks = $service->eligibilityChecks($student);
+            $failing = array_values(array_filter($checks, fn ($c) => !$c['ok']));
+            if (count($failing) > 0) {
+                $labels = array_map(fn ($c) => $c['label'] . ': ' . $c['message'], $failing);
+                return response()->json(['status' => 'not_eligible', 'message' => 'Cannot approve — ' . implode(' | ', $labels)], 422);
+            }
+
+            $fee = \App\Models\DocumentFee226::resolveTranscriptFee(false);
+            if ($fee <= 0) {
+                return response()->json(['status' => 'fee_not_configured', 'message' => 'Transcript fee is not configured in the 22-26 Document Fee screen. Set it first.'], 422);
+            }
+
+            $institute = \App\Models\AddInstitute::find($transcript->institute_id);
+            if (!$institute) {
+                return response()->json(['status' => 422, 'message' => 'Institute not found for this request.'], 422);
+            }
+
+            $walletService = new \App\Services\WalletService();
+            if (!$walletService->hasSufficientBalance($institute->id, $fee)) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Please top-up first.",
+                ], 422);
+            }
+
+            try {
+                $txn = $walletService->debit(
+                    $institute->id,
+                    $fee,
+                    'student_226_transcript',
+                    $transcript->enrollment_no,
+                    'admin',
+                    Auth::guard('admin')->id(),
+                    '22-26 transcript fee for ' . $transcript->student_name . ' (' . $transcript->enrollment_no . ')'
+                );
+            } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Approval was not saved.",
+                ], 422);
+            }
+
+            // Snapshot every approved-year subject (marks locked at approval).
+            // The syllabus course hours are frozen here too — the ceiling for
+            // the institute's entered attendance hours.
+            $transcript->subjects()->delete();
+            $codes = $service->subjectCodesFor($student);
+            $courseHours = $service->syllabusHoursFor($student);
+            foreach ($service->approvedSemesterYears($student) as $year) {
+                foreach ($service->marksForYear($transcript->enrollment_no, $year, $codes) as $m) {
+                    $ch = $courseHours[$m->subject_name] ?? null;
+                    $transcript->subjects()->create([
+                        'syllabus_year' => $year,
+                        'subject_code' => $codes[$m->subject_name] ?? $m->subject_code,
+                        'subject_name' => $m->subject_name,
+                        'theory_max_marks' => $m->theory_max_marks,
+                        'practical_max_marks' => $m->practical_max_marks,
+                        'theory_marks' => $m->theory_marks,
+                        'practical_marks' => $m->practical_marks,
+                        'grade' => $m->grade,
+                        'theory_hours' => null,
+                        'practical_hours' => null,
+                        'course_theory_hours' => is_array($ch) ? ($ch['theory'] ?: null) : null,
+                        'course_practical_hours' => is_array($ch) ? ($ch['practical'] ?: null) : null,
+                    ]);
+                }
+            }
+
+            $transcript->status = \App\Models\OldTranscript::STATUS_PENDING;
+            $transcript->amount = $fee;
+            $transcript->wallet_txn_id = $txn->id;
+            $transcript->request_approved_at = now();
+            $transcript->rejection_reason = null;
+            $transcript->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Transcript request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. The institute can now enter subject hours.',
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Reject / send back a 22-26 transcript (same semantics as old students).
+     */
+    public function Reject226Transcript(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'reason' => 'required|string|max:500',
+        ]);
+
+        try {
+            $transcript = \App\Models\OldTranscript::findOrFail($request->id);
+
+            if ($transcript->section !== '22_26' || !in_array($transcript->status, [
+                \App\Models\OldTranscript::STATUS_REQUEST,
+                \App\Models\OldTranscript::STATUS_SUBMITTED,
+            ], true)) {
+                return response()->json(['status' => 422, 'message' => 'This transcript cannot be rejected.'], 422);
+            }
+
+            $wasSubmitted = $transcript->status === \App\Models\OldTranscript::STATUS_SUBMITTED;
+
+            if ($wasSubmitted) {
+                $transcript->status = \App\Models\OldTranscript::STATUS_PENDING;
+                $transcript->rejection_reason = $request->reason;
+                $transcript->save();
+                $message = 'Transcript sent back to the institute with the rejection reason.';
+            } else {
+                $transcript->status = \App\Models\OldTranscript::STATUS_REJECTED;
+                $transcript->rejection_reason = $request->reason;
+                $transcript->save();
+                $message = 'Transcript request rejected.';
+            }
+
+            return response()->json(['status' => 200, 'message' => $message]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Final approval of a 22-26 transcript: issue date + unique transcript no
+     * (RAHSC/TR/{year}/{5 digits}) — identical to the old-student flow.
+     */
+    public function Approve226TranscriptFinal(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'issue_date' => 'required|string',
+        ]);
+
+        try {
+            $issueDate = \Carbon\Carbon::createFromFormat('d/m/Y', $request->issue_date);
+        } catch (\Throwable $e) {
+            return response()->json(['status' => 422, 'message' => 'Please enter a valid date of issue (dd/mm/yyyy).'], 422);
+        }
+
+        try {
+            $transcript = \App\Models\OldTranscript::with('subjects')->findOrFail($request->id);
+
+            if ($transcript->section !== '22_26' || $transcript->status !== \App\Models\OldTranscript::STATUS_SUBMITTED) {
+                return response()->json(['status' => 422, 'message' => 'This transcript is not waiting for final approval (institute must fill hours and send it first).'], 422);
+            }
+
+            // Re-run eligibility defensively before final approval.
+            $service = new \App\Services\Transcript226Service();
+            $student = $service->studentFor($transcript->enrollment_no);
+            if ($student) {
+                $checks = $service->eligibilityChecks($student);
+                $failing = array_values(array_filter($checks, fn ($c) => !$c['ok']));
+                if (count($failing) > 0) {
+                    $labels = array_map(fn ($c) => $c['message'], $failing);
+                    return response()->json(['status' => 422, 'message' => 'Eligibility no longer holds: ' . implode(' ', $labels)], 422);
+                }
+            }
+
+            // Ensure every subject row carries hours before approving.
+            $missing = $transcript->subjects->contains(fn ($s) => $s->theory_hours === null || $s->practical_hours === null);
+            if ($missing) {
+                return response()->json(['status' => 422, 'message' => 'Some subjects are missing theory/practical hours. Ask the institute to fill them.'], 422);
+            }
+
+            // Unique transcript number: RAHSC/TR/{approval year}/5 random digits.
+            do {
+                $transcriptNo = 'RAHSC/TR/' . date('Y') . '/' . str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+            } while (\App\Models\OldTranscript::where('transcript_no', $transcriptNo)->exists());
+
+            $transcript->transcript_no = $transcriptNo;
+            $transcript->issue_date = $issueDate->format('Y-m-d');
+            $transcript->status = \App\Models\OldTranscript::STATUS_APPROVED;
+            $transcript->approved_at = now();
+            $transcript->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Transcript approved successfully. Transcript No: ' . $transcriptNo,
+                'transcript_no' => $transcriptNo,
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Admin view of the hours the institute entered for a 22-26 transcript
+     * (read-only — same layout as the institute hour entry screen).
+     */
+    public function Fetch226TranscriptHours($transcriptId)
+    {
+        try {
+            $transcript = \App\Models\OldTranscript::with('subjects')
+                ->where('section', '22_26')
+                ->findOrFail($transcriptId);
+
+            $years = [];
+            foreach ($transcript->subjects->groupBy('syllabus_year') as $year => $rows) {
+                $years[] = [
+                    'year' => $year,
+                    'rows' => $rows->values()->map(function ($s) {
+                        return [
+                            'subject_code' => $s->subject_code,
+                            'subject_name' => $s->subject_name,
+                            'theory_max_marks' => $s->theory_max_marks,
+                            'practical_max_marks' => $s->practical_max_marks,
+                            'theory_marks' => $s->theory_marks,
+                            'practical_marks' => $s->practical_marks,
+                            'grade' => $s->grade,
+                            'theory_hours' => $s->theory_hours,
+                            'practical_hours' => $s->practical_hours,
+                            'course_theory_hours' => $s->course_theory_hours,
+                            'course_practical_hours' => $s->course_practical_hours,
+                        ];
+                    }),
+                ];
+            }
+
+            return response()->json([
+                'status' => 200,
+                'data' => [
+                    'enrollment_no' => $transcript->enrollment_no,
+                    'student_name' => $transcript->student_name,
+                    'course' => $transcript->course,
+                    'institute_name' => $transcript->institute_name,
+                    'status' => $transcript->status,
+                    'hours_submitted_at' => $transcript->hours_submitted_at
+                        ? $transcript->hours_submitted_at->format('d-m-Y h:i A')
+                        : null,
+                    'years' => $years,
+                ],
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Admin view of an approved 22-26 transcript — same official design.
+     */
+    public function View226Transcript($transcriptId)
+    {
+        $transcript = \App\Models\OldTranscript::with('subjects')
+            ->where('section', '22_26')
+            ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
+            ->findOrFail($transcriptId);
+
+        $data = (new \App\Services\Transcript226Service())->buildTranscriptViewData($transcript);
+
+        return view('admindashboard.old-student-transcript', $data);
     }
 
     /**
@@ -15791,5 +16233,449 @@ class AdminController extends Controller
         }
 
         abort(404, 'Unknown duplicate document type.');
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // STUDENT 22-26 — LOR (Letter of Recommendation)
+    // Simplified transcript flow: institute request → admin approve
+    // (eligibility + wallet debit, LOR number minted here) → approved.
+    // ═══════════════════════════════════════════════════════════════════════
+
+    /**
+     * Admin LOR lists per tab (request / approved), paginated + institute filter.
+     */
+    public function Fetch226Lors(Request $request)
+    {
+        try {
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\Lor226::query();
+            if ($tab === 'request') {
+                $query->where('status', \App\Models\Lor226::STATUS_REQUEST);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\Lor226::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            if ($request->filled('institute')) {
+                $query->where('institute_name', $request->institute);
+            }
+
+            $service = new \App\Services\Transcript226Service();
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($l) use ($tab, $service) {
+                $row = [
+                    'id' => $l->id,
+                    'institute_name' => $l->institute_name,
+                    'enrollment_no' => $l->enrollment_no,
+                    'student_name' => $l->student_name,
+                    'course' => $l->course,
+                    'status' => $l->status,
+                    'lor_no' => $l->lor_no,
+                    'issue_date' => $l->issue_date ? \Carbon\Carbon::parse($l->issue_date)->format('d-m-Y') : null,
+                    'amount' => $l->amount !== null ? (float) $l->amount : null,
+                    'rejection_reason' => $l->rejection_reason,
+                    'requested_at' => $l->requested_at ? $l->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $l->approved_at ? $l->approved_at->format('d-m-Y h:i A') : null,
+                ];
+
+                // Live eligibility + fee preview for the request tab.
+                if ($tab === 'request') {
+                    $student = $service->studentFor($l->enrollment_no);
+                    $checks = $student ? $service->eligibilityChecks($student) : null;
+                    $fee = \App\Models\DocumentFee226::resolveLorFee(false);
+                    $row['eligible'] = $checks
+                        ? collect($checks)->every(fn ($c) => $c['ok'])
+                        : false;
+                    $row['checks'] = $checks ? array_values($checks) : null;
+                    $row['fee'] = $fee;
+                    $row['fee_configured'] = $fee > 0;
+                    $row['has_approved_lor'] = \App\Models\Lor226::hasApprovedLor($l->enrollment_no);
+                }
+
+                return $row;
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Approve an LOR request — eligibility + fee + wallet checked, then the
+     * LOR number, serial and barcode are minted and the row is finalized.
+     */
+    public function Approve226Lor(Request $request)
+    {
+        $request->validate(['id' => 'required|integer']);
+
+        try {
+            $lor = \App\Models\Lor226::findOrFail($request->id);
+
+            if ($lor->status !== \App\Models\Lor226::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'This LOR request is not awaiting approval.'], 422);
+            }
+
+            if (\App\Models\Lor226::hasApprovedLor($lor->enrollment_no)) {
+                return response()->json(['status' => 422, 'message' => 'An LOR is already approved for this student.'], 422);
+            }
+
+            $service = new \App\Services\Transcript226Service();
+            $student = $service->studentFor($lor->enrollment_no);
+            if (!$student) {
+                return response()->json(['status' => 422, 'message' => '22-26 student not found for this enrollment.'], 422);
+            }
+
+            $checks = $service->eligibilityChecks($student);
+            $failing = array_values(array_filter($checks, fn ($c) => !$c['ok']));
+            if (count($failing) > 0) {
+                $labels = array_map(fn ($c) => $c['label'] . ': ' . $c['message'], $failing);
+                return response()->json(['status' => 'not_eligible', 'message' => 'Cannot approve — ' . implode(' | ', $labels)], 422);
+            }
+
+            $fee = \App\Models\DocumentFee226::resolveLorFee(false);
+            if ($fee <= 0) {
+                return response()->json(['status' => 'fee_not_configured', 'message' => 'LOR fee is not configured in the 22-26 Document Fee screen. Set it first.'], 422);
+            }
+
+            $institute = \App\Models\AddInstitute::find($lor->institute_id);
+            if (!$institute) {
+                return response()->json(['status' => 422, 'message' => 'Institute not found for this request.'], 422);
+            }
+
+            $walletService = new \App\Services\WalletService();
+            if (!$walletService->hasSufficientBalance($institute->id, $fee)) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Please top-up first.",
+                ], 422);
+            }
+
+            try {
+                $txn = $walletService->debit(
+                    $institute->id,
+                    $fee,
+                    'student_226_lor',
+                    $lor->enrollment_no,
+                    'admin',
+                    Auth::guard('admin')->id(),
+                    '22-26 LOR fee for ' . $lor->student_name . ' (' . $lor->enrollment_no . ')'
+                );
+            } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Approval was not saved.",
+                ], 422);
+            }
+
+            // Unique LOR number: RAHSC/LOR/{approval year}/5 random digits.
+            do {
+                $lorNo = 'RAHSC/LOR/' . date('Y') . '/' . str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+            } while (\App\Models\Lor226::where('lor_no', $lorNo)->exists());
+
+            // Site-wide-unique serial + barcode (same discipline as every document).
+            $pair = \App\Services\UniqueDocumentNumberService::generatePair();
+
+            $lor->status = \App\Models\Lor226::STATUS_APPROVED;
+            $lor->amount = $fee;
+            $lor->wallet_txn_id = $txn->id;
+            $lor->lor_no = $lorNo;
+            $lor->serial_no = $pair[0];
+            $lor->barcode = $pair[1];
+            $lor->issue_date = now()->toDateString();
+            $lor->approved_at = now();
+            $lor->rejection_reason = null;
+            $lor->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'LOR request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. LOR No: ' . $lorNo,
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'LOR request not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Reject an LOR request with a reason (visible to the institute).
+     */
+    public function Reject226Lor(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'reason' => 'required|string|max:500',
+        ]);
+
+        try {
+            $lor = \App\Models\Lor226::findOrFail($request->id);
+
+            if ($lor->status !== \App\Models\Lor226::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'Only pending LOR requests can be rejected.'], 422);
+            }
+
+            $lor->status = \App\Models\Lor226::STATUS_REJECTED;
+            $lor->rejection_reason = $request->reason;
+            $lor->save();
+
+            return response()->json(['status' => 200, 'message' => 'LOR request rejected.']);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'LOR request not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Admin views the approved LOR document.
+     */
+    public function View226Lor($lorId)
+    {
+        $lor = \App\Models\Lor226::where('id', $lorId)
+            ->where('status', \App\Models\Lor226::STATUS_APPROVED)
+            ->firstOrFail();
+
+        return view('institute.226-lor-view', ['lor' => $lor]);
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // STUDENT 22-26 — MOI (Medium of Instruction)
+    // Same eligibility and simplified flow as the LOR: institute sends a
+    // request → admin approves (eligibility + wallet debit) → institute views
+    // the approved MOI. No hours stage.
+    // ═══════════════════════════════════════════════════════════════════════
+
+    /**
+     * Admin MOI lists per tab (request / approved), paginated, with institute
+     * filter and live eligibility + fee preview on the request tab.
+     */
+    public function Fetch226Moi(Request $request)
+    {
+        try {
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\Moi226::query();
+            if ($tab === 'request') {
+                $query->where('status', \App\Models\Moi226::STATUS_REQUEST);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\Moi226::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            if ($request->filled('institute')) {
+                $query->where('institute_name', $request->institute);
+            }
+
+            $service = new \App\Services\Transcript226Service();
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($m) use ($tab, $service) {
+                $row = [
+                    'id' => $m->id,
+                    'institute_name' => $m->institute_name,
+                    'enrollment_no' => $m->enrollment_no,
+                    'student_name' => $m->student_name,
+                    'course' => $m->course,
+                    'status' => $m->status,
+                    'moi_no' => $m->moi_no,
+                    'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
+                    'amount' => $m->amount !== null ? (float) $m->amount : null,
+                    'rejection_reason' => $m->rejection_reason,
+                    'requested_at' => $m->requested_at ? $m->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $m->approved_at ? $m->approved_at->format('d-m-Y h:i A') : null,
+                ];
+
+                // Live eligibility + fee preview for the request tab.
+                if ($tab === 'request') {
+                    $student = $service->studentFor($m->enrollment_no);
+                    $checks = $student ? $service->eligibilityChecks($student) : null;
+                    $fee = \App\Models\DocumentFee226::resolveMoiFee(false);
+                    $row['eligible'] = $checks
+                        ? collect($checks)->every(fn ($c) => $c['ok'])
+                        : false;
+                    $row['checks'] = $checks ? array_values($checks) : null;
+                    $row['fee'] = $fee;
+                    $row['fee_configured'] = $fee > 0;
+                    $row['has_approved_moi'] = \App\Models\Moi226::hasApprovedMoi($m->enrollment_no);
+                }
+
+                return $row;
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Approve an MOI request — eligibility + fee + wallet checked, then the
+     * MOI number, serial and barcode are minted and the row is finalized.
+     */
+    public function Approve226Moi(Request $request)
+    {
+        $request->validate(['id' => 'required|integer']);
+
+        try {
+            $moi = \App\Models\Moi226::findOrFail($request->id);
+
+            if ($moi->status !== \App\Models\Moi226::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'This MOI request is not awaiting approval.'], 422);
+            }
+
+            if (\App\Models\Moi226::hasApprovedMoi($moi->enrollment_no)) {
+                return response()->json(['status' => 422, 'message' => 'An MOI is already approved for this student.'], 422);
+            }
+
+            $service = new \App\Services\Transcript226Service();
+            $student = $service->studentFor($moi->enrollment_no);
+            if (!$student) {
+                return response()->json(['status' => 422, 'message' => '22-26 student not found for this enrollment.'], 422);
+            }
+
+            $checks = $service->eligibilityChecks($student);
+            $failing = array_values(array_filter($checks, fn ($c) => !$c['ok']));
+            if (count($failing) > 0) {
+                $labels = array_map(fn ($c) => $c['label'] . ': ' . $c['message'], $failing);
+                return response()->json(['status' => 'not_eligible', 'message' => 'Cannot approve — ' . implode(' | ', $labels)], 422);
+            }
+
+            $fee = \App\Models\DocumentFee226::resolveMoiFee(false);
+            if ($fee <= 0) {
+                return response()->json(['status' => 'fee_not_configured', 'message' => 'MOI fee is not configured in the 22-26 Document Fee screen. Set it first.'], 422);
+            }
+
+            $institute = \App\Models\AddInstitute::find($moi->institute_id);
+            if (!$institute) {
+                return response()->json(['status' => 422, 'message' => 'Institute not found for this request.'], 422);
+            }
+
+            $walletService = new \App\Services\WalletService();
+            if (!$walletService->hasSufficientBalance($institute->id, $fee)) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Please top-up first.",
+                ], 422);
+            }
+
+            try {
+                $txn = $walletService->debit(
+                    $institute->id,
+                    $fee,
+                    'student_226_moi',
+                    $moi->enrollment_no,
+                    'admin',
+                    Auth::guard('admin')->id(),
+                    '22-26 MOI fee for ' . $moi->student_name . ' (' . $moi->enrollment_no . ')'
+                );
+            } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+                $currentBalance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$currentBalance}, Required: Rs {$fee}. Approval was not saved.",
+                ], 422);
+            }
+
+            // Unique MOI number: RAHSC/MOI/{approval year}/5 random digits.
+            do {
+                $moiNo = 'RAHSC/MOI/' . date('Y') . '/' . str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+            } while (\App\Models\Moi226::where('moi_no', $moiNo)->exists());
+
+            // Site-wide-unique serial + barcode (same discipline as every document).
+            $pair = \App\Services\UniqueDocumentNumberService::generatePair();
+
+            $moi->status = \App\Models\Moi226::STATUS_APPROVED;
+            $moi->amount = $fee;
+            $moi->wallet_txn_id = $txn->id;
+            $moi->moi_no = $moiNo;
+            $moi->serial_no = $pair[0];
+            $moi->barcode = $pair[1];
+            $moi->issue_date = now()->toDateString();
+            $moi->approved_at = now();
+            $moi->rejection_reason = null;
+            $moi->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'MOI request approved. Fee Rs ' . number_format($fee, 2) . ' debited from the institute wallet. MOI No: ' . $moiNo,
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'MOI request not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Reject an MOI request with a reason (visible to the institute).
+     */
+    public function Reject226Moi(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'reason' => 'required|string|max:500',
+        ]);
+
+        try {
+            $moi = \App\Models\Moi226::findOrFail($request->id);
+
+            if ($moi->status !== \App\Models\Moi226::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'Only pending MOI requests can be rejected.'], 422);
+            }
+
+            $moi->status = \App\Models\Moi226::STATUS_REJECTED;
+            $moi->rejection_reason = $request->reason;
+            $moi->save();
+
+            return response()->json(['status' => 200, 'message' => 'MOI request rejected.']);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'MOI request not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Admin views the approved MOI document.
+     */
+    public function View226Moi($moiId)
+    {
+        $moi = \App\Models\Moi226::where('id', $moiId)
+            ->where('status', \App\Models\Moi226::STATUS_APPROVED)
+            ->firstOrFail();
+
+        return view('institute.226-moi-view', ['moi' => $moi]);
     }
 }

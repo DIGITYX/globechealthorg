@@ -15,6 +15,7 @@ class OldTranscript extends Model
     public const STATUS_REJECTED = 'rejected';
 
     protected $fillable = [
+        'section',
         'institute_id',
         'institute_name',
         'enrollment_no',
@@ -57,11 +58,13 @@ class OldTranscript extends Model
 
     /**
      * True when this student already has an approved transcript (duplicates are
-     * not allowed — first transcript only).
+     * not allowed — first transcript only). Section-aware: a student can have
+     * one 'old' transcript; 22-26 students have their own.
      */
-    public static function hasApprovedTranscript(string $enrollmentNo): bool
+    public static function hasApprovedTranscript(string $enrollmentNo, string $section = 'old'): bool
     {
         return self::where('enrollment_no', $enrollmentNo)
+            ->where('section', $section)
             ->where('status', self::STATUS_APPROVED)
             ->exists();
     }
@@ -69,9 +72,10 @@ class OldTranscript extends Model
     /**
      * True when there is an active (in-flight) transcript request for the student.
      */
-    public static function hasActiveRequest(string $enrollmentNo): bool
+    public static function hasActiveRequest(string $enrollmentNo, string $section = 'old'): bool
     {
         return self::where('enrollment_no', $enrollmentNo)
+            ->where('section', $section)
             ->whereIn('status', [self::STATUS_REQUEST, self::STATUS_PENDING, self::STATUS_SUBMITTED])
             ->exists();
     }

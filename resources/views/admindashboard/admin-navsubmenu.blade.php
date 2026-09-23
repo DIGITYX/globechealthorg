@@ -67,6 +67,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-22-26-exam-held"><i class="bi bi-calendar-check me-2"></i>exam held</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-22-26-center-fee-add"><i class="bi bi-currency-rupee me-2"></i>add center fee</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-22-26-center-fee-view"><i class="bi bi-table me-2"></i>view center fee</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-academics-22-26-document-fee"><i class="bi bi-cash-coin me-2"></i>document fee</li>
         </ul>
     </div>
 
@@ -107,6 +108,9 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-marksheet-pending"><i class="bi bi-hourglass-split me-2"></i>marksheet pending</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-marksheet-approved"><i class="bi bi-check-circle me-2"></i>marksheet approved</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-certificate"><i class="bi bi-file-earmark-medical me-2"></i>certificate</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-transcript"><i class="bi bi-file-earmark-text me-2"></i>transcript</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-lor"><i class="bi bi-envelope-paper me-2"></i>lor</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-moi"><i class="bi bi-translate me-2"></i>moi</li>
         </ul>
     </div>
 

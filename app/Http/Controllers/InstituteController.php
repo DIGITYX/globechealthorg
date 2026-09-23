@@ -4799,7 +4799,6 @@ class InstituteController extends Controller
     public function InstituteRequestTranscript(Request $request)
     {
         $request->validate(['enrollment_no' => 'required|string']);
-
         try {
             $institute = Auth::guard('center')->user();
             $enrollmentNo = trim((string) $request->enrollment_no);
@@ -4883,7 +4882,8 @@ class InstituteController extends Controller
             $institute = Auth::guard('center')->user();
             $tab = $request->get('tab', 'request');
 
-            $query = \App\Models\OldTranscript::where('institute_id', $institute->id);
+            $query = \App\Models\OldTranscript::where('institute_id', $institute->id)
+                ->where('section', 'old');
             if ($tab === 'request') {
                 $query->whereIn('status', [
                     \App\Models\OldTranscript::STATUS_REQUEST,
@@ -4955,6 +4955,7 @@ class InstituteController extends Controller
             $transcript = \App\Models\OldTranscript::with('subjects')
                 ->where('id', $transcriptId)
                 ->where('institute_id', $institute->id)
+                ->where('section', 'old')
                 ->whereIn('status', [
                     \App\Models\OldTranscript::STATUS_PENDING,
                     \App\Models\OldTranscript::STATUS_SUBMITTED,
@@ -5022,6 +5023,7 @@ class InstituteController extends Controller
             $institute = Auth::guard('center')->user();
             $transcript = \App\Models\OldTranscript::where('id', $request->transcript_id)
                 ->where('institute_id', $institute->id)
+                ->where('section', 'old')
                 ->firstOrFail();
 
             if ($transcript->status !== \App\Models\OldTranscript::STATUS_PENDING) {
@@ -5110,6 +5112,7 @@ class InstituteController extends Controller
         $transcript = \App\Models\OldTranscript::with('subjects')
             ->where('id', $transcriptId)
             ->where('institute_id', $institute->id)
+            ->where('section', 'old')
             ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
             ->firstOrFail();
 
@@ -5130,6 +5133,318 @@ class InstituteController extends Controller
      * Institute enters an enrollment → eligibility + fee preview per document
      * type (transcript / marksheet / certificate) with checkboxes.
      */
+    /* ───────────────────────────────────────────────────────────────────
+     * STUDENT 22-26 TRANSCRIPT — same flow as old students, resolved
+     * against the 22-26 tables (section = 22_26 rows of old_transcripts).
+     * ─────────────────────────────────────────────────────────────────── */
+
+    /**
+     * Institute requests a 22-26 student transcript: ownership + guards +
+     * eligibility preview happen admin-side on approve; here only ownership,
+     * duplicates and in-flight requests are checked.
+     */
+    public function Institute226RequestTranscript(Request $request)
+    {
+        $request->validate(['enrollment_no' => 'required|string']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+
+            $student = \App\Models\OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentNo)
+                ->where('old_centre', $institute->institute_name)
+                ->first();
+
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No 22-26 student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            if (\App\Models\OldTranscript::hasApprovedTranscript($enrollmentNo, '22_26')) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A transcript is already approved for this student. Duplicate transcripts are not allowed.',
+                ], 422);
+            }
+
+            if (\App\Models\OldTranscript::hasActiveRequest($enrollmentNo, '22_26')) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A transcript request for this student is already in progress.',
+                ], 422);
+            }
+
+            $transcript = \App\Models\OldTranscript::create([
+                'section' => '22_26',
+                'institute_id' => $institute->id,
+                'institute_name' => $institute->institute_name,
+                'enrollment_no' => $enrollmentNo,
+                'student_name' => $student->old_name ?? '',
+                'course' => $student->old_course ?? '',
+                'department' => $student->old_course_department ?? null,
+                'status' => \App\Models\OldTranscript::STATUS_REQUEST,
+                'requested_at' => now(),
+            ]);
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Transcript request sent to admin for approval.',
+                'id' => $transcript->id,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute 22-26 transcript lists per tab (request / pending / approved),
+     * paginated 10 per page — same shape as the old-student lists.
+     */
+    public function Institute226TranscriptLists(Request $request)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\OldTranscript::where('institute_id', $institute->id)
+                ->where('section', '22_26');
+            if ($tab === 'request') {
+                $query->whereIn('status', [
+                    \App\Models\OldTranscript::STATUS_REQUEST,
+                    \App\Models\OldTranscript::STATUS_REJECTED,
+                ]);
+            } elseif ($tab === 'pending') {
+                $query->whereIn('status', [
+                    \App\Models\OldTranscript::STATUS_PENDING,
+                    \App\Models\OldTranscript::STATUS_SUBMITTED,
+                ]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\OldTranscript::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($t) {
+                return [
+                    'id' => $t->id,
+                    'enrollment_no' => $t->enrollment_no,
+                    'student_name' => $t->student_name,
+                    'course' => $t->course,
+                    'status' => $t->status,
+                    'transcript_no' => $t->transcript_no,
+                    'issue_date' => $t->issue_date ? \Carbon\Carbon::parse($t->issue_date)->format('d-m-Y') : null,
+                    'amount' => $t->amount !== null ? (float) $t->amount : null,
+                    'rejection_reason' => $t->rejection_reason,
+                    'requested_at' => $t->requested_at ? $t->requested_at->format('d-m-Y h:i A') : null,
+                    'request_approved_at' => $t->request_approved_at ? $t->request_approved_at->format('d-m-Y h:i A') : null,
+                    'hours_submitted_at' => $t->hours_submitted_at ? $t->hours_submitted_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $t->approved_at ? $t->approved_at->format('d-m-Y h:i A') : null,
+                    'subjects_count' => $t->subjects()->count(),
+                    'hours_missing' => $t->subjects()
+                        ->whereNull('theory_hours')
+                        ->orWhereNull('practical_hours')
+                        ->count(),
+                ];
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Subjects (grouped by approved year) of a pending/submitted 22-26
+     * transcript — including the frozen syllabus course hours for display.
+     */
+    public function FetchInstitute226TranscriptSubjects($transcriptId)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $transcript = \App\Models\OldTranscript::with('subjects')
+                ->where('id', $transcriptId)
+                ->where('institute_id', $institute->id)
+                ->where('section', '22_26')
+                ->whereIn('status', [
+                    \App\Models\OldTranscript::STATUS_PENDING,
+                    \App\Models\OldTranscript::STATUS_SUBMITTED,
+                ])
+                ->firstOrFail();
+
+            $years = [];
+            foreach ($transcript->subjects->groupBy('syllabus_year') as $year => $rows) {
+                $years[] = [
+                    'year' => $year,
+                    'rows' => $rows->values()->map(function ($s) {
+                        return [
+                            'subject_id' => $s->id,
+                            'subject_code' => $s->subject_code,
+                            'subject_name' => $s->subject_name,
+                            'theory_max_marks' => $s->theory_max_marks,
+                            'practical_max_marks' => $s->practical_max_marks,
+                            'theory_marks' => $s->theory_marks,
+                            'practical_marks' => $s->practical_marks,
+                            'grade' => $s->grade,
+                            'theory_hours' => $s->theory_hours,
+                            'practical_hours' => $s->practical_hours,
+                            'course_theory_hours' => $s->course_theory_hours,
+                            'course_practical_hours' => $s->course_practical_hours,
+                        ];
+                    }),
+                ];
+            }
+
+            return response()->json([
+                'status' => 200,
+                'data' => [
+                    'transcript_id' => $transcript->id,
+                    'enrollment_no' => $transcript->enrollment_no,
+                    'student_name' => $transcript->student_name,
+                    'course' => $transcript->course,
+                    'status' => $transcript->status,
+                    'editable' => $transcript->status === \App\Models\OldTranscript::STATUS_PENDING,
+                    'rejection_reason' => $transcript->rejection_reason,
+                    'years' => $years,
+                ],
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Save the institute-entered attendance hours for a pending 22-26
+     * transcript (course-hour ceilings enforced on the frontend).
+     */
+    public function SaveInstitute226TranscriptHours(Request $request)
+    {
+        $request->validate([
+            'transcript_id' => 'required|integer',
+            'subjects' => 'required|array|min:1',
+            'subjects.*.subject_id' => 'required|integer',
+            'subjects.*.theory_hours' => 'required|integer|min:0|max:5000',
+            'subjects.*.practical_hours' => 'required|integer|min:0|max:5000',
+        ]);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $transcript = \App\Models\OldTranscript::where('id', $request->transcript_id)
+                ->where('institute_id', $institute->id)
+                ->where('section', '22_26')
+                ->firstOrFail();
+
+            if ($transcript->status !== \App\Models\OldTranscript::STATUS_PENDING) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Hours can only be edited while the transcript is pending with the institute.',
+                ], 422);
+            }
+
+            foreach ($request->subjects as $entry) {
+                $subject = $transcript->subjects()
+                    ->where('id', $entry['subject_id'])
+                    ->first();
+                if (!$subject) {
+                    continue;
+                }
+                $subject->update([
+                    'theory_hours' => (int) $entry['theory_hours'],
+                    'practical_hours' => (int) $entry['practical_hours'],
+                ]);
+            }
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Subject hours saved. Click “Send for Approval” when you are done.',
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute re-sends the 22-26 transcript (with hours) for final approval:
+     * pending → submitted.
+     */
+    public function Submit226TranscriptForApproval(Request $request)
+    {
+        $request->validate(['transcript_id' => 'required|integer']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $transcript = \App\Models\OldTranscript::with('subjects')
+                ->where('id', $request->transcript_id)
+                ->where('institute_id', $institute->id)
+                ->where('section', '22_26')
+                ->firstOrFail();
+
+            if ($transcript->status !== \App\Models\OldTranscript::STATUS_PENDING) {
+                return response()->json(['status' => 422, 'message' => 'This transcript is not pending with the institute.'], 422);
+            }
+
+            $missing = $transcript->subjects->contains(fn ($s) => $s->theory_hours === null || $s->practical_hours === null);
+            if ($missing) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'Please fill theory and practical hours for every subject before sending for approval.',
+                ], 422);
+            }
+
+            $transcript->status = \App\Models\OldTranscript::STATUS_SUBMITTED;
+            $transcript->rejection_reason = null;
+            $transcript->hours_submitted_at = now();
+            $transcript->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Transcript sent to admin for final approval.',
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Transcript not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute view of an approved 22-26 transcript — plain white layout
+     * (same style as the institute result marksheet).
+     */
+    public function Institute226ViewTranscript($transcriptId)
+    {
+        $institute = Auth::guard('center')->user();
+        $transcript = \App\Models\OldTranscript::with('subjects')
+            ->where('id', $transcriptId)
+            ->where('institute_id', $institute->id)
+            ->where('section', '22_26')
+            ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
+            ->firstOrFail();
+
+        $data = (new \App\Services\Transcript226Service())->buildTranscriptViewData($transcript);
+        $data['sign'] = \App\Models\AddSign::first();
+
+        return view('institute.institute-transcript-view', $data);
+    }
+
     public function InstituteDuplicateLookup(Request $request)
     {
         $request->validate(['enrollment_no' => 'required|string']);
@@ -5283,6 +5598,7 @@ class InstituteController extends Controller
                     }
                 } elseif ($type === \App\Models\OldDuplicateDocument::TYPE_TRANSCRIPT) {
                     $original = \App\Models\OldTranscript::where('enrollment_no', $enrollmentNo)
+                        ->where('section', 'old')
                         ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
                         ->orderByDesc('id')
                         ->first();
@@ -5444,5 +5760,267 @@ class InstituteController extends Controller
             return null;
         }
         return [$student, $student->old_course ?? $student->course ?? ''];
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // STUDENT 22-26 — LOR (Letter of Recommendation)
+    // Same eligibility as the transcript; simplified flow: institute sends a
+    // request → admin approves (eligibility + wallet debit) → institute views
+    // the approved LOR. No hours stage.
+    // ═══════════════════════════════════════════════════════════════════════
+
+    /**
+     * Institute sends an LOR request for a 22-26 student.
+     */
+    public function Institute226RequestLor(Request $request)
+    {
+        $request->validate(['enrollment_no' => 'required|string']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+
+            $student = \App\Models\OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentNo)
+                ->where('old_centre', $institute->institute_name)
+                ->first();
+
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No 22-26 student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            if (\App\Models\Lor226::hasApprovedLor($enrollmentNo)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'An LOR is already approved for this student.',
+                ], 422);
+            }
+
+            if (\App\Models\Lor226::hasActiveRequest($enrollmentNo)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'An LOR request for this student is already in progress.',
+                ], 422);
+            }
+
+            $lor = \App\Models\Lor226::create([
+                'institute_id' => $institute->id,
+                'institute_name' => $institute->institute_name,
+                'enrollment_no' => $enrollmentNo,
+                'student_name' => $student->old_name ?? '',
+                'course' => $student->old_course ?? '',
+                'department' => $student->old_course_department ?? null,
+                'status' => \App\Models\Lor226::STATUS_REQUEST,
+                'requested_at' => now(),
+            ]);
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'LOR request sent to admin for approval.',
+                'id' => $lor->id,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute LOR lists per tab (request / approved), paginated.
+     */
+    public function Institute226LorLists(Request $request)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\Lor226::where('institute_id', $institute->id);
+            if ($tab === 'request') {
+                $query->whereIn('status', [\App\Models\Lor226::STATUS_REQUEST, \App\Models\Lor226::STATUS_REJECTED]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\Lor226::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($l) {
+                return [
+                    'id' => $l->id,
+                    'enrollment_no' => $l->enrollment_no,
+                    'student_name' => $l->student_name,
+                    'course' => $l->course,
+                    'status' => $l->status,
+                    'lor_no' => $l->lor_no,
+                    'issue_date' => $l->issue_date ? \Carbon\Carbon::parse($l->issue_date)->format('d-m-Y') : null,
+                    'amount' => $l->amount !== null ? (float) $l->amount : null,
+                    'rejection_reason' => $l->rejection_reason,
+                    'requested_at' => $l->requested_at ? $l->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $l->approved_at ? $l->approved_at->format('d-m-Y h:i A') : null,
+                ];
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute views the approved LOR document.
+     */
+    public function Institute226ViewLor($lorId)
+    {
+        $institute = Auth::guard('center')->user();
+        $lor = \App\Models\Lor226::where('id', $lorId)
+            ->where('institute_id', $institute->id)
+            ->where('status', \App\Models\Lor226::STATUS_APPROVED)
+            ->firstOrFail();
+
+        return view('institute.226-lor-view', ['lor' => $lor]);
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // STUDENT 22-26 — MOI (Medium of Instruction)
+    // Same eligibility and simplified flow as the LOR: institute sends a
+    // request → admin approves (eligibility + wallet debit) → institute views
+    // the approved MOI. No hours stage.
+    // ═══════════════════════════════════════════════════════════════════════
+
+    /**
+     * Institute sends an MOI request for a 22-26 student.
+     */
+    public function Institute226RequestMoi(Request $request)
+    {
+        $request->validate(['enrollment_no' => 'required|string']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+
+            $student = \App\Models\OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentNo)
+                ->where('old_centre', $institute->institute_name)
+                ->first();
+
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No 22-26 student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            if (\App\Models\Moi226::hasApprovedMoi($enrollmentNo)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'An MOI is already approved for this student.',
+                ], 422);
+            }
+
+            if (\App\Models\Moi226::hasActiveRequest($enrollmentNo)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'An MOI request for this student is already in progress.',
+                ], 422);
+            }
+
+            $moi = \App\Models\Moi226::create([
+                'institute_id' => $institute->id,
+                'institute_name' => $institute->institute_name,
+                'enrollment_no' => $enrollmentNo,
+                'student_name' => $student->old_name ?? '',
+                'course' => $student->old_course ?? '',
+                'department' => $student->old_course_department ?? null,
+                'status' => \App\Models\Moi226::STATUS_REQUEST,
+                'requested_at' => now(),
+            ]);
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'MOI request sent to admin for approval.',
+                'id' => $moi->id,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute MOI lists per tab (request / approved), paginated.
+     */
+    public function Institute226MoiLists(Request $request)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $tab = $request->get('tab', 'request');
+
+            $query = \App\Models\Moi226::where('institute_id', $institute->id);
+            if ($tab === 'request') {
+                $query->whereIn('status', [\App\Models\Moi226::STATUS_REQUEST, \App\Models\Moi226::STATUS_REJECTED]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\Moi226::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($m) {
+                return [
+                    'id' => $m->id,
+                    'enrollment_no' => $m->enrollment_no,
+                    'student_name' => $m->student_name,
+                    'course' => $m->course,
+                    'status' => $m->status,
+                    'moi_no' => $m->moi_no,
+                    'issue_date' => $m->issue_date ? \Carbon\Carbon::parse($m->issue_date)->format('d-m-Y') : null,
+                    'amount' => $m->amount !== null ? (float) $m->amount : null,
+                    'rejection_reason' => $m->rejection_reason,
+                    'requested_at' => $m->requested_at ? $m->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $m->approved_at ? $m->approved_at->format('d-m-Y h:i A') : null,
+                ];
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute views the approved MOI document.
+     */
+    public function Institute226ViewMoi($moiId)
+    {
+        $institute = Auth::guard('center')->user();
+        $moi = \App\Models\Moi226::where('id', $moiId)
+            ->where('institute_id', $institute->id)
+            ->where('status', \App\Models\Moi226::STATUS_APPROVED)
+            ->firstOrFail();
+
+        return view('institute.226-moi-view', ['moi' => $moi]);
     }
 }

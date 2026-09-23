@@ -5386,4 +5386,458 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         });
         $('button[data-bs-target="#inst-old-d-req-pane"]').on('shown.bs.tab', function () { loadInstOldDuplicates('request'); });
         $('button[data-bs-target="#inst-old-d-app-pane"]').on('shown.bs.tab', function () { loadInstOldDuplicates('approved'); });
+
+        // ═════════════════════════════════════════════════════════
+        // STUDENT 22-26 TRANSCRIPT (institute) — request / pending / approved
+        // Same flow as old students; course hours come from the 22-26 syllabus.
+        // ═════════════════════════════════════════════════════════
+        var inst226TActiveTab = 'request';
+
+        function inst226TMsg(sel, type, msg) {
+            var icon = type === 'success' ? 'bi-check-circle' : (type === 'warning' ? 'bi-exclamation-triangle' : 'bi-x-circle');
+            $(sel).html('<div class="alert alert-' + type + ' fze py-2 mb-2"><i class="bi ' + icon + ' me-2"></i>' + msg + '</div>');
+        }
+
+        function inst226TRenderTab(tab, page) {
+            page = page || 1;
+            inst226TActiveTab = tab;
+            var tbodyMap = { request: '#inst-226-t-request-tbody', pending: '#inst-226-t-pending-tbody', approved: '#inst-226-t-approved-tbody' };
+            var emptyMap = { request: '#inst-226-t-request-empty', pending: '#inst-226-t-pending-empty', approved: '#inst-226-t-approved-empty' };
+            var $tbody = $(tbodyMap[tab]);
+            $tbody.html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(emptyMap[tab]).hide();
+            $.get('{{ route("institute-226-transcripts") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbodyMap[tab], pg, function (p) { inst226TRenderTab(tab, p); });
+                if (!rows.length) {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (t, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'request') {
+                        var statusBadge = t.status === 'rejected'
+                            ? '<span class="badge bg-danger fze" title="' + (t.rejection_reason || '') + '">Rejected</span>'
+                            : '<span class="badge bg-warning text-dark fze">Waiting for admin</span>';
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + t.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
+                            '<td class="text-center fze">' + statusBadge + '</td>' +
+                            '<td class="fze text-center">' + (t.requested_at || '-') + '</td></tr>';
+                    } else if (tab === 'pending') {
+                        var isSubmitted = t.status === 'submitted';
+                        var pStatus = isSubmitted
+                            ? '<span class="badge bg-primary fze">Sent for approval — read only</span>'
+                            : '<span class="badge bg-info text-dark fze">Enter subject hours</span>';
+                        var pAction = '<button class="btn btn-sm btn-success fze inst-226-t-hours" data-id="' + t.id + '"><i class="bi bi-clock-history me-1"></i>Enter Hours</button>';
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + t.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
+                            '<td class="text-center">' + pStatus + '</td>' +
+                            '<td class="text-center">' + pAction + '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + t.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (t.course || '-') + '</td>' +
+                            '<td class="fze">' + (t.transcript_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + (t.issue_date || '-') + '</td>' +
+                            '<td class="text-center"><a href="{{ url("institute/226-transcript/view") }}/' + t.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $tbody.html(html);
+                $(emptyMap[tab]).hide();
+            }).fail(function () {
+                $tbody.html('');
+                $(emptyMap[tab]).show();
+            });
+        }
+
+        $('#v-pills-student-226-transcript-tab').on('shown.bs.tab', function () {
+            inst226TRenderTab('request');
+        });
+        $('button[data-bs-target="#inst-226-t-request-pane"]').on('shown.bs.tab', function () { inst226TRenderTab('request'); });
+        $('button[data-bs-target="#inst-226-t-pending-pane"]').on('shown.bs.tab', function () { inst226TRenderTab('pending'); });
+        $('button[data-bs-target="#inst-226-t-approved-pane"]').on('shown.bs.tab', function () { inst226TRenderTab('approved'); });
+
+        // Send transcript request to admin
+        $('#inst-226-t-request-btn').on('click', function () {
+            var enroll = $('#inst-226-t-enrollment').val().trim();
+            if (!enroll) {
+                inst226TMsg('.result-inst-226-t-request', 'danger', 'Please enter an enrollment number.');
+                return;
+            }
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-226-transcript-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+                inst226TMsg('.result-inst-226-t-request', 'success', res.message || 'Request sent.');
+                $('#inst-226-t-enrollment').val('');
+                inst226TRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                inst226TMsg('.result-inst-226-t-request', 'danger', msg);
+            }).always(function () {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Request');
+            });
+        });
+
+        // Open the hours-entry modal for a pending 22-26 transcript
+        function inst226TLoadHoursModal(id) {
+            $('#inst-226-t-hours-id').val(id);
+            $('.result-inst-226-t-hours').html('');
+            $('#inst-226-t-hours-body').html('<p class="text-center text-muted fze py-3"><i class="bi bi-hourglass-split me-2"></i>Loading subjects...</p>');
+            $('#inst-226-t-save-hours-btn').prop('disabled', true);
+            $('#inst-226-t-send-btn').prop('disabled', true);
+            new bootstrap.Modal(document.getElementById('inst226THoursModal')).show();
+
+            $.get('{{ url("institute/226-transcript/subjects") }}/' + id, { _t: Date.now() }, function (res) {
+                var data = res.data;
+                $('#inst-226-t-hours-info').html('<strong>' + data.student_name + '</strong> — ' + data.enrollment_no + ' &nbsp;|&nbsp; ' + data.course +
+                    (data.rejection_reason ? ' &nbsp;<span class="text-danger">Note: ' + data.rejection_reason + '</span>' : ''));
+                var body = '';
+                data.years.forEach(function (yr) {
+                    body += '<h6 class="main-font fw-bold fze mt-3" style="background-color:#f9f0c9; padding:5px;">' + yr.year + '</h6>';
+                    body += '<div class="table-responsive"><table class="table table-bordered table-sm mb-2">' +
+                        '<thead><tr>' +
+                        '<th class="fze">Subject Code</th>' +
+                        '<th class="fze">Subject</th>' +
+                        '<th class="fze text-center">Max Marks (T/P)</th>' +
+                        '<th class="fze text-center">Obtained (T/P)</th>' +
+                        '<th class="fze text-center">Grade</th>' +
+                        '<th class="fze text-center">Course Hours (T/P)</th>' +
+                        '<th class="fze text-center">Theory Hours</th>' +
+                        '<th class="fze text-center">Practical Hours</th>' +
+                        '</tr></thead><tbody>';
+                    yr.rows.forEach(function (r) {
+                        var thVal = r.theory_hours != null ? r.theory_hours : '';
+                        var phVal = r.practical_hours != null ? r.practical_hours : '';
+                        var cth = r.course_theory_hours != null ? parseInt(r.course_theory_hours, 10) : null;
+                        var cph = r.course_practical_hours != null ? parseInt(r.course_practical_hours, 10) : null;
+                        var chTxt = (cth != null ? cth : '-') + ' / ' + (cph != null ? cph : '-');
+                        var thAttrs = 'type="number" min="0" class="form-control form-control-sm fze text-center inst-226-t-th" data-sid="' + r.subject_id + '" value="' + thVal + '"';
+                        var phAttrs = 'type="number" min="0" class="form-control form-control-sm fze text-center inst-226-t-ph" data-sid="' + r.subject_id + '" value="' + phVal + '"';
+                        if (cth != null) thAttrs += ' max="' + cth + '"';
+                        if (cph != null) phAttrs += ' max="' + cph + '"';
+                        if (!data.editable) { thAttrs += ' disabled'; phAttrs += ' disabled'; }
+                        body += '<tr>' +
+                            '<td class="fze">' + (r.subject_code || '-') + '</td>' +
+                            '<td class="fze">' + r.subject_name + '</td>' +
+                            '<td class="fze text-center">' + (r.theory_max_marks || 0) + ' / ' + (r.practical_max_marks || 0) + '</td>' +
+                            '<td class="fze text-center">' + (r.theory_marks || 0) + ' / ' + (r.practical_marks || 0) + '</td>' +
+                            '<td class="fze text-center">' + (r.grade || '-') + '</td>' +
+                            '<td class="fze text-center fw-bold">' + chTxt + '</td>' +
+                            '<td class="text-center"><input ' + thAttrs + '></td>' +
+                            '<td class="text-center"><input ' + phAttrs + '></td>' +
+                            '</tr>';
+                    });
+                    body += '</tbody></table></div>';
+                });
+                if (!data.years.length) body = '<p class="text-muted fze">No approved-year subjects found for this student.</p>';
+                $('#inst-226-t-hours-body').html(body);
+                if (data.editable) {
+                    $('#inst-226-t-hours-info').append(' <span class="badge bg-secondary fze">Course hours are shown from the syllabus — entered hours cannot exceed them.</span>');
+                }
+                if (!data.editable) {
+                    $('#inst-226-t-save-hours-btn').prop('disabled', true);
+                    $('#inst-226-t-send-btn').prop('disabled', true);
+                    $('#inst-226-t-hours-info').append(' &nbsp;<span class="badge bg-primary fze">Sent for approval — read only</span>');
+                }
+                // Empty fields start as invalid — send stays disabled until all filled.
+                inst226TRefreshHoursState();
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to load subjects.';
+                $('#inst-226-t-hours-body').html('<div class="alert alert-danger fze py-2">' + msg + '</div>');
+            });
+        }
+
+        // Frontend validation: first error message ('' when all filled & within course hours)
+        function inst226THoursError() {
+            var err = '';
+            var hasEmpty = false;
+            $('#inst-226-t-hours-body tr').each(function () {
+                var $tr = $(this);
+                var $th = $tr.find('.inst-226-t-th');
+                var $ph = $tr.find('.inst-226-t-ph');
+                if (!$th.length || $th.prop('disabled')) return;
+                var name = $tr.find('td').eq(1).text().trim();
+                var thVal = $th.val();
+                var phVal = $ph.val();
+                if (thVal === '' || phVal === '') hasEmpty = true;
+                var thMax = parseFloat($th.attr('max'));
+                var phMax = parseFloat($ph.attr('max'));
+                if (!err && thVal !== '' && !isNaN(thMax) && parseFloat(thVal) > thMax) {
+                    err = 'Theory hours for ' + name + ' cannot exceed the course hours (' + thMax + ').';
+                }
+                if (!err && phVal !== '' && !isNaN(phMax) && parseFloat(phVal) > phMax) {
+                    err = 'Practical hours for ' + name + ' cannot exceed the course hours (' + phMax + ').';
+                }
+            });
+            if (!err && hasEmpty) err = 'Please fill theory and practical hours for every subject.';
+            return err;
+        }
+
+        function inst226TRefreshHoursState() {
+            var $first = $('#inst-226-t-hours-body .inst-226-t-th').first();
+            var editable = $first.length && !$first.prop('disabled');
+            $('#inst-226-t-hours-body .inst-226-t-th, #inst-226-t-hours-body .inst-226-t-ph').each(function () {
+                var max = parseFloat($(this).attr('max'));
+                var over = !isNaN(max) && $(this).val() !== '' && parseFloat($(this).val()) > max;
+                $(this).toggleClass('is-invalid', over);
+            });
+            if (editable) {
+                $('#inst-226-t-send-btn').prop('disabled', inst226THoursError() !== '');
+            }
+        }
+
+        $(document).on('input', '.inst-226-t-th, .inst-226-t-ph', function () {
+            inst226TRefreshHoursState();
+        });
+
+        $(document).on('click', '.inst-226-t-hours', function () {
+            inst226TLoadHoursModal($(this).data('id'));
+        });
+
+        function inst226TCollectHours() {
+            var id = $('#inst-226-t-hours-id').val();
+            var subjects = [];
+            $('#inst-226-t-hours-body .inst-226-t-th').each(function () {
+                var sid = $(this).data('sid');
+                var ph = $(this).closest('tr').find('.inst-226-t-ph').val();
+                subjects.push({ subject_id: sid, theory_hours: $(this).val(), practical_hours: ph });
+            });
+            return { transcript_id: id, subjects: subjects };
+        }
+
+        function inst226TSaveHours(cb, cbErr) {
+            var payload = inst226TCollectHours();
+            if (!payload.subjects.length) {
+                inst226TMsg('.result-inst-226-t-hours', 'danger', 'No subjects to save.');
+                return;
+            }
+            var overMsg = inst226THoursError();
+            if (overMsg) {
+                inst226TMsg('.result-inst-226-t-hours', 'danger', overMsg);
+                inst226TRefreshHoursState();
+                if (cbErr) cbErr();
+                return;
+            }
+            $.post('{{ route("institute-226-transcript-hours") }}', $.extend({ _token: '{{ csrf_token() }}' }, payload), function (res) {
+                inst226TMsg('.result-inst-226-t-hours', 'success', res.message || 'Hours saved.');
+                if (cb) cb();
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Save failed.';
+                inst226TMsg('.result-inst-226-t-hours', 'danger', msg);
+                if (cbErr) cbErr();
+            });
+        }
+
+        $('#inst-226-t-save-hours-btn').on('click', function () {
+            inst226TSaveHours(null, null);
+        });
+
+        $('#inst-226-t-send-btn').on('click', function () {
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            inst226TSaveHours(function () {
+                var id = $('#inst-226-t-hours-id').val();
+                $.post('{{ route("institute-226-transcript-submit") }}', { _token: '{{ csrf_token() }}', transcript_id: id }, function (res) {
+                    inst226TMsg('.result-inst-226-t-hours', 'success', res.message || 'Sent for approval.');
+                    btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Save &amp; Send for Approval');
+                    bootstrap.Modal.getInstance(document.getElementById('inst226THoursModal')).hide();
+                    inst226TRenderTab('pending');
+                }).fail(function (xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Submit failed.';
+                    btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Save &amp; Send for Approval');
+                    inst226TMsg('.result-inst-226-t-hours', 'danger', msg);
+                });
+            }, function () {
+                btn.html('<i class="bi bi-send me-1"></i>Save &amp; Send for Approval');
+                btn.prop('disabled', inst226THoursError() !== '');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // STUDENT 22-26 — LOR (Letter of Recommendation)
+        // ═══════════════════════════════════════════════════════════════════════
+        var inst226LActiveTab = 'request';
+
+        function inst226LMsg(sel, type, msg) {
+            $(sel).html('<div class="alert alert-' + type + ' fze py-2 mb-1">' + msg + '</div>');
+            setTimeout(function () { $(sel).html(''); }, 8000);
+        }
+
+        function inst226LRenderTab(tab, page) {
+            page = page || 1;
+            inst226LActiveTab = tab;
+            var tbodyMap = { request: '#inst-226-l-request-tbody', approved: '#inst-226-l-approved-tbody' };
+            var emptyMap = { request: '#inst-226-l-request-empty', approved: '#inst-226-l-approved-empty' };
+            var $tbody = $(tbodyMap[tab]);
+            $tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(emptyMap[tab]).hide();
+
+            $.get('{{ route("institute-226-lors") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbodyMap[tab], pg, function (p) { inst226LRenderTab(tab, p); });
+                if (!rows.length) {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (l, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'request') {
+                        var statusHtml = l.status === 'rejected'
+                            ? '<span class="badge bg-danger fze">Rejected</span>' + (l.rejection_reason ? ' <small class="text-danger fze">' + l.rejection_reason + '</small>' : '')
+                            : '<span class="badge bg-warning text-dark fze">Pending with admin</span>';
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + l.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (l.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (l.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + (l.requested_at || '-') + '</td>' +
+                            '<td class="fze text-center">' + statusHtml + '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + l.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (l.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (l.course || '-') + '</td>' +
+                            '<td class="fze">' + (l.lor_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + (l.issue_date || '-') + '</td>' +
+                            '<td class="text-center"><a href="{{ url("institute/226-lor/view") }}/' + l.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $tbody.html(html);
+                $(emptyMap[tab]).hide();
+            }).fail(function () {
+                $tbody.html('');
+                $(emptyMap[tab]).show();
+            });
+        }
+
+        $(document).on('click', '#v-pills-student-226-lor-tab', function () {
+            inst226LRenderTab('request');
+        });
+        $('button[data-bs-target="#inst-226-l-request-pane"]').on('shown.bs.tab', function () { inst226LRenderTab('request'); });
+        $('button[data-bs-target="#inst-226-l-approved-pane"]').on('shown.bs.tab', function () { inst226LRenderTab('approved'); });
+
+        $('#inst-226-l-request-btn').on('click', function () {
+            var enroll = $('#inst-226-l-enrollment').val().trim();
+            if (!enroll) {
+                inst226LMsg('.result-inst-226-l-request', 'danger', 'Please enter an enrollment number.');
+                return;
+            }
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-226-lor-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+                inst226LMsg('.result-inst-226-l-request', 'success', res.message || 'Request sent.');
+                $('#inst-226-l-enrollment').val('');
+                inst226LRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                inst226LMsg('.result-inst-226-l-request', 'danger', msg);
+            }).always(function () {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Request');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════════
+        // STUDENT 22-26 — MOI (Medium of Instruction)
+        // ═══════════════════════════════════════════════════════════════════
+        var inst226MActiveTab = 'request';
+
+        function inst226MMsg(sel, type, msg) {
+            $(sel).html('<div class="alert alert-' + type + ' fze py-2 mb-1">' + msg + '</div>');
+            setTimeout(function () { $(sel).html(''); }, 8000);
+        }
+
+        function inst226MRenderTab(tab, page) {
+            page = page || 1;
+            inst226MActiveTab = tab;
+            var tbodyMap = { request: '#inst-226-m-request-tbody', approved: '#inst-226-m-approved-tbody' };
+            var emptyMap = { request: '#inst-226-m-request-empty', approved: '#inst-226-m-approved-empty' };
+            var $tbody = $(tbodyMap[tab]);
+            $tbody.html('<tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(emptyMap[tab]).hide();
+
+            $.get('{{ route("institute-226-mois") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbodyMap[tab], pg, function (p) { inst226MRenderTab(tab, p); });
+                if (!rows.length) {
+                    $tbody.html('');
+                    $(emptyMap[tab]).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (m, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'request') {
+                        var statusHtml = m.status === 'rejected'
+                            ? '<span class="badge bg-danger fze">Rejected</span>' + (m.rejection_reason ? ' <small class="text-danger fze">' + m.rejection_reason + '</small>' : '')
+                            : '<span class="badge bg-warning text-dark fze">Pending with admin</span>';
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.requested_at || '-') + '</td>' +
+                            '<td class="fze text-center">' + statusHtml + '</td></tr>';
+                    } else {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + m.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (m.course || '-') + '</td>' +
+                            '<td class="fze">' + (m.moi_no || '-') + '</td>' +
+                            '<td class="fze text-center">' + (m.issue_date || '-') + '</td>' +
+                            '<td class="text-center"><a href="{{ url("institute/226-moi/view") }}/' + m.id + '" target="_blank" class="btn btn-sm btn-info fze"><i class="bi bi-eye me-1"></i>View</a></td></tr>';
+                    }
+                });
+                $tbody.html(html);
+                $(emptyMap[tab]).hide();
+            }).fail(function () {
+                $tbody.html('');
+                $(emptyMap[tab]).show();
+            });
+        }
+
+        $(document).on('click', '#v-pills-student-226-moi-tab', function () {
+            inst226MRenderTab('request');
+        });
+        $('button[data-bs-target="#inst-226-m-request-pane"]').on('shown.bs.tab', function () { inst226MRenderTab('request'); });
+        $('button[data-bs-target="#inst-226-m-approved-pane"]').on('shown.bs.tab', function () { inst226MRenderTab('approved'); });
+
+        $('#inst-226-m-request-btn').on('click', function () {
+            var enroll = $('#inst-226-m-enrollment').val().trim();
+            if (!enroll) {
+                inst226MMsg('.result-inst-226-m-request', 'danger', 'Please enter an enrollment number.');
+                return;
+            }
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Sending...');
+            $.post('{{ route("institute-226-moi-request") }}', { _token: '{{ csrf_token() }}', enrollment_no: enroll }, function (res) {
+                inst226MMsg('.result-inst-226-m-request', 'success', res.message || 'Request sent.');
+                $('#inst-226-m-enrollment').val('');
+                inst226MRenderTab('request');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Request failed.';
+                inst226MMsg('.result-inst-226-m-request', 'danger', msg);
+            }).always(function () {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Request');
+            });
+        });
 </script>

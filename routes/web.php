@@ -366,11 +366,30 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/document-fees", "FetchOldDocumentFees")->name("admin-old-document-fees");
         Route::post("admin/document-fees/save", "SaveOldDocumentFee")->name("admin-old-document-fee-save");
         Route::post("admin/document-fees/delete/{id}", "DeleteOldDocumentFee")->name("admin-old-document-fee-delete");
+        Route::get("admin/226-document-fees", "Fetch226DocumentFees")->name("admin-226-document-fees");
+        Route::post("admin/226-document-fees/save", "Save226DocumentFee")->name("admin-226-document-fee-save");
+
+        // 22-26 LOR (Letter of Recommendation)
+        Route::get("admin/226-lors", "Fetch226Lors")->name("admin-226-lors");
+        Route::post("admin/226-lor/approve", "Approve226Lor")->name("admin-226-lor-approve");
+        Route::post("admin/226-lor/reject", "Reject226Lor")->name("admin-226-lor-reject");
+        Route::get("admin/226-lor/view/{lorId}", "View226Lor")->name("admin-226-lor-view");
+
+        Route::get("admin/226-mois", "Fetch226Moi")->name("admin-226-mois");
+        Route::post("admin/226-moi/approve", "Approve226Moi")->name("admin-226-moi-approve");
+        Route::post("admin/226-moi/reject", "Reject226Moi")->name("admin-226-moi-reject");
+        Route::get("admin/226-moi/view/{moiId}", "View226Moi")->name("admin-226-moi-view");
         Route::get("admin/old-transcripts", "FetchAdminTranscripts")->name("admin-old-transcripts");
         Route::post("admin/old-transcript/approve-request", "ApproveTranscriptRequest")->name("admin-old-transcript-approve-request");
         Route::post("admin/old-transcript/reject", "RejectTranscriptRequest")->name("admin-old-transcript-reject");
         Route::post("admin/old-transcript/final-approve", "ApproveTranscriptFinal")->name("admin-old-transcript-final-approve");            Route::get("admin/old-transcript/view/{transcriptId}", "ViewOldStudentTranscript")->name("admin-old-transcript-view");
             Route::get("admin/old-transcript/hours/{transcriptId}", "FetchTranscriptHours")->name("admin-old-transcript-hours");
+            Route::get("admin/226-transcripts", "Fetch226Transcripts")->name("admin-226-transcripts");
+            Route::post("admin/226-transcript/approve-request", "Approve226TranscriptRequest")->name("admin-226-transcript-approve-request");
+            Route::post("admin/226-transcript/reject", "Reject226Transcript")->name("admin-226-transcript-reject");
+            Route::post("admin/226-transcript/final-approve", "Approve226TranscriptFinal")->name("admin-226-transcript-final-approve");
+            Route::get("admin/226-transcript/hours/{transcriptId}", "Fetch226TranscriptHours")->name("admin-226-transcript-hours");
+            Route::get("admin/226-transcript/view/{transcriptId}", "View226Transcript")->name("admin-226-transcript-view");
         Route::get("admin/old-duplicates", "FetchOldDuplicateApplications")->name("admin-old-duplicates");
         Route::post("admin/old-duplicate/approve", "ApproveOldDuplicateApplication")->name("admin-old-duplicate-approve");
         Route::post("admin/old-duplicate/reject", "RejectOldDuplicateApplication")->name("admin-old-duplicate-reject");
@@ -1003,6 +1022,21 @@ Route::middleware("auth:center")->group(function () {
             Route::post("institute/old-transcript/hours", "SaveInstituteTranscriptHours")->name("institute-old-transcript-hours");
             Route::post("institute/old-transcript/submit", "SubmitTranscriptForApproval")->name("institute-old-transcript-submit");
             Route::get("institute/old-transcript/view/{transcriptId}", "InstituteViewTranscript")->name("institute-old-transcript-view");
+            Route::post("institute/226-transcript/request", "Institute226RequestTranscript")->name("institute-226-transcript-request");
+            Route::get("institute/226-transcripts", "Institute226TranscriptLists")->name("institute-226-transcripts");
+            Route::get("institute/226-transcript/subjects/{transcriptId}", "FetchInstitute226TranscriptSubjects")->name("institute-226-transcript-subjects");
+            Route::post("institute/226-transcript/hours", "SaveInstitute226TranscriptHours")->name("institute-226-transcript-hours");
+            Route::post("institute/226-transcript/submit", "Submit226TranscriptForApproval")->name("institute-226-transcript-submit");
+            Route::get("institute/226-transcript/view/{transcriptId}", "Institute226ViewTranscript")->name("institute-226-transcript-view");
+
+            // 22-26 LOR (Letter of Recommendation)
+            Route::post("institute/226-lor/request", "Institute226RequestLor")->name("institute-226-lor-request");
+            Route::get("institute/226-lors", "Institute226LorLists")->name("institute-226-lors");
+            Route::get("institute/226-lor/view/{lorId}", "Institute226ViewLor")->name("institute-226-lor-view");
+
+            Route::post("institute/226-moi/request", "Institute226RequestMoi")->name("institute-226-moi-request");
+            Route::get("institute/226-mois", "Institute226MoiLists")->name("institute-226-mois");
+            Route::get("institute/226-moi/view/{moiId}", "Institute226ViewMoi")->name("institute-226-moi-view");
             Route::get("institute/old-duplicate/lookup", "InstituteDuplicateLookup")->name("institute-old-duplicate-lookup");
             Route::post("institute/old-duplicate/apply", "InstituteApplyDuplicate")->name("institute-old-duplicate-apply");
             Route::get("institute/old-duplicates", "InstituteDuplicateLists")->name("institute-old-duplicates");

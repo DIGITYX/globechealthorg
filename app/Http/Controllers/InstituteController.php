@@ -5729,6 +5729,7 @@ class InstituteController extends Controller
                         return [
                             'id' => $d->id,
                             'doc_type' => $d->doc_type,
+                            'source_id' => $d->source_id,
                             'label' => $d->doc_type === 'marksheet'
                                 ? 'Marksheet (' . ($d->doc_label ?: 'Semester') . ')'
                                 : ucfirst($d->doc_type),
@@ -6457,5 +6458,340 @@ class InstituteController extends Controller
             ->firstOrFail();
 
         return view('institute.226-consolidated-view', ['consolidated' => $consolidated]);
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // STUDENT 22-26 — DUPLICATE DOCUMENTS
+    // Same flow as the old-student duplicate: institute enters an enrollment,
+    // picks the already-generated documents to re-issue (per-semester marksheets),
+    // admin approves (eligibility re-check + wallet debit + per-document date of
+    // issue + unique duplicate number).
+    // ═══════════════════════════════════════════════════════════════════════
+
+    /**
+     * Institute duplicate lookup: student + per-document eligibility, fees and
+     * "generated N times so far" counts.
+     */
+    public function Institute226DuplicateLookup(Request $request)
+    {
+        $request->validate(['enrollment_no' => 'required|string']);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+
+            $student = \App\Models\OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentNo)
+                ->where('old_centre', $institute->institute_name)
+                ->first();
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No 22-26 student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            $course = (string) ($student->old_course ?? '');
+            $options = (new \App\Services\Duplicate226Service())->documentOptionsFor($student, $course);
+
+            return response()->json([
+                'status' => 200,
+                'data' => [
+                    'enrollment_no' => $enrollmentNo,
+                    'student_name' => $student->old_name ?? '',
+                    'course' => $course,
+                    'options' => array_values($options),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute submits the 22-26 duplicate application for the checked document(s).
+     */
+    public function Institute226ApplyDuplicate(Request $request)
+    {
+        $request->validate([
+            'enrollment_no' => 'required|string',
+            'doc_types' => 'required|array|min:1',
+            'doc_types.*' => 'required|in:transcript,marksheet,certificate,lor,moi,migration,consolidated',
+        ]);
+
+        try {
+            $institute = Auth::guard('center')->user();
+            $enrollmentNo = trim((string) $request->enrollment_no);
+            $docTypes = array_values(array_unique($request->doc_types));
+
+            $student = \App\Models\OldStudentfromInstituteNew226::where('enrollment_no', $enrollmentNo)
+                ->where('old_centre', $institute->institute_name)
+                ->first();
+            if (!$student) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'No 22-26 student with this enrollment belongs to your institute.',
+                ], 422);
+            }
+
+            // Marksheet selection read early — the document signature needs it.
+            $marksheetIds = [];
+            if (in_array(\App\Models\Duplicate226Document::TYPE_MARKSHEET, $docTypes, true)) {
+                $marksheetIds = array_values(array_unique(array_map('intval', (array) ($request->marksheet_ids ?? []))));
+            }
+
+            if (\App\Models\Duplicate226Application::hasPendingFor($enrollmentNo, $docTypes)) {
+                return response()->json([
+                    'status' => 422,
+                    'message' => 'A duplicate application for one of the selected documents is already waiting for admin approval. Please wait until it is processed.',
+                ], 422);
+            }
+
+            // Re-request after rejection: when the requested document set matches
+            // a rejected application, revive the SAME row back to "waiting for
+            // admin approval" instead of stacking a duplicate — the rejected
+            // badge disappears and the same application id continues.
+            $sigOf = function (array $types, array $msIds): string {
+                sort($types);
+                $msIds = array_map('intval', $msIds);
+                sort($msIds);
+                return implode('|', array_unique($types)) . '#' . implode(',', $msIds);
+            };
+            $requestedSig = $sigOf($docTypes, $marksheetIds);
+
+            $rejectedApps = \App\Models\Duplicate226Application::with('documents')
+                ->where('enrollment_no', $enrollmentNo)
+                ->where('institute_id', $institute->id)
+                ->where('status', \App\Models\Duplicate226Application::STATUS_REJECTED)
+                ->orderByDesc('id')
+                ->get();
+
+            $revive = $rejectedApps->first(function ($r) use ($sigOf, $requestedSig) {
+                $types = $r->documents->pluck('doc_type')->unique()->values()->all();
+                $msIds = $r->documents->where('doc_type', \App\Models\Duplicate226Document::TYPE_MARKSHEET)
+                    ->pluck('source_id')->map(fn ($v) => (int) $v)->all();
+                return $sigOf($types, $msIds) === $requestedSig;
+            });
+            if ($revive) {
+                $revive->status = \App\Models\Duplicate226Application::STATUS_REQUEST;
+                $revive->rejection_reason = null;
+                $revive->requested_at = now();
+                $revive->save();
+
+                return response()->json([
+                    'status' => 200,
+                    'message' => 'Duplicate application resubmitted to admin. Total fee Rs ' . number_format((float) $revive->total_amount, 2) . ' will be debited from the institute wallet on approval.',
+                    'id' => $revive->id,
+                    'revived' => true,
+                ]);
+            }
+
+            $svc = new \App\Services\Duplicate226Service();
+            $options = $svc->documentOptionsFor($student, (string) ($student->old_course ?? ''));
+
+            // Marksheet: institute may pick WHICH approved semesters to duplicate.
+            // ($marksheetIds already parsed above for the signature check.)
+            if (in_array(\App\Models\Duplicate226Document::TYPE_MARKSHEET, $docTypes, true)) {
+                $eligibleIds = $svc->approvedSemesterCopies($enrollmentNo)->pluck('id')->all();
+                if (!count($marksheetIds)) {
+                    return response()->json(['status' => 422, 'message' => 'Select at least one marksheet (semester) to duplicate.'], 422);
+                }
+                if (array_diff($marksheetIds, $eligibleIds)) {
+                    return response()->json(['status' => 422, 'message' => 'Invalid marksheet selection.'], 422);
+                }
+            }
+
+            $docsToCreate = [];
+            $total = 0.0;
+            foreach ($docTypes as $type) {
+                $opt = $options[$type] ?? null;
+                if (!$opt || !$opt['enabled']) {
+                    return response()->json([
+                        'status' => 422,
+                        'message' => ucfirst($type) . ' is not eligible: ' . ($opt['reason'] ?? 'Not eligible.'),
+                    ], 422);
+                }
+                $copies = $type === \App\Models\Duplicate226Document::TYPE_MARKSHEET
+                    ? count($marksheetIds)
+                    : (int) $opt['copies'];
+                $fee = (float) $opt['fee'];
+                $total += $fee * max(1, $copies);
+                $docsToCreate[$type] = ['copies' => $copies, 'fee' => $fee];
+            }
+
+            $app = \App\Models\Duplicate226Application::create([
+                'institute_id' => $institute->id,
+                'institute_name' => $institute->institute_name,
+                'enrollment_no' => $enrollmentNo,
+                'student_name' => $student->old_name ?? '',
+                'course' => (string) ($student->old_course ?? ''),
+                'department' => $student->old_course_department ?? null,
+                'status' => \App\Models\Duplicate226Application::STATUS_REQUEST,
+                'total_amount' => $total,
+                'requested_at' => now(),
+            ]);
+
+            foreach ($docTypes as $type) {
+                $meta = $docsToCreate[$type];
+                if ($type === \App\Models\Duplicate226Document::TYPE_MARKSHEET) {
+                    foreach ($svc->approvedSemesterCopies($enrollmentNo) as $sem) {
+                        if (!in_array((int) $sem->id, $marksheetIds, true)) {
+                            continue;
+                        }
+                        $app->documents()->create([
+                            'doc_type' => 'marksheet',
+                            'source_id' => $sem->id,
+                            'doc_label' => $sem->syllabus_year,
+                            'fee' => $meta['fee'],
+                        ]);
+                    }
+                } else {
+                    $sourceId = null;
+                    if ($type === \App\Models\Duplicate226Document::TYPE_TRANSCRIPT) {
+                        $original = \App\Models\OldTranscript::where('enrollment_no', $enrollmentNo)
+                            ->where('section', '22_26')
+                            ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
+                            ->orderByDesc('id')
+                            ->first();
+                        $sourceId = $original?->id;
+                    } elseif ($type === \App\Models\Duplicate226Document::TYPE_LOR) {
+                        $sourceId = \App\Models\Lor226::where('enrollment_no', $enrollmentNo)->where('status', 'approved')->orderByDesc('id')->value('id');
+                    } elseif ($type === \App\Models\Duplicate226Document::TYPE_MOI) {
+                        $sourceId = \App\Models\Moi226::where('enrollment_no', $enrollmentNo)->where('status', 'approved')->orderByDesc('id')->value('id');
+                    } elseif ($type === \App\Models\Duplicate226Document::TYPE_MIGRATION) {
+                        $sourceId = \App\Models\Migration226::where('enrollment_no', $enrollmentNo)->where('status', 'approved')->orderByDesc('id')->value('id');
+                    } elseif ($type === \App\Models\Duplicate226Document::TYPE_CONSOLIDATED) {
+                        $sourceId = \App\Models\ConsolidatedMarksheet226::where('enrollment_no', $enrollmentNo)->where('status', 'approved')->orderByDesc('id')->value('id');
+                    }
+                    $app->documents()->create([
+                        'doc_type' => $type,
+                        'source_id' => $sourceId,
+                        'doc_label' => null,
+                        'fee' => $meta['fee'],
+                    ]);
+                }
+            }
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Duplicate application submitted to admin. Total fee Rs ' . number_format($total, 2) . ' will be debited from the institute wallet on approval.',
+                'id' => $app->id,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute 22-26 duplicate lists: request (incl. rejected) and approved.
+     */
+    public function Institute226DuplicateLists(Request $request)
+    {
+        try {
+            $institute = Auth::guard('center')->user();
+            $tab = $request->get('tab', 'request');
+            $query = \App\Models\Duplicate226Application::with('documents')
+                ->where('institute_id', $institute->id);
+            // source_id is included on every document row (needed by the
+            // institute "Request Again" retry payload).
+
+            if ($tab === 'request') {
+                $query->whereIn('status', [
+                    \App\Models\Duplicate226Application::STATUS_REQUEST,
+                    \App\Models\Duplicate226Application::STATUS_REJECTED,
+                ]);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\Duplicate226Application::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($app) {
+                return [
+                    'id' => $app->id,
+                    'enrollment_no' => $app->enrollment_no,
+                    'student_name' => $app->student_name,
+                    'course' => $app->course,
+                    'status' => $app->status,
+                    'rejection_reason' => $app->rejection_reason,
+                    'total_amount' => $app->total_amount !== null ? (float) $app->total_amount : null,
+                    'requested_at' => $app->requested_at ? $app->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $app->approved_at ? $app->approved_at->format('d-m-Y h:i A') : null,
+                    'documents' => $app->documents->map(function ($d) {
+                        return [
+                            'id' => $d->id,
+                            'doc_type' => $d->doc_type,
+                            'source_id' => $d->source_id,
+                            'label' => $d->doc_type === 'marksheet'
+                                ? 'Marksheet (' . ($d->doc_label ?: 'Semester') . ')'
+                                : ucfirst($d->doc_type),
+                            'fee' => (float) $d->fee,
+                            'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
+                            'duplicate_no' => $d->duplicate_no,
+                        ];
+                    })->values(),
+                ];
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Institute view of an approved 22-26 duplicate document.
+     */
+    public function Institute226ViewDuplicate($dupId)
+    {
+        $institute = Auth::guard('center')->user();
+        $doc = \App\Models\Duplicate226Document::with('application')->findOrFail($dupId);
+        if ($doc->application->institute_id !== $institute->id
+            || $doc->application->status !== \App\Models\Duplicate226Application::STATUS_APPROVED) {
+            abort(404, 'Duplicate document not found.');
+        }
+
+        return $this->render226Duplicate($doc);
+    }
+
+    /**
+     * Shared 22-26 duplicate renderer (institute + admin).
+     */
+    private function render226Duplicate(\App\Models\Duplicate226Document $doc)
+    {
+        $svc = new \App\Services\Duplicate226Service();
+
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_TRANSCRIPT) {
+            $transcript = \App\Models\OldTranscript::with('subjects')
+                ->where('section', '22_26')
+                ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
+                ->findOrFail($doc->source_id);
+            $data = (new \App\Services\Transcript226Service())->buildTranscriptViewData($transcript, $doc);
+            return view('admindashboard.old-student-transcript', $data);
+        }
+
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_MARKSHEET) {
+            $data = $svc->marksheetFrontData((int) $doc->source_id, $doc);
+            return view('admindashboard.226-marksheet-front', $data);
+        }
+
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_CERTIFICATE) {
+            $data = $svc->certificateData($doc->application->enrollment_no, $doc);
+            return view('admindashboard.226-institute-certificate', $data);
+        }
+
+        abort(404, 'Unknown duplicate document type.');
     }
 }

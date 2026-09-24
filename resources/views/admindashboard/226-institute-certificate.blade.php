@@ -85,7 +85,18 @@
 
 <body>
 
-    <div id="certWrapper" style="height: 800px;">
+    <div id="certWrapper" style="height: 800px; position: relative;">
+        @if(!empty($dupDoc))
+            @php
+                // Generation number: 1st, 2nd, 3rd… copy of THIS certificate
+                // for this enrollment.
+                $dupCount = \App\Models\Duplicate226Application::generationFor($dupDoc);
+            @endphp
+            <style>
+                .dup-band { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: #a93226; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 3px; padding: 6px 22px; border-radius: 0 0 6px 6px; z-index: 61; }
+            </style>
+            <div class="dup-band">DUPLICATE DOCUMENT {{ $dupCount }}</div>
+        @endif
         <div style="background-position: center;max-width: 297mm;min-width:297mm; border-collapse:collapse;margin: 0px auto;font-weight:400;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg" id="printabledownloadArea">
             <div style="background-image: url('/assets/images/certificate2226.png'); background-position: center;background-size: 100% 100%;max-height:790px;min-height: 790px;max-width: 297mm;min-width:297mm; border-collapse:collapse;margin: 0px auto;font-weight:400; padding: 45px;" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="bg">
                 <div style="display: flex; justify-content: space-between;">

@@ -17131,4 +17131,224 @@ class AdminController extends Controller
 
         return view('institute.226-consolidated-view', ['consolidated' => $consolidated]);
     }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // STUDENT 22-26 — DUPLICATE DOCUMENTS
+    // Same flow as the old-student duplicate: institute applies → admin
+    // approves (eligibility re-check + wallet debit + per-document date of
+    // issue + unique duplicate number per copy).
+    // ═══════════════════════════════════════════════════════════════════════
+
+    /**
+     * Admin 22-26 duplicate lists: pending / approved tabs + institute filter.
+     */
+    public function Fetch226Duplicates(Request $request)
+    {
+        try {
+            $tab = $request->get('tab', 'pending');
+            $query = \App\Models\Duplicate226Application::with('documents');
+            if ($tab === 'pending') {
+                $query->where('status', \App\Models\Duplicate226Application::STATUS_REQUEST);
+            } elseif ($tab === 'approved') {
+                $query->where('status', \App\Models\Duplicate226Application::STATUS_APPROVED);
+            } else {
+                return response()->json(['status' => 422, 'message' => 'Invalid tab.'], 422);
+            }
+
+            if ($request->filled('institute')) {
+                $query->where('institute_name', $request->institute);
+            }
+
+            $perPage = max(1, min(100, (int) $request->get('per_page', 10)));
+            $page = max(1, (int) $request->get('page', 1));
+            $paged = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+            $rows = $paged->getCollection()->map(function ($app) {
+                $docs = $app->documents->map(function ($d) {
+                    return [
+                        'id' => $d->id,
+                        'doc_type' => $d->doc_type,
+                        'label' => $d->doc_type === 'marksheet'
+                            ? 'Marksheet (' . ($d->doc_label ?: 'Semester') . ')'
+                            : ucfirst($d->doc_type),
+                        'fee' => (float) $d->fee,
+                        'date_of_issue' => $d->date_of_issue ? $d->date_of_issue->format('d-m-Y') : null,
+                        'duplicate_no' => $d->duplicate_no,
+                    ];
+                })->values();
+                return [
+                    'id' => $app->id,
+                    'enrollment_no' => $app->enrollment_no,
+                    'student_name' => $app->student_name,
+                    'institute_name' => $app->institute_name,
+                    'course' => $app->course,
+                    'status' => $app->status,
+                    'total_amount' => $app->total_amount !== null ? (float) $app->total_amount : null,
+                    'rejection_reason' => $app->rejection_reason,
+                    'requested_at' => $app->requested_at ? $app->requested_at->format('d-m-Y h:i A') : null,
+                    'approved_at' => $app->approved_at ? $app->approved_at->format('d-m-Y h:i A') : null,
+                    'documents' => $docs,
+                ];
+            })->values();
+
+            return response()->json([
+                'status' => 200,
+                'data' => $rows,
+                'pagination' => [
+                    'current_page' => $paged->currentPage(),
+                    'per_page' => $paged->perPage(),
+                    'total' => $paged->total(),
+                    'last_page' => $paged->lastPage(),
+                ],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Approve a 22-26 duplicate application: re-check eligibility per document,
+     * check + debit the institute wallet, stamp every document with its own
+     * date of issue + unique duplicate number, then mark approved.
+     */
+    public function Approve226Duplicate(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer',
+            'dates' => 'required|array|min:1',
+            'dates.*' => 'required|date_format:d/m/Y',
+        ]);
+
+        try {
+            $app = \App\Models\Duplicate226Application::with('documents')
+                ->findOrFail($request->id);
+
+            if ($app->status !== \App\Models\Duplicate226Application::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'This application is not awaiting approval.'], 422);
+            }
+
+            // 1. Re-check eligibility per requested document.
+            $service = new \App\Services\Duplicate226Service();
+            $notEligible = $service->validateApplication($app);
+            if ($notEligible) {
+                return response()->json(['status' => 422, 'message' => 'Cannot approve: ' . $notEligible], 422);
+            }
+
+            // 2. Wallet balance + debit of the total fee.
+            $total = (float) $app->total_amount;
+            $institute = \App\Models\AddInstitute::find($app->institute_id);
+            if (!$institute) {
+                return response()->json(['status' => 422, 'message' => 'Institute not found for this application.'], 422);
+            }
+            $walletService = new \App\Services\WalletService();
+            if (!$walletService->hasSufficientBalance($institute->id, $total)) {
+                $balance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$balance}, Required: Rs {$total}. Please top-up first.",
+                ], 422);
+            }
+            try {
+                $txn = $walletService->debit(
+                    $institute->id,
+                    $total,
+                    'student_226_duplicate',
+                    $app->enrollment_no,
+                    'admin',
+                    Auth::guard('admin')->id(),
+                    '22-26 duplicate document fee for ' . $app->student_name . ' (' . $app->enrollment_no . ')'
+                );
+            } catch (\App\Exceptions\InsufficientWalletBalanceException $e) {
+                $balance = $walletService->getOrCreateWallet($institute->id)->balance;
+                return response()->json([
+                    'status' => 'insufficient_wallet',
+                    'message' => "Institute wallet has insufficient balance. Current: Rs {$balance}, Required: Rs {$total}.",
+                ], 422);
+            }
+
+            // 3. Date of issue per individual document + unique duplicate number.
+            $dates = (array) $request->dates;
+            foreach ($app->documents as $doc) {
+                $date = isset($dates[$doc->id]) ? $dates[$doc->id] : null;
+                if (!$date) {
+                    return response()->json(['status' => 422, 'message' => 'Date of issue is required for every requested document.'], 422);
+                }
+                $issueDate = \Carbon\Carbon::createFromFormat('d/m/Y', $date);
+                $doc->date_of_issue = $issueDate->format('Y-m-d');
+                $doc->duplicate_no = $service->generateDuplicateNo($doc->doc_type, (int) $issueDate->format('Y'));
+                $doc->save();
+            }
+
+            $app->status = \App\Models\Duplicate226Application::STATUS_APPROVED;
+            $app->wallet_txn_id = $txn->id;
+            $app->rejection_reason = null;
+            $app->approved_at = now();
+            $app->save();
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Duplicate application approved. Fee Rs ' . number_format($total, 2) . ' debited from the institute wallet.',
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['status' => 404, 'message' => 'Application not found.'], 404);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            throw $e;
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Reject a 22-26 duplicate application with a reason.
+     */
+    public function Reject226Duplicate(Request $request)
+    {
+        $request->validate(['id' => 'required|integer', 'reason' => 'required|string']);
+        try {
+            $app = \App\Models\Duplicate226Application::findOrFail($request->id);
+            if ($app->status !== \App\Models\Duplicate226Application::STATUS_REQUEST) {
+                return response()->json(['status' => 422, 'message' => 'This application is not awaiting approval.'], 422);
+            }
+            $app->status = \App\Models\Duplicate226Application::STATUS_REJECTED;
+            $app->rejection_reason = trim($request->reason);
+            $app->save();
+            return response()->json(['status' => 200, 'message' => 'Application rejected.']);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Admin view of an approved 22-26 duplicate document page.
+     */
+    public function AdminView226Duplicate($dupId)
+    {
+        $doc = \App\Models\Duplicate226Document::with('application')->findOrFail($dupId);
+        if ($doc->application->status !== \App\Models\Duplicate226Application::STATUS_APPROVED) {
+            abort(404, 'Duplicate not approved.');
+        }
+
+        $svc = new \App\Services\Duplicate226Service();
+
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_TRANSCRIPT) {
+            $transcript = \App\Models\OldTranscript::with('subjects')
+                ->where('section', '22_26')
+                ->where('status', \App\Models\OldTranscript::STATUS_APPROVED)
+                ->findOrFail($doc->source_id);
+            $data = (new \App\Services\Transcript226Service())->buildTranscriptViewData($transcript, $doc);
+            return view('admindashboard.old-student-transcript', $data);
+        }
+
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_MARKSHEET) {
+            $data = $svc->marksheetFrontData((int) $doc->source_id, $doc);
+            return view('admindashboard.226-marksheet-front', $data);
+        }
+
+        if ($doc->doc_type === \App\Models\Duplicate226Document::TYPE_CERTIFICATE) {
+            $data = $svc->certificateData($doc->application->enrollment_no, $doc);
+            return view('admindashboard.226-institute-certificate', $data);
+        }
+
+        abort(404, 'Unknown duplicate document type.');
+    }
 }

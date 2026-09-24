@@ -199,6 +199,7 @@
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-moi-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-226-moi-view" type="button" role="tab" aria-controls="v-pills-student-226-moi-view" aria-selected="false">moi</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-migration-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-226-migration-view" type="button" role="tab" aria-controls="v-pills-student-226-migration-view" aria-selected="false">migration</button>
                             <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-consolidated-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-226-consolidated-view" type="button" role="tab" aria-controls="v-pills-student-226-consolidated-view" aria-selected="false">consolidated marksheet</button>
+                            <button class="nav-link font-500 text-capitalize main-font fze" id="v-pills-student-226-duplicate-tab" data-bs-toggle="pill" data-bs-target="#v-pills-student-226-duplicate-view" type="button" role="tab" aria-controls="v-pills-student-226-duplicate-view" aria-selected="false">duplicate</button>
                         </div>
                     </div>
 
@@ -3822,6 +3823,84 @@
                         </div>
                     </div>
 
+                    {{-- 22-26 Duplicate Document --}}
+                    <div class="tab-pane fade" id="v-pills-student-226-duplicate-view" role="tabpanel" aria-labelledby="v-pills-student-226-duplicate-tab" tabindex="0">
+                        <div class="container-fluid py-3">
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-header" style="background-color:#ffcbc8;">
+                                    <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-files me-2"></i>Student 22-26 Duplicate Document</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p class="main-font fze mb-2">Enter the enrollment number of your 22-26 student to request duplicate copies of generated documents.</p>
+                                    <div class="row g-2">
+                                        <div class="col-md-8">
+                                            <input type="text" class="form-control main-font fze shadow-none" id="inst-226-d-enrollment" placeholder="Enter Enrollment Number">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <button class="btn web-btn-2 w-100 fze" id="inst-226-d-check-btn"><i class="bi bi-search me-1"></i>Check Eligibility</button>
+                                        </div>
+                                    </div>
+                                    <div class="result-inst-226-d-lookup mt-2"></div>
+                                    <div id="inst-226-d-docs-wrap" style="display:none;">
+                                        <hr>
+                                        <p class="main-font fze mb-1"><b>Select the document(s) you want a duplicate of:</b></p>
+                                        <div id="inst-226-d-docs-list"></div>
+                                        <p class="fze mt-2 mb-1"><b>Total Fee (debited from your wallet on approval): <span id="inst-226-d-total">Rs 0.00</span></b></p>
+                                        <div class="result-inst-226-d-apply mt-1"></div>
+                                        <button class="btn text-white fze mt-1" id="inst-226-d-apply-btn" style="background-color:#7a0202;"><i class="bi bi-send me-1"></i>Apply for Duplicate</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <ul class="nav nav-tabs mb-2" id="inst226DupTabs" role="tablist">
+                                <li class="nav-item"><button class="nav-link active fze main-font text-capitalize" id="inst-226-d-req-tab" data-bs-toggle="tab" data-bs-target="#inst-226-d-req-pane" type="button" role="tab">requested</button></li>
+                                <li class="nav-item"><button class="nav-link fze main-font text-capitalize" id="inst-226-d-app-tab" data-bs-toggle="tab" data-bs-target="#inst-226-d-app-pane" type="button" role="tab">approved</button></li>
+                            </ul>
+                            <div class="tab-content" id="inst226DupTabContent">
+                                <div class="tab-pane fade show active" id="inst-226-d-req-pane" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Total Fee</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-226-d-req-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-226-d-req-empty" class="text-center text-muted fze py-4" style="display:none;">No duplicate requests yet.</div>
+                                </div>
+                                <div class="tab-pane fade" id="inst-226-d-app-pane" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-hover mb-0">
+                                            <thead style="background-color:#ffcbc8;">
+                                                <tr>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Sr.</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Enrollment</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Student</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Course</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Documents</th>
+                                                    <th class="fze text-capitalize" style="color:#7a0202;">Duplicate No.</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Date of Issue</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="inst-226-d-app-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div id="inst-226-d-app-empty" class="text-center text-muted fze py-4" style="display:none;">No approved duplicates yet.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     {{-- 22-26 Transcript Hours Entry Modal (institute) --}}
                     <div class="modal fade" id="inst226THoursModal" tabindex="-1" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered modal-xl">
@@ -3890,6 +3969,7 @@
                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Total Fee</th>
                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Status</th>
                                                     <th class="fze text-capitalize text-center" style="color:#7a0202;">Requested On</th>
+                                                    <th class="fze text-capitalize text-center" style="color:#7a0202;">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="inst-old-d-req-tbody"></tbody>

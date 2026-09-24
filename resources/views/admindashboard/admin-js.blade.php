@@ -924,6 +924,10 @@
                 view: '.nav-student-226-consolidated-view'
             },
             {
+                nav: '.nav-student-226-duplicate',
+                view: '.nav-student-226-duplicate-view'
+            },
+            {
                 nav: '.nav-old-student-duplicate',
                 view: '.nav-old-student-duplicate-view'
             },
@@ -18848,6 +18852,148 @@ function dsFormatDisplay(dateStr) {
                 loadAdmin226Consolidated('request');
             }).fail(function (xhr) {
                 showLiveToast('danger', 'Student 22-26 Consolidated Marksheet', (xhr.responseJSON && xhr.responseJSON.message) || 'Failed.');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════════
+        // STUDENT 22-26 — DUPLICATE DOCUMENTS (pending / approved)
+        // ═══════════════════════════════════════════════════════════════════
+        var t226DupActiveTab = 'pending';
+        var t226DupDocsStore = {};
+
+        function t226DupToday() {
+            var d = new Date();
+            return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
+        }
+
+        function loadAdmin226Duplicates(tab, page) {
+            page = page || 1;
+            t226DupActiveTab = tab;
+            var institute = $('#t226-dup-institute-filter').val() || '';
+            var tbody = tab === 'pending' ? '#t226-dup-pending-tbody' : '#t226-dup-approved-tbody';
+            var empty = tab === 'pending' ? '#t226-dup-pending-empty' : '#t226-dup-approved-empty';
+            $(tbody).html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(empty).hide();
+            $.get('{{ route("admin-226-duplicates") }}', { tab: tab, institute: institute, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbody, pg, function (p) { loadAdmin226Duplicates(tab, p); });
+                if (!rows.length) {
+                    $(tbody).html('');
+                    $(empty).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (a, i) {
+                    var sr = srBase + i + 1;
+                    if (tab === 'pending') {
+                        t226DupDocsStore[a.id] = a.documents || [];
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + a.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
+                            '<td class="fze">' + (a.documents || []).map(function (d) { return '<span class="badge bg-secondary fze me-1">' + d.label + '</span>'; }).join('') + '</td>' +
+                            '<td class="fze text-center">' + (a.total_amount !== null && a.total_amount !== undefined ? 'Rs ' + Number(a.total_amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="fze text-center">' + (a.requested_at || '-') + '</td>' +
+                            '<td class="text-center">' +
+                            '<button class="btn btn-sm btn-success fze me-1 t226dup-approve" data-id="' + a.id + '" title="Check eligibility + wallet, then approve"><i class="bi bi-check-circle me-1"></i>Approve</button>' +
+                            '<button class="btn btn-sm btn-warning fze t226dup-reject" data-id="' + a.id + '"><i class="bi bi-x-circle me-1"></i>Reject</button>' +
+                            '</td></tr>';
+                    } else {
+                        var docBadges = (a.documents || []).map(function (d) {
+                            return '<span class="badge bg-warning text-dark fze d-inline-block me-1 mb-1">' + d.label + '<br><small>' + (d.duplicate_no || '') + '</small></span>';
+                        }).join('');
+                        var docBtns = (a.documents || []).map(function (d) {
+                            return '<a href="{{ url("admin/226-duplicate/view") }}/' + d.id + '" target="_blank" class="btn btn-sm btn-info fze me-1 mb-1"><i class="bi bi-eye me-1"></i>' + d.doc_type.charAt(0).toUpperCase() + d.doc_type.slice(1) + '</a>';
+                        }).join('');
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + a.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.institute_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
+                            '<td class="fze">' + docBadges + '</td>' +
+                            '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].date_of_issue ? a.documents[0].date_of_issue : '-') + '</td>' +
+                            '<td class="text-center">' + docBtns + '</td></tr>';
+                    }
+                });
+                $(tbody).html(html);
+                $(empty).hide();
+            }).fail(function () {
+                $(tbody).html('');
+                $(empty).show();
+            });
+        }
+
+        $(document).on('click', '.nav-student-226-duplicate', function () {
+            loadAdmin226Duplicates('pending');
+        });
+        $('button[data-bs-target="#t226-dup-pending-pane"]').on('shown.bs.tab', function () { loadAdmin226Duplicates('pending'); });
+        $('button[data-bs-target="#t226-dup-approved-pane"]').on('shown.bs.tab', function () { loadAdmin226Duplicates('approved'); });
+        $('#t226-dup-institute-filter').on('change', function () {
+            loadAdmin226Duplicates(t226DupActiveTab);
+        });
+
+        // Approve — modal with a date-of-issue input per individual document
+        $(document).on('click', '.t226dup-approve', function () {
+            var appId = $(this).data('id');
+            var docs = t226DupDocsStore[appId] || [];
+            var rows = '';
+            docs.forEach(function (d) {
+                rows += '<tr><td class="fze">' + d.label + '</td><td class="fze">Rs ' + Number(d.fee).toFixed(2) + '</td><td><input type="text" class="form-control form-control-sm fze t226dup-date" data-doc-id="' + d.id + '" value="' + t226DupToday() + '" placeholder="dd/mm/yyyy"></td></tr>';
+            });
+            $('#t226dup-approve-docs').html(rows);
+            $('#t226dup-approve-confirm-btn').data('app-id', appId);
+            $('.result-t226dup-approve').html('');
+            new bootstrap.Modal(document.getElementById('t226DupApproveModal')).show();
+        });
+
+        $('#t226dup-approve-confirm-btn').on('click', function () {
+            var btn = $(this);
+            var appId = btn.data('app-id');
+            var dates = {};
+            var bad = false;
+            $('.t226dup-date').each(function () {
+                var v = $(this).val().trim();
+                if (!/^\d{2}\/\d{2}\/\d{4}$/.test(v)) { bad = true; return; }
+                dates[$(this).data('doc-id')] = v;
+            });
+            if (bad) {
+                $('.result-t226dup-approve').html('<div class="alert alert-danger fze py-2 mb-2">Every document needs a valid date in dd/mm/yyyy format.</div>');
+                return;
+            }
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Approving...');
+            $.post('{{ route("admin-226-duplicate-approve") }}', { _token: '{{ csrf_token() }}', id: appId, dates: dates }, function (res) {
+                bootstrap.Modal.getInstance(document.getElementById('t226DupApproveModal')).hide();
+                showLiveToast('success', 'Student 22-26 Duplicate', res.message || 'Approved.');
+                loadAdmin226Duplicates('pending');
+                loadAdmin226Duplicates('approved');
+                btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve & Issue Duplicates');
+            }).fail(function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Approval failed.';
+                $('.result-t226dup-approve').html('<div class="alert alert-danger fze py-2 mb-2">' + msg + '</div>');
+                btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i>Approve & Issue Duplicates');
+            });
+        });
+
+        // Reject with a reason
+        $(document).on('click', '.t226dup-reject', function () {
+            var appId = $(this).data('id');
+            var reason = prompt('Reason for rejecting this duplicate application:');
+            if (reason === null) return;
+            reason = (reason || '').trim();
+            if (!reason) {
+                showLiveToast('warning', 'Student 22-26 Duplicate', 'Please enter a reason.');
+                return;
+            }
+            $.post('{{ route("admin-226-duplicate-reject") }}', { _token: '{{ csrf_token() }}', id: appId, reason: reason }, function (res) {
+                showLiveToast('success', 'Student 22-26 Duplicate', res.message || 'Rejected.');
+                loadAdmin226Duplicates(t226DupActiveTab);
+            }).fail(function (xhr) {
+                showLiveToast('danger', 'Student 22-26 Duplicate', (xhr.responseJSON && xhr.responseJSON.message) || 'Failed.');
             });
         });
 

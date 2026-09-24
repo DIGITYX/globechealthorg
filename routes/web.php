@@ -389,6 +389,12 @@ Route::middleware("auth:admin")->group(function () {
         Route::post("admin/226-consolidated/approve", "Approve226Consolidated")->name("admin-226-consolidated-approve");
         Route::post("admin/226-consolidated/reject", "Reject226Consolidated")->name("admin-226-consolidated-reject");
         Route::get("admin/226-consolidated/view/{consolidatedId}", "View226Consolidated")->name("admin-226-consolidated-view");
+
+        // 22-26 Duplicate Documents
+        Route::get("admin/226-duplicates", "Fetch226Duplicates")->name("admin-226-duplicates");
+        Route::post("admin/226-duplicate/approve", "Approve226Duplicate")->name("admin-226-duplicate-approve");
+        Route::post("admin/226-duplicate/reject", "Reject226Duplicate")->name("admin-226-duplicate-reject");
+        Route::get("admin/226-duplicate/view/{dupId}", "AdminView226Duplicate")->name("admin-226-duplicate-view");
         Route::get("admin/old-transcripts", "FetchAdminTranscripts")->name("admin-old-transcripts");
         Route::post("admin/old-transcript/approve-request", "ApproveTranscriptRequest")->name("admin-old-transcript-approve-request");
         Route::post("admin/old-transcript/reject", "RejectTranscriptRequest")->name("admin-old-transcript-reject");
@@ -1055,6 +1061,12 @@ Route::middleware("auth:center")->group(function () {
             Route::post("institute/226-consolidated/request", "Institute226RequestConsolidated")->name("institute-226-consolidated-request");
             Route::get("institute/226-consolidateds", "Institute226ConsolidatedLists")->name("institute-226-consolidateds");
             Route::get("institute/226-consolidated/view/{consolidatedId}", "Institute226ViewConsolidated")->name("institute-226-consolidated-view");
+
+            // 22-26 Duplicate Documents
+            Route::get("institute/226-duplicate/lookup", "Institute226DuplicateLookup")->name("institute-226-duplicate-lookup");
+            Route::post("institute/226-duplicate/apply", "Institute226ApplyDuplicate")->name("institute-226-duplicate-apply");
+            Route::get("institute/226-duplicates", "Institute226DuplicateLists")->name("institute-226-duplicates");
+            Route::get("institute/226-duplicate/view/{dupId}", "Institute226ViewDuplicate")->name("institute-226-duplicate-view");
             Route::get("institute/old-duplicate/lookup", "InstituteDuplicateLookup")->name("institute-old-duplicate-lookup");
             Route::post("institute/old-duplicate/apply", "InstituteApplyDuplicate")->name("institute-old-duplicate-apply");
             Route::get("institute/old-duplicates", "InstituteDuplicateLists")->name("institute-old-duplicates");

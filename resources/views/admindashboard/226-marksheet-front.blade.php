@@ -367,6 +367,17 @@
     @endphp
 
     <div class="a4-container" id="printableArea">
+        @if(!empty($dupDoc))
+            @php
+                // Generation number: 1st, 2nd, 3rd… copy of THIS marksheet for
+                // this enrollment + semester.
+                $dupCount = \App\Models\Duplicate226Application::generationFor($dupDoc);
+            @endphp
+            <style>
+                .dup-band { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); background: #a93226; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 3px; padding: 5px 26px; border-radius: 0 0 6px 6px; z-index: 61; }
+            </style>
+            <div class="dup-band">DUPLICATE DOCUMENT {{ $dupCount }}</div>
+        @endif
         <!-- Background image layer (real <img> = visible in browser, print & JPG) -->
         <img class="bg-layer" src="{{ asset('assets/images/marksheetback.png') }}" alt="Marksheet Background">
 

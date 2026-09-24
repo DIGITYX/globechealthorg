@@ -113,6 +113,7 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-moi"><i class="bi bi-translate me-2"></i>moi</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-migration"><i class="bi bi-box-arrow-right me-2"></i>migration</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-consolidated"><i class="bi bi-file-earmark-ruled me-2"></i>consolidated marksheet</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-student-226-duplicate"><i class="bi bi-files me-2"></i>duplicate</li>
         </ul>
     </div>
 

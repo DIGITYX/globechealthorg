@@ -5329,7 +5329,7 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
             page = page || 1;
             var tbody = tab === 'approved' ? '#inst-old-d-app-tbody' : '#inst-old-d-req-tbody';
             var empty = tab === 'approved' ? '#inst-old-d-app-empty' : '#inst-old-d-req-empty';
-            $(tbody).html('<tr><td colspan="8" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(tbody).html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
             $(empty).hide();
             $.get('{{ route("institute-old-duplicates") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
                 var rows = res.data || [];
@@ -5359,8 +5359,23 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="text-center"><span class="badge bg-success fze"><i class="bi bi-check-circle me-1"></i>Approved</span></td></tr>';
                     } else {
                         var statusBadge = a.status === 'rejected'
-                            ? '<span class="badge bg-danger fze" title="' + (a.rejection_reason || '') + '">Rejected</span>'
+                            ? '<span class="badge bg-danger fze">Rejected</span>'
                             : '<span class="badge bg-warning text-dark fze">Waiting for admin</span>';
+                        var reasonLine = a.status === 'rejected' && a.rejection_reason
+                            ? '<div class="text-danger fze mt-1" style="max-width:260px;"><i class="bi bi-x-circle me-1"></i>' + a.rejection_reason + '</div>'
+                            : '';
+                        // Request Again — re-apply the SAME document set; the apply
+                        // endpoint revalidates eligibility and (22-26) revives the
+                        // same rejected application row.
+                        var retryTypes = [];
+                        var retryMarksheetIds = [];
+                        (a.documents || []).forEach(function (d) {
+                            if (retryTypes.indexOf(d.doc_type) === -1) { retryTypes.push(d.doc_type); }
+                            if (d.doc_type === 'marksheet' && d.source_id) { retryMarksheetIds.push(String(d.source_id)); }
+                        });
+                        var retryBtn = a.status === 'rejected'
+                            ? '<button type="button" class="btn btn-sm btn-outline-warning fze mt-1 inst-old-dup-retry" data-enroll="' + a.enrollment_no + '" data-types=\'' + JSON.stringify(retryTypes) + '\' data-msids=\'' + JSON.stringify(retryMarksheetIds) + '\'><i class="bi bi-arrow-clockwise me-1"></i>Request Again</button>'
+                            : '';
                         html += '<tr>' +
                             '<td class="text-center fze">' + sr + '</td>' +
                             '<td class="fze">' + a.enrollment_no + '</td>' +
@@ -5368,8 +5383,9 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                             '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
                             '<td class="fze">' + badges + '</td>' +
                             '<td class="fze text-center">' + (a.total_amount !== null && a.total_amount !== undefined ? 'Rs ' + Number(a.total_amount).toFixed(2) : '-') + '</td>' +
-                            '<td class="text-center fze">' + statusBadge + '</td>' +
-                            '<td class="fze text-center">' + (a.requested_at || '-') + '</td></tr>';
+                            '<td class="fze text-center">' + statusBadge + reasonLine + '</td>' +
+                            '<td class="fze text-center">' + (a.requested_at || '-') + '</td>' +
+                            '<td class="fze text-center">' + (retryBtn || '<span class="badge bg-secondary fze">Pending with admin</span>') + '</td></tr>';
                     }
                 });
                 $(tbody).html(html);
@@ -6132,6 +6148,248 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
                 inst226CMsg('.result-inst-226-c-request', 'danger', msg);
             }).always(function () {
                 btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Request');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════
+        // STUDENT 22-26 DUPLICATE DOCUMENT (institute)
+        // ═══════════════════════════════════════════════════════════
+        var inst226DEnrollment = '';
+
+        function inst226DMsg(sel, type, msg) {
+            var icon = type === 'success' ? 'bi-check-circle' : (type === 'warning' ? 'bi-exclamation-triangle' : 'bi-x-circle');
+            $(sel).html('<div class="alert alert-' + type + ' fze py-2 mb-2"><i class="bi ' + icon + ' me-2"></i>' + msg + '</div>');
+        }
+
+        $('#inst-226-d-check-btn').on('click', function () {
+            var enroll = $('#inst-226-d-enrollment').val().trim();
+            inst226DMsg('.result-inst-226-d-lookup', 'warning', '');
+            if (!enroll) {
+                inst226DMsg('.result-inst-226-d-lookup', 'danger', 'Please enter an enrollment number.');
+                return;
+            }
+            $('#inst-226-d-docs-wrap').hide();
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Checking...');
+            $.get('{{ route("institute-226-duplicate-lookup") }}', { enrollment_no: enroll, _t: Date.now() }, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-search me-1"></i>Check Eligibility');
+                inst226DMsg('.result-inst-226-d-lookup', '', '');
+                if (res.status !== 200) {
+                    inst226DMsg('.result-inst-226-d-lookup', 'danger', res.message || 'Lookup failed.');
+                    return;
+                }
+                var d = res.data;
+                inst226DEnrollment = d.enrollment_no;
+                var list = '';
+                (d.options || []).forEach(function (opt) {
+                    var genTxt = opt.generated > 0 ? '<small class="text-muted fze d-block mt-1">Duplicate generated ' + opt.generated + ' time' + (opt.generated > 1 ? 's' : '') + ' so far.</small>' : '';
+                    if (opt.type === 'marksheet' && opt.enabled && (opt.semesters || []).length) {
+                        // One selectable row PER semester marksheet — no parent checkbox
+                        list += '<div class="border rounded p-2 mb-2 bg-light">' +
+                            '<div class="d-flex align-items-start justify-content-between">' +
+                            '<label class="form-check-label fze main-font"><b>Marksheet</b>' + genTxt + '</label>' +
+                            '<small class="fze">Rs ' + Number(opt.fee || 0).toFixed(2) + ' per marksheet — ' +
+                            '<a href="javascript:void(0)" class="inst-226-d-sem-all">Select all</a> / ' +
+                            '<a href="javascript:void(0)" class="inst-226-d-sem-none">Clear</a>' +
+                            '</small>' +
+                            '</div>';
+                        opt.semesters.forEach(function (s) {
+                            list += '<div class="form-check border-top pt-2 mt-2">' +
+                                '<label class="form-check-label fze d-flex justify-content-between align-items-center">' +
+                                '<span><input class="form-check-input me-2 inst-226-d-chk" type="checkbox" data-type="marksheet" data-fee="' + Number(opt.fee || 0) + '" data-copies="1" data-sem-id="' + s.id + '">' +
+                                (s.label || ('Semester #' + s.id)) + '</span>' +
+                                '<small class="fze text-muted">Rs ' + Number(opt.fee || 0).toFixed(2) + '</small>' +
+                                '</label></div>';
+                        });
+                        list += '</div>';
+                        return;
+                    }
+                    var check = opt.enabled
+                        ? '<input class="form-check-input me-2 inst-226-d-chk" type="checkbox" data-type="' + opt.type + '" data-fee="' + Number(opt.fee || 0) + '" data-copies="' + (opt.copies || 1) + '" data-label="' + opt.label + '">'
+                        : '<input class="form-check-input me-2" type="checkbox" disabled>';
+                    var helper = opt.enabled
+                        ? 'Rs ' + Number(opt.fee || 0).toFixed(2)
+                        : '<span class="text-danger">' + (opt.reason || 'Not eligible') + '</span>';
+                    list += '<div class="form-check border rounded p-2 mb-2 bg-light">' +
+                        '<div class="d-flex align-items-start justify-content-between">' +
+                        '<label class="form-check-label fze main-font">' + check + '<b>' + opt.label + '</b>' + genTxt + '</label>' +
+                        '<small class="fze">' + helper + '</small>' +
+                        '</div></div>';
+                });
+                $('#inst-226-d-docs-list').html(list);
+                $(document).off('change.dupdoc226').on('change.dupdoc226', '.inst-226-d-chk', inst226DTotal);
+                $('.inst-226-d-sem-all').off('click').on('click', function () { $('.inst-226-d-chk[data-type="marksheet"]').prop('checked', true); inst226DTotal(); });
+                $('.inst-226-d-sem-none').off('click').on('click', function () { $('.inst-226-d-chk[data-type="marksheet"]').prop('checked', false); inst226DTotal(); });
+                $('.result-inst-226-d-lookup').html('<div class="alert alert-success fze py-2 mb-2"><i class="bi bi-check-circle me-2"></i>Student: <b>' + (d.student_name || '') + '</b> (' + d.enrollment_no + ') — Course: <b>' + (d.course || '') + '</b></div>');
+                $('#inst-226-d-docs-wrap').show();
+                $('#inst-226-d-total').text('Rs 0.00');
+                $('.result-inst-226-d-apply').html('');
+            }).fail(function (xhr) {
+                btn.prop('disabled', false).html('<i class="bi bi-search me-1"></i>Check Eligibility');
+                inst226DMsg('.result-inst-226-d-lookup', 'danger', (xhr.responseJSON && xhr.responseJSON.message) || 'Lookup failed.');
+            });
+        });
+
+        function inst226DTotal() {
+            var total = 0;
+            $('.inst-226-d-chk:checked').each(function () {
+                total += Number($(this).data('fee')) * Number($(this).data('copies'));
+            });
+            $('#inst-226-d-total').text('Rs ' + total.toFixed(2));
+        }
+
+        $('#inst-226-d-apply-btn').on('click', function () {
+            var docTypes = [];
+            var semIds = [];
+            $('.inst-226-d-chk:checked').each(function () {
+                docTypes.push($(this).data('type'));
+                if ($(this).data('type') === 'marksheet') { semIds.push(String($(this).data('sem-id'))); }
+            });
+            docTypes = docTypes.filter(function (v, i, a) { return a.indexOf(v) === i; });
+            if (!docTypes.length) {
+                inst226DMsg('.result-inst-226-d-apply', 'danger', 'Select at least one document to request a duplicate of.');
+                return;
+            }
+            var payload = { _token: '{{ csrf_token() }}', enrollment_no: inst226DEnrollment, doc_types: docTypes };
+            if (semIds.length) {
+                payload.marksheet_ids = semIds;
+            }
+            var btn = $(this);
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i>Applying...');
+            $.post('{{ route("institute-226-duplicate-apply") }}', payload, function (res) {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Apply for Duplicate');
+                inst226DMsg('.result-inst-226-d-apply', 'success', res.message || 'Application submitted.');
+                $('#inst-226-d-docs-wrap').hide();
+                $('#inst-226-d-enrollment').val('');
+                loadInst226Duplicates('request');
+            }).fail(function (xhr) {
+                btn.prop('disabled', false).html('<i class="bi bi-send me-1"></i>Apply for Duplicate');
+                inst226DMsg('.result-inst-226-d-apply', 'danger', (xhr.responseJSON && xhr.responseJSON.message) || 'Apply failed.');
+            });
+        });
+
+        function loadInst226Duplicates(tab, page) {
+            page = page || 1;
+            var tbody = tab === 'approved' ? '#inst-226-d-app-tbody' : '#inst-226-d-req-tbody';
+            var empty = tab === 'approved' ? '#inst-226-d-app-empty' : '#inst-226-d-req-empty';
+            $(tbody).html('<tr><td colspan="9" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr>');
+            $(empty).hide();
+            $.get('{{ route("institute-226-duplicates") }}', { tab: tab, page: page, _t: Date.now() }, function (res) {
+                var rows = res.data || [];
+                var pg = res.pagination || null;
+                var srBase = pg ? (pg.current_page - 1) * pg.per_page : 0;
+                renderTablePager(tbody, pg, function (p) { loadInst226Duplicates(tab, p); });
+                if (!rows.length) {
+                    $(tbody).html('');
+                    $(empty).show();
+                    return;
+                }
+                var html = '';
+                rows.forEach(function (a, i) {
+                    var sr = srBase + i + 1;
+                    var badges = (a.documents || []).map(function (d) {
+                        return '<span class="badge bg-secondary fze me-1">' + d.label + '</span>';
+                    }).join('');
+                    if (tab === 'approved') {
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + a.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
+                            '<td class="fze">' + badges + '</td>' +
+                            '<td class="fze">' + ((a.documents || []).map(function (d) { return d.duplicate_no || '-'; }).join('<br>') || '-') + '</td>' +
+                            '<td class="fze text-center">' + (a.documents && a.documents[0] && a.documents[0].date_of_issue ? a.documents[0].date_of_issue : '-') + '</td>' +
+                            '<td class="text-center"><span class="badge bg-success fze"><i class="bi bi-check-circle me-1"></i>Approved</span></td></tr>';
+                    } else {
+                        var statusBadge = a.status === 'rejected'
+                            ? '<span class="badge bg-danger fze">Rejected</span>'
+                            : '<span class="badge bg-warning text-dark fze">Waiting for admin</span>';
+                        var reasonLine = a.status === 'rejected' && a.rejection_reason
+                            ? '<div class="text-danger fze mt-1" style="max-width:260px;"><i class="bi bi-x-circle me-1"></i>' + a.rejection_reason + '</div>'
+                            : '';
+                        // Request Again — re-apply the SAME document set on the SAME
+                        // application row (backend revives it, no duplicate stacking).
+                        var retryTypes = [];
+                        var retryMarksheetIds = [];
+                        (a.documents || []).forEach(function (d) {
+                            if (retryTypes.indexOf(d.doc_type) === -1) { retryTypes.push(d.doc_type); }
+                            if (d.doc_type === 'marksheet' && d.source_id) { retryMarksheetIds.push(d.source_id); }
+                        });
+                        var retryBtn = a.status === 'rejected'
+                            ? '<button type="button" class="btn btn-sm btn-outline-warning fze mt-1 inst-226-dup-retry" data-enroll="' + a.enrollment_no + '" data-types=\'' + JSON.stringify(retryTypes) + '\' data-msids=\'' + JSON.stringify(retryMarksheetIds) + '\'><i class="bi bi-arrow-clockwise me-1"></i>Request Again</button>'
+                            : '';
+                        html += '<tr>' +
+                            '<td class="text-center fze">' + sr + '</td>' +
+                            '<td class="fze">' + a.enrollment_no + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.student_name || '-') + '</td>' +
+                            '<td class="fze text-capitalize">' + (a.course || '-') + '</td>' +
+                            '<td class="fze">' + badges + '</td>' +
+                            '<td class="fze text-center">' + (a.total_amount !== null && a.total_amount !== undefined ? 'Rs ' + Number(a.total_amount).toFixed(2) : '-') + '</td>' +
+                            '<td class="fze text-center">' + statusBadge + reasonLine + '</td>' +
+                            '<td class="fze text-center">' + (a.requested_at || '-') + '</td>' +
+                            '<td class="fze text-center">' + (retryBtn || '<span class="badge bg-secondary fze">Pending with admin</span>') + '</td></tr>';
+                    }
+                });
+                $(tbody).html(html);
+                $(empty).hide();
+            }).fail(function () {
+                $(tbody).html('');
+                $(empty).show();
+            });
+        }
+
+        $('#v-pills-student-226-duplicate-tab').on('shown.bs.tab', function () {
+            loadInst226Duplicates('request');
+            loadInst226Duplicates('approved');
+        });
+        $('button[data-bs-target="#inst-226-d-req-pane"]').on('shown.bs.tab', function () { loadInst226Duplicates('request'); });
+        $('button[data-bs-target="#inst-226-d-app-pane"]').on('shown.bs.tab', function () { loadInst226Duplicates('approved'); });
+
+        // Request Again — resubmit the SAME document set; the backend revives the
+        // SAME rejected application row (no duplicate stacking).
+        $(document).on('click', '.inst-226-dup-retry', function () {
+            var btn = $(this);
+            var payload = {
+                _token: '{{ csrf_token() }}',
+                enrollment_no: btn.data('enroll'),
+                doc_types: btn.data('types') || [],
+                _t: Date.now()
+            };
+            var msIds = btn.data('msids') || [];
+            if (msIds.length) { payload.marksheet_ids = msIds; }
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Sending...');
+            $.post('{{ route("institute-226-duplicate-apply") }}', payload, function (res) {
+                if (window.showToast) { showToast(res.message || 'Request resubmitted.', 'success'); }
+                loadInst226Duplicates('request');
+            }).fail(function (xhr) {
+                var msg = 'Could not resubmit the request.';
+                try { msg = xhr.responseJSON.message || msg; } catch (e) {}
+                if (window.showToast) { showToast(msg, 'danger'); }
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-clockwise me-1"></i>Request Again');
+            });
+        });
+
+        // Old-student duplicate Request Again — same UX; the apply endpoint
+        // revalidates every document's eligibility on resubmit.
+        $(document).on('click', '.inst-old-dup-retry', function () {
+            var btn = $(this);
+            var payload = {
+                _token: '{{ csrf_token() }}',
+                enrollment_no: btn.data('enroll'),
+                doc_types: btn.data('types') || [],
+                _t: Date.now()
+            };
+            var msIds = btn.data('msids') || [];
+            if (msIds.length) { payload.marksheet_ids = msIds; }
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Sending...');
+            $.post('{{ route("institute-old-duplicate-apply") }}', payload, function (res) {
+                if (window.showToast) { showToast(res.message || 'Request resubmitted.', 'success'); }
+                loadInstOldDuplicates('request');
+            }).fail(function (xhr) {
+                var msg = 'Could not resubmit the request.';
+                try { msg = xhr.responseJSON.message || msg; } catch (e) {}
+                if (window.showToast) { showToast(msg, 'danger'); }
+                btn.prop('disabled', false).html('<i class="bi bi-arrow-clockwise me-1"></i>Request Again');
             });
         });
 </script>

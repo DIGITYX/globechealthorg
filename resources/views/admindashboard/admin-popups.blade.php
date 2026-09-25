@@ -868,3 +868,78 @@
     </div>
   </div>
 </div>
+
+{{-- ─────────────── Pledge View Details Modal ─────────────── --}}
+<div class="modal fade" id="pledgeViewModal" tabindex="-1" aria-labelledby="pledgeViewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color:#ffcbc8;">
+        <h5 class="modal-title main-font fw-bold fze" id="pledgeViewModalLabel"><i class="bi bi-hand-thumbs-up me-2"></i>Pledge Details — <span id="pledge-view-pledge-no">—</span></h5>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="row g-3 mb-1">
+          <div class="col-md-3 text-center">
+            <img id="pledge-view-profile-img" src="" alt="Profile" class="img-fluid rounded border" style="max-height:140px; display:none;">
+          </div>
+          <div class="col-md-9">
+            <h5 class="main-font fw-bold fze mb-3" id="pledge-view-name">—</h5>
+            <div class="row g-2">
+              <div class="col-md-6"><p class="fze main-font mb-2"><strong>Status:</strong> <span id="pledge-view-status">—</span></p></div>
+              <div class="col-md-6"><p class="fze main-font mb-2"><strong>Payment Status:</strong> <span id="pledge-view-payment-status">—</span></p></div>
+              <div class="col-md-6"><p class="fze main-font mb-2"><strong>Payment Mode:</strong> <span id="pledge-view-payment-mode">—</span></p></div>
+              <div class="col-md-6"><p class="fze main-font mb-2"><strong>Transaction ID:</strong> <span id="pledge-view-payment-txid">—</span></p></div>
+            </div>
+            <p class="fze main-font mb-0 mt-2"><a id="pledge-view-payment-doc-link" href="" target="_blank" class="btn btn-sm btn-outline-primary" style="display:none;"><i class="bi bi-file-earmark-image me-1"></i>View Payment Document</a></p>
+          </div>
+        </div>
+        <hr class="my-4">
+        <div class="row g-3">
+          <div class="col-md-6"><p class="fze main-font mb-0"><strong>Father's Name:</strong> <span id="pledge-view-father">—</span></p></div>
+          <div class="col-md-6"><p class="fze main-font mb-0"><strong>Mother's Name:</strong> <span id="pledge-view-mother">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-0"><strong>Mobile:</strong> <span id="pledge-view-mobile">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-0"><strong>Email:</strong> <span id="pledge-view-email">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-0"><strong>DOB:</strong> <span id="pledge-view-dob">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-0"><strong>Gender:</strong> <span id="pledge-view-gender">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-0"><strong>Religion:</strong> <span id="pledge-view-religion">—</span></p></div>
+          <div class="col-md-4"><p class="fze main-font mb-0"><strong>Nationality:</strong> <span id="pledge-view-nationality">—</span></p></div>
+          <div class="col-md-12"><p class="fze main-font mb-0"><strong>Address:</strong> <span id="pledge-view-address">—</span></p></div>
+          <div class="col-md-6"><p class="fze main-font mb-0"><strong>Professional Qualification:</strong> <span id="pledge-view-qualification">—</span></p></div>
+          <div class="col-md-6"><p class="fze main-font mb-0"><strong>Pledge Field:</strong> <span id="pledge-view-field">—</span></p></div>
+        </div>
+        <hr class="my-4">
+        <div id="pledge-view-rejection-block" style="display:none;">
+          <p class="fze main-font mb-0"><strong>Rejection Reason:</strong> <span id="pledge-view-rejection-reason">—</span></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary fze" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-success fze" id="pledge-view-approve-btn" style="display:none;"><i class="fa-solid fa-check me-1"></i> Approve</button>
+        <button type="button" class="btn btn-warning fze" id="pledge-view-reject-btn" style="display:none;"><i class="fa-solid fa-xmark me-1"></i> Reject</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{-- ─────────────── Pledge Reject Reason Modal ─────────────── --}}
+<div class="modal fade" id="reject-pledge-modal" tabindex="-1" aria-labelledby="rejectPledgeLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fs-5 text-capitalize main-font" id="rejectPledgeLabel">Reject pledge</h5>
+        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="show-result-pledge-reject"></div>
+        <input type="hidden" id="reject-pledge-id">
+        <div class="form-floating">
+          <textarea class="form-control shadow-none fze main-font" style="height: 100px;" placeholder="Leave a comment here" id="reject-pledge-reason"></textarea>
+          <label for="reject-pledge-reason">Write down the reason here</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success fze text-capitalize px-4 py-2 save-pledge-reject-reason">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>

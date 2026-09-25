@@ -80,6 +80,14 @@
         </ul>
     </div>
 
+    <div id="pledge-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
+        <ul class="list-group border-0">
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-pledge-pending"><i class="bi bi-hourglass-split me-2"></i>pledge pending</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-pledge-approved"><i class="bi bi-patch-check me-2"></i>pledge approved</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-pledge-rejected"><i class="bi bi-x-circle me-2"></i>pledge rejected</li>
+        </ul>
+    </div>
+
     <div id="old-students-navsubmenu" class="admin-navsubmenu-panel shadow-sm px-2" style="width: 25%; background-color: #ffcbc8;">
         <ul class="list-group border-0">
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-old-students">old students view - old</li>

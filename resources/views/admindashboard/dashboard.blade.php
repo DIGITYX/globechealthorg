@@ -136,6 +136,17 @@
                                     </a>
                                 </li>
                                 <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
+                                    <a id="pledge-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="align-items-center d-flex justify-content-start">
+                                                <i class="bi bi-hand-thumbs-up me-2"></i>
+                                                pledge
+                                            </div>
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="nav-item w-100 rounded-3 px-2 admin-nav-item mb-2">
                                     <a id="students-multiple-courses-nav" class="nav-link fze font-500 main-font fze text-capitalize" href="javascript:void(0)">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div class="align-items-center d-flex justify-content-start">
@@ -1945,6 +1956,90 @@
                                                             </tr>
                                                         </thead>
                                                         <tbody id="online-rejected-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Pledge: Pending --}}
+                                    <div class="nav-pledge-pending-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-hourglass-split me-2"></i>Pledge Pending</h5>
+                                                    <input id="pledge-pending-search" type="text" class="form-control shadow-none fze main-font" style="width:220px;" placeholder="Search name / pledge no / mobile">
+                                                </div>
+                                                <div class="result-pledge-pending mb-2"></div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#ffcbc8;">
+                                                            <tr>
+                                                                <th class="fze" style="color:#7a0202;">#</th>
+                                                                <th class="fze" style="color:#7a0202;">Pledge No</th>
+                                                                <th class="fze" style="color:#7a0202;">Name</th>
+                                                                <th class="fze" style="color:#7a0202;">Mobile</th>
+                                                                <th class="fze" style="color:#7a0202;">Pledge Field</th>
+                                                                <th class="fze" style="color:#7a0202;">Payment</th>
+                                                                <th class="fze text-center" style="color:#7a0202;">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="pledge-pending-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3"><i class="bi bi-hourglass-split me-2"></i>Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Pledge: Approved --}}
+                                    <div class="nav-pledge-approved-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-patch-check me-2"></i>Pledge Approved</h5>
+                                                    <input id="pledge-approved-search" type="text" class="form-control shadow-none fze main-font" style="width:220px;" placeholder="Search name / pledge no / mobile">
+                                                </div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#d1e7dd;">
+                                                            <tr>
+                                                                <th class="fze">#</th>
+                                                                <th class="fze">Pledge No</th>
+                                                                <th class="fze">Name</th>
+                                                                <th class="fze">Mobile</th>
+                                                                <th class="fze">Pledge Field</th>
+                                                                <th class="fze">Approved On</th>
+                                                                <th class="fze text-center">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="pledge-approved-tbody"><tr><td colspan="7" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- Pledge: Rejected --}}
+                                    <div class="nav-pledge-rejected-view h-100">
+                                        <div class="card border-0 bg-light shadow w-100">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h5 class="main-font fw-bold fze mb-0" style="color:#7a0202;"><i class="bi bi-x-circle me-2"></i>Pledge Rejected</h5>
+                                                    <input id="pledge-rejected-search" type="text" class="form-control shadow-none fze main-font" style="width:220px;" placeholder="Search name / pledge no / mobile">
+                                                </div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-hover mb-0">
+                                                        <thead style="background-color:#f8d7da;">
+                                                            <tr>
+                                                                <th class="fze">#</th>
+                                                                <th class="fze">Pledge No</th>
+                                                                <th class="fze">Name</th>
+                                                                <th class="fze">Mobile</th>
+                                                                <th class="fze">Reason</th>
+                                                                <th class="fze text-center">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="pledge-rejected-tbody"><tr><td colspan="6" class="text-center fze text-muted py-3">Loading...</td></tr></tbody>
                                                     </table>
                                                 </div>
                                             </div>

@@ -18300,4 +18300,139 @@ class AdminController extends Controller
             return response()->json(['status' => 500, 'message' => 'Error: ' . $e->getMessage()], 500);
         }
     }
+
+    // ─────────────────────────── PLEDGE MANAGEMENT ───────────────────────────
+
+    /**
+     * List pledges for the admin panel (filterable by status + search).
+     */
+    public function FetchPledges(Request $request)
+    {
+        $query = \App\Models\Pledge::query();
+
+        if ($request->filled('status')) {
+            $status = strtolower($request->status);
+            if ($status === 'pending') {
+                $query->where('status', 'pending');
+            } elseif ($status === 'rejected') {
+                $query->where('status', 'rejected');
+            } else {
+                $query->where('status', $status);
+            }
+        }
+
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('pledge_no', 'like', "%{$s}%")
+                    ->orWhere('name', 'like', "%{$s}%")
+                    ->orWhere('mobile_no', 'like', "%{$s}%");
+            });
+        }
+
+        $pledges = $query->orderByDesc('id')
+            ->get()
+            ->map(fn ($p) => [
+                'id' => $p->id,
+                'pledge_no' => $p->pledge_no,
+                'name' => $p->name,
+                'father_name' => $p->father_name,
+                'mother_name' => $p->mother_name,
+                'mobile_no' => $p->mobile_no,
+                'email' => $p->email,
+                'dob' => $p->dob ? $p->dob->format('d-m-Y') : '',
+                'nationality' => $p->nationality,
+                'gender' => $p->gender,
+                'religion' => $p->religion,
+                'address' => trim("Village: {$p->village}, Post: {$p->post}, City: {$p->city}, District: {$p->district}, State: {$p->state} - {$p->pin}", ', '),
+                'professional_qualification' => $p->professional_qualification,
+                'pledge_field' => $p->pledge_field,
+                'profile' => $p->profile_picture,
+                'payment_mode' => $p->payment_mode,
+                'payment_transaction_id' => $p->payment_transaction_id,
+                'payment_document' => $p->payment_document,
+                'payment_status' => $p->payment_status,
+                'status' => $p->status,
+                'rejected_reason' => $p->rejected_reason,
+                'created_at' => $p->created_at?->format('d-m-Y H:i'),
+            ]);
+
+        return response()->json($pledges);
+    }
+
+    /**
+     * Approve a pledge — unlocks certificate download for the pledger.
+     */
+    public function ApprovePledge(Request $request)
+    {
+        $request->validate(['id' => 'required|integer'], [
+            'id.required' => 'Please select pledge id.',
+            'id.integer' => 'Pledge id should be integer.',
+        ]);
+
+        $pledge = \App\Models\Pledge::find($request->id);
+        if (!$pledge) {
+            return response()->json(['status' => 404, 'message' => 'Pledge not found.'], 404);
+        }
+
+        $pledge->status = 'approved';
+        $pledge->approved_at = now();
+        $pledge->save();
+
+        return response()->json(['status' => 200, 'message' => 'Pledge approved successfully! The pledger can now download the certificate with their mobile number.']);
+    }
+
+    /**
+     * Reject a pledge with a reason. Rejecting frees the mobile number so
+     * the person can submit a fresh pledge.
+     */
+    public function RejectPledge(Request $request)
+    {
+        $validated = $request->validate(
+            ['id' => 'required|integer', 'val' => 'required|string'],
+            [
+                'id.required' => 'Please select pledge id.',
+                'id.integer' => 'Pledge id should be integer.',
+                'val.required' => 'Please write the reason for rejecting the pledge.',
+                'val.string' => 'Rejection reason should be a string.',
+            ],
+        );
+
+        $pledge = \App\Models\Pledge::find($validated['id']);
+        if (!$pledge) {
+            return response()->json(['status' => 404, 'message' => 'Pledge not found.'], 404);
+        }
+
+        $pledge->status = 'rejected';
+        $pledge->rejected_reason = $validated['val'];
+        $pledge->save();
+
+        return response()->json(['status' => 200, 'message' => 'Pledge rejected successfully!']);
+    }
+
+    /**
+     * Delete a pledge application.
+     */
+    public function DeletePledge(Request $request)
+    {
+        $request->validate(['id' => 'required|integer'], [
+            'id.required' => 'Please select pledge id.',
+            'id.integer' => 'Pledge id should be integer.',
+        ]);
+
+        $pledge = \App\Models\Pledge::find($request->id);
+        if (!$pledge) {
+            return response()->json(['status' => 404, 'message' => 'Pledge not found.'], 404);
+        }
+
+        if ($pledge->profile_picture) {
+            Storage::disk('public')->delete($pledge->profile_picture);
+        }
+        if ($pledge->payment_document) {
+            Storage::disk('public')->delete($pledge->payment_document);
+        }
+        $pledge->delete();
+
+        return response()->json(['status' => 200, 'message' => 'Pledge deleted successfully!']);
+    }
 }

@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthenticationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InstituteController;
+use App\Http\Controllers\PledgeController;
 use App\Http\Controllers\StudentSupportController;
 use App\Http\Controllers\DocumentVerificationController;
 use Illuminate\Support\Facades\Route;
@@ -467,6 +468,12 @@ Route::middleware("auth:admin")->group(function () {
         Route::get("admin/student-22-26-subjects", "Fetch226Subjects")->name("admin-student-226-subjects");
         Route::post("admin/student-22-26-subject/add", "Add226Subject")->name("admin-student-226-subject-add");
 
+        // Pledge Management
+        Route::get("fetch-pledges", "FetchPledges")->name("fetch-pledges");
+        Route::post("approve-pledge", "ApprovePledge")->name("approve-pledge");
+        Route::post("reject-pledge", "RejectPledge")->name("reject-pledge");
+        Route::post("delete-pledge", "DeletePledge")->name("delete-pledge");
+
         Route::get("fetch-landing-statistics", "FetchLandingStatistics")->name("fetch-landing-statistics");
         // Career Path
         Route::post("create-career-path-content", "CreateCareerPathContent")->name("create-career-path-content");
@@ -845,6 +852,15 @@ Route::controller(StudentSupportController::class)->group(function () {
     // Online Payment
     Route::get('online-payment', 'OnlinePaymentPage')->name('online-payment-page');
     Route::post('online-payment/submit', 'SubmitOnlinePayment')->name('submit-online-payment');
+});
+
+// Pledge (public)
+Route::controller(PledgeController::class)->group(function () {
+    Route::get("pledge", "index")->name("pledge");
+    Route::post("pledge", "store")->name("pledge-submit");
+    Route::get("pledge/download", "downloadPage")->name("pledge-download-page");
+    Route::post("pledge/status-check", "statusCheck")->name("pledge-status-check");
+    Route::get("pledge/certificate/{mobileNo}", "downloadCertificate")->name("pledge-certificate-download");
 });
 
 Route::middleware("auth:center")->group(function () {

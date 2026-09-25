@@ -337,7 +337,7 @@
             $(this).siblings().removeClass('admin-nav-item-active').addClass('admin-nav-item');
         });
 
-        $('#home-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu').hide();
+        $('#home-navsubmenu, #about-navsubmenu, #academics-navsubmenu, #students-navsubmenu, #pledge-navsubmenu, #institutes-navsubmenu, #old-students-navsubmenu, #student-22-26-navsubmenu, #passout-students-navsubmenu, #wallet-navsubmenu, #audit-log-navsubmenu, #academics-old-navsubmenu, #academics-22-26-navsubmenu, #student-new-navsubmenu').hide();
 
         function Shownavsubmenubar(navMenu, navsubmenuBar) {
             $(navMenu).on('click', function() {
@@ -357,6 +357,7 @@
         Shownavsubmenubar('#student-22-26-nav', '#student-22-26-navsubmenu');
         Shownavsubmenubar('#student-new-nav', '#student-new-navsubmenu');
         Shownavsubmenubar('#institutes-nav', '#institutes-navsubmenu');
+        Shownavsubmenubar('#pledge-nav', '#pledge-navsubmenu');
         Shownavsubmenubar('#passout-students-nav', '#passout-students-navsubmenu');
         Shownavsubmenubar('#wallet-nav', '#wallet-navsubmenu');
         Shownavsubmenubar('#audit-log-nav', '#audit-log-navsubmenu');
@@ -368,6 +369,7 @@
         }
 
         Hideonclick('#home-navsubmenu');
+        Hideonclick('#pledge-navsubmenu');
         Hideonclick('#passout-students-navsubmenu');
         Hideonclick('#wallet-navsubmenu');
         Hideonclick('#audit-log-navsubmenu');
@@ -732,6 +734,18 @@
             {
                 nav: '.nav-online-admission-rejected',
                 view: '.nav-online-admission-rejected-view'
+            },
+            {
+                nav: '.nav-pledge-pending',
+                view: '.nav-pledge-pending-view'
+            },
+            {
+                nav: '.nav-pledge-approved',
+                view: '.nav-pledge-approved-view'
+            },
+            {
+                nav: '.nav-pledge-rejected',
+                view: '.nav-pledge-rejected-view'
             },
             {
                 nav: '.nav-old-students',
@@ -19613,5 +19627,213 @@ function dsFormatDisplay(dateStr) {
                 btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i>Save All Fees');
             });
         });
+
+
+    // ═══════════════════════════════════════════════════════════════
+    // PLEDGE MANAGEMENT (Pending / Approved / Rejected)
+    // ═══════════════════════════════════════════════════════════════
+    window.loadPledges = function(status, tbodyId) {
+        var search = $('#pledge-' + status + '-search').val();
+        $.get('{{ route("fetch-pledges") }}', { status: status, search: search, _t: Date.now() }, function(data) {
+            if (!data.length) {
+                var colCount = status === 'rejected' ? 6 : 7;
+                $('#' + tbodyId).html('<tr><td colspan="' + colCount + '" class="text-center fze text-muted py-3">No ' + status + ' pledges.</td></tr>');
+                return;
+            }
+            var html = '';
+            data.forEach(function(p, i) {
+                html += '<tr>';
+                html += '<td class="fze">' + (i + 1) + '</td>';
+                html += '<td class="fze">' + p.pledge_no + '</td>';
+                html += '<td class="fze text-capitalize">' + p.name + '</td>';
+                html += '<td class="fze">' + p.mobile_no + '</td>';
+                if (status === 'rejected') {
+                    html += '<td class="fze">' + (p.rejected_reason || '-') + '</td>';
+                } else {
+                    html += '<td class="fze text-capitalize">' + (p.pledge_field || '-') + '</td>';
+                }
+                if (status === 'approved') {
+                    html += '<td class="fze">' + (p.created_at || '-') + '</td>';
+                }
+                if (status === 'pending') {
+                    var payBadge = p.payment_document
+                        ? '<span class="badge bg-success">Paid</span>'
+                        : '<span class="badge bg-secondary">No Proof</span>';
+                    html += '<td class="fze">' + payBadge + '</td>';
+                    html += '<td class="text-center">';
+                    html += '<button class="btn btn-sm btn-info fze me-1 pledge-view-btn" data-id="' + p.id + '"><i class="bi bi-eye"></i></button>';
+                    html += '<button class="btn btn-sm btn-success fze me-1 pledge-approve-btn" data-id="' + p.id + '"><i class="fa-solid fa-check"></i> Approve</button>';
+                    html += '<button class="btn btn-sm btn-warning fze me-1 pledge-reject-btn" data-id="' + p.id + '" data-bs-toggle="modal" data-bs-target="#reject-pledge-modal"><i class="fa-solid fa-xmark"></i> Reject</button>';
+                    html += '<button class="btn btn-sm btn-danger fze pledge-delete-btn" data-id="' + p.id + '"><i class="fa-solid fa-trash"></i></button>';
+                    html += '</td>';
+                } else {
+                    html += '<td class="text-center">';
+                    html += '<button class="btn btn-sm btn-info fze me-1 pledge-view-btn" data-id="' + p.id + '"><i class="bi bi-eye"></i></button>';
+                    if (status === 'approved') {
+                        html += '<button class="btn btn-sm btn-danger fze pledge-delete-btn" data-id="' + p.id + '"><i class="fa-solid fa-trash"></i></button>';
+                    }
+                    html += '</td>';
+                }
+                html += '</tr>';
+            });
+            $('#' + tbodyId).html(html);
+        }).fail(function() {
+            $('#' + tbodyId).html('<tr><td colspan="7" class="text-center text-danger fze">Failed to load.</td></tr>');
+        });
+    };
+
+    window.loadPledgePending = function() { window.loadPledges('pending', 'pledge-pending-tbody'); };
+    window.loadPledgeApproved = function() { window.loadPledges('approved', 'pledge-approved-tbody'); };
+    window.loadPledgeRejected = function() { window.loadPledges('rejected', 'pledge-rejected-tbody'); };
+
+    $(document).on('click', '.nav-pledge-pending', function() { window.loadPledgePending(); });
+    $(document).on('click', '.nav-pledge-approved', function() { window.loadPledgeApproved(); });
+    $(document).on('click', '.nav-pledge-rejected', function() { window.loadPledgeRejected(); });
+
+    $('#pledge-pending-search').on('input change', window.loadPledgePending);
+    $('#pledge-approved-search').on('input change', window.loadPledgeApproved);
+    $('#pledge-rejected-search').on('input change', window.loadPledgeRejected);
+
+    // View pledge details
+    $(document).on('click', '.pledge-view-btn', function() {
+        var pledgeId = $(this).data('id');
+        $.get('{{ route("fetch-pledges") }}', { _t: Date.now() }, function(data) {
+            var p = null;
+            data.forEach(function(row) { if (row.id === pledgeId) p = row; });
+            if (!p) { showLiveToast('danger', 'Error', 'Pledge not found.'); return; }
+            $('#pledge-view-pledge-no').text(p.pledge_no || '\u2014');
+            $('#pledge-view-name').text(p.name || '\u2014');
+            $('#pledge-view-father').text(p.father_name || '\u2014');
+            $('#pledge-view-mother').text(p.mother_name || '\u2014');
+            $('#pledge-view-mobile').text(p.mobile_no || '\u2014');
+            $('#pledge-view-email').text(p.email || '\u2014');
+            $('#pledge-view-dob').text(p.dob || '\u2014');
+            $('#pledge-view-gender').text(p.gender || '\u2014');
+            $('#pledge-view-religion').text(p.religion || '\u2014');
+            $('#pledge-view-nationality').text(p.nationality || '\u2014');
+            $('#pledge-view-address').text(p.address || '\u2014');
+            $('#pledge-view-qualification').text(p.professional_qualification || '\u2014');
+            $('#pledge-view-field').text(p.pledge_field || '\u2014');
+            $('#pledge-view-status').text(p.status || '\u2014');
+            $('#pledge-view-payment-status').text(p.payment_status || '\u2014');
+            $('#pledge-view-payment-mode').text(p.payment_mode === 'qr' ? 'QR Code' : (p.payment_mode === 'bank_transfer' ? 'Bank Transfer' : (p.payment_mode || '\u2014')));
+            $('#pledge-view-payment-txid').text(p.payment_transaction_id || '\u2014');
+            if (p.payment_document) {
+                $('#pledge-view-payment-doc-link').attr('href', '/storage/' + p.payment_document).show();
+            } else {
+                $('#pledge-view-payment-doc-link').hide();
+            }
+            if (p.profile) {
+                $('#pledge-view-profile-img').attr('src', '/storage/' + p.profile).show();
+            } else {
+                $('#pledge-view-profile-img').hide();
+            }
+            if (p.status === 'rejected' && p.rejected_reason) {
+                $('#pledge-view-rejection-reason').text(p.rejected_reason);
+                $('#pledge-view-rejection-block').show();
+            } else {
+                $('#pledge-view-rejection-block').hide();
+            }
+            // Approve/Reject buttons in modal footer only for pending pledges
+            $('#pledge-view-approve-btn, #pledge-view-reject-btn').hide();
+            if (p.status === 'pending') {
+                $('#pledge-view-approve-btn').data('id', p.id).show();
+                $('#pledge-view-reject-btn').data('id', p.id).show();
+            }
+            $('#pledgeViewModal').modal('show');
+        });
+    });
+
+    // Approve pledge (table button + view-modal footer button)
+    $(document).on('click', '.pledge-approve-btn, #pledge-view-approve-btn', function() {
+        var id = $(this).data('id');
+        if (!confirm('Approve this pledge? The pledger will be able to download their certificate.')) return;
+        $.post({
+            url: '{{ route("approve-pledge") }}',
+            data: { id: id, _token: '{{ csrf_token() }}' },
+            success: function(response) {
+                if (response.status == 200) {
+                    $('.result-pledge-pending').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
+                    showLiveToast('success', 'Approved', response.message);
+                    $('#pledgeViewModal').modal('hide');
+                    window.loadPledgePending();
+                    window.loadPledgeApproved();
+                }
+            },
+            error: function(xhr) {
+                var msg = 'Something went wrong.';
+                try { msg = xhr.responseJSON.message || msg; } catch(e) {}
+                showLiveToast('danger', 'Error', msg);
+            }
+        });
+    });
+
+    // Open reject modal from table
+    $(document).on('click', '.pledge-reject-btn', function() {
+        $('#reject-pledge-id').val($(this).data('id'));
+        $('#reject-pledge-reason').val('');
+        $('.show-result-pledge-reject').html('');
+    });
+
+    // Open reject modal from view modal footer
+    $(document).on('click', '#pledge-view-reject-btn', function() {
+        var id = $(this).data('id');
+        $('#pledgeViewModal').modal('hide');
+        $('#reject-pledge-id').val(id);
+        $('#reject-pledge-reason').val('');
+        $('.show-result-pledge-reject').html('');
+        setTimeout(function() { $('#reject-pledge-modal').modal('show'); }, 300);
+    });
+
+    // Confirm reject
+    $('#reject-pledge-modal .save-pledge-reject-reason').on('click', function() {
+        var id = $('#reject-pledge-id').val();
+        var reason = $('#reject-pledge-reason').val().trim();
+        if (reason.length < 5) {
+            $('.show-result-pledge-reject').html('<div class="alert alert-danger fze">Reason must be at least 5 characters.</div>');
+            return;
+        }
+        var $btn = $(this);
+        $btn.prop('disabled', true).text('...');
+        $.ajax({
+            url: '{{ route("reject-pledge") }}',
+            method: 'POST',
+            data: { id: id, val: reason, _token: '{{ csrf_token() }}' },
+            success: function(response) {
+                if (response.status === 200) {
+                    $('.show-result-pledge-reject').html('<div class="alert alert-success fze">' + response.message + '</div>');
+                    showLiveToast('success', 'Rejected', response.message);
+                    setTimeout(function() { $('#reject-pledge-modal').modal('hide'); }, 800);
+                    window.loadPledgePending();
+                    window.loadPledgeRejected();
+                }
+                $btn.prop('disabled', false).text('Save changes');
+            },
+            error: function(xhr) {
+                var msg = 'Failed.';
+                try { msg = xhr.responseJSON.message || msg; } catch(e) {}
+                $('.show-result-pledge-reject').html('<div class="alert alert-danger fze">' + msg + '</div>');
+                $btn.prop('disabled', false).text('Save changes');
+            }
+        });
+    });
+
+    // Delete pledge
+    $(document).on('click', '.pledge-delete-btn', function() {
+        var id = $(this).data('id');
+        if (!confirm('Are you sure you want to delete this pledge?')) return;
+        $.post({
+            url: '{{ route("delete-pledge") }}',
+            data: { id: id, _token: '{{ csrf_token() }}' },
+            success: function(response) {
+                if (response.status == 200) {
+                    showLiveToast('success', 'Deleted', response.message);
+                    window.loadPledgePending();
+                    window.loadPledgeApproved();
+                    window.loadPledgeRejected();
+                }
+            }
+        });
+    });
 
 </script>

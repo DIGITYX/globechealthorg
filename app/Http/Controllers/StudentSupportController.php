@@ -636,12 +636,13 @@ public function onlineApplication(Request $request)
         $request->validate([
             'application_no' => 'required',
             'payment_mode' => 'required|in:qr,bank_transfer',
-            'payment_transaction_id' => 'required_if:payment_mode,bank_transfer|nullable|string',
+            'payment_transaction_id' => 'required_if:payment_mode,bank_transfer|nullable|string|max:100',
             'payment_document' => 'required|mimes:png,jpg,jpeg,pdf|max:2048',
         ], [
             'payment_mode.required' => 'Please select a payment option.',
             'payment_mode.in' => 'Invalid payment mode.',
             'payment_transaction_id.required_if' => 'Please enter Transaction ID / UTR Number.',
+            'payment_transaction_id.max' => 'Transaction ID / UTR Number should not exceed 100 characters.',
             'payment_document.required' => 'Please upload payment screenshot/receipt.',
             'payment_document.mimes' => 'File must be PNG, JPG, JPEG, or PDF.',
             'payment_document.max' => 'File size must not exceed 2 MB.',
@@ -652,6 +653,20 @@ public function onlineApplication(Request $request)
         if (!$application) {
             return back()->with('error', 'Application not found.');
         }
+
+        // Re-validate with the transaction id unique rule ignoring this application itself,
+        // so resubmitting/correcting payment for the same application is allowed.
+        $request->validate([
+            'payment_transaction_id' => [
+                'required_if:payment_mode,bank_transfer', 'nullable', 'string', 'max:100',
+                Rule::unique('online_applications', 'payment_transaction_id')
+                    ->whereNot('status', 'reject')
+                    ->ignore($application->id),
+            ],
+        ], [
+            'payment_transaction_id.unique' => 'This Transaction ID / UTR Number has already been used. Please enter a valid one.',
+            'payment_transaction_id.max' => 'Transaction ID / UTR Number should not exceed 100 characters.',
+        ]);
 
         $data = [
             'payment_status' => 'submitted',

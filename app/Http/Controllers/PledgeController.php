@@ -62,7 +62,11 @@ class PledgeController extends Controller
                 'religion' => 'required',
                 'profile_picture' => 'required|mimes:jpg,jpeg,png|max:100',
                 'payment_mode' => 'required|in:qr,bank_transfer',
-                'payment_transaction_id' => 'required_if:payment_mode,bank_transfer|nullable|string',
+                'payment_transaction_id' => [
+                    'required_if:payment_mode,bank_transfer', 'nullable', 'string', 'max:100',
+                    // Unique among pending/approved pledges; a rejected pledge frees the transaction id
+                    Rule::unique('pledges', 'payment_transaction_id')->whereNotIn('status', ['rejected']),
+                ],
                 'payment_document' => 'required|mimes:png,jpg,jpeg,pdf|max:100',
             ],
             [
@@ -98,6 +102,8 @@ class PledgeController extends Controller
                 'payment_mode.required' => 'Please select a payment option.',
                 'payment_mode.in' => 'Invalid payment mode.',
                 'payment_transaction_id.required_if' => 'Please enter Transaction ID / UTR Number.',
+                'payment_transaction_id.max' => 'Transaction ID / UTR Number should not exceed 100 characters.',
+                'payment_transaction_id.unique' => 'This Transaction ID / UTR Number has already been used. Please enter a valid one.',
                 'payment_document.required' => 'Please upload payment screenshot/receipt.',
                 'payment_document.mimes' => 'Payment document must be PNG, JPG, JPEG, or PDF.',
                 'payment_document.max' => 'Payment document size must not exceed 100 KB.',

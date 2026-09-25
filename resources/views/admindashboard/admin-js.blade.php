@@ -19715,6 +19715,7 @@ function dsFormatDisplay(dateStr) {
             $('#pledge-view-qualification').text(p.professional_qualification || '\u2014');
             $('#pledge-view-field').text(p.pledge_field || '\u2014');
             $('#pledge-view-status').text(p.status || '\u2014');
+            $('#pledge-view-status').removeClass('bg-success bg-warning text-dark bg-danger bg-secondary').addClass(p.status === 'approved' ? 'bg-success' : (p.status === 'pending' ? 'bg-warning text-dark' : (p.status === 'rejected' ? 'bg-danger' : 'bg-secondary')));
             $('#pledge-view-payment-status').text(p.payment_status || '\u2014');
             $('#pledge-view-payment-mode').text(p.payment_mode === 'qr' ? 'QR Code' : (p.payment_mode === 'bank_transfer' ? 'Bank Transfer' : (p.payment_mode || '\u2014')));
             $('#pledge-view-payment-txid').text(p.payment_transaction_id || '\u2014');

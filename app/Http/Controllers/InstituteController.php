@@ -47,6 +47,7 @@ use App\Services\PassoutService;
 use App\Services\StudentDocumentService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
 use App\Models\MarksheetSemester;
 use App\Models\ExamHeld;
@@ -3989,7 +3990,11 @@ class InstituteController extends Controller
 
         $request->validate([
             'requested_amount' => 'required|numeric|min:1|max:9999999',
-            'payment_reference' => 'required|string|max:100',
+            'payment_reference' => [
+                'required', 'string', 'max:100',
+                // Unique among pending/approved credit requests; a rejected request frees the reference
+                Rule::unique('wallet_credit_requests', 'payment_reference')->whereNot('status', 'rejected'),
+            ],
             'payment_mode' => 'required|string|max:50',
             'payment_date' => 'required|date',
             'payment_screenshot' => 'required|file|mimes:jpg,jpeg,png,pdf|max:200',
@@ -3999,6 +4004,8 @@ class InstituteController extends Controller
             'requested_amount.min' => 'Amount must be at least 1.',
             'requested_amount.max' => 'Amount must not exceed 99,99,999.',
             'payment_reference.required' => 'Please enter payment reference / UTR number.',
+            'payment_reference.max' => 'Payment reference should not exceed 100 characters.',
+            'payment_reference.unique' => 'This payment reference / UTR number has already been used. Please enter a valid one.',
             'payment_mode.required' => 'Please select payment mode.',
             'payment_date.required' => 'Please select payment date.',
             'payment_screenshot.required' => 'Please upload payment screenshot.',
